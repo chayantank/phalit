@@ -1,0 +1,5705 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: raman_balarishta_moon_kendra_malefic
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of: {planet: moon, from: lagna, in: kendra}
+    - joined: {point: moon, with: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 64 item 2}
+  text: 'Balarishta pattern: points to health risk during infancy.'
+  text_hi: 'बालारिष्ट संयोग: शैशवावस्था में स्वास्थ्य-जोखिम की ओर संकेत करता है।'
+  hi_status: draft
+- id: raman_balarishta_moon_7_8_12_malefic
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [7, 8, 12]
+    - joined: {point: moon, with: natural_malefics, min: 1}
+    - aspected_by: {target: moon, by: natural_benefics, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 64 item 3}
+  text: 'Balarishta pattern: points to health risk during infancy.'
+  text_hi: 'बालारिष्ट संयोग: शैशवावस्था में स्वास्थ्य-जोखिम की ओर संकेत करता है।'
+  hi_status: draft
+- id: raman_balarishta_malefics_2_6_8_12
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    all:
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [2]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [6]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [8]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [12]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 64 item 5}
+  text: 'Balarishta pattern, taken as at least one malefic occupying each of the 2nd, 6th, 8th and 12th: points to health
+    risk during infancy.'
+  text_hi: 'बालारिष्ट संयोग, जिसे दूसरे, छठे, आठवें और बारहवें भाव में से प्रत्येक में कम से कम एक पाप ग्रह के रूप में लिया
+    गया है: शैशवावस्था में स्वास्थ्य-जोखिम की ओर संकेत करता है।'
+  hi_status: draft
+- id: raman_balarishta_moon_1_mars_8_sun_9_saturn_12
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1]
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [8]
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [9]
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 64 item 7}
+  text: 'Balarishta pattern: points to health risk during infancy.'
+  text_hi: 'बालारिष्ट संयोग: शैशवावस्था में स्वास्थ्य-जोखिम की ओर संकेत करता है।'
+  hi_status: draft
+- id: raman_balarishta_moon_8_mars_7_rahu_5_jupiter_3
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [8]
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [7]
+    - house_of:
+        planet: rahu
+        from: lagna
+        in: [5]
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [3]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 64 item 9}
+  text: 'Balarishta pattern: points to health risk during infancy.'
+  text_hi: 'बालारिष्ट संयोग: शैशवावस्था में स्वास्थ्य-जोखिम की ओर संकेत करता है।'
+  hi_status: draft
+- id: raman_balarishta_ketu_4_malefic
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: ketu
+        from: lagna
+        in: [4]
+    - any:
+      - joined: {point: ketu, with: natural_malefics, min: 1}
+      - aspected_by: {target: ketu, by: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 65 item 13}
+  text: 'Balarishta pattern: points to health risk during infancy.'
+  text_hi: 'बालारिष्ट संयोग: शैशवावस्था में स्वास्थ्य-जोखिम की ओर संकेत करता है।'
+  hi_status: draft
+- id: raman_balarishta_rahu_7_sun_moon_aspect
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: rahu
+        from: lagna
+        in: [7]
+    - aspected_by:
+        target: rahu
+        by: [sun, moon]
+        min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 65 item 14}
+  text: 'Balarishta pattern: points to health risk during infancy.'
+  text_hi: 'बालारिष्ट संयोग: शैशवावस्था में स्वास्थ्य-जोखिम की ओर संकेत करता है।'
+  hi_status: draft
+- id: raman_balarishta_moon_8_mars_7_saturn_1
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [8]
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [7]
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 65 item 18}
+  text: 'Balarishta pattern: points to health risk during infancy.'
+  text_hi: 'बालारिष्ट संयोग: शैशवावस्था में स्वास्थ्य-जोखिम की ओर संकेत करता है।'
+  hi_status: draft
+- id: raman_balarishta_moon_6_8_unaspected
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [6, 8]
+    - aspected_by: {target: moon, by: seven, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 65 item 20}
+  text: 'Balarishta pattern: points to health risk during infancy.'
+  text_hi: 'बालारिष्ट संयोग: शैशवावस्था में स्वास्थ्य-जोखिम की ओर संकेत करता है।'
+  hi_status: draft
+- id: raman_balarishta_saturn_mars_1_7_8
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    all:
+    - same_sign:
+        planets: [saturn, mars]
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [1, 7, 8]
+    - aspected_by: {target: saturn, by: natural_benefics, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 66 item 26}
+  text: 'Balarishta pattern: points to health risk during infancy.'
+  text_hi: 'बालारिष्ट संयोग: शैशवावस्था में स्वास्थ्य-जोखिम की ओर संकेत करता है।'
+  hi_status: draft
+- id: raman_balarishta_moon_mrityubhaga
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  needs: [mrityubhaga]
+  condition:
+    all:
+    - mrityubhaga: {point: moon}
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1, 4, 7, 8, 10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 66 item 27}
+  text: 'Balarishta pattern with the Moon at its mrityubhaga degree in a kendra or the 8th: points to health risk during infancy.'
+  text_hi: 'केंद्र या आठवें भाव में मृत्युभाग अंश पर स्थित चन्द्र के साथ बालारिष्ट संयोग: शैशवावस्था में स्वास्थ्य-जोखिम की
+    ओर संकेत करता है।'
+  hi_status: draft
+- id: raman_balarishta_cancel_jupiter_lagna
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  needs: [strength]
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [1]
+    - strong: {point: jupiter}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 66 cancellation 1}
+  text: 'Balarishta cancellation: neutralises the infancy health-risk patterns.'
+  text_hi: 'बालारिष्ट-भंग: शैशवावस्था के स्वास्थ्य-जोखिम वाले संयोगों को निष्प्रभावी करता है।'
+  hi_status: draft
+- id: raman_balarishta_cancel_full_moon_between_benefics
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  needs: [strength]
+  condition:
+    all:
+    - moon_strong: {}
+    - count:
+        planets: natural_benefics
+        from: moon
+        in: [2]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: moon
+        in: [12]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 67 cancellation 7}
+  text: 'Balarishta cancellation: neutralises the infancy health-risk patterns.'
+  text_hi: 'बालारिष्ट-भंग: शैशवावस्था के स्वास्थ्य-जोखिम वाले संयोगों को निष्प्रभावी करता है।'
+  hi_status: draft
+- id: raman_alpayu_saturn8_mars5_ketu1
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [8]
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [5]
+    - house_of:
+        planet: ketu
+        from: lagna
+        in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 69 item 1}
+  text: Places the longevity in the alpayu (short life) bracket.
+  text_hi: आयु को अल्पायु (अल्प आयु) की श्रेणी में रखता है।
+  hi_status: draft
+- id: raman_alpayu_malefics_dusthana
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    all:
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [6]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [8]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [12]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 69 item 2}
+  text: Places the longevity in the alpayu (short life) bracket, taken as at least one malefic in each of the three houses
+    concerned.
+  text_hi: आयु को अल्पायु (अल्प आयु) की श्रेणी में रखता है, जिसे संबंधित तीनों भावों में से प्रत्येक में कम से कम एक पाप ग्रह
+    के रूप में लिया गया है।
+  hi_status: draft
+- id: raman_alpayu_saturn1_luminaries_mars7
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [1]
+    - count:
+        planets: [sun, moon, mars]
+        from: lagna
+        in: [7]
+        min: 3
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 69 item 3}
+  text: Places the longevity in the alpayu (short life) bracket.
+  text_hi: आयु को अल्पायु (अल्प आयु) की श्रेणी में रखता है।
+  hi_status: draft
+- id: raman_alpayu_lord8_lagna_ketu
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 8
+        from: lagna
+        in: [1]
+    - house_of:
+        planet: ketu
+        from: lagna
+        in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 69 item 4}
+  text: Places the longevity in the alpayu (short life) bracket.
+  text_hi: आयु को अल्पायु (अल्प आयु) की श्रेणी में रखता है।
+  hi_status: draft
+- id: raman_alpayu_dual_lagna_dual_moon
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna, moon]
+      signs: dual
+      min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 70 item 15}
+  text: Places the longevity in the alpayu (short life) bracket.
+  text_hi: आयु को अल्पायु (अल्प आयु) की श्रेणी में रखता है।
+  hi_status: draft
+- id: raman_madhyayu_lord3_or_6_kendra
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    any:
+    - lord_in: {lord_of: 3, from: lagna, in: kendra}
+    - lord_in: {lord_of: 6, from: lagna, in: kendra}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 70 item 1}
+  text: Places the longevity in the madhyayu (medium life) bracket.
+  text_hi: आयु को मध्यायु (मध्यम आयु) की श्रेणी में रखता है।
+  hi_status: draft
+- id: raman_madhyayu_benefics_2_3_11
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    count:
+      planets: [mercury, jupiter, venus]
+      from: lagna
+      in: [2, 3, 11]
+      min: 3
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 70 item 3}
+  text: Places the longevity in the madhyayu (medium life) bracket.
+  text_hi: आयु को मध्यायु (मध्यम आयु) की श्रेणी में रखता है।
+  hi_status: draft
+- id: raman_madhyayu_benefics_kendra_trikona_saturn_strong
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    all:
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [1, 4, 5, 7, 9, 10]
+        min: 1
+    - strong: {point: saturn}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 71 item 15}
+  text: Points to a span between medium and long, roughly 75 years by Raman's reckoning.
+  text_hi: मध्यम और दीर्घ के बीच की आयु की ओर संकेत करता है, रमन की गणना से लगभग 75 वर्ष।
+  hi_status: draft
+  note: to confirm
+- id: raman_purnayu_lords_aspect_own_houses
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - aspected_by:
+        target: house_1
+        by: [lord_1]
+        min: 1
+    - aspected_by:
+        target: house_8
+        by: [lord_8]
+        min: 1
+    - house_of: {planet: jupiter, from: lagna, in: kendra}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 71 item 1}
+  text: Places the longevity in the purnayu (full life) bracket.
+  text_hi: आयु को पूर्णायु (पूर्ण आयु) की श्रेणी में रखता है।
+  hi_status: draft
+- id: raman_purnayu_jupiter_kendra_from_lagna_lord
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of: {planet: jupiter, from: lord_1, in: kendra}
+    - count: {planets: natural_malefics, from: lagna, in: kendra, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 72 item 3}
+  text: Places the longevity in the purnayu (full life) bracket.
+  text_hi: आयु को पूर्णायु (पूर्ण आयु) की श्रेणी में रखता है।
+  hi_status: draft
+- id: raman_purnayu_cancer_jupiter_exalted
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna, jupiter]
+        signs: [cancer]
+        min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 72 item 4}
+  text: Places the longevity in the purnayu (full life) bracket.
+  text_hi: आयु को पूर्णायु (पूर्ण आयु) की श्रेणी में रखता है।
+  hi_status: draft
+- id: raman_purnayu_jupiter1_venus4_saturn_moon10
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [1]
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [4]
+    - count:
+        planets: [saturn, moon]
+        from: lagna
+        in: [10]
+        min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 72 item 6}
+  text: Places the longevity in the purnayu (full life) bracket.
+  text_hi: आयु को पूर्णायु (पूर्ण आयु) की श्रेणी में रखता है।
+  hi_status: draft
+- id: raman_kendra_benefic_in_maraka_house
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    any:
+    - all:
+      - owns: {planet: jupiter, houses: kendra}
+      - house_of:
+          planet: jupiter
+          from: lagna
+          in: [2, 7]
+    - all:
+      - owns: {planet: venus, houses: kendra}
+      - house_of:
+          planet: venus
+          from: lagna
+          in: [2, 7]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI pp. 75-76}
+  text: A kendra-owning Jupiter or Venus placed in a maraka house (2nd or 7th) acquires powerful death-inflicting potential.
+  text_hi: केंद्र का स्वामी गुरु या शुक्र यदि मारक भाव (दूसरे या सातवें) में स्थित हो, तो उसमें मृत्युकारक प्रबल क्षमता आ
+    जाती है।
+  hi_status: draft
+- id: raman_exchange_9_10
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    exchange:
+      a: [9]
+      b: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 76}
+  text: Parivartana between the 9th and 10th lords is a markedly beneficial combination.
+  text_hi: नौवें और दसवें भाव के स्वामियों का परिवर्तन एक अत्यंत शुभ संयोग है।
+  hi_status: draft
+- id: raman_kendra_trikona_lords_joined_unafflicted
+  topic: status
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - association:
+        a: [1, 4, 7, 10]
+        b: [1, 5, 9]
+        kinds: [conjunction]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 76}
+  text: Conjunction of kendra and trikona lords, untouched by malefic aspect, yields markedly beneficial results.
+  text_hi: केंद्र और त्रिकोण के स्वामियों की युति, जिस पर पाप ग्रहों की दृष्टि न हो, अत्यंत शुभ फल देती है।
+  hi_status: draft
+  note: to confirm
+- id: raman_courage_mars_10th
+  topic: courage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [10]
+    - dignity:
+        planet: lord_3
+        in: [own, exalted, friend]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 76}
+  text: Mars in the 10th favours boldness, provided both Mars and the 3rd lord occupy friendly signs.
+  text_hi: दसवें भाव में मंगल साहस के अनुकूल है, बशर्ते मंगल और तीसरे भाव का स्वामी दोनों मित्र राशियों में हों।
+  hi_status: draft
+  note: to confirm
+- id: raman_venus_in_jupiter_or_lord1_or_lord9_sign
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    any:
+    - sign_count:
+        planets: [venus]
+        signs: [sagittarius, pisces]
+        min: 1
+    - in_set:
+        point: {dispositor: venus}
+        set: [lord_1, lord_9]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 77}
+  text: Indicates a loyal partner and contentment in married life.
+  text_hi: निष्ठावान जीवनसाथी और वैवाहिक जीवन में संतोष का संकेत देता है।
+  hi_status: draft
+- id: raman_seventh_only_benefics
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    count:
+      planets: natural_malefics
+      from: lagna
+      in: [7]
+      max: 0
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 77}
+  text: Reflects Raman's preference that any occupants of the 7th be benefics alone.
+  text_hi: रमन की इस वरीयता को दर्शाता है कि सातवें भाव में जो भी ग्रह हों, वे केवल शुभ ग्रह हों।
+  hi_status: draft
+- id: raman_mars_8th_spouse
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 77}
+  text: Points to danger for the marriage partner, unless offset by countervailing factors elsewhere.
+  text_hi: जीवनसाथी के लिए संकट की ओर संकेत करता है, जब तक कि कुंडली में अन्यत्र विपरीत कारक इसे संतुलित न करें।
+  hi_status: draft
+- id: raman_lords_3_6_11_isolated
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - joined: {point: lord_3, with: seven, max: 0}
+    - joined: {point: lord_6, with: seven, max: 0}
+    - joined: {point: lord_11, with: seven, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 77}
+  text: Unconjoined 3rd, 6th and 11th lords are the most favourable arrangement regarding indebtedness and illness.
+  text_hi: ऋण और रोग के विषय में तीसरे, छठे और ग्यारहवें भाव के स्वामियों का किसी ग्रह से युति-रहित होना सबसे अनुकूल स्थिति
+    है।
+  hi_status: draft
+- id: raman_moon_saturn_4th_mother
+  topic: family
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [4]
+    - same_sign:
+        planets: [moon, saturn]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 78}
+  text: Indicates the mother's early death or ill health.
+  text_hi: माता की अल्पायु में मृत्यु या अस्वस्थता का संकेत देता है।
+  hi_status: draft
+- id: raman_jupiter_saturn_5th_children
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [5]
+    - same_sign:
+        planets: [jupiter, saturn]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 78}
+  text: Indicates early bereavement involving progeny.
+  text_hi: संतान से जुड़े शीघ्र शोक (संतान-हानि) का संकेत देता है।
+  hi_status: draft
+- id: raman_sun_saturn_9th_father
+  topic: family
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [9]
+    - same_sign:
+        planets: [sun, saturn]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 78}
+  text: Indicates the father's early death or ill health.
+  text_hi: पिता की अल्पायु में मृत्यु या अस्वस्थता का संकेत देता है।
+  hi_status: draft
+- id: raman_moon_saturn_unaspected_mother
+  topic: family
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - same_sign:
+        planets: [moon, saturn]
+    - aspected_by: {target: moon, by: natural_benefics, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 78}
+  text: Points to danger to the mother within the native's first year.
+  text_hi: जातक के पहले वर्ष के भीतर माता के लिए संकट की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_mercury_mars_5th_children
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    count:
+      planets: [mercury, mars]
+      from: lagna
+      in: [5]
+      min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 78}
+  text: Points to threats to the health and longevity of offspring.
+  text_hi: संतान के स्वास्थ्य और आयु के लिए खतरे की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_jupiter_lagna_family
+  topic: family
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 78}
+  text: Indicates obedient offspring and parents who live long.
+  text_hi: आज्ञाकारी संतान और दीर्घायु माता-पिता का संकेत देता है।
+  hi_status: draft
+- id: raman_long_life_lords_1_8_saturn
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  needs: [strength]
+  condition:
+    all:
+    - strong: {point: lord_1}
+    - strong: {point: lord_8}
+    - strong: {point: saturn}
+    - aspected_by:
+        target: lord_1
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVI p. 78}
+  text: Indicates longevity when lagna lord, 8th lord and Saturn are well placed with Jupiter's aspect.
+  text_hi: जब लग्न का स्वामी, आठवें भाव का स्वामी और शनि सुस्थित हों और उन पर गुरु की दृष्टि हो, तब दीर्घ आयु का संकेत देता
+    है।
+  hi_status: draft
+  note: to confirm
+- id: raman_aries_jupiter_saturn_no_good
+  topic: status
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [aries]
+        min: 1
+    - same_sign:
+        planets: [jupiter, saturn]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 79}
+  text: For an Aries ascendant, a Jupiter-Saturn conjunction yields nothing favourable.
+  text_hi: मेष लग्न के लिए गुरु-शनि की युति कोई शुभ फल नहीं देती।
+  hi_status: draft
+- id: raman_gemini_jupiter_saturn_no_good
+  topic: status
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [gemini]
+        min: 1
+    - same_sign:
+        planets: [jupiter, saturn]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 79}
+  text: For a Gemini ascendant, a Jupiter-Saturn conjunction yields nothing favourable.
+  text_hi: मिथुन लग्न के लिए गुरु-शनि की युति कोई शुभ फल नहीं देती।
+  hi_status: draft
+- id: raman_cancer_mars_moon_or_jupiter_good_house
+  topic: status
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [cancer]
+        min: 1
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [1, 5, 9, 10]
+    - any:
+      - same_sign:
+          planets: [mars, moon]
+      - same_sign:
+          planets: [mars, jupiter]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 80}
+  text: For a Cancer ascendant, Mars placed in a trikona or the 10th alongside the Moon or Jupiter confers renown.
+  text_hi: कर्क लग्न के लिए त्रिकोण या दसवें भाव में चन्द्र या गुरु के साथ स्थित मंगल ख्याति प्रदान करता है।
+  hi_status: draft
+- id: raman_leo_venus_jupiter_no_rajayoga
+  topic: status
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [leo]
+        min: 1
+    - same_sign:
+        planets: [venus, jupiter]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 80}
+  text: For a Leo ascendant, a Venus-Jupiter conjunction fails to constitute a Raja yoga.
+  text_hi: सिंह लग्न के लिए शुक्र-गुरु की युति राजयोग नहीं बनाती।
+  hi_status: draft
+- id: raman_sagittarius_mars_jupiter_good
+  topic: status
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [sagittarius]
+        min: 1
+    - same_sign:
+        planets: [mars, jupiter]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 81}
+  text: For a Sagittarius ascendant, a Mars-Jupiter conjunction is highly auspicious.
+  text_hi: धनु लग्न के लिए मंगल-गुरु की युति अत्यंत शुभ है।
+  hi_status: draft
+- id: raman_h1_lord_strong
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: lord_1
+        in: [exalted, own]
+    - house_of: {planet: lord_1, from: lagna, in: kendra}
+    - aspected_by: {target: lord_1, by: natural_benefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 91}
+  text: Points to sound health, pleasing looks and overall contentment.
+  text_hi: अच्छे स्वास्थ्य, आकर्षक रूप और समग्र संतोष की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h1_lord_8_with_malefic
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 1
+        from: lagna
+        in: [8]
+    - joined: {point: lord_1, with: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 91}
+  text: Indicates impaired health.
+  text_hi: दुर्बल स्वास्थ्य का संकेत देता है।
+  hi_status: draft
+- id: raman_h1_lord_with_dusthana_lords
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    any:
+    - same_sign:
+        planets: [lord_1, lord_6]
+    - same_sign:
+        planets: [lord_1, lord_8]
+    - same_sign:
+        planets: [lord_1, lord_12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 91}
+  text: Tends toward repeated physical ailments.
+  text_hi: बार-बार शारीरिक रोगों की प्रवृत्ति।
+  hi_status: draft
+- id: raman_h1_lord_dusthana
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    lord_in: {lord_of: 1, from: lagna, in: dusthana}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 91}
+  text: Indicates a fragile physical constitution.
+  text_hi: नाज़ुक शारीरिक गठन का संकेत देता है।
+  hi_status: draft
+- id: raman_h1_lord_malefic_rahu_saturn_lagna
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - joined: {point: lord_1, with: natural_malefics, min: 1}
+    - count:
+        planets: [rahu, saturn]
+        from: lagna
+        in: [1]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 91}
+  text: Points to vulnerability to fraud or theft.
+  text_hi: धोखाधड़ी या चोरी का शिकार होने की संभावना की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h1_rahu_mars_saturn_lagna
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    count:
+      planets: [rahu, mars, saturn]
+      from: lagna
+      in: [1]
+      min: 3
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 91}
+  text: Indicates disorders of the urinary or reproductive organs.
+  text_hi: मूत्र या प्रजनन अंगों के विकारों का संकेत देता है।
+  hi_status: draft
+- id: raman_h1_mars_sun_saturn_lagna
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    count:
+      planets: [mars, sun, saturn]
+      from: lagna
+      in: [1]
+      min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 91}
+  text: Indicates a thin, lean physique.
+  text_hi: पतले, दुबले शरीर का संकेत देता है।
+  hi_status: draft
+- id: raman_h1_watery_lagna
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [cancer, scorpio, pisces]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 91}
+  text: Tends toward a stout or corpulent frame.
+  text_hi: भारी या स्थूल शरीर की प्रवृत्ति।
+  hi_status: draft
+- id: raman_h1_sun_lagna_mars_aspect
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [1]
+    - aspected_by:
+        target: sun
+        by: [mars]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 91}
+  text: Points to ailments of the lungs or chest.
+  text_hi: फेफड़ों या छाती के रोगों की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h1_many_malefics_lagna
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    count:
+      planets: natural_malefics
+      from: lagna
+      in: [1]
+      min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 91}
+  text: Indicates struggle and an unsteady course of life.
+  text_hi: संघर्ष और अस्थिर जीवन-क्रम का संकेत देता है।
+  hi_status: draft
+- id: raman_h1_venus_first_half_lagna
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [1]
+    - degree_in_sign: {point: venus, max: 15}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 92}
+  text: Points to contentment in the earlier part of life.
+  text_hi: जीवन के पूर्वार्ध में संतोष की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h1_venus_second_half_malefics_4_5
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [1]
+    - degree_in_sign: {point: venus, min: 15}
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [4, 5]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 92}
+  text: Points to troubles in the later part of life.
+  text_hi: जीवन के उत्तरार्ध में कठिनाइयों की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h2_lord_exalted_jupiter_aspect
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - dignity:
+        planet: lord_2
+        in: [exalted]
+    - aspected_by:
+        target: lord_2
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 92}
+  text: Indicates substantial riches.
+  text_hi: प्रचुर धन-संपत्ति का संकेत देता है।
+  hi_status: draft
+- id: raman_h2_jupiter_with_lord2_or_mercury_aspect
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - joined:
+        point: lord_2
+        with: [jupiter]
+        min: 1
+    - aspected_by:
+        target: lord_2
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 92}
+  text: Indicates fluent speech together with affluence.
+  text_hi: समृद्धि के साथ धाराप्रवाह वाणी का संकेत देता है।
+  hi_status: draft
+- id: raman_h2_lord_weak
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: true
+  partial: true
+  condition:
+    any:
+    - weak: {point: lord_2}
+    - dignity:
+        planet: lord_2
+        in: [debilitated]
+    - aspected_by: {target: lord_2, by: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 92}
+  text: Points to monetary difficulty.
+  text_hi: आर्थिक कठिनाई की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: raman_h2_lord_kendra_malefic_aspect
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in: {lord_of: 2, from: lagna, in: kendra}
+    - aspected_by: {target: lord_2, by: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 92}
+  text: Tends toward plain or unappealing looks.
+  text_hi: साधारण या कम आकर्षक रूप की प्रवृत्ति।
+  hi_status: draft
+- id: raman_h2_malefic_with_lord2
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    any:
+    - joined: {point: lord_2, with: natural_malefics, min: 1}
+    - aspected_by: {target: lord_2, by: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 92}
+  text: Indicates an impediment in speech.
+  text_hi: वाणी में बाधा (वाक्-दोष) का संकेत देता है।
+  hi_status: draft
+- id: raman_h2_mercury_kendra_lord2_strong
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  needs: [strength]
+  condition:
+    all:
+    - house_of: {planet: mercury, from: lagna, in: kendra}
+    - strong: {point: lord_2}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 92}
+  text: Indicates a talent for esoteric studies, astrology above all.
+  text_hi: गूढ़ विद्याओं, विशेषकर ज्योतिष, में प्रतिभा का संकेत देता है।
+  hi_status: draft
+- id: raman_h2_lord2_sun_12_weak_lagna
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  needs: [strength]
+  condition:
+    all:
+    - weak: {point: lord_1}
+    - joined: {point: lord_1, with: natural_malefics, min: 1}
+    - lord_in:
+        lord_of: 2
+        from: lagna
+        in: [12]
+    - joined:
+        point: lord_2
+        with: [sun]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 92}
+  text: Points to danger of confiscation of assets or punishment by government.
+  text_hi: संपत्ति की ज़ब्ती या सरकार द्वारा दंड के खतरे की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h2_fines
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 12
+        from: lagna
+        in: [2]
+    - lord_in:
+        lord_of: 11
+        from: lagna
+        in: [12]
+    - lord_in: {lord_of: 2, from: lagna, in: dusthana}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 93}
+  text: Indicates exposure to penalties levied by authorities.
+  text_hi: अधिकारियों द्वारा लगाए गए अर्थदंड का भागी होने का संकेत देता है।
+  hi_status: draft
+- id: raman_h2_lord_debilitated_mars
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: mars
+        in: [debilitated]
+    - any:
+      - joined:
+          point: lord_2
+          with: [mars]
+          min: 1
+      - aspected_by:
+          target: lord_2
+          by: [mars]
+          min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 93}
+  text: Points to wealth lost to thieves or to government action.
+  text_hi: चोरों या सरकारी कार्रवाई के कारण धन-हानि की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h2_malefics_in_2nd
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    count:
+      planets: natural_malefics
+      from: lagna
+      in: [2]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 93}
+  text: Tends toward ostentation, active during the dasas of the malefics concerned.
+  text_hi: आडंबर की प्रवृत्ति, जो संबंधित पाप ग्रहों की दशाओं में सक्रिय होती है।
+  hi_status: draft
+- id: raman_h2_lord10_in_7_benefic_aspect
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 10
+        from: lagna
+        in: [7]
+    - aspected_by:
+        target: house_7
+        by: [jupiter, venus]
+        min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 93}
+  text: Indicates sizeable income during the dasas of the participating planets.
+  text_hi: संबंधित ग्रहों की दशाओं में पर्याप्त आय का संकेत देता है।
+  hi_status: draft
+- id: raman_h2_hidden_treasure
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 1
+        from: lagna
+        in: [2]
+    - lord_in:
+        lord_of: 2
+        from: lagna
+        in: [11]
+    - lord_in:
+        lord_of: 11
+        from: lagna
+        in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 93}
+  text: Points to sudden gains or chance discoveries of wealth.
+  text_hi: अचानक लाभ या संयोगवश धन-प्राप्ति की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h2_lord_debilitated_malefics
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - dignity:
+        planet: lord_2
+        in: [debilitated]
+    - joined: {point: lord_2, with: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 93}
+  text: Indicates serious indebtedness.
+  text_hi: गंभीर ऋणग्रस्तता का संकेत देता है।
+  hi_status: draft
+- id: raman_h3_malefic_or_hemmed
+  topic: siblings
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    any:
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [3]
+        min: 1
+    - all:
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [2]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [4]
+          min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 93}
+  text: Indicates few siblings, or none, surviving.
+  text_hi: कम या कोई भी भाई-बहन जीवित न रहने का संकेत देता है।
+  hi_status: draft
+- id: raman_h3_lord_or_mars_dusthana
+  topic: siblings
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - any:
+      - lord_in: {lord_of: 3, from: lagna, in: dusthana}
+      - house_of: {planet: mars, from: lagna, in: dusthana}
+    - aspected_by: {target: lord_3, by: natural_benefics, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 93}
+  text: Indicates brothers and sisters who seldom flourish.
+  text_hi: ऐसे भाई-बहनों का संकेत देता है जो कम ही फलते-फूलते हैं।
+  hi_status: draft
+- id: raman_h3_lord_good_navamsa_mars_strong
+  topic: siblings
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  needs: [strength]
+  condition:
+    all:
+    - navamsa_dignity:
+        planet: lord_3
+        in: [exalted, own, friend]
+    - strong: {point: mars}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 93}
+  text: Indicates bravery and prosperous brothers and sisters.
+  text_hi: वीरता और समृद्ध भाई-बहनों का संकेत देता है।
+  hi_status: draft
+- id: raman_h3_lord_12_malefic_aspect
+  topic: courage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 3
+        from: lagna
+        in: [12]
+    - aspected_by: {target: lord_3, by: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 93}
+  text: Tends toward timidity and submissiveness to others.
+  text_hi: भीरुता और दूसरों के अधीन रहने की प्रवृत्ति।
+  hi_status: draft
+- id: raman_h3_lord_with_sun
+  topic: courage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    joined:
+      point: lord_3
+      with: [sun]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 93}
+  text: Indicates valour combined with obstinacy and a hot temper.
+  text_hi: हठ और उग्र स्वभाव के साथ पराक्रम का संकेत देता है।
+  hi_status: draft
+- id: raman_h4_lord_kendra_trikona
+  topic: property
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - lord_in:
+        lord_of: 4
+        from: lagna
+        in: [1, 4, 5, 7, 9, 10]
+    - same_sign:
+        planets: [lord_4, lord_1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 94}
+  text: Indicates possession of multiple residences.
+  text_hi: अनेक आवासों के स्वामित्व का संकेत देता है।
+  hi_status: draft
+- id: raman_h4_lord_jupiter_mercury_kendra
+  topic: status
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - joined:
+        point: lord_4
+        with: [jupiter, mercury]
+        min: 2
+    - lord_in: {lord_of: 4, from: lagna, in: kendra}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 94}
+  text: Points to a dignified demeanour, esteem and conveyances.
+  text_hi: गरिमापूर्ण आचरण, सम्मान और वाहनों की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h4_mercury_3rd_lord4_strong
+  topic: property
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  needs: [strength]
+  condition:
+    all:
+    - house_of:
+        planet: mercury
+        from: lagna
+        in: [3]
+    - strong: {point: lord_4}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 94}
+  text: Indicates a beautiful residence.
+  text_hi: सुंदर आवास का संकेत देता है।
+  hi_status: draft
+- id: raman_h4_lord_12th
+  topic: property
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    lord_in:
+      lord_of: 4
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 94}
+  text: Points to danger of forfeiting inherited property.
+  text_hi: पैतृक संपत्ति गँवाने के खतरे की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h4_saturn_exalted_moon_jupiter_aspect
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [4]
+    - dignity:
+        planet: moon
+        in: [exalted]
+    - aspected_by:
+        target: house_4
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 94}
+  text: Indicates learning and writing begun young, alongside the mother's early death.
+  text_hi: कम आयु में आरंभ हुई विद्या और लेखन का, साथ ही माता की अल्पायु में मृत्यु का संकेत देता है।
+  hi_status: draft
+- id: raman_h4_lords_1_4_in_11_lord2_sun_12
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 1
+        from: lagna
+        in: [11]
+    - lord_in:
+        lord_of: 4
+        from: lagna
+        in: [11]
+    - lord_in:
+        lord_of: 2
+        from: lagna
+        in: [12]
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 94}
+  text: Indicates modest formal education yet sound landholdings.
+  text_hi: साधारण औपचारिक शिक्षा, किंतु ठोस भू-संपत्ति का संकेत देता है।
+  hi_status: draft
+- id: raman_h4_jupiter_exalted_lord4_own
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [4]
+    - dignity:
+        planet: jupiter
+        in: [exalted]
+    - dignity:
+        planet: lord_4
+        in: [own]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 94}
+  text: Points to advanced legal studies.
+  text_hi: विधि (कानून) के उच्च अध्ययन की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h4_sagittarius_jupiter_saturn
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [sagittarius]
+        min: 1
+    - same_sign:
+        planets: [jupiter, saturn]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: Points to advanced studies.
+  text_hi: उच्च अध्ययन की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h4_venus_or_moon_unaspected
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: [venus, moon]
+        from: lagna
+        in: [4]
+        min: 1
+    - aspected_by: {target: house_4, by: natural_malefics, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: Tends toward a robust appetite.
+  text_hi: अच्छी भूख की प्रवृत्ति।
+  hi_status: draft
+- id: raman_h4_lord_debilitated_malefics
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - dignity:
+        planet: lord_4
+        in: [debilitated]
+    - joined: {point: lord_4, with: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: Tends toward lax morals and poor self-restraint.
+  text_hi: शिथिल नैतिकता और आत्म-संयम की कमी की प्रवृत्ति।
+  hi_status: draft
+- id: raman_h4_lord_afflicted
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  needs: [strength]
+  condition:
+    all:
+    - weak: {point: lord_4}
+    - aspected_by: {target: lord_4, by: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: Points to a dubious personal life.
+  text_hi: संदिग्ध निजी जीवन की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h4_moon_lagna_nodes
+  topic: family
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1]
+    - joined:
+        point: moon
+        with: [rahu, ketu]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: Raman takes this as casting doubt on the mother's conduct.
+  text_hi: रमन इसे माता के आचरण पर संदेह के रूप में लेते हैं।
+  hi_status: draft
+- id: raman_h4_saturn_with_lord4_or_moon
+  topic: family
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    any:
+    - joined:
+        point: lord_4
+        with: [saturn]
+        min: 1
+    - same_sign:
+        planets: [moon, saturn]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: Indicates the mother's early death.
+  text_hi: माता की अल्पायु में मृत्यु का संकेत देता है।
+  hi_status: draft
+- id: raman_h4_saturn_nodes_4th
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    count:
+      planets: [saturn, rahu, ketu]
+      from: lagna
+      in: [4]
+      min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: Tends toward deceitful conduct in dealings.
+  text_hi: व्यवहार में कपटपूर्ण आचरण की प्रवृत्ति।
+  hi_status: draft
+- id: raman_h5_lord_3_6_12_malefic_aspect
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 5
+        from: lagna
+        in: [3, 6, 12]
+    - aspected_by: {target: lord_5, by: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: Indicates early bereavement of offspring.
+  text_hi: संतान के शीघ्र वियोग (मृत्यु) का संकेत देता है।
+  hi_status: draft
+- id: raman_h5_sun_5th_afflicted
+  topic: family
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  needs: [strength]
+  condition:
+    all:
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [5]
+    - weak: {point: sun}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: Points to danger for the father.
+  text_hi: पिता के लिए संकट की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h5_lord_with_benefics
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    joined: {point: lord_5, with: natural_benefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: Indicates numerous offspring.
+  text_hi: अनेक संतानों का संकेत देता है।
+  hi_status: draft
+- id: raman_h5_jupiter_lord5_aspected_by_lord1
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - owns:
+        planet: jupiter
+        houses: [5]
+    - strong: {point: jupiter}
+    - aspected_by:
+        target: jupiter
+        by: [lord_1]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: Indicates progeny with certainty.
+  text_hi: निश्चित रूप से संतान का संकेत देता है।
+  hi_status: draft
+  note: to confirm
+- id: raman_h5_hemmed_jupiter_malefic
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [4]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [6]
+        min: 1
+    - joined: {point: jupiter, with: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: Indicates bereavement of offspring.
+  text_hi: संतान के वियोग (मृत्यु) का संकेत देता है।
+  hi_status: draft
+- id: raman_h5_all_malefics_4th
+  topic: family
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    count:
+      planets: [sun, mars, saturn, rahu, ketu]
+      from: lagna
+      in: [4]
+      min: 5
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: Indicates the lineage dying out.
+  text_hi: वंश समाप्त होने का संकेत देता है।
+  hi_status: draft
+- id: raman_h5_between_benefics
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [4]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [6]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
+  text: Indicates a keen, incisive mind.
+  text_hi: तीक्ष्ण, पैनी बुद्धि का संकेत देता है।
+  hi_status: draft
+- id: raman_h5_saturn_5th_or_aspects_lord1_jupiter
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    any:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [5]
+    - aspected_by:
+        target: lord_1
+        by: [saturn]
+        min: 1
+    - aspected_by:
+        target: jupiter
+        by: [saturn]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
+  text: Points to danger of mental derangement.
+  text_hi: मानसिक विक्षिप्तता के खतरे की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h5_adoption
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [house_5]
+        signs: [gemini, virgo, capricorn, aquarius]
+        min: 1
+    - joined:
+        point: lord_5
+        with: [saturn]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
+  text: Indicates a son by adoption.
+  text_hi: गोद लिए गए पुत्र का संकेत देता है।
+  hi_status: draft
+- id: raman_h5_first_child_male
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lord_5]
+        signs: [aries, gemini, leo, libra, sagittarius, aquarius]
+        min: 1
+    - navamsa_in:
+        point: lord_5
+        signs: [aries, gemini, leo, libra, sagittarius, aquarius]
+    - in_set:
+        point: lord_5
+        set: [sun, mars, jupiter]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
+  text: Indicates a male firstborn.
+  text_hi: पहली संतान पुत्र होने का संकेत देता है।
+  hi_status: draft
+- id: raman_h5_first_child_female
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lord_5]
+        signs: [taurus, cancer, virgo, scorpio, capricorn, pisces]
+        min: 1
+    - navamsa_in:
+        point: lord_5
+        signs: [taurus, cancer, virgo, scorpio, capricorn, pisces]
+    - joined:
+        point: lord_5
+        with: [moon, venus, rahu]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
+  text: Indicates a female firstborn.
+  text_hi: पहली संतान पुत्री होने का संकेत देता है।
+  hi_status: draft
+- id: raman_h6_two_malefics
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    count:
+      planets: natural_malefics
+      from: lagna
+      in: [6]
+      min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
+  text: Indicates complex diseases, aggravated if a malefic also aspects.
+  text_hi: जटिल रोगों का संकेत देता है, जो किसी पाप ग्रह की दृष्टि भी होने पर बढ़ जाते हैं।
+  hi_status: draft
+- id: raman_h6_lord_1_or_8_afflicted
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 6
+        from: lagna
+        in: [1, 8]
+    - joined: {point: lord_6, with: natural_malefics, min: 1}
+    - aspected_by: {target: lord_6, by: natural_benefics, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
+  text: Points to ulcers or sores on the skin.
+  text_hi: त्वचा पर व्रण या घावों की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h6_lords_1_6_with_moon
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - same_sign:
+        planets: [lord_1, lord_6, moon]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
+  text: Points to danger of mishaps in or near water.
+  text_hi: जल में या जल के निकट दुर्घटना के खतरे की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h6_lords_1_6_with_mars
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - same_sign:
+        planets: [lord_1, lord_6, mars]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
+  text: Points to danger of wounds from quarrels or combat.
+  text_hi: झगड़ों या युद्ध से घाव लगने के खतरे की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h6_lords_1_6_saturn_kendra_trikona
+  topic: legal
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - same_sign:
+        planets: [lord_1, lord_6, saturn]
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [1, 4, 5, 7, 9, 10]
+    - not:
+        owns:
+          planet: saturn
+          houses: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
+  text: Points to danger of detention or imprisonment, though not where Saturn is lagna lord.
+  text_hi: हिरासत या कारावास के खतरे की ओर संकेत करता है, किंतु तब नहीं जब शनि लग्न का स्वामी हो।
+  hi_status: draft
+- id: raman_h6_moon_dusthana_saturn_rahu
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of: {planet: moon, from: lagna, in: dusthana}
+    - aspected_by:
+        target: moon
+        by: [lord_1]
+        min: 1
+    - joined:
+        point: moon
+        with: [saturn, rahu]
+        min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 97}
+  text: Indicates proneness to accidents.
+  text_hi: दुर्घटनाओं की संभावना का संकेत देता है।
+  hi_status: draft
+- id: raman_h6_lord1_in_6_aspected_by_lord6
+  topic: relations
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 1
+        from: lagna
+        in: [6]
+    - aspected_by:
+        target: lord_1
+        by: [lord_6]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 97}
+  text: Points to harm from plots by near kin.
+  text_hi: निकट संबंधियों के षड्यंत्रों से हानि की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h6_mercury_debilitated_saturn_mars
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: mercury
+        from: lagna
+        in: [6]
+    - dignity:
+        planet: mercury
+        in: [debilitated]
+    - joined:
+        point: mercury
+        with: [saturn, mars]
+        min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 97}
+  text: Indicates prolonged disability or chronic infirmity.
+  text_hi: दीर्घकालिक अपंगता या स्थायी दुर्बलता का संकेत देता है।
+  hi_status: draft
+- id: raman_h7_lord_with_nodes_mars_saturn_aspect
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  needs: [strength]
+  condition:
+    all:
+    - joined:
+        point: lord_7
+        with: [rahu, ketu]
+        min: 1
+    - aspected_by:
+        target: lord_7
+        by: [mars, saturn]
+        min: 1
+    - weak: {point: venus}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 98}
+  text: Indicates sexual laxity in early years.
+  text_hi: प्रारंभिक वर्षों में यौन शिथिलता का संकेत देता है।
+  hi_status: draft
+- id: raman_h7_malefics_1_and_6
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [1]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [6]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 98}
+  text: Points to secret liaisons.
+  text_hi: गुप्त संबंधों की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h7_weak_moon_malefic_7th
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  needs: [strength]
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [7]
+    - not:
+        moon_strong: {}
+    - joined: {point: moon, with: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 98}
+  text: Indicates lax morals.
+  text_hi: शिथिल नैतिकता का संकेत देता है।
+  hi_status: draft
+  note: to confirm
+- id: raman_h7_venus_7th
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 98}
+  text: Indicates intense sensual desires.
+  text_hi: तीव्र कामनाओं (इंद्रिय-सुख की इच्छा) का संकेत देता है।
+  hi_status: draft
+- id: raman_h7_jupiter_7_or_10_unafflicted
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [7, 10]
+    - aspected_by: {target: jupiter, by: natural_malefics, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 98}
+  text: Indicates integrity and fidelity toward partners.
+  text_hi: जीवनसाथी के प्रति सत्यनिष्ठा और निष्ठा का संकेत देता है।
+  hi_status: draft
+- id: raman_h7_lords_2_7_own
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - dignity:
+        planet: lord_2
+        in: [own]
+    - dignity:
+        planet: lord_7
+        in: [own]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 98}
+  text: Indicates only one marriage.
+  text_hi: केवल एक विवाह का संकेत देता है।
+  hi_status: draft
+- id: raman_h7_lord_exalted_lagna
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 7
+        from: lagna
+        in: [1]
+    - dignity:
+        planet: lord_7
+        in: [exalted]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 98}
+  text: Indicates only one marriage.
+  text_hi: केवल एक विवाह का संकेत देता है।
+  hi_status: draft
+- id: raman_h7_lord_debilitated
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    dignity:
+      planet: lord_7
+      in: [debilitated]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 98}
+  text: Points to the possibility of a second marriage.
+  text_hi: दूसरे विवाह की संभावना की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h7_venus_lord_7_12_in_9_saturn_aspect
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - owns:
+        planet: venus
+        houses: [7, 12]
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [9]
+    - aspected_by:
+        target: venus
+        by: [saturn]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 98}
+  text: Indicates plural marriages.
+  text_hi: एक से अधिक विवाहों का संकेत देता है।
+  hi_status: draft
+- id: raman_h7_lord_6_rahu_aspect
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 7
+        from: lagna
+        in: [6]
+    - aspected_by:
+        target: lord_7
+        by: [rahu]
+        min: 1
+    - joined: {point: lord_7, with: natural_benefics, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 98}
+  text: Indicates a second marriage.
+  text_hi: दूसरे विवाह का संकेत देता है।
+  hi_status: draft
+- id: raman_h7_exchange_7_10
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - exchange:
+        a: [7]
+        b: [10]
+    - navamsa_dignity:
+        planet: lord_2
+        in: [exalted, own, friend]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
+  text: Indicates complete marital contentment when the 2nd lord also occupies a favourable navamsa.
+  text_hi: जब दूसरे भाव का स्वामी भी अनुकूल नवांश में हो, तब पूर्ण वैवाहिक संतोष का संकेत देता है।
+  hi_status: draft
+- id: raman_h7_three_kendras_malefics
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    n_of:
+      min: 3
+      conditions:
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [1]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [4]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [7]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [10]
+          min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
+  text: Indicates scant contentment in married life.
+  text_hi: वैवाहिक जीवन में अल्प संतोष का संकेत देता है।
+  hi_status: draft
+- id: raman_h8_lord_12_malefic
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 8
+        from: lagna
+        in: [12]
+    - joined: {point: lord_8, with: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
+  text: Classical indicator of a short life span.
+  text_hi: अल्प आयु का शास्त्रीय संकेत।
+  hi_status: draft
+- id: raman_h8_lords_1_8_in_6
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 1
+        from: lagna
+        in: [6]
+    - lord_in:
+        lord_of: 8
+        from: lagna
+        in: [6]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
+  text: Classical indicator of a short life span.
+  text_hi: अल्प आयु का शास्त्रीय संकेत।
+  hi_status: draft
+- id: raman_h8_lords_1_8_together_good_house
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    all:
+    - same_sign:
+        planets: [lord_1, lord_8]
+    - lord_in:
+        lord_of: 1
+        from: lagna
+        in: [1, 2, 4, 5, 7, 9, 10, 11]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
+  text: Classical indicator of a long life span.
+  text_hi: दीर्घ आयु का शास्त्रीय संकेत।
+  hi_status: draft
+- id: raman_h8_all_malefics_8th
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    count:
+      planets: [sun, mars, saturn]
+      from: lagna
+      in: [8]
+      min: 3
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
+  text: Classical indicator of a short life span.
+  text_hi: अल्प आयु का शास्त्रीय संकेत।
+  hi_status: draft
+- id: raman_h8_benefics_kendras_lord1_benefic_jupiter
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - count: {planets: natural_benefics, from: lagna, in: kendra, min: 1}
+    - joined: {point: lord_1, with: natural_benefics, min: 1}
+    - aspected_by:
+        target: lord_1
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
+  text: Classical indicator of a long life span.
+  text_hi: दीर्घ आयु का शास्त्रीय संकेत।
+  hi_status: draft
+- id: raman_h8_lords_1_8_10_saturn_kendra
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - same_sign:
+        planets: [lord_1, lord_8, lord_10, saturn]
+    - house_of: {planet: saturn, from: lagna, in: kendra}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
+  text: Classical indicator of a long life span.
+  text_hi: दीर्घ आयु का शास्त्रीय संकेत।
+  hi_status: draft
+- id: raman_h8_benefics_aspect_8th
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    aspected_by:
+      target: house_8
+      by: [mercury, venus, jupiter]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 100}
+  text: Indicates a substantial estate passed on to heirs.
+  text_hi: उत्तराधिकारियों को मिलने वाली बड़ी संपदा का संकेत देता है।
+  hi_status: draft
+- id: raman_h8_saturn_8_mars_aspect
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [8]
+    - aspected_by:
+        target: house_8
+        by: [mars]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 100}
+  text: Indicates severe, persistent indebtedness.
+  text_hi: गंभीर और स्थायी ऋणग्रस्तता का संकेत देता है।
+  hi_status: draft
+- id: raman_h8_movable_8th_and_lord
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [house_8, lord_8]
+      signs: movable
+      min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 100}
+  text: Points to death in a foreign land.
+  text_hi: विदेश में मृत्यु की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h8_fixed_8th_lord_saturn
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [house_8, lord_8, saturn]
+      signs: fixed
+      min: 3
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 100}
+  text: Points to death in one's own residence.
+  text_hi: अपने ही निवास में मृत्यु की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h8_dual_8th_and_lord
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [house_8, lord_8]
+      signs: dual
+      min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 100}
+  text: Points to death during a journey.
+  text_hi: यात्रा के दौरान मृत्यु की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h9_benefics_lord_unafflicted
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [9]
+        min: 1
+    - joined: {point: lord_9, with: natural_malefics, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 101}
+  text: Indicates marital fidelity.
+  text_hi: वैवाहिक निष्ठा का संकेत देता है।
+  hi_status: draft
+- id: raman_h9_lord_8_or_movable
+  topic: family
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - lord_in:
+        lord_of: 9
+        from: lagna
+        in: [8]
+    - sign_count:
+        planets: [lord_9]
+        signs: movable
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 101}
+  text: Points to the father being away when the native is born.
+  text_hi: जातक के जन्म के समय पिता के बाहर होने की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h9_lord_jupiter_navamsa
+  topic: dharma
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    navamsa_in:
+      point: lord_9
+      signs: [sagittarius, pisces]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 102}
+  text: Indicates virtue and generosity.
+  text_hi: सदाचार और उदारता का संकेत देता है।
+  hi_status: draft
+- id: raman_h9_venus_ketu_sun
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    count:
+      planets: [venus, ketu, sun]
+      from: lagna
+      in: [9]
+      min: 3
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 102}
+  text: Indicates wide-ranging knowledge.
+  text_hi: व्यापक ज्ञान का संकेत देता है।
+  hi_status: draft
+- id: raman_h9_ketu_9th
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 102}
+  text: Points to an inclination toward hypnotism and allied practices.
+  text_hi: सम्मोहन और उससे जुड़ी विद्याओं की ओर झुकाव का संकेत करता है।
+  hi_status: draft
+- id: raman_h9_lord_4_saturn_aspect
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 9
+        from: lagna
+        in: [4]
+    - aspected_by:
+        target: lord_9
+        by: [saturn]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 102}
+  text: Indicates generosity alongside irritability and inflexibility.
+  text_hi: चिड़चिड़ेपन और हठधर्मिता के साथ उदारता का संकेत देता है।
+  hi_status: draft
+- id: raman_h9_lords_1_9_strong_sun_benefic_aspect
+  topic: family
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - strong: {point: lord_1}
+    - strong: {point: lord_9}
+    - aspected_by: {target: sun, by: natural_benefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 102}
+  text: Indicates devotion and duty toward the father.
+  text_hi: पिता के प्रति भक्ति और कर्तव्यनिष्ठा का संकेत देता है।
+  hi_status: draft
+  note: to confirm
+- id: raman_h9_lord_kendra_trikona_jupiter
+  topic: dharma
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 9
+        from: lagna
+        in: [1, 4, 5, 7, 9, 10]
+    - any:
+      - aspected_by:
+          target: lord_9
+          by: [jupiter]
+          min: 1
+      - house_of: {planet: jupiter, from: lagna, in: kendra}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 102}
+  text: Indicates erudition in metaphysical subjects.
+  text_hi: आध्यात्मिक-दार्शनिक (तत्त्वमीमांसा) विषयों में विद्वत्ता का संकेत देता है।
+  hi_status: draft
+- id: raman_h9_rahu_saturn_9th
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    count:
+      planets: [rahu, saturn]
+      from: lagna
+      in: [9]
+      min: 2
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 102}
+  text: Tends toward callousness and lack of compassion.
+  text_hi: निष्ठुरता और करुणा के अभाव की प्रवृत्ति।
+  hi_status: draft
+- id: raman_h9_mars_ketu9_jupiter2_mercury5_sun6_venus7
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: [mars, ketu]
+        from: lagna
+        in: [9]
+        min: 2
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [2]
+    - house_of:
+        planet: mercury
+        from: lagna
+        in: [5]
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [6]
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [7]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 102}
+  text: Indicates vast riches.
+  text_hi: अपार धन-संपत्ति का संकेत देता है।
+  hi_status: draft
+- id: raman_h9_lord1_in_9_with_lord5
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 1
+        from: lagna
+        in: [9]
+    - same_sign:
+        planets: [lord_1, lord_5]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 102}
+  text: Indicates gains of wealth via offspring.
+  text_hi: संतान के माध्यम से धन-लाभ का संकेत देता है।
+  hi_status: draft
+- id: raman_h9_mercury_lord9_jupiter_exalted
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - any:
+      - owns:
+          planet: mercury
+          houses: [9]
+      - aspected_by:
+          target: lord_9
+          by: [mercury]
+          min: 1
+    - dignity:
+        planet: jupiter
+        in: [exalted]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 102}
+  text: Indicates erudition in mystical philosophy.
+  text_hi: रहस्यवादी दर्शन में विद्वत्ता का संकेत देता है।
+  hi_status: draft
+- id: raman_h9_lords_1_9_related
+  topic: travel
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - association:
+        a: [1]
+        b: [9]
+        kinds: [conjunction, mutual_aspect]
+    - house_of: {planet: lord_9, from: lord_1, in: kendra}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 102}
+  text: Indicates journeys abroad.
+  text_hi: विदेश यात्राओं का संकेत देता है।
+  hi_status: draft
+- id: raman_h10_sun_lord_strong
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  needs: [strength]
+  condition:
+    all:
+    - owns:
+        planet: sun
+        houses: [10]
+    - strong: {point: sun}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 103}
+  text: Points to income via inheritance, drugs or chemicals.
+  text_hi: उत्तराधिकार, औषधियों या रसायनों के माध्यम से आय की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h10_moon_10_mars_aspect
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [10]
+    - aspected_by:
+        target: moon
+        by: [mars]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 103}
+  text: Points to income from precious stones, transactions with the rich, and some agriculture.
+  text_hi: रत्नों, धनी लोगों के साथ लेन-देन और कुछ कृषि से आय की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h10_mars_aspected_sun_moon
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - any:
+      - owns:
+          planet: mars
+          houses: [10]
+      - house_of:
+          planet: mars
+          from: lagna
+          in: [10]
+    - aspected_by:
+        target: mars
+        by: [sun, moon]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 103}
+  text: Indicates command in the armed forces.
+  text_hi: सशस्त्र सेनाओं में नेतृत्व (कमान) का संकेत देता है।
+  hi_status: draft
+- id: raman_h10_mars_aspected_saturn
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - any:
+      - owns:
+          planet: mars
+          houses: [10]
+      - house_of:
+          planet: mars
+          from: lagna
+          in: [10]
+    - aspected_by:
+        target: mars
+        by: [saturn]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 103}
+  text: Indicates leadership of criminals or gangs.
+  text_hi: अपराधियों या गिरोहों के नेतृत्व का संकेत देता है।
+  hi_status: draft
+- id: raman_h10_mars_aspected_mercury
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - any:
+      - owns:
+          planet: mars
+          houses: [10]
+      - house_of:
+          planet: mars
+          from: lagna
+          in: [10]
+    - aspected_by:
+        target: mars
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 103}
+  text: Indicates a career in medicine.
+  text_hi: चिकित्सा क्षेत्र में करियर का संकेत देता है।
+  hi_status: draft
+- id: raman_h10_mercury_10th
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 103}
+  text: Points to teaching philosophy or mathematics.
+  text_hi: दर्शनशास्त्र या गणित के अध्यापन की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h10_jupiter_lord_or_aspect
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - owns:
+        planet: jupiter
+        houses: [10]
+    - aspected_by:
+        target: house_10
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 103}
+  text: Points to work as an educator, spiritual guide or judicial officer.
+  text_hi: शिक्षक, आध्यात्मिक मार्गदर्शक या न्यायिक अधिकारी के रूप में कार्य की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h10_venus_lord
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    owns:
+      planet: venus
+      houses: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 103}
+  text: Indicates careers in brokerage or in commerce tied to the arts and entertainment.
+  text_hi: दलाली में या कला और मनोरंजन से जुड़े व्यापार में करियर का संकेत देता है।
+  hi_status: draft
+- id: raman_h10_saturn_occupies_or_aspects
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - any:
+      - house_of:
+          planet: saturn
+          from: lagna
+          in: [10]
+      - aspected_by:
+          target: house_10
+          by: [saturn]
+          min: 1
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [10]
+        max: 0
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 103}
+  text: Tends toward manual labour, factory employment or municipal service.
+  text_hi: शारीरिक श्रम, कारखाने की नौकरी या नगरपालिका सेवा की प्रवृत्ति।
+  hi_status: draft
+- id: raman_h10_pisces_mercury_or_mars
+  topic: dharma
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [house_10]
+        signs: [pisces]
+        min: 1
+    - count:
+        planets: [mercury, mars]
+        from: lagna
+        in: [10]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 103}
+  text: Indicates pursuit of moksha and visits to holy rivers and tirthas.
+  text_hi: मोक्ष की साधना और पवित्र नदियों तथा तीर्थों की यात्रा का संकेत देता है।
+  hi_status: draft
+- id: raman_h10_jupiter_with_mercury_or_mars
+  topic: dharma
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    joined:
+      point: jupiter
+      with: [mercury, mars]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 103}
+  text: Points to establishing institutions for charitable purposes.
+  text_hi: परोपकारी उद्देश्यों के लिए संस्थाएँ स्थापित करने की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h10_moon_kendra_jupiter_aspect
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of: {planet: moon, from: lagna, in: kendra}
+    - aspected_by:
+        target: moon
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 103}
+  text: Indicates a standing for honesty and uprightness.
+  text_hi: ईमानदारी और सदाचार के लिए प्रतिष्ठा का संकेत देता है।
+  hi_status: draft
+- id: raman_h10_watery_lord_movable
+  topic: travel
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [house_10]
+        signs: [cancer, scorpio, pisces]
+        min: 1
+    - sign_count:
+        planets: [lord_10]
+        signs: movable
+        min: 1
+    - navamsa_in:
+        point: lord_10
+        signs: [aries, cancer, libra, capricorn]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 104}
+  text: Points to journeys abroad, undertaken in an official capacity when the Sun also occupies the 10th.
+  text_hi: विदेश यात्राओं की ओर संकेत करता है, जो सूर्य के भी दसवें भाव में होने पर आधिकारिक हैसियत से होती हैं।
+  hi_status: draft
+  note: to confirm
+- id: raman_h11_lord_exalted_kendra_mercury_lord2
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - dignity:
+        planet: lord_11
+        in: [exalted]
+    - lord_in: {lord_of: 11, from: lagna, in: kendra}
+    - owns:
+        planet: mercury
+        houses: [2]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 104}
+  text: Indicates substantial profit through commerce.
+  text_hi: व्यापार से पर्याप्त लाभ का संकेत देता है।
+  hi_status: draft
+- id: raman_h11_lord_aspected_2_4_joined_9
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - aspected_by:
+        target: lord_11
+        by: [lord_2, lord_4]
+        min: 2
+    - same_sign:
+        planets: [lord_11, lord_9]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 104}
+  text: Points to great wealth combined with a thrifty disposition.
+  text_hi: मितव्ययी स्वभाव के साथ महान धन की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h11_jupiter_11_mercury_aspect
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [11]
+    - aspected_by:
+        target: jupiter
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 104}
+  text: Indicates renown as a thinker and public speaker.
+  text_hi: विचारक और सार्वजनिक वक्ता के रूप में ख्याति का संकेत देता है।
+  hi_status: draft
+- id: raman_h11_lord_and_occupants_strong
+  topic: status
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - strong: {point: lord_11}
+    - all_planets:
+        planets: [sun, moon, mars, mercury, jupiter, venus, saturn, rahu, ketu]
+        if:
+          house_of:
+            planet: $p
+            from: lagna
+            in: [11]
+        then:
+          strong: {point: $p}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 104}
+  text: Indicates influence and standing in society.
+  text_hi: समाज में प्रभाव और प्रतिष्ठा का संकेत देता है।
+  hi_status: draft
+  note: to confirm
+- id: raman_h11_malefics_no_benefic_aspect
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: [saturn, mars, rahu, sun]
+        from: lagna
+        in: [11]
+        min: 4
+    - aspected_by: {target: house_11, by: natural_benefics, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 104}
+  text: Points to material ease alongside mental discontent.
+  text_hi: मानसिक असंतोष के साथ भौतिक सुख-सुविधा की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h12_lord_aspected_by_lord7
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - aspected_by:
+        target: lord_12
+        by: [lord_7]
+        min: 1
+    - strong: {point: lord_12}
+    - strong: {point: lord_7}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 104}
+  text: Indicates wealth and influence being expended via the marriage partner.
+  text_hi: जीवनसाथी के माध्यम से धन और प्रभाव के व्यय होने का संकेत देता है।
+  hi_status: draft
+  note: to confirm
+- id: raman_h12_malefic_and_malefic_lord
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [12]
+        min: 1
+    - in_set: {point: lord_12, set: natural_malefics}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 105}
+  text: Points to expenditure on vices.
+  text_hi: व्यसनों पर व्यय की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_h12_jupiter_lord_unafflicted
+  topic: dharma
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - owns:
+        planet: jupiter
+        houses: [12]
+    - aspected_by: {target: jupiter, by: natural_malefics, max: 0}
+    - joined: {point: jupiter, with: natural_malefics, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 105}
+  text: Indicates a calm death marked by devotion.
+  text_hi: भक्तिभाव से युक्त शांत मृत्यु का संकेत देता है।
+  hi_status: draft
+- id: raman_h12_lord_weak_aspected_by_lord6
+  topic: legal
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - weak: {point: lord_12}
+    - aspected_by:
+        target: lord_12
+        by: [lord_6]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 105}
+  text: Points to financial loss through futile lawsuits.
+  text_hi: व्यर्थ मुकदमों से आर्थिक हानि की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: raman_h12_sun_moon_unaspected
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: [sun, moon]
+        from: lagna
+        in: [12]
+        min: 2
+    - aspected_by: {target: house_12, by: natural_benefics, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 105}
+  text: Indicates a guileless, uncomplicated temperament.
+  text_hi: निश्छल, सरल स्वभाव का संकेत देता है।
+  hi_status: draft
+- id: raman_h12_benefics
+  topic: family
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    any:
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [12]
+        min: 1
+    - joined: {point: lord_12, with: natural_benefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 105}
+  text: Indicates relatives present near the native in the final days.
+  text_hi: अंतिम दिनों में जातक के निकट संबंधियों की उपस्थिति का संकेत देता है।
+  hi_status: draft
+- id: raman_gnana_jupiter_vargottama
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - vargottama: {point: jupiter}
+    - strong: {point: jupiter}
+    - aspected_by: {target: jupiter, by: natural_benefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 110}
+  text: Points to talent as a public speaker and lecturer.
+  text_hi: सार्वजनिक वक्ता और व्याख्याता के रूप में प्रतिभा की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: raman_gnana_astrologer
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of: {planet: mercury, from: lagna, in: kendra}
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [2]
+    - count:
+        planets: [moon, jupiter]
+        from: lagna
+        in: [3]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 110}
+  text: Indicates a flair for jyotisha.
+  text_hi: ज्योतिष में स्वाभाविक प्रतिभा का संकेत देता है।
+  hi_status: draft
+- id: raman_gnana_mathematician
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - count:
+        planets: [mars, mercury, moon]
+        from: lagna
+        in: [2]
+        min: 3
+    - all:
+      - same_sign:
+          planets: [moon, mars, mercury]
+      - house_of: {planet: moon, from: lagna, in: kendra}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 110}
+  text: Points to ability in mathematics.
+  text_hi: गणित में योग्यता की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_gnana_logician
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - any:
+      - owns:
+          planet: jupiter
+          houses: [2]
+      - owns:
+          planet: venus
+          houses: [2]
+    - aspected_by:
+        target: lord_2
+        by: [mars]
+        min: 1
+    - dignity:
+        planet: sun
+        in: [exalted, moolatrikona]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 111}
+  text: Indicates proficiency in reasoning and in understanding the mind.
+  text_hi: तर्कशास्त्र और मन को समझने में दक्षता का संकेत देता है।
+  hi_status: draft
+- id: raman_gnana_grammarian
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - strong: {point: jupiter}
+    - strong: {point: lord_2}
+    - same_sign:
+        planets: [jupiter, sun]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 111}
+  text: Points to command of grammar and metre.
+  text_hi: व्याकरण और छंद पर अधिकार की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: raman_gnana_versatile
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of: {planet: jupiter, from: lagna, in: kendra}
+    - house_of: {planet: venus, from: lagna, in: kendra}
+    - in_set:
+        point: {navamsa_lord: lord_2}
+        set: [mercury]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 111}
+  text: Indicates talent across many fields.
+  text_hi: अनेक क्षेत्रों में प्रतिभा का संकेत देता है।
+  hi_status: draft
+- id: raman_gnana_philosopher
+  topic: education
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: mercury
+        in: [exalted]
+    - owns:
+        planet: mercury
+        houses: [2]
+    - navamsa_in:
+        point: jupiter
+        signs: [leo]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 111}
+  text: Points to a deep philosophical mind.
+  text_hi: गहन दार्शनिक बुद्धि की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_dasa_saturn_fourth
+  topic: timing
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  needs: [dasa]
+  condition:
+    dasa_sequence: {lord: saturn, n: 4}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 141 item 1}
+  text: A Saturn mahadasa falling fourth in the sequence of life tends to be hard, except when Saturn is strong.
+  text_hi: जीवन के दशा-क्रम में चौथे स्थान पर आने वाली शनि की महादशा कष्टदायक होने की प्रवृत्ति रखती है, सिवाय तब जब शनि बलवान
+    हो।
+  hi_status: draft
+  note: to confirm
+- id: raman_dasa_jupiter_sixth
+  topic: timing
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  needs: [dasa]
+  condition:
+    dasa_sequence: {lord: jupiter, n: 6}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 141 item 2}
+  text: A Jupiter mahadasa falling sixth in the sequence of life tends to be hard, except when Jupiter is strong.
+  text_hi: जीवन के दशा-क्रम में छठे स्थान पर आने वाली गुरु की महादशा कष्टदायक होने की प्रवृत्ति रखती है, सिवाय तब जब गुरु
+    बलवान हो।
+  hi_status: draft
+  note: to confirm
+- id: raman_dasa_lord_6_or_8
+  topic: timing
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  needs: [dasa]
+  condition:
+    any:
+    - dasa: {maha: lord_6}
+    - dasa: {maha: lord_8}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 141 item 3}
+  text: Mahadasas ruled by the lords of houses six and eight tend to bring harm unless other factors offset it.
+  text_hi: छठे और आठवें भाव के स्वामियों की महादशाएँ हानि पहुँचाने की प्रवृत्ति रखती हैं, जब तक कि अन्य कारक इसे संतुलित न
+    करें।
+  hi_status: draft
+- id: raman_dasa_lord_in_sandhi
+  topic: timing
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  needs: [bhava_sandhi, dasa]
+  condition:
+    bhava_sandhi: {point: dasa_lord}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 141 item 4}
+  text: A dasa lord placed at a bhava sandhi delivers its results only in part.
+  text_hi: भाव संधि पर स्थित दशा-स्वामी अपना फल केवल आंशिक रूप से देता है।
+  hi_status: draft
+- id: raman_dasa_lagna_lord_strong
+  topic: timing
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  needs: [dasa, strength]
+  condition:
+    all:
+    - dasa: {maha: lord_1}
+    - strong: {point: lagna}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 142 item 7}
+  text: The lagna lord's dasa favours career advancement, good health and prosperity.
+  text_hi: लग्न के स्वामी की दशा करियर में उन्नति, अच्छे स्वास्थ्य और समृद्धि के अनुकूल होती है।
+  hi_status: draft
+- id: raman_dasa_lord_2
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  needs: [dasa]
+  condition:
+    dasa: {maha: lord_2}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 142 item 8}
+  text: The 2nd lord's dasa brings earnings.
+  text_hi: दूसरे भाव के स्वामी की दशा आय देती है।
+  hi_status: draft
+- id: raman_dasa_lord_3
+  topic: siblings
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  needs: [dasa]
+  condition:
+    dasa: {maha: lord_3}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 142 item 9}
+  text: The 3rd lord's dasa brings new friendships, support for siblings and leadership roles; suffering when the lord is
+    afflicted.
+  text_hi: तीसरे भाव के स्वामी की दशा नई मित्रता, भाई-बहनों का सहयोग और नेतृत्व की भूमिकाएँ देती है; स्वामी पीड़ित हो तो कष्ट।
+  hi_status: draft
+  note: to confirm
+- id: raman_dasa_lord_5_or_9
+  topic: timing
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  needs: [dasa]
+  condition:
+    any:
+    - dasa: {maha: lord_5}
+    - dasa: {maha: lord_9}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 142 item 11}
+  text: Mahadasas ruled by the lords of houses five and nine, or by planets connected with them, tend to be beneficial.
+  text_hi: पाँचवें और नौवें भाव के स्वामियों की, या उनसे संबद्ध ग्रहों की महादशाएँ लाभकारी होने की प्रवृत्ति रखती हैं।
+  hi_status: draft
+  note: to confirm
+- id: raman_dasa_malefic_bhukti_3_5_7_star
+  topic: timing
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  needs: [dasa]
+  condition:
+    all:
+    - in_set: {point: dasa_lord, set: natural_malefics}
+    - bhukti_lord_of_tara:
+        n: [3, 5, 7]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 142 item 13}
+  text: 'A testing bhukti: within a malefic''s mahadasa, the sub-period whose ruler governs the third, fifth or seventh nakshatra
+    from the janma nakshatra.'
+  text_hi: 'कठिन भुक्ति: पाप ग्रह की महादशा में वह अंतर्दशा जिसका स्वामी जन्म नक्षत्र से तीसरे, पाँचवें या सातवें नक्षत्र
+    का स्वामी हो।'
+  hi_status: draft
+- id: raman_dasa_bhukti_6_8_or_2_12
+  topic: timing
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  needs: [dasa]
+  condition:
+    any:
+    - house_of:
+        planet: bhukti_lord
+        from: dasa_lord
+        in: [6, 8]
+    - house_of:
+        planet: bhukti_lord
+        from: dasa_lord
+        in: [2, 12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 142 item 14}
+  text: Adverse when the mahadasa and bhukti lords stand in mutual 6/8 or 2/12 placement.
+  text_hi: महादशा और भुक्ति के स्वामी परस्पर 6/8 या 2/12 स्थिति में हों तो प्रतिकूल।
+  hi_status: draft
+- id: raman_dasa_5_9_lords_combined
+  topic: timing
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  needs: [dasa]
+  condition:
+    any:
+    - dasa: {maha: lord_9, bhukti: lord_5}
+    - dasa: {maha: lord_5, bhukti: lord_9}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 143 item 15}
+  text: 'Beneficial: the 5th lord''s bhukti within the 9th lord''s dasa, or the 9th lord''s bhukti within the 5th lord''s
+    dasa.'
+  text_hi: 'लाभकारी: नौवें भाव के स्वामी की दशा में पाँचवें भाव के स्वामी की भुक्ति, या पाँचवें भाव के स्वामी की दशा में नौवें
+    भाव के स्वामी की भुक्ति।'
+  hi_status: draft
+- id: raman_female_mars_7_malefic_aspect
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - {native_sex: female}
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [7]
+    - aspected_by: {target: mars, by: natural_benefics, max: 0}
+    - aspected_by: {target: mars, by: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 5}
+  text: In a woman's chart, points to risk to the husband shortly after the wedding.
+  text_hi: स्त्री की कुंडली में, विवाह के कुछ ही समय बाद पति के लिए संकट की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_female_lords_7_8_in_8
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - {native_sex: female}
+    - lord_in:
+        lord_of: 7
+        from: lagna
+        in: [8]
+    - lord_in:
+        lord_of: 8
+        from: lagna
+        in: [8]
+    - aspected_by: {target: house_8, by: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 12}
+  text: In a woman's chart, a classical indication of widowhood.
+  text_hi: स्त्री की कुंडली में, वैधव्य का शास्त्रीय संकेत।
+  hi_status: draft
+- id: raman_female_lord7_saturn_mars_aspect
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - {native_sex: female}
+    - joined:
+        point: lord_7
+        with: [saturn]
+        min: 1
+    - aspected_by:
+        target: lord_7
+        by: [mars]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 13}
+  text: In a woman's chart, a classical indication of widowhood.
+  text_hi: स्त्री की कुंडली में, वैधव्य का शास्त्रीय संकेत।
+  hi_status: draft
+- id: raman_female_rahu_moon_8
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - {native_sex: female}
+    - count:
+        planets: [rahu, moon]
+        from: lagna
+        in: [8]
+        min: 2
+    - aspected_by: {target: house_8, by: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 14}
+  text: In a woman's chart, a classical indication of widowhood.
+  text_hi: स्त्री की कुंडली में, वैधव्य का शास्त्रीय संकेत।
+  hi_status: draft
+- id: raman_female_lords_1_8_in_12
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - {native_sex: female}
+    - lord_in:
+        lord_of: 1
+        from: lagna
+        in: [12]
+    - lord_in:
+        lord_of: 8
+        from: lagna
+        in: [12]
+    - aspected_by: {target: house_8, by: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 229 item 16}
+  text: In a woman's chart, a classical indication of widowhood.
+  text_hi: स्त्री की कुंडली में, वैधव्य का शास्त्रीय संकेत।
+  hi_status: draft
+- id: raman_female_7th_hemmed
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    all:
+    - {native_sex: female}
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [6]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [8]
+        min: 1
+    - aspected_by: {target: house_7, by: natural_benefics, max: 0}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 229 item 17}
+  text: In a woman's chart, a classical indication of widowhood.
+  text_hi: स्त्री की कुंडली में, वैधव्य का शास्त्रीय संकेत।
+  hi_status: draft
+- id: raman_sun_in_1
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112}
+  text: Indicates good health, firm will and principles, with susceptibility to eye ailments or heat disorders.
+  text_hi: अच्छे स्वास्थ्य, दृढ़ इच्छाशक्ति और सिद्धांतों का संकेत देता है, साथ ही नेत्र रोगों या पित्त-ताप विकारों की संभावना।
+  hi_status: draft
+- id: raman_sun_in_2
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112}
+  text: Points to ailments of the face or speech, fluctuating money, education and an obstinate streak.
+  text_hi: मुख या वाणी के रोगों, धन और शिक्षा में उतार-चढ़ाव तथा हठी स्वभाव की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_sun_in_3
+  topic: siblings
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112}
+  text: Indicates courage, generosity, recognition and success.
+  text_hi: साहस, उदारता, मान्यता और सफलता का संकेत देता है।
+  hi_status: draft
+- id: raman_sun_in_4
+  topic: home
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112}
+  text: Points to restlessness of mind and domestic discord, with success arriving late or in foreign lands.
+  text_hi: मन की अशांति और गृह-कलह की ओर संकेत करता है; सफलता देर से या विदेश में मिलती है।
+  hi_status: draft
+- id: raman_sun_in_5
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112}
+  text: Indicates keen intelligence, limited progeny and worries over the father.
+  text_hi: तीक्ष्ण बुद्धि, सीमित संतान और पिता को लेकर चिंता का संकेत देता है।
+  hi_status: draft
+- id: raman_sun_in_6
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112}
+  text: Points to administrative skill, victory over opponents and digestive trouble.
+  text_hi: प्रशासनिक कौशल, विरोधियों पर विजय और पाचन संबंधी कष्ट की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_sun_in_7
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: Indicates delayed or tense marriage and reliance on the partner.
+  text_hi: विलंबित या तनावपूर्ण विवाह और जीवनसाथी पर निर्भरता का संकेत देता है।
+  hi_status: draft
+- id: raman_sun_in_8
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: Points to longevity with poor health and limited means.
+  text_hi: दीर्घायु, किंतु कमजोर स्वास्थ्य और सीमित साधनों की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_sun_in_9
+  topic: fortune
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: Indicates piety, good fortune, self-reliance and a philosophical outlook.
+  text_hi: धर्मपरायणता, सौभाग्य, आत्मनिर्भरता और दार्शनिक दृष्टिकोण का संकेत देता है।
+  hi_status: draft
+- id: raman_sun_in_10
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: Points to eminence, renown and positions of authority.
+  text_hi: प्रतिष्ठा, ख्याति और अधिकार के पदों की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_sun_in_11
+  topic: gains
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: Indicates wealth and esteem, with gains coming easily.
+  text_hi: धन और सम्मान का संकेत देता है, लाभ सहज रूप से मिलते हैं।
+  hi_status: draft
+- id: raman_sun_in_12
+  topic: expenditure
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: Points to losses and weak fortune, with a leaning toward occult studies.
+  text_hi: हानि और दुर्बल भाग्य की ओर संकेत करता है, साथ ही गूढ़ विद्याओं की ओर झुकाव।
+  hi_status: draft
+- id: raman_moon_in_1
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: Indicates good looks, a romantic and restless temperament and frequent journeys.
+  text_hi: सुंदर रूप, रोमानी और चंचल स्वभाव तथा बार-बार यात्राओं का संकेत देता है।
+  hi_status: draft
+- id: raman_moon_in_2
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: Points to wealth, charm and sweet speech.
+  text_hi: धन, आकर्षण और मधुर वाणी की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_moon_in_3
+  topic: siblings
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: Indicates digestive and other ailments, numerous siblings and a lively mind.
+  text_hi: पाचन संबंधी और अन्य रोगों, अनेक भाई-बहनों और जीवंत मन का संकेत देता है।
+  hi_status: draft
+- id: raman_moon_in_4
+  topic: home
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: Points to comfort, learning and domestic happiness; risk to the mother when malefics conjoin the Moon.
+  text_hi: सुख, विद्या और गृह-सुख की ओर संकेत करता है; पाप ग्रह चन्द्र से युति करें तो माता के लिए संकट।
+  hi_status: draft
+  note: to confirm
+- id: raman_moon_in_5
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: Indicates cleverness, a preponderance of daughters and possible public office.
+  text_hi: चतुराई, पुत्रियों की अधिकता और संभावित सार्वजनिक पद का संकेत देता है।
+  hi_status: draft
+- id: raman_moon_in_6
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: Points to laziness, quick temper, stomach ailments and numerous adversaries.
+  text_hi: आलस्य, शीघ्र क्रोध, उदर रोगों और अनेक विरोधियों की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_moon_in_7
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: Indicates passion, a good-looking partner and social achievement.
+  text_hi: कामुकता, सुंदर जीवनसाथी और सामाजिक उपलब्धि का संकेत देता है।
+  hi_status: draft
+- id: raman_moon_in_8
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: Points to weak health, an unstable temperament and limited progeny.
+  text_hi: कमजोर स्वास्थ्य, अस्थिर स्वभाव और सीमित संतान की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_moon_in_9
+  topic: fortune
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Indicates religiosity, learning, good fortune and ownership of property.
+  text_hi: धार्मिकता, विद्या, सौभाग्य और संपत्ति के स्वामित्व का संकेत देता है।
+  hi_status: draft
+- id: raman_moon_in_10
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Points to ambition, eminent position and riches.
+  text_hi: महत्वाकांक्षा, प्रतिष्ठित पद और धन-संपदा की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_moon_in_11
+  topic: gains
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Indicates wealth, influence and a wide circle of friends.
+  text_hi: धन, प्रभाव और विस्तृत मित्र-मंडली का संकेत देता है।
+  hi_status: draft
+- id: raman_moon_in_12
+  topic: expenditure
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Points to confinement, unhappiness and isolation.
+  text_hi: बंधन, दुःख और एकाकीपन की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_mars_in_1
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Indicates a pitta-heated body, scars and vigour coupled with impulsiveness.
+  text_hi: पित्त-प्रधान उष्ण शरीर, घाव के निशान और आवेग के साथ ओज का संकेत देता है।
+  hi_status: draft
+- id: raman_mars_in_2
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Points to sharp speech, disputes and high expenditure.
+  text_hi: कटु वाणी, विवादों और अधिक व्यय की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_mars_in_3
+  topic: siblings
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Indicates courage bordering on recklessness and few siblings.
+  text_hi: दुस्साहस की सीमा तक साहस और कम भाई-बहनों का संकेत देता है।
+  hi_status: draft
+- id: raman_mars_in_4
+  topic: home
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Points to discord at home and poor health of the mother.
+  text_hi: घर में कलह और माता के कमजोर स्वास्थ्य की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_mars_in_5
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Indicates limited or no progeny, with ambition but restlessness.
+  text_hi: सीमित संतान या संतानहीनता का संकेत देता है, महत्वाकांक्षा के साथ अशांति भी।
+  hi_status: draft
+- id: raman_mars_in_6
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Points to victory over enemies, landed property and material success.
+  text_hi: शत्रुओं पर विजय, भू-संपत्ति और भौतिक सफलता की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_mars_in_7
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Indicates conflict in marriage or a second marriage.
+  text_hi: वैवाहिक संघर्ष या दूसरे विवाह का संकेत देता है।
+  hi_status: draft
+- id: raman_mars_in_8
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Points to reduced longevity, limited progeny and marital trouble.
+  text_hi: घटी हुई आयु, सीमित संतान और वैवाहिक कष्ट की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_mars_in_9
+  topic: fortune
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Indicates commercial success, an ailing father and a self-interested nature.
+  text_hi: व्यापार में सफलता, रोगग्रस्त पिता और स्वार्थी स्वभाव का संकेत देता है।
+  hi_status: draft
+- id: raman_mars_in_10
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Points to self-made prosperity and vigour.
+  text_hi: स्व-अर्जित समृद्धि और ओज की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_mars_in_11
+  topic: gains
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Indicates wealth, learning and influence.
+  text_hi: धन, विद्या और प्रभाव का संकेत देता है।
+  hi_status: draft
+- id: raman_mars_in_12
+  topic: expenditure
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Points to losses, ill health and vulnerability to fraud.
+  text_hi: हानि, अस्वस्थता और धोखाधड़ी के प्रति असुरक्षा की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_mercury_in_1
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Indicates wit, learning and longevity.
+  text_hi: हाज़िरजवाबी, विद्या और दीर्घायु का संकेत देता है।
+  hi_status: draft
+- id: raman_mercury_in_2
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Points to eloquence, thrift and good earning capacity.
+  text_hi: वाक्पटुता, मितव्ययिता और अच्छी आय-क्षमता की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_mercury_in_3
+  topic: siblings
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Indicates diplomacy combined with boldness.
+  text_hi: साहस के साथ कूटनीति का संकेत देता है।
+  hi_status: draft
+- id: raman_mercury_in_4
+  topic: home
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Points to learning, refinement and popularity.
+  text_hi: विद्या, शिष्टता और लोकप्रियता की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_mercury_in_5
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Indicates scholarship, administrative capacity and a speculative tendency.
+  text_hi: विद्वत्ता, प्रशासनिक क्षमता और सट्टे की प्रवृत्ति का संकेत देता है।
+  hi_status: draft
+- id: raman_mercury_in_6
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Points to subordinate positions, disputes and financial loss.
+  text_hi: अधीनस्थ पदों, विवादों और आर्थिक हानि की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_mercury_in_7
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Indicates early marriage, skill in letters and jyotisha, and commercial success.
+  text_hi: शीघ्र विवाह, लेखन और ज्योतिष में कुशलता तथा व्यापार में सफलता का संकेत देता है।
+  hi_status: draft
+- id: raman_mercury_in_8
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Points to longevity, property and public recognition.
+  text_hi: दीर्घायु, संपत्ति और सार्वजनिक मान्यता की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_mercury_in_9
+  topic: fortune
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Indicates high education, creativity and musical talent.
+  text_hi: उच्च शिक्षा, सृजनशीलता और संगीत प्रतिभा का संकेत देता है।
+  hi_status: draft
+- id: raman_mercury_in_10
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Points to good fortune, activity and a charitable disposition.
+  text_hi: सौभाग्य, सक्रियता और दानशील स्वभाव की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_mercury_in_11
+  topic: gains
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Indicates wealth, a mathematical mind and commercial success.
+  text_hi: धन, गणितीय बुद्धि और व्यापार में सफलता का संकेत देता है।
+  hi_status: draft
+- id: raman_mercury_in_12
+  topic: expenditure
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Points to intelligence with anxiety and limited opportunity.
+  text_hi: चिंता के साथ बुद्धिमत्ता और सीमित अवसरों की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_jupiter_in_1
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Indicates a dignified presence, learning, longevity and esteem.
+  text_hi: गरिमापूर्ण व्यक्तित्व, विद्या, दीर्घायु और सम्मान का संकेत देता है।
+  hi_status: draft
+- id: raman_jupiter_in_2
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Points to wealth, eloquence and a good family.
+  text_hi: धन, वाक्पटुता और अच्छे परिवार की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_jupiter_in_3
+  topic: siblings
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Indicates renown, thrift and attachment to family.
+  text_hi: ख्याति, मितव्ययिता और परिवार के प्रति लगाव का संकेत देता है।
+  hi_status: draft
+- id: raman_jupiter_in_4
+  topic: home
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Points to comforts, conveyances and inherited property.
+  text_hi: सुख-सुविधाओं, वाहनों और पैतृक संपत्ति की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_jupiter_in_5
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Indicates statesmanship, elevated position and worthy children.
+  text_hi: राजनीतिक कुशलता, उच्च पद और योग्य संतान का संकेत देता है।
+  hi_status: draft
+- id: raman_jupiter_in_6
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Points to obscurity and reverses, with few enemies.
+  text_hi: गुमनामी और असफलताओं की ओर संकेत करता है, शत्रु कम।
+  hi_status: draft
+- id: raman_jupiter_in_7
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Indicates education, a good partner and gains through the partner.
+  text_hi: शिक्षा, अच्छे जीवनसाथी और जीवनसाथी के माध्यम से लाभ का संकेत देता है।
+  hi_status: draft
+- id: raman_jupiter_in_8
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Points to longevity with meagre means and discontent.
+  text_hi: अल्प साधनों और असंतोष के साथ दीर्घायु की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_jupiter_in_9
+  topic: fortune
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Indicates religiosity, charity and good fortune, with a long-lived father.
+  text_hi: धार्मिकता, दान और सौभाग्य का संकेत देता है, साथ ही पिता दीर्घायु।
+  hi_status: draft
+- id: raman_jupiter_in_10
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Points to virtue, wealth and firm principles.
+  text_hi: सदाचार, धन और दृढ़ सिद्धांतों की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_jupiter_in_11
+  topic: gains
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Indicates great wealth and influence.
+  text_hi: प्रचुर धन और प्रभाव का संकेत देता है।
+  hi_status: draft
+- id: raman_jupiter_in_12
+  topic: expenditure
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Points to limited progeny and devotion in later years.
+  text_hi: सीमित संतान और उत्तरार्ध जीवन में भक्ति की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_venus_in_1
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Indicates good fortune, charisma and longevity.
+  text_hi: सौभाग्य, आकर्षक व्यक्तित्व और दीर्घायु का संकेत देता है।
+  hi_status: draft
+- id: raman_venus_in_2
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Points to a large family, comforts, wealth and eloquence.
+  text_hi: बड़े परिवार, सुख-सुविधाओं, धन और वाक्पटुता की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_venus_in_3
+  topic: siblings
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Indicates artistic talent, wealth and thrift.
+  text_hi: कलात्मक प्रतिभा, धन और मितव्ययिता का संकेत देता है।
+  hi_status: draft
+- id: raman_venus_in_4
+  topic: home
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Points to happiness, learning and a peaceful household.
+  text_hi: सुख, विद्या और शांत गृहस्थी की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_venus_in_5
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Indicates a clever counsellor, with daughters outnumbering sons.
+  text_hi: चतुर परामर्शदाता का संकेत देता है, पुत्रों की अपेक्षा पुत्रियाँ अधिक।
+  hi_status: draft
+- id: raman_venus_in_6
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Points to victory over enemies and lax habits.
+  text_hi: शत्रुओं पर विजय और शिथिल आदतों की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_venus_in_7
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Indicates passion and a happy, sensual marriage.
+  text_hi: कामुकता और सुखी, भोगपूर्ण विवाह का संकेत देता है।
+  hi_status: draft
+- id: raman_venus_in_8
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Points to inheritances and recognition, with a troubled romantic life.
+  text_hi: उत्तराधिकार और मान्यता की ओर संकेत करता है, साथ ही अशांत प्रेम-जीवन।
+  hi_status: draft
+- id: raman_venus_in_9
+  topic: fortune
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Indicates religiosity, success and generosity.
+  text_hi: धार्मिकता, सफलता और उदारता का संकेत देता है।
+  hi_status: draft
+- id: raman_venus_in_10
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Points to a respectful, popular nature and success in legal work.
+  text_hi: आदरशील, लोकप्रिय स्वभाव और विधि-कार्य में सफलता की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_venus_in_11
+  topic: gains
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Indicates wealth, influence and popularity.
+  text_hi: धन, प्रभाव और लोकप्रियता का संकेत देता है।
+  hi_status: draft
+- id: raman_venus_in_12
+  topic: expenditure
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Points to sensuality, miserliness and unhappy liaisons.
+  text_hi: भोगप्रियता, कृपणता और दुखद प्रेम-संबंधों की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_saturn_in_1
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Indicates a harsh temperament, poor health and unconventional habits.
+  text_hi: कठोर स्वभाव, कमजोर स्वास्थ्य और अपरंपरागत आदतों का संकेत देता है।
+  hi_status: draft
+- id: raman_saturn_in_2
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Points to defects of speech or eyesight and more than one marriage.
+  text_hi: वाणी या दृष्टि के दोष और एक से अधिक विवाह की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_saturn_in_3
+  topic: siblings
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Indicates boldness and wealth, with loss of siblings.
+  text_hi: साहस और धन का संकेत देता है, साथ ही भाई-बहनों की हानि।
+  hi_status: draft
+- id: raman_saturn_in_4
+  topic: home
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Points to unhappiness and sudden losses; risk to the mother when the Moon conjoins.
+  text_hi: दुःख और आकस्मिक हानियों की ओर संकेत करता है; चन्द्र की युति हो तो माता के लिए संकट।
+  hi_status: draft
+  note: to confirm
+- id: raman_saturn_in_5
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Indicates limited or no progeny and a troubled life.
+  text_hi: सीमित संतान या संतानहीनता और कष्टमय जीवन का संकेत देता है।
+  hi_status: draft
+- id: raman_saturn_in_6
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Points to sickliness, debt and a contentious nature.
+  text_hi: रुग्णता, ऋण और झगड़ालू स्वभाव की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_saturn_in_7
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Indicates more than one marriage and success in politics or abroad.
+  text_hi: एक से अधिक विवाह और राजनीति में या विदेश में सफलता का संकेत देता है।
+  hi_status: draft
+- id: raman_saturn_in_8
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Points to longevity, with eye and digestive ailments.
+  text_hi: दीर्घायु की ओर संकेत करता है, साथ ही नेत्र और पाचन संबंधी रोग।
+  hi_status: draft
+- id: raman_saturn_in_9
+  topic: fortune
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Indicates legal success and thrift, with little religious inclination.
+  text_hi: कानूनी मामलों में सफलता और मितव्ययिता का संकेत देता है, धार्मिक झुकाव कम।
+  hi_status: draft
+- id: raman_saturn_in_10
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Points to diligence, alternating rise and fall, and later renunciation.
+  text_hi: परिश्रम, बारी-बारी से उत्थान और पतन, और बाद में वैराग्य की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_saturn_in_11
+  topic: gains
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Indicates great wealth, landed property and esteem.
+  text_hi: प्रचुर धन, भू-संपत्ति और सम्मान का संकेत देता है।
+  hi_status: draft
+- id: raman_saturn_in_12
+  topic: expenditure
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Points to losses and expenditure, with a later turn to yoga practice.
+  text_hi: हानि और व्यय की ओर संकेत करता है, साथ ही बाद में योग-साधना की ओर झुकाव।
+  hi_status: draft
+- id: raman_rahu_in_1
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Indicates boldness and kindness, with weak health of the partner.
+  text_hi: साहस और दयालुता का संकेत देता है, साथ ही जीवनसाथी का कमजोर स्वास्थ्य।
+  hi_status: draft
+- id: raman_rahu_in_2
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Points to poverty when afflicted, facial ailment and more than one marriage.
+  text_hi: पीड़ित होने पर दरिद्रता, मुख रोग और एक से अधिक विवाह की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: raman_rahu_in_3
+  topic: siblings
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Indicates boldness and wealth, with limited progeny.
+  text_hi: साहस और धन का संकेत देता है, साथ ही सीमित संतान।
+  hi_status: draft
+- id: raman_rahu_in_4
+  topic: home
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Points to subordinate status and loose relationships.
+  text_hi: अधीनस्थ स्थिति और शिथिल संबंधों की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_rahu_in_5
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Indicates denial of children and a hard-hearted nature.
+  text_hi: संतान के अभाव और कठोर-हृदय स्वभाव का संकेत देता है।
+  hi_status: draft
+- id: raman_rahu_in_6
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Points to few enemies and pleasures, with risk of venereal disease.
+  text_hi: कम शत्रुओं और भोगों की ओर संकेत करता है, साथ ही यौन रोग का जोखिम।
+  hi_status: draft
+- id: raman_rahu_in_7
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Indicates an unhappy marriage and ill health of the partner.
+  text_hi: दुखी विवाह और जीवनसाथी के अस्वस्थ रहने का संकेत देता है।
+  hi_status: draft
+- id: raman_rahu_in_8
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Points to a contentious nature and low moral standards.
+  text_hi: झगड़ालू स्वभाव और निम्न नैतिक स्तर की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_rahu_in_9
+  topic: fortune
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Indicates domination by the partner and an uncharitable nature.
+  text_hi: जीवनसाथी के प्रभुत्व और अनुदार स्वभाव का संकेत देता है।
+  hi_status: draft
+- id: raman_rahu_in_10
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Points to artistic talent, learning and travel.
+  text_hi: कलात्मक प्रतिभा, विद्या और यात्राओं की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_rahu_in_11
+  topic: gains
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Indicates wealth and numerous children.
+  text_hi: धन और अनेक संतानों का संकेत देता है।
+  hi_status: draft
+- id: raman_rahu_in_12
+  topic: expenditure
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Points to losses and poor eyesight, with a saintly inclination.
+  text_hi: हानि और कमजोर दृष्टि की ओर संकेत करता है, साथ ही संत-स्वभाव की ओर झुकाव।
+  hi_status: draft
+- id: raman_ketu_in_1
+  topic: personality
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Indicates a frail constitution and haemorrhoids.
+  text_hi: दुर्बल शरीर-रचना और बवासीर का संकेत देता है।
+  hi_status: draft
+- id: raman_ketu_in_2
+  topic: wealth
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Points to weak speaking ability but quick perception.
+  text_hi: कमजोर वाक्-क्षमता, किंतु त्वरित बोध की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_ketu_in_3
+  topic: siblings
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Indicates adventurousness, wealth and popularity.
+  text_hi: साहसिकता, धन और लोकप्रियता का संकेत देता है।
+  hi_status: draft
+- id: raman_ketu_in_4
+  topic: home
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Points to a contentious nature and fear of poisoning.
+  text_hi: झगड़ालू स्वभाव और विष के भय की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_ketu_in_5
+  topic: children
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Indicates loss of children.
+  text_hi: संतान की हानि का संकेत देता है।
+  hi_status: draft
+- id: raman_ketu_in_6
+  topic: health
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Points to learning combined with overindulgence.
+  text_hi: विद्या के साथ अति-भोग की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_ketu_in_7
+  topic: marriage
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: Indicates passion and a sickly partner.
+  text_hi: कामुकता और रोगी जीवनसाथी का संकेत देता है।
+  hi_status: draft
+- id: raman_ketu_in_8
+  topic: longevity
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: Points to dullness and haemorrhoids.
+  text_hi: मंदता और बवासीर की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_ketu_in_9
+  topic: fortune
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: Indicates untruthfulness, numerous children and a good partner.
+  text_hi: असत्यवादिता, अनेक संतानों और अच्छे जीवनसाथी का संकेत देता है।
+  hi_status: draft
+- id: raman_ketu_in_10
+  topic: career
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: Points to religiosity and pilgrimages.
+  text_hi: धार्मिकता और तीर्थयात्राओं की ओर संकेत करता है।
+  hi_status: draft
+- id: raman_ketu_in_11
+  topic: gains
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: Indicates wit and wealth.
+  text_hi: बुद्धिचातुर्य और धन का संकेत देता है।
+  hi_status: draft
+- id: raman_ketu_in_12
+  topic: expenditure
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: Points to residence abroad and spiritual knowledge.
+  text_hi: विदेश में निवास और आध्यात्मिक ज्ञान की ओर संकेत करता है।
+  hi_status: draft

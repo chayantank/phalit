@@ -1,0 +1,206 @@
+# Hindi fields (text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: phal_bk_1
+  topic: personality
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all: []
+  source:
+  - {book: 'Brihat Parashara Hora Shastra', ref: '11.2'}
+  - {book: 'Phaladeepika', ref: '1.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 91}
+  text: 'The 1st house, the lagna, is the native himself: the body and its appearance, vitality, temperament, intellect, and the balance of happiness and sorrow in life. It is the starting point from which every other house is read, and the strength of the lagna and its lord sets the tone for the whole chart.'
+  text_hi: 'प्रथम भाव, अर्थात लग्न, स्वयं जातक है: शरीर और रूप, ओज, स्वभाव, बुद्धि, तथा जीवन में सुख-दुख का संतुलन। यही वह आरंभ-बिंदु है जिससे अन्य सभी भाव देखे जाते हैं, और लग्न तथा लग्नेश का बल पूरी कुंडली का स्वर निर्धारित करता है।'
+  hi_status: draft
+  note: Section intro for the house; the empty `all` condition is always true.
+- id: phal_bk_2
+  topic: wealth
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all: []
+  source:
+  - {book: 'Brihat Parashara Hora Shastra', ref: '11.3'}
+  - {book: 'Phaladeepika', ref: '1.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 92}
+  text: The 2nd house governs accumulated wealth, food and the family one lives with. Classical texts also give it speech, the face and right eye, learning, and precious metals and stones. It shows what the native holds and how he expresses himself in words.
+  text_hi: द्वितीय भाव संचित धन, अन्न और साथ रहने वाले कुटुंब का भाव है। शास्त्र इसे वाणी, मुख और दाहिनी आँख, विद्या तथा बहुमूल्य धातु और रत्न भी देते हैं। यह बताता है कि जातक के पास क्या है और वह शब्दों में स्वयं को कैसे व्यक्त करता है।
+  hi_status: draft
+  note: Section intro for the house; the empty `all` condition is always true.
+- id: phal_bk_3
+  topic: courage
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all: []
+  source:
+  - {book: 'Brihat Parashara Hora Shastra', ref: '11.4'}
+  - {book: 'Phaladeepika', ref: '1.11-12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 93}
+  text: The 3rd house is the house of courage and effort. It describes brothers and sisters, valour, helpers and attendants, short journeys, and instruction received, along with the right ear. Initiative, communication and the will to act are read from here, as is the native's capacity for sustained effort.
+  text_hi: तृतीय भाव पराक्रम और प्रयास का भाव है। यह भाई-बहन, वीरता, सहायक और सेवक, छोटी यात्राएँ, प्राप्त उपदेश तथा दाहिने कान का वर्णन करता है। पहल, संवाद और कर्म करने की इच्छा यहीं से देखी जाती है, और जातक की निरंतर प्रयास की क्षमता भी।
+  hi_status: draft
+  note: Section intro for the house; the empty `all` condition is always true.
+- id: phal_bk_4
+  topic: home
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all: []
+  source:
+  - {book: 'Brihat Parashara Hora Shastra', ref: '11.5'}
+  - {book: 'Phaladeepika', ref: '1.11-12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 94}
+  text: The 4th house is the house of happiness. It governs the mother, home, land and buildings, vehicles, relatives and hidden treasure, and also peace of mind and education. A well supported 4th house gives a secure base from which the native meets the world.
+  text_hi: चतुर्थ भाव सुख का भाव है। यह माता, घर, भूमि और भवन, वाहन, संबंधी और गुप्त धन, साथ ही मन की शांति और शिक्षा का भाव है। बलवान चतुर्थ भाव जातक को एक सुरक्षित आधार देता है, जहाँ से वह संसार का सामना करता है।
+  hi_status: draft
+  note: Section intro for the house; the empty `all` condition is always true.
+- id: phal_bk_5
+  topic: children
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all: []
+  source:
+  - {book: 'Brihat Parashara Hora Shastra', ref: '11.6'}
+  - {book: 'Phaladeepika', ref: '1.11-12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
+  text: The 5th house governs children, intelligence, learning and judgement. Classical texts also give it mantras and sacred knowledge, authority and the power of discrimination. It shows the native's creative and intellectual gifts and the happiness that comes through the next generation.
+  text_hi: पंचम भाव संतान, बुद्धि, विद्या और विवेक का भाव है। शास्त्र इसे मंत्र और पवित्र ज्ञान, अधिकार तथा विवेक-शक्ति भी देते हैं। यह जातक की रचनात्मक और बौद्धिक प्रतिभा तथा अगली पीढ़ी से मिलने वाले सुख को दिखाता है।
+  hi_status: draft
+  note: Section intro for the house; the empty `all` condition is always true.
+- id: phal_bk_6
+  topic: health
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all: []
+  source:
+  - {book: 'Brihat Parashara Hora Shastra', ref: '11.7'}
+  - {book: 'Phaladeepika', ref: '1.13, 1.17-18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
+  text: 'The 6th house is the house of obstacles: enemies and competitors, debts, health problems and cuts, and also service and the maternal uncle. Phaladeepika counts it both among the dusthanas and among the upachaya houses of growth, so it is read both for the challenges a native faces and for his capacity to overcome them.'
+  text_hi: 'षष्ठ भाव बाधाओं का भाव है: शत्रु और प्रतिस्पर्धी, ऋण, रोग और चोट, साथ ही सेवा और मामा। फलदीपिका इसे दुःस्थान और उपचय (वृद्धि) भाव दोनों में गिनती है, इसलिए इसे जातक की चुनौतियों और उन्हें जीतने की क्षमता दोनों के लिए देखा जाता है।'
+  hi_status: draft
+  note: Section intro for the house; the empty `all` condition is always true.
+- id: phal_bk_7
+  topic: marriage
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all: []
+  source:
+  - {book: 'Brihat Parashara Hora Shastra', ref: '11.8'}
+  - {book: 'Phaladeepika', ref: '1.13'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 97}
+  text: The 7th house governs the spouse and marriage, partnerships and trade, travel and dealings with the public. It is the house of the other person in the native's life, and it shows how he relates, negotiates and shares, both at home and in business.
+  text_hi: सप्तम भाव जीवनसाथी और विवाह, साझेदारी और व्यापार, यात्रा तथा जन-व्यवहार का भाव है। यह जातक के जीवन में 'दूसरे' व्यक्ति का भाव है, और दिखाता है कि वह घर और व्यापार दोनों में कैसे संबंध बनाता, बातचीत करता और साझा करता है।
+  hi_status: draft
+  note: Section intro for the house; the empty `all` condition is always true.
+- id: phal_bk_8
+  topic: longevity
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all: []
+  source:
+  - {book: 'Brihat Parashara Hora Shastra', ref: '11.9'}
+  - {book: 'Phaladeepika', ref: '1.14'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
+  text: 'The 8th house governs longevity and the hidden side of life: obstacles, sudden events, inheritance and unearned wealth, and the unseen, including past and future births. It is read with care and always together with other factors, never on its own.'
+  text_hi: 'अष्टम भाव आयु और जीवन के गुप्त पक्ष का भाव है: बाधाएँ, आकस्मिक घटनाएँ, विरासत और बिना परिश्रम का धन, तथा पूर्व और भावी जन्म जैसे अदृश्य विषय। इसे सावधानी से और सदा अन्य कारकों के साथ देखा जाता है, अकेले कभी नहीं।'
+  hi_status: draft
+  note: Section intro for the house; the empty `all` condition is always true.
+- id: phal_bk_9
+  topic: fortune
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all: []
+  source:
+  - {book: 'Brihat Parashara Hora Shastra', ref: '11.10'}
+  - {book: 'Phaladeepika', ref: '1.14'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 101}
+  text: The 9th house is the house of fortune and dharma. It governs luck, religion and righteous conduct, the father and teachers, pilgrimage, and the merit of past deeds that brings help at the right time. Higher study, long journeys and lasting fame are also read from here.
+  text_hi: नवम भाव भाग्य और धर्म का भाव है। यह भाग्य, धर्म और सदाचार, पिता और गुरुजन, तीर्थयात्रा तथा पूर्व कर्मों के उस पुण्य का भाव है जो सही समय पर सहायता दिलाता है। उच्च अध्ययन, लंबी यात्राएँ और स्थायी यश भी यहीं से देखे जाते हैं।
+  hi_status: draft
+  note: Section intro for the house; the empty `all` condition is always true.
+- id: phal_bk_10
+  topic: career
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all: []
+  source:
+  - {book: 'Brihat Parashara Hora Shastra', ref: '11.11'}
+  - {book: 'Phaladeepika', ref: '1.15'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 102}
+  text: The 10th house governs career and livelihood, rank and authority, honour, and the native's actions in the world. BPHS also links it with the father and with living in foreign lands. It shows what the native achieves and how he is seen in public.
+  text_hi: दशम भाव करियर और आजीविका, पद और अधिकार, सम्मान तथा संसार में जातक के कर्मों का भाव है। पराशर इसे पिता और विदेश-वास से भी जोड़ते हैं। यह दिखाता है कि जातक क्या प्राप्त करता है और समाज में उसे कैसे देखा जाता है।
+  hi_status: draft
+  note: Section intro for the house; the empty `all` condition is always true.
+- id: phal_bk_11
+  topic: gains
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all: []
+  source:
+  - {book: 'Brihat Parashara Hora Shastra', ref: '11.12'}
+  - {book: 'Phaladeepika', ref: '1.15'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 104}
+  text: The 11th house is the house of gains. It governs income, prosperity and the fulfilment of wishes, elder brothers and sisters, helpful friends and welcome news. It shows how readily the native's effort turns into reward and how his ambitions are fulfilled.
+  text_hi: एकादश भाव लाभ का भाव है। यह आय, समृद्धि और इच्छा-पूर्ति, बड़े भाई-बहन, सहायक मित्रों और शुभ समाचार का भाव है। यह दिखाता है कि जातक का प्रयास कितनी सहजता से फल में बदलता है और उसकी आकांक्षाएँ कैसे पूरी होती हैं।
+  hi_status: draft
+  note: Section intro for the house; the empty `all` condition is always true.
+- id: phal_bk_12
+  topic: expenditure
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all: []
+  source:
+  - {book: 'Brihat Parashara Hora Shastra', ref: '11.13'}
+  - {book: 'Phaladeepika', ref: '1.16'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 104}
+  text: The 12th house governs expenditure and loss, sleep and the bed, the left eye and the feet, and withdrawal from the world, including spiritual liberation. It shows where the native's resources go, and when well supported it turns spending toward worthy and spiritual ends.
+  text_hi: द्वादश भाव व्यय और हानि, निद्रा और शय्या, बायीं आँख और पैर तथा संसार से विरक्ति, जिसमें मोक्ष भी सम्मिलित है, का भाव है। यह दिखाता है कि जातक के संसाधन कहाँ जाते हैं, और बलवान होने पर व्यय को सार्थक और आध्यात्मिक कार्यों की ओर मोड़ता है।
+  hi_status: draft
+  note: Section intro for the house; the empty `all` condition is always true.

@@ -1,0 +1,122 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: ruchaka
+  name: Ruchaka Yoga
+  name_hi: रुचक योग
+  category: mahapurusha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: mars
+        in: [own, exalted]
+    - house_of: {planet: mars, from: lagna, in: kendra}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 75.1-2}
+  - {book: Phaladeepika, ref: 6.1 (own sign or exaltation in a kendra; no strength clause)}
+  - {book: Brihat Samhita, ref: 68.1-2 (69.1-2 in Iyer's translation)}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 124}
+  text: 'Mahapurusha pattern: Mars is angular from the lagna while occupying its own sign or its exaltation sign.'
+  text_hi: 'महापुरुष योग का स्वरूप: मंगल लग्न से केंद्र में हो और साथ ही अपनी स्वराशि या उच्च राशि में हो।'
+  hi_status: draft
+- id: bhadra
+  name: Bhadra Yoga
+  name_hi: भद्र योग
+  category: mahapurusha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: mercury
+        in: [own, exalted]
+    - house_of: {planet: mercury, from: lagna, in: kendra}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 75.1-2}
+  - {book: Phaladeepika, ref: 6.1 (own sign or exaltation in a kendra; no strength clause)}
+  - {book: Brihat Samhita, ref: 68.1-2 (69.1-2 in Iyer's translation)}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 132}
+  text: 'Mahapurusha pattern: Mercury is angular from the lagna while occupying its own sign or its exaltation sign.'
+  text_hi: 'महापुरुष योग का स्वरूप: बुध लग्न से केंद्र में हो और साथ ही अपनी स्वराशि या उच्च राशि में हो।'
+  hi_status: draft
+- id: hamsa
+  name: Hamsa Yoga
+  name_hi: हंस योग
+  category: mahapurusha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: jupiter
+        in: [own, exalted]
+    - house_of: {planet: jupiter, from: lagna, in: kendra}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 75.1-2}
+  - {book: Phaladeepika, ref: 6.1 (own sign or exaltation in a kendra; no strength clause)}
+  - {book: Brihat Samhita, ref: 68.1-2 (69.1-2 in Iyer's translation)}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 135}
+  text: 'Mahapurusha pattern: Jupiter is angular from the lagna while occupying its own sign or its exaltation sign.'
+  text_hi: 'महापुरुष योग का स्वरूप: गुरु लग्न से केंद्र में हो और साथ ही अपनी स्वराशि या उच्च राशि में हो।'
+  hi_status: draft
+- id: malavya
+  name: Malavya Yoga
+  name_hi: मालव्य योग
+  category: mahapurusha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: venus
+        in: [own, exalted]
+    - house_of: {planet: venus, from: lagna, in: kendra}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 75.1-2}
+  - {book: Phaladeepika, ref: 6.1 (own sign or exaltation in a kendra; no strength clause)}
+  - {book: Brihat Samhita, ref: 68.1-2 (69.1-2 in Iyer's translation)}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 139}
+  text: 'Mahapurusha pattern: Venus is angular from the lagna while occupying its own sign or its exaltation sign.'
+  text_hi: 'महापुरुष योग का स्वरूप: शुक्र लग्न से केंद्र में हो और साथ ही अपनी स्वराशि या उच्च राशि में हो।'
+  hi_status: draft
+- id: sasa
+  name: Sasa Yoga
+  name_hi: शश योग
+  category: mahapurusha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: saturn
+        in: [own, exalted]
+    - house_of: {planet: saturn, from: lagna, in: kendra}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 75.1-2}
+  - {book: Phaladeepika, ref: 6.1 (own sign or exaltation in a kendra; no strength clause)}
+  - {book: Brihat Samhita, ref: 68.1-2 (69.1-2 in Iyer's translation)}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 141}
+  text: 'Mahapurusha pattern: Saturn is angular from the lagna while occupying its own sign or its exaltation sign.'
+  text_hi: 'महापुरुष योग का स्वरूप: शनि लग्न से केंद्र में हो और साथ ही अपनी स्वराशि या उच्च राशि में हो।'
+  hi_status: draft

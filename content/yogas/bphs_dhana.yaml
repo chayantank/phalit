@@ -1,0 +1,535 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: dhana_13_4
+  name: Dhana Yoga, 2nd and 11th lords (13.4)
+  name_hi: धनयोग, दूसरे और ग्यारहवें भाव के स्वामी (13.4)
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - exchange:
+        a: [2]
+        b: [11]
+    - all:
+      - association:
+          a: [2]
+          b: [11]
+          kinds: [conjunction]
+      - lord_in:
+          lord_of: 2
+          from: lagna
+          in: [1, 4, 5, 7, 9, 10]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '13.4'}
+  text: Lords of the 2nd and 11th swap signs, or conjoin with the 2nd lord placed in an angle or trine.
+  text_hi: दूसरे और ग्यारहवें भाव के स्वामियों में राशि-परिवर्तन हो, या उनकी युति हो और दूसरे भाव का स्वामी केंद्र या त्रिकोण
+    में हो।
+  hi_status: draft
+- id: dhana_13_5
+  name: Dhana Yoga (13.5)
+  name_hi: धनयोग (13.5)
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in: {lord_of: 2, from: lagna, in: kendra}
+    - any:
+      - house_of:
+          planet: lord_11
+          from: lord_2
+          in: [1, 5, 9]
+      - all:
+        - any:
+          - same_sign:
+              planets: [lord_11, jupiter]
+          - aspect_count:
+              target: lord_11
+              planets: [jupiter]
+              min: 1
+        - any:
+          - same_sign:
+              planets: [lord_11, venus]
+          - aspect_count:
+              target: lord_11
+              planets: [venus]
+              min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '13.5'}
+  text: Angular 2nd lord, plus either the 11th lord trine to it, or the 11th lord conjoined or aspected by both Jupiter and
+    Venus.
+  text_hi: केंद्र में दूसरे भाव का स्वामी, साथ में या तो ग्यारहवें भाव का स्वामी उससे त्रिकोण में हो, या ग्यारहवें भाव के
+    स्वामी की गुरु और शुक्र दोनों से युति हो या उस पर दोनों की दृष्टि हो।
+  hi_status: draft
+- id: dhana_41_2
+  name: Great wealth (41.2)
+  name_hi: प्रचुर धन (41.2)
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - all:
+      - house_of:
+          planet: venus
+          from: lagna
+          in: [5]
+      - dignity:
+          planet: venus
+          in: [own]
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [11]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.2'}
+  text: Venus own-sign in the 5th house together with Mars placed in the 11th.
+  text_hi: पाँचवें भाव में स्वराशि का शुक्र, साथ में ग्यारहवें भाव में मंगल।
+  hi_status: draft
+- id: dhana_41_3
+  name: Great wealth (41.3)
+  name_hi: प्रचुर धन (41.3)
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - all:
+      - house_of:
+          planet: mercury
+          from: lagna
+          in: [5]
+      - dignity:
+          planet: mercury
+          in: [own]
+    - count:
+        planets: [moon, mars, jupiter]
+        from: lagna
+        in: [11]
+        min: 3
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.3'}
+  text: Mercury own-sign in the 5th house together with Moon, Mars and Jupiter all in the 11th.
+  text_hi: पाँचवें भाव में स्वराशि का बुध, साथ में चन्द्र, मंगल और गुरु तीनों ग्यारहवें भाव में।
+  hi_status: draft
+- id: dhana_41_4
+  name: Great wealth (41.4)
+  name_hi: प्रचुर धन (41.4)
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - all:
+      - house_of:
+          planet: sun
+          from: lagna
+          in: [5]
+      - dignity:
+          planet: sun
+          in: [own]
+    - count:
+        planets: [saturn, moon, jupiter]
+        from: lagna
+        in: [11]
+        min: 3
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.4'}
+  text: Sun own-sign (Leo) in the 5th house together with Saturn, Moon and Jupiter all in the 11th.
+  text_hi: पाँचवें भाव में स्वराशि (सिंह) का सूर्य, साथ में शनि, चन्द्र और गुरु तीनों ग्यारहवें भाव में।
+  hi_status: draft
+- id: dhana_41_5
+  name: Great wealth (41.5)
+  name_hi: प्रचुर धन (41.5)
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - all:
+      - house_of:
+          planet: saturn
+          from: lagna
+          in: [5]
+      - dignity:
+          planet: saturn
+          in: [own]
+    - count:
+        planets: [sun, moon]
+        from: lagna
+        in: [11]
+        min: 2
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.5'}
+  text: Saturn own-sign in the 5th house together with Sun and Moon both in the 11th.
+  text_hi: पाँचवें भाव में स्वराशि का शनि, साथ में सूर्य और चन्द्र दोनों ग्यारहवें भाव में।
+  hi_status: draft
+- id: dhana_41_6
+  name: Great wealth (41.6)
+  name_hi: प्रचुर धन (41.6)
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - all:
+      - house_of:
+          planet: jupiter
+          from: lagna
+          in: [5]
+      - dignity:
+          planet: jupiter
+          in: [own]
+    - house_of:
+        planet: mercury
+        from: lagna
+        in: [11]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.6'}
+  text: Jupiter own-sign in the 5th house together with Mercury placed in the 11th.
+  text_hi: पाँचवें भाव में स्वराशि का गुरु, साथ में ग्यारहवें भाव में बुध।
+  hi_status: draft
+- id: dhana_41_7
+  name: Great wealth (41.7)
+  name_hi: प्रचुर धन (41.7)
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - all:
+      - house_of:
+          planet: mars
+          from: lagna
+          in: [5]
+      - dignity:
+          planet: mars
+          in: [own]
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [11]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.7'}
+  text: Mars own-sign in the 5th house together with Venus placed in the 11th.
+  text_hi: पाँचवें भाव में स्वराशि का मंगल, साथ में ग्यारहवें भाव में शुक्र।
+  hi_status: draft
+- id: dhana_41_8
+  name: Great wealth (41.8)
+  name_hi: प्रचुर धन (41.8)
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - all:
+      - house_of:
+          planet: moon
+          from: lagna
+          in: [5]
+      - dignity:
+          planet: moon
+          in: [own]
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [11]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.8'}
+  text: Moon own-sign (Cancer) in the 5th house together with Saturn placed in the 11th.
+  text_hi: पाँचवें भाव में स्वराशि (कर्क) का चन्द्र, साथ में ग्यारहवें भाव में शनि।
+  hi_status: draft
+- id: dhana_41_9
+  name: 'Wealth: Sun in own sign rising (41.9)'
+  name_hi: 'धन: लग्न में स्वराशि का सूर्य (41.9)'
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [1]
+    - dignity:
+        planet: sun
+        in: [own]
+    - any:
+      - same_sign:
+          planets: [sun, mars]
+      - aspect_count:
+          target: sun
+          planets: [mars]
+          min: 1
+    - any:
+      - same_sign:
+          planets: [sun, jupiter]
+      - aspect_count:
+          target: sun
+          planets: [jupiter]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.9'}
+  text: Sun own-sign in lagna, with Mars and Jupiter each either conjoining or aspecting it.
+  text_hi: लग्न में स्वराशि का सूर्य, और मंगल तथा गुरु में से प्रत्येक की उससे युति हो या उस पर दृष्टि हो।
+  hi_status: draft
+- id: dhana_41_10
+  name: 'Wealth: Moon in own sign rising (41.10)'
+  name_hi: 'धन: लग्न में स्वराशि का चन्द्र (41.10)'
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1]
+    - dignity:
+        planet: moon
+        in: [own]
+    - any:
+      - same_sign:
+          planets: [moon, mercury]
+      - aspect_count:
+          target: moon
+          planets: [mercury]
+          min: 1
+    - any:
+      - same_sign:
+          planets: [moon, jupiter]
+      - aspect_count:
+          target: moon
+          planets: [jupiter]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.10'}
+  text: Moon own-sign in lagna, with Mercury and Jupiter each either conjoining or aspecting it.
+  text_hi: लग्न में स्वराशि का चन्द्र, और बुध तथा गुरु में से प्रत्येक की उससे युति हो या उस पर दृष्टि हो।
+  hi_status: draft
+- id: dhana_41_11
+  name: 'Wealth: Mars in own sign rising (41.11)'
+  name_hi: 'धन: लग्न में स्वराशि का मंगल (41.11)'
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [1]
+    - dignity:
+        planet: mars
+        in: [own]
+    - any:
+      - same_sign:
+          planets: [mars, mercury]
+      - aspect_count:
+          target: mars
+          planets: [mercury]
+          min: 1
+    - any:
+      - same_sign:
+          planets: [mars, venus]
+      - aspect_count:
+          target: mars
+          planets: [venus]
+          min: 1
+    - any:
+      - same_sign:
+          planets: [mars, saturn]
+      - aspect_count:
+          target: mars
+          planets: [saturn]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.11'}
+  text: Mars own-sign in lagna, with Mercury, Venus and Saturn each either conjoining or aspecting it.
+  text_hi: लग्न में स्वराशि का मंगल, और बुध, शुक्र तथा शनि में से प्रत्येक की उससे युति हो या उस पर दृष्टि हो।
+  hi_status: draft
+- id: dhana_41_12
+  name: 'Wealth: Mercury in own sign rising (41.12)'
+  name_hi: 'धन: लग्न में स्वराशि का बुध (41.12)'
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: mercury
+        from: lagna
+        in: [1]
+    - dignity:
+        planet: mercury
+        in: [own]
+    - any:
+      - same_sign:
+          planets: [mercury, saturn]
+      - aspect_count:
+          target: mercury
+          planets: [saturn]
+          min: 1
+    - any:
+      - same_sign:
+          planets: [mercury, jupiter]
+      - aspect_count:
+          target: mercury
+          planets: [jupiter]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.12'}
+  text: Mercury own-sign in lagna, with Saturn and Jupiter each either conjoining or aspecting it.
+  text_hi: लग्न में स्वराशि का बुध, और शनि तथा गुरु में से प्रत्येक की उससे युति हो या उस पर दृष्टि हो।
+  hi_status: draft
+- id: dhana_41_13
+  name: 'Wealth: Jupiter in own sign rising (41.13)'
+  name_hi: 'धन: लग्न में स्वराशि का गुरु (41.13)'
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [1]
+    - dignity:
+        planet: jupiter
+        in: [own]
+    - any:
+      - same_sign:
+          planets: [jupiter, mercury]
+      - aspect_count:
+          target: jupiter
+          planets: [mercury]
+          min: 1
+    - any:
+      - same_sign:
+          planets: [jupiter, mars]
+      - aspect_count:
+          target: jupiter
+          planets: [mars]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.13'}
+  text: Jupiter own-sign in lagna, with Mercury and Mars each either conjoining or aspecting it.
+  text_hi: लग्न में स्वराशि का गुरु, और बुध तथा मंगल में से प्रत्येक की उससे युति हो या उस पर दृष्टि हो।
+  hi_status: draft
+- id: dhana_41_14
+  name: 'Wealth: Venus in own sign rising (41.14)'
+  name_hi: 'धन: लग्न में स्वराशि का शुक्र (41.14)'
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [1]
+    - dignity:
+        planet: venus
+        in: [own]
+    - any:
+      - same_sign:
+          planets: [venus, saturn]
+      - aspect_count:
+          target: venus
+          planets: [saturn]
+          min: 1
+    - any:
+      - same_sign:
+          planets: [venus, mercury]
+      - aspect_count:
+          target: venus
+          planets: [mercury]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.14'}
+  text: Venus own-sign in lagna, with Saturn and Mercury each either conjoining or aspecting it.
+  text_hi: लग्न में स्वराशि का शुक्र, और शनि तथा बुध में से प्रत्येक की उससे युति हो या उस पर दृष्टि हो।
+  hi_status: draft
+- id: dhana_41_15
+  name: 'Wealth: Saturn in own sign rising (41.15)'
+  name_hi: 'धन: लग्न में स्वराशि का शनि (41.15)'
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [1]
+    - dignity:
+        planet: saturn
+        in: [own]
+    - any:
+      - same_sign:
+          planets: [saturn, mars]
+      - aspect_count:
+          target: saturn
+          planets: [mars]
+          min: 1
+    - any:
+      - same_sign:
+          planets: [saturn, jupiter]
+      - aspect_count:
+          target: saturn
+          planets: [jupiter]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '41.15'}
+  text: Saturn own-sign in lagna, with Mars and Jupiter each either conjoining or aspecting it.
+  text_hi: लग्न में स्वराशि का शनि, और मंगल तथा गुरु में से प्रत्येक की उससे युति हो या उस पर दृष्टि हो।
+  hi_status: draft

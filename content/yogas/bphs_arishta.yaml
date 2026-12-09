@@ -1,0 +1,402 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: arishta_9_3a
+  name: 'Balarishta: Moon in a dusthana aspected by a malefic (9.3-6)'
+  name_hi: 'बालारिष्ट: दुःस्थान में चन्द्र पर पाप ग्रह की दृष्टि (9.3-6)'
+  category: arishta
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of: {planet: moon, from: lagna, in: dusthana}
+    - aspect_count: {target: moon, planets: natural_malefics, min: 1}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 9.3-6}
+  text: Moon in a dusthana under a natural malefic's aspect. Classical indicator of death in infancy; a benefic aspect stretches
+    the span to roughly eight years.
+  text_hi: दुःस्थान में चन्द्र पर नैसर्गिक पाप ग्रह की दृष्टि। शैशव में मृत्यु का शास्त्रीय संकेत; शुभ ग्रह की दृष्टि होने
+    पर आयु लगभग आठ वर्ष तक बढ़ जाती है।
+  hi_status: draft
+  note: to confirm
+- id: arishta_9_3c
+  name: 'Evil to mother and brother: Sun, Mars, Saturn in the 5th (9.3-6)'
+  name_hi: 'माता और भाई को कष्ट: पाँचवें भाव में सूर्य, मंगल, शनि (9.3-6)'
+  category: arishta
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    count:
+      planets: [sun, mars, saturn]
+      from: lagna
+      in: [5]
+      min: 3
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 9.3-6}
+  text: Sun, Mars and Saturn all occupy the 5th house together.
+  text_hi: सूर्य, मंगल और शनि तीनों एक साथ पाँचवें भाव में हों।
+  hi_status: draft
+- id: arishta_9_3d
+  name: 'Balarishta: afflicted Mars in the 1st or 8th (9.3-6)'
+  name_hi: 'बालारिष्ट: पहले या आठवें भाव में पीड़ित मंगल (9.3-6)'
+  category: arishta
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [1, 8]
+    - any:
+      - same_sign:
+          planets: [mars, saturn]
+      - same_sign:
+          planets: [mars, sun]
+      - aspect_count: {target: mars, planets: natural_malefics, min: 1}
+    - aspect_count: {target: mars, planets: natural_benefics, max: 0}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 9.3-6}
+  text: Mars in lagna or the 8th, either sharing a sign with Saturn or the Sun or under malefic aspect, while free of any
+    benefic aspect.
+  text_hi: लग्न या आठवें भाव में मंगल, जो शनि या सूर्य के साथ एक राशि में हो या पाप ग्रह की दृष्टि में हो, और किसी भी शुभ
+    ग्रह की दृष्टि से मुक्त हो।
+  hi_status: draft
+- id: arishta_9_7a
+  name: Balarishta (9.7-11, first)
+  name_hi: बालारिष्ट (9.7-11, पहला)
+  category: arishta
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - aspect_count:
+        target: lagna
+        planets: [saturn]
+        min: 1
+    - aspect_count:
+        target: lagna
+        planets: [mars]
+        min: 1
+    - same_sign:
+        planets: [sun, rahu]
+    - same_sign:
+        planets: [moon, rahu]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 9.7-11}
+  text: Saturn and Mars both aspect lagna, while Sun and Moon each share Rahu's sign.
+  text_hi: शनि और मंगल दोनों की लग्न पर दृष्टि हो, जबकि सूर्य और चन्द्र में से प्रत्येक राहु के साथ एक ही राशि में हो।
+  hi_status: draft
+- id: arishta_9_7b
+  name: Balarishta (9.7-11, second)
+  name_hi: बालारिष्ट (9.7-11, दूसरा)
+  category: arishta
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [10]
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [6]
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [7]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 9.7-11}
+  text: Saturn placed 10th, Moon 6th and Mars 7th from lagna.
+  text_hi: लग्न से दसवें भाव में शनि, छठे में चन्द्र और सातवें में मंगल।
+  hi_status: draft
+- id: arishta_9_7c
+  name: Balarishta (9.7-11, third)
+  name_hi: बालारिष्ट (9.7-11, तीसरा)
+  category: arishta
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [1]
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [8]
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [3]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 9.7-11}
+  text: Saturn placed in lagna, Moon in the 8th and Jupiter in the 3rd.
+  text_hi: लग्न में शनि, आठवें भाव में चन्द्र और तीसरे में गुरु।
+  hi_status: draft
+- id: arishta_9_7d
+  name: Balarishta (9.7-11, fourth)
+  name_hi: बालारिष्ट (9.7-11, चौथा)
+  category: arishta
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [9]
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [7]
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [11]
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [11]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 9.7-11}
+  text: Sun placed 9th, Mars 7th, with Jupiter and Venus both in the 11th.
+  text_hi: नौवें भाव में सूर्य, सातवें में मंगल, तथा गुरु और शुक्र दोनों ग्यारहवें भाव में।
+  hi_status: draft
+- id: arishta_9_12
+  name: Balarishta (9.12)
+  name_hi: बालारिष्ट (9.12)
+  category: arishta
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1, 7, 8]
+    - count:
+        planets: natural_malefics
+        from: moon
+        in: [1]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: moon
+        in: [1]
+        max: 0
+    - aspect_count: {target: moon, planets: natural_benefics, max: 0}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '9.12'}
+  text: Moon in the 1st, 7th or 8th sharing a sign with a natural malefic, with no natural benefic conjoining or aspecting
+    her.
+  text_hi: पहले, सातवें या आठवें भाव में चन्द्र किसी नैसर्गिक पाप ग्रह के साथ एक राशि में हो, और कोई नैसर्गिक शुभ ग्रह न उससे
+    युति करे न उस पर दृष्टि डाले।
+  hi_status: draft
+- id: arishta_9_17
+  name: Balarishta (9.17)
+  name_hi: बालारिष्ट (9.17)
+  category: arishta
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [1]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [7]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: moon
+        in: [1]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: moon
+        in: [1]
+        max: 0
+    - aspect_count: {target: moon, planets: natural_benefics, max: 0}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '9.17'}
+  text: Natural malefics tenant the 1st and 7th, a malefic accompanies the Moon, and no natural benefic conjoins or aspects
+    her.
+  text_hi: नैसर्गिक पाप ग्रह पहले और सातवें भाव में हों, कोई पाप ग्रह चन्द्र के साथ हो, और कोई नैसर्गिक शुभ ग्रह न चन्द्र
+    से युति करे न उस पर दृष्टि डाले।
+  hi_status: draft
+- id: arishta_9_19
+  name: Balarishta (9.19)
+  name_hi: बालारिष्ट (9.19)
+  category: arishta
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1, 7, 8, 12]
+    - count:
+        planets: natural_malefics
+        from: moon
+        in: [2]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: moon
+        in: [12]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '9.19'}
+  text: Moon in lagna, 7th, 8th or 12th, flanked by natural malefics in the signs on either side of her.
+  text_hi: लग्न, सातवें, आठवें या बारहवें भाव में चन्द्र, जिसके दोनों ओर की राशियों में नैसर्गिक पाप ग्रह हों।
+  hi_status: draft
+- id: arishta_9_20
+  name: Balarishta with mother (9.20)
+  name_hi: माता सहित बालारिष्ट (9.20)
+  category: arishta
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1]
+    - count:
+        planets: natural_malefics
+        from: moon
+        in: [2]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: moon
+        in: [12]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [7, 8]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '9.20'}
+  text: Moon in lagna flanked by natural malefics in the 2nd and 12th from her, plus a malefic in the 7th or 8th.
+  text_hi: लग्न में चन्द्र, जिससे दूसरे और बारहवें स्थान में नैसर्गिक पाप ग्रह हों, और साथ ही सातवें या आठवें भाव में कोई
+    पाप ग्रह हो।
+  hi_status: draft
+- id: arishta_9_21
+  name: Balarishta (9.21)
+  name_hi: बालारिष्ट (9.21)
+  category: arishta
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [12]
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [9]
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [8]
+    - aspect_count: {target: sun, planets: natural_benefics, max: 0}
+    - aspect_count: {target: mars, planets: natural_benefics, max: 0}
+    - aspect_count: {target: saturn, planets: natural_benefics, max: 0}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '9.21'}
+  text: Saturn 12th, Sun 9th and Mars 8th from lagna, with no natural benefic aspecting any of the three.
+  text_hi: लग्न से बारहवें भाव में शनि, नौवें में सूर्य और आठवें में मंगल, और इन तीनों में से किसी पर भी नैसर्गिक शुभ ग्रह
+    की दृष्टि न हो।
+  hi_status: draft
+- id: arishta_bhanga_10_2
+  name: 'Arishta cancelled: benefic in a kendra (10.2)'
+  name_hi: 'अरिष्ट-भंग: केंद्र में शुभ ग्रह (10.2)'
+  category: arishta_bhanga
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    count:
+      planets: [mercury, jupiter, venus]
+      from: lagna
+      in: kendra
+      min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '10.2'}
+  text: Mercury, Jupiter or Venus in an angle from lagna. Classically cancels the preceding infant-mortality indications.
+  text_hi: लग्न से केंद्र में बुध, गुरु या शुक्र। शास्त्रीय रूप से यह पूर्ववर्ती शिशु-मृत्यु संकेतों को निरस्त करता है।
+  hi_status: draft
+- id: arishta_bhanga_10_3
+  name: 'Arishta cancelled: strong Jupiter rising (10.3-4)'
+  name_hi: 'अरिष्ट-भंग: लग्न में बलवान गुरु (10.3-4)'
+  category: arishta_bhanga
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    any:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [1]
+    - lord_in: {lord_of: 1, from: lagna, in: kendra}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 10.3-4}
+  text: Jupiter in lagna, or the lagna lord in an angle; strength is not evaluated. Classically counters the infant-mortality
+    indications.
+  text_hi: लग्न में गुरु, या लग्न का स्वामी केंद्र में; बल का मूल्यांकन नहीं किया जाता। शास्त्रीय रूप से यह शिशु-मृत्यु संकेतों
+    का प्रतिकार करता है।
+  hi_status: draft

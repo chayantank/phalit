@@ -1,0 +1,3486 @@
+# Hindi fields (text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+# Graha phal: each graha in each house from the lagna (whole-sign), with classical modifiers.
+# Base ids phal_gb_<planet>_<house>; *_sens companions hold the hard classical statements (sensitive: true).
+- id: phal_gb_sun_1
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [1]
+  source:
+  - {book: Phaladeepika, ref: '8.1'}
+  - {book: 'Brihat Jataka', ref: '20.1'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112}
+  text: The Sun on the ascendant gives a proud, self-willed and courageous temperament with a strong sense of personal dignity
+    and an appetite for challenge. The classics also note impatience, a quick temper and slowness in getting work started,
+    so cultivating patience and warmth pays off. The eyes and a heat-prone constitution deserve routine care.
+  text_hi: लग्न में सूर्य जातक को स्वाभिमानी, दृढ़ इच्छाशक्ति वाला और साहसी बनाता है; चुनौतियों से जूझने का उत्साह रहता है।
+    शास्त्र अधीरता, जल्दी क्रोध और काम शुरू करने में ढिलाई की ओर भी संकेत करते हैं, इसलिए धैर्य और नम्रता का अभ्यास लाभ देता
+    है। नेत्रों और शरीर की गर्मी का नियमित ध्यान रखें।
+  hi_status: draft
+  note: BJ 20.1 and PD 8.1 are mostly harsh (unkind, weak sight, irritable); Raman adds righteousness, generosity and political
+    success.
+- id: phal_gb_sun_1_aries
+  topic: wealth
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [1]
+    - sign_count:
+        planets: [lagna]
+        signs: [aries]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '20.1'}
+  - {book: Phaladeepika, ref: '8.1'}
+  text: 'Brihat Jataka promises wealth and standing. Both Varahamihira and Mantreswara single out the eyes as the weak
+    point of this combination, so regular eye check-ups are a sensible habit.'
+  text_hi: 'बृहज्जातक धन और प्रतिष्ठा का वचन देता है। वराहमिहिर और मंत्रेश्वर दोनों इस योग में नेत्रों को कमज़ोर पक्ष
+    बताते हैं, इसलिए आँखों की नियमित जाँच करवाना उचित है।'
+  hi_status: draft
+- id: phal_gb_sun_1_cancer
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [1]
+    - sign_count:
+        planets: [lagna]
+        signs: [cancer]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '20.1'}
+  - {book: Phaladeepika, ref: '8.1'}
+  text: 'Both Brihat Jataka and Phaladeepika name a specific trouble of the eye, such as a spot, film or swelling.
+    Protecting the eyes and treating small eye complaints early is advised.'
+  text_hi: 'बृहज्जातक और फलदीपिका दोनों आँख की किसी विशेष तकलीफ़ (धब्बा, झिल्ली या सूजन) का उल्लेख करते हैं। आँखों की
+    सुरक्षा करें और छोटी तकलीफ़ का भी समय पर उपचार कराएँ।'
+  hi_status: draft
+- id: phal_gb_sun_1_leo
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [1]
+    - sign_count:
+        planets: [lagna]
+        signs: [leo]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '20.1'}
+  - {book: Phaladeepika, ref: '8.1'}
+  text: 'Both Brihat Jataka and Phaladeepika speak of poor vision at night. Night driving and eye strain should be
+    handled with care, and the eyes checked regularly.'
+  text_hi: 'बृहज्जातक और फलदीपिका दोनों रात में कम दिखने (रतौंधी) की बात कहते हैं। रात में वाहन चलाते समय सावधानी रखें
+    और आँखों की नियमित जाँच कराएँ।'
+  hi_status: draft
+- id: phal_gb_sun_1_libra
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [1]
+    - sign_count:
+        planets: [lagna]
+        signs: [libra]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '20.1'}
+  - {book: Phaladeepika, ref: '8.1'}
+  text: 'For this combination Brihat Jataka predicts serious trouble with sight and financial hardship, and Phaladeepika
+    speaks of poverty and the loss of children. These statements should be weighed against the rest of the chart before
+    anything is said.'
+  text_hi: 'इस योग के लिए बृहज्जातक दृष्टि की गंभीर समस्या और आर्थिक कठिनाई बताता है, और फलदीपिका दरिद्रता तथा
+    संतान-हानि की बात कहती है। कुछ भी कहने से पहले इन कथनों को पूरी कुंडली के साथ तौलना चाहिए।'
+  hi_status: draft
+- id: phal_gb_sun_2
+  topic: wealth
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.1'}
+  - {book: Phaladeepika, ref: '8.2'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112}
+  text: 'The Sun in the second house gives real earning power and an authoritative way of speaking, but money tends to attract
+    claims: taxes, official disputes or penalties can take a share, so keep finances clean and documented. Speech can turn
+    blunt or stubborn, and the face, teeth and mouth need care.'
+  text_hi: 'द्वितीय भाव में सूर्य अच्छी कमाई की क्षमता और प्रभावशाली वाणी देता है, पर धन पर दावे भी आते हैं: कर, सरकारी विवाद
+    या जुर्माने उसका हिस्सा ले सकते हैं, इसलिए हिसाब-किताब साफ़ और लिखित रखें। वाणी रूखी या हठी हो सकती है; चेहरे, दाँतों
+    और मुँह का ध्यान रखें।'
+  hi_status: draft
+  note: 'BJ 20.1 and Raman: good earnings, with losses to the state or through litigation; PD 8.2 (Sanskrit) instead says
+    lacking learning, modesty and wealth, with faltering speech.'
+- id: phal_gb_sun_3
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.2'}
+  - {book: Phaladeepika, ref: '8.2'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112}
+  text: 'The Sun in the third house is one of its best placements: courage, initiative and a sharp, practical mind, with success
+    that comes from personal effort and enterprise. Generosity and reputation grow together. Phaladeepika adds that relations
+    with siblings or close kin can turn competitive, so some diplomacy within the family helps.'
+  text_hi: 'तृतीय भाव में सूर्य की यह उत्तम स्थितियों में से एक है: साहस, पहल और तीक्ष्ण व्यावहारिक बुद्धि, तथा अपने परिश्रम
+    और उद्यम से सफलता। उदारता और यश साथ-साथ बढ़ते हैं। फलदीपिका जोड़ती है कि भाई-बहनों या निकट संबंधियों से प्रतिस्पर्धा हो
+    सकती है, इसलिए परिवार में कुछ कूटनीति से काम लें।'
+  hi_status: draft
+- id: phal_gb_sun_4
+  topic: home
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.2'}
+  - {book: Phaladeepika, ref: '8.2'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112}
+  text: 'The Sun in the fourth house makes domestic life and peace of mind harder to settle: the classics describe restlessness
+    at home, strained ties with relatives and less ease from land, home or vehicles. Service under government or large institutions
+    is favoured, and Raman notes success abroad and after middle age. Guard inherited property carefully.'
+  text_hi: 'चतुर्थ भाव में सूर्य हो तो घरेलू जीवन और मन की शांति स्थिर होने में समय लगता है: शास्त्र घर में बेचैनी, संबंधियों
+    से तनाव और भूमि, मकान या वाहन के सुख में कमी बताते हैं। सरकारी या बड़ी संस्थाओं की सेवा अनुकूल रहती है, और रमन विदेश में
+    तथा मध्य आयु के बाद सफलता बताते हैं। पैतृक संपत्ति को सावधानी से संभालें।'
+  hi_status: draft
+- id: phal_gb_sun_5
+  topic: children
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.2'}
+  - {book: Phaladeepika, ref: '8.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112}
+  text: The Sun in the fifth house sharpens intelligence and gives a taste for the arts and for independent judgement. The
+    classics treat it as less helpful for easy money and for matters of children, so speculation is best avoided and family
+    plans given patience and care.
+  text_hi: पंचम भाव में सूर्य बुद्धि को तीक्ष्ण करता है और कला तथा स्वतंत्र निर्णय की रुचि देता है। शास्त्र इसे आसान धन और
+    संतान संबंधी विषयों के लिए कम सहायक मानते हैं, इसलिए सट्टे से बचें और पारिवारिक योजनाओं में धैर्य तथा सावधानी रखें।
+  hi_status: draft
+- id: phal_gb_sun_5_sens
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.2'}
+  - {book: Phaladeepika, ref: '8.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112}
+  text: Brihat Jataka, Phaladeepika and Raman all link the Sun in the fifth with few or no sons and limited wealth; Phaladeepika
+    also mentions reduced longevity and Raman early danger to the father. Judge these only together with the fifth lord, Jupiter
+    and the whole chart.
+  text_hi: बृहज्जातक, फलदीपिका और रमन तीनों पंचम सूर्य को कम या न पुत्र और सीमित धन से जोड़ते हैं; फलदीपिका आयु में कमी और
+    रमन पिता को आरंभिक संकट भी बताते हैं। इनका निर्णय केवल पंचमेश, गुरु और पूरी कुंडली के साथ करें।
+  hi_status: draft
+- id: phal_gb_sun_6
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.2'}
+  - {book: Phaladeepika, ref: '8.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112-113}
+  text: The Sun in the sixth house gives the strength to beat competition and handle disputes, with good administrative and
+    organising ability. Most authorities promise victory over rivals, recognition and steady means. Keep an eye on digestion
+    and avoid needless confrontations.
+  text_hi: षष्ठ भाव में सूर्य प्रतिस्पर्धा जीतने और विवाद सँभालने की शक्ति तथा अच्छी प्रशासनिक और संगठन क्षमता देता है। अधिकांश
+    आचार्य शत्रुओं पर विजय, मान-सम्मान और स्थिर साधन का वचन देते हैं। पाचन का ध्यान रखें और अनावश्यक टकराव से बचें।
+  hi_status: draft
+  note: 'BJ 20.2 reads: strong but overcome by an enemy. The translator records a variant reading (enemies destroyed) and
+    Satyacharya''s view (free from enemies, illness and grief); PD 8.3 and Raman side with victory.'
+- id: phal_gb_sun_7
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.3'}
+  - {book: Phaladeepika, ref: '8.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: The Sun in the seventh house brings a strong-willed partner, or a strong ego in partnership, and marriage usually
+    needs more patience and give-and-take than average; Raman notes it often comes late. Dealings with officials can turn
+    adversarial, and travel is frequent. Mutual respect and equality are the keys to harmony.
+  text_hi: सप्तम भाव में सूर्य दृढ़ इच्छा वाला जीवनसाथी या साझेदारी में प्रबल अहं देता है, और विवाह में सामान्य से अधिक धैर्य
+    तथा लेन-देन की आवश्यकता होती है; रमन के अनुसार विवाह प्रायः देर से होता है। अधिकारियों से व्यवहार में विरोध उभर सकता है
+    और यात्राएँ अधिक होती हैं। आपसी सम्मान और बराबरी ही सामंजस्य की कुंजी है।
+  hi_status: draft
+- id: phal_gb_sun_7_sens
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [7]
+  source:
+  - {book: Phaladeepika, ref: '8.3'}
+  - {book: 'Brihat Jataka', ref: '20.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: Phaladeepika describes the Sun in the seventh as possibly leaving the native without a wife and facing the displeasure
+    of rulers; Brihat Jataka speaks of humiliation through women and Raman of a troubled marriage. Weigh this with Venus and
+    the seventh lord before saying anything.
+  text_hi: फलदीपिका सप्तम सूर्य से पत्नी के अभाव और राजा की अप्रसन्नता की संभावना बताती है; बृहज्जातक स्त्रियों के कारण अपमान
+    और रमन कष्टमय विवाह की बात कहते हैं। कुछ कहने से पहले शुक्र और सप्तमेश के साथ इसका विचार करें।
+  hi_status: draft
+- id: phal_gb_sun_8
+  topic: health
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [8]
+  source:
+  - {book: Phaladeepika, ref: '8.3'}
+  - {book: 'Brihat Jataka', ref: '20.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: The Sun in the eighth house points to ups and downs in money and friendships, and to sudden, unplanned gains or expenses.
+    It favours research and investigative work. Eyesight and general vitality deserve regular attention.
+  text_hi: अष्टम भाव में सूर्य धन और मित्रता में उतार-चढ़ाव तथा अचानक, अनियोजित लाभ या खर्च की ओर संकेत करता है। यह शोध और
+    खोजी कार्यों के अनुकूल है। दृष्टि और सामान्य जीवन-शक्ति का नियमित ध्यान रखें।
+  hi_status: draft
+- id: phal_gb_sun_8_sens
+  topic: longevity
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [8]
+  source:
+  - {book: Phaladeepika, ref: '8.3'}
+  - {book: 'Brihat Jataka', ref: '20.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: Phaladeepika gives the Sun in the eighth a shorter life, loss of wealth and friends and poor sight; Brihat Jataka
+    gives few sons and failing sight. Raman disagrees on the lifespan and gives long life. Judge longevity only by the full
+    classical methods.
+  text_hi: फलदीपिका अष्टम सूर्य को अल्प आयु, धन और मित्रों की हानि तथा कमज़ोर दृष्टि देती है; बृहज्जातक कम पुत्र और दृष्टि-दोष
+    बताता है। आयु के विषय में रमन असहमत हैं और दीर्घायु बताते हैं। आयु का निर्णय केवल पूर्ण शास्त्रीय विधि से करें।
+  hi_status: draft
+  note: PD 8.3 (short life) vs Raman p. 113 (long life).
+- id: phal_gb_sun_9
+  topic: spirituality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.3'}
+  - {book: 'Phaladeepika', ref: '8.4'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: The Sun in the ninth house gives a principled, religious and philosophical outlook, with respect for teachers and
+    tradition. Brihat Jataka and Raman promise children, means and comfort, mostly earned by one's own effort rather than
+    inherited. Relations with the father can be formal or distant.
+  text_hi: नवम भाव में सूर्य सिद्धांतप्रिय, धार्मिक और दार्शनिक दृष्टि तथा गुरुओं और परंपरा के प्रति आदर देता है। बृहज्जातक
+    और रमन संतान, साधन और सुख का वचन देते हैं, जो प्रायः विरासत से अधिक अपने परिश्रम से मिलते हैं। पिता से संबंध औपचारिक या
+    दूरी वाले रह सकते हैं।
+  hi_status: draft
+  note: 'BJ 20.3: sons, wealth and comfort; the translator records a variant (neither sons nor wealth) and Satyacharya''s
+    harsher view.'
+- id: phal_gb_sun_9_sens
+  topic: father
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'Phaladeepika', ref: '8.4'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: Phaladeepika says the native with the Sun in the ninth may lose the father, and Raman notes little patrimony. Confirm
+    with the ninth lord and the Sun's strength before drawing a conclusion.
+  text_hi: फलदीपिका के अनुसार नवम सूर्य वाले जातक को पिता का वियोग हो सकता है, और रमन कम पैतृक संपत्ति बताते हैं। निष्कर्ष
+    से पहले नवमेश और सूर्य के बल से पुष्टि करें।
+  hi_status: draft
+- id: phal_gb_sun_10
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.3'}
+  - {book: 'Phaladeepika', ref: '8.4'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: 'The Sun in the tenth house is one of its strongest positions: authority, recognition and success in public life,
+    government or leadership roles. All three sources agree on fame, wealth, vehicles and personal influence. The native does
+    best with real responsibility, and should keep pride from alienating colleagues.'
+  text_hi: 'दशम भाव में सूर्य की यह सबसे बलवान स्थितियों में से है: अधिकार, मान्यता और सार्वजनिक जीवन, शासन या नेतृत्व में
+    सफलता। तीनों ग्रंथ यश, धन, वाहन और व्यक्तिगत प्रभाव पर एकमत हैं। जातक वास्तविक ज़िम्मेदारी मिलने पर सबसे अच्छा करता है;
+    अहंकार से सहकर्मियों को दूर न करें।'
+  hi_status: draft
+- id: phal_gb_sun_11
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.3'}
+  - {book: 'Phaladeepika', ref: '8.4'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: 'The Sun in the eleventh house is excellent for income and the fulfilment of ambitions: the classics promise substantial
+    wealth, influence and relatively few sorrows. Gains come through powerful friends, government and senior people. Raman
+    notes some rivalry from those envious of the native''s rise.'
+  text_hi: 'एकादश भाव में सूर्य आय और महत्वाकांक्षाओं की पूर्ति के लिए उत्तम है: शास्त्र प्रचुर धन, प्रभाव और अपेक्षाकृत कम
+    दुःख का वचन देते हैं। लाभ प्रभावशाली मित्रों, शासन और वरिष्ठ लोगों से मिलता है। रमन बताते हैं कि जातक की उन्नति से कुछ
+    लोग ईर्ष्यावश विरोधी बन सकते हैं।'
+  hi_status: draft
+- id: phal_gb_sun_12
+  topic: spirituality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.3'}
+  - {book: 'Phaladeepika', ref: '8.4'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: The Sun in the twelfth house turns attention inward and towards distant places, spiritual or occult study and work
+    away from the limelight. Expenses tend to run high and recognition can be slow, so budgeting and patience matter. Relations
+    with the father and the health of the eyes need care.
+  text_hi: द्वादश भाव में सूर्य ध्यान को भीतर की ओर, दूर स्थानों, आध्यात्मिक या गूढ़ विद्याओं और प्रसिद्धि से दूर कार्य की
+    ओर ले जाता है। खर्च अधिक रहते हैं और मान्यता देर से मिलती है, इसलिए बजट और धैर्य ज़रूरी हैं। पिता से संबंध और आँखों का
+    ध्यान रखें।
+  hi_status: draft
+- id: phal_gb_sun_12_sens
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'Phaladeepika', ref: '8.4'}
+  - {book: 'Brihat Jataka', ref: '20.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
+  text: Phaladeepika adds that the Sun in the twelfth leaves the native short of wealth and children and at odds with the
+    father; Raman gives little happiness from children, and Brihat Jataka speaks of one who falls away from his religion.
+  text_hi: फलदीपिका जोड़ती है कि द्वादश सूर्य से धन और संतान की कमी तथा पिता से वैमनस्य होता है; रमन संतान से कम सुख बताते
+    हैं, और बृहज्जातक धर्म से विमुख होने की बात कहता है।
+  hi_status: draft
+- id: phal_gb_moon_1
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.4'}
+  - {book: 'Phaladeepika', ref: '8.5'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: 'The Moon on the ascendant gives a sensitive, imaginative and sociable nature, an attractive presence and a love of
+    travel and change. Moods and opinions can shift quickly, so routines and grounding help. The result depends heavily on
+    the Moon''s strength: a bright, well-placed Moon makes this placement very favourable, a weak one makes it harder.'
+  text_hi: 'लग्न में चंद्रमा संवेदनशील, कल्पनाशील और मिलनसार स्वभाव, आकर्षक व्यक्तित्व तथा यात्रा और परिवर्तन का शौक देता
+    है। मन और विचार जल्दी बदल सकते हैं, इसलिए नियमित दिनचर्या और स्थिरता सहायक है। फल बहुत हद तक चंद्र-बल पर निर्भर है: बलवान,
+    शुभ चंद्रमा इसे अत्यंत अनुकूल बनाता है, निर्बल चंद्रमा कठिन।'
+  hi_status: draft
+- id: phal_gb_moon_1_waxing
+  topic: health
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1]
+    - moon_phase:
+        in: [waxing]
+  source:
+  - {book: 'Phaladeepika', ref: '8.5'}
+  text: 'Phaladeepika promises a sturdy constitution, good vitality, fearlessness, strength and prosperity. This is the
+    favourable form of the placement.'
+  text_hi: 'फलदीपिका दृढ़ शरीर, अच्छी जीवन-शक्ति, निर्भयता, बल और समृद्धि का वचन देती है। यह इस स्थिति का शुभ रूप है।'
+  hi_status: draft
+- id: phal_gb_moon_1_waning
+  topic: longevity
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1]
+    - moon_phase:
+        in: [waning]
+  source:
+  - {book: 'Phaladeepika', ref: '8.5'}
+  text: 'Phaladeepika reverses here the good results it gives a waxing Moon: weaker constitution and vitality, less
+    confidence and wealth, and a shorter span of life.'
+  text_hi: 'फलदीपिका यहाँ शुक्ल पक्ष के चंद्रमा वाले शुभ फलों को उलट देती है: दुर्बल शरीर और जीवन-शक्ति, कम आत्मविश्वास
+    और धन, तथा अल्प आयु।'
+  hi_status: draft
+- id: phal_gb_moon_1_cancer_aries_taurus
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1]
+    - sign_count:
+        planets: [lagna]
+        signs: [cancer, aries, taurus]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '20.4'}
+  text: 'Brihat Jataka sets aside the usual cautions for this placement and promises prosperity, a growing family and
+    wealth.'
+  text_hi: 'बृहज्जातक इस स्थिति की सामान्य चेतावनियाँ हटाकर समृद्धि, बढ़ता परिवार और धन का वचन देता है।'
+  hi_status: draft
+- id: phal_gb_moon_1_sens
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1]
+    - not:
+        sign_count:
+          planets: [lagna]
+          signs: [cancer, aries, taurus]
+          min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '20.4'}
+  - {book: 'Phaladeepika', ref: '8.5'}
+  text: 'Brihat Jataka gives the Moon on the ascendant a harsh reading here: impairment of speech, hearing, sight or
+    mind, or a dependent, servile life. Phaladeepika tempers this by the Moon''s brightness, so judge the waxing or
+    waning Moon first.'
+  text_hi: 'बृहज्जातक यहाँ लग्नस्थ चंद्रमा का कठोर फल बताता है: वाणी, श्रवण, दृष्टि या मन में दोष, अथवा पराधीन जीवन।
+    फलदीपिका इसे चंद्रमा की कला से नरम करती है, इसलिए पहले देखें कि चंद्रमा शुक्ल पक्ष का है या कृष्ण पक्ष का।'
+  hi_status: draft
+- id: phal_gb_moon_2
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.4'}
+  - {book: 'Phaladeepika', ref: '8.5'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: The Moon in the second house gives a pleasant, persuasive way of speaking, a supportive family circle and good prospects
+    of wealth. Learning comes easily, though Raman notes education may be interrupted. A fondness for comfort and good things
+    is typical; moderation keeps finances steady.
+  text_hi: द्वितीय भाव में चंद्रमा मधुर और प्रभावशाली वाणी, सहयोगी परिवार और धन की अच्छी संभावना देता है। विद्या सहज आती है,
+    यद्यपि रमन शिक्षा में रुकावट भी बताते हैं। सुख-सुविधा का शौक स्वाभाविक है; संयम से आर्थिक स्थिति स्थिर रहती है।
+  hi_status: draft
+- id: phal_gb_moon_3
+  topic: family
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.4'}
+  - {book: 'Phaladeepika', ref: '8.5'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: The Moon in the third house gives an active, restless mind, love of short journeys and a lively circle of brothers
+    and sisters. Strength and enterprise are good, but the classics warn of a hard or tight-fisted streak, which kindness
+    and generosity balance. Digestion benefits from regular habits.
+  text_hi: तृतीय भाव में चंद्रमा सक्रिय, चंचल मन, छोटी यात्राओं का शौक और भाई-बहनों का जीवंत साथ देता है। बल और उद्यम अच्छे
+    रहते हैं, पर शास्त्र कठोरता या कंजूसी की प्रवृत्ति से सावधान करते हैं, जिसे दया और उदारता से संतुलित करें। नियमित दिनचर्या
+    पाचन के लिए अच्छी है।
+  hi_status: draft
+  note: BJ 20.4 is harsh (takes pleasure in hurting creatures); PD 8.5 gives siblings, strength and miserliness.
+- id: phal_gb_moon_4
+  topic: home
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.4'}
+  - {book: 'Phaladeepika', ref: '8.6'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: 'The Moon in the fourth house is a classic sign of domestic happiness: a comfortable home, vehicles, good friends
+    and a warm bond with the mother. The native is generous, well-liked and tends to enjoy good education and refined tastes.
+    Contentment comes naturally here.'
+  text_hi: 'चतुर्थ भाव में चंद्रमा घरेलू सुख का शास्त्रीय संकेत है: आरामदायक घर, वाहन, अच्छे मित्र और माता से स्नेहपूर्ण संबंध।
+    जातक उदार, लोकप्रिय होता है और अच्छी शिक्षा तथा परिष्कृत रुचियों का आनंद लेता है। संतोष यहाँ स्वाभाविक रूप से आता है।'
+  hi_status: draft
+- id: phal_gb_moon_4_malefic
+  topic: family
+  tier: secondary
+  tone: challenging
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [4]
+    - joined: {point: moon, with: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: 'Raman cautions that the mother''s life may be cut short. Read this together with the fourth lord and the
+    Moon''s strength.'
+  text_hi: 'रमन चेतावनी देते हैं कि माता की आयु कम हो सकती है। इसे चतुर्थेश और चंद्र-बल के साथ मिलाकर देखें।'
+  hi_status: draft
+- id: phal_gb_moon_5
+  topic: children
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.4'}
+  - {book: 'Phaladeepika', ref: '8.6'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: The Moon in the fifth house gives a bright, perceptive intelligence and is favourable for children and creative work.
+    Phaladeepika and Raman both point to advisory or official positions. The native is gentle in manner but shrewd in judgement.
+  text_hi: पंचम भाव में चंद्रमा तेजस्वी, सूक्ष्म बुद्धि देता है और संतान तथा रचनात्मक कार्यों के लिए अनुकूल है। फलदीपिका और
+    रमन दोनों सलाहकार या शासकीय पदों का संकेत देते हैं। जातक व्यवहार में सौम्य पर निर्णय में चतुर होता है।
+  hi_status: draft
+- id: phal_gb_moon_6
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.4'}
+  - {book: 'Phaladeepika', ref: '8.6'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: The Moon in the sixth house makes the emotions sensitive to conflict and stress, and the classics warn of rivals,
+    workplace friction and a delicate stomach. Steady routines, a sensible diet and avoiding quarrels bring out the best in
+    this placement. Service-oriented work suits it.
+  text_hi: षष्ठ भाव में चंद्रमा मन को संघर्ष और तनाव के प्रति संवेदनशील बनाता है, और शास्त्र विरोधियों, कार्यस्थल पर मनमुटाव
+    और नाज़ुक पेट से सावधान करते हैं। नियमित दिनचर्या, संतुलित आहार और झगड़ों से दूरी इस स्थिति का श्रेष्ठ फल देती है। सेवा-प्रधान
+    कार्य अनुकूल है।
+  hi_status: draft
+- id: phal_gb_moon_6_sens
+  topic: longevity
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'Phaladeepika', ref: '8.6'}
+  - {book: 'Brihat Jataka', ref: '20.4'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: Phaladeepika gives the Moon in the sixth a short life and stomach trouble, Brihat Jataka weak appetite and vigour,
+    and Raman stomach complaints and money troubles.
+  text_hi: फलदीपिका षष्ठ चंद्रमा को अल्प आयु और उदर-रोग देती है, बृहज्जातक कमज़ोर भूख और बल, तथा रमन पेट की तकलीफ़ और आर्थिक
+    कठिनाई बताते हैं।
+  hi_status: draft
+- id: phal_gb_moon_7
+  topic: marriage
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.5'}
+  - {book: 'Phaladeepika', ref: '8.6'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: The Moon in the seventh house gives charm, good looks and a warm, attractive partner. Relationships are emotionally
+    important, and the native is sociable and successful with the public. Brihat Jataka and Raman note possessiveness or jealousy,
+    which needs watching in marriage.
+  text_hi: सप्तम भाव में चंद्रमा आकर्षण, सुंदरता और स्नेही, आकर्षक जीवनसाथी देता है। संबंध भावनात्मक रूप से महत्वपूर्ण होते
+    हैं, और जातक मिलनसार तथा जनता के बीच सफल होता है। बृहज्जातक और रमन अधिकार-भाव या ईर्ष्या का उल्लेख करते हैं, जिसका विवाह
+    में ध्यान रखें।
+  hi_status: draft
+- id: phal_gb_moon_8
+  topic: health
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.5'}
+  - {book: 'Phaladeepika', ref: '8.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: The Moon in the eighth house gives an intuitive, changeable mind and a flair for research and hidden matters, and
+    Raman notes gains through inheritance or easy acquisitions. Emotional ups and downs and a sensitive constitution are the
+    usual cautions, so a calm routine and regular check-ups help.
+  text_hi: अष्टम भाव में चंद्रमा अंतर्ज्ञानी, परिवर्तनशील मन और शोध तथा गूढ़ विषयों की रुचि देता है, और रमन विरासत या सहज
+    प्राप्ति से लाभ बताते हैं। भावनात्मक उतार-चढ़ाव और संवेदनशील शरीर सामान्य चेतावनियाँ हैं, इसलिए शांत दिनचर्या और नियमित
+    जाँच सहायक हैं।
+  hi_status: draft
+- id: phal_gb_moon_8_sens
+  topic: longevity
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Phaladeepika', ref: '8.7'}
+  - {book: 'Brihat Jataka', ref: '20.5'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
+  text: Phaladeepika and Brihat Jataka link the Moon in the eighth with illness, and Phaladeepika with a short life; Raman
+    also mentions poor health and a short-lived mother.
+  text_hi: फलदीपिका और बृहज्जातक अष्टम चंद्रमा को रोगों से, और फलदीपिका अल्प आयु से जोड़ते हैं; रमन भी अस्वस्थता और माता की
+    अल्पायु का उल्लेख करते हैं।
+  hi_status: draft
+- id: phal_gb_moon_9
+  topic: spirituality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.5'}
+  - {book: 'Phaladeepika', ref: '8.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: 'The Moon in the ninth house is very favourable: good fortune, religious and charitable inclinations, love of travel,
+    and support from family and friends. Undertakings tend to succeed early, children bring joy and wealth grows steadily.
+    The native is respected for fairness and goodwill.'
+  text_hi: 'नवम भाव में चंद्रमा अत्यंत शुभ है: अच्छा भाग्य, धार्मिक और परोपकारी प्रवृत्ति, यात्रा का प्रेम, तथा परिवार और
+    मित्रों का सहयोग। कार्य आरंभ में ही सफल होते हैं, संतान सुख देती है और धन क्रमशः बढ़ता है। जातक न्यायप्रियता और सद्भाव
+    के लिए सम्मानित होता है।'
+  hi_status: draft
+- id: phal_gb_moon_10
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.5'}
+  - {book: 'Phaladeepika', ref: '8.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: 'The Moon in the tenth house favours a visible, successful career with public goodwill: the classics speak of achievement,
+    wealth, virtue and courage. Work with people, the public, welfare or institutions suits well. The native rises through
+    helpfulness and a good name.'
+  text_hi: 'दशम भाव में चंद्रमा जनता की सद्भावना के साथ प्रत्यक्ष और सफल करियर देता है: शास्त्र उपलब्धि, धन, सदाचार और साहस
+    की बात करते हैं। लोगों, जनता, कल्याण या संस्थाओं से जुड़ा कार्य अनुकूल है। जातक सहायता-भाव और अच्छी साख से आगे बढ़ता है।'
+  hi_status: draft
+- id: phal_gb_moon_11
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.5'}
+  - {book: 'Phaladeepika', ref: '8.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: The Moon in the eleventh house brings steady gains, a wide circle of friends and the fulfilment of wishes. All sources
+    agree on prosperity, reputation and supportive people around the native, and children are a source of happiness. Generous
+    by nature, the native often uses success to help others.
+  text_hi: एकादश भाव में चंद्रमा स्थिर लाभ, मित्रों का बड़ा दायरा और इच्छाओं की पूर्ति देता है। सभी ग्रंथ समृद्धि, यश और सहयोगी
+    लोगों पर एकमत हैं, और संतान सुख का स्रोत होती है। स्वभाव से उदार जातक अपनी सफलता से दूसरों की सहायता करता है।
+  hi_status: draft
+- id: phal_gb_moon_12
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.5'}
+  - {book: 'Phaladeepika', ref: '8.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: The Moon in the twelfth house turns the emotions inward; the native may feel unseen or held back and needs solitude
+    to recharge. The classics warn of low moods, idleness and friction with others, so purposeful work, spiritual practice
+    and good company are the remedies. Foreign places and retreats can suit this placement.
+  text_hi: द्वादश भाव में चंद्रमा भावनाओं को भीतर की ओर मोड़ता है; जातक स्वयं को उपेक्षित या रुका हुआ महसूस कर सकता है और
+    ऊर्जा के लिए एकांत चाहता है। शास्त्र उदासी, आलस्य और दूसरों से मनमुटाव से सावधान करते हैं, इसलिए उद्देश्यपूर्ण कार्य,
+    आध्यात्मिक साधना और अच्छी संगति उपाय हैं। विदेश और एकांत-स्थल इस स्थिति के अनुकूल हो सकते हैं।
+  hi_status: draft
+- id: phal_gb_mars_1
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6'}
+  - {book: 'Phaladeepika', ref: '8.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Mars on the ascendant gives energy, daring and a combative, enterprising spirit, often with a strong physique and
+    a ruddy complexion. The classics warn of cuts, burns and scars and of a hot temper, so care with machinery, sport and
+    speed is wise. Channelled well, this drive makes a natural pioneer.
+  text_hi: लग्न में मंगल ऊर्जा, साहस और संघर्षशील, उद्यमी स्वभाव देता है, प्रायः मज़बूत शरीर और लालिमा लिए रंग के साथ। शास्त्र
+    कटने, जलने और निशानों तथा तेज़ क्रोध से सावधान करते हैं, इसलिए मशीन, खेल और गति में सावधानी रखें। सही दिशा मिलने पर यह
+    ऊर्जा जातक को अग्रणी बनाती है।
+  hi_status: draft
+- id: phal_gb_mars_1_sens
+  topic: longevity
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'Phaladeepika', ref: '8.8'}
+  - {book: 'Brihat Jataka', ref: '20.6'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Phaladeepika gives Mars on the ascendant a shorter life and an injured limb, Brihat Jataka a body marked by wounds,
+    and Raman early danger to the father.
+  text_hi: फलदीपिका लग्नस्थ मंगल को अल्प आयु और अंग में चोट देती है, बृहज्जातक घावों के चिह्न वाला शरीर, और रमन पिता को आरंभिक
+    संकट बताते हैं।
+  hi_status: draft
+- id: phal_gb_mars_2
+  topic: wealth
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6'}
+  - {book: 'Phaladeepika', ref: '8.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Mars in the second house makes speech sharp and direct, which can win arguments but also stir quarrels within the
+    family. Spending tends to be impulsive and studies may be interrupted, though Raman notes a possible inheritance. Gentle
+    speech, simple food habits and careful budgeting turn this placement around.
+  text_hi: द्वितीय भाव में मंगल वाणी को तीखा और स्पष्ट बनाता है, जो बहस तो जिता सकती है पर परिवार में कलह भी पैदा कर सकती
+    है। खर्च आवेगपूर्ण रहता है और पढ़ाई में रुकावट आ सकती है, यद्यपि रमन पैतृक संपत्ति की संभावना बताते हैं। मधुर वाणी, सादा
+    भोजन और सावधान बजट से यह स्थिति सुधरती है।
+  hi_status: draft
+  note: 'PD 8.8: devoid of learning and wealth; BJ 20.6: eats poor food; Raman: large patrimony.'
+- id: phal_gb_mars_3
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.2)'}
+  - {book: 'Phaladeepika', ref: '8.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: 'Mars in the third house is among its best positions: courage, determination and the energy to win through competition,
+    with success and comfort earned by personal effort. The native is hard to defeat and enjoys a good standard of living.
+    The classics suggest fewer siblings or some distance from them.'
+  text_hi: 'तृतीय भाव में मंगल की यह श्रेष्ठ स्थितियों में से है: साहस, दृढ़ निश्चय और प्रतिस्पर्धा जीतने की ऊर्जा, तथा अपने
+    परिश्रम से सफलता और सुख। जातक को हराना कठिन होता है और जीवन-स्तर अच्छा रहता है। शास्त्र भाई-बहन कम होने या उनसे कुछ दूरी
+    का संकेत देते हैं।'
+  hi_status: draft
+- id: phal_gb_mars_4
+  topic: home
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.2)'}
+  - {book: 'Phaladeepika', ref: '8.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: 'Mars in the fourth house brings energy into home life but also friction: disputes over property, vehicles or family
+    matters are common, and peace at home needs effort. The mother''s wellbeing deserves attention. Buy property with clear
+    titles, and keep a calm domestic routine.'
+  text_hi: 'चतुर्थ भाव में मंगल घरेलू जीवन में ऊर्जा के साथ टकराव भी लाता है: संपत्ति, वाहन या पारिवारिक विषयों पर विवाद आम
+    हैं, और घर की शांति के लिए प्रयास करना पड़ता है। माता के स्वास्थ्य का ध्यान रखें। संपत्ति स्पष्ट कागज़ात देखकर ही लें
+    और घर का वातावरण शांत रखें।'
+  hi_status: draft
+- id: phal_gb_mars_4_sens
+  topic: family
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'Phaladeepika', ref: '8.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Phaladeepika speaks of Mars in the fourth leaving the native without mother, land, home, vehicles or happiness; Raman
+    adds a sickly mother and danger to the father.
+  text_hi: फलदीपिका के अनुसार चतुर्थ मंगल से माता, भूमि, घर, वाहन और सुख का अभाव होता है; रमन रोगी माता और पिता को संकट भी
+    बताते हैं।
+  hi_status: draft
+- id: phal_gb_mars_5
+  topic: children
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.2)'}
+  - {book: 'Phaladeepika', ref: '8.9'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: Mars in the fifth house gives a bold, decisive and ambitious mind, good for competition and strategy but impulsive
+    in speculation and romance. Matters of children need patience and care, and risky investments are best avoided. A calm,
+    steady mind is the remedy for restlessness.
+  text_hi: पंचम भाव में मंगल साहसी, निर्णायक और महत्वाकांक्षी बुद्धि देता है, जो प्रतिस्पर्धा और रणनीति में अच्छी है पर सट्टे
+    और प्रेम में आवेगपूर्ण। संतान संबंधी विषयों में धैर्य और सावधानी चाहिए, और जोखिम भरे निवेश से बचना उचित है। शांत, स्थिर
+    मन ही चंचलता का उपाय है।
+  hi_status: draft
+- id: phal_gb_mars_5_sens
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Phaladeepika', ref: '8.9'}
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.2)'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
+  text: 'All three authorities link Mars in the fifth with difficulty over children: Phaladeepika and Raman say none, Brihat
+    Jataka no sons. Phaladeepika adds unhappiness and reverses of fortune.'
+  text_hi: 'तीनों आचार्य पंचम मंगल को संतान संबंधी कठिनाई से जोड़ते हैं: फलदीपिका और रमन संतान का अभाव, बृहज्जातक पुत्र का
+    अभाव बताते हैं। फलदीपिका दुःख और भाग्य के उलटफेर भी जोड़ती है।'
+  hi_status: draft
+- id: phal_gb_mars_6
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.2)'}
+  - {book: 'Phaladeepika', ref: '8.9'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: 'Mars in the sixth house is a strong placement for overcoming rivals and obstacles: the classics promise victory,
+    wealth, landed property and recognition. It suits competitive fields such as law, the forces, medicine, engineering and
+    sport. Some friction with relatives may be the price of success.'
+  text_hi: 'षष्ठ भाव में मंगल विरोधियों और बाधाओं पर विजय के लिए बलवान स्थिति है: शास्त्र विजय, धन, भूमि और मान्यता का वचन
+    देते हैं। यह कानून, सेना, चिकित्सा, इंजीनियरिंग और खेल जैसे प्रतिस्पर्धी क्षेत्रों के अनुकूल है। संबंधियों से कुछ मनमुटाव
+    सफलता की कीमत हो सकती है।'
+  hi_status: draft
+- id: phal_gb_mars_7
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.3)'}
+  - {book: 'Phaladeepika', ref: '8.9'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: 'Mars in the seventh house brings passion and energy to partnerships but also friction: arguments, impatience and
+    competition with the spouse or business partners are common. Choosing a strong, independent partner and agreeing clear
+    roles helps a great deal. Rash speculation should be avoided.'
+  text_hi: 'सप्तम भाव में मंगल साझेदारी में जोश और ऊर्जा के साथ टकराव भी लाता है: जीवनसाथी या व्यापारिक साझेदार से बहस, अधीरता
+    और होड़ आम हैं। सशक्त, स्वतंत्र जीवनसाथी का चुनाव और स्पष्ट भूमिकाएँ तय करना बहुत सहायक है। जल्दबाज़ी के सट्टे से बचें।'
+  hi_status: draft
+- id: phal_gb_mars_7_sens
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Phaladeepika', ref: '8.9'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Phaladeepika gives Mars in the seventh loss of the wife and illness; Raman speaks of two marriages or serious friction
+    with the spouse.
+  text_hi: फलदीपिका सप्तम मंगल से पत्नी-हानि और रोग बताती है; रमन दो विवाह या जीवनसाथी से गंभीर मनमुटाव की बात कहते हैं।
+  hi_status: draft
+- id: phal_gb_mars_8
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.3)'}
+  - {book: 'Phaladeepika', ref: '8.9'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: 'Mars in the eighth house is a demanding placement: the classics see sudden events, financial strain and physical
+    risk, so caution with fire, sharp tools, vehicles and surgery is wise. It can also give courage in crises and an interest
+    in research or hidden matters. Regular health check-ups are recommended.'
+  text_hi: 'अष्टम भाव में मंगल कठिन स्थिति है: शास्त्र अचानक घटनाएँ, आर्थिक दबाव और शारीरिक जोखिम बताते हैं, इसलिए अग्नि,
+    धारदार औज़ार, वाहन और शल्य-चिकित्सा में सावधानी रखें। यह संकट में साहस और शोध या गूढ़ विषयों में रुचि भी दे सकता है। नियमित
+    स्वास्थ्य-जाँच की सलाह है।'
+  hi_status: draft
+- id: phal_gb_mars_8_sens
+  topic: longevity
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Phaladeepika', ref: '8.9'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.3)'}
+  text: Phaladeepika and Raman give Mars in the eighth a short life; Raman adds few children and possible loss of the spouse
+    later, and Brihat Jataka few sons and weak sight.
+  text_hi: फलदीपिका और रमन अष्टम मंगल को अल्प आयु देते हैं; रमन कम संतान और आगे चलकर जीवनसाथी-वियोग की संभावना, तथा बृहज्जातक
+    कम पुत्र और कमज़ोर दृष्टि बताते हैं।
+  hi_status: draft
+- id: phal_gb_mars_9
+  topic: father
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6'}
+  - {book: 'Phaladeepika', ref: '8.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Mars in the ninth house gives a sharp, logical and independent mind that questions tradition, and Raman notes success
+    in trade. Ties with the father or with teachers can be strained, and the classics warn against harsh or unethical shortcuts.
+    Links with people in power are possible but call for tact.
+  text_hi: नवम भाव में मंगल तीक्ष्ण, तार्किक और स्वतंत्र बुद्धि देता है जो परंपरा पर प्रश्न करती है, और रमन व्यापार में सफलता
+    बताते हैं। पिता या गुरुओं से संबंध तनावपूर्ण हो सकते हैं, और शास्त्र कठोर या अनैतिक छोटे रास्तों से सावधान करते हैं। सत्ताधारी
+    लोगों से संपर्क संभव है, पर उसमें चतुराई चाहिए।
+  hi_status: draft
+- id: phal_gb_mars_9_sens
+  topic: father
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'Phaladeepika', ref: '8.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  - {book: 'Brihat Jataka', ref: '20.6'}
+  text: Phaladeepika says the native with Mars in the ninth may lose the father and be drawn into violence; Raman gives the
+    father poor health, and Brihat Jataka calls the native sinful.
+  text_hi: फलदीपिका के अनुसार नवम मंगल वाले जातक को पिता का वियोग हो सकता है और वह हिंसा में पड़ सकता है; रमन पिता के रोगी
+    होने, और बृहज्जातक जातक के पापी होने की बात कहते हैं।
+  hi_status: draft
+- id: phal_gb_mars_10
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.3)'}
+  - {book: 'Phaladeepika', ref: '8.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: 'Mars in the tenth house is excellent for career: drive, command and the ability to build something of one''s own.
+    The classics speak of authority, wealth, praise from important people and a self-made rise, with strength in engineering,
+    land, defence or administration. A firm style should not become harsh with subordinates.'
+  text_hi: 'दशम भाव में मंगल करियर के लिए उत्तम है: लगन, नेतृत्व और अपना कुछ खड़ा करने की क्षमता। शास्त्र अधिकार, धन, महत्वपूर्ण
+    लोगों से प्रशंसा और स्वयं के बल पर उन्नति बताते हैं, विशेषकर इंजीनियरिंग, भूमि, रक्षा या प्रशासन में। दृढ़ शैली अधीनस्थों
+    के प्रति कठोर न बने।'
+  hi_status: draft
+- id: phal_gb_mars_11
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.3)'}
+  - {book: 'Phaladeepika', ref: '8.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: 'Mars in the eleventh house is very favourable for gains: income, property and influence come through energy and courage.
+    The classics agree on wealth, happiness and freedom from major sorrows. The native commands respect among friends and
+    peers.'
+  text_hi: 'एकादश भाव में मंगल लाभ के लिए अत्यंत शुभ है: ऊर्जा और साहस से आय, संपत्ति और प्रभाव मिलते हैं। शास्त्र धन, सुख
+    और बड़े दुःखों से मुक्ति पर एकमत हैं। मित्रों और साथियों में जातक का सम्मान रहता है।'
+  hi_status: draft
+- id: phal_gb_mars_12
+  topic: wealth
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.3)'}
+  - {book: 'Phaladeepika', ref: '8.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Mars in the twelfth house tends to drain energy and money through hidden expenses, conflicts behind the scenes or
+    impulsive decisions. Eye care, honest dealings and alertness to fraud or deception are the main lessons. Disciplined physical
+    activity and charitable work channel the energy well.
+  text_hi: द्वादश भाव में मंगल छिपे खर्चों, परदे के पीछे के विवादों या आवेगपूर्ण निर्णयों से ऊर्जा और धन का क्षय करता है।
+    आँखों का ध्यान, ईमानदार व्यवहार और धोखे या छल से सतर्कता मुख्य सीख हैं। अनुशासित व्यायाम और दान-कार्य इस ऊर्जा को सही
+    दिशा देते हैं।
+  hi_status: draft
+- id: phal_gb_mars_12_sens
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'Phaladeepika', ref: '8.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Phaladeepika gives Mars in the twelfth defective eyes, a harsh nature and the absence of a wife; Raman adds poverty
+    and suffering.
+  text_hi: फलदीपिका द्वादश मंगल से नेत्र-दोष, कठोर स्वभाव और पत्नी का अभाव बताती है; रमन दरिद्रता और कष्ट भी जोड़ते हैं।
+  hi_status: draft
+- id: phal_gb_mercury_1
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6'}
+  - {book: 'Phaladeepika', ref: '8.11'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Mercury on the ascendant gives a quick, witty and well-read mind, clever speech and a youthful manner. All sources
+    agree on learning and intellectual ability, with interests in writing, mathematics, astrology or literature. The native
+    is respected for knowledge; Raman notes that a sharp tongue can make some rivals.
+  text_hi: लग्न में बुध तीव्र, विनोदी और अध्ययनशील बुद्धि, चतुर वाणी और युवा-सा व्यवहार देता है। सभी ग्रंथ विद्या और बौद्धिक
+    क्षमता पर एकमत हैं, साथ में लेखन, गणित, ज्योतिष या साहित्य में रुचि। ज्ञान के लिए जातक का सम्मान होता है; रमन बताते हैं
+    कि तीखी ज़बान से कुछ विरोधी भी बनते हैं।
+  hi_status: draft
+- id: phal_gb_mercury_2
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6'}
+  - {book: 'Phaladeepika', ref: '8.11'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: 'Mercury in the second house is excellent for earning through intelligence, speech and writing: the native speaks
+    pleasantly and persuasively and builds wealth through skill. Interest in literature, philosophy or teaching is common.
+    Careful, thrifty habits keep the finances growing.'
+  text_hi: 'द्वितीय भाव में बुध बुद्धि, वाणी और लेखन से कमाई के लिए उत्तम है: जातक मधुर और प्रभावशाली बोलता है और अपनी योग्यता
+    से धन बनाता है। साहित्य, दर्शन या अध्यापन में रुचि आम है। सावधान और मितव्ययी आदतें धन को बढ़ाती रहती हैं।'
+  hi_status: draft
+- id: phal_gb_mercury_3
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6'}
+  - {book: 'Phaladeepika', ref: '8.11'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
+  text: Mercury in the third house gives a clever, tactful and diplomatic mind, good for communication, trade, travel and
+    writing, and Phaladeepika promises supportive siblings. A crowded schedule can bring fatigue and low spirits, so rest
+    matters. Brihat Jataka warns against cunning or hard-hearted conduct, which the native should consciously avoid.
+  text_hi: तृतीय भाव में बुध चतुर, व्यवहारकुशल और कूटनीतिक बुद्धि देता है, जो संवाद, व्यापार, यात्रा और लेखन के लिए अच्छी
+    है, और फलदीपिका सहयोगी भाई-बहनों का वचन देती है। अधिक व्यस्तता से थकान और उदासी आ सकती है, इसलिए विश्राम ज़रूरी है। बृहज्जातक
+    चालाकी या कठोर आचरण से सावधान करता है, जिससे जातक को सचेत रूप से बचना चाहिए।
+  hi_status: draft
+  note: 'BJ 20.6: very wicked; PD 8.11: brave, good brothers, fatigued and dejected; Raman: clever, tactful, also cruel.'
+- id: phal_gb_mercury_4
+  topic: home
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6'}
+  - {book: 'Phaladeepika', ref: '8.11'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Mercury in the fourth house brings learning, wit and a comfortable home life, with land, vehicles, friends and steady
+    means. The native is cultured, affectionate and enjoys study or literary activity. Relations with the mother are generally
+    good.
+  text_hi: चतुर्थ भाव में बुध विद्या, विनोद और सुखी गृहस्थी देता है, साथ में भूमि, वाहन, मित्र और स्थिर साधन। जातक सुसंस्कृत,
+    स्नेही होता है और अध्ययन या साहित्यिक कार्यों का आनंद लेता है। माता से संबंध प्रायः अच्छे रहते हैं।
+  hi_status: draft
+- id: phal_gb_mercury_5
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6'}
+  - {book: 'Phaladeepika', ref: '8.12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Mercury in the fifth house gives a fine intellect, administrative and advisory talent, and success in study, research
+    and counsel; Brihat Jataka and Raman both speak of ministerial positions. Children are a source of happiness. Speculation
+    and argumentativeness are the things to keep in check.
+  text_hi: पंचम भाव में बुध उत्तम बुद्धि, प्रशासनिक और सलाहकार प्रतिभा, तथा अध्ययन, शोध और परामर्श में सफलता देता है; बृहज्जातक
+    और रमन दोनों मंत्री-स्तर के पदों की बात करते हैं। संतान सुख का स्रोत होती है। सट्टे और बहस की प्रवृत्ति पर नियंत्रण रखें।
+  hi_status: draft
+- id: phal_gb_mercury_6
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6'}
+  - {book: 'Phaladeepika', ref: '8.12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Mercury in the sixth house gives the intelligence to defeat rivals and win disputes, and suits analytical, legal,
+    accounting or service work. The classics note a tendency to argue and speak sharply, and Raman mentions interrupted studies
+    and some money losses. Measured speech and careful paperwork serve best.
+  text_hi: षष्ठ भाव में बुध विरोधियों को हराने और विवाद जीतने की बुद्धि देता है, और विश्लेषण, कानून, लेखा या सेवा कार्यों
+    के अनुकूल है। शास्त्र बहस करने और तीखा बोलने की प्रवृत्ति बताते हैं, और रमन पढ़ाई में रुकावट तथा कुछ आर्थिक हानि का उल्लेख
+    करते हैं। संयमित वाणी और सावधान कागज़ी कार्य सबसे अच्छे रहते हैं।
+  hi_status: draft
+- id: phal_gb_mercury_7
+  topic: marriage
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6'}
+  - {book: 'Phaladeepika', ref: '8.12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Mercury in the seventh house favours an intelligent, youthful and well-dressed partner, often from a prosperous family,
+    and success in trade and partnerships. The native is diplomatic, articulate and knowledgeable in law or ethics. Raman
+    notes early marriage and early literary success.
+  text_hi: सप्तम भाव में बुध बुद्धिमान, युवा-से और सुरुचिपूर्ण जीवनसाथी, प्रायः संपन्न परिवार से, तथा व्यापार और साझेदारी
+    में सफलता देता है। जातक कूटनीतिक, स्पष्टवक्ता और धर्म या कानून का जानकार होता है। रमन शीघ्र विवाह और आरंभिक साहित्यिक
+    सफलता बताते हैं।
+  hi_status: draft
+- id: phal_gb_mercury_8
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6'}
+  - {book: 'Phaladeepika', ref: '8.12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: 'Mercury in the eighth house is unusually good according to the classics: reputation, a supporting role in the family,
+    authority and access to land or resources. The mind is drawn to research, investigation and hidden knowledge. Raman adds
+    a note to look after general health.'
+  text_hi: 'शास्त्रों के अनुसार अष्टम भाव में बुध असामान्य रूप से शुभ है: यश, परिवार में सहारा देने वाली भूमिका, अधिकार और
+    भूमि या साधनों तक पहुँच। मन शोध, अन्वेषण और गूढ़ ज्ञान की ओर जाता है। रमन सामान्य स्वास्थ्य का ध्यान रखने की बात जोड़ते
+    हैं।'
+  hi_status: draft
+- id: phal_gb_mercury_9
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.3)'}
+  - {book: 'Phaladeepika', ref: '8.13'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: Mercury in the ninth house gives higher learning, eloquence and good conduct, with a religious or philosophical bent
+    and a creative, scientific mind. Wealth, children and comfort are indicated. Teaching, publishing, law and research suit
+    the native well.
+  text_hi: नवम भाव में बुध उच्च शिक्षा, वाक्पटुता और सदाचार देता है, साथ में धार्मिक या दार्शनिक झुकाव और रचनात्मक, वैज्ञानिक
+    बुद्धि। धन, संतान और सुख के संकेत हैं। अध्यापन, प्रकाशन, कानून और शोध जातक के लिए अनुकूल हैं।
+  hi_status: draft
+- id: phal_gb_mercury_10
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.3)'}
+  - {book: 'Phaladeepika', ref: '8.13'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: 'Mercury in the tenth house favours a successful career built on intelligence, communication and skill: whatever the
+    native undertakes tends to succeed. Truthfulness, good deeds and learning bring respect. Business, writing, accounts,
+    media and advisory roles suit well; Raman suggests looking after the eyes.'
+  text_hi: 'दशम भाव में बुध बुद्धि, संवाद और कौशल पर आधारित सफल करियर देता है: जातक जो भी काम हाथ में लेता है, प्रायः सफल
+    होता है। सत्य, सत्कर्म और विद्या से सम्मान मिलता है। व्यापार, लेखन, लेखा, मीडिया और सलाहकार भूमिकाएँ अनुकूल हैं; रमन आँखों
+    का ध्यान रखने की सलाह देते हैं।'
+  hi_status: draft
+- id: phal_gb_mercury_11
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.3)'}
+  - {book: 'Phaladeepika', ref: '8.13'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117}
+  text: 'Mercury in the eleventh house is excellent for income: gains through trade, intellect, networks and influential friends.
+    The native is truthful, cheerful and well provided for, with a gift for numbers and analysis. Wishes are fulfilled through
+    clever planning.'
+  text_hi: 'एकादश भाव में बुध आय के लिए उत्तम है: व्यापार, बुद्धि, संपर्कों और प्रभावशाली मित्रों से लाभ। जातक सत्यवादी, प्रसन्नचित्त
+    और साधन-संपन्न होता है, और अंकों तथा विश्लेषण में दक्ष। चतुर योजना से इच्छाएँ पूरी होती हैं।'
+  hi_status: draft
+- id: phal_gb_mercury_12
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.6 (with 20.3)'}
+  - {book: 'Phaladeepika', ref: '8.13'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 117-118}
+  text: Mercury in the twelfth house makes the mind philosophical but prone to worry and second-guessing. The classics warn
+    of missed opportunities, unfinished studies and moments of humiliation, so structure, focus and honest dealings are important.
+    Meditation, foreign connections and behind-the-scenes work bring out its better side.
+  text_hi: द्वादश भाव में बुध मन को दार्शनिक बनाता है, पर चिंता और बार-बार संदेह की प्रवृत्ति भी देता है। शास्त्र छूटे अवसरों,
+    अधूरी पढ़ाई और अपमान के क्षणों से सावधान करते हैं, इसलिए व्यवस्था, एकाग्रता और ईमानदार व्यवहार ज़रूरी हैं। ध्यान, विदेशी
+    संपर्क और परदे के पीछे का कार्य इसका अच्छा पक्ष उभारते हैं।
+  hi_status: draft
+- id: phal_gb_jupiter_1
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.7'}
+  - {book: 'Phaladeepika', ref: '8.14'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: 'Jupiter on the ascendant is one of the finest placements: wisdom, learning, dignity and a generous, optimistic nature.
+    The classics agree on good fortune, children, fearlessness and respect from people in authority. A tendency to put on
+    weight is the main physical caution.'
+  text_hi: 'लग्न में गुरु सर्वश्रेष्ठ स्थितियों में से एक है: ज्ञान, विद्या, गरिमा और उदार, आशावादी स्वभाव। शास्त्र सौभाग्य,
+    संतान, निर्भयता और अधिकारियों से सम्मान पर एकमत हैं। शरीर में भारीपन या मोटापे की प्रवृत्ति ही मुख्य सावधानी है।'
+  hi_status: draft
+- id: phal_gb_jupiter_2
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.7'}
+  - {book: 'Phaladeepika', ref: '8.14'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Jupiter in the second house gives wise, eloquent speech, good earnings and a happy family life. All sources agree
+    on wealth, learning and an attractive manner, and the native enjoys good food and hospitality. Money tends to accumulate
+    steadily.
+  text_hi: द्वितीय भाव में गुरु ज्ञानपूर्ण, वाक्पटु वाणी, अच्छी कमाई और सुखी पारिवारिक जीवन देता है। सभी ग्रंथ धन, विद्या
+    और आकर्षक व्यवहार पर एकमत हैं, और जातक अच्छे भोजन तथा आतिथ्य का आनंद लेता है। धन धीरे-धीरे संचित होता जाता है।
+  hi_status: draft
+- id: phal_gb_jupiter_3
+  topic: family
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.7'}
+  - {book: 'Phaladeepika', ref: '8.14'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Jupiter in the third house gives supportive, often distinguished siblings and an energetic, enterprising spirit, with
+    a taste for the arts and literature. The classics repeatedly mention a thrifty or tight-fisted streak and some loss of
+    esteem, so generosity and ethical conduct protect the reputation.
+  text_hi: तृतीय भाव में गुरु सहयोगी, प्रायः प्रतिष्ठित भाई-बहन और ऊर्जावान, उद्यमी स्वभाव देता है, साथ में कला और साहित्य
+    की रुचि। शास्त्र बार-बार मितव्ययिता या कंजूसी की प्रवृत्ति और सम्मान में कुछ कमी का उल्लेख करते हैं, इसलिए उदारता और नैतिक
+    आचरण से यश की रक्षा करें।
+  hi_status: draft
+  note: 'BJ 20.7 and PD 8.14: miserly, PD also disrespected and wicked; Raman is more positive (famous, devoted to family).'
+- id: phal_gb_jupiter_4
+  topic: home
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.7'}
+  - {book: 'Phaladeepika', ref: '8.14'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Jupiter in the fourth house brings a happy home, a good relationship with the mother, vehicles, property and a contented
+    mind. The classics describe comfort among family, friends and helpers, and Raman adds good education and inheritance.
+    Charitable or educational projects bring satisfaction.
+  text_hi: चतुर्थ भाव में गुरु सुखी घर, माता से अच्छा संबंध, वाहन, संपत्ति और संतुष्ट मन देता है। शास्त्र परिवार, मित्रों
+    और सहायकों के बीच सुख का वर्णन करते हैं, और रमन अच्छी शिक्षा तथा विरासत जोड़ते हैं। परोपकारी या शैक्षिक कार्य संतोष देते
+    हैं।
+  hi_status: draft
+- id: phal_gb_jupiter_5
+  topic: children
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.7'}
+  - {book: 'Phaladeepika', ref: '8.15'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Jupiter in the fifth house gives excellent judgement, wisdom and advisory or leadership ability. Raman promises obedient
+    children and high position; Phaladeepika, however, warns of worries connected with children, so read the matter with the
+    fifth lord. Study, teaching and counsel are natural fields.
+  text_hi: पंचम भाव में गुरु उत्तम विवेक, ज्ञान और सलाहकार या नेतृत्व क्षमता देता है। रमन आज्ञाकारी संतान और ऊँचे पद का वचन
+    देते हैं; पर फलदीपिका संतान से जुड़ी चिंताओं की चेतावनी देती है, इसलिए पंचमेश के साथ विचार करें। अध्ययन, अध्यापन और परामर्श
+    स्वाभाविक क्षेत्र हैं।
+  hi_status: draft
+  note: 'PD 8.15: distress through sons; Raman p. 118: obedient children; BJ 20.7: intelligent.'
+- id: phal_gb_jupiter_6
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.7'}
+  - {book: 'Phaladeepika', ref: '8.15'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Jupiter in the sixth house helps the native overcome rivals and live largely free of enemies, and suits service, healing,
+    law or counselling. The classics also warn of inertia, weak digestion and periods of being under-appreciated, so steady
+    effort and a disciplined diet matter.
+  text_hi: षष्ठ भाव में गुरु विरोधियों पर विजय और प्रायः शत्रु-रहित जीवन देता है, और सेवा, चिकित्सा, कानून या परामर्श के अनुकूल
+    है। शास्त्र आलस्य, कमज़ोर पाचन और कभी-कभी उचित सम्मान न मिलने से भी सावधान करते हैं, इसलिए निरंतर प्रयास और अनुशासित आहार
+    आवश्यक हैं।
+  hi_status: draft
+- id: phal_gb_jupiter_7
+  topic: marriage
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.7'}
+  - {book: 'Phaladeepika', ref: '8.15'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: 'Jupiter in the seventh house is a blessing for marriage: a virtuous, supportive spouse, gains through partnership
+    and a happy family. The native is amiable, generous and of finer character than many in the family. Raman adds diplomatic
+    ability and travel to distant holy places.'
+  text_hi: 'सप्तम भाव में गुरु विवाह के लिए वरदान है: गुणवान, सहयोगी जीवनसाथी, साझेदारी से लाभ और सुखी परिवार। जातक मिलनसार,
+    उदार और परिवार में कई लोगों से श्रेष्ठ चरित्र वाला होता है। रमन कूटनीतिक क्षमता और दूर के तीर्थों की यात्रा जोड़ते हैं।'
+  hi_status: draft
+- id: phal_gb_jupiter_8
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.7'}
+  - {book: 'Phaladeepika', ref: '8.15'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118}
+  text: Jupiter in the eighth house gives a long view of life and an interest in hidden or spiritual knowledge, but the classics
+    say income may come through modest or unconventional work and recognition can be slow. Ethical conduct and patience are
+    important, and inherited or joint resources need careful handling.
+  text_hi: अष्टम भाव में गुरु जीवन के प्रति दूरदृष्टि और गूढ़ या आध्यात्मिक ज्ञान में रुचि देता है, पर शास्त्र कहते हैं कि
+    आय साधारण या अपरंपरागत कार्य से आ सकती है और मान्यता देर से मिलती है। नैतिक आचरण और धैर्य महत्वपूर्ण हैं, और पैतृक या
+    साझा संपत्ति सावधानी से संभालें।
+  hi_status: draft
+- id: phal_gb_jupiter_9
+  topic: spirituality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.7'}
+  - {book: 'Phaladeepika', ref: '8.16'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 118-119}
+  text: 'Jupiter in the ninth house is one of the best placements for fortune and character: devotion, generosity, wisdom
+    and respect. The classics promise wealth, children, high office and good relations with the father and teachers. The native
+    is drawn to dharma, learning and charitable work.'
+  text_hi: 'नवम भाव में गुरु भाग्य और चरित्र के लिए श्रेष्ठ स्थितियों में से है: भक्ति, उदारता, ज्ञान और सम्मान। शास्त्र धन,
+    संतान, ऊँचा पद और पिता तथा गुरुओं से अच्छे संबंधों का वचन देते हैं। जातक धर्म, विद्या और परोपकार की ओर आकर्षित होता है।'
+  hi_status: draft
+- id: phal_gb_jupiter_10
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.7'}
+  - {book: 'Phaladeepika', ref: '8.16'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Jupiter in the tenth house gives an honourable, principled career and a lasting reputation. The classics agree on
+    wealth, high connections and respect for good conduct, and Raman notes that the native may found or lead institutions.
+    Teaching, law, finance, administration and advisory roles suit well.
+  text_hi: दशम भाव में गुरु सम्मानजनक, सिद्धांतनिष्ठ करियर और स्थायी यश देता है। शास्त्र धन, उच्च संपर्क और सदाचार के लिए
+    सम्मान पर एकमत हैं, और रमन बताते हैं कि जातक संस्थाओं की स्थापना या नेतृत्व कर सकता है। अध्यापन, कानून, वित्त, प्रशासन
+    और सलाहकार भूमिकाएँ अनुकूल हैं।
+  hi_status: draft
+- id: phal_gb_jupiter_11
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.7'}
+  - {book: 'Phaladeepika', ref: '8.16'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Jupiter in the eleventh house brings plentiful gains, vehicles, influential friends and the fulfilment of ambitions.
+    The native is fearless, generous and does much good with wealth. Phaladeepika notes a small family.
+  text_hi: एकादश भाव में गुरु प्रचुर लाभ, वाहन, प्रभावशाली मित्र और महत्वाकांक्षाओं की पूर्ति देता है। जातक निर्भय, उदार होता
+    है और धन से बहुत भलाई करता है। फलदीपिका छोटे परिवार का संकेत देती है।
+  hi_status: draft
+  note: 'PD 8.16: few children; Raman p. 119 does not mention children.'
+- id: phal_gb_jupiter_12
+  topic: spirituality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.7'}
+  - {book: 'Phaladeepika', ref: '8.16'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Jupiter in the twelfth house leans towards spirituality, charity and a life that deepens with age; Raman sees the
+    native becoming pious and detached later on. Earlier years may bring expenses, setbacks and misunderstandings, so careful
+    speech and steady habits matter. Spending on good causes is the best use of this placement.
+  text_hi: द्वादश भाव में गुरु आध्यात्मिकता, दान और आयु के साथ गहराते जीवन की ओर झुकाव देता है; रमन के अनुसार आगे चलकर जातक
+    धर्मपरायण और विरक्त होता है। आरंभिक वर्षों में खर्च, बाधाएँ और गलतफ़हमियाँ आ सकती हैं, इसलिए वाणी में सावधानी और स्थिर
+    आदतें ज़रूरी हैं। अच्छे कार्यों पर खर्च ही इस स्थिति का श्रेष्ठ उपयोग है।
+  hi_status: draft
+- id: phal_gb_jupiter_12_sens
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'Phaladeepika', ref: '8.16'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  - {book: 'Brihat Jataka', ref: '20.7'}
+  text: Phaladeepika says Jupiter in the twelfth may leave the native without children and dependent on others; Raman gives
+    few children and want of money, and Brihat Jataka calls the native wicked.
+  text_hi: फलदीपिका के अनुसार द्वादश गुरु से संतान का अभाव और पराधीनता हो सकती है; रमन कम संतान और धन की कमी बताते हैं, और
+    बृहज्जातक जातक को दुष्ट कहता है।
+  hi_status: draft
+- id: phal_gb_venus_1
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.8'}
+  - {book: 'Phaladeepika', ref: '8.17'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Venus on the ascendant gives grace, good looks, charm and a love of comfort and the arts. The classics agree on good
+    health, happiness and a pleasant life, and Raman adds magnetism, leadership and devotion to the spouse. Over-indulgence
+    is the only thing to watch.
+  text_hi: लग्न में शुक्र सौम्यता, सुंदरता, आकर्षण और सुख-सुविधा तथा कलाओं का प्रेम देता है। शास्त्र अच्छे स्वास्थ्य, प्रसन्नता
+    और सुखद जीवन पर एकमत हैं, और रमन चुंबकीय व्यक्तित्व, नेतृत्व और जीवनसाथी के प्रति प्रेम जोड़ते हैं। केवल अति-भोग से सावधान
+    रहें।
+  hi_status: draft
+- id: phal_gb_venus_2
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.8 (with 20.7)'}
+  - {book: 'Phaladeepika', ref: '8.17'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Venus in the second house gives sweet, artistic speech, a creative pen and many kinds of wealth. Family life is pleasant
+    and the native enjoys fine food, music and comfort. Writing, design and the arts can be good sources of income.
+  text_hi: द्वितीय भाव में शुक्र मधुर, कलात्मक वाणी, रचनात्मक लेखनी और अनेक प्रकार का धन देता है। पारिवारिक जीवन सुखद रहता
+    है और जातक अच्छे भोजन, संगीत और सुख-सुविधा का आनंद लेता है। लेखन, डिज़ाइन और कलाएँ आय के अच्छे साधन बन सकते हैं।
+  hi_status: draft
+- id: phal_gb_venus_3
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.8 (with 20.7)'}
+  - {book: 'Phaladeepika', ref: '8.17'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Venus in the third house gives artistic talent, originality and enjoyment of travel, and Raman notes prosperity for
+    the family. The classics also warn of a tight-fisted streak and of happiness that feels elusive, so openness and generosity
+    help. Creative and media work suits.
+  text_hi: तृतीय भाव में शुक्र कलात्मक प्रतिभा, मौलिकता और यात्रा का आनंद देता है, और रमन परिवार की समृद्धि बताते हैं। शास्त्र
+    कंजूसी की प्रवृत्ति और हाथ से फिसलते सुख से भी सावधान करते हैं, इसलिए खुलापन और उदारता सहायक हैं। रचनात्मक और मीडिया कार्य
+    अनुकूल हैं।
+  hi_status: draft
+- id: phal_gb_venus_3_sens
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'Phaladeepika', ref: '8.17'}
+  - {book: 'Brihat Jataka', ref: '20.8 (with 20.7)'}
+  text: Phaladeepika describes Venus in the third as giving an unhappy, poorer life without a wife and with little popularity;
+    Brihat Jataka (through the Jupiter rule) calls the native miserly.
+  text_hi: फलदीपिका तृतीय शुक्र से दुःखी, अभावग्रस्त, पत्नी-रहित और अलोकप्रिय जीवन बताती है; बृहज्जातक (गुरु के नियम से) जातक
+    को कंजूस कहता है।
+  hi_status: draft
+- id: phal_gb_venus_4
+  topic: home
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.8 (with 20.7)'}
+  - {book: 'Phaladeepika', ref: '8.17'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: 'Venus in the fourth house is ideal for domestic comfort: a beautiful home, good vehicles, a loving mother and a peaceful
+    life. The native is affectionate, cultured and popular. Property, decor and comfort-related businesses can prosper.'
+  text_hi: 'चतुर्थ भाव में शुक्र घरेलू सुख के लिए आदर्श है: सुंदर घर, अच्छे वाहन, स्नेही माता और शांत जीवन। जातक स्नेही, सुसंस्कृत
+    और लोकप्रिय होता है। संपत्ति, सज्जा और सुख-सुविधा से जुड़े व्यवसाय फल-फूल सकते हैं।'
+  hi_status: draft
+- id: phal_gb_venus_5
+  topic: children
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.8'}
+  - {book: 'Phaladeepika', ref: '8.18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
+  text: Venus in the fifth house gives intelligence, good counsel, creativity and a happy life with children, with Raman noting
+    more daughters than sons. Phaladeepika promises substantial wealth and a protective, generous nature. Romance, art and
+    entertainment play a big part in life.
+  text_hi: पंचम भाव में शुक्र बुद्धि, अच्छी सलाह, रचनात्मकता और संतान के साथ सुखी जीवन देता है; रमन पुत्रों से अधिक पुत्रियों
+    का संकेत देते हैं। फलदीपिका प्रचुर धन और रक्षक, उदार स्वभाव का वचन देती है। प्रेम, कला और मनोरंजन जीवन में बड़ी भूमिका
+    निभाते हैं।
+  hi_status: draft
+- id: phal_gb_venus_6
+  topic: health
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.8 (with 20.7)'}
+  - {book: 'Phaladeepika', ref: '8.18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Venus in the sixth house keeps enemies at bay and suits service, health, beauty or hospitality work. The classics
+    caution that pleasures and indulgence can erode money and peace of mind, so moderation in romance and spending is advised.
+  text_hi: षष्ठ भाव में शुक्र शत्रुओं को दूर रखता है और सेवा, स्वास्थ्य, सौंदर्य या आतिथ्य कार्यों के अनुकूल है। शास्त्र सावधान
+    करते हैं कि भोग और विलास धन तथा मन की शांति को घटा सकते हैं, इसलिए प्रेम-संबंधों और खर्च में संयम की सलाह है।
+  hi_status: draft
+- id: phal_gb_venus_7
+  topic: marriage
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.8'}
+  - {book: 'Phaladeepika', ref: '8.18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Venus in the seventh house gives an attractive, affectionate partner and a strong romantic nature, with wealth through
+    partnership. Disagreements arise from passion and possessiveness rather than lack of love, so loyalty and open communication
+    keep the marriage happy.
+  text_hi: सप्तम भाव में शुक्र आकर्षक, स्नेही जीवनसाथी, प्रबल रोमानी स्वभाव और साझेदारी से धन देता है। मतभेद प्रेम की कमी
+    से नहीं, बल्कि आवेग और अधिकार-भाव से उठते हैं, इसलिए निष्ठा और खुला संवाद विवाह को सुखी रखते हैं।
+  hi_status: draft
+- id: phal_gb_venus_7_sens
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Phaladeepika', ref: '8.18'}
+  - {book: 'Brihat Jataka', ref: '20.8'}
+  text: Phaladeepika warns that Venus in the seventh, despite a good wife, can bring extramarital involvements and the loss
+    of a wife; Brihat Jataka speaks of quarrels.
+  text_hi: फलदीपिका चेतावनी देती है कि सप्तम शुक्र अच्छी पत्नी के बावजूद विवाहेतर संबंध और पत्नी-वियोग दे सकता है; बृहज्जातक
+    कलह की बात कहता है।
+  hi_status: draft
+- id: phal_gb_venus_8
+  topic: wealth
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Phaladeepika', ref: '8.18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  - {book: 'Brihat Jataka', ref: '20.8 (with 20.7)'}
+  text: 'Venus in the eighth house is better than it sounds: Phaladeepika promises wealth and authority, and Raman unexpected
+    legacies and fame. Disappointment in love and indulgent habits are the usual cautions, and the mind turns towards spirituality
+    later in life.'
+  text_hi: 'अष्टम भाव में शुक्र जितना सुनाई देता है उससे बेहतर है: फलदीपिका धन और अधिकार का, और रमन अप्रत्याशित विरासत और
+    यश का वचन देते हैं। प्रेम में निराशा और भोग की आदतें सामान्य चेतावनियाँ हैं, और आगे चलकर मन अध्यात्म की ओर मुड़ता है।'
+  hi_status: draft
+  note: 'BJ 20.8 (Jupiter rule): deeds unsuited to one''s station; PD and Raman favourable.'
+- id: phal_gb_venus_8_sens
+  topic: longevity
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Phaladeepika', ref: '8.18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: 'On lifespan the sources disagree: Phaladeepika gives Venus in the eighth a long life, Raman a short one. Raman also
+    mentions danger to the mother.'
+  text_hi: 'आयु के विषय में ग्रंथ असहमत हैं: फलदीपिका अष्टम शुक्र को दीर्घायु देती है, रमन अल्पायु। रमन माता को संकट का भी
+    उल्लेख करते हैं।'
+  hi_status: draft
+  note: PD 8.18 long-lived vs Raman p. 120 short-lived.
+- id: phal_gb_venus_9
+  topic: spirituality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.8 (with 20.7)'}
+  - {book: 'Phaladeepika', ref: '8.19'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Venus in the ninth house gives fortune through family, friends and patrons, with favour from people in authority.
+    The native is religious, respects teachers and enjoys the fine arts. Marriage, children and prosperity are all well supported.
+  text_hi: नवम भाव में शुक्र परिवार, मित्रों और संरक्षकों के माध्यम से भाग्य तथा अधिकारियों की कृपा देता है। जातक धार्मिक
+    होता है, गुरुओं का आदर करता है और ललित कलाओं का आनंद लेता है। विवाह, संतान और समृद्धि सभी को अच्छा सहारा मिलता है।
+  hi_status: draft
+- id: phal_gb_venus_10
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.8 (with 20.7)'}
+  - {book: 'Phaladeepika', ref: '8.19'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Venus in the tenth house brings a pleasant, respected career, fame and helpful friends, often in arts, law, design,
+    finance or public-facing work. The native is sociable, well-liked and works in comfort. Raman notes that education may
+    be interrupted but success follows.
+  text_hi: दशम भाव में शुक्र सुखद, सम्मानित करियर, यश और सहायक मित्र देता है, प्रायः कला, कानून, डिज़ाइन, वित्त या जनसंपर्क
+    के कार्यों में। जातक मिलनसार, लोकप्रिय होता है और आराम से काम करता है। रमन बताते हैं कि शिक्षा में रुकावट आ सकती है पर
+    सफलता मिलती है।
+  hi_status: draft
+- id: phal_gb_venus_11
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.8 (with 20.7)'}
+  - {book: 'Phaladeepika', ref: '8.19'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Venus in the eleventh house is excellent for gains, comforts, vehicles and popularity. The native enjoys a wide social
+    circle and income through art, beauty, luxury or women-oriented fields. Wishes are fulfilled with relative ease.
+  text_hi: एकादश भाव में शुक्र लाभ, सुख-सुविधा, वाहन और लोकप्रियता के लिए उत्तम है। जातक का सामाजिक दायरा बड़ा होता है और
+    कला, सौंदर्य, विलासिता या स्त्रियों से जुड़े क्षेत्रों से आय होती है। इच्छाएँ अपेक्षाकृत सहजता से पूरी होती हैं।
+  hi_status: draft
+- id: phal_gb_venus_12
+  topic: wealth
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'Phaladeepika', ref: '8.19'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  - {book: 'Brihat Jataka', ref: '20.8 (with 20.7)'}
+  text: Venus in the twelfth house gives a strong taste for pleasure, comfort and luxury, and Phaladeepika promises wealth
+    and splendour. Spending on enjoyment can run high, and Raman warns of disappointment in love and weak eyes, so balance
+    and discernment are needed.
+  text_hi: द्वादश भाव में शुक्र भोग, सुख और विलासिता की प्रबल रुचि देता है, और फलदीपिका धन तथा वैभव का वचन देती है। आनंद पर
+    खर्च अधिक हो सकता है, और रमन प्रेम में निराशा तथा कमज़ोर आँखों से सावधान करते हैं, इसलिए संतुलन और विवेक ज़रूरी है।
+  hi_status: draft
+  note: 'PD 8.19 favourable (enjoyment, wealth, splendour); BJ 20.8 (Jupiter rule: wicked) and Raman unfavourable.'
+- id: phal_gb_saturn_1
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9'}
+  - {book: 'Phaladeepika', ref: '8.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Saturn on the ascendant gives a serious, patient and enduring nature, with an early life that can feel heavy or restricted.
+    Discipline, hard work and simplicity are its strengths; low energy, untidiness and pessimism are the things to watch.
+    Results improve steadily with age, and depend greatly on the rising sign.
+  text_hi: लग्न में शनि गंभीर, धैर्यवान और सहनशील स्वभाव देता है, और आरंभिक जीवन भारी या सीमित लग सकता है। अनुशासन, परिश्रम
+    और सादगी इसकी शक्ति हैं; ऊर्जा की कमी, अव्यवस्था और निराशावाद पर ध्यान रखें। फल आयु के साथ क्रमशः सुधरते हैं और लग्न राशि
+    पर बहुत निर्भर हैं।
+  hi_status: draft
+- id: phal_gb_saturn_1_own_exalted
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [1]
+    - sign_count:
+        planets: [lagna]
+        signs: [libra, capricorn, aquarius]
+        min: 1
+  source:
+  - {book: 'Phaladeepika', ref: '8.20'}
+  - {book: 'Brihat Jataka', ref: '20.9'}
+  text: 'Both Phaladeepika and Brihat Jataka reverse the usual cautions for this placement: the native rises to a
+    position of leadership, heads a town or community and lives like a ruler.'
+  text_hi: 'फलदीपिका और बृहज्जातक दोनों इस स्थिति की सामान्य चेतावनियाँ उलट देते हैं: जातक नेतृत्व के पद पर पहुँचता है,
+    नगर या समुदाय का प्रमुख बनता है और राजा जैसा जीवन जीता है।'
+  hi_status: draft
+- id: phal_gb_saturn_1_jupiter_sign
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [1]
+    - sign_count:
+        planets: [lagna]
+        signs: [sagittarius, pisces]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9'}
+  text: 'Brihat Jataka gives Saturn on the ascendant good results here too: the native is happy, learned, well-formed
+    and holds authority over a town or community.'
+  text_hi: 'बृहज्जातक यहाँ भी लग्नस्थ शनि के शुभ फल देता है: जातक सुखी, विद्वान, सुंदर अंगों वाला होता है और नगर या
+    समुदाय पर अधिकार रखता है।'
+  hi_status: draft
+  note: PD 8.20 names only Saturn's exaltation and own signs; BJ 20.9 adds Sagittarius and Pisces.
+- id: phal_gb_saturn_1_sens
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [1]
+    - not:
+        sign_count:
+          planets: [lagna]
+          signs: [libra, sagittarius, capricorn, aquarius, pisces]
+          min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9'}
+  - {book: 'Phaladeepika', ref: '8.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: 'Brihat Jataka and Phaladeepika describe hardship and want from childhood, illness in youth and unclear speech;
+    Raman adds a sickly constitution.'
+  text_hi: 'बृहज्जातक और फलदीपिका बचपन से कष्ट और अभाव, युवावस्था में रोग और अस्पष्ट वाणी बताते हैं; रमन रोगी शरीर
+    जोड़ते हैं।'
+  hi_status: draft
+- id: phal_gb_saturn_2
+  topic: wealth
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  - {book: 'Phaladeepika', ref: '8.21'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: Saturn in the second house makes early finances and family life slow to settle, and speech can be terse or harsh.
+    Phaladeepika notes that prosperity, vehicles and comforts arrive later, often through work away from home. Care of the
+    teeth and face, honest dealings and moderation with intoxicants are advised.
+  text_hi: द्वितीय भाव में शनि हो तो आरंभिक आर्थिक स्थिति और पारिवारिक जीवन देर से स्थिर होते हैं, और वाणी रूखी या कठोर हो
+    सकती है। फलदीपिका बताती है कि समृद्धि, वाहन और सुख बाद में आते हैं, प्रायः घर से दूर कार्य द्वारा। दाँतों और चेहरे का
+    ध्यान, ईमानदार व्यवहार और नशे से संयम की सलाह है।
+  hi_status: draft
+  note: 'BJ (Sun rule 20.1): very rich but losing wealth to the state; PD 8.21: poor at first, prosperous later abroad.'
+- id: phal_gb_saturn_3
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  - {book: 'Phaladeepika', ref: '8.21'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: 'Saturn in the third house is a good position: intelligence, courage, perseverance and steady success through sustained
+    effort. Phaladeepika adds generosity and a happy married life, though moods can turn low and the pace slow. Relations
+    with siblings may be distant or carry extra responsibility.'
+  text_hi: 'तृतीय भाव में शनि अच्छी स्थिति है: बुद्धि, साहस, लगन और निरंतर प्रयास से स्थिर सफलता। फलदीपिका उदारता और सुखी
+    वैवाहिक जीवन जोड़ती है, यद्यपि मन उदास और गति धीमी हो सकती है। भाई-बहनों से संबंध दूरी वाले या अतिरिक्त ज़िम्मेदारी वाले
+    हो सकते हैं।'
+  hi_status: draft
+- id: phal_gb_saturn_4
+  topic: home
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  - {book: 'Phaladeepika', ref: '8.22'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120-121}
+  text: 'Saturn in the fourth house can make home, property and inner contentment slow to come: moves, old or encumbered property
+    and duties towards the family are typical. Success often comes away from the birthplace. Patience with domestic matters
+    and care for the mother''s wellbeing are advised.'
+  text_hi: 'चतुर्थ भाव में शनि घर, संपत्ति और आंतरिक संतोष को देर से देता है: स्थान-परिवर्तन, पुरानी या बंधक संपत्ति और परिवार
+    के प्रति कर्तव्य आम हैं। सफलता प्रायः जन्मस्थान से दूर मिलती है। घरेलू विषयों में धैर्य और माता के स्वास्थ्य का ध्यान
+    रखने की सलाह है।'
+  hi_status: draft
+- id: phal_gb_saturn_4_sens
+  topic: family
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'Phaladeepika', ref: '8.22'}
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  text: Phaladeepika gives Saturn in the fourth separation from the mother, no home or vehicles and illness in early years;
+    Brihat Jataka (through the Sun rule) gives grief and mental suffering.
+  text_hi: फलदीपिका चतुर्थ शनि से माता-वियोग, घर और वाहन का अभाव तथा बचपन में रोग बताती है; बृहज्जातक (सूर्य के नियम से) शोक
+    और मानसिक कष्ट देता है।
+  hi_status: draft
+- id: phal_gb_saturn_4_moon
+  topic: family
+  tier: secondary
+  tone: challenging
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [4]
+    - same_sign:
+        planets: [saturn, moon]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
+  text: 'Raman singles out this combination as a danger to the mother. Read it with the Moon''s strength and the fourth
+    lord.'
+  text_hi: 'रमन इस योग को माता के लिए संकट बताते हैं। चंद्र-बल और चतुर्थेश के साथ विचार करें।'
+  hi_status: draft
+- id: phal_gb_saturn_5
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  - {book: 'Phaladeepika', ref: '8.22'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Saturn in the fifth house makes the mind serious, cautious and sometimes gloomy, and favours slow, practical learning
+    over speculation. Matters of children, romance and investment call for patience and realistic planning. Clear, positive
+    thinking has to be cultivated.
+  text_hi: पंचम भाव में शनि मन को गंभीर, सतर्क और कभी-कभी उदास बनाता है, और सट्टे के बजाय धीमी, व्यावहारिक शिक्षा को अनुकूल
+    रखता है। संतान, प्रेम और निवेश के विषयों में धैर्य और यथार्थवादी योजना चाहिए। स्पष्ट, सकारात्मक सोच का अभ्यास करना पड़ता
+    है।
+  hi_status: draft
+- id: phal_gb_saturn_5_sens
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Phaladeepika', ref: '8.22'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  text: Brihat Jataka, Phaladeepika and Raman agree that Saturn in the fifth denies or delays children; Phaladeepika adds
+    an unsteady mind and want of wealth and happiness.
+  text_hi: बृहज्जातक, फलदीपिका और रमन एकमत हैं कि पंचम शनि संतान का अभाव या विलंब देता है; फलदीपिका अस्थिर मन तथा धन और सुख
+    की कमी भी जोड़ती है।
+  hi_status: draft
+- id: phal_gb_saturn_6
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  - {book: 'Phaladeepika', ref: '8.22'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Saturn in the sixth house gives stamina for hard, routine work and the self-respect to stand firm, and Phaladeepika
+    promises wealth. The sources also mention stubbornness, a big appetite and trouble from rivals or debts, so careful finances
+    and avoiding disputes are wise.
+  text_hi: षष्ठ भाव में शनि कठिन, नियमित कार्य की सहनशक्ति और दृढ़ रहने का स्वाभिमान देता है, और फलदीपिका धन का वचन देती है।
+    ग्रंथ हठ, अधिक भूख और विरोधियों या ऋण से परेशानी का भी उल्लेख करते हैं, इसलिए सावधान वित्त और विवादों से दूरी उचित है।
+  hi_status: draft
+  note: 'BJ (Sun rule 20.2): strong but overcome by a foe, variant ''enemies destroyed''; PD 8.22 also says subdued by enemies;
+    Raman adds debts and poor health.'
+- id: phal_gb_saturn_7
+  topic: marriage
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  - {book: 'Phaladeepika', ref: '8.22'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Saturn in the seventh house tends to delay marriage or bring a serious, older or very responsible partner, and married
+    life needs patience and shared duty. Raman sees ambition, travel and recognition abroad. Business partnerships work best
+    with clear contracts.
+  text_hi: सप्तम भाव में शनि विवाह में विलंब या गंभीर, आयु में बड़े अथवा अति-ज़िम्मेदार जीवनसाथी का संकेत देता है, और वैवाहिक
+    जीवन में धैर्य तथा साझा कर्तव्य चाहिए। रमन महत्वाकांक्षा, यात्रा और विदेश में सम्मान बताते हैं। व्यापारिक साझेदारी स्पष्ट
+    अनुबंध के साथ ही अच्छी चलती है।
+  hi_status: draft
+- id: phal_gb_saturn_7_sens
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Phaladeepika', ref: '8.22'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  text: Phaladeepika speaks of an unsuitable spouse, want and wandering for Saturn in the seventh; Raman of more than one
+    marriage, though he also calls the marriage stable; Brihat Jataka of humiliation through women.
+  text_hi: फलदीपिका सप्तम शनि से अनुपयुक्त जीवनसाथी, अभाव और भटकाव बताती है; रमन एक से अधिक विवाह, यद्यपि वे विवाह को स्थिर
+    भी कहते हैं; बृहज्जातक स्त्रियों के कारण अपमान बताता है।
+  hi_status: draft
+- id: phal_gb_saturn_8
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  - {book: 'Phaladeepika', ref: '8.23'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: 'Saturn in the eighth house is classically linked with slow, long-running matters: health issues that need steady
+    management, delays and burdens, but also great endurance. Money can feel tight and friendships strained, so prudent saving,
+    clean habits and regular medical care are advised. Research and insurance-type work can suit.'
+  text_hi: 'अष्टम भाव में शनि शास्त्रीय रूप से धीमे, लंबे चलने वाले विषयों से जुड़ा है: निरंतर देखभाल माँगने वाली स्वास्थ्य
+    समस्याएँ, विलंब और बोझ, पर साथ में अद्भुत सहनशक्ति भी। धन की तंगी और मित्रता में तनाव रह सकता है, इसलिए सावधान बचत, स्वच्छ
+    आदतें और नियमित चिकित्सा-देखभाल की सलाह है। शोध और बीमा जैसे कार्य अनुकूल हो सकते हैं।'
+  hi_status: draft
+- id: phal_gb_saturn_8_sens
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Phaladeepika', ref: '8.23'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  text: Phaladeepika describes poverty, piles and hunger for Saturn in the eighth; Raman adds few children but gives long
+    life; Brihat Jataka gives few sons and weak sight.
+  text_hi: फलदीपिका अष्टम शनि से दरिद्रता, बवासीर और भूख का कष्ट बताती है; रमन कम संतान पर दीर्घायु देते हैं; बृहज्जातक कम
+    पुत्र और कमज़ोर दृष्टि बताता है।
+  hi_status: draft
+- id: phal_gb_saturn_8_malefic
+  topic: health
+  tier: secondary
+  tone: challenging
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [8]
+    - joined: {point: saturn, with: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: 'Raman adds danger from poisons and a risk of asthma or lung disease. Preventive care of the lungs is advised.'
+  text_hi: 'रमन विष से संकट और दमा या फेफड़ों के रोग का जोखिम जोड़ते हैं। फेफड़ों की निवारक देखभाल की सलाह है।'
+  hi_status: draft
+- id: phal_gb_saturn_9
+  topic: spirituality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  - {book: 'Phaladeepika', ref: '8.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Saturn in the ninth house gives a sober, logical approach to religion and philosophy and success in law or structured
+    institutions, and Raman sees the native founding charitable works. Luck tends to come late and through effort rather than
+    chance, and relations with the father may be formal or distant.
+  text_hi: नवम भाव में शनि धर्म और दर्शन के प्रति गंभीर, तार्किक दृष्टि तथा कानून या व्यवस्थित संस्थाओं में सफलता देता है,
+    और रमन जातक को परोपकारी संस्थाओं का संस्थापक बताते हैं। भाग्य देर से और संयोग के बजाय परिश्रम से आता है, और पिता से संबंध
+    औपचारिक या दूरी वाले हो सकते हैं।
+  hi_status: draft
+  note: 'BJ (Sun rule 20.3): sons, wealth and comfort; PD 8.24 is entirely adverse.'
+- id: phal_gb_saturn_9_sens
+  topic: father
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'Phaladeepika', ref: '8.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Phaladeepika says Saturn in the ninth deprives the native of fortune, wealth, children, the father and religious merit;
+    Raman calls the native undutiful towards parents.
+  text_hi: फलदीपिका के अनुसार नवम शनि जातक को भाग्य, धन, संतान, पिता और धर्म-पुण्य से वंचित करता है; रमन जातक को माता-पिता
+    के प्रति कर्तव्यहीन बताते हैं।
+  hi_status: draft
+- id: phal_gb_saturn_10
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  - {book: 'Phaladeepika', ref: '8.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Saturn in the tenth house gives a hard-working, ambitious career with heavy responsibility, and Phaladeepika speaks
+    of positions of authority, wealth and renown. Raman notes rises and falls along the way and an inclination towards renunciation
+    later in life. Land, agriculture, administration and large organisations suit.
+  text_hi: दशम भाव में शनि परिश्रमी, महत्वाकांक्षी करियर और भारी ज़िम्मेदारी देता है, और फलदीपिका अधिकार, धन और यश के पदों
+    की बात करती है। रमन मार्ग में उतार-चढ़ाव और आगे चलकर वैराग्य की प्रवृत्ति बताते हैं। भूमि, कृषि, प्रशासन और बड़ी संस्थाएँ
+    अनुकूल हैं।
+  hi_status: draft
+- id: phal_gb_saturn_11
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  - {book: 'Phaladeepika', ref: '8.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: 'Saturn in the eleventh house is one of its best positions: steady, lasting income, landed property and respect that
+    grows over time. The classics promise wealth, courage and good health. Gains come slowly but endure.'
+  text_hi: 'एकादश भाव में शनि की यह श्रेष्ठ स्थितियों में से है: स्थिर, स्थायी आय, भूमि-संपत्ति और समय के साथ बढ़ता सम्मान।
+    शास्त्र धन, साहस और अच्छे स्वास्थ्य का वचन देते हैं। लाभ धीरे आते हैं पर टिकाऊ होते हैं।'
+  hi_status: draft
+- id: phal_gb_saturn_12
+  topic: spirituality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
+  - {book: 'Phaladeepika', ref: '8.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Saturn in the twelfth house brings heavy expenses, losses in business and hidden opposition, so caution with money
+    and legal matters is wise. It also turns the mind towards solitude, occult study and, later in life, yoga and detachment.
+    Work in foreign lands, hospitals or institutions can suit.
+  text_hi: द्वादश भाव में शनि भारी खर्च, व्यापार में हानि और छिपा विरोध देता है, इसलिए धन और कानूनी विषयों में सावधानी रखें।
+    यह मन को एकांत, गूढ़ विद्याओं और आगे चलकर योग तथा वैराग्य की ओर भी ले जाता है। विदेश, अस्पताल या संस्थाओं में कार्य अनुकूल
+    हो सकता है।
+  hi_status: draft
+- id: phal_gb_saturn_12_sens
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'Phaladeepika', ref: '8.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Phaladeepika adds childlessness, a physical defect and being driven out by enemies for Saturn in the twelfth; Raman
+    gives poverty and many enemies.
+  text_hi: फलदीपिका द्वादश शनि से संतानहीनता, शारीरिक दोष और शत्रुओं द्वारा निष्कासन बताती है; रमन दरिद्रता और अनेक शत्रु
+    बताते हैं।
+  hi_status: draft
+- id: phal_gb_rahu_1
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'Phaladeepika', ref: '8.25'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Rahu on the ascendant gives courage, strength and the drive to acquire wealth, often with an unconventional personality;
+    Raman adds an obliging, sympathetic manner. Health of the head and face needs attention, and the spouse's wellbeing may
+    also call for care.
+  text_hi: लग्न में राहु साहस, बल और धन अर्जित करने की लगन देता है, प्रायः अपरंपरागत व्यक्तित्व के साथ; रमन सहायक और सहानुभूतिपूर्ण
+    स्वभाव जोड़ते हैं। सिर और चेहरे के स्वास्थ्य का ध्यान रखें, और जीवनसाथी के स्वास्थ्य पर भी ध्यान देना पड़ सकता है।
+  hi_status: draft
+  note: BJ has no node placements; PD 8.34 adds that Rahu acts like Saturn and Ketu like Mars.
+- id: phal_gb_rahu_1_sens
+  topic: longevity
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'Phaladeepika', ref: '8.25'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Phaladeepika gives Rahu on the ascendant a shorter life and disease in the head; Raman mentions miscarriage and a
+    sickly spouse.
+  text_hi: फलदीपिका लग्नस्थ राहु को अल्प आयु और सिर के रोग देती है; रमन गर्भपात और रोगी जीवनसाथी का उल्लेख करते हैं।
+  hi_status: draft
+- id: phal_gb_rahu_2
+  topic: wealth
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'Phaladeepika', ref: '8.25'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: Rahu in the second house can bring gains through government or powerful patrons, but speech may be unclear, evasive
+    or abrasive, and the mouth and teeth need care. The native is soft-hearted beneath a quick temper. Truthful speech and
+    simple, regular meals help.
+  text_hi: द्वितीय भाव में राहु शासन या प्रभावशाली संरक्षकों से लाभ दे सकता है, पर वाणी अस्पष्ट, टालमटोल वाली या रूखी हो सकती
+    है, और मुँह तथा दाँतों का ध्यान रखना चाहिए। तेज़ क्रोध के पीछे जातक का हृदय कोमल होता है। सच्ची वाणी और सादा, नियमित भोजन
+    सहायक हैं।
+  hi_status: draft
+- id: phal_gb_rahu_2_afflicted
+  topic: marriage
+  tier: secondary
+  tone: challenging
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: rahu
+        from: lagna
+        in: [2]
+    - any:
+      - joined:
+          point: rahu
+          with: [sun, mars, saturn]
+          min: 1
+      - aspected_by:
+          target: rahu
+          by: [sun, mars, saturn]
+          min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
+  text: 'Raman says that Rahu afflicted in this house brings poverty and more than one wife.'
+  text_hi: 'रमन के अनुसार इस भाव में पीड़ित राहु दरिद्रता और एक से अधिक विवाह देता है।'
+  hi_status: draft
+  note: 'ASSUMPTION, to confirm: Raman does not define ''afflicted''; read as conjunction or aspect of the natural malefics
+    other than Ketu.'
+- id: phal_gb_rahu_3
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'Phaladeepika', ref: '8.25'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: 'Rahu in the third house is a strong position: boldness, perseverance, physical vigour and wealth gained through enterprise.
+    Both sources agree on courage and prosperity. Pride can create friction with siblings, so humility within the family helps.'
+  text_hi: 'तृतीय भाव में राहु बलवान स्थिति है: साहस, लगन, शारीरिक शक्ति और उद्यम से अर्जित धन। दोनों ग्रंथ साहस और समृद्धि
+    पर एकमत हैं। अभिमान से भाई-बहनों से मनमुटाव हो सकता है, इसलिए परिवार में विनम्रता सहायक है।'
+  hi_status: draft
+- id: phal_gb_rahu_4
+  topic: home
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'Phaladeepika', ref: '8.25'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: 'Rahu in the fourth house brings unsettled domestic life and uneven peace of mind: happiness comes in phases and the
+    home may change often. Raman notes skill in foreign languages and work under others. Thoughtful decisions and loyal friendships
+    steady this placement.'
+  text_hi: 'चतुर्थ भाव में राहु अस्थिर घरेलू जीवन और असमान मानसिक शांति देता है: सुख किस्तों में आता है और निवास बार-बार बदल
+    सकता है। रमन विदेशी भाषाओं में दक्षता और दूसरों के अधीन कार्य बताते हैं। सोच-समझकर लिए निर्णय और विश्वसनीय मित्रता इस
+    स्थिति को स्थिर करते हैं।'
+  hi_status: draft
+- id: phal_gb_rahu_4_sens
+  topic: longevity
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'Phaladeepika', ref: '8.25'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Phaladeepika gives Rahu in the fourth a shorter life and poor judgement and says it causes sorrow to others; Raman
+    mentions liaisons outside marriage.
+  text_hi: फलदीपिका चतुर्थ राहु को अल्प आयु और कमज़ोर विवेक देती है और कहती है कि यह दूसरों को दुःख देता है; रमन विवाहेतर
+    संबंधों का उल्लेख करते हैं।
+  hi_status: draft
+- id: phal_gb_rahu_5
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Phaladeepika', ref: '8.26'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Rahu in the fifth house gives an unconventional, sometimes rigid way of thinking and calls for patience in romance,
+    speculation and matters of children. Digestive health needs care. Softening a hard, demanding streak brings better results.
+  text_hi: पंचम भाव में राहु अपरंपरागत, कभी-कभी कठोर सोच देता है और प्रेम, सट्टे तथा संतान के विषयों में धैर्य माँगता है।
+    पाचन के स्वास्थ्य का ध्यान रखें। कठोर, माँग करने वाले स्वभाव को नरम करने से फल बेहतर होते हैं।
+  hi_status: draft
+- id: phal_gb_rahu_5_sens
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Phaladeepika', ref: '8.26'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Phaladeepika and Raman both say Rahu in the fifth may deny children; Phaladeepika adds a hard heart and stomach pain.
+  text_hi: फलदीपिका और रमन दोनों कहते हैं कि पंचम राहु संतान से वंचित कर सकता है; फलदीपिका कठोर हृदय और पेट-दर्द भी जोड़ती
+    है।
+  hi_status: draft
+- id: phal_gb_rahu_6
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'Phaladeepika', ref: '8.26'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Rahu in the sixth house is generally a strong placement for beating competition and gaining wealth, and Raman says
+    the native has no lasting enemies. Phaladeepika, however, mentions harassment from opponents, so vigilance is still needed.
+    Hygiene and care of the lower digestive tract are recommended.
+  text_hi: षष्ठ भाव में राहु प्रायः प्रतिस्पर्धा जीतने और धन पाने के लिए बलवान स्थिति है, और रमन के अनुसार जातक के स्थायी
+    शत्रु नहीं होते। पर फलदीपिका विरोधियों से परेशानी का उल्लेख करती है, इसलिए सतर्कता बनी रहनी चाहिए। स्वच्छता और निचले पाचन
+    तंत्र की देखभाल की सलाह है।
+  hi_status: draft
+  note: 'PD 8.26: troubled by enemies (or malefic influences); Raman p. 122: no enemies.'
+- id: phal_gb_rahu_7
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Phaladeepika', ref: '8.26'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Rahu in the seventh house makes partnerships intense and unconventional, so marriage and business relations need clear
+    boundaries and honesty. Financial dealings that involve partners should be handled carefully. Patience and a willingness
+    to compromise bring stability.
+  text_hi: सप्तम भाव में राहु साझेदारी को तीव्र और अपरंपरागत बनाता है, इसलिए विवाह और व्यापारिक संबंधों में स्पष्ट सीमाएँ
+    और ईमानदारी चाहिए। साझेदारों से जुड़े आर्थिक लेन-देन सावधानी से करें। धैर्य और समझौते की तत्परता स्थिरता लाती है।
+  hi_status: draft
+- id: phal_gb_rahu_7_sens
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Phaladeepika', ref: '8.26'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Phaladeepika gives Rahu in the seventh loss of money through women, separation from the spouse and loss of virility;
+    Raman adds the spouse's health troubles and unconventional or illicit connections.
+  text_hi: फलदीपिका सप्तम राहु से स्त्रियों के कारण धन-हानि, जीवनसाथी से वियोग और पौरुष की कमी बताती है; रमन जीवनसाथी के स्वास्थ्य
+    की समस्याएँ और अपरंपरागत या अनुचित संबंध जोड़ते हैं।
+  hi_status: draft
+- id: phal_gb_rahu_8
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Phaladeepika', ref: '8.26'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Rahu in the eighth house is a demanding placement that calls for caution with risky ventures, quarrels and questionable
+    company. Nerves and joints benefit from steady routines and timely care. It can also give a keen interest in occult and
+    hidden subjects.
+  text_hi: अष्टम भाव में राहु कठिन स्थिति है जो जोखिम भरे कामों, झगड़ों और संदिग्ध संगति से सावधानी माँगती है। नसों और जोड़ों
+    के लिए नियमित दिनचर्या और समय पर देखभाल लाभकारी है। यह गूढ़ और रहस्यमय विषयों में गहरी रुचि भी दे सकता है।
+  hi_status: draft
+- id: phal_gb_rahu_8_sens
+  topic: longevity
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Phaladeepika', ref: '8.26'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Phaladeepika gives Rahu in the eighth a shorter life, a physical defect and wind disorders; Raman describes quarrelsome
+    and immoral tendencies.
+  text_hi: फलदीपिका अष्टम राहु को अल्प आयु, शारीरिक दोष और वात-रोग देती है; रमन झगड़ालू और अनैतिक प्रवृत्तियों का वर्णन करते
+    हैं।
+  hi_status: draft
+- id: phal_gb_rahu_9
+  topic: spirituality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'Phaladeepika', ref: '8.27'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Rahu in the ninth house can bring leadership in the community or a local position of authority, along with unorthodox
+    views on religion and tradition. The classics caution against argumentativeness and ethically doubtful shortcuts, and
+    Raman warns against being too easily led by the spouse. Respect for elders and teachers protects fortune.
+  text_hi: नवम भाव में राहु समुदाय में नेतृत्व या स्थानीय अधिकार का पद दे सकता है, साथ में धर्म और परंपरा पर अपरंपरागत विचार।
+    शास्त्र बहसबाज़ी और नैतिक रूप से संदिग्ध छोटे रास्तों से सावधान करते हैं, और रमन जीवनसाथी के अधिक प्रभाव में आने से। बड़ों
+    और गुरुओं का आदर भाग्य की रक्षा करता है।
+  hi_status: draft
+- id: phal_gb_rahu_10
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'Phaladeepika', ref: '8.27'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Rahu in the tenth house can bring fame and a bold, fearless career, often working for or through other people's enterprises.
+    Raman notes literary and artistic talent and travel. Ethics at work deserve attention, since shortcuts can damage the
+    reputation.
+  text_hi: दशम भाव में राहु यश और साहसी, निर्भय करियर दे सकता है, प्रायः दूसरों के उद्यम के लिए या उनके माध्यम से कार्य करते
+    हुए। रमन साहित्यिक और कलात्मक प्रतिभा तथा यात्रा बताते हैं। कार्य में नैतिकता का ध्यान रखें, क्योंकि छोटे रास्ते प्रतिष्ठा
+    को हानि पहुँचा सकते हैं।
+  hi_status: draft
+- id: phal_gb_rahu_11
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'Phaladeepika', ref: '8.27'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: 'Rahu in the eleventh house is one of its best positions: gains, influence, prosperity and success in large networks
+    or unusual fields. Both sources agree on wealth. Phaladeepika notes that the ears need care.'
+  text_hi: 'एकादश भाव में राहु की यह श्रेष्ठ स्थितियों में से है: लाभ, प्रभाव, समृद्धि और बड़े संपर्क-जाल या असामान्य क्षेत्रों
+    में सफलता। दोनों ग्रंथ धन पर एकमत हैं। फलदीपिका कानों की देखभाल की सलाह देती है।'
+  hi_status: draft
+  note: 'PD 8.27: not many children; Raman p. 122: many children.'
+- id: phal_gb_rahu_12
+  topic: wealth
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'Phaladeepika', ref: '8.27'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Rahu in the twelfth house brings heavy or hidden expenses and losses, so budgeting and transparency are essential.
+    Raman also sees a saintly, renouncing side that can grow with time, and foreign residence or behind-the- scenes work can
+    suit. Eyesight should be checked regularly.
+  text_hi: द्वादश भाव में राहु भारी या छिपे खर्च और हानियाँ देता है, इसलिए बजट और पारदर्शिता आवश्यक हैं। रमन साधु-स्वभाव,
+    त्यागी पक्ष भी देखते हैं जो समय के साथ बढ़ता है, और विदेश में निवास या परदे के पीछे का कार्य अनुकूल हो सकता है। दृष्टि
+    की नियमित जाँच कराएँ।
+  hi_status: draft
+- id: phal_gb_ketu_1
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [1]
+  source:
+  - {book: 'Phaladeepika', ref: '8.28'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Ketu on the ascendant gives a slight build, a sensitive constitution and a detached, sometimes restless personality.
+    The classics caution against bad company, gossip and ingratitude, which can cost standing. Diplomacy, gratitude and good
+    health habits bring out its spiritual depth.
+  text_hi: लग्न में केतु दुबला शरीर, संवेदनशील प्रकृति और विरक्त, कभी-कभी बेचैन व्यक्तित्व देता है। शास्त्र बुरी संगति, चुगली
+    और कृतघ्नता से सावधान करते हैं, जो प्रतिष्ठा घटा सकती हैं। कूटनीति, कृतज्ञता और अच्छी स्वास्थ्य-आदतें इसकी आध्यात्मिक
+    गहराई को उभारती हैं।
+  hi_status: draft
+  note: BJ has no node placements; PD 8.34 adds that Rahu acts like Saturn and Ketu like Mars.
+- id: phal_gb_ketu_2
+  topic: wealth
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [2]
+  source:
+  - {book: 'Phaladeepika', ref: '8.28'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Ketu in the second house can make speech blunt or awkward and finances and studies slow to build, though Raman notes
+    quick perception and thrift. Careful, kind speech and disciplined saving turn this around. The native may often depend
+    on others' hospitality.
+  text_hi: द्वितीय भाव में केतु वाणी को रूखी या अटपटी और धन तथा पढ़ाई की प्रगति को धीमी कर सकता है, यद्यपि रमन तीव्र ग्रहण-शक्ति
+    और मितव्ययिता बताते हैं। सावधान, मधुर वाणी और अनुशासित बचत से स्थिति सुधरती है। जातक को प्रायः दूसरों के आतिथ्य पर निर्भर
+    रहना पड़ सकता है।
+  hi_status: draft
+- id: phal_gb_ketu_3
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [3]
+  source:
+  - {book: 'Phaladeepika', ref: '8.29'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: 'Ketu in the third house is a favourable position: strength, courage, wealth, fame and a happy married life. The native
+    is adventurous, artistic and popular. Phaladeepika notes distance or separation from a brother.'
+  text_hi: 'तृतीय भाव में केतु शुभ स्थिति है: बल, साहस, धन, यश और सुखी वैवाहिक जीवन। जातक साहसी, कलात्मक और लोकप्रिय होता
+    है। फलदीपिका किसी भाई से दूरी या अलगाव का संकेत देती है।'
+  hi_status: draft
+- id: phal_gb_ketu_4
+  topic: home
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'Phaladeepika', ref: '8.29'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: 'Ketu in the fourth house unsettles home and property: moves, life away from the birthplace and periods of relying
+    on others are possible. Domestic quarrels should be avoided and the mother''s wellbeing cared for. Inner contentment grows
+    through spiritual practice.'
+  text_hi: 'चतुर्थ भाव में केतु घर और संपत्ति को अस्थिर करता है: स्थान-परिवर्तन, जन्मस्थान से दूर जीवन और कभी-कभी दूसरों पर
+    निर्भरता संभव है। घरेलू झगड़ों से बचें और माता के स्वास्थ्य का ध्यान रखें। आध्यात्मिक साधना से आंतरिक संतोष बढ़ता है।'
+  hi_status: draft
+- id: phal_gb_ketu_4_sens
+  topic: family
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [4]
+  source:
+  - {book: 'Phaladeepika', ref: '8.29'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Phaladeepika gives Ketu in the fourth loss of lands, vehicles, the mother and happiness, with life in a foreign place
+    on others' bounty; Raman adds fear of poisons.
+  text_hi: फलदीपिका चतुर्थ केतु से भूमि, वाहन, माता और सुख की हानि तथा परदेस में दूसरों के सहारे जीवन बताती है; रमन विष का
+    भय जोड़ते हैं।
+  hi_status: draft
+- id: phal_gb_ketu_5
+  topic: children
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Phaladeepika', ref: '8.30'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Ketu in the fifth house gives a generous but unconventional mind and asks for patience with children, romance and
+    speculation. Digestive health and calm thinking deserve attention. Spiritual and mantra-based study can be rewarding.
+  text_hi: पंचम भाव में केतु उदार पर अपरंपरागत बुद्धि देता है और संतान, प्रेम तथा सट्टे के विषयों में धैर्य माँगता है। पाचन
+    और शांत चिंतन पर ध्यान दें। आध्यात्मिक और मंत्र-आधारित अध्ययन फलदायी हो सकता है।
+  hi_status: draft
+- id: phal_gb_ketu_5_sens
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [5]
+  source:
+  - {book: 'Phaladeepika', ref: '8.30'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: Phaladeepika and Raman both link Ketu in the fifth with loss of children; Phaladeepika adds stomach disease and Raman
+    immoral tendencies if Ketu is afflicted.
+  text_hi: फलदीपिका और रमन दोनों पंचम केतु को संतान-हानि से जोड़ते हैं; फलदीपिका उदर-रोग, और रमन पीड़ित केतु होने पर अनैतिक
+    प्रवृत्ति जोड़ते हैं।
+  hi_status: draft
+- id: phal_gb_ketu_6
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [6]
+  source:
+  - {book: 'Phaladeepika', ref: '8.30'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 122}
+  text: 'Ketu in the sixth house is one of its best placements: Phaladeepika promises generosity, firmness, lasting fame,
+    authority and victory over enemies, with wishes fulfilled. Raman adds learning and conversational skill. Moderation in
+    personal pleasures keeps the results clean.'
+  text_hi: 'षष्ठ भाव में केतु की यह श्रेष्ठ स्थितियों में से है: फलदीपिका उदारता, दृढ़ता, स्थायी यश, अधिकार, शत्रुओं पर विजय
+    और इच्छा-पूर्ति का वचन देती है। रमन विद्या और वार्तालाप-कौशल जोड़ते हैं। निजी भोग-विलास में संयम फलों को शुद्ध रखता है।'
+  hi_status: draft
+  note: PD 8.30 wholly favourable; Raman p. 122 adds licentious habits.
+- id: phal_gb_ketu_7
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Phaladeepika', ref: '8.31'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: 'Ketu in the seventh house makes partnership a key area of learning: marriage may feel distant or demanding, and respect
+    within the relationship needs care. Intestinal health should be watched. Shared spiritual values strengthen the bond.'
+  text_hi: 'सप्तम भाव में केतु साझेदारी को सीखने का मुख्य क्षेत्र बनाता है: विवाह में दूरी या अधिक अपेक्षाएँ महसूस हो सकती
+    हैं, और संबंध में आपसी सम्मान का ध्यान रखना चाहिए। आँतों के स्वास्थ्य पर ध्यान दें। साझा आध्यात्मिक मूल्य संबंध को मज़बूत
+    करते हैं।'
+  hi_status: draft
+- id: phal_gb_ketu_7_sens
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [7]
+  source:
+  - {book: 'Phaladeepika', ref: '8.31'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: Phaladeepika gives Ketu in the seventh loss of the wife and of vitality, with bowel disease and bad company; Raman
+    gives a sickly wife.
+  text_hi: फलदीपिका सप्तम केतु से पत्नी-हानि, जीवन-शक्ति की कमी, आँतों के रोग और बुरी संगति बताती है; रमन रोगी पत्नी बताते
+    हैं।
+  hi_status: draft
+- id: phal_gb_ketu_8
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Phaladeepika', ref: '8.31'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: Ketu in the eighth house calls for caution with sharp tools, quarrels and risky situations, and plans may meet unexpected
+    obstacles. It can give a deep interest in occult or esoteric subjects. Steady habits and patience are the best protection.
+  text_hi: अष्टम भाव में केतु धारदार औज़ारों, झगड़ों और जोखिम भरी परिस्थितियों में सावधानी माँगता है, और योजनाओं में अप्रत्याशित
+    बाधाएँ आ सकती हैं। यह गूढ़ या रहस्य-विद्याओं में गहरी रुचि दे सकता है। स्थिर आदतें और धैर्य सबसे अच्छी सुरक्षा हैं।
+  hi_status: draft
+- id: phal_gb_ketu_8_sens
+  topic: longevity
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [8]
+  source:
+  - {book: 'Phaladeepika', ref: '8.31'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: Phaladeepika gives Ketu in the eighth a shorter life, injury from weapons and separation from dear ones; Raman gives
+    dullness and piles.
+  text_hi: फलदीपिका अष्टम केतु को अल्प आयु, शस्त्र से चोट और प्रियजनों से वियोग देती है; रमन मंदबुद्धि और बवासीर बताते हैं।
+  hi_status: draft
+- id: phal_gb_ketu_9
+  topic: spirituality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'Phaladeepika', ref: '8.32'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: 'Ketu in the ninth house tests faith and fortune: luck may come irregularly, and the native may question tradition
+    or teachers. Raman points to a good spouse and many children. Ethical conduct and respect for elders protect this placement.'
+  text_hi: 'नवम भाव में केतु आस्था और भाग्य की परीक्षा लेता है: भाग्य अनियमित रूप से साथ दे सकता है, और जातक परंपरा या गुरुओं
+    पर प्रश्न उठा सकता है। रमन अच्छे जीवनसाथी और अनेक संतानों का संकेत देते हैं। नैतिक आचरण और बड़ों का आदर इस स्थिति की रक्षा
+    करते हैं।'
+  hi_status: draft
+- id: phal_gb_ketu_9_sens
+  topic: father
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [9]
+  source:
+  - {book: 'Phaladeepika', ref: '8.32'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: Phaladeepika says Ketu in the ninth may deprive the native of the father and leave him unlucky and poor; Raman calls
+    the native untruthful.
+  text_hi: फलदीपिका के अनुसार नवम केतु पिता से वंचित कर सकता है और जातक को भाग्यहीन तथा निर्धन बना सकता है; रमन जातक को असत्यवादी
+    बताते हैं।
+  hi_status: draft
+- id: phal_gb_ketu_10
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [10]
+  source:
+  - {book: 'Phaladeepika', ref: '8.32'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: Ketu in the tenth house gives energy, boldness and a well-known name, though career efforts can meet obstacles and
+    the native must keep work ethical. Raman sees a religious, inventive mind drawn to pilgrimage and scripture. Work with
+    a purpose beyond money suits best.
+  text_hi: दशम भाव में केतु ऊर्जा, साहस और प्रसिद्ध नाम देता है, यद्यपि करियर के प्रयासों में बाधाएँ आ सकती हैं और कार्य में
+    नैतिकता बनाए रखनी चाहिए। रमन धार्मिक, आविष्कारशील मन देखते हैं जो तीर्थ और शास्त्रों की ओर आकर्षित होता है। धन से बड़े
+    उद्देश्य वाला कार्य सबसे उपयुक्त है।
+  hi_status: draft
+  note: 'PD 8.32: obstacles to good deeds, impure acts, yet bold and renowned; Raman p. 123 wholly favourable.'
+- id: phal_gb_ketu_11
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [11]
+  source:
+  - {book: 'Phaladeepika', ref: '8.33'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  text: 'Ketu in the eleventh house is favourable for income and the fulfilment of needs: money is saved, resources come easily
+    and life is enjoyed. The native is witty, intelligent and well-liked. Moderation in pleasures keeps the gains intact.'
+  text_hi: 'एकादश भाव में केतु आय और आवश्यकताओं की पूर्ति के लिए शुभ है: धन संचित होता है, साधन सहज मिलते हैं और जीवन का आनंद
+    लिया जाता है। जातक विनोदी, बुद्धिमान और लोकप्रिय होता है। भोग में संयम से लाभ बने रहते हैं।'
+  hi_status: draft
+- id: phal_gb_ketu_12
+  topic: spirituality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 123}
+  - {book: 'Phaladeepika', ref: '8.33'}
+  text: Ketu in the twelfth house, according to Raman, gives spiritual knowledge, foreign residence and much travel. Phaladeepika
+    warns of wasteful spending and secret habits, so discipline with money and conduct is important. The eyes need regular
+    care.
+  text_hi: द्वादश भाव में केतु, रमन के अनुसार, आध्यात्मिक ज्ञान, विदेश में निवास और बहुत यात्राएँ देता है। फलदीपिका व्यर्थ
+    खर्च और गुप्त आदतों से सावधान करती है, इसलिए धन और आचरण में अनुशासन आवश्यक है। आँखों की नियमित देखभाल करें।
+  hi_status: draft
+  note: PD 8.33 wholly adverse (secret sins, waste, eye disease); Raman p. 123 gives spiritual knowledge and travel.

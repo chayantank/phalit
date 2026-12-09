@@ -1,0 +1,13 @@
+# Binary data and test fixtures: stored and checked out byte for byte.
+*.png binary
+*.ico binary
+*.ttf binary
+*.sqlite binary
+*.se1 binary
+*.bin binary
+*.jar binary
+*.jhd binary
+
+# Generated code (flutter_rust_bridge)
+app/lib/src/rust/** linguist-generated=true
+app/rust/src/frb_generated.rs linguist-generated=true

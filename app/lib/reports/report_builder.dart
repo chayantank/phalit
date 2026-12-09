@@ -1,0 +1,626 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+
+import '../data/db.dart';
+import '../data/engine.dart';
+import '../l10n/app_localizations.dart';
+import '../platform/share.dart'; // android hook
+import '../settings/app_settings.dart';
+import '../settings/branding_fields.dart';
+import '../settings/profiles.dart';
+import '../shell/shortcuts.dart';
+import '../entry/form_row.dart';
+import '../ui/ui.dart';
+import '../views/rules/matchmaking_view.dart' show MatchPartnerPicker;
+
+/// Pages of a PDF: its page objects. Null when none are visible (a writer that packs objects into compressed streams).
+int? pdfPageCount(Uint8List pdf) {
+  final n = RegExp(r'/Type\s*/Page(?![a-zA-Z])').allMatches(latin1.decode(pdf)).length;
+  return n == 0 ? null : n;
+}
+
+/// A file name without the characters file systems refuse or read as paths ("Ram S/O Shyam" -> "Ram S_O Shyam").
+String safeFileName(String name) =>
+    name.replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1f]'), '_').replaceFirst(RegExp(r'^[.\s]+'), '_').trim();
+
+/// The engine's sex words from the chart's 'm' / 'f'.
+String? sexWord(String? s) => switch (s) { 'm' => 'male', 'f' => 'female', _ => null };
+
+/// Report languages, each in its own script.
+const reportLanguages = {'en': 'English', 'hi': 'हिन्दी', 'ta': 'தமிழ்'};
+
+/// The builder's page groups for the unticked pages; every report page is in one (tested).
+const pageGroups = {
+  'basics': ['cover', 'birth', 'positions', 'positions_lords', 'avakhada', 'panchang', 'notes', 'provenance'],
+  'charts': ['charts', 'chandra', 'bhava_chalit', 'vargas', 'match'],
+  'timing': ['dasha_current', 'dasha_table', 'transit'],
+  'detailed': ['shadbala', 'ashtakavarga', 'kp', 'yogas_key', 'yogas', 'phal'],
+};
+
+/// Report builder: a model is an ordered page list (tick, drag to reorder), live preview 300 ms after a
+/// change, language, paper, theme, colour or black and white, the family block, a partner for the match page, and
+/// Print / Save PDF / Share. The phone picks model, language and paper only, then shares (D7).
+class ReportBuilder extends StatefulWidget {
+  const ReportBuilder({super.key, required this.chart, required this.engine, required this.settings, this.model = 'brief'});
+  final ChartRecord chart;
+  final Engine engine;
+  final AppSettings settings;
+
+  /// The model it opens on.
+  final String model;
+
+  @override
+  State<ReportBuilder> createState() => _ReportBuilderState();
+}
+
+class _ReportBuilderState extends State<ReportBuilder> {
+  late final _models = {for (final m in widget.engine.reportModels()) m.id: m.pages};
+  late String _model = widget.model;
+  // the ticked pages in print order; the others wait under their group
+  late List<String> _pages;
+  String? _lang; // null until the UI language is known
+  String _paper = 'a4', _theme = 'plain';
+  bool _bw = false;
+  late String _style = widget.settings.chartStyle.name;
+  // decision 11: sensitive and broad rules stay out of a report unless ticked for this report
+  bool _sensitive = false, _broad = false;
+
+  /// Readings page: every reading, or the summary (the client brief's default).
+  bool _phalFull = false;
+  String? _partner;
+  late final _client = TextEditingController(text: widget.chart.name);
+  // the family block is kept with the chart (settings key family:<id>)
+  late final Map<String, TextEditingController> _family = () {
+    final saved = jsonDecode(widget.settings.db.setting('family:${widget.chart.id}') ?? '{}') as Map;
+    return {for (final k in ['father', 'mother', 'gotra']) k: TextEditingController(text: '${saved[k] ?? ''}')};
+  }();
+  ReportPreview? _preview;
+  int _page = 0, _run = 0;
+  bool _busy = false;
+  String? _error;
+  Timer? _debounce;
+  // phone layout: the pages swipe and pinch-zoom; the options fold away above them
+  final _pageView = PageController();
+  final _zoom = TransformationController();
+  bool _zoomed = false, _optionsOpen = false;
+  // desktop preview: null fits the whole page, else the page width as a multiple of the panel width (1 = fit width)
+  double? _scale = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    _pick(_model);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _render());
+  }
+
+  /// A model's pages ticked in its order.
+  void _pick(String model) {
+    _model = model;
+    _phalFull = model != 'brief';
+    _pages = [...?_models[model]];
+  }
+
+  /// ⌘+ / ⌘− zoom the desktop preview; from Fit page, ⌘+ goes to Fit width.
+  void _zoomBy(double f) => setState(() => _scale = _scale == null ? (f > 1 ? 1 : null) : (_scale! * f).clamp(0.5, 3.0));
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _client.dispose();
+    for (final c in _family.values) {
+      c.dispose();
+    }
+    _pageView.dispose();
+    _zoom.dispose();
+    super.dispose();
+  }
+
+  /// Any change makes the preview stale; it renders again 300 ms after the last change (design 4.6).
+  void _changed([VoidCallback? f]) {
+    setState(() {
+      f?.call();
+      _preview = null;
+    });
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 300), _render);
+  }
+
+  ChartRecord? get _partnerRec => _partner == null ? null : widget.settings.db.get(_partner!);
+
+  String _birth(ChartRecord c) => birthText(c, weekday: Terms(hindi: _lang == 'hi'));
+
+  ReportSpec _spec() {
+    final c = widget.chart, s = widget.settings, p = chartProfile(c), o = _partnerRec;
+    final now = DateTime.now();
+    final pages = [for (final x in _pages) if (x != 'match' || o != null) x];
+    return ReportSpec(
+      model: _model,
+      pages: pages,
+      paper: _paper,
+      theme: _theme,
+      bw: _bw,
+      father: _family['father']!.text.trim(),
+      mother: _family['mother']!.text.trim(),
+      gotra: _family['gotra']!.text.trim(),
+      partner: o == null
+          ? null
+          : ReportPartner(name: o.name, birthLocal: _birth(o), place: o.placeFor(hindi: _lang == 'hi'), sex: sexWord(o.sex),
+              jdUt: o.jdUt, lat: o.lat, lon: o.lon),
+      lang: _lang!,
+      chartStyle: _style,
+      serif: false,
+      includeSensitive: _sensitive,
+      includeBroad: _broad,
+      phalFull: _phalFull,
+      practiceName: s.practiceName,
+      practiceTitle: s.practiceTitle,
+      practiceNameHi: s.practiceNameHi,
+      practiceTitleHi: s.practiceTitleHi,
+      practicePhone: s.practicePhone,
+      practiceEmail: s.practiceEmail,
+      practiceWebsite: s.practiceWebsite,
+      practiceAddress: s.practiceAddress,
+      practiceLogo: s.practiceLogoOrMonogram(bw: _bw),
+      practiceWordmark: s.practiceWordmark,
+      practiceSignature: s.practiceSignature,
+      preparedBy: s.preparedBy,
+      clientName: _client.text.trim().isEmpty ? c.name : _client.text.trim(),
+      birthLocal: _birth(c),
+      place: c.placeFor(hindi: _lang == 'hi'),
+      sex: sexWord(c.sex),
+      jdUt: c.jdUt,
+      lat: c.lat,
+      lon: c.lon,
+      // a typed zone is no IANA zone: the report uses the chart's stored offset (review P0-4)
+      tz: c.tzZone == 'manual' ? null : c.tzZone,
+      offsetS: c.utcOffsetS,
+      ayanamsa: p.ayanamsa,
+      trueNode: p.trueNode,
+      dashaYear: p.year,
+      nowJd: jdFromUtc(now.toUtc()),
+      generatedOn: dmy(now),
+    );
+  }
+
+  Future<Uint8List?> _render() async {
+    if (!mounted || _lang == null) return null;
+    final run = ++_run; // a newer render wins over a slower older one
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      // desktop pages are read zoomed: rendered finer than the phone's
+      final phone = MediaQuery.sizeOf(context).width < 600;
+      final p = await widget.engine.renderReportPreview(_spec(), ppi: phone ? 110 : 160);
+      if (mounted && run == _run) {
+        setState(() {
+          _preview = p;
+          _page = _page.clamp(0, p.pages.length - 1);
+        });
+      }
+      return p.pdf;
+    } catch (e) {
+      if (mounted && run == _run) setState(() => _error = '$e');
+      return null;
+    } finally {
+      if (mounted && run == _run) setState(() => _busy = false);
+    }
+  }
+
+  String get _fileName => '${safeFileName(_client.text.trim().isEmpty ? widget.chart.name : _client.text.trim())}.pdf';
+
+  /// Save (desktop: a save dialog; Android: the share sheet), Share (the OS share sheet) or Print (the system PDF
+  /// viewer, whose print dialog prints it; Android's share sheet carries the print service).
+  Future<void> _out(String how) async {
+    if (_busy) return;
+    final l = L.of(context);
+    final m = ScaffoldMessenger.of(context);
+    final b = _preview?.pdf ?? await _render();
+    if (b == null) return;
+    try {
+      if (how == 'share' || shareInsteadOfSave) return await shareFile(b, _fileName, 'application/pdf');
+      if (how == 'print') {
+        final f = File('${(await getTemporaryDirectory()).path}/$_fileName');
+        await f.writeAsBytes(b, flush: true);
+        final (cmd, args) = switch (defaultTargetPlatform) {
+          TargetPlatform.macOS => ('open', [f.path]),
+          TargetPlatform.windows => ('powershell', ['-NoProfile', '-Command', 'Start-Process', '-FilePath', f.path, '-Verb', 'Print']),
+          _ => ('xdg-open', [f.path]),
+        };
+        await Process.run(cmd, args);
+        m.showSnackBar(SnackBar(content: Text(l.reportPrintOpened)));
+        return;
+      }
+      final uri = await FilePicker.saveFile(fileName: _fileName, bytes: b, mimeType: 'application/pdf');
+      if (uri != null) m.showSnackBar(SnackBar(content: Text(l.flowPdfSaved)));
+    } catch (e) {
+      m.showSnackBar(errorSnack(m, l.exportFailed, e));
+    }
+  }
+
+  /// Show page [i] (the ‹ › buttons, a thumbnail, a swipe).
+  void _go(int i) {
+    setState(() => _page = i);
+    if (_pageView.hasClients && _pageView.page?.round() != i) _pageView.jumpToPage(i);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final tok = context.tokens;
+    final width = MediaQuery.sizeOf(context).width;
+    final wide = width >= 900, phone = width < 600;
+    // the option chips fit the app bar only with room for them at this text size (200 % tablet overflowed by 74 px)
+    final chipsInBar = wide && width / MediaQuery.textScalerOf(context).scale(1) >= 1100;
+    final tt = Theme.of(context).textTheme;
+    _lang ??= switch (widget.settings.language ?? Localizations.localeOf(context).languageCode) {
+      'hi' => 'hi',
+      'ta' => 'ta',
+      _ => 'en',
+    };
+    final models = {for (final id in _models.keys) if (id != 'all') id: l.reportModel(id)};
+    final papers = {for (final p in ['a4', 'us-letter', 'a5']) p: l.reportPaperName(p.replaceAll('-', '_'))};
+    final themes = {for (final t in ['plain', 'traditional', 'saffron']) t: l.reportThemeName(t)};
+    final styles = {'north': l.styleNorth, 'south': l.styleSouth, 'east': l.styleEast};
+    Widget choice<T>(String label, T value, Map<T, String> options, ValueChanged<T> set) =>
+        FormRow(label, Segments(value: value, options: options, onChanged: (v) => _changed(() => set(v))));
+    Widget toggle(String title, bool value, ValueChanged<bool> set, {String? hint}) => SwitchListTile(
+      dense: true,
+      contentPadding: EdgeInsets.zero,
+      title: Text(title),
+      subtitle: hint == null ? null : Text(hint),
+      value: value,
+      onChanged: (v) => _changed(() => set(v)),
+    );
+    Widget field(String label, TextEditingController c, [VoidCallback? also]) => FormRow(
+        label,
+        TextField(controller: c, onChanged: (_) {
+          also?.call();
+          _changed();
+        }));
+    void saveFamily() => widget.settings.db.setSetting('family:${widget.chart.id}',
+        jsonEncode({for (final e in _family.entries) e.key: e.value.text.trim()}));
+    final c = widget.chart;
+
+    // model, language, paper and theme: the top bar on desktop, else above the options
+    final chips = [
+      OptionChip(label: l.reportModelLabel, value: _model, items: models, onChanged: (v) => _changed(() => _pick(v))),
+      OptionChip(label: l.flowReportLanguage, value: _lang!, items: reportLanguages, onChanged: (v) => _changed(() => _lang = v)),
+      OptionChip(label: l.reportPaper, value: _paper, items: papers, onChanged: (v) => _changed(() => _paper = v)),
+      if (!phone)
+        OptionChip(label: l.reportTheme, value: _theme, items: themes, onChanged: (v) => _changed(() => _theme = v)),
+    ];
+
+    // the ticked pages first, in print order and draggable; then the rest under four groups
+    Widget pageTile(String id, {Widget? handle}) => Material(
+      key: ValueKey(id),
+      type: MaterialType.transparency,
+      child: CheckboxListTile(
+        dense: true,
+        controlAffinity: ListTileControlAffinity.leading,
+        value: handle != null,
+        onChanged: (v) => _changed(() => v! ? _pages.add(id) : _pages.remove(id)),
+        title: Text(l.reportPage(id)),
+        secondary: handle,
+      ),
+    );
+    final rest = [...?_models['all']]..removeWhere(_pages.contains);
+    Widget groupHeader(String g) =>
+        Padding(padding: const EdgeInsets.symmetric(horizontal: Space.l), child: SectionHeader(l.uxEPageGroup(g)));
+    final pageList = PanelFrame(
+      title: l.reportPages,
+      padding: EdgeInsets.zero,
+      child: ListView(
+        children: [
+          groupHeader('report'),
+          ReorderableListView(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            buildDefaultDragHandles: false,
+            onReorderItem: (a, b) => _changed(() => _pages.insert(b, _pages.removeAt(a))),
+            children: [
+              for (final (i, id) in _pages.indexed)
+                pageTile(id, handle: ReorderableDragStartListener(index: i, child: const Icon(Icons.drag_handle, size: 18))),
+            ],
+          ),
+          for (final MapEntry(key: g, value: ids) in pageGroups.entries)
+            if (rest.any(ids.contains)) ...[
+              groupHeader(g),
+              for (final id in rest)
+                if (ids.contains(id)) pageTile(id),
+            ],
+        ],
+      ),
+    );
+
+    final others = {for (final o in widget.settings.db.list()) if (o.id != c.id) o.id: o.name};
+    final options = PanelFrame(
+      title: l.flowReportOptions,
+      child: ListView(
+        children: [
+          if (!chipsInBar) Wrap(spacing: Space.s, runSpacing: Space.s, children: chips),
+          choice(l.reportColour, _bw, {false: l.reportColour, true: l.reportBw}, (v) => _bw = v),
+          choice(l.chartStyle, _style, styles, (v) => _style = v),
+          FormRow(
+            l.flowContent,
+            // list tiles paint on a Material; the panel's own background would hide their hover
+            Material(
+              type: MaterialType.transparency,
+              child: Column(
+                children: [
+                  toggle(l.flowIncludeSensitive, _sensitive, (v) => _sensitive = v, hint: l.flowSensitiveHint),
+                  toggle(l.flowIncludeBroad, _broad, (v) => _broad = v),
+                ],
+              ),
+            ),
+          ),
+          if (_pages.contains('phal'))
+            choice(l.reportPhalDetail, _phalFull, {false: l.reportPhalSummary, true: l.reportPhalFull}, (v) => _phalFull = v),
+          if (_pages.contains('match')) ...[
+            SectionHeader(l.reportPartner),
+            MatchPartnerPicker(charts: others, value: _partner, onChanged: (id) => _changed(() => _partner = id)),
+            if (_partner == null) Text(l.reportPartnerNeeded, style: tt.bodySmall?.copyWith(color: tok.warn)),
+          ],
+          SectionHeader(l.flowClient),
+          field(l.flowClientName, _client),
+          FormRow(
+            l.flowBorn,
+            Text(
+              '${birthText(c, weekday: Terms.of(context))}  ·  ${placeTextOf(Terms.of(context), c)}  ·  ${profileName(l, profileById(c.profileId))}',
+              style: tt.bodySmall,
+            ),
+          ),
+          SectionHeader(l.reportFamily),
+          field(l.reportFather, _family['father']!, saveFamily),
+          field(l.reportMother, _family['mother']!, saveFamily),
+          field(l.reportGotra, _family['gotra']!, saveFamily),
+          SectionHeader(l.brandYourPractice),
+          BrandingFields(settings: widget.settings, onChanged: _changed, preview: false),
+        ],
+      ),
+    );
+
+    final pv = _preview;
+    final kb = pv == null ? 0 : (pv.pdf.length / 1024).ceil();
+    Widget thumb(int i) => Semantics(
+      button: true,
+      selected: i == _page,
+      label: '${i + 1}',
+      child: GestureDetector(
+        onTap: () => _go(i),
+        child: Container(
+          margin: const EdgeInsets.only(right: Space.s),
+          decoration: BoxDecoration(border: Border.all(color: i == _page ? tok.accent : tok.line, width: i == _page ? 2 : 1)),
+          child: Image.memory(pv!.pages[i], gaplessPlayback: true, fit: BoxFit.fitHeight),
+        ),
+      ),
+    );
+    final preview = PanelFrame(
+      title: l.flowPdfTitle,
+      actions: [
+        if (pv != null && !phone) ...[
+          if (_scale != null && _scale != 1) Text('${(_scale! * 100).round()} %', style: tt.labelSmall),
+          Tooltip(
+            message: '${cmdLabel('+')} / ${cmdLabel('−')}',
+            child: SegmentedButton<bool>(
+              segments: [
+                ButtonSegment(value: true, label: Text(l.uxEFitWidth)),
+                ButtonSegment(value: false, label: Text(l.uxEFitPage)),
+              ],
+              selected: {_scale != null},
+              showSelectedIcon: false,
+              style: const ButtonStyle(visualDensity: VisualDensity.compact),
+              onSelectionChanged: (v) => setState(() => _scale = v.first ? 1 : null),
+            ),
+          ),
+        ],
+        if (pv != null && pv.pages.length > 1) ...[
+          IconButton(
+            tooltip: '‹',
+            icon: const Icon(Icons.chevron_left, size: 18),
+            onPressed: _page > 0 ? () => _go(_page - 1) : null,
+          ),
+          Text('${_page + 1} / ${pv.pages.length}', style: tt.labelSmall),
+          IconButton(
+            tooltip: '›',
+            icon: const Icon(Icons.chevron_right, size: 18),
+            onPressed: _page < pv.pages.length - 1 ? () => _go(_page + 1) : null,
+          ),
+        ],
+      ],
+      child: Stack(
+        children: [
+          if (_error != null)
+            ErrorState(_error!)
+          else if (pv == null)
+            // it renders by itself (300 ms after a change): say so, there is no button to press
+            Padding(padding: const EdgeInsets.only(top: Space.xxl), child: EmptyState(l.flowRendering))
+          else
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(liveRegion: true, child: Text(l.flowPdfInfo(pv.pages.length, kb), style: tt.titleMedium)),
+                const SizedBox(height: Space.m),
+                Expanded(
+                  child: phone
+                      // a page per screen: swipe between pages, pinch to zoom (then the swipe pans the page)
+                      ? PageView.builder(
+                          controller: _pageView,
+                          physics: _zoomed ? const NeverScrollableScrollPhysics() : null,
+                          itemCount: pv.pages.length,
+                          onPageChanged: (i) => setState(() {
+                            _page = i;
+                            _zoom.value = Matrix4.identity();
+                            _zoomed = false;
+                          }),
+                          itemBuilder: (_, i) => InteractiveViewer(
+                            maxScale: 4,
+                            transformationController: i == _page ? _zoom : null,
+                            onInteractionEnd: (_) => setState(() => _zoomed = _zoom.value.getMaxScaleOnAxis() > 1.01),
+                            child: Center(
+                              child: Image.memory(pv.pages[i], gaplessPlayback: true,
+                                  semanticLabel: '${l.flowPdfTitle} ${i + 1}'),
+                            ),
+                          ),
+                        )
+                      // the real page as Typst renders it: the whole page, or at the panel width (× zoom) and scrolled
+                      : LayoutBuilder(builder: (context, box) {
+                          final page = Image.memory(pv.pages[_page], gaplessPlayback: true,
+                              width: _scale == null ? null : box.maxWidth * _scale!,
+                              semanticLabel: '${l.flowPdfTitle} ${_page + 1}');
+                          return _scale == null
+                              ? Center(child: page)
+                              : SingleChildScrollView(
+                                  key: ValueKey(_page), // a new page starts at its top
+                                  child: SingleChildScrollView(scrollDirection: Axis.horizontal, child: page),
+                                );
+                        }),
+                ),
+                if (!phone && pv.pages.length > 1) ...[
+                  const SizedBox(height: Space.s),
+                  SizedBox(
+                    height: 64,
+                    child: ListView(scrollDirection: Axis.horizontal, children: [for (var i = 0; i < pv.pages.length; i++) thumb(i)]),
+                  ),
+                ],
+              ],
+            ),
+          if (_busy) const LoadingState(),
+        ],
+      ),
+    );
+
+    final share = shareInsteadOfSave ? l.flowSharePdf : l.flowSavePdf;
+    return CallbackShortcuts(
+      bindings: {
+        cmd(LogicalKeyboardKey.keyS): () => _out('save'),
+        cmd(LogicalKeyboardKey.keyP): () => _out('print'),
+        cmd(LogicalKeyboardKey.equal): () => _zoomBy(1.25),
+        cmd(LogicalKeyboardKey.minus): () => _zoomBy(0.8),
+        const SingleActivator(LogicalKeyboardKey.escape): () => Navigator.pop(context),
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          backgroundColor: tok.canvas,
+          appBar: AppBar(
+            // phone: the name alone fits; the preview renders by itself and Share is the bar at the bottom
+            title: Text(phone ? c.name : '${l.flowReport} · ${c.name}', overflow: TextOverflow.ellipsis),
+            actions: phone
+                ? [if (_busy) Text(l.flowRendering, style: tt.labelSmall), const SizedBox(width: Space.l)]
+                : [
+                    if (chipsInBar) ...[for (final w in chips) Padding(padding: const EdgeInsets.only(right: Space.s), child: w)],
+                    const SizedBox(width: Space.m),
+                    OutlinedButton.icon(
+                      onPressed: _busy ? null : () => _out('print'),
+                      icon: const Icon(Icons.print_outlined, size: 18),
+                      label: Text(l.reportPrint),
+                    ),
+                    const SizedBox(width: Space.s),
+                    Tooltip(
+                      message: cmdLabel('S'),
+                      child: FilledButton(onPressed: _busy ? null : () => _out('save'), child: Text(share)),
+                    ),
+                    const SizedBox(width: Space.s),
+                    if (!shareInsteadOfSave)
+                      OutlinedButton.icon(
+                        onPressed: _busy ? null : () => _out('share'),
+                        icon: const Icon(Icons.ios_share, size: 18),
+                        label: Text(l.reportShare),
+                      ),
+                    const SizedBox(width: Space.m),
+                  ],
+          ),
+          bottomNavigationBar: phone
+              ? SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.all(Space.m),
+                    child: FilledButton.icon(
+                      onPressed: _busy ? null : () => _out('share'),
+                      icon: const Icon(Icons.share),
+                      label: Text(l.flowSharePdf),
+                    ),
+                  ),
+                )
+              : null,
+          body: Padding(
+            padding: const EdgeInsets.all(Space.m),
+            child: phone
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // model, language and paper in one folded line (D7: no editing on the phone)
+                      Material(
+                        color: tok.panel,
+                        child: ListTile(
+                          title: Text(l.flowReportOptions),
+                          subtitle: Text('${models[_model]} · ${reportLanguages[_lang]} · ${papers[_paper]}'),
+                          trailing: Icon(_optionsOpen ? Icons.expand_less : Icons.expand_more),
+                          onTap: () => setState(() => _optionsOpen = !_optionsOpen),
+                        ),
+                      ),
+                      if (_optionsOpen)
+                        Padding(
+                          padding: const EdgeInsets.all(Space.s),
+                          child: Wrap(spacing: Space.s, runSpacing: Space.s, children: chips),
+                        ),
+                      const SizedBox(height: Space.m),
+                      Expanded(child: preview),
+                    ],
+                  )
+                : width >= 1400 // below, the page list and options stack so the page gets the width
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(width: 280, child: pageList),
+                      const SizedBox(width: Space.m),
+                      Expanded(child: preview),
+                      const SizedBox(width: Space.m),
+                      SizedBox(width: 340, child: options),
+                    ],
+                  )
+                : wide
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(
+                        width: 360,
+                        child: Column(children: [
+                          Expanded(flex: 2, child: pageList),
+                          const SizedBox(height: Space.m),
+                          Expanded(flex: 3, child: options),
+                        ]),
+                      ),
+                      const SizedBox(width: Space.m),
+                      Expanded(child: preview),
+                    ],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        flex: 3,
+                        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                          Expanded(child: pageList),
+                          const SizedBox(width: Space.m),
+                          Expanded(child: options),
+                        ]),
+                      ),
+                      const SizedBox(height: Space.m),
+                      Expanded(flex: 2, child: preview),
+                    ],
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
+}

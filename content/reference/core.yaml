@@ -1,0 +1,77 @@
+# Parashari reference tables read by the engine. Keys as the engine reads them.
+# Signs are indexed 0 = aries ... 11 = pisces; degrees are within the sign.
+
+sources:
+  BPHS: 'Brihat Parashara Hora Shastra (Santhanam numbering). Ref = chapter.verse'
+  tables:
+    signs: [{book: Brihat Parashara Hora Shastra, ref: '4.6-24'}]
+    sign_lords: [{book: Brihat Parashara Hora Shastra, ref: '4.6-24'}]
+    planet_sets: [{book: Brihat Parashara Hora Shastra, ref: '3.10-11 (seven grahas, benefics, malefics); 37-38 (planets other than the luminaries)'}]
+    exaltation: [{book: Brihat Parashara Hora Shastra, ref: '3.49-50'}]
+    moolatrikona: [{book: Brihat Parashara Hora Shastra, ref: '3.51-54'}]
+    natural_relationship: [{book: Brihat Parashara Hora Shastra, ref: '3.55'}]
+    aspects: [{book: Brihat Parashara Hora Shastra, ref: '26.2-5'}]
+    sign_groups: [{book: Brihat Parashara Hora Shastra, ref: '4.5'}]
+    house_groups: [{book: Brihat Parashara Hora Shastra, ref: '7.33-36, 32.35-37, 34.2-7, 44.2-5'}]
+  alternatives:
+    planet_sets.natural_benefics: 'bphs_3_11_conditional: waning Moon and an afflicted Mercury malefic (not modelled)'
+    exaltation: 'node_exaltation: taurus/scorpio or gemini/sagittarius (not in BPHS 3.49-50; not shipped)'
+    aspects: 'node_aspects: [7] (default) or [5, 7, 9]'
+
+signs: [aries, taurus, gemini, cancer, leo, virgo, libra, scorpio, sagittarius, capricorn, aquarius, pisces]
+
+sign_lords: [mars, venus, mercury, moon, sun, mercury, venus, mars, jupiter, saturn, saturn, jupiter]
+
+planet_sets:
+  seven: [sun, moon, mars, mercury, jupiter, venus, saturn]
+  tara_grahas: [mars, mercury, jupiter, venus, saturn]
+  natural_benefics: [jupiter, venus, mercury]
+  natural_malefics: [sun, mars, saturn, rahu, ketu]
+
+exaltation:  # debilitation: the 7th sign, same degree
+  sun: {sign: aries, deg: 10}
+  moon: {sign: taurus, deg: 3}
+  mars: {sign: capricorn, deg: 28}
+  mercury: {sign: virgo, deg: 15}
+  jupiter: {sign: cancer, deg: 5}
+  venus: {sign: pisces, deg: 27}
+  saturn: {sign: libra, deg: 20}
+
+moolatrikona:
+  sun: {sign: leo, from: 0, to: 20}
+  moon: {sign: taurus, from: 3, to: 30}
+  mars: {sign: aries, from: 0, to: 12}
+  mercury: {sign: virgo, from: 15, to: 20}
+  jupiter: {sign: sagittarius, from: 0, to: 10}
+  venus: {sign: libra, from: 0, to: 15}
+  saturn: {sign: aquarius, from: 0, to: 20}
+
+natural_relationship:
+  sun: {friends: [moon, mars, jupiter], neutral: [mercury], enemies: [venus, saturn]}
+  moon: {friends: [sun, mercury], neutral: [mars, jupiter, venus, saturn], enemies: []}
+  mars: {friends: [sun, moon, jupiter], neutral: [venus, saturn], enemies: [mercury]}
+  mercury: {friends: [sun, venus], neutral: [mars, jupiter, saturn], enemies: [moon]}
+  jupiter: {friends: [sun, moon, mars], neutral: [saturn], enemies: [mercury, venus]}
+  venus: {friends: [mercury, saturn], neutral: [mars, jupiter], enemies: [sun, moon]}
+  saturn: {friends: [mercury, venus], neutral: [jupiter], enemies: [sun, moon, mars]}
+
+aspects:  # houses counted from the planet
+  default: [7]
+  special:
+    mars: [4, 7, 8]
+    jupiter: [5, 7, 9]
+    saturn: [3, 7, 10]
+
+sign_groups:
+  movable: [0, 3, 6, 9]
+  fixed: [1, 4, 7, 10]
+  dual: [2, 5, 8, 11]
+
+house_groups:
+  kendra: [1, 4, 7, 10]
+  trikona: [1, 5, 9]
+  dusthana: [6, 8, 12]
+  upachaya: [3, 6, 10, 11]
+  panaphara: [2, 5, 8, 11]
+  apoklima: [3, 6, 9, 12]
+  maraka: [2, 7]

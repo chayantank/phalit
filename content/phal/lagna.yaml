@@ -1,0 +1,381 @@
+# Hindi fields (text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+# Lagna phal: the twelve rising signs (PD 9.1-12; BJ 18.20 says the rising sign gives the Moon-sign results
+# of BJ 17.1-12), with Raman's sign-specific cautions as modifiers.
+- id: phal_lagna_aries
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: 'Phaladeepika', ref: '9.1'}
+  - {book: 'Brihat Jataka', ref: '17.1; 18.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 82-83}
+  text: 'An Aries ascendant gives an energetic, independent and courageous temperament: quick to act, quick to anger and just
+    as quick to forgive. The classics describe a restless, travelling life, a love of challenge and a frank, impulsive manner,
+    and Raman adds a pioneering, philosophical mind. Wealth can come and go, so steadiness with money is worth building; the
+    head, eyes and knees deserve care, and the classics advise caution around water.'
+  text_hi: 'मेष लग्न ऊर्जावान, स्वतंत्र और साहसी स्वभाव देता है: जल्दी कार्य करने वाला, जल्दी क्रोधित और उतनी ही जल्दी क्षमा
+    करने वाला। शास्त्र चंचल, यात्राओं से भरा जीवन, चुनौती का प्रेम और स्पष्ट, आवेगी व्यवहार बताते हैं, और रमन अग्रणी, दार्शनिक
+    बुद्धि जोड़ते हैं। धन आता-जाता रहता है, इसलिए धन में स्थिरता बनाना उचित है; सिर, आँखों और घुटनों का ध्यान रखें, और शास्त्र
+    जल के पास सावधानी की सलाह देते हैं।'
+  hi_status: draft
+- id: phal_lagna_taurus
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [taurus]
+      min: 1
+  source:
+  - {book: 'Phaladeepika', ref: '9.2'}
+  - {book: 'Brihat Jataka', ref: '17.2; 18.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 83}
+  text: A Taurus ascendant gives a steady, patient and pleasure-loving nature with great endurance, a good memory and a practical
+    head for business, land and agriculture. People find the native generous, forgiving and loyal to friends. The classics
+    agree that life grows happier and more settled in the middle and later years. Slow to anger but formidable when provoked,
+    the native does well to moderate appetites and indulgences.
+  text_hi: वृषभ लग्न स्थिर, धैर्यवान और सुखप्रिय स्वभाव देता है, साथ में अद्भुत सहनशक्ति, अच्छी स्मरण-शक्ति और व्यापार, भूमि
+    तथा कृषि की व्यावहारिक समझ। लोग जातक को उदार, क्षमाशील और मित्रों के प्रति निष्ठावान पाते हैं। शास्त्र एकमत हैं कि मध्य
+    और उत्तर आयु में जीवन अधिक सुखी और स्थिर होता है। देर से क्रोध करने वाला पर क्रोधित होने पर प्रचंड, जातक को भोग और भूख
+    में संयम रखना चाहिए।
+  hi_status: draft
+- id: phal_lagna_gemini
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [gemini]
+      min: 1
+  source:
+  - {book: 'Phaladeepika', ref: '9.3'}
+  - {book: 'Brihat Jataka', ref: '17.3; 18.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 83-84}
+  text: A Gemini ascendant gives a quick, witty and versatile mind, a gift for languages, messages and reading people, and
+    a love of music, dance and conversation. Learning comes easily and the native is good company. The classics also note
+    restlessness and divided interests, so focus and finishing what is started are the main lessons, along with care for the
+    nerves.
+  text_hi: मिथुन लग्न तीव्र, विनोदी और बहुमुखी बुद्धि देता है, भाषा, संदेश-संवाद और लोगों के मन को पढ़ने की क्षमता, तथा संगीत,
+    नृत्य और बातचीत का प्रेम। विद्या सहज आती है और जातक अच्छा साथी होता है। शास्त्र चंचलता और बँटी हुई रुचियों का भी उल्लेख
+    करते हैं, इसलिए एकाग्रता और शुरू किए काम को पूरा करना मुख्य सीख है, साथ में नसों का ध्यान।
+  hi_status: draft
+- id: phal_lagna_gemini_malefic
+  topic: personality
+  tier: secondary
+  tone: challenging
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [gemini]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [1]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 84}
+  text: 'Raman warns that with this combination cleverness can turn to trickery and deceit. He adds that training and
+    honest habits correct much of this.'
+  text_hi: 'रमन चेतावनी देते हैं कि इस योग में चतुराई छल और धोखे में बदल सकती है। वे जोड़ते हैं कि प्रशिक्षण और ईमानदार
+    आदतों से इसका बहुत सुधार होता है।'
+  hi_status: draft
+- id: phal_lagna_cancer
+  topic: home
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: 'Phaladeepika', ref: '9.4'}
+  - {book: 'Brihat Jataka', ref: '17.4; 18.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 84}
+  text: A Cancer ascendant gives a sensitive, intelligent and caring nature, deeply attached to home, family and friends and
+    easily won over by kindness. The classics promise property, several homes and good friends, with wealth that waxes and
+    wanes like the Moon. Raman adds industry, frugality and a strong sense of fairness. The partner's influence is strong,
+    and emotional sensitivity needs a calm outlet.
+  text_hi: कर्क लग्न संवेदनशील, बुद्धिमान और स्नेही स्वभाव देता है, जो घर, परिवार और मित्रों से गहराई से जुड़ा होता है और
+    प्रेम से सहज जीता जा सकता है। शास्त्र संपत्ति, कई मकान और अच्छे मित्रों का वचन देते हैं, और धन चंद्रमा की तरह घटता-बढ़ता
+    रहता है। रमन परिश्रम, मितव्ययिता और न्याय-भावना जोड़ते हैं। जीवनसाथी का प्रभाव प्रबल रहता है, और भावुकता को शांत अभिव्यक्ति
+    चाहिए।
+  hi_status: draft
+- id: phal_lagna_cancer_saturn
+  topic: personality
+  tier: secondary
+  tone: challenging
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [cancer]
+        min: 1
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 84}
+  text: 'Raman considers this placement undesirable: Saturn''s sober, restricting influence weighs more heavily on the
+    sensitive sign of Cancer, and the rest of the chart should be read with that in mind.'
+  text_hi: 'रमन इस स्थिति को अवांछनीय मानते हैं: शनि का गंभीर, बंधनकारी प्रभाव कर्क जैसी संवेदनशील राशि पर अधिक भारी
+    पड़ता है, और शेष कुंडली का विचार इसे ध्यान में रखकर करें।'
+  hi_status: draft
+- id: phal_lagna_leo
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: 'Phaladeepika', ref: '9.5'}
+  - {book: 'Brihat Jataka', ref: '17.5; 18.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 84-85}
+  text: A Leo ascendant gives a dignified, bold and ambitious personality with firm principles, natural authority and a generous
+    hand. The classics note pride and a temper that flares at small things, a love of open country, forests and hills, and
+    devotion to the mother. Raman adds independent thinking, tolerance and a taste for literature and philosophy. Digestion,
+    teeth and stress need care.
+  text_hi: सिंह लग्न गरिमामय, साहसी और महत्वाकांक्षी व्यक्तित्व देता है, दृढ़ सिद्धांत, स्वाभाविक अधिकार-भाव और उदार हाथ के
+    साथ। शास्त्र अभिमान, छोटी बातों पर भड़कने वाला क्रोध, खुले प्रदेश, वन और पहाड़ों का प्रेम तथा माता के प्रति भक्ति बताते
+    हैं। रमन स्वतंत्र चिंतन, सहिष्णुता और साहित्य तथा दर्शन की रुचि जोड़ते हैं। पाचन, दाँत और तनाव का ध्यान रखें।
+  hi_status: draft
+- id: phal_lagna_virgo
+  topic: education
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [virgo]
+      min: 1
+  source:
+  - {book: 'Phaladeepika', ref: '9.6'}
+  - {book: 'Brihat Jataka', ref: '17.6; 18.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 85}
+  text: A Virgo ascendant gives a refined, modest and intelligent nature with an early-blooming memory, gentle and truthful
+    speech and real skill in writing, the arts and learned subjects. The classics describe comfort, often through other people's
+    homes or resources, and a life that may be spent partly away from the birthplace. Raman adds luck in marriage and influence
+    over others; the nerves need care.
+  text_hi: कन्या लग्न परिष्कृत, विनम्र और बुद्धिमान स्वभाव देता है, बचपन से तेज़ स्मरण-शक्ति, मधुर और सत्य वाणी तथा लेखन,
+    कलाओं और शास्त्रीय विषयों में वास्तविक दक्षता के साथ। शास्त्र सुख बताते हैं, प्रायः दूसरों के घर या साधनों के माध्यम से,
+    और जीवन का कुछ भाग जन्मस्थान से दूर बीत सकता है। रमन विवाह में सौभाग्य और दूसरों पर प्रभाव जोड़ते हैं; नसों का ध्यान रखें।
+  hi_status: draft
+- id: phal_lagna_libra
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [libra]
+      min: 1
+  source:
+  - {book: 'Phaladeepika', ref: '9.7'}
+  - {book: 'Brihat Jataka', ref: '17.7; 18.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 85-86}
+  text: A Libra ascendant gives a fair-minded, devout and intelligent nature with a talent for trade, negotiation and impartial
+    judgement. The classics speak of travel, recognition through a title or second name, and respect for teachers and the
+    sacred; Raman adds idealism, intuition, love of music and the zeal of a reformer. The constitution can be delicate and
+    family relations sometimes strained, so balance at home matters.
+  text_hi: तुला लग्न न्यायप्रिय, धर्मनिष्ठ और बुद्धिमान स्वभाव देता है, व्यापार, बातचीत और निष्पक्ष निर्णय की प्रतिभा के साथ।
+    शास्त्र यात्रा, किसी उपाधि या दूसरे नाम से पहचान, और गुरुओं तथा पवित्र वस्तुओं के प्रति आदर बताते हैं; रमन आदर्शवाद, अंतर्ज्ञान,
+    संगीत-प्रेम और सुधारक का उत्साह जोड़ते हैं। शरीर नाज़ुक हो सकता है और परिवार से संबंध कभी-कभी तनावपूर्ण, इसलिए घर में
+    संतुलन महत्वपूर्ण है।
+  hi_status: draft
+- id: phal_lagna_scorpio
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'Phaladeepika', ref: '9.8'}
+  - {book: 'Brihat Jataka', ref: '17.8; 18.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 86}
+  text: A Scorpio ascendant gives intensity, courage and a commanding presence, with keen eyes and a reserved, dignified manner
+    that weighs every word. The classics promise recognition from people in power, while noting health troubles in early years
+    and some distance from parents or teachers. Raman adds a philosophical turn of mind, skill in the fine arts and a strong
+    will. Openness helps relationships, and a hot constitution needs cooling habits.
+  text_hi: वृश्चिक लग्न तीव्रता, साहस और प्रभावशाली उपस्थिति देता है, पैनी आँखों और संयमित, गरिमामय व्यवहार के साथ जो हर शब्द
+    तौलकर बोलता है। शास्त्र सत्ताधारी लोगों से मान्यता का वचन देते हैं, साथ में बचपन में स्वास्थ्य की तकलीफ़ और माता-पिता
+    या गुरुओं से कुछ दूरी भी बताते हैं। रमन दार्शनिक झुकाव, ललित कलाओं में दक्षता और दृढ़ इच्छाशक्ति जोड़ते हैं। खुलापन संबंधों
+    में सहायक है, और गर्म प्रकृति को शीतल आदतें चाहिए।
+  hi_status: draft
+- id: phal_lagna_sagittarius
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [sagittarius]
+      min: 1
+  source:
+  - {book: 'Phaladeepika', ref: '9.9'}
+  - {book: 'Brihat Jataka', ref: '17.9; 18.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 86-87}
+  text: A Sagittarius ascendant gives a generous, honest and capable nature with a deep, inventive intellect, a gift for speech
+    and writing, and favour from people in authority. The classics add inheritance from the father and success over rivals;
+    the native yields to kindness but never to force. Raman notes a God-fearing, conservative outlook and an interest in philosophy
+    and the occult. Hasty speech can be misread, and the lungs and joints need care later.
+  text_hi: धनु लग्न उदार, ईमानदार और योग्य स्वभाव देता है, गहरी, आविष्कारशील बुद्धि, वाणी और लेखन की प्रतिभा, तथा अधिकारियों
+    की कृपा के साथ। शास्त्र पिता से विरासत और विरोधियों पर सफलता जोड़ते हैं; जातक प्रेम से झुकता है, बल से कभी नहीं। रमन ईश्वर-भीरु,
+    परंपरावादी दृष्टि तथा दर्शन और गूढ़ विद्याओं में रुचि बताते हैं। जल्दबाज़ी की बात का गलत अर्थ निकल सकता है, और आगे चलकर
+    फेफड़ों तथा जोड़ों का ध्यान रखें।
+  hi_status: draft
+  note: PD 9.9 and BJ 17.9 say the native is hostile to kinsmen (BJ) and of short stature (PD); Raman says inclined to stoutness.
+- id: phal_lagna_capricorn
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [capricorn]
+      min: 1
+  source:
+  - {book: 'Phaladeepika', ref: '9.10'}
+  - {book: 'Brihat Jataka', ref: '17.10; 18.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 87-88}
+  text: A Capricorn ascendant gives perseverance, a strong will and the ability to see tasks through, with a quick grasp and
+    a practical, adaptable approach. The classics describe devotion to spouse and children and a busy, travelling life; Raman
+    adds modesty, generosity, stoic endurance and interest in literature, science and education. Uneven energy and sensitivity
+    to cold are the cautions, and religious practice should stay sincere rather than for show.
+  text_hi: मकर लग्न लगन, दृढ़ इच्छाशक्ति और काम को पूरा करने की क्षमता देता है, तीव्र समझ और व्यावहारिक, परिस्थिति के अनुसार
+    ढलने वाली दृष्टि के साथ। शास्त्र जीवनसाथी और संतान के प्रति समर्पण और व्यस्त, यात्राओं वाला जीवन बताते हैं; रमन विनम्रता,
+    उदारता, धैर्यपूर्ण सहनशीलता और साहित्य, विज्ञान तथा शिक्षा में रुचि जोड़ते हैं। ऊर्जा का उतार-चढ़ाव और ठंड के प्रति संवेदनशीलता
+    सावधानियाँ हैं, और धार्मिक आचरण दिखावे के बजाय सच्चा रहे।
+  hi_status: draft
+  note: PD 9.10 and BJ 17.10 add indolence, shamelessness and piety for show; Raman is favourable.
+- id: phal_lagna_aquarius
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: 'Phaladeepika', ref: '9.11'}
+  - {book: 'Brihat Jataka', ref: '17.11; 18.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 88}
+  text: 'An Aquarius ascendant gives endurance, a tireless capacity for work and travel, loyalty to friends and a love of
+    flowers, fragrance and beauty. Fortunes tend to rise and fall in cycles, so steady saving is wise. Raman paints a warm
+    picture: intelligent, intuitive, pure-hearted and helpful, a fine writer or speaker drawn to healing, psychology or astrology.
+    Integrity in money matters and protection from cold and colic are advised.'
+  text_hi: 'कुंभ लग्न सहनशक्ति, काम और यात्रा की अथक क्षमता, मित्रों के प्रति निष्ठा और फूल, सुगंध तथा सौंदर्य का प्रेम देता
+    है। भाग्य चक्रों में उठता-गिरता है, इसलिए नियमित बचत समझदारी है। रमन सुंदर चित्र खींचते हैं: बुद्धिमान, अंतर्ज्ञानी, शुद्ध-हृदय
+    और सहायक, अच्छा लेखक या वक्ता जो चिकित्सा, मनोविज्ञान या ज्योतिष की ओर आकर्षित होता है। धन के मामलों में ईमानदारी और ठंड
+    तथा पेट-दर्द से बचाव की सलाह है।'
+  hi_status: draft
+  note: PD 9.11 and BJ 17.11 are largely harsh (secret misdeeds, coveting others' property, limited means); Raman is wholly
+    favourable.
+- id: phal_lagna_pisces
+  topic: wealth
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [pisces]
+      min: 1
+  source:
+  - {book: 'Phaladeepika', ref: '9.12'}
+  - {book: 'Brihat Jataka', ref: '17.12; 18.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 89}
+  text: A Pisces ascendant gives a gentle, learned and fortunate nature with a well-formed, bright appearance, beautiful eyes
+    and a grateful, loyal heart. The classics promise wealth, sometimes through water, the sea or unexpected sources, devotion
+    to the spouse and success over opponents. Raman adds piety, fairness and loyalty in friendship, along with a habit of
+    jumping to conclusions and a lack of self-confidence that steady encouragement corrects.
+  text_hi: मीन लग्न सौम्य, विद्वान और भाग्यशाली स्वभाव देता है, सुडौल, तेजस्वी रूप, सुंदर आँखें और कृतज्ञ, निष्ठावान हृदय
+    के साथ। शास्त्र धन का वचन देते हैं, कभी जल, समुद्र या अप्रत्याशित स्रोतों से, साथ में जीवनसाथी के प्रति प्रेम और विरोधियों
+    पर सफलता। रमन धर्मपरायणता, न्यायप्रियता और मित्रता में निष्ठा जोड़ते हैं, साथ में जल्दी निष्कर्ष निकालने और आत्मविश्वास
+    की कमी की प्रवृत्ति, जिसे निरंतर प्रोत्साहन से सुधारा जा सकता है।
+  hi_status: draft
+- id: phal_lagna_pisces_lord7_afflicted
+  topic: marriage
+  tier: secondary
+  tone: challenging
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [pisces]
+        min: 1
+    - any:
+      - joined: {point: lord_7, with: natural_malefics, min: 1}
+      - dignity:
+          planet: lord_7
+          in: [debilitated]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVIII p. 89}
+  text: 'Raman says that for this ascendant a badly afflicted seventh lord points to a second marriage; affliction is
+    read here as the seventh lord joined by a natural malefic or debilitated.'
+  text_hi: 'रमन के अनुसार इस लग्न में बुरी तरह पीड़ित सप्तमेश दूसरे विवाह का संकेत है; यहाँ पीड़ा का अर्थ सप्तमेश के साथ
+    नैसर्गिक पाप ग्रह की युति या उसका नीच होना लिया गया है।'
+  hi_status: draft
+  note: 'ASSUMPTION, to confirm: Raman does not define ''badly afflicted''; read as conjunction with a natural malefic or
+    debilitation.'

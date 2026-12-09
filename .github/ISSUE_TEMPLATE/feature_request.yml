@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest something Phalit does not do yet.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you would like to do
+      description: Describe the task in your practice or study that this would help with.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How it could work
+      description: Your idea of how the feature could look or behave.
+  - type: textarea
+    id: source
+    attributes:
+      label: Classical source
+      description: For a new calculation, yoga or reading, name the text, chapter and verse (or the book and page).
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything else
+      description: Workarounds you use today, or other context.

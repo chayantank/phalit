@@ -1,0 +1,475 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: brihadbija
+  name: Brihadbija Yoga
+  name_hi: बृहद्बीज योग
+  category: arishta
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - count:
+        planets: [rahu, mars, saturn]
+        from: lagna
+        in: [1]
+        min: 3
+    - all:
+      - lord_in:
+          lord_of: 1
+          from: lagna
+          in: [5]
+      - house_of:
+          planet: rahu
+          from: lagna
+          in: [5]
+      - count:
+          planets: [sun, mars, saturn, ketu]
+          from: lagna
+          in: [5]
+          min: 1
+          exclude: [lord_1]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 110}
+  text: Either Rahu, Mars and Saturn all occupy the ascendant, or the ascendant lord sits in the 5th with Rahu and at least
+    one other malefic.
+  text_hi: या तो राहु, मंगल और शनि तीनों लग्न में हों, या लग्न का स्वामी पाँचवें भाव में राहु और कम से कम एक अन्य पाप ग्रह
+    के साथ हो।
+  hi_status: draft
+- id: daridra_raman
+  name: Daridra Yoga (Raman, ch. XX)
+  name_hi: दरिद्र योग (रमन, अध्याय XX)
+  category: arishta
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    exchange:
+      a: [1]
+      b: [12]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 110}
+  text: Formed by a sign exchange between the ascendant lord and the 12th lord.
+  text_hi: लग्न के स्वामी और बारहवें भाव के स्वामी के बीच राशि परिवर्तन से यह योग बनता है।
+  hi_status: draft
+- id: asatyavadi
+  name: Asatyavadi Yoga
+  name_hi: असत्यवादी योग
+  category: arishta
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [lord_2]
+      signs: [capricorn, aquarius]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 110}
+  text: The 2nd lord is placed in Capricorn or Aquarius, so that Saturn is its dispositor.
+  text_hi: दूसरे भाव का स्वामी मकर या कुंभ में हो, जिससे शनि उसकी राशि का स्वामी हो।
+  hi_status: draft
+- id: dhana_raman_2_9_11
+  name: Dhana Yoga (Raman, 2nd and 9th lords in the 11th)
+  name_hi: धनयोग (रमन, दूसरे और नौवें भाव के स्वामी ग्यारहवें में)
+  category: dhana
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 2
+        from: lagna
+        in: [11]
+    - lord_in:
+        lord_of: 9
+        from: lagna
+        in: [11]
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [11]
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [11]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 111}
+  text: The 2nd lord, the 9th lord, the Moon and Jupiter all gather in the 11th house.
+  text_hi: दूसरे भाव का स्वामी, नौवें भाव का स्वामी, चन्द्र और गुरु सभी ग्यारहवें भाव में एकत्र हों।
+  hi_status: draft
+- id: raman_rajayoga_gemini
+  name: 'Raja Yoga for Gemini lagna: Venus with Mercury'
+  name_hi: 'मिथुन लग्न के लिए राजयोग: शुक्र बुध के साथ'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [gemini]
+        min: 1
+    - same_sign:
+        planets: [venus, mercury]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 79}
+  text: For a Gemini ascendant, Venus and Mercury share a sign; association is tested here as conjunction.
+  text_hi: मिथुन लग्न में शुक्र और बुध एक ही राशि में हों; यहाँ संबंध को युति के रूप में परखा जाता है।
+  hi_status: draft
+- id: raman_rajayoga_cancer
+  name: 'Raja Yoga for Cancer lagna: Mars with Jupiter'
+  name_hi: 'कर्क लग्न के लिए राजयोग: मंगल गुरु के साथ'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [cancer]
+        min: 1
+    - same_sign:
+        planets: [mars, jupiter]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 80}
+  text: For a Cancer ascendant, Mars and Jupiter occupy the same sign.
+  text_hi: कर्क लग्न में मंगल और गुरु एक ही राशि में हों।
+  hi_status: draft
+- id: raman_rajayoga_leo
+  name: 'Raja Yoga for Leo lagna: Jupiter with Mars'
+  name_hi: 'सिंह लग्न के लिए राजयोग: गुरु मंगल के साथ'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [leo]
+        min: 1
+    - same_sign:
+        planets: [jupiter, mars]
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [1, 2, 4, 5, 7, 9, 10, 11]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 80}
+  text: For a Leo ascendant, Jupiter and Mars share a sign that is not the 3rd, 6th, 8th or 12th house.
+  text_hi: सिंह लग्न में गुरु और मंगल ऐसी राशि में साथ हों जो तीसरा, छठा, आठवाँ या बारहवाँ भाव न हो।
+  hi_status: draft
+- id: raman_rajayoga_virgo
+  name: 'Raja Yoga for Virgo lagna: Mercury with Venus'
+  name_hi: 'कन्या लग्न के लिए राजयोग: बुध शुक्र के साथ'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [virgo]
+        min: 1
+    - same_sign:
+        planets: [mercury, venus]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 80}
+  text: For a Virgo ascendant, Mercury and Venus occupy the same sign.
+  text_hi: कन्या लग्न में बुध और शुक्र एक ही राशि में हों।
+  hi_status: draft
+- id: raman_rajayoga_libra
+  name: 'Raja Yoga for Libra lagna: Moon with Mercury'
+  name_hi: 'तुला लग्न के लिए राजयोग: चन्द्र बुध के साथ'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [libra]
+        min: 1
+    - same_sign:
+        planets: [moon, mercury]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 80}
+  text: For a Libra ascendant, the Moon and Mercury occupy the same sign.
+  text_hi: तुला लग्न में चन्द्र और बुध एक ही राशि में हों।
+  hi_status: draft
+- id: raman_rajayoga_scorpio
+  name: 'Raja Yoga for Scorpio lagna: Sun with Moon'
+  name_hi: 'वृश्चिक लग्न के लिए राजयोग: सूर्य चन्द्र के साथ'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [scorpio]
+        min: 1
+    - same_sign:
+        planets: [sun, moon]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 80}
+  text: For a Scorpio ascendant, the Sun and Moon share a sign; their relationship is tested here as conjunction.
+  text_hi: वृश्चिक लग्न में सूर्य और चन्द्र एक ही राशि में हों; यहाँ उनके संबंध को युति के रूप में परखा जाता है।
+  hi_status: draft
+- id: raman_rajayoga_sagittarius
+  name: 'Raja Yoga for Sagittarius lagna: Sun with Mars'
+  name_hi: 'धनु लग्न के लिए राजयोग: सूर्य मंगल के साथ'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [sagittarius]
+        min: 1
+    - same_sign:
+        planets: [sun, mars]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 81}
+  text: For a Sagittarius ascendant, the Sun and Mars occupy the same sign.
+  text_hi: धनु लग्न में सूर्य और मंगल एक ही राशि में हों।
+  hi_status: draft
+- id: raman_rajayoga_capricorn
+  name: 'Raja Yoga for Capricorn lagna: Venus with Mercury'
+  name_hi: 'मकर लग्न के लिए राजयोग: शुक्र बुध के साथ'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [capricorn]
+        min: 1
+    - same_sign:
+        planets: [venus, mercury]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 81}
+  text: For a Capricorn ascendant, Venus and Mercury occupy the same sign.
+  text_hi: मकर लग्न में शुक्र और बुध एक ही राशि में हों।
+  hi_status: draft
+- id: raman_rajayoga_aquarius
+  name: 'Raja Yoga for Aquarius lagna: Venus with Mars'
+  name_hi: 'कुंभ लग्न के लिए राजयोग: शुक्र मंगल के साथ'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [aquarius]
+        min: 1
+    - same_sign:
+        planets: [venus, mars]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 81}
+  text: For an Aquarius ascendant, Venus and Mars occupy the same sign.
+  text_hi: कुंभ लग्न में शुक्र और मंगल एक ही राशि में हों।
+  hi_status: draft
+- id: raman_rajayoga_pisces
+  name: 'Raja Yoga for Pisces lagna: Mars with the Moon or Jupiter'
+  name_hi: 'मीन लग्न के लिए राजयोग: मंगल चन्द्र या गुरु के साथ'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: [pisces]
+        min: 1
+    - any:
+      - same_sign:
+          planets: [mars, moon]
+      - same_sign:
+          planets: [mars, jupiter]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 81}
+  text: For a Pisces ascendant, Mars shares a sign with either the Moon or Jupiter.
+  text_hi: मीन लग्न में मंगल चन्द्र या गुरु के साथ एक ही राशि में हो।
+  hi_status: draft
+- id: raman_female_raja_6
+  name: 'Raja Yoga (female chart): Jupiter 1st, Moon 7th, Venus 10th'
+  name_hi: 'राजयोग (स्त्री कुंडली): गुरु पहले, चन्द्र सातवें, शुक्र दसवें भाव में'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - {native_sex: female}
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [1]
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [7]
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 6}
+  text: In a female chart, Jupiter rises in the ascendant, the Moon holds the 7th and Venus the 10th; read as prosperity coming
+    through the marriage.
+  text_hi: स्त्री कुंडली में गुरु लग्न में उदित हो, चन्द्र सातवें भाव में और शुक्र दसवें भाव में हो; इसे विवाह के माध्यम से
+    आने वाली समृद्धि के रूप में पढ़ा जाता है।
+  hi_status: draft
+- id: raman_female_raja_8
+  name: 'Raja Yoga (female chart): benefics in kendras, 7th masculine'
+  name_hi: 'राजयोग (स्त्री कुंडली): शुभ ग्रह केंद्रों में, सातवाँ भाव पुरुष राशि'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - {native_sex: female}
+    - count: {planets: natural_benefics, from: lagna, in: kendra, min: 1}
+    - sign_count:
+        planets: [house_7]
+        signs: [aries, gemini, leo, libra, sagittarius, aquarius]
+        min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 8}
+  text: In a female chart, natural benefics occupy kendras and the 7th house falls in an odd (masculine) sign.
+  text_hi: स्त्री कुंडली में नैसर्गिक शुभ ग्रह केंद्रों में हों और सातवाँ भाव विषम (पुरुष) राशि में पड़े।
+  hi_status: draft
+  note: to confirm
+- id: raman_female_raja_9
+  name: 'Raja Yoga (female chart): Mars in the 3rd or 6th'
+  name_hi: 'राजयोग (स्त्री कुंडली): मंगल तीसरे या छठे भाव में'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - {native_sex: female}
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [3, 6]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 9}
+  text: In a female chart, Mars occupies the 3rd or 6th house; the classical rule also wants Saturn strong in the shadvargas.
+  text_hi: स्त्री कुंडली में मंगल तीसरे या छठे भाव में हो; शास्त्रीय नियम यह भी चाहता है कि शनि षड्वर्ग में बलवान हो।
+  hi_status: draft
+- id: raman_female_raja_10
+  name: 'Raja Yoga (female chart): Gemini rising with waxing Moon'
+  name_hi: 'राजयोग (स्त्री कुंडली): मिथुन लग्न में बढ़ता चन्द्र'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - {native_sex: female}
+    - sign_count:
+        planets: [lagna, moon]
+        signs: [gemini]
+        min: 2
+    - moon_phase:
+        in: [waxing]
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [11]
+    - house_of:
+        planet: mercury
+        from: lagna
+        in: [10]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 10}
+  text: In a female chart, a Gemini ascendant holds a waxing Moon, with Mercury in the 10th house and the Sun in the 11th.
+  text_hi: स्त्री कुंडली में मिथुन लग्न में बढ़ता चन्द्र हो, बुध दसवें भाव में और सूर्य ग्यारहवें भाव में हो।
+  hi_status: draft
+- id: raman_female_raja_11
+  name: 'Raja Yoga (female chart): Sun 3rd, Saturn 6th'
+  name_hi: 'राजयोग (स्त्री कुंडली): सूर्य तीसरे, शनि छठे भाव में'
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - {native_sex: female}
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [3]
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [6]
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 11}
+  text: In a female chart, Saturn occupies the 6th house and the Sun the 3rd; the classical rule also wants the Sun well placed
+    in the shadvargas.
+  text_hi: स्त्री कुंडली में शनि छठे भाव में और सूर्य तीसरे भाव में हो; शास्त्रीय नियम यह भी चाहता है कि सूर्य षड्वर्ग में
+    सुस्थित हो।
+  hi_status: draft

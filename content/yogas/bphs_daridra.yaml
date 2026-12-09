@@ -1,0 +1,314 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: daridra_42_2
+  name: Penury (42.2)
+  name_hi: दारिद्र्य (42.2)
+  category: daridra
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - exchange:
+        a: [1]
+        b: [12]
+    - any:
+      - all:
+        - distinct_planets:
+            planets: [lord_12, lord_2]
+        - any:
+          - same_sign:
+              planets: [lord_12, lord_2]
+          - aspect_count:
+              target: lord_12
+              planets: [lord_2]
+              min: 1
+      - all:
+        - distinct_planets:
+            planets: [lord_12, lord_7]
+        - any:
+          - same_sign:
+              planets: [lord_12, lord_7]
+          - aspect_count:
+              target: lord_12
+              planets: [lord_7]
+              min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '42.2'}
+  text: Exchange of signs between lagna lord and 12th lord, with the 2nd or 7th lord conjoining or aspecting the 12th lord.
+  text_hi: लग्न के स्वामी और बारहवें भाव के स्वामी में राशि-परिवर्तन, साथ में दूसरे या सातवें भाव के स्वामी की बारहवें भाव
+    के स्वामी से युति या उस पर दृष्टि।
+  hi_status: draft
+- id: daridra_42_3
+  name: Penury (42.3)
+  name_hi: दारिद्र्य (42.3)
+  category: daridra
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - exchange:
+        a: [1]
+        b: [6]
+    - any:
+      - all:
+        - distinct_planets:
+            planets: [lord_6, lord_2]
+        - any:
+          - same_sign:
+              planets: [lord_6, lord_2]
+          - aspect_count:
+              target: lord_6
+              planets: [lord_2]
+              min: 1
+      - all:
+        - distinct_planets:
+            planets: [lord_6, lord_7]
+        - any:
+          - same_sign:
+              planets: [lord_6, lord_7]
+          - aspect_count:
+              target: lord_6
+              planets: [lord_7]
+              min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '42.3'}
+  text: Exchange of signs between lagna lord and 6th lord, with the 2nd or 7th lord conjoining or aspecting the 6th lord.
+  text_hi: लग्न के स्वामी और छठे भाव के स्वामी में राशि-परिवर्तन, साथ में दूसरे या सातवें भाव के स्वामी की छठे भाव के स्वामी
+    से युति या उस पर दृष्टि।
+  hi_status: draft
+- id: daridra_42_4
+  name: Penury (42.4)
+  name_hi: दारिद्र्य (42.4)
+  category: daridra
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - any:
+      - house_of:
+          planet: ketu
+          from: lagna
+          in: [1]
+      - same_sign:
+          planets: [moon, ketu]
+    - lord_in:
+        lord_of: 1
+        from: lagna
+        in: [8]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '42.4'}
+  text: Ketu occupies lagna or shares the Moon's sign, while the lagna lord is placed in the 8th.
+  text_hi: केतु लग्न में हो या चन्द्र के साथ एक ही राशि में हो, जबकि लग्न का स्वामी आठवें भाव में हो।
+  hi_status: draft
+- id: daridra_42_5
+  name: Penury (42.5)
+  name_hi: दारिद्र्य (42.5)
+  category: daridra
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of: {planet: lord_1, from: lagna, in: dusthana}
+    - count:
+        planets: natural_malefics
+        from: lord_1
+        in: [1]
+        min: 1
+        exclude: [lord_1]
+    - dignity:
+        planet: lord_2
+        in: [debilitated, enemy]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '42.5'}
+  text: Lagna lord in a dusthana accompanied by a natural malefic, with the 2nd lord debilitated or in an enemy sign.
+  text_hi: लग्न का स्वामी दुःस्थान में किसी नैसर्गिक पाप ग्रह के साथ हो, और दूसरे भाव का स्वामी नीच या शत्रु राशि में हो।
+  hi_status: draft
+- id: daridra_42_6
+  name: Penury (42.6)
+  name_hi: दारिद्र्य (42.6)
+  category: daridra
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - any:
+      - association:
+          a: [1]
+          b: [6, 8, 12]
+          kinds: [conjunction]
+      - all:
+        - distinct_planets:
+            planets: [lord_1, saturn]
+        - same_sign:
+            planets: [lord_1, saturn]
+    - aspect_count: {target: lord_1, planets: natural_benefics, max: 0}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '42.6'}
+  text: Lagna lord conjoins the 6th, 8th or 12th lord or Saturn, and receives no natural benefic aspect.
+  text_hi: लग्न के स्वामी की छठे, आठवें या बारहवें भाव के स्वामी से या शनि से युति हो, और उस पर किसी नैसर्गिक शुभ ग्रह की
+    दृष्टि न हो।
+  hi_status: draft
+- id: daridra_42_7
+  name: Penury (42.7)
+  name_hi: दारिद्र्य (42.7)
+  category: daridra
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    all:
+    - lord_in:
+        lord_of: 5
+        from: lagna
+        in: [6]
+    - lord_in:
+        lord_of: 9
+        from: lagna
+        in: [12]
+    - aspect_count:
+        target: lord_5
+        planets: [lord_2, lord_7]
+        min: 1
+    - aspect_count:
+        target: lord_9
+        planets: [lord_2, lord_7]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '42.7'}
+  - {book: Brihat Parashara Hora Shastra, ref: 44.2-5}
+  text: Lord of the 5th in the 6th and lord of the 9th in the 12th, each aspected by a maraka lord (2nd or 7th).
+  text_hi: पाँचवें भाव का स्वामी छठे में और नौवें भाव का स्वामी बारहवें में, और प्रत्येक पर किसी मारक स्वामी (दूसरे या सातवें
+    भाव के स्वामी) की दृष्टि हो।
+  hi_status: draft
+- id: daridra_42_16a
+  name: 'Loss of wealth: Mars and Saturn in the 2nd (42.16-18)'
+  name_hi: 'धन-हानि: दूसरे भाव में मंगल और शनि (42.16-18)'
+  category: daridra
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [2]
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [2]
+    - aspect_count:
+        target: mars
+        planets: [mercury]
+        max: 0
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 42.16-18}
+  text: Mars and Saturn together in the 2nd without Mercury's aspect. Classically read as destruction of wealth.
+  text_hi: दूसरे भाव में मंगल और शनि साथ हों, बुध की दृष्टि के बिना। शास्त्रीय रूप से इसे धन-नाश माना जाता है।
+  hi_status: draft
+- id: dhana_42_16b
+  name: 'Wealth: Mercury aspects Mars and Saturn in the 2nd (42.16-18)'
+  name_hi: 'धन: दूसरे भाव में मंगल और शनि पर बुध की दृष्टि (42.16-18)'
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [2]
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [2]
+    - aspect_count:
+        target: mars
+        planets: [mercury]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 42.16-18}
+  text: Mars and Saturn together in the 2nd, aspected by Mercury. Classically turns the loss into substantial wealth.
+  text_hi: दूसरे भाव में मंगल और शनि साथ हों, और उन पर बुध की दृष्टि हो। शास्त्रीय रूप से यह हानि को पर्याप्त धन में बदल देता
+    है।
+  hi_status: draft
+- id: daridra_42_17
+  name: 'Penury: Sun in the 2nd aspected by Saturn, or Saturn there aspected by the Sun (42.16-18)'
+  name_hi: 'दारिद्र्य: दूसरे भाव में सूर्य पर शनि की दृष्टि, या वहाँ शनि पर सूर्य की दृष्टि (42.16-18)'
+  category: daridra
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    any:
+    - all:
+      - house_of:
+          planet: sun
+          from: lagna
+          in: [2]
+      - aspect_count:
+          target: sun
+          planets: [saturn]
+          min: 1
+    - all:
+      - house_of:
+          planet: saturn
+          from: lagna
+          in: [2]
+      - aspect_count:
+          target: saturn
+          planets: [sun]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 42.16-18}
+  text: Sun in the 2nd under Saturn's aspect, or Saturn in the 2nd under the Sun's aspect.
+  text_hi: दूसरे भाव में सूर्य पर शनि की दृष्टि, या दूसरे भाव में शनि पर सूर्य की दृष्टि।
+  hi_status: draft
+- id: daridra_13_6
+  name: Penury (13.6-7)
+  name_hi: दारिद्र्य (13.6-7)
+  category: daridra
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - lord_in: {lord_of: 2, from: lagna, in: dusthana}
+    - lord_in: {lord_of: 11, from: lagna, in: dusthana}
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [2]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 13.6-7}
+  text: Lords of the 2nd and 11th both fall in dusthanas, and a natural malefic tenants the 2nd.
+  text_hi: दूसरे और ग्यारहवें भाव के स्वामी दोनों दुःस्थानों में हों, और दूसरे भाव में कोई नैसर्गिक पाप ग्रह हो।
+  hi_status: draft

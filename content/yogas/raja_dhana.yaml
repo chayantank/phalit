@@ -1,0 +1,184 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: yogakaraka
+  name: Yogakaraka planet
+  name_hi: योगकारक ग्रह
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    same_lord:
+      houses_a: [4, 7, 10]
+      houses_b: [5, 9]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '34.13'}
+  - {book: Laghu Parashari, ref: ''}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 99}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIII p. 60; ch. XVI p. 75; ch. XVII pp. 79-81}
+  - {book: Brihat Parashara Hora Shastra (Mishra numbering), ref: '32.13, 32.30-31 (34.13, 34.33-34 in Santhanam''s numbering)'}
+  text: A single graha owns both an angle (4th, 7th or 10th) and a trine (5th or 9th).
+  text_hi: एक ही ग्रह किसी केंद्र (चौथा, सातवाँ या दसवाँ भाव) और किसी त्रिकोण (पाँचवाँ या नौवाँ भाव) दोनों का स्वामी हो।
+  hi_status: draft
+- id: parashari_raja
+  name: Raja Yoga (kendra–trikona lords)
+  name_hi: राजयोग (केंद्र–त्रिकोण स्वामी)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    association:
+      a: [1, 4, 7, 10]
+      b: [1, 5, 9]
+      kinds: [conjunction, mutual_aspect, exchange]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 41.28 (general form); 34.11-12 differs}
+  - {book: Laghu Parashari, ref: ''}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 100}
+  text: An angle lord and a trine lord are conjunct, in mutual aspect, or in sign exchange.
+  text_hi: किसी केंद्र का स्वामी और किसी त्रिकोण का स्वामी युति में हों, परस्पर दृष्टि में हों, या राशि परिवर्तन में हों।
+  hi_status: draft
+- id: harsha
+  name: Harsha Yoga (Viparita Raja)
+  name_hi: हर्ष योग (विपरीत राजयोग)
+  category: viparita_raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    lord_in: {lord_of: 6, from: lagna, in: dusthana}
+  source:
+  - {book: Uttara Kalamrita, ref: ''}
+  - {book: Phaladeepika, ref: 6.57 (effects 6.63; lord branch only)}
+  text: Lord of the 6th placed in a dusthana (6th, 8th or 12th).
+  text_hi: छठे भाव का स्वामी किसी दुःस्थान (छठा, आठवाँ या बारहवाँ भाव) में स्थित हो।
+  hi_status: draft
+- id: sarala
+  name: Sarala Yoga (Viparita Raja)
+  name_hi: सरल योग (विपरीत राजयोग)
+  category: viparita_raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    lord_in: {lord_of: 8, from: lagna, in: dusthana}
+  source:
+  - {book: Uttara Kalamrita, ref: ''}
+  - {book: Phaladeepika, ref: 6.57 (effects 6.65; lord branch only)}
+  text: Lord of the 8th placed in a dusthana (6th, 8th or 12th).
+  text_hi: आठवें भाव का स्वामी किसी दुःस्थान (छठा, आठवाँ या बारहवाँ भाव) में स्थित हो।
+  hi_status: draft
+- id: vimala
+  name: Vimala Yoga (Viparita Raja)
+  name_hi: विमल योग (विपरीत राजयोग)
+  category: viparita_raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    lord_in: {lord_of: 12, from: lagna, in: dusthana}
+  source:
+  - {book: Uttara Kalamrita, ref: ''}
+  - {book: Phaladeepika, ref: 6.57 (effects 6.69; lord branch only)}
+  text: Lord of the 12th placed in a dusthana (6th, 8th or 12th).
+  text_hi: बारहवें भाव का स्वामी किसी दुःस्थान (छठा, आठवाँ या बारहवाँ भाव) में स्थित हो।
+  hi_status: draft
+- id: maha_parivartana
+  name: Maha Parivartana Yoga
+  name_hi: महा परिवर्तन योग
+  category: parivartana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    exchange:
+      a: [1, 2, 4, 5, 7, 9, 10, 11]
+      b: [1, 2, 4, 5, 7, 9, 10, 11]
+  source:
+  - {book: Phaladeepika, ref: '6.32 (effects 6.34; 66 exchanges: 30 Dainya, 8 Khala, 28 Maha)'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 234}
+  text: Sign exchange between two house lords, neither of which rules the 3rd, 6th, 8th or 12th.
+  text_hi: दो भाव-स्वामियों के बीच राशि परिवर्तन, जिनमें से कोई भी तीसरे, छठे, आठवें या बारहवें भाव का स्वामी न हो।
+  hi_status: draft
+- id: khala_parivartana
+  name: Khala Parivartana Yoga
+  name_hi: खल परिवर्तन योग
+  category: parivartana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    exchange:
+      a: [3]
+      b: [1, 2, 4, 5, 7, 9, 10, 11]
+  source:
+  - {book: Phaladeepika, ref: '6.32 (effects 6.33; 66 exchanges: 30 Dainya, 8 Khala, 28 Maha)'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 234}
+  text: Lord of the 3rd swaps signs with a lord of any house other than the 6th, 8th or 12th.
+  text_hi: तीसरे भाव का स्वामी छठे, आठवें या बारहवें को छोड़कर किसी अन्य भाव के स्वामी से राशि परिवर्तन करे।
+  hi_status: draft
+- id: dainya_parivartana
+  name: Dainya Parivartana Yoga
+  name_hi: दैन्य परिवर्तन योग
+  category: parivartana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    exchange:
+      a: [6, 8, 12]
+      b: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  source:
+  - {book: Phaladeepika, ref: '6.32 (effects 6.33; 66 exchanges: 30 Dainya, 8 Khala, 28 Maha)'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 234}
+  text: A lord of the 6th, 8th or 12th swaps signs with another house lord.
+  text_hi: छठे, आठवें या बारहवें भाव का स्वामी किसी अन्य भाव-स्वामी से राशि परिवर्तन करे।
+  hi_status: draft
+- id: saraswati
+  name: Saraswati Yoga
+  name_hi: सरस्वती योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - count:
+        planets: [jupiter, venus, mercury]
+        from: lagna
+        in: [1, 2, 4, 5, 7, 9, 10]
+        min: 3
+    - dignity:
+        planet: jupiter
+        in: [own, exalted, friend]
+  source:
+  - {book: Jataka Parijata, ref: ''}
+  - {book: Phaladeepika, ref: 6.26 (effects 6.27); PD adds Jupiter's strength (variant 1)}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 230}
+  text: Jupiter, Venus and Mercury all in angles, trines or the 2nd, with Jupiter in own, exalted or friendly sign.
+  text_hi: गुरु, शुक्र और बुध तीनों केंद्र, त्रिकोण या दूसरे भाव में हों, और गुरु स्वराशि, उच्च या मित्र राशि में हो।
+  hi_status: draft

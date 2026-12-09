@@ -1,0 +1,1656 @@
+{
+  "@@locale": "hi",
+  "appTitle": "फलित",
+  "about": "परिचय",
+  "aboutText": "फलित। कॉपीराइट © 2026 Chayan Tank। AGPL-3.0-or-later के अंतर्गत लाइसेंस। स्थान डेटा © GeoNames (geonames.org), CC BY 4.0; Swiss Ephemeris © Astrodienst AG, AGPL-3.0, डेटा फ़ाइलें DE441; tzdata 2026.6 (सार्वजनिक डोमेन); फ़ॉन्ट: Noto (SIL OFL 1.1)।",
+  "accuracy": "जन्म-समय विश्वसनीयता",
+  "allCharts": "सभी कुंडलियाँ",
+  "maha": "महादशा",
+  "antar": "अंतर्दशा",
+  "pratyantar": "प्रत्यंतर्दशा",
+  "ashtakavarga": "अष्टकवर्ग",
+  "at": "समय",
+  "ayanamsa": "अयनांश",
+  "badDateTime": "दिनांक: दिन-माह-वर्ष (12-03-1984); समय: घंटा:मिनट (18:40 या 6:40 pm)।",
+  "bigStepBack": "बड़ा अंतराल पीछे",
+  "bigStepForward": "बड़ा अंतराल आगे",
+  "birthFacts": "जन्म विवरण",
+  "body": "ग्रह",
+  "cancel": "रद्द करें",
+  "changeProfile": "इस कुंडली की प्रोफ़ाइल बदलें",
+  "chart": "कुंडली",
+  "chartDatabase": "कुंडली संग्रह",
+  "chartPlaceholder": "कुंडली (अस्थायी पाठ: लग्न से भाव, संपूर्ण राशि)",
+  "@chartPlaceholder": {
+    "description": "REVIEW: Hindi wording to be checked by a reviewer"
+  },
+  "chooseReading": "यह घड़ी समय यहाँ अस्पष्ट है: एक विकल्प चुनें।",
+  "close": "बंद करें",
+  "closeChart": "कुंडली बंद करें",
+  "commandPalette": "आदेश खोजें",
+  "@commandPalette": {
+    "description": "REVIEW: command palette as आदेश खोजें / खोजें"
+  },
+  "cursorNow": "समय अभी पर",
+  "@cursorNow": {
+    "description": "REVIEW: time cursor as समय"
+  },
+  "dasha": "दशा",
+  "dashaYear": "दशा वर्ष",
+  "data": "डेटा",
+  "databaseFile": "डेटाबेस फ़ाइल",
+  "date": "दिनांक",
+  "dateTime": "दिनांक और समय",
+  "defaultLabel": "मानक",
+  "defaultProfile": "मानक गणना-पद्धति",
+  "degree": "अंश",
+  "derivedChart": "व्युत्पन्न कुंडली",
+  "@derivedChart": {
+    "description": "REVIEW: Hindi wording to be checked by a reviewer"
+  },
+  "display": "प्रदर्शन",
+  "edit": "संपादित करें",
+  "editChart": "जन्म विवरण संपादित करें",
+  "export": "निर्यात",
+  "exportAll": "सभी कुंडलियाँ निर्यात करें (.kundli.json)",
+  "exportShown": "दिखाई गई कुंडलियाँ निर्यात करें",
+  "exported": "{n} कुंडलियाँ निर्यात हुईं",
+  "exportFailed": "निर्यात विफल",
+  "female": "स्त्री",
+  "folder": "फ़ोल्डर",
+  "followsCursor": "चुने गए समय पर",
+  "@followsCursor": {
+    "description": "REVIEW: Hindi wording to be checked by a reviewer"
+  },
+  "houses": "भाव",
+  "houseWholeSign": "भाव (राशि-भाव)",
+  "import": ".kundli.json आयात करें",
+  "imported": "{n} कुंडलियाँ आयात हुईं",
+  "importFailed": "आयात विफल",
+  "jaimini": "जैमिनी",
+  "karana": "करण",
+  "keyboard": "कीबोर्ड शॉर्टकट",
+  "kp": "के.पी.",
+  "lagna": "लग्न",
+  "language": "भाषा",
+  "latitude": "अक्षांश",
+  "layout": "लेआउट",
+  "localTime": "स्थानीय समय",
+  "longitude": "देशांतर",
+  "male": "पुरुष",
+  "matchmaking": "कुंडली मिलान",
+  "missingFields": "अधूरा: {fields}",
+  "more": "अधिक",
+  "moveToTrash": "कूड़ेदान में डालें",
+  "nakshatra": "नक्षत्र",
+  "name": "नाम",
+  "newChart": "नई कुंडली",
+  "nextChart": "अगली कुंडली",
+  "prevChart": "पिछली कुंडली",
+  "noChartOpen": "कोई कुंडली नहीं खुली है",
+  "noCharts": "कोई कुंडली नहीं",
+  "node": "राहु-केतु",
+  "@node": {
+    "description": "REVIEW: Hindi wording to be checked by a reviewer"
+  },
+  "noMatches": "कुछ नहीं मिला",
+  "notComputable": "गणना संभव नहीं",
+  "notes": "टिप्पणी",
+  "notGiven": "नहीं बताया",
+  "now": "अभी",
+  "noWarnings": "कोई चेतावनी नहीं",
+  "nowChart": "प्रश्न कुंडली (अभी)",
+  "open": "खोलें",
+  "openCharts": "खुली कुंडलियाँ",
+  "openTransitChart": "गोचर कुंडली खोलें",
+  "outsideCycle": "120 वर्ष के चक्र से बाहर",
+  "pada": "पद",
+  "paletteHint": "कमांड, दृश्य, विकल्प या कुंडली का नाम लिखें",
+  "paletteTip": "{key} से आदेश खोज खुलती है",
+  "panchang": "पंचांग",
+  "pendingBridge": "आगामी संस्करण में।",
+  "@pendingBridge": {
+    "description": "REVIEW: Hindi wording to be checked by a reviewer"
+  },
+  "place": "स्थान",
+  "placeHint": "शहर का नाम लिखें (ऑफ़लाइन एटलस)",
+  "placeName": "स्थान का नाम",
+  "placeNotInList": "स्थान नहीं मिला? अक्षांश-देशांतर लिखें",
+  "planetAbbr": "ल,सू,चं,मं,बु,गु,शु,श,रा,के",
+  "population": "जनसंख्या",
+  "positions": "ग्रह स्थिति",
+  "presetClassic": "क्लासिक",
+  "@presetClassic": {
+    "description": "REVIEW: Hindi wording to be checked by a reviewer"
+  },
+  "presetNatal": "जन्म",
+  "@presetNatal": {
+    "description": "REVIEW: Hindi wording to be checked by a reviewer"
+  },
+  "profile": "प्रोफ़ाइल",
+  "profiles": "प्रोफ़ाइलें",
+  "recommended": "अनुशंसित",
+  "rectification": "जन्म समय शोधन",
+  "rectificationPending": "समय गोल लगता है (पूरा, आधा या पाव घंटा); हो सके तो जातक से पुष्टि करें।",
+  "@rectificationPending": {
+    "description": "REVIEW: Hindi wording to be checked by a reviewer"
+  },
+  "save": "सहेजें",
+  "searchAtlas": "एटलस में खोजें",
+  "searchCharts": "नाम, स्थान, दिनांक या टैग खोजें",
+  "settings": "सेटिंग्स",
+  "settingsLine": "सक्रिय गणना सेटिंग्स",
+  "sex": "लिंग",
+  "sign": "राशि",
+  "signAbbr": "मेष,वृषभ,मिथुन,कर्क,सिंह,कन्या,तुला,वृश्चिक,धनु,मकर,कुंभ,मीन",
+  "source": "स्रोत",
+  "starLord": "नक्षत्र स्वामी",
+  "subLord": "उप स्वामी",
+  "step": "अंतराल",
+  "step1min": "1 मिनट",
+  "step1h": "1 घंटा",
+  "step1d": "1 दिन",
+  "step1mo": "1 माह",
+  "step1y": "1 वर्ष",
+  "stepBack": "एक अंतराल पीछे",
+  "stepForward": "एक अंतराल आगे",
+  "strength": "बल (षड्बल)",
+  "sunrise": "सूर्योदय",
+  "sunset": "सूर्यास्त",
+  "switchChart": "कुंडली बदलें",
+  "tags": "टैग",
+  "tagsHint": "अल्पविराम से अलग",
+  "theme": "थीम",
+  "themeLight": "हल्की",
+  "themeDark": "गहरी",
+  "themeContrast": "उच्च विरोधाभास",
+  "themeSystem": "सिस्टम जैसा",
+  "timeCursor": "समय",
+  "@timeCursor": {
+    "description": "REVIEW: time cursor as समय / गणना समय"
+  },
+  "timeZone": "समय क्षेत्र",
+  "transit": "गोचर",
+  "transitNote": "चुने गए समय पर ग्रह; भाव जन्म लग्न से (राशि-भाव)।",
+  "tzWaiting": "समय क्षेत्र के लिए दिनांक, समय और स्थान लिखें।",
+  "uncertaintyMin": "± मिनट",
+  "utcOffset": "UTC अंतर",
+  "varga": "वर्ग",
+  "vargas": "वर्ग कुंडलियाँ",
+  "view": "दृश्य",
+  "warning": "चेतावनी",
+  "yoga": "योग",
+  "yogas": "योग",
+  "zoom": "ज़ूम",
+  "zoomIn": "ज़ूम बढ़ाएँ",
+  "zoomOut": "ज़ूम घटाएँ",
+  "zoomReset": "ज़ूम सामान्य करें",
+  "chartStyle": "कुंडली शैली",
+  "styleNorth": "उत्तर भारतीय",
+  "styleSouth": "दक्षिण भारतीय",
+  "styleEast": "पूर्व भारतीय",
+  "flowAccA": "A · स्मृति से (माता-पिता)",
+  "flowAccAA": "AA · जन्म प्रमाणपत्र",
+  "flowAccB": "B · पूर्णांकित समय",
+  "@flowAccB": {
+    "description": "REVIEW: 'rounded time' wording"
+  },
+  "flowAccC": "C · अनुमानित",
+  "flowAccDD": "DD · परस्पर विरोधी स्रोत",
+  "flowAction": "कार्य",
+  "flowAddTag": "टैग जोड़ें…",
+  "flowAlreadyInDb": "डेटाबेस में पहले से है (वही नाम और जन्म समय); अचयनित",
+  "flowBack": "पीछे",
+  "flowBadDate": "मान्य दिनांक नहीं",
+  "flowBadTime": "मान्य समय नहीं",
+  "flowBirthPlace": "जन्म स्थान",
+  "flowBirthTime": "जन्म समय",
+  "flowBorn": "जन्म (स्थानीय समय)",
+  "flowChartCount": "{n, plural, =1{1 कुंडली} other{{n} कुंडलियाँ}}",
+  "flowChooseLogo": "लोगो चुनें…",
+  "flowClearSelection": "चयन हटाएँ",
+  "flowClient": "जातक",
+  "flowClientName": "रिपोर्ट पर जातक का नाम",
+  "flowContent": "सामग्री",
+  "flowCoordinates": "निर्देशांक",
+  "flowCopyName": "{name} (प्रति)",
+  "flowCsvLine": "{file}, पंक्ति {line}",
+  "flowDatabaseError": "डेटाबेस फ़ाइल नहीं बदली",
+  "flowDatabaseHelp": "सभी कुंडलियाँ इस कंप्यूटर पर एक फ़ाइल में रहती हैं। उसे ऐसे फ़ोल्डर में रखें जिसका बैकअप होता है; बाद में सेटिंग्स से इसे दूसरी जगह ले जा सकते हैं।",
+  "flowDatabaseLocation": "डेटाबेस का स्थान",
+  "flowDatabaseMoved": "अब {to} उपयोग में है। पुरानी फ़ाइल अब भी {old} पर है।",
+  "flowDatabaseOpened": "अब {path} उपयोग में है",
+  "flowDateHint": "दिन-माह-वर्ष (12-03-1984)",
+  "flowDbMissing": "कुंडली डेटाबेस {path} पर नहीं मिला। ड्राइव निकाली गई हो सकती है, या फ़ाइल हटाई या उसका नाम बदला गया हो।",
+  "flowDbMissingHelp": "अपनी कुंडलियों के साथ काम जारी रखने के लिए फ़ाइल खोजें, या {path} पर डिफ़ॉल्ट डेटाबेस से शुरू करें (यदि पहले उपयोग नहीं किया तो वह खाली है)। किसी भी स्थिति में कुछ हटाया नहीं जाता।",
+  "flowDbMissingTitle": "डेटाबेस फ़ाइल नहीं मिली",
+  "flowDuplicate": "प्रतिलिपि बनाएँ",
+  "flowEmptyDb": "अभी कोई कुंडली नहीं। नई कुंडली बनाएँ, या अपने क्लाइंट .jhd, CSV या .kundli.json फ़ाइलों से आयात करें।",
+  "flowError": "त्रुटि",
+  "flowFiling": "संग्रह विवरण (फ़ोल्डर, टैग)",
+  "@flowFiling": {
+    "description": "REVIEW: filing section"
+  },
+  "flowFilters": "फ़िल्टर",
+  "flowFolders": "फ़ोल्डर",
+  "flowImport": "आयात",
+  "flowImportCharts": "कुंडलियाँ आयात करें (.jhd, CSV, .kundli.json)",
+  "flowImportExport": "आयात और निर्यात",
+  "flowImportN": "{n, plural, =1{1 कुंडली आयात करें} other{{n} कुंडलियाँ आयात करें}}",
+  "flowImportSummary": "{total} में से {take} चयनित · {errors} पढ़ी नहीं जा सकीं",
+  "flowImportTitle": "आयात पूर्वावलोकन",
+  "flowInDatabase": "डेटाबेस में है",
+  "flowIncludeBroad": "व्यापक नियम शामिल करें",
+  "flowIncludeSensitive": "संवेदनशील नियम शामिल करें",
+  "flowKarakas": "कारक",
+  "flowLocateFile": "फ़ाइल खोजें…",
+  "flowLogo": "लोगो चिह्न (वर्गाकार)",
+  "@flowLogo": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "flowLogoSet": "लोगो लगा है ({kb} KB)",
+  "flowLogoTooBig": "लोगो बहुत बड़ा है (अधिकतम 2 MB)",
+  "flowMoveDatabase": "डेटाबेस फ़ाइल स्थानांतरित करें…",
+  "flowMoveToFolder": "फ़ोल्डर में ले जाएँ…",
+  "flowNext": "आगे",
+  "flowNoLogo": "कोई लोगो नहीं",
+  "flowNoProblems": "इन फ़ाइलों में कोई चेतावनी या त्रुटि नहीं",
+  "flowNote": "टिप्पणी",
+  "flowOpenDatabase": "दूसरी डेटाबेस फ़ाइल खोलें…",
+  "flowPdfInfo": "{pages} पृष्ठ · {kb} KB",
+  "flowPdfSaved": "PDF सहेजा गया",
+  "flowPdfSize": "{kb} KB",
+  "flowPdfTitle": "PDF",
+  "flowPerson": "व्यक्ति",
+  "flowPin": "पिन करें",
+  "flowPinned": "पिन किए गए",
+  "flowPreset": "रिपोर्ट प्रकार",
+  "flowPresetBrief": "संक्षिप्त (जातक के लिए)",
+  "flowPresetTechnical": "पूर्ण तकनीकी",
+  "flowPreview": "पूर्वावलोकन",
+  "flowPreviewHint": "रिपोर्ट बनाकर उसके पृष्ठ और आकार देखने के लिए पूर्वावलोकन दबाएँ।",
+  "flowProblems": "चेतावनियाँ और त्रुटियाँ",
+  "flowProfilesHelp": "किसी गणना-पद्धति पर क्लिक करके उसे नई कुंडलियों के लिए मानक बनाएँ। हर कुंडली अपनी पद्धति रखती है; उसे कुंडली से बदलें।",
+  "flowQuickBad": "इस पंक्ति में दिनांक के बाद समय नहीं मिला",
+  "flowQuickEntry": "एक पंक्ति में लिखें",
+  "flowQuickHelp": "पंक्ति लिखें या चिपकाएँ और Enter दबाएँ: नाम, दिनांक, समय, स्थान",
+  "flowQuickHint": "रमेश कुमार 12-03-1984 6:40 am पुणे",
+  "flowReading": "फ़ाइलें पढ़ी जा रही हैं…",
+  "flowReady": "तैयार",
+  "flowRecent": "हाल की कुंडलियाँ",
+  "flowRemoveLogo": "लोगो हटाएँ",
+  "flowRendering": "बनाई जा रही है…",
+  "flowReport": "रिपोर्ट",
+  "flowReportLanguage": "रिपोर्ट की भाषा",
+  "flowReportOptions": "रिपोर्ट विकल्प",
+  "flowRequired": "आवश्यक",
+  "flowSavePdf": "PDF सहेजें",
+  "flowSearchHint": "नाम, स्थान, दिनांक, टैग, फ़ोल्डर या टिप्पणी खोजें",
+  "flowSelectAll": "सभी चुनें",
+  "flowSelectChart": "{name} चुनें",
+  "flowSelectNone": "कोई नहीं",
+  "flowSelected": "{n} चयनित",
+  "flowSensitiveHint": "मानक रूप से बंद: जातक रिपोर्ट में संवेदनशील और व्यापक नियम तभी आते हैं जब यहाँ चुने जाएँ।",
+  "flowSerif": "सेरिफ़ फ़ॉन्ट",
+  "flowShortcut": "शॉर्टकट",
+  "flowSkip": "छोड़ें",
+  "flowSortAdded": "हाल में जोड़ी गईं",
+  "flowSortBorn": "जन्म दिनांक",
+  "flowSortBy": "क्रम",
+  "flowSortName": "नाम",
+  "flowSortOpened": "अंतिम बार खोली गई",
+  "flowSourceFile": "फ़ाइल",
+  "flowStart": "शुरू करें",
+  "flowStatus": "स्थिति",
+  "flowTimeHint": "घंटा:मिनट (18:40 या 6:40 pm)",
+  "flowTrashed": "{n} कुंडलियाँ कचरे में भेजी गईं",
+  "flowTzAlternatives": "इस घड़ी-समय के अन्य संभावित अर्थ भी हैं।",
+  "@flowTzAlternatives": {
+    "description": "REVIEW: 'reading' of a clock time (time-zone interpretation)"
+  },
+  "flowTzChoiceHelp": "नीचे का हर अर्थ अलग UT क्षण देता है, इसलिए कुंडली भी अलग बनती है। वह चुनें जिसका पालन जन्म-अभिलेख की घड़ी ने किया; संदेह हो तो क्लाइंट से पूछें और कुंडली में नोट करें।",
+  "@flowTzChoiceHelp": {
+    "description": "REVIEW: 'reading' of a clock time (time-zone interpretation)"
+  },
+  "flowUncertaintyInvalid": "पूर्ण मिनट, 0 से 1440",
+  "flowUndo": "पूर्ववत करें",
+  "flowUnpin": "पिन हटाएँ",
+  "flowUnsupportedFile": ".jhd, .csv या .kundli.json फ़ाइल नहीं है",
+  "flowUseDefault": "डिफ़ॉल्ट डेटाबेस उपयोग करें",
+  "flowWarnings": "{n, plural, =1{1 चेतावनी} other{{n} चेतावनियाँ}}",
+  "flowWelcome": "फलित में आपका स्वागत है",
+  "flowWelcomeText": "शुरुआत के लिए कुछ विकल्प। हर विकल्प बाद में सेटिंग्स में बदला जा सकता है।",
+  "names": "नाम",
+  "toggleLanguage": "भाषा: अंग्रेज़ी / हिन्दी",
+  "toggleNames": "नाम: अंग्रेज़ी / संस्कृत",
+  "uiComputing": "गणना हो रही है",
+  "kpActsFor": "{node} इनके लिए कार्य करता है",
+  "@kpActsFor": {
+    "description": "REVIEW: node agency wording"
+  },
+  "kpAspectOrb": "कक्षा 8°",
+  "@kpAspectOrb": {
+    "description": "REVIEW: orb = कक्षा?"
+  },
+  "kpAspectSign": "राशि से",
+  "kpAspects": "दृष्टि",
+  "kpAuthor": "लेखक",
+  "kpChartTitle": "केपी कुंडली (प्लासिडस भाव)",
+  "kpComponent": "घटक",
+  "kpCusp": "भाव",
+  "kpCuspN": "भाव {n}",
+  "kpCuspSubLord": "भाव उप-स्वामी",
+  "@kpCuspSubLord": {
+    "description": "REVIEW: KP term in Hindi"
+  },
+  "kpCuspSubLordValue": "भाव {cusp}: {sub}, {star} के नक्षत्र में",
+  "kpCuspsPlacidus": "भाव मध्य (प्लासिडस)",
+  "@kpCuspsPlacidus": {
+    "description": "REVIEW: cusp = भाव मध्य / भाव संधि?"
+  },
+  "kpDayLord": "वार स्वामी (सूर्योदय: {sunrise})",
+  "kpEvent": "घटना",
+  "kpEventName": "{id, select, marriage{विवाह} service{नौकरी} promotion{पदोन्नति} business{व्यापार} retirement{सेवानिवृत्ति} transfer{स्थानांतरण} children{संतान} education{शिक्षा} higher_studies_abroad{विदेश में उच्च शिक्षा} property_purchase{संपत्ति क्रय} vehicle{वाहन} foreign_travel{विदेश यात्रा} litigation_competition{मुकदमा, प्रतियोगिता} money_gain{धन लाभ} borrowing{ऋण लेना} debt_repayment{ऋण चुकाना} disease{रोग} recovery{स्वास्थ्य लाभ} imprisonment{कारावास} politics{राजनीति} pension{पेंशन} danger_to_life{प्राण संकट} accident{दुर्घटना} suicide{आत्महत्या} foreign_settlement{विदेश में बसना} second_marriage{दूसरा विवाह} journey{यात्रा} love{प्रेम} child_gender{संतान का लिंग} children_count{संतान की संख्या} abortion{गर्भपात} lottery_speculation{लॉटरी, सट्टा} divorce_separation{तलाक, अलगाव} multiple_marriage{अनेक विवाह} widow_marriage{विधवा विवाह} inheritance{विरासत} cheating{धोखा} raid{छापा} timing{समय निर्धारण} horary{प्रश्न} reunion{पुनर्मिलन} tenant{किरायेदार} lost_property{खोई संपत्ति} missing_person{लापता व्यक्ति} residence_change{निवास परिवर्तन} marital_happiness{वैवाहिक सुख} surgery{शल्य चिकित्सा} pilgrimage{तीर्थयात्रा} vehicle_sale{वाहन विक्रय} adoption{गोद लेना} hospitalisation{अस्पताल में भर्ती} child_health{संतान का स्वास्थ्य} delivery{प्रसव} assault{हमला} meetings{भेंट} lost_document{खोया दस्तावेज़} travel{यात्रा (सामान्य)} sports{खेल} spiritual{आध्यात्मिक} status{प्रतिष्ठा} illicit_relation{अवैध संबंध} enemies{शत्रु} residence{निवास} theft{चोरी} misc{विविध} general_promise{सामान्य वचन} significators{कारक} horary_general{प्रश्न (सामान्य)} retrograde{वक्री ग्रह} marital_harmony{वैवाहिक सामंजस्य} extramarital{विवाहेतर संबंध} gain_through_spouse{जीवनसाथी से लाभ} popularity{लोकप्रियता} lost_article{खोई वस्तु} delay{विलंब} suspension{निलंबन} return_home{घर वापसी} property_sale{संपत्ति विक्रय} eyesight{दृष्टि (नेत्र)} publication{प्रकाशन} spirituality{आध्यात्मिकता} news{समाचार} other{{id}}}",
+  "@kpEventName": {
+    "description": "REVIEW: KP event names, all drafts"
+  },
+  "kpEventSignificators": "घटना के कारक ग्रह",
+  "@kpEventSignificators": {
+    "description": "REVIEW: significator = कारक?"
+  },
+  "kpExperimental": "प्रायोगिक",
+  "kpExperimentalTip": "परीक्षण में केवल विवाह विश्वसनीय मिला (वचन 88%, समय 69%)।",
+  "kpFrom": "से",
+  "kpHorary": "प्रश्न",
+  "kpHoraryChart": "प्रश्न कुंडली, संख्या {n}",
+  "kpHoraryError": "1 से 249 तक की पूर्ण संख्या लिखें",
+  "kpHoraryMoment": "क्षण और स्थान: {moment}, कुंडली का स्थान",
+  "kpHoraryNumber": "प्रश्न संख्या (1-249)",
+  "kpHouse": "भाव",
+  "kpHouseSignificators": "भाव कारक, सबसे बलवान पहले",
+  "@kpHouseSignificators": {
+    "description": "REVIEW: significator = कारक?"
+  },
+  "kpInStarOfRetro": "{planet} ({retro}) के नक्षत्र में",
+  "kpLevel1": "1 · स्थित ग्रहों के नक्षत्र में",
+  "kpLevel2": "2 · स्थित ग्रह",
+  "kpLevel3": "3 · भावेश के नक्षत्र में",
+  "kpLevel4": "4 · भावेश",
+  "kpLevel5": "5 · युति / दृष्टि",
+  "kpLevel5Toggle": "स्तर 5",
+  "kpNeedAll": "सभी भाव",
+  "kpNeedAny": "कोई भी भाव",
+  "kpNeedIs": "{need, select, any{कोई एक आवश्यक} all{सभी आवश्यक} other{आवश्यक: {need}}}",
+  "kpNeedLabel": "आवश्यकता",
+  "kpNeedRule": "नियम के अनुसार",
+  "kpNeedsPlanet": "केएसके {planet} से संबंध भी माँगते हैं (यहाँ जाँचा नहीं गया)।",
+  "kpNegatingHouses": "निषेधक भाव",
+  "@kpNegatingHouses": {
+    "description": "REVIEW: negating = निषेधक?"
+  },
+  "kpNoPeriods": "इस अवधि में कोई ऐसी दशा नहीं जिसके सभी स्वामी कारक हों।",
+  "kpNoRule": "इस लेखक ने इस घटना के लिए भाव और भाव समूह नहीं दिए हैं।",
+  "kpNodeAll": "सभी",
+  "kpNodeRule": "राहु-केतु नियम",
+  "kpNodeSign": "राशि",
+  "kpNone": "कोई नहीं",
+  "kpPlanetSignifies": "प्रत्येक ग्रह द्वारा सूचित भाव",
+  "@kpPlanetSignifies": {
+    "description": "REVIEW: signified = सूचित?"
+  },
+  "kpPlanets": "ग्रह",
+  "kpPopular": "प्रचलित",
+  "kpPromiseOf": "वचन: {event}",
+  "@kpPromiseOf": {
+    "description": "REVIEW: KP promise = वचन / संभावना?"
+  },
+  "kpRankByRp": "शासक ग्रहों से क्रम",
+  "@kpRankByRp": {
+    "description": "REVIEW: ruling planets = शासक ग्रह"
+  },
+  "kpRejected": "अस्वीकृत",
+  "kpRetroDeniesHorary": "प्रश्न में निषेध करता है",
+  "kpRetroNatal": "जन्म कुंडली में केवल उल्लेख",
+  "kpRpAtCursor": "समय-सूचक पर शासक ग्रह",
+  "@kpRpAtCursor": {
+    "description": "REVIEW: cursor wording"
+  },
+  "kpRpHits": "शासक ग्रह मेल",
+  "kpRpOrder": "शासक ग्रह क्रम",
+  "kpRule": "नियम",
+  "kpRulingAt": "{moment} पर शासक ग्रह",
+  "kpRulingStrongestFirst": "शासक, सबसे बलवान पहले",
+  "kpSecondary": "गौण",
+  "kpSignLord": "राशि स्वामी",
+  "kpSignLordOf": "{point} राशि स्वामी",
+  "kpSignified": "सूचित",
+  "kpSignifiesHouses": "उप-स्वामी द्वारा सूचित भाव",
+  "kpSources": "स्रोत",
+  "kpSpan": "अवधि",
+  "kpStarLordOf": "{point} नक्षत्र स्वामी",
+  "kpStarRetroHorary": "प्रश्न में \"हाँ\" सशर्त हो जाता है",
+  "kpSubSubLord": "उप-उप स्वामी",
+  "kpSunriseAstronomical": "खगोलीय",
+  "kpSunriseHindu": "हिन्दू",
+  "kpSupportingHouses": "सहायक भाव",
+  "kpTabCusps": "भाव और ग्रह",
+  "kpTabPromise": "वचन और समय",
+  "@kpTabPromise": {
+    "description": "REVIEW: promise = वचन?"
+  },
+  "kpTabRuling": "शासक ग्रह",
+  "kpTabSignificators": "कारक",
+  "kpTimingFrom": "{date} से समय निर्धारण",
+  "kpTo": "समाप्ति",
+  "kpToConfirm": "पुष्टि शेष",
+  "kpUsesProfile": "के.पी. नवीन {ayanamsa} · प्लेसिडस · मध्यम राहु",
+  "kpVerdict": "निर्णय",
+  "kpVerdictNo": "नहीं",
+  "kpVerdictQualified": "सशर्त",
+  "kpVerdictUnknown": "अज्ञात",
+  "kpVerdictYes": "हाँ",
+  "kpYears": "{n} वर्ष",
+  "rulesAgrees": "अनुकूल",
+  "rulesAll": "सभी",
+  "rulesAshtakoota": "अष्टकूट",
+  "rulesAuspicious": "शुभ (18 से अधिक)",
+  "rulesBride": "कन्या",
+  "rulesBroad": "व्यापक",
+  "rulesBroadNote": "व्यापक: अधिकांश कुंडलियों में लागू होता है।",
+  "rulesCancelNote": "निरसन दोष हटाता है, अंक नहीं: कुल अंक नहीं बदलते।",
+  "rulesCancelled": "निरस्त",
+  "rulesCatalogue": "सूची",
+  "rulesCategory": "श्रेणी",
+  "rulesChooseChart": "कुंडली चुनें",
+  "rulesClassical": "शास्त्रीय",
+  "rulesCompleteNote": "पूर्ण: वे नियम छिपाता है जिनकी शर्त शास्त्रीय नियम का केवल एक भाग है।",
+  "rulesCompleteOnly": "केवल पूर्ण",
+  "rulesDashaItem": "{id, select, dina{दिन} gana{गण} mahendra{माहेन्द्र} stri_dirgha{स्त्री दीर्घ} yoni{योनि} rasi{राशि} rasyadhipati{राश्याधिपति} vasya{वश्य} rajju{रज्जु} vedha{वेध} other{{id}}}",
+  "@rulesDashaItem": {
+    "description": "REVIEW: dashakoota item names"
+  },
+  "rulesDashakoota": "दशकूट (कालप्रकाशिका अ. XIII)",
+  "rulesDashakootaResult": "10 में से {n} अनुकूल (5 आवश्यक)।",
+  "rulesDosha": "दोष",
+  "rulesDoshaCancelled": "दोष, निरस्त",
+  "rulesDoshaCol": "दोष",
+  "rulesDoshaOf": "{koota} दोष",
+  "rulesDoshas": "दोष और निरसन",
+  "rulesEnglishOnly": "अनुवाद समीक्षाधीन",
+  "@rulesEnglishOnly": {
+    "description": "REVIEW: draft wording"
+  },
+  "rulesFail": "असफल",
+  "rulesFault": "दोष",
+  "rulesFaultIgnored": "दोष (उपेक्षित: राशि स्वामी मित्र या राशियाँ परस्पर सप्तम)",
+  "@rulesFaultIgnored": {
+    "description": "REVIEW: draft wording"
+  },
+  "rulesGroom": "वर",
+  "rulesGroup": "{id, select, arishta{अरिष्ट} arishta_bhanga{अरिष्ट भंग} auspicious{शुभ} chandra{चंद्र} chaturgraha{चतुर्ग्रह} daridra{दरिद्र} dhana{धन} dvigraha{द्विग्रह} inauspicious{अशुभ} intellect{बुद्धि} mahapurusha{महापुरुष} nabhasa{नाभस} panchagraha{पंचग्रह} parivartana{परिवर्तन} pravrajya{प्रव्रज्या} raja{राज} royal_association{राज संपर्क} shadgraha{षड्ग्रह} surya{सूर्य} trigraha{त्रिग्रह} viparita_raja{विपरीत राज} appearance{रूप} birth{जन्म} career{व्यवसाय} children{संतान} courage{पराक्रम} dharma{धर्म} education{शिक्षा} expenditure{व्यय} family{परिवार} father{पिता} fortune{भाग्य} gains{लाभ} health{स्वास्थ्य} home{गृह} legal{कानूनी} longevity{आयु} marriage{विवाह} personality{व्यक्तित्व} property{संपत्ति} relations{संबंध} siblings{भाई-बहन} status{प्रतिष्ठा} timing{समय} travel{यात्रा} other{{id}}}",
+  "@rulesGroup": {
+    "description": "REVIEW: yoga categories and reading topics"
+  },
+  "rulesHouseN": "भाव {n}",
+  "rulesHouses": "भाव {list}",
+  "rulesInvolves": "संबद्ध",
+  "rulesInvolving": "{what} से संबद्ध नियम",
+  "rulesKoota": "{id, select, varna{वर्ण} vashya{वश्य} tara{तारा} yoni{योनि} graha_maitri{ग्रह मैत्री} gana{गण} bhakoot{भकूट} nadi{नाड़ी} other{{id}}}",
+  "rulesKootaCol": "कूट",
+  "rulesKootaValue": "{id, select, shudra{शूद्र} vaishya{वैश्य} kshatriya{क्षत्रिय} brahmin{ब्राह्मण} horse{अश्व} buffalo{महिष} lion{सिंह} elephant{गज} sheep{मेष} monkey{वानर} mongoose{नकुल} serpent{सर्प} deer{मृग} dog{श्वान} cat{मार्जार} rat{मूषक} tiger{व्याघ्र} cow{गौ} deva{देव} manushya{मनुष्य} rakshasa{राक्षस} adi{आदि} madhya{मध्य} antya{अन्त्य} other{{id}}}",
+  "@rulesKootaValue": {
+    "description": "REVIEW: yoni animal names (Sanskrit forms)"
+  },
+  "rulesManglik": "मांगलिक (BPHS 80.47)",
+  "rulesManglikBoth": "दोनों में है: निरस्त (BPHS 80.49)",
+  "rulesManglikNeither": "किसी में नहीं",
+  "rulesManglikNo": "नहीं (मंगल भाव {house} में)",
+  "rulesManglikNoMars": "कुंडली में मंगल नहीं",
+  "rulesManglikOne": "केवल एक में है: मांगलिक दोष",
+  "rulesManglikRelieved": "शमित (मंगल भाव {house} में; {planets} की दृष्टि या युति)",
+  "@rulesManglikRelieved": {
+    "description": "REVIEW: draft wording"
+  },
+  "rulesManglikVariant": "विकल्प (मंगल केवल 4, 7, 8, 12 में)",
+  "rulesManglikYes": "हाँ (मंगल भाव {house} में, शुभ ग्रह से शमन नहीं)",
+  "rulesMatchWith": "मिलान करें",
+  "rulesMax": "अधिकतम",
+  "rulesNeeds": "{what} आवश्यक (अभी उपलब्ध नहीं)",
+  "rulesNo": "नहीं",
+  "rulesNoMatch": "इन फ़िल्टरों से कोई नियम नहीं मिला।",
+  "rulesNoRuling": "कोई निर्णय नहीं",
+  "rulesNonClassical": "अशास्त्रीय",
+  "@rulesNonClassical": {
+    "description": "REVIEW: draft wording"
+  },
+  "rulesNone": "कोई नहीं।",
+  "rulesNoneInvolve": "इस कुंडली में उपस्थित कोई नियम इससे संबद्ध नहीं।",
+  "rulesNotAuspicious": "अशुभ (18 या कम)",
+  "rulesNotCancelled": "निरस्त नहीं",
+  "rulesNotPresent": "अनुपस्थित",
+  "rulesNoteAuspiciousPada": "एक ही नक्षत्र और राशि, भिन्न पाद: शुभ (MC 6.36)",
+  "rulesNoteBhakootNadi": "भकूट दोष निरस्त नहीं हो सकता: एक ही नाड़ी (MC 6.32)",
+  "rulesNoteCondemnedPada": "एक ही नक्षत्र, राशि और पाद: वर्जित (MM विवाह 6)",
+  "rulesNoteTara1019": "अशुभ भकूट के साथ 10वाँ/19वाँ नक्षत्र वर्जित (MC 6.24 पर PD)",
+  "rulesPartial": "आंशिक जाँच",
+  "@rulesPartial": {
+    "description": "REVIEW: partial encoding"
+  },
+  "rulesPass": "सफल",
+  "rulesPoints": "अंक",
+  "rulesPresent": "उपस्थित",
+  "rulesPresentCounts": "{yogas} योग, {readings} फल उपस्थित",
+  "rulesPrimary": "प्राथमिक",
+  "rulesReadings": "फल",
+  "@rulesReadings": {
+    "description": "REVIEW: draft wording"
+  },
+  "rulesResult": "परिणाम",
+  "rulesSearch": "नाम, पाठ या स्रोत खोजें",
+  "rulesSecondary": "गौण",
+  "rulesSensitive": "संवेदनशील",
+  "rulesSensitiveNote": "संवेदनशील: मृत्यु, आयु, वैधव्य, नैतिकता, पारिवारिक हानि; चुने बिना ग्राहक रिपोर्ट में नहीं।",
+  "rulesShown": "{total} में से {shown} दिखाए गए",
+  "rulesSourceBook": "स्रोत",
+  "rulesSources": "स्रोत",
+  "rulesSwap": "अदला-बदली",
+  "rulesToConfirm": "पुष्टि शेष",
+  "rulesTopic": "विषय",
+  "rulesTotal": "कुल",
+  "rulesTotalMc": "कुल गुण",
+  "rulesUnverified": "अपुष्ट",
+  "rulesVashyaNote": "स्रोत: मुहूर्त चिंतामणि 6.21-34 (वश्य 6.23, जहाँ वह प्रचलन पर छोड़ता है वहाँ कालप्रकाशिका पृ. 75; योनि 6.25-26)। लोकप्रिय ऐप्स आधुनिक वश्य और योनि तालिकाएँ लेते हैं, अतः उनके कुल अंक भिन्न हो सकते हैं।",
+  "rulesVerdict": "निर्णय",
+  "rulesVerifiedNote": "सत्यापित: शर्त मूल श्लोक से जाँची गई।",
+  "rulesVerifiedOnly": "केवल सत्यापित",
+  "rulesWhyGoodBhakoot": "शुभ भकूट",
+  "rulesWhyNavamsaLords": "नवांश स्वामी मित्र",
+  "rulesWhyNavamsaLordsUnchecked": "नवांश स्वामी मित्र (उनका बल जाँचा नहीं गया)",
+  "rulesWhyOneLord": "एक ही स्वामी",
+  "rulesWhySameSign": "एक राशि, भिन्न नक्षत्र",
+  "rulesWhySameStar": "एक नक्षत्र, भिन्न राशि",
+  "rulesWhySignLords": "राशि स्वामी मित्र",
+  "rulesWhyTara": "तारा दोनों ओर शुभ",
+  "rulesWhyVashya": "कन्या की राशि वर की राशि के वश्य",
+  "rulesYes": "हाँ",
+  "rulesDraftTranslation": "अनुवाद समीक्षाधीन",
+  "@rulesDraftTranslation": {
+    "description": "REVIEW: Hindi wording"
+  },
+  "strengthAfterReduction": "शोधन के बाद",
+  "strengthArudha": "भाव {n} का आरूढ़",
+  "strengthArudhaLagna": "आरूढ़ लग्न",
+  "strengthAspects": "दृष्टि",
+  "strengthAyana": "अयन",
+  "strengthBavChart": "{planet} का भिन्नाष्टक",
+  "strengthBeforeReduction": "शोधन से पहले",
+  "strengthBhavaBala": "भाव बल",
+  "strengthBhavaLagna": "भाव लग्न",
+  "strengthBindus": "बिंदु (भिन्नाष्टक और सर्वाष्टक)",
+  "strengthBindusIn": "{sign} में {n} बिंदु",
+  "strengthBirthPeriod": "जन्म काल: {period}",
+  "strengthCharaCount": "चर गणना",
+  "strengthCharaCycles": "चर चक्र",
+  "strengthCharaDasha": "चर दशा (365.2422 दिन का वर्ष)",
+  "strengthCharaKarakas": "चर कारक",
+  "strengthCheshta": "चेष्टा",
+  "strengthCheshtaRasmi": "चेष्टा रश्मि",
+  "strengthCoLords": "प्रयुक्त सह-स्वामी",
+  "strengthContributor": "दाता",
+  "@strengthContributor": {
+    "description": "REVIEW: दाता for an ashtakavarga contributor"
+  },
+  "strengthDasavarga": "दशवर्ग",
+  "strengthDay": "दिन",
+  "strengthDeclination": "क्रांति",
+  "strengthDig": "दिग्",
+  "strengthDignity": "गरिमा",
+  "@strengthDignity": {
+    "description": "REVIEW: गरिमा for dignity; अवस्था or बल-स्थिति are alternatives"
+  },
+  "strengthDoubleSunAyana": "सूर्य का अयन बल दुगुना",
+  "@strengthDoubleSunAyana": {
+    "description": "REVIEW: free rendering of the double Sun ayana bala option"
+  },
+  "strengthDrekkana": "द्रेष्काण",
+  "strengthDrik": "दृक्",
+  "strengthFromAries": "मेष से",
+  "strengthGhatikaLagna": "घटिका लग्न",
+  "strengthGrade": "श्रेणी",
+  "strengthGradeAdv": "प्रति",
+  "@strengthGradeAdv": {
+    "description": "REVIEW: abbreviation of प्रतिकूल; check it reads well in the grade row"
+  },
+  "strengthGradeFav": "अनु",
+  "@strengthGradeFav": {
+    "description": "REVIEW: abbreviation of अनुकूल"
+  },
+  "strengthGradeMed": "मध्य",
+  "strengthGrahaPinda": "ग्रह पिंड",
+  "strengthHoraLagna": "होरा लग्न",
+  "strengthHouse": "भाव",
+  "strengthInclusive": "सम्मिलित",
+  "strengthIshta": "इष्ट",
+  "strengthIshtaKashta": "इष्ट / कष्ट",
+  "strengthKala": "काल",
+  "strengthKalaParts": "काल बल के अंग",
+  "strengthKaraka": "कारक",
+  "strengthKarakamsa": "कारकांश (आत्मकारक की नवांश राशि)",
+  "strengthKarakas": "कारक",
+  "strengthKashta": "कष्ट",
+  "strengthKendradi": "केंद्रादि",
+  "strengthLongitude": "भोगांश",
+  "strengthLord": "स्वामी",
+  "strengthLordNotSign": "यह पद्धति राशि नहीं, स्वामी देती है:",
+  "strengthMadhya": "मध्य",
+  "strengthMinusOne": "एक घटाकर",
+  "strengthModeGrid": "ग्रिड",
+  "strengthModeSingle": "एक",
+  "strengthModeTable": "सारणी",
+  "strengthModern": "आधुनिक",
+  "strengthNaisargika": "नैसर्गिक",
+  "strengthNathonnata": "नतोन्नत",
+  "strengthNextVarga": "अगला वर्ग (दायाँ तीर)",
+  "strengthNight": "रात",
+  "strengthNoEffect": "इस कुंडली पर कोई प्रभाव नहीं: {options}।",
+  "strengthOjayugma": "ओजयुग्म",
+  "strengthPadaSigns": "आरूढ़ पद",
+  "strengthPadas": "आरूढ़ पद और उपपद",
+  "strengthPaksha": "पक्ष",
+  "strengthParivritti": "परिवृत्ति",
+  "strengthPart": "भाग",
+  "strengthPindas": "पिंड (शोधन के बाद)",
+  "strengthPlanet": "ग्रह",
+  "strengthPrevVarga": "पिछला वर्ग (बायाँ तीर)",
+  "strengthPurposeD1": "शरीर",
+  "strengthPurposeD10": "करियर",
+  "strengthPurposeD12": "माता-पिता",
+  "strengthPurposeD16": "वाहन",
+  "strengthPurposeD2": "धन",
+  "strengthPurposeD20": "उपासना",
+  "strengthPurposeD24": "विद्या",
+  "strengthPurposeD27": "बल",
+  "strengthPurposeD3": "भाई-बहन",
+  "strengthPurposeD30": "अरिष्ट",
+  "strengthPurposeD4": "संपत्ति",
+  "strengthPurposeD40": "मातृ कुल",
+  "strengthPurposeD45": "पितृ कुल",
+  "strengthPurposeD60": "पूर्व कर्म",
+  "strengthPurposeD7": "संतान",
+  "strengthPurposeD9": "जीवनसाथी",
+  "strengthRamanRule12": "रमन नियम 12",
+  "strengthRank": "क्रम",
+  "strengthRasiDrishti": "राशि दृष्टि",
+  "strengthRasiPinda": "राशि पिंड",
+  "strengthRatio": "अनुपात",
+  "strengthRequired": "आवश्यक",
+  "strengthRupas": "रूप",
+  "strengthSaptavargaja": "सप्तवर्गज",
+  "strengthSavChart": "सर्वाष्टक कुंडली (प्रति राशि बिंदु)",
+  "strengthSavNote": "श्रेणी: अनु(कूल) > 30, मध्य 25-30, प्रति(कूल) < 25 (सर्वाष्टक, BPHS 72.3-5)। सर्वाष्टक में लग्न की पंक्ति नहीं जुड़ती।",
+  "strengthSevenRahuOnTie": "7, बराबरी पर राहु",
+  "strengthShadbala": "षड्बल",
+  "strengthShadbalaNote": "विरूप; 60 विरूप = 1 रूप। आवश्यक न्यूनतम BPHS 27.32-33 से।",
+  "strengthShadvarga": "षड्वर्ग",
+  "strengthShodasavarga": "षोडशवर्ग",
+  "strengthShow": "दिखाएँ",
+  "strengthSpecialLagnas": "विशेष लग्न",
+  "strengthSthana": "स्थान",
+  "strengthSthanaParts": "स्थान बल के अंग",
+  "strengthStrong": "बली",
+  "strengthSuryaSiddhanta": "सूर्य सिद्धांत",
+  "strengthTable": "सारणी",
+  "strengthTotal": "कुल",
+  "strengthTotalVirupas": "कुल (विरूप)",
+  "strengthTribhaga": "त्रिभाग",
+  "strengthUchcha": "उच्च",
+  "strengthUchchaRasmi": "उच्च रश्मि",
+  "strengthUnfilled": "रिक्त (ऊपर बराबरी)",
+  "strengthUnknown": "?",
+  "strengthUpagraha": "उपग्रह",
+  "strengthUpagrahas": "उपग्रह",
+  "strengthUpapada": "उपपद",
+  "strengthUpapadaA12": "12वाँ पद",
+  "strengthUpapadaOddEven": "विषम/सम लग्न",
+  "strengthVargaKeys": "बदलने के लिए वर्ग संख्या लिखें या बायाँ/दायाँ तीर दबाएँ।",
+  "strengthVerdict": "बली?",
+  "strengthVerse": "श्लोक",
+  "strengthVimshopaka": "विंशोपक",
+  "strengthVimshopakaNote": "विंशोपक बल 20 में से।",
+  "strengthVmdh": "वर्ष-मास-दिन-होरा",
+  "strengthWarNotApplied": "ग्रह युद्ध: लागू नहीं।",
+  "strengthWeak": "निर्बल",
+  "strengthYears": "वर्ष",
+  "strengthYogaPinda": "योग पिंड",
+  "timeAbhijit": "अभिजित",
+  "timeAdhika": "अधिक",
+  "timeAmanta": "अमांत",
+  "timeAshtamaShani": "अष्टम शनि (8वाँ)",
+  "timeAt": "दिनांक और समय",
+  "timeAvTable": "सारणी",
+  "timeBalance": "शेष",
+  "timeBalanceAtBirth": "जन्म समय दशा शेष",
+  "timeBalanceValue": "{lord} {years} ({method})",
+  "timeBav": "भिन्नाष्टक",
+  "timeBrihatJataka": "बृहज्जातक",
+  "timeByLongitude": "भोगांश से",
+  "timeByTime": "समय से",
+  "timeChakraDetail": "जन्म {segment} भाग में",
+  "timeCharaDetail": "जन्म से दो चक्र; गणना नियम: एक घटाकर",
+  "timeCollapsed": "बंद",
+  "timeDashaTitle": "{system} दशा",
+  "timeDay": "दिन",
+  "timeDayNote": "हिंदू दिन सूर्योदय से अगले सूर्योदय तक चलता है।",
+  "timeDaysShort": "{n} दिन",
+  "timeEighths": "दिन और रात के आठवें भाग",
+  "timeEnd": "अंत",
+  "timeEnds": "समाप्ति",
+  "timeEnters": "प्रवेश राशि",
+  "timeEntersAt": "{body} का {sign} में प्रवेश {at}",
+  "timeExpanded": "खुला",
+  "timeFavourable": "शुभ",
+  "timeFromLagna": "लग्न से",
+  "timeFromMoon": "चंद्र से",
+  "timeFromTo": "{start} से {end}",
+  "timeGochara": "गोचर फल",
+  "timeGulikaKalam": "गुलिक काल",
+  "timeKalaDetail": "जन्म {segment} भाग में, {ghatis} घटी बाद; इकाई {unit} वर्ष",
+  "timeKalachakraDetail": "{group} समूह, पद {pada}, पूर्ण आयु {years} वर्ष",
+  "timeKalas": "अशुभ काल",
+  "@timeKalas": {
+    "description": "REVIEW: heading over Rahu kalam, Yamagandam, Gulika kalam"
+  },
+  "timeKantakaShani": "कंटक शनि (4, 7, 10वाँ)",
+  "timeLength": "अवधि",
+  "timeLimb": "अंग",
+  "timeLimbs": "पंचांग के अंग",
+  "timeLord": "स्वामी",
+  "timeMonth": "मास",
+  "timeNatalTransit": "जन्म + गोचर",
+  "timeNextBegins": "अगला आरंभ",
+  "timeNextSignChanges": "अगले राशि परिवर्तन",
+  "timeNextSunrise": "अगला सूर्योदय",
+  "timeNight": "रात",
+  "timeNo": "नहीं",
+  "timeNowMark": "▲ अभी",
+  "timeObstructed": "शुभ, वेध से बाधित",
+  "@timeObstructed": {
+    "description": "REVIEW: वेध से बाधित for blocked by vedha"
+  },
+  "timeOutsideCycle": "इस चक्र से बाहर",
+  "timePeriod": "अवधि",
+  "timePhaladeepika": "फलदीपिका",
+  "timePurnimanta": "पूर्णिमांत",
+  "timeRahuKalam": "राहु काल",
+  "timeRelieved": "अशुभ, वेध से शमित",
+  "@timeRelieved": {
+    "description": "REVIEW: शमित for eased; check the gochara wording"
+  },
+  "timeRunning": "वर्तमान",
+  "timeRunningNow": "अभी चल रही",
+  "timeSadeSati": "साढ़े साती",
+  "timeSadeSati1": "हाँ, पहला चरण (चंद्र से 12वाँ)",
+  "timeSadeSati2": "हाँ, दूसरा चरण (चंद्र पर)",
+  "timeSadeSati3": "हाँ, तीसरा चरण (चंद्र से दूसरा)",
+  "timeSadeSatiNo": "नहीं",
+  "timeSamvatsara": "संवत्सर",
+  "timeSamvatsaraValue": "{name}, शक {saka} गत",
+  "timeSaturnConvention": "यह प्रचलित परंपरा है, शास्त्रीय नियम नहीं।",
+  "timeSaturnFromMoon": "चंद्र से शनि",
+  "timeSav": "सर्वाष्टक",
+  "timeSegKhanda": "खंड",
+  "timeSegMugdha": "मुग्ध",
+  "timeSegPurna": "पूर्ण",
+  "timeSegSudha": "सुधा",
+  "@timeSegSudha": {
+    "description": "REVIEW: sandhya segment name from Mishra ed. 45.39 (sudha vs शुद्ध)"
+  },
+  "timeSetToEnd": "समय अंत पर करें",
+  "timeSetToStart": "समय आरंभ पर करें",
+  "timeStart": "आरंभ",
+  "timeStartRule": "आरंभ नियम",
+  "timeSunriseAstronomical": "खगोलीय (ऊपरी किनारा)",
+  "timeSunriseCrc": "बिंब मध्य, अपवर्तन सहित",
+  "timeSunriseHindu": "हिंदू (बिंब मध्य)",
+  "timeSystem": "पद्धति",
+  "timeTithi": "तिथि",
+  "timeUnfavourable": "अशुभ",
+  "timeUntil": "समाप्ति",
+  "timeVara": "वार",
+  "timeVaraValue": "{vara} (स्वामी {lord})",
+  "timeVedha": "वेध",
+  "timeVedhaBy": "भाव {house}, {by} द्वारा",
+  "timeVedhaClear": "भाव {house}, रिक्त",
+  "timeVerdict": "फल",
+  "timeYamagandam": "यमगंड",
+  "timeYearDays": "{days} दिन",
+  "timeYearSaura": "सौर वर्ष (365.2422 दिन)",
+  "timeYearSavana": "सावन वर्ष (360 दिन)",
+  "timeYearSidereal": "नाक्षत्र वर्ष (365.25636 दिन)",
+  "timeYearSolarReturn": "सूर्य पुनरागमन",
+  "@timeYearSolarReturn": {
+    "description": "REVIEW: solar return year length"
+  },
+  "timeYearTithi": "तिथि वर्ष",
+  "timeYes": "हाँ",
+  "shellAction": "क्रिया",
+  "shellAddBelow": "नीचे पैनल जोड़ें",
+  "shellAddPane": "पैनल जोड़ें",
+  "shellBalance": "जन्म समय दशा शेष",
+  "shellChooseChart": "कुंडली चुनें",
+  "shellCompare": "तुलना",
+  "shellCoordinates": "निर्देशांक",
+  "shellCycleStyle": "चार्ट शैली: अगली (उत्तर, दक्षिण, पूर्व)",
+  "shellDelta": "B − A",
+  "shellDerivation": "व्युत्पत्ति",
+  "@shellDerivation": {
+    "description": "REVIEW: \"derived from\" chain; is व्युत्पत्ति too formal?"
+  },
+  "shellDifferences": "स्थितियाँ और दशा",
+  "shellDifferencesOnly": "केवल अंतर",
+  "shellDone": "हो गया",
+  "shellEditLayout": "पैनल व्यवस्था बदलें",
+  "shellEnd": "अंत",
+  "shellExitMode": "प्रस्तुति मोड, पैनल व्यवस्था बदलना या विवरण से बाहर",
+  "@shellExitMode": {
+    "description": "REVIEW: shortened wording"
+  },
+  "shellExitPresent": "बाहर निकलें",
+  "shellFixedLahiri": "लाहिड़ी · मध्यम राहु · राशि-भाव",
+  "@shellFixedLahiri": {
+    "description": "REVIEW: mean node as माध्य राहु"
+  },
+  "shellGradeHint": "जन्म-समय शुद्धि श्रेणी (AA, A, B, C, DD) और उसकी अनिश्चितता",
+  "@shellGradeHint": {
+    "description": "REVIEW: rectification grade wording"
+  },
+  "shellHouse": "भाव",
+  "shellHousesWholeSign": "राशि-भाव (पूर्ण राशि)",
+  "@shellHousesWholeSign": {
+    "description": "REVIEW: whole-sign houses"
+  },
+  "shellInspector": "विवरण",
+  "@shellInspector": {
+    "description": "REVIEW: panel name: निरीक्षक or विवरण?"
+  },
+  "shellInspectorEmpty": "विवरण और स्रोत देखने के लिए कोई ग्रह, भाव या दशा अवधि चुनें।",
+  "shellKey": "कुंजी",
+  "shellKeyFacts": "मुख्य तथ्य",
+  "shellLevel": "स्तर",
+  "shellLongitude": "भोगांश",
+  "shellLord": "स्वामी",
+  "shellMatchWith": "इससे मिलान",
+  "@shellMatchWith": {
+    "description": "REVIEW: label before a chart picker"
+  },
+  "shellMinutes": "मिनट",
+  "shellMoveLeft": "बाएँ ले जाएँ",
+  "shellMoveRight": "दाएँ ले जाएँ",
+  "shellNarrower": "संकरा करें",
+  "shellNextValue": "अगला मान",
+  "shellNoRules": "इस कुंडली में मौजूद कोई नियम इससे जुड़ा नहीं है।",
+  "shellNodeMean": "मध्यम",
+  "shellNodeTrue": "स्पष्ट",
+  "@shellNodeTrue": {
+    "description": "REVIEW: true node: स्पष्ट or सत्य?"
+  },
+  "shellOccupants": "स्थित ग्रह",
+  "shellOptionsUsed": "प्रयुक्त विकल्प",
+  "shellOverlay": "ऊपर रखें (द्वि-चक्र)",
+  "@shellOverlay": {
+    "description": "REVIEW: bi-wheel overlay wording"
+  },
+  "shellPeriods": "अवधियाँ",
+  "shellPresent": "प्रस्तुति मोड",
+  "@shellPresent": {
+    "description": "REVIEW: Present mode (showing a client)"
+  },
+  "shellRemovePane": "पैनल हटाएँ",
+  "shellReopenSession": "पिछला सत्र फिर खोलें",
+  "shellResetLayout": "मूल व्यवस्था",
+  "shellRulesPresent": "मौजूद नियम",
+  "shellRunningDasha": "वर्तमान दशा",
+  "shellSource": "स्रोत",
+  "shellSourceEphemeris": "Swiss Ephemeris (निरयण, प्रोफ़ाइल का अयनांश); नक्षत्र और उप स्वामी: KP तालिका",
+  "@shellSourceEphemeris": {
+    "description": "REVIEW: technical source line"
+  },
+  "shellStart": "आरंभ",
+  "shellStepLarger": "बड़ा समय-चरण",
+  "shellStepSmaller": "छोटा समय-चरण",
+  "shellTithi": "तिथि",
+  "shellTransitPositions": "गोचर स्थितियाँ",
+  "shellUntil": "{date} तक",
+  "shellWeekday": "वार",
+  "shellWider": "चौड़ा करें",
+  "shellYearSaura": "सौर वर्ष (365.2422 दिन)",
+  "shellYearSavana": "सावन वर्ष (360 दिन)",
+  "shellYearSidereal": "नाक्षत्र वर्ष (365.25636 दिन)",
+  "@defaultProfile": {
+    "description": "REVIEW: default profile; प्रोफ़ाइल is acceptable, गणना-पद्धति clearer"
+  },
+  "@paletteTip": {
+    "description": "REVIEW: command palette as आदेश खोज"
+  },
+  "@shellEditLayout": {
+    "description": "REVIEW: edit layout"
+  },
+  "@shellResetLayout": {
+    "description": "REVIEW: reset layout"
+  },
+  "@accuracy": {
+    "description": "REVIEW: accuracy grade (A/B/C) of the birth time"
+  },
+  "@flowQuickEntry": {
+    "description": "REVIEW: quick entry"
+  },
+  "@flowQuickHint": {
+    "description": "REVIEW: needs Devanagari place search (R5) to find पुणे"
+  },
+  "@rulesUnverified": {
+    "description": "REVIEW: unverified"
+  },
+  "@timeSunriseCrc": {
+    "description": "REVIEW: sunrise rule wording"
+  },
+  "@timeSunriseHindu": {
+    "description": "REVIEW: sunrise rule wording"
+  },
+  "@themeContrast": {
+    "description": "REVIEW: कंट्रास्ट is widely understood"
+  },
+  "shellAyanamsaKpNew": "के.पी. नवीन",
+  "shellAyanamsaKpOld": "के.पी. पुरातन",
+  "shellAyanamsaLahiri": "लाहिड़ी",
+  "shellAyanamsaRaman": "रमन",
+  "shellHousesPlacidus": "प्लेसिडस",
+  "shellHousesSripati": "श्रीपति",
+  "shellKind": "{kind, select, horary{प्रश्न कुंडली (अभी)} transit{गोचर} other{{kind}}}",
+  "shellProfileKp": "के.पी.",
+  "shellProfileParashari": "पाराशरी (लाहिड़ी)",
+  "shellSunriseAstronomical": "खगोलीय",
+  "shellSunriseCrc": "बिंब मध्य, अपवर्तन सहित",
+  "@shellSunriseCrc": {
+    "description": "REVIEW: sunrise rule wording"
+  },
+  "shellSunriseHindu": "हिंदू (बिंब मध्य)",
+  "@shellSunriseHindu": {
+    "description": "REVIEW: sunrise rule wording"
+  },
+  "shellZoneRule": "{rule, select, iana{समय क्षेत्र डेटाबेस} lmt{स्थान का स्थानीय माध्य समय} manual{स्वयं लिखा} other{ऐतिहासिक स्थानीय नियम}}",
+  "uiDetails": "विवरण",
+  "uiErrorCompute": "इस कुंडली के लिए यह गणना नहीं हो सकी।",
+  "uiSpan": "{y} वर्ष {m} मास {d} दिन",
+  "shellTzFold": "{when} यहाँ घड़ी पर दो बार आया (घड़ियाँ पीछे की गईं): नीचे एक विकल्प चुनें।",
+  "shellTzGap": "{when} यहाँ घड़ी पर कभी नहीं आया (घड़ियाँ आगे की गईं): नीचे एक विकल्प चुनें।",
+  "shellTzLmt": "यहाँ मानक समय से पहले का समय: स्थान का स्थानीय माध्य समय लिया गया; दूसरा विकल्प क्षेत्र-नगर का माध्य समय है।",
+  "shellTzNearChange": "घड़ी बदलने के 3 घंटे के भीतर, जिसका सही समय पक्का दर्ज नहीं है: दूसरे विकल्प भी देखें।",
+  "shellPlanetColours": "ग्रहों के रंग",
+  "frameBirthData": "जन्म विवरण",
+  "frameRecent": "हाल की",
+  "frameSearch": "खोज",
+  "frameNewLive": "नई कुंडली · लाइव पूर्वावलोकन",
+  "frameEditLive": "जन्म विवरण संपादन · लाइव",
+  "framePreview": "पूर्वावलोकन · सहेजा नहीं",
+  "frameSaveOpen": "सहेजें और खोलें",
+  "frameQuick": "त्वरित",
+  "frameQuickHint": "उदा. नाम, तारीख, समय, स्थान, फिर Enter",
+  "frameEg": "उदा. {value}",
+  "frameMore": "और: शुद्धता, प्रोफ़ाइल, फ़ोल्डर, टिप्पणी",
+  "frameNowAt": "अभी · {place}",
+  "frameUntitled": "बिना नाम",
+  "frameChanges": "बदलाव: {list}",
+  "frameNoChanges": "लग्न, चंद्र या दशा में कोई बदलाव नहीं",
+  "frameChangedHere": "इस कुंडली के लिए बदला",
+  "frameSetFor": "{setting}: {value}, इस कुंडली के लिए",
+  "frameUndo": "पूर्ववत करें",
+  "frameSameAsLast": "पिछला स्थान: {place}",
+  "frameHomePlace": "घर का स्थान",
+  "frameHomeHelp": "ऐप इस स्थान की अभी की कुंडली पर खुलता है। इसे कभी भी ⚙ से बदलें।",
+  "frameSetHome": "घर का स्थान चुनें…",
+  "frameHomeNotSet": "घर का स्थान नहीं चुना",
+  "frameDisplay": "प्रदर्शन और भाषा",
+  "frameLayoutButton": "लेआउट",
+  "frameStyle": "शैली",
+  "frameTime": "समय",
+  "frameYear": "वर्ष",
+  "shellAvakhada": "अवकहड़ा",
+  "shellBirth": "जन्म",
+  "shellColC": "अ",
+  "shellColH": "भाव",
+  "shellColNl": "न.स्वा.",
+  "@shellColNl": {
+    "description": "REVIEW: nakshatra lord column, abbreviated"
+  },
+  "shellColPa": "पद",
+  "shellColPl": "ग्रह",
+  "shellColR": "व",
+  "shellColSl": "उ.स्वा.",
+  "@shellColSl": {
+    "description": "REVIEW: sub lord column, abbreviated"
+  },
+  "shellDaysLeft": "{lord} {level}: {n} दिन शेष",
+  "shellFewerLevels": "कम स्तर",
+  "shellGana": "गण",
+  "shellJumpToNow": "अभी पर जाएँ",
+  "shellMoreLevels": "अधिक स्तर",
+  "shellNadi": "नाड़ी",
+  "shellNakshatraLord": "नक्षत्र स्वामी",
+  "shellNameSyllable": "नामाक्षर",
+  "shellPaya": "पाया",
+  "shellPeriodsIn": "{lord} {level} में {sub}",
+  "shellPlanets": "ग्रह स्पष्ट",
+  "shellRasiLord": "राशि स्वामी",
+  "shellTatva": "तत्व",
+  "shellVarna": "वर्ण",
+  "shellVashya": "वश्य",
+  "shellYoni": "योनि",
+  "shellYunja": "युंजा",
+  "@shellYunja": {
+    "description": "REVIEW: yunja spelling"
+  },
+  "uiChangePanel": "पैनल बदलें",
+  "uiFindPanel": "पैनल खोजें: D9, नवांश, दशा…",
+  "uiNext": "अगला",
+  "uiPanelMenu": "पैनल मेनू",
+  "uiPrevious": "पिछला",
+  "matchPickPartner": "साथी की कुंडली चुनें या नई बनाएँ: 36 गुणों का अष्टकूट मिलान, दोष और मांगलिक यहाँ दिखेंगे।",
+  "shellToggleRail": "साइडबार दिखाएँ या छिपाएँ",
+  "shellKpFixed": "KP प्लेसिडस भाव और अपना अयनांश लेता है: KP नया, जब तक KP दृश्य की सेटिंग्स में न बदला जाए",
+  "flowRepeated": "दोहराव",
+  "flowRepeatedInImport": "इस आयात में पहले भी है (वही नाम और जन्म समय); अचयनित",
+  "flowSharePdf": "PDF शेयर करें",
+  "reportModel": "{id, select, brief{ग्राहक सारांश} technical{पूर्ण तकनीकी} kp{केपी} match{मिलान} traditional{पारंपरिक कुंडली} other{{id}}}",
+  "reportModelLabel": "मॉडल",
+  "reportPage": "{id, select, cover{मुखपृष्ठ} birth{जन्म विवरण} charts{लग्न + नवांश} chandra{चंद्र कुंडली} bhava_chalit{भाव चलित} positions{ग्रह स्पष्ट} positions_lords{ग्रह स्पष्ट, स्वामी सहित} avakhada{अवकहड़ा चक्र} panchang{जन्म समय पंचांग} vargas{षोडशवर्ग (16)} shadbala{षड्बल} ashtakavarga{अष्टकवर्ग} dasha_current{वर्तमान दशा} dasha_table{विंशोत्तरी (2 स्तर)} kp{केपी भाव संधि और कारक} transit{आज का गोचर} yogas_key{प्रमुख योग} yogas{सभी योग, स्रोत सहित} phal{फलादेश} match{मिलान (अष्टकूट)} notes{टिप्पणी} provenance{गणना का विवरण} other{{id}}}",
+  "reportPages": "पृष्ठ",
+  "reportPaper": "कागज़",
+  "reportPaperName": "{id, select, a4{A4} us_letter{लेटर} a5{A5} other{{id}}}",
+  "reportTheme": "रूप",
+  "reportThemeName": "{id, select, plain{सादा} traditional{पारंपरिक} saffron{केसरिया} other{{id}}}",
+  "reportColour": "रंगीन",
+  "reportBw": "श्वेत-श्याम",
+  "reportFamily": "परिवार विवरण",
+  "reportFather": "पिता",
+  "reportMother": "माता",
+  "reportGotra": "गोत्र",
+  "reportPartner": "मिलान पृष्ठ के लिए साथी",
+  "reportPartnerNeeded": "मिलान पृष्ठ छापने के लिए साथी की कुंडली चुनें।",
+  "reportPrint": "प्रिंट",
+  "reportShare": "शेयर",
+  "reportPrintOpened": "PDF सिस्टम व्यूअर में खुली है; वहीं से प्रिंट करें।",
+  "chartLabels": "कुंडली और तालिका के नाम",
+  "chartLabelsUi": "UI की भाषा में",
+  "chartLabelsEn": "English",
+  "chartLabelsHi": "देवनागरी",
+  "matchComputing": "मिलान की गणना हो रही है…",
+  "shellAspectedBy": "दृष्टि डालने वाले",
+  "shellAspectsGiven": "दृष्टि भावों पर",
+  "shellHitAspect": "दृष्टि",
+  "shellHitIn": "राशि में",
+  "shellHitsIntro": "अगले 12 महीनों में {sign} में या उस पर दृष्टि डालते मंगल, गुरु, शनि, राहु और केतु",
+  "shellNoHits": "अगले 12 महीनों में कोई नहीं।",
+  "shellTabFacts": "तथ्य",
+  "shellTabHits": "गोचर स्पर्श",
+  "@shellTabHits": {
+    "description": "REVIEW: transit hits tab name"
+  },
+  "shellTabStrength": "बल",
+  "shellYearSauraShort": "सौर",
+  "shellYearSavanaShort": "सावन",
+  "shellYearSiderealShort": "नाक्षत्र",
+  "mobileSwapCharts": "जन्म कुंडली और उसके गोचर के बीच बदलें",
+  "kpRpNow": "अभी के शासक ग्रह",
+  "kpTabOverview": "कुंडली, कारक और शासक ग्रह",
+  "strengthLordCells": "BPHS में यह वर्ग राशि नहीं, स्वामी देता है: हर स्वामी का एक खाना, उसके भाग वाले ग्रह उसमें",
+  "timeDashaTimeline": "दशा समयरेखा",
+  "timeSecondSystem": "दूसरी पद्धति",
+  "timeTimelineHint": "समय-सूचक वहाँ ले जाने के लिए किसी तिथि पर क्लिक करें; गोचर कुंडली उसके साथ चलती है।",
+  "step1s": "1 सेकंड",
+  "step10min": "10 मिनट",
+  "step1w": "1 सप्ताह",
+  "stepLagnaNavamsa": "लग्न नवांश",
+  "stepLagnaRashi": "लग्न राशि",
+  "stepMoonNakshatra": "चन्द्र नक्षत्र",
+  "stepIngress": "{planet} राशि प्रवेश",
+  "stepDasha": "दशा परिवर्तन",
+  "stepNone": "3 वर्ष में ऐसा कोई परिवर्तन नहीं",
+  "timePlay": "चलाएँ",
+  "timePause": "रोकें",
+  "timeLive": "लाइव",
+  "timeGoToDate": "दिनांक पर जाएँ",
+  "timeGoToDateHint": "DD-MM-YYYY HH:MM",
+  "timeDateInvalid": "दिनांक DD-MM-YYYY HH:MM के रूप में लिखें",
+  "timeGo": "जाएँ",
+  "timeMoving": "चलता है",
+  "timeMovingBirth": "जन्म (शोधन)",
+  "timeRectify": "जन्म समय शोधन करें",
+  "rectifyBanner": "शोधन: {time} ({delta}), सहेजा नहीं",
+  "rectifySave": "समय सहेजें",
+  "rectifyDiscard": "छोड़ें",
+  "rectifyHints": "संकेत",
+  "rectifyHintsTitle": "जन्म समय शोधन संकेत",
+  "rectifyHintsNote": "जन्म समय के पास लग्न, नवांश लग्न, चन्द्र पद और अन्तर्दशा कब बदलते हैं। किसी पर जाकर कुण्डली देखें; समय तभी सहेजा जाता है जब आप \"समय सहेजें\" दबाएँ।",
+  "@rectifyHintsNote": {
+    "description": "REVIEW: tara names (MC 4.12) / rectification wording"
+  },
+  "rectifyWindow": "अवधि",
+  "rectifyWindowValue": "±{n} मिनट",
+  "rectifyNone": "±{n} मिनट में कोई परिवर्तन नहीं",
+  "rectifyStepTo": "वहाँ जाएँ",
+  "rectifyKind": "{kind, select, lagna_sign{लग्न} d9_lagna{नवांश लग्न} moon_pada{चन्द्र पद} antardasha{अन्तर्दशा} other{{kind}}}",
+  "rectifyFactor": "घटक",
+  "rectifyChange": "परिवर्तन",
+  "rectifyAt": "समय",
+  "timeHoras": "होरा",
+  "timeHoraLord": "स्वामी",
+  "timeMoonrise": "चन्द्रोदय",
+  "timeMoonset": "चन्द्रास्त",
+  "timeNoneThatDay": "इस दिन नहीं",
+  "timeTaraBala": "तारा बल",
+  "timeChandraBala": "चन्द्र बल",
+  "timeTaraName": "{name, select, janma{जन्म} sampat{सम्पत्} vipat{विपत्} kshema{क्षेम} pratyari{प्रत्यरि} sadhaka{साधक} vadha{वध} maitra{मैत्र} atimaitra{अतिमैत्र} other{{name}}}",
+  "@timeTaraName": {
+    "description": "REVIEW: tara names (MC 4.12) / rectification wording"
+  },
+  "timeBalaVerdict": "{v, select, good{शुभ} bad{अशुभ} mixed{मिश्र} other{{v}}}",
+  "timeTaraValue": "{name} (9 में {n}, आवृत्ति {round}): {verdict}",
+  "timeChandraValue": "जन्म चन्द्र से भाव {house}: {verdict}",
+  "timeBalaNote": "समय पर तारा और चन्द्र बल, जन्म चन्द्र से लाहिड़ी पर गिने (मुहूर्त चिन्तामणि 4.1, 4.11-12; वेध नहीं लगाया)।",
+  "kpStrong": "बलवान",
+  "kpStrongLegend": "गाढ़ा और ● = बलवान: इसके नक्षत्र में कोई ग्रह नहीं। – = इस स्तर पर कोई नहीं।",
+  "kpByHouse": "भाव अनुसार",
+  "kpByPlanet": "ग्रह अनुसार",
+  "kpKsk": "KSK (कृष्णमूर्ति)",
+  "uxAColNl": "नक्षत्रेश",
+  "@uxAColNl": {
+    "description": "REVIEW: nakshatra lord header, spelled out instead of न.स्वा."
+  },
+  "uxAColSl": "उप-स्वामी",
+  "@uxAColSl": {
+    "description": "REVIEW: sub lord header, spelled out instead of उ.स्वा."
+  },
+  "uxBAgoDays": "{n} दिन पहले",
+  "uxBAgoHours": "{n} घंटे पहले",
+  "uxBAgoMinutes": "{n} मिनट पहले",
+  "uxBChartForNow": "अभी की कुंडली",
+  "uxBWholeSignViews": "वर्ग, बल, अष्टकवर्ग, जैमिनी और योग भाव राशि से गिनते हैं: इनकी विधियाँ राशियों पर हैं",
+  "@uxBWholeSignViews": {
+    "description": "REVIEW: houses chip lock: these views count houses by whole sign"
+  },
+  "uxBGroupCharts": "कुंडलियाँ",
+  "uxBGroupTime": "समय",
+  "uxBGroupViews": "दृश्य",
+  "uxBJustNow": "अभी",
+  "uxBLastUsed": "अंतिम उपयोग",
+  "uxBMoreColumns": "लग्न, चन्द्र और दशा स्तम्भ",
+  "uxBStepMoves": "चरण से बदले",
+  "@uxBStepMoves": {
+    "description": "REVIEW: time bar dropdown label: what the step buttons move"
+  },
+  "uxBTransitTime": "गोचर समय",
+  "uxCWholeSignHouses": "भाव राशि से (ये विधियाँ राशियाँ गिनती हैं)",
+  "@uxCWholeSignHouses": {
+    "description": "REVIEW: caption: whole-sign houses in the strength views and yogas"
+  },
+  "shellChalitCaption": "ग्रह श्रीपति भाव में, संधियों के बीच (रमन, मैनुअल अध्याय 10)",
+  "@shellChalitCaption": {
+    "description": "REVIEW: caption under the Bhava Chalit chart"
+  },
+  "uxCMatchGood": "शुभ · 36 में से {score} (18 से अधिक)",
+  "uxCMatchBad": "अशुभ · 36 में से {score}, 18 से अधिक चाहिए",
+  "uxCFaultStands": "दोष बना है, निरस्त नहीं",
+  "uxCArudhas": "आरूढ़",
+  "uxCKarakas": "कारक",
+  "uxCYearSaura": "सौर",
+  "uxCDaysHours": "{d} दिन {h} घंटे",
+  "uxCFilters": "फ़िल्टर",
+  "uxCList": "सूची",
+  "uxDAllPeriods": "सभी अवधियाँ",
+  "uxEPageGroup": "{group, select, report{इस रिपोर्ट में} basics{मूल विवरण} charts{कुंडलियाँ} timing{दशा और गोचर} detailed{विस्तृत} other{{group}}}",
+  "uxEFitWidth": "पूरी चौड़ाई",
+  "uxEFitPage": "पूरा पृष्ठ",
+  "dataAutoCopies": "स्वचालित प्रतियाँ",
+  "dataAutoCopiesHelp": "जिस दिन ऐप खुलता है, उस दिन कुंडली डेटाबेस की एक प्रति बनती है; अंतिम 5 इसी उपकरण पर रखी जाती हैं।",
+  "@dataAutoCopiesHelp": {
+    "description": "REVIEW: data-safety draft wording; check it reads naturally to an astrologer"
+  },
+  "dataBackup": "कुंडली डेटाबेस का बैकअप लें",
+  "dataBackupFailed": "बैकअप नहीं लिखा जा सका",
+  "dataBackupHelp": "हर कुंडली, टैग और सेटिंग वाली एक फ़ाइल। इसे इस उपकरण के अलावा कहीं और रखें।",
+  "@dataBackupHelp": {
+    "description": "REVIEW: data-safety draft wording; check it reads naturally to an astrologer"
+  },
+  "dataBackupSaved": "बैकअप सहेजा गया",
+  "dataBackupTooNew": "यह बैकअप ऐप के नए संस्करण से बना है; इसे पुनर्स्थापित करने के लिए ऐप अपडेट करें।",
+  "dataChooseFile": "फ़ाइल चुनें…",
+  "dataCopied": "कॉपी किया गया",
+  "dataCopy": "कॉपी करें",
+  "dataCopyBefore": "पुनर्स्थापना से पहले, {date}",
+  "@dataCopyBefore": {
+    "description": "REVIEW: data-safety draft wording; check it reads naturally to an astrologer"
+  },
+  "dataCopyDaily": "दैनिक प्रति, {date}",
+  "dataCopyDetails": "विवरण कॉपी करें",
+  "dataErrorLog": "त्रुटि लॉग",
+  "dataErrorLogEmpty": "कोई त्रुटि दर्ज नहीं।",
+  "dataErrorLogHelp": "त्रुटियाँ केवल इसी उपकरण की एक फ़ाइल में लिखी जाती हैं; कुछ भी भेजा नहीं जाता। समस्या बताते समय इसे साझा करें।",
+  "@dataErrorLogHelp": {
+    "description": "REVIEW: data-safety draft wording; check it reads naturally to an astrologer"
+  },
+  "dataExportCsv": "CSV में निर्यात करें",
+  "dataMerge": "मिलाएँ",
+  "@dataMerge": {
+    "description": "REVIEW: data-safety draft wording; check it reads naturally to an astrologer"
+  },
+  "dataMerged": "मिलाया गया: {n} कुंडलियाँ जोड़ी या अपडेट की गईं",
+  "dataNotBackup": "यह फ़ाइल पढ़ने योग्य कुंडली डेटाबेस बैकअप नहीं है।",
+  "dataReplace": "बदलें",
+  "@dataReplace": {
+    "description": "REVIEW: data-safety draft wording; check it reads naturally to an astrologer"
+  },
+  "dataRestore": "बैकअप से पुनर्स्थापित करें…",
+  "dataRestoreFailed": "पुनर्स्थापित नहीं हो सका",
+  "dataRestoreHelp": "बदलें: कुंडली डेटाबेस बैकअप जैसा हो जाता है। मिलाएँ: जो कुंडलियाँ यहाँ नहीं हैं वे जुड़ती हैं; जहाँ दोनों में कुंडली है, नई प्रति रखी जाती है। दोनों में पहले वर्तमान डेटाबेस की एक प्रति सहेजी जाती है।",
+  "@dataRestoreHelp": {
+    "description": "REVIEW: data-safety draft wording; check it reads naturally to an astrologer"
+  },
+  "dataRestoreSummary": "{n} कुंडलियाँ, अंतिम बदलाव {date}",
+  "@dataRestoreSummary": {
+    "description": "REVIEW: data-safety draft wording; check it reads naturally to an astrologer"
+  },
+  "dataRestoreTitle": "यह बैकअप पुनर्स्थापित करें?",
+  "dataRestored": "पुनर्स्थापित: {n} कुंडलियाँ",
+  "dataSaveShare": "सहेजें या साझा करें",
+  "dataView": "देखें",
+  "dataYourData": "आपका डेटा",
+  "@aboutText": {
+    "description": "REVIEW: Hindi wording to be checked by a reviewer (proper nouns and licence names kept in Latin)"
+  },
+  "licences": "लाइसेंस",
+  "sourceCode": "स्रोत कोड",
+  "timeYearSiderealYear": "नाक्षत्र वर्ष (365.256364 दिन)",
+  "timeYearTropicalYear": "सायन 365.24219",
+  "shellYearSiderealYear": "नाक्षत्र वर्ष (365.256364 दिन)",
+  "shellProfileSidereal": "लाहिड़ी, नाक्षत्र वर्ष",
+  "shellYearSiderealYearShort": "नाक्षत्र (J2000)",
+  "brandAddress": "पता या शहर",
+  "@brandAddress": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandChooseSignature": "हस्ताक्षर चुनें…",
+  "@brandChooseSignature": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandEmail": "ई-मेल",
+  "@brandEmail": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandHindiHelp": "हिन्दी रिपोर्ट और हिन्दी स्क्रीन पर ये छपते हैं; ख़ाली हों तो अंग्रेज़ी वाले।",
+  "@brandHindiHelp": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandLaterInSettings": "यह आपकी रिपोर्ट पर छपता है और ऐप में दिखता है। इसे बाद में सेटिंग्स में बदल सकते हैं।",
+  "@brandLaterInSettings": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandMadeFor": "{name} के लिए बनाया गया",
+  "@brandMadeFor": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandMonogram": "मोनोग्राम",
+  "@brandMonogram": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandMonogramDisc": "C · चक्र",
+  "@brandMonogramDisc": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandMonogramHelp": "आपके नाम के आद्याक्षरों से बना; जब कोई लोगो न चुना हो तब।",
+  "@brandMonogramHelp": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandMonogramRing": "A · वलय",
+  "@brandMonogramRing": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandMonogramSeal": "B · मुहर",
+  "@brandMonogramSeal": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandName": "नाम",
+  "@brandName": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandNameHi": "हिन्दी में नाम",
+  "@brandNameHi": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandNameNeeded": "लेटरहेड छापने के लिए नाम लिखें।",
+  "@brandNameNeeded": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandNoSignature": "नहीं: रिपोर्ट में हस्ताक्षर के लिए रेखा रहती है",
+  "@brandNoSignature": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandPhone": "फ़ोन / व्हाट्सऐप",
+  "@brandPhone": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandPreparedBy": "रिपोर्ट के अंत में “तैयारकर्ता”, तिथि और हस्ताक्षर",
+  "@brandPreparedBy": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandPreview": "लेटरहेड का पूर्वावलोकन",
+  "@brandPreview": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandRemoveSignature": "हस्ताक्षर हटाएँ",
+  "@brandRemoveSignature": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandSignature": "हस्ताक्षर",
+  "@brandSignature": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandSignatureSet": "हस्ताक्षर लगा है",
+  "@brandSignatureSet": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandTitle": "उपाधि या योग्यता",
+  "@brandTitle": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandTitleHi": "हिन्दी में उपाधि",
+  "@brandTitleHi": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandTitleHint": "जैसे ज्योतिषाचार्य",
+  "@brandTitleHint": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandLogoHelp": "चिह्न छोटी जगहों पर (साइड बार, ऊपर की पट्टी, रिपोर्ट के बाद के पृष्ठ); नाम सहित लोगो रिपोर्ट के पहले पृष्ठ के ऊपर, छपे नाम की जगह।",
+  "@brandLogoHelp": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandWordmark": "नाम सहित लोगो (चौड़ा)",
+  "@brandWordmark": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandNoWordmark": "नहीं: चिह्न और नाम साथ-साथ छपते हैं",
+  "@brandNoWordmark": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandWordmarkSet": "नाम सहित लोगो लगा है ({kb} KB)",
+  "@brandWordmarkSet": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandChooseWordmark": "नाम सहित लोगो चुनें…",
+  "@brandChooseWordmark": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandRemoveWordmark": "नाम सहित लोगो हटाएँ",
+  "@brandRemoveWordmark": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandWebsite": "वेबसाइट",
+  "@brandWebsite": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandWelcome": "स्वागत है, {name}",
+  "@brandWelcome": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandWindowTitle": "फलित — {name}",
+  "@brandWindowTitle": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "brandYourPractice": "आपकी प्रैक्टिस",
+  "@brandYourPractice": {
+    "description": "REVIEW: draft translation (practice branding)"
+  },
+  "kpTabCuspSubLords": "भाव संधि उप स्वामी",
+  "@kpTabCuspSubLords": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpTabEphemeris": "केपी परिवर्तन सारणी",
+  "@kpTabEphemeris": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpCuspSubLordsTitle": "भाव संधि के उप स्वामी और उनके कारक भाव",
+  "@kpCuspSubLordsTitle": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpSubLordSignifies": "उप स्वामी के कारक भाव",
+  "@kpSubLordSignifies": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpCuspTapHint": "किसी भाव संधि को चुनें: उसकी शृंखला और स्रोत दिखेंगे।",
+  "@kpCuspTapHint": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpOccupiesOwns": "भाव {house} में; स्वामी: {owns}",
+  "@kpOccupiesOwns": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpCuspChain": "भाव संधि {n}: उप स्वामी की शृंखला",
+  "@kpCuspChain": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpSubInStarOf": "{planet} इसके नक्षत्र में",
+  "@kpSubInStarOf": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpThroughStarLord": "नक्षत्र स्वामी {planet} द्वारा",
+  "@kpThroughStarLord": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpItself": "स्वयं {planet}",
+  "@kpItself": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpByLevel": "भाव कारक सारणी में",
+  "@kpByLevel": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpCuspSubSources": "केएसके, रीडर III: भाव संधि का उप स्वामी तय करता है कि उस भाव का फल मिलेगा या नहीं (पृ. 136, 144-145); ग्रह उन भावों का कारक है जिनमें उसका नक्षत्र स्वामी और वह स्वयं स्थित हैं या जिनके वे स्वामी हैं (पृ. 144-146); कारक स्तर (पृ. 182)।",
+  "@kpCuspSubSources": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpPreviousDay": "पहले",
+  "@kpPreviousDay": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpNextDay": "बाद में",
+  "@kpNextDay": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpDays": "दिन",
+  "@kpDays": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpOtherPlanets": "अन्य ग्रह",
+  "@kpOtherPlanets": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpWithSubSub": "उप-उप (लग्न, चंद्र)",
+  "@kpWithSubSub": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpStar": "नक्षत्र",
+  "@kpStar": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpSub": "उप",
+  "@kpSub": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpSubSub": "उप-उप",
+  "@kpSubSub": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpTime": "समय",
+  "@kpTime": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpEnters": "प्रवेश",
+  "@kpEnters": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpEphemerisTitle": "राशि, नक्षत्र और उप परिवर्तन ({n})",
+  "@kpEphemerisTitle": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpEphemerisNote": "समय {zone} में, जब ग्रह नए भाग में प्रवेश करता है; स्वामी उसी नए भाग के हैं। लग्न कुंडली के स्थान के लिए। (व) = वक्री गति से प्रवेश।",
+  "@kpEphemerisNote": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpNodeFromProfile": "राहु-केतु कुंडली की प्रोफ़ाइल के अनुसार",
+  "@kpNodeFromProfile": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpHoraryQuestion": "प्रश्न",
+  "@kpHoraryQuestion": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpHoraryMomentAt": "क्षण और स्थान: {moment}, {place}",
+  "@kpHoraryMomentAt": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpHorarySave": "प्रश्न सहेजें",
+  "@kpHorarySave": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpHorarySavedOn": "{moment} का सहेजा प्रश्न",
+  "@kpHorarySavedOn": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpHoraryNew": "नया प्रश्न",
+  "@kpHoraryNew": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpHoraryLog": "इस कुंडली के प्रश्न",
+  "@kpHoraryLog": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpHoraryLogEmpty": "इस कुंडली के लिए अभी कोई प्रश्न नहीं सहेजा गया।",
+  "@kpHoraryLogEmpty": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpHoraryNo": "सं.",
+  "@kpHoraryNo": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "kpHoraryOpen": "खोलने के लिए चुनें",
+  "@kpHoraryOpen": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "@shellKpFixed": {
+    "description": "REVIEW: draft translation (KP round)"
+  },
+  "rulesPhal": "फलादेश",
+  "@rulesPhal": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalAntar": "{maha} महादशा में {planet} अन्तर्दशा · {from} – {to}",
+  "@rulesPhalAntar": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalDasha": "वर्तमान दशा फल",
+  "@rulesPhalDasha": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalDraft": "फलादेश का हिन्दी अनुवाद प्रारूप है; ज्योतिषी द्वारा समीक्षा शेष है।",
+  "@rulesPhalDraft": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalHouse": "{n, select, 1{प्रथम भाव} 2{द्वितीय भाव} 3{तृतीय भाव} 4{चतुर्थ भाव} 5{पंचम भाव} 6{षष्ठ भाव} 7{सप्तम भाव} 8{अष्टम भाव} 9{नवम भाव} 10{दशम भाव} 11{एकादश भाव} 12{द्वादश भाव} other{{n}}}",
+  "@rulesPhalHouse": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalHouseLord": "{house} ({sign}): भावेश {planet} {lordHouse} में",
+  "@rulesPhalHouseLord": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalHouses": "भाव और भावेश",
+  "@rulesPhalHouses": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalIntro": "इस कुंडली की PDF रिपोर्ट वाले फल: भाव राशि अनुसार, दशा समय-सूचक के अनुसार। हर फल के साथ उसका स्रोत है।",
+  "@rulesPhalIntro": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalLagna": "{sign} लग्न",
+  "@rulesPhalLagna": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalMaha": "{planet} महादशा · {from} – {to}",
+  "@rulesPhalMaha": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalNext": "आगामी अन्तर्दशाएँ",
+  "@rulesPhalNext": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalNone": "हमारे ग्रंथों का कोई फल यहाँ लागू नहीं होता।",
+  "@rulesPhalNone": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalPlanetIn": "{planet}: {house} में, {sign} राशि में",
+  "@rulesPhalPlanetIn": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalPlanets": "ग्रह फल",
+  "@rulesPhalPlanets": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "reportPhalDetail": "फलादेश का विस्तार",
+  "@reportPhalDetail": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "reportPhalSummary": "सार",
+  "@reportPhalSummary": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "reportPhalFull": "पूर्ण",
+  "@reportPhalFull": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalWhy": "इस कुंडली में:",
+  "@rulesPhalWhy": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalSupports": "अनुकूल पक्ष",
+  "@rulesPhalSupports": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalWatch": "सावधानी के पक्ष",
+  "@rulesPhalWatch": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalTiming": "समय",
+  "@rulesPhalTiming": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalBoth": "यहाँ ग्रंथ दोनों पक्ष बताते हैं। कौन-सा पक्ष प्रबल होगा, यह पूरी कुंडली और ज्योतिषी के विवेक पर निर्भर है।",
+  "@rulesPhalBoth": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalNakshatraSec": "जन्म नक्षत्र",
+  "@rulesPhalNakshatraSec": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalNakshatra": "चंद्र {nakshatra} नक्षत्र में, चरण {pada}",
+  "@rulesPhalNakshatra": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalGocharSec": "{date} को वर्तमान गोचर",
+  "@rulesPhalGocharSec": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  },
+  "rulesPhalGochar": "{planet} · {date} तक",
+  "@rulesPhalGochar": {
+    "description": "REVIEW: draft translation (phal readings view)"
+  }
+}

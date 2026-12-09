@@ -1,0 +1,915 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: rajju
+  name: Rajju Yoga
+  name_hi: रज्जु योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  yields_to: [srik, sarpa, gada, sakata, vihaga, sringataka, hala, vajra, yava, kamala, vapi, yupa, ishu, shakti, danda, nau,
+    kuta, chhatra, chapa, ardha_chandra, samudra, chakra, gola]
+  condition:
+    sign_count: {planets: seven, signs: movable, min: 7}
+  source:
+  - {book: Brihat Jataka, ref: '12.2, 12.12'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 110 (no. 22)}
+  text: Formed when Sun through Saturn all occupy movable (chara) signs, whether spread over several or gathered in one.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह चर राशियों में हों, चाहे कई राशियों में फैले हों या एक में एकत्र।
+  hi_status: draft
+- id: musala
+  name: Musala Yoga
+  name_hi: मुसल योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  yields_to: [srik, sarpa, gada, sakata, vihaga, sringataka, hala, vajra, yava, kamala, vapi, yupa, ishu, shakti, danda, nau,
+    kuta, chhatra, chapa, ardha_chandra, samudra, chakra, gola]
+  condition:
+    sign_count: {planets: seven, signs: fixed, min: 7}
+  source:
+  - {book: Brihat Jataka, ref: '12.2, 12.12'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.7'}
+  text: Formed when Sun through Saturn all occupy fixed (sthira) signs, whether spread over several or gathered in one.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह स्थिर राशियों में हों, चाहे कई राशियों में फैले हों या एक में एकत्र।
+  hi_status: draft
+- id: nala
+  name: Nala Yoga
+  name_hi: नल योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  yields_to: [srik, sarpa, gada, sakata, vihaga, sringataka, hala, vajra, yava, kamala, vapi, yupa, ishu, shakti, danda, nau,
+    kuta, chhatra, chapa, ardha_chandra, samudra, chakra, gola]
+  condition:
+    sign_count: {planets: seven, signs: dual, min: 7}
+  source:
+  - {book: Brihat Jataka, ref: '12.2, 12.12'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.7'}
+  text: Formed when Sun through Saturn all occupy dual (dvisvabhava) signs, whether spread over several or gathered in one.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह द्विस्वभाव राशियों में हों, चाहे कई राशियों में फैले हों या एक में एकत्र।
+  hi_status: draft
+- id: srik
+  name: Srik (Mala) Yoga
+  name_hi: स्रक् (माला) योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: [mercury, jupiter, venus]
+        from: lagna
+        in: kendra
+        min: 3
+    - distinct_signs:
+        planets: [mercury, jupiter, venus]
+        min: 3
+    - count:
+        planets: [sun, mars, saturn]
+        from: lagna
+        in: kendra
+        max: 0
+  source:
+  - {book: Brihat Jataka, ref: '12.2'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.8 (no exclusion clause)}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 48}
+  text: Formed when Mercury, Jupiter and Venus occupy three separate kendras from the lagna while Sun, Mars and Saturn stay
+    out of every kendra.
+  text_hi: तब बनता है जब बुध, गुरु और शुक्र लग्न से तीन अलग-अलग केंद्रों में हों, जबकि सूर्य, मंगल और शनि किसी भी केंद्र में
+    न हों।
+  hi_status: draft
+- id: sarpa
+  name: Sarpa Yoga
+  name_hi: सर्प योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: [sun, mars, saturn]
+        from: lagna
+        in: kendra
+        min: 3
+    - distinct_signs:
+        planets: [sun, mars, saturn]
+        min: 3
+    - count:
+        planets: [mercury, jupiter, venus]
+        from: lagna
+        in: kendra
+        max: 0
+  source:
+  - {book: Brihat Jataka, ref: '12.2'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.8 (no exclusion clause)}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 44}
+  text: Formed when Sun, Mars and Saturn occupy three separate kendras from the lagna while Mercury, Jupiter and Venus stay
+    out of every kendra.
+  text_hi: तब बनता है जब सूर्य, मंगल और शनि लग्न से तीन अलग-अलग केंद्रों में हों, जबकि बुध, गुरु और शुक्र किसी भी केंद्र में
+    न हों।
+  hi_status: draft
+- id: gada
+  name: Gada Yoga
+  name_hi: गदा योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [1, 4]
+          min: 7
+      - distinct_signs: {planets: seven, min: 2, max: 2}
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [4, 7]
+          min: 7
+      - distinct_signs: {planets: seven, min: 2, max: 2}
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [7, 10]
+          min: 7
+      - distinct_signs: {planets: seven, min: 2, max: 2}
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [10, 1]
+          min: 7
+      - distinct_signs: {planets: seven, min: 2, max: 2}
+  source:
+  - {book: Brihat Jataka, ref: '12.4'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.9-11}
+  text: Arises when Sun through Saturn are confined to a pair of neighbouring angles (lagna with 4th, 4th with 7th, 7th with
+    10th, or 10th with lagna), with planets in both.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह दो पड़ोसी केंद्रों (लग्न और चौथा, चौथा और सातवाँ, सातवाँ और दसवाँ, या दसवाँ
+    और लग्न) तक सीमित हों, और दोनों में ग्रह हों।
+  hi_status: draft
+- id: sakata
+  name: Sakata Yoga
+  name_hi: शकट योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [1, 7]
+        min: 7
+    - distinct_signs: {planets: seven, min: 2, max: 2}
+  source:
+  - {book: Brihat Jataka, ref: '12.4'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.9-11}
+  text: Arises when Sun through Saturn are confined to the lagna and the 7th, with planets in each of the two.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह लग्न और सातवें भाव तक सीमित हों, और दोनों में ग्रह हों।
+  hi_status: draft
+- id: vihaga
+  name: Vihaga (Andaja) Yoga
+  name_hi: विहग (अंडज) योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [4, 10]
+        min: 7
+    - distinct_signs: {planets: seven, min: 2, max: 2}
+  source:
+  - {book: Brihat Jataka, ref: '12.4'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.9-11}
+  text: Arises when Sun through Saturn are confined to the 4th and the 10th, with planets in each of the two.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह चौथे और दसवें भाव तक सीमित हों, और दोनों में ग्रह हों।
+  hi_status: draft
+- id: sringataka
+  name: Sringataka Yoga
+  name_hi: शृंगाटक योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [1, 5, 9]
+        min: 7
+    - distinct_signs: {planets: seven, min: 3, max: 3}
+  source:
+  - {book: Brihat Jataka, ref: '12.4'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.9-11}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 54}
+  text: Arises when Sun through Saturn are confined to the three trikonas (1, 5, 9), with planets in each.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह तीनों त्रिकोणों (1, 5, 9) तक सीमित हों, और प्रत्येक में ग्रह हो।
+  hi_status: draft
+- id: hala
+  name: Hala Yoga
+  name_hi: हल योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [2, 6, 10]
+          min: 7
+      - distinct_signs: {planets: seven, min: 3, max: 3}
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [3, 7, 11]
+          min: 7
+      - distinct_signs: {planets: seven, min: 3, max: 3}
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [4, 8, 12]
+          min: 7
+      - distinct_signs: {planets: seven, min: 3, max: 3}
+  source:
+  - {book: Brihat Jataka, ref: '12.4'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.9-11}
+  text: Arises when Sun through Saturn are confined to a non-lagna triad (houses 2, 6, 10; or 3, 7, 11; or 4, 8, 12), with
+    planets in each of its three houses.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह लग्न-रहित किसी त्रिक (भाव 2, 6, 10; या 3, 7, 11; या 4, 8, 12) तक सीमित हों,
+    और उसके तीनों भावों में ग्रह हों।
+  hi_status: draft
+- id: vajra
+  name: Vajra Yoga
+  name_hi: वज्र योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: [mercury, jupiter, venus]
+        from: lagna
+        in: [1, 7]
+        min: 3
+    - count:
+        planets: [mercury, jupiter, venus]
+        from: lagna
+        in: [1]
+        min: 1
+    - count:
+        planets: [mercury, jupiter, venus]
+        from: lagna
+        in: [7]
+        min: 1
+    - count:
+        planets: [sun, mars, saturn]
+        from: lagna
+        in: [4, 10]
+        min: 3
+    - count:
+        planets: [sun, mars, saturn]
+        from: lagna
+        in: [4]
+        min: 1
+    - count:
+        planets: [sun, mars, saturn]
+        from: lagna
+        in: [10]
+        min: 1
+  source:
+  - {book: Brihat Jataka, ref: '12.5, 12.6'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.9-11 ('or' reading)}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 52}
+  text: Requires the three natural benefics to fill only the lagna and 7th, and Sun, Mars and Saturn to fill only the 4th
+    and 10th, each house tenanted. Not possible with whole-sign placements.
+  text_hi: आवश्यक है कि तीनों नैसर्गिक शुभ ग्रह केवल लग्न और सातवें भाव में हों, और सूर्य, मंगल और शनि केवल चौथे और दसवें
+    भाव में हों, तथा प्रत्येक भाव में ग्रह हो। संपूर्ण राशि आधारित स्थितियों में यह संभव नहीं है।
+  hi_status: draft
+- id: yava
+  name: Yava Yoga
+  name_hi: यव योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: [sun, mars, saturn]
+        from: lagna
+        in: [1, 7]
+        min: 3
+    - count:
+        planets: [sun, mars, saturn]
+        from: lagna
+        in: [1]
+        min: 1
+    - count:
+        planets: [sun, mars, saturn]
+        from: lagna
+        in: [7]
+        min: 1
+    - count:
+        planets: [mercury, jupiter, venus]
+        from: lagna
+        in: [4, 10]
+        min: 3
+    - count:
+        planets: [mercury, jupiter, venus]
+        from: lagna
+        in: [4]
+        min: 1
+    - count:
+        planets: [mercury, jupiter, venus]
+        from: lagna
+        in: [10]
+        min: 1
+  source:
+  - {book: Brihat Jataka, ref: '12.5, 12.6'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.9-11 ('or' reading)}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 52}
+  text: Requires Sun, Mars and Saturn to fill only the lagna and 7th, and the three natural benefics to fill only the 4th
+    and 10th, each house tenanted. Not possible with whole-sign placements.
+  text_hi: आवश्यक है कि सूर्य, मंगल और शनि केवल लग्न और सातवें भाव में हों, और तीनों नैसर्गिक शुभ ग्रह केवल चौथे और दसवें
+    भाव में हों, तथा प्रत्येक भाव में ग्रह हो। संपूर्ण राशि आधारित स्थितियों में यह संभव नहीं है।
+  hi_status: draft
+- id: kamala
+  name: Kamala (Padma, Abja) Yoga
+  name_hi: कमल (पद्म, अब्ज) योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [1, 4, 7, 10]
+        min: 7
+    - distinct_signs: {planets: seven, min: 4, max: 4}
+  source:
+  - {book: Brihat Jataka, ref: '12.5'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.12'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 52}
+  text: Arises when Sun through Saturn are confined to the angles 1, 4, 7 and 10, with every angle tenanted.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह केंद्रों 1, 4, 7 और 10 तक सीमित हों, और प्रत्येक केंद्र में ग्रह हो।
+  hi_status: draft
+- id: vapi
+  name: Vapi Yoga
+  name_hi: वापी योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [2, 5, 8, 11]
+          min: 7
+      - distinct_signs: {planets: seven, min: 4, max: 4}
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [3, 6, 9, 12]
+          min: 7
+      - distinct_signs: {planets: seven, min: 4, max: 4}
+  source:
+  - {book: Brihat Jataka, ref: '12.5'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.12'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 53}
+  text: Arises when Sun through Saturn are confined either to the succedent houses (2, 5, 8, 11) or to the cadent houses (3,
+    6, 9, 12), with all four tenanted.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह या तो पणफर भावों (2, 5, 8, 11) तक या आपोक्लिम भावों (3, 6, 9, 12) तक सीमित
+    हों, और चारों में ग्रह हों।
+  hi_status: draft
+- id: yupa
+  name: Yupa Yoga
+  name_hi: यूप योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [1, 2, 3, 4]
+        min: 7
+    - distinct_signs: {planets: seven, min: 4, max: 4}
+  source:
+  - {book: Brihat Jataka, ref: '12.7'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.13'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 55}
+  text: Arises when Sun through Saturn are confined to houses 1 to 4, with each of those four tenanted.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह भाव 1 से 4 तक सीमित हों, और उन चारों में से प्रत्येक में ग्रह हो।
+  hi_status: draft
+- id: ishu
+  name: Ishu (Bana, Shara) Yoga
+  name_hi: इषु (बाण, शर) योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [4, 5, 6, 7]
+        min: 7
+    - distinct_signs: {planets: seven, min: 4, max: 4}
+  source:
+  - {book: Brihat Jataka, ref: '12.7'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.13'}
+  text: Arises when Sun through Saturn are confined to houses 4 to 7, with each of those four tenanted.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह भाव 4 से 7 तक सीमित हों, और उन चारों में से प्रत्येक में ग्रह हो।
+  hi_status: draft
+- id: shakti
+  name: Shakti Yoga
+  name_hi: शक्ति योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [7, 8, 9, 10]
+        min: 7
+    - distinct_signs: {planets: seven, min: 4, max: 4}
+  source:
+  - {book: Brihat Jataka, ref: '12.7'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.13'}
+  text: Arises when Sun through Saturn are confined to houses 7 to 10, with each of those four tenanted.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह भाव 7 से 10 तक सीमित हों, और उन चारों में से प्रत्येक में ग्रह हो।
+  hi_status: draft
+- id: danda
+  name: Danda Yoga
+  name_hi: दंड योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [10, 11, 12, 1]
+        min: 7
+    - distinct_signs: {planets: seven, min: 4, max: 4}
+  source:
+  - {book: Brihat Jataka, ref: '12.7'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.13'}
+  text: Arises when Sun through Saturn are confined to houses 10, 11, 12 and 1, with each of those four tenanted.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह भाव 10, 11, 12 और 1 तक सीमित हों, और उन चारों में से प्रत्येक में ग्रह हो।
+  hi_status: draft
+- id: nau
+  name: Nau Yoga
+  name_hi: नौका योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [1, 2, 3, 4, 5, 6, 7]
+        min: 7
+    - distinct_signs: {planets: seven, min: 7, max: 7}
+  source:
+  - {book: Brihat Jataka, ref: '12.8'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.14'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 59}
+  text: Arises when Sun through Saturn each take a separate house in the unbroken run from the lagna to the 7th.
+  text_hi: तब बनता है जब सूर्य से शनि तक प्रत्येक ग्रह लग्न से सातवें भाव तक की अटूट श्रृंखला में अलग-अलग भाव ले।
+  hi_status: draft
+- id: kuta
+  name: Kuta Yoga
+  name_hi: कूट योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [4, 5, 6, 7, 8, 9, 10]
+        min: 7
+    - distinct_signs: {planets: seven, min: 7, max: 7}
+  source:
+  - {book: Brihat Jataka, ref: '12.8'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.14'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 59}
+  text: Arises when Sun through Saturn each take a separate house in the unbroken run from the 4th to the 10th.
+  text_hi: तब बनता है जब सूर्य से शनि तक प्रत्येक ग्रह चौथे से दसवें भाव तक की अटूट श्रृंखला में अलग-अलग भाव ले।
+  hi_status: draft
+- id: chhatra
+  name: Chhatra Yoga
+  name_hi: छत्र योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [7, 8, 9, 10, 11, 12, 1]
+        min: 7
+    - distinct_signs: {planets: seven, min: 7, max: 7}
+  source:
+  - {book: Brihat Jataka, ref: '12.8'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.14'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 59}
+  text: Arises when Sun through Saturn each take a separate house in the unbroken run from the 7th to the lagna.
+  text_hi: तब बनता है जब सूर्य से शनि तक प्रत्येक ग्रह सातवें भाव से लग्न तक की अटूट श्रृंखला में अलग-अलग भाव ले।
+  hi_status: draft
+- id: chapa
+  name: Chapa (Karmuka) Yoga
+  name_hi: चाप (कार्मुक) योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [10, 11, 12, 1, 2, 3, 4]
+        min: 7
+    - distinct_signs: {planets: seven, min: 7, max: 7}
+  source:
+  - {book: Brihat Jataka, ref: '12.8'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.14'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 60}
+  text: Arises when Sun through Saturn each take a separate house in the unbroken run from the 10th to the 4th.
+  text_hi: तब बनता है जब सूर्य से शनि तक प्रत्येक ग्रह दसवें से चौथे भाव तक की अटूट श्रृंखला में अलग-अलग भाव ले।
+  hi_status: draft
+- id: ardha_chandra
+  name: Ardha Chandra Yoga
+  name_hi: अर्धचन्द्र योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [2, 3, 4, 5, 6, 7, 8]
+          min: 7
+      - distinct_signs: {planets: seven, min: 7, max: 7}
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [3, 4, 5, 6, 7, 8, 9]
+          min: 7
+      - distinct_signs: {planets: seven, min: 7, max: 7}
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [5, 6, 7, 8, 9, 10, 11]
+          min: 7
+      - distinct_signs: {planets: seven, min: 7, max: 7}
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [6, 7, 8, 9, 10, 11, 12]
+          min: 7
+      - distinct_signs: {planets: seven, min: 7, max: 7}
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [8, 9, 10, 11, 12, 1, 2]
+          min: 7
+      - distinct_signs: {planets: seven, min: 7, max: 7}
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [9, 10, 11, 12, 1, 2, 3]
+          min: 7
+      - distinct_signs: {planets: seven, min: 7, max: 7}
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [11, 12, 1, 2, 3, 4, 5]
+          min: 7
+      - distinct_signs: {planets: seven, min: 7, max: 7}
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [12, 1, 2, 3, 4, 5, 6]
+          min: 7
+      - distinct_signs: {planets: seven, min: 7, max: 7}
+  source:
+  - {book: Brihat Jataka, ref: '12.8'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 60}
+  text: Arises when Sun through Saturn each take a separate house in an unbroken run of seven that begins in a succedent or
+    cadent house.
+  text_hi: तब बनता है जब सूर्य से शनि तक प्रत्येक ग्रह किसी पणफर या आपोक्लिम भाव से आरंभ होने वाली सात भावों की अटूट श्रृंखला
+    में अलग-अलग भाव ले।
+  hi_status: draft
+- id: samudra
+  name: Samudra Yoga
+  name_hi: समुद्र योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [2, 4, 6, 8, 10, 12]
+        min: 7
+    - distinct_signs: {planets: seven, min: 6, max: 6}
+  source:
+  - {book: Brihat Jataka, ref: '12.9'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.15'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 61}
+  text: Arises when Sun through Saturn are confined to houses 2, 4, 6, 8, 10 and 12, with all six tenanted.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह भाव 2, 4, 6, 8, 10 और 12 तक सीमित हों, और छहों में ग्रह हों।
+  hi_status: draft
+- id: chakra
+  name: Chakra Yoga
+  name_hi: चक्र योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [1, 3, 5, 7, 9, 11]
+        min: 7
+    - distinct_signs: {planets: seven, min: 6, max: 6}
+  source:
+  - {book: Brihat Jataka, ref: '12.9'}
+  - {book: Brihat Parashara Hora Shastra, ref: '35.15'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 61}
+  text: Arises when Sun through Saturn are confined to houses 1, 3, 5, 7, 9 and 11, with all six tenanted.
+  text_hi: तब बनता है जब सूर्य से शनि तक सभी ग्रह भाव 1, 3, 5, 7, 9 और 11 तक सीमित हों, और छहों में ग्रह हों।
+  hi_status: draft
+- id: vallaki
+  name: Vallaki (Veena) Yoga
+  name_hi: वल्लकी (वीणा) योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  yields_to: [srik, sarpa, gada, sakata, vihaga, sringataka, hala, vajra, yava, kamala, vapi, yupa, ishu, shakti, danda, nau,
+    kuta, chhatra, chapa, ardha_chandra, samudra, chakra]
+  condition:
+    distinct_signs: {planets: seven, min: 7, max: 7}
+  source:
+  - {book: Brihat Jataka, ref: '12.10'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.16-17}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 65}
+  - {book: Phaladeepika, ref: 6.39 (counted only when the yogas named before are absent; effects 6.40-41)}
+  text: 'Sankhya-type pattern: Sun through Saturn spread across seven separate signs, applied only when no other Nabhasa pattern
+    is present.'
+  text_hi: 'संख्या-प्रकार का स्वरूप: सूर्य से शनि तक के ग्रह सात अलग-अलग राशियों में फैले हों; केवल तब लागू जब कोई अन्य नाभस
+    योग उपस्थित न हो।'
+  hi_status: draft
+- id: damini
+  name: Damini (Dama) Yoga
+  name_hi: दामिनी (दाम) योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  yields_to: [srik, sarpa, gada, sakata, vihaga, sringataka, hala, vajra, yava, kamala, vapi, yupa, ishu, shakti, danda, nau,
+    kuta, chhatra, chapa, ardha_chandra, samudra, chakra]
+  condition:
+    distinct_signs: {planets: seven, min: 6, max: 6}
+  source:
+  - {book: Brihat Jataka, ref: '12.10'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.16-17}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 65}
+  - {book: Phaladeepika, ref: 6.39 (counted only when the yogas named before are absent; effects 6.40-41)}
+  text: 'Sankhya-type pattern: Sun through Saturn spread across six separate signs, applied only when no other Nabhasa pattern
+    is present.'
+  text_hi: 'संख्या-प्रकार का स्वरूप: सूर्य से शनि तक के ग्रह छह अलग-अलग राशियों में फैले हों; केवल तब लागू जब कोई अन्य नाभस
+    योग उपस्थित न हो।'
+  hi_status: draft
+- id: pasha
+  name: Pasha Yoga
+  name_hi: पाश योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  yields_to: [srik, sarpa, gada, sakata, vihaga, sringataka, hala, vajra, yava, kamala, vapi, yupa, ishu, shakti, danda, nau,
+    kuta, chhatra, chapa, ardha_chandra, samudra, chakra]
+  condition:
+    distinct_signs: {planets: seven, min: 5, max: 5}
+  source:
+  - {book: Brihat Jataka, ref: '12.10'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.16-17}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 65}
+  - {book: Phaladeepika, ref: 6.39 (counted only when the yogas named before are absent; effects 6.40-41)}
+  text: 'Sankhya-type pattern: Sun through Saturn spread across five separate signs, applied only when no other Nabhasa pattern
+    is present.'
+  text_hi: 'संख्या-प्रकार का स्वरूप: सूर्य से शनि तक के ग्रह पाँच अलग-अलग राशियों में फैले हों; केवल तब लागू जब कोई अन्य नाभस
+    योग उपस्थित न हो।'
+  hi_status: draft
+- id: kedara
+  name: Kedara Yoga
+  name_hi: केदार योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  yields_to: [srik, sarpa, gada, sakata, vihaga, sringataka, hala, vajra, yava, kamala, vapi, yupa, ishu, shakti, danda, nau,
+    kuta, chhatra, chapa, ardha_chandra, samudra, chakra, rajju, musala, nala]
+  condition:
+    distinct_signs: {planets: seven, min: 4, max: 4}
+  source:
+  - {book: Brihat Jataka, ref: '12.10'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.16-17}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 64}
+  - {book: Phaladeepika, ref: 6.39 (counted only when the yogas named before are absent; effects 6.40-41)}
+  text: 'Sankhya-type pattern: Sun through Saturn spread across four separate signs, applied only when no other Nabhasa pattern
+    is present.'
+  text_hi: 'संख्या-प्रकार का स्वरूप: सूर्य से शनि तक के ग्रह चार अलग-अलग राशियों में फैले हों; केवल तब लागू जब कोई अन्य नाभस
+    योग उपस्थित न हो।'
+  hi_status: draft
+- id: shula
+  name: Shula Yoga
+  name_hi: शूल योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  yields_to: [srik, sarpa, gada, sakata, vihaga, sringataka, hala, vajra, yava, kamala, vapi, yupa, ishu, shakti, danda, nau,
+    kuta, chhatra, chapa, ardha_chandra, samudra, chakra, rajju, musala, nala]
+  condition:
+    distinct_signs: {planets: seven, min: 3, max: 3}
+  source:
+  - {book: Brihat Jataka, ref: '12.10'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.16-17}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 64}
+  - {book: Phaladeepika, ref: 6.39 (counted only when the yogas named before are absent; effects 6.40-41)}
+  text: 'Sankhya-type pattern: Sun through Saturn spread across three separate signs, applied only when no other Nabhasa pattern
+    is present.'
+  text_hi: 'संख्या-प्रकार का स्वरूप: सूर्य से शनि तक के ग्रह तीन अलग-अलग राशियों में फैले हों; केवल तब लागू जब कोई अन्य नाभस
+    योग उपस्थित न हो।'
+  hi_status: draft
+- id: yuga
+  name: Yuga Yoga
+  name_hi: युग योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  yields_to: [srik, sarpa, gada, sakata, vihaga, sringataka, hala, vajra, yava, kamala, vapi, yupa, ishu, shakti, danda, nau,
+    kuta, chhatra, chapa, ardha_chandra, samudra, chakra, rajju, musala, nala]
+  condition:
+    distinct_signs: {planets: seven, min: 2, max: 2}
+  source:
+  - {book: Brihat Jataka, ref: '12.10'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.16-17}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 63}
+  - {book: Phaladeepika, ref: 6.39 (counted only when the yogas named before are absent; effects 6.40-41)}
+  text: 'Sankhya-type pattern: Sun through Saturn spread across two separate signs, applied only when no other Nabhasa pattern
+    is present.'
+  text_hi: 'संख्या-प्रकार का स्वरूप: सूर्य से शनि तक के ग्रह दो अलग-अलग राशियों में फैले हों; केवल तब लागू जब कोई अन्य नाभस
+    योग उपस्थित न हो।'
+  hi_status: draft
+- id: gola
+  name: Gola Yoga
+  name_hi: गोल योग
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  yields_to: [srik, sarpa, gada, sakata, vihaga, sringataka, hala, vajra, yava, kamala, vapi, yupa, ishu, shakti, danda, nau,
+    kuta, chhatra, chapa, ardha_chandra, samudra, chakra]
+  condition:
+    distinct_signs: {planets: seven, min: 1, max: 1}
+  source:
+  - {book: Brihat Jataka, ref: '12.10'}
+  - {book: Brihat Parashara Hora Shastra, ref: 35.16-17}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 63}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  - {book: Phaladeepika, ref: 6.39 (counted only when the yogas named before are absent; effects 6.40-41)}
+  text: 'Sankhya-type pattern: Sun through Saturn gathered in a single sign, applied only when no other Nabhasa pattern is
+    present.'
+  text_hi: 'संख्या-प्रकार का स्वरूप: सूर्य से शनि तक के ग्रह एक ही राशि में एकत्र हों; केवल तब लागू जब कोई अन्य नाभस योग उपस्थित
+    न हो।'
+  hi_status: draft

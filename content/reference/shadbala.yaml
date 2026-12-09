@@ -1,0 +1,104 @@
+# Shadbala, bhava bala and ishta/kashta constants read by engine_rs/src/shadbala.rs.
+# Keys as the code reads them. All strengths in virupas (1 rupa = 60 virupas).
+
+sources:
+  BPHS: Brihat Parashara Hora Shastra (Santhanam numbering). Ref = chapter.verse
+  BPHS_MI: Brihat Parashara Hora Shastra, ed. with Hindi commentary by Suresh Chandra Mishra (Ranjan, 1996), vol. 1. Ref =
+    chapter.verse
+  SS: Surya-Siddhanta, tr. Rev. Ebenezer Burgess, Journal of the American Oriental Society vol. 6 (1860). Ref = chapter.verse
+  note: Refs inside each table are BPHS chapter.verse unless they name another book.
+  tables:
+    planets:
+    - {book: Brihat Parashara Hora Shastra, ref: '27 (introduction: the nodes are not considered)'}
+planets: [sun, moon, mars, mercury, jupiter, venus, saturn]
+sthana:
+  saptavargaja: {moolatrikona: 45, own: 30, great_friend: 20, friend: 15, neutral: 10, enemy: 4, great_enemy: 2}
+  saptavargaja_ref: {ref: 27.2-4; grades 45.8-10}
+  ojayugma:
+    even_sign_planets: [moon, venus]
+    virupas_per_varga: 15
+    vargas: [D1, D9]
+    ref: 27.4.5
+  kendradi: {kendra: 60, panaphara: 30, apoklima: 15, ref: '27.5'}
+  drekkana:
+    virupas: 15
+    first: [sun, mars, jupiter]
+    second: [mercury, saturn]
+    third: [moon, venus]
+    ref: Mishra 43.18 (Santhanam 27.6); genders 3.19
+dig_subtract: {sun: ic, mars: ic, jupiter: desc, mercury: desc, venus: mc, moon: mc, saturn: asc, ref: '27.7'}
+kala:
+  nathonnata:
+    night: [moon, mars, saturn]
+    day: [sun, jupiter, venus]
+    always_full: [mercury]
+    ref: 27.8-9
+  tribhaga:
+    day: [mercury, sun, saturn]
+    night: [moon, venus, mars]
+    always: [jupiter]
+    virupas: 60
+    ref: '27.12'
+  varsha_masa_dina_hora: {varsha: 15, masa: 30, dina: 45, hora: 60, ref: '27.13'}
+  ahargana_1860_01_01: 714404108573
+  ayana_obliquity_deg: 23.45
+  ayana_plus_north: [sun, mars, jupiter, venus]
+  ayana_plus_south: [moon, saturn]
+  ayana_ref: {ref: 27.15-17 (Notes paragraph)}
+  ayana_khandas: [45, 33, 12]
+  ayana_verse_ref: {text: Brihat Parashara Hora Shastra (Mishra numbering), ref: 43.27-29 (= 27.15-17 in the Santhanam numbering)}
+naisargika_sevenths: {saturn: 1, mars: 2, mercury: 3, jupiter: 4, venus: 5, moon: 6, sun: 7, ref: '27.14'}
+required_total: {sun: 390, moon: 360, mars: 300, mercury: 420, jupiter: 390, venus: 330, saturn: 300, ref: 27.32-33}
+required_components:
+  ref: 27.34-36
+  jupiter: {sthana: 165, dig: 35, kala: 50, cheshta: 112, ayana: 30}
+  mercury: {sthana: 165, dig: 35, kala: 50, cheshta: 112, ayana: 30}
+  sun: {sthana: 165, dig: 35, kala: 50, cheshta: 112, ayana: 30}
+  moon: {sthana: 133, dig: 50, kala: 30, cheshta: 100, ayana: 40}
+  venus: {sthana: 133, dig: 50, kala: 30, cheshta: 100, ayana: 40}
+  mars: {sthana: 96, dig: 30, kala: 40, cheshta: 67, ayana: 20}
+  saturn: {sthana: 96, dig: 30, kala: 40, cheshta: 67, ayana: 20}
+motions: {vakra: 60, anuvakra: 30, vikala: 15, manda: 30, mandatara: 15, sama: 7.5, chara: 45, atichara: 30, ref: 27.21-23}
+bhava:
+  subtract_desc: [virgo, gemini, libra, aquarius, sagittarius_first_half]
+  subtract_ic: [aries, taurus, leo, capricorn_first_half, sagittarius_second_half]
+  subtract_asc: [cancer, scorpio]
+  subtract_mc: [capricorn_second_half, pisces]
+  occupant_plus_60: [jupiter, mercury]
+  occupant_minus_60: [saturn, mars, sun]
+  rising_bonus: 15
+  head_rising: [gemini, leo, virgo, libra, scorpio, aquarius, pisces]
+  back_rising: [aries, taurus, cancer, sagittarius, capricorn, pisces]
+  twilight_ghatis: 3
+  ref: 27.26-31
+ishta_kashta:
+  subhanka: {exalted: 60, moolatrikona: 45, own: 30, great_friend: 22, friend: 15, neutral: 8, enemy: 4, great_enemy: 2, debilitated: 0}
+  ref: 28.2-9
+cheshta:
+  ref: {bphs: 27.24-25; reduction 28.3-4}
+  ss_source: Surya-Siddhanta, tr. Rev. Ebenezer Burgess, Journal of the American Oriental Society vol. 6 (1860)
+  revolutions: {sun: 4320000, mars: 2296832, jupiter: 364220, saturn: 146568}
+  sighra_revolutions: {mercury: 17937060, venus: 7022376}
+  revolutions_ref: {ref: SS 1.29-32}
+  civil_days_per_age: 1577917828
+  ages_per_aeon: 1000
+  apsis_revolutions_aeon: {mars: 204, mercury: 368, jupiter: 900, venus: 535, saturn: 39}
+  epoch_jd_local: 2400410.5
+  epoch_days_from_creation: 714404108572
+  epoch_days_from_kali: 1811945
+  kali_jd_local: 588465.5
+  ujjain_east_deg: 75.78333
+  epicycles:
+    manda:
+      mars: [75, 72]
+      mercury: [30, 28]
+      jupiter: [33, 32]
+      venus: [12, 11]
+      saturn: [49, 48]
+    sighra:
+      mars: [235, 232]
+      mercury: [133, 132]
+      jupiter: [70, 72]
+      venus: [262, 260]
+      saturn: [39, 40]
+  epicycles_ref: {ref: SS 2.34-38; equations 2.39-42; four processes 2.43-44 (Burgess's reading p.71); signs 2.45}

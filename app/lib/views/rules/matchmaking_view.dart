@@ -1,0 +1,322 @@
+import 'package:app/l10n/app_localizations.dart';
+import 'package:app/settings/profiles.dart' show optionLabel;
+import 'package:app/src/rust/api/rules.dart';
+import 'package:app/ui/ui.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../kp/kp_panels.dart' show caption, panels, stack;
+import 'labels.dart';
+
+const ayanamsas = ['lahiri', 'kp_new', 'kp_old'];
+
+/// The partner for a match: a type-ahead over the chart database (`charts`: id -> name), for the shell's match pane.
+class MatchPartnerPicker extends StatelessWidget {
+  const MatchPartnerPicker({super.key, required this.charts, required this.value, required this.onChanged});
+  final Map<String, String> charts;
+  final String? value;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return SizedBox(
+      width: 280,
+      child: Autocomplete<MapEntry<String, String>>(
+        key: ValueKey(value), // a new pick from outside resets the field text
+        initialValue: TextEditingValue(text: charts[value] ?? ''),
+        displayStringForOption: (e) => e.value,
+        optionsBuilder: (v) {
+          final q = v.text.trim().toLowerCase();
+          return charts.entries.where((e) => e.value.toLowerCase().contains(q)).take(12);
+        },
+        onSelected: (e) => onChanged(e.key),
+        fieldViewBuilder: (context, controller, focus, submit) => TextField(
+          controller: controller,
+          focusNode: focus,
+          onSubmitted: (_) => submit(),
+          decoration: InputDecoration(
+            isDense: true,
+            labelText: l.rulesMatchWith,
+            hintText: l.rulesChooseChart,
+            prefixIcon: const Icon(Icons.search, size: 18),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Two births in: ayanamsa option and swap, then [MatchmakingView]. Optional D1 charts are drawn side by side.
+class MatchmakingScreen extends StatefulWidget {
+  const MatchmakingScreen({
+    super.key,
+    required this.groom,
+    required this.bride,
+    this.groomName,
+    this.brideName,
+    this.groomChart,
+    this.brideChart,
+  });
+  final Birth groom, bride;
+  final String? groomName, brideName;
+  /// The two D1 charts as drawn (the shell's chart widget), or none.
+  final Widget? groomChart, brideChart;
+
+  @override
+  State<MatchmakingScreen> createState() => _MatchmakingScreenState();
+}
+
+class _MatchmakingScreenState extends State<MatchmakingScreen> {
+  String _aya = 'lahiri';
+  bool _swapped = false;
+  late Future<MatchView> _match = _run();
+
+  Future<MatchView> _run() => _swapped
+      ? matchCharts(groom: widget.bride, bride: widget.groom, ayanamsa: _aya)
+      : matchCharts(groom: widget.groom, bride: widget.bride, ayanamsa: _aya);
+
+  void _update(VoidCallback f) => setState(() {
+        f();
+        _match = _run();
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final g0 = widget.groomName ?? l.rulesGroom, b0 = widget.brideName ?? l.rulesBride;
+    final (gName, bName) = _swapped ? (b0, g0) : (g0, b0);
+    final (gChart, bChart) = _swapped ? (widget.brideChart, widget.groomChart) : (widget.groomChart, widget.brideChart);
+    // the names, swap and ayanamsa scroll away with the result: in a short pane (landscape phone, large text) they
+    // would otherwise leave it no room
+    final header = Padding(
+        padding: const EdgeInsets.all(Space.m),
+        child: Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          Text('${l.rulesGroom}: $gName · ${l.rulesBride}: $bName', style: Theme.of(context).textTheme.labelLarge),
+          OutlinedButton.icon(
+            onPressed: () => _update(() => _swapped = !_swapped),
+            icon: const Icon(Icons.swap_horiz, size: 18),
+            label: Text(l.rulesSwap),
+          ),
+          OptionChip(label: l.ayanamsa, value: _aya, items: {for (final a in ayanamsas) a: optionLabel(l, a)},
+              onChanged: (v) => _update(() => _aya = v)),
+        ]),
+      );
+    return FutureBuilder<MatchView>(
+      future: _match,
+      builder: (context, s) => Stack(fit: StackFit.expand, children: [
+        if (s.hasData && !s.hasError)
+          MatchmakingView(match: s.data!, groomName: gName, brideName: bName, groomChart: gChart, brideChart: bChart,
+              header: header)
+        else
+          ListView(children: [
+            header,
+            if (s.hasError)
+              ErrorState(s.error!)
+            else
+              // the first result is on its way: say so where it will appear
+              Padding(
+                padding: const EdgeInsets.all(Space.xxl),
+                child: Column(children: [
+                  const CircularProgressIndicator(),
+                  const SizedBox(height: Space.m),
+                  Text(l.matchComputing),
+                ]),
+              ),
+          ]),
+        if (s.hasData && s.connectionState != ConnectionState.done) const LoadingState(),
+      ]),
+    );
+  }
+}
+
+/// Kundli milan result (design 3.13): ashtakoota table and total, doshas with their cancellations beside (not
+/// changing) the score, Manglik for both, Dashakoota.
+class MatchmakingView extends StatelessWidget {
+  const MatchmakingView({
+    super.key,
+    required this.match,
+    this.groomName,
+    this.brideName,
+    this.groomChart,
+    this.brideChart,
+    this.header,
+  });
+  final MatchView match;
+  final String? groomName, brideName;
+  final Widget? groomChart, brideChart;
+
+  /// Above the result, scrolling with it (the screen's names, swap and ayanamsa).
+  final Widget? header;
+
+  static String pts(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toString();
+
+  @override
+  Widget build(BuildContext context) {
+    final m = match;
+    final l = L.of(context);
+    final t = Terms.of(context);
+    final g = groomName ?? l.rulesGroom, b = brideName ?? l.rulesBride;
+
+    // Values arrive as the glossary's English names (signs, stars, planets) or as table words (varna, yoni ...).
+    String value(String koota, String v) => switch (koota) {
+          'vashya' || 'bhakoot' => byEn(t, G.rashi, v),
+          'tara' => byEn(t, G.nakshatra, v),
+          'graha_maitri' => byEn(t, G.graha, v),
+          _ => l.rulesKootaValue(v.toLowerCase()),
+        };
+    final why = {
+      'same sign, different star': l.rulesWhySameSign, 'same star, different sign': l.rulesWhySameStar,
+      'one lord': l.rulesWhyOneLord, 'sign lords friends': l.rulesWhySignLords,
+      'navamsa lords friends': l.rulesWhyNavamsaLords,
+      'navamsa lords friends (their strength not checked)': l.rulesWhyNavamsaLordsUnchecked,
+      'tara good both ways': l.rulesWhyTara, "bride's sign vashya to groom's": l.rulesWhyVashya,
+      'good bhakoot': l.rulesWhyGoodBhakoot,
+    };
+    // "<reasons> (<citation>)": the reasons translated, the citation kept.
+    String cancel(String c) {
+      final x = RegExp(r'^(.*) \(([^()]*)\)$').firstMatch(c);
+      if (x == null) return c;
+      final w = x[1]!;
+      return '${why[w] ?? w.split(', ').map((p) => why[p] ?? p).join(', ')} (${x[2]})';
+    }
+    final notes = {
+      'Same star and sign, different pada: auspicious (MC 6.36)': l.rulesNoteAuspiciousPada,
+      'Same star, sign and pada: condemned (MM vivaha 6)': l.rulesNoteCondemnedPada,
+      'Bhakoot dosha cannot be cancelled: same nadi (MC 6.32)': l.rulesNoteBhakootNadi,
+      '10th/19th star with a bad bhakoot is forbidden (PD on MC 6.24)': l.rulesNoteTara1019,
+    };
+    String moon(MoonInfo x) => '${byEn(t, G.rashi, x.sign)}, ${byEn(t, G.nakshatra, x.nakshatra)} ${l.pada} ${x.pada}';
+    (String, Tone) manglik(ManglikInfo? x) => x == null
+        ? (l.rulesManglikNoMars, Tone.neutral)
+        : !x.inHouses
+            ? (l.rulesManglikNo(x.house), Tone.good)
+            : x.present
+                ? (l.rulesManglikYes(x.house), Tone.bad)
+                : (l.rulesManglikRelieved(x.house, x.beneficRelief.map((p) => byEn(t, G.graha, p)).join(', ')), Tone.good);
+    Widget tagged((String, Tone) v) => ToneText(v.$1, v.$2);
+    String yn(bool v) => v ? l.rulesYes : l.rulesNo;
+
+    final tt = Theme.of(context).textTheme;
+    // score hero (design 4.2 Match): the total first, its verdict as words under it (UX review r2 F-13: not a
+    // pill), the Manglik result, then whose Moon is where
+    final hero = PanelFrame(
+      title: l.rulesTotalMc,
+      child: Column(children: [
+        Text('${pts(m.total)} / 36',
+            style: tt.displaySmall?.copyWith(fontWeight: FontWeight.w600)),
+        const SizedBox(height: Space.s),
+        ToneText(m.auspicious ? l.uxCMatchGood(pts(m.total)) : l.uxCMatchBad(pts(m.total)),
+            m.auspicious ? Tone.good : Tone.bad, style: tt.titleMedium),
+        const SizedBox(height: Space.xs),
+        m.manglikCancelled
+            ? ToneText(l.rulesManglikBoth, Tone.good)
+            : m.manglikDosha
+                ? ToneText(l.rulesManglikOne, Tone.bad)
+                : Text(l.rulesManglikNeither, style: tt.bodySmall),
+        const SizedBox(height: Space.m),
+        KeyValueList([
+          ('$g · ${t.planet('moon')}', moon(m.groomMoon)),
+          ('$b · ${t.planet('moon')}', moon(m.brideMoon)),
+        ]),
+      ]),
+    );
+
+    final kootas = PanelFrame(
+      title: l.rulesAshtakoota,
+      padding: EdgeInsets.zero,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        DenseTable(
+          columns: [
+            Col(l.rulesKootaCol), Col(g), Col(b), Col(l.rulesPoints, numeric: true),
+            Col(l.rulesMax, numeric: true, priority: 1), Col(l.rulesDoshaCol),
+          ],
+          // the citations are one footnote under the table, not a column of "MC 6.2x"
+          rows: [
+            for (final k in m.kootas)
+              DenseRow([
+                l.rulesKoota(k.id), value(k.id, k.groom), value(k.id, k.bride), pts(k.points), pts(k.max),
+                switch (m.doshas.where((d) => d.dosha == k.id).firstOrNull) {
+                  null => '',
+                  final d => d.cancellation == null ? l.rulesDosha : l.rulesDoshaCancelled,
+                },
+              ]),
+            DenseRow([l.rulesTotal, '', '', pts(m.total), '36', ''], strong: true),
+          ],
+        ),
+        caption(context, l.rulesVashyaNote),
+      ]),
+    );
+
+    final doshas = PanelFrame(
+      title: l.rulesDoshas,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (m.doshas.isEmpty) Text(l.rulesNone, style: Theme.of(context).textTheme.bodySmall),
+        KeyValueList([
+          for (final d in m.doshas)
+            (l.rulesDoshaOf(l.rulesKoota(d.dosha)),
+                d.cancellation == null ? ToneText(l.uxCFaultStands, Tone.bad) : '${l.rulesCancelled}: ${cancel(d.cancellation!)}'),
+        ]),
+        if (m.doshas.any((d) => d.cancellation != null)) caption(context, l.rulesCancelNote),
+        for (final n in m.notes) ...[const SizedBox(height: Space.s), Notice(notes[n] ?? n, tone: Tone.neutral)],
+      ]),
+    );
+
+    final manglikPanel = PanelFrame(
+      title: l.rulesManglik,
+      child: KeyValueList([
+        (g, tagged(manglik(m.groomManglik))),
+        (b, tagged(manglik(m.brideManglik))),
+        (l.rulesResult, m.manglikCancelled
+            ? ToneText(l.rulesManglikBoth, Tone.good)
+            : m.manglikDosha
+                ? ToneText(l.rulesManglikOne, Tone.bad)
+                : l.rulesManglikNeither),
+        (l.rulesManglikVariant, '$g ${yn(m.groomManglik?.variantNoLagna == true)}, $b ${yn(m.brideManglik?.variantNoLagna == true)}'),
+      ]),
+    );
+
+    final dashakoota = PanelFrame(
+      title: l.rulesDashakoota,
+      padding: EdgeInsets.zero,
+      actions: [StatusTag(m.dashakootaPass ? l.rulesPass : l.rulesFail, tone: m.dashakootaPass ? Tone.good : Tone.bad)],
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        DenseTable(
+          columns: [Col(l.rulesKootaCol), Col(l.rulesVerdict)],
+          rows: [
+            for (final d in m.dashakoota)
+              DenseRow([
+                l.rulesDashaItem(d.id),
+                switch (d.verdict) {
+                  true => l.rulesAgrees,
+                  false => d.faultIgnored ? l.rulesFaultIgnored : l.rulesFault,
+                  null => l.rulesNoRuling,
+                },
+              ]),
+          ],
+        ),
+        caption(context, l.rulesDashakootaResult(m.dashakootaAgreements)),
+      ]),
+    );
+
+    return ColoredBox(
+      color: context.tokens.canvas,
+      child: SelectionArea(
+        child: ListView(padding: const EdgeInsets.all(Space.m), children: [
+          ?header,
+          // spec 4.2 Match: D1 of A · score hero over the koota table · D1 of B (the kootas above the fold, F-13),
+          // then doshas, Manglik and dashakoota across the full width
+          if (groomChart != null && brideChart != null)
+            panels([
+              (2, PanelFrame(title: '$g · D1', child: groomChart!)),
+              (3, stack([hero, kootas])),
+              (2, PanelFrame(title: '$b · D1', child: brideChart!)),
+            ])
+          else
+            stack([hero, kootas]),
+          const SizedBox(height: Space.m),
+          panels([(1, doshas), (1, stack([manglikPanel, dashakoota]))]),
+        ]),
+      ),
+    );
+  }
+}

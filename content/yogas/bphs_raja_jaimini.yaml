@@ -1,0 +1,998 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: raja_39_6
+  name: Maha Raja Yoga (39.6-7)
+  name_hi: महाराजयोग (39.6-7)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - exchange:
+        a: [1]
+        b: [5]
+    - all:
+      - any:
+        - house_of:
+            planet: atmakaraka
+            from: lagna
+            in: [1, 5]
+        - dignity:
+            planet: atmakaraka
+            in: [exalted, own]
+        - navamsa_dignity:
+            planet: atmakaraka
+            in: [own]
+      - aspect_count: {target: atmakaraka, planets: natural_benefics, min: 1}
+      - any:
+        - house_of:
+            planet: putrakaraka
+            from: lagna
+            in: [1, 5]
+        - dignity:
+            planet: putrakaraka
+            in: [exalted, own]
+        - navamsa_dignity:
+            planet: putrakaraka
+            in: [own]
+      - aspect_count: {target: putrakaraka, planets: natural_benefics, min: 1}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 39.6-7}
+  text: Forms when lords of the 1st and 5th swap signs, or when atmakaraka and putrakaraka each sit in the 1st or 5th, are
+    exalted, own-sign or own-navamsa, and each receives a natural benefic's aspect.
+  text_hi: तब बनता है जब पहले और पाँचवें भाव के स्वामी परस्पर राशि परिवर्तन करें, या जब आत्मकारक और पुत्रकारक में से प्रत्येक
+    पहले या पाँचवें भाव में हो, उच्च, स्वराशि या स्वनवांश में हो, और प्रत्येक पर किसी नैसर्गिक शुभ ग्रह की दृष्टि हो।
+  hi_status: draft
+  note: to confirm
+- id: raja_39_8
+  name: Raja Yoga (39.8)
+  name_hi: राजयोग (39.8)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: lord_1
+        from: lagna
+        in: [1, 5, 7]
+    - house_of:
+        planet: atmakaraka
+        from: lagna
+        in: [1, 5, 7]
+    - any:
+      - joined: {point: lord_1, with: natural_benefics, min: 1}
+      - aspect_count: {target: lord_1, planets: natural_benefics, min: 1}
+    - any:
+      - joined: {point: atmakaraka, with: natural_benefics, min: 1}
+      - aspect_count: {target: atmakaraka, planets: natural_benefics, min: 1}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.8'}
+  text: Arises with lagna lord and atmakaraka both placed in the 1st, 5th or 7th, each one conjoined or aspected by a natural
+    benefic.
+  text_hi: तब बनता है जब लग्न का स्वामी और आत्मकारक दोनों पहले, पाँचवें या सातवें भाव में हों, और प्रत्येक की किसी नैसर्गिक
+    शुभ ग्रह से युति हो या उस पर उसकी दृष्टि हो।
+  hi_status: draft
+- id: raja_39_9
+  name: Raja Yoga (39.9, benefics)
+  name_hi: राजयोग (39.9, शुभ ग्रह)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - count:
+          planets: natural_benefics
+          from: lord_1
+          in: [2]
+          min: 1
+      - count:
+          planets: natural_benefics
+          from: lord_1
+          in: [4]
+          min: 1
+      - count:
+          planets: natural_benefics
+          from: lord_1
+          in: [5]
+          min: 1
+    - all:
+      - count:
+          planets: natural_benefics
+          from: atmakaraka
+          in: [2]
+          min: 1
+      - count:
+          planets: natural_benefics
+          from: atmakaraka
+          in: [4]
+          min: 1
+      - count:
+          planets: natural_benefics
+          from: atmakaraka
+          in: [5]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 39.9-10}
+  text: Requires natural benefics in each of the 2nd, 4th and 5th signs reckoned from either the lagna lord or the atmakaraka.
+  text_hi: लग्न के स्वामी या आत्मकारक में से किसी एक से गिनी गई दूसरी, चौथी और पाँचवीं, प्रत्येक राशि में नैसर्गिक शुभ ग्रह
+    आवश्यक हैं।
+  hi_status: draft
+- id: raja_39_10
+  name: Raja Yoga (39.10, malefics)
+  name_hi: राजयोग (39.10, पाप ग्रह)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - count:
+          planets: natural_malefics
+          from: lord_1
+          in: [3]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: lord_1
+          in: [6]
+          min: 1
+    - all:
+      - count:
+          planets: natural_malefics
+          from: atmakaraka
+          in: [3]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: atmakaraka
+          in: [6]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 39.9-10}
+  text: Requires natural malefics in both the 3rd and 6th signs reckoned from either the lagna lord or the atmakaraka.
+  text_hi: लग्न के स्वामी या आत्मकारक में से किसी एक से गिनी गई तीसरी और छठी, दोनों राशियों में नैसर्गिक पाप ग्रह आवश्यक हैं।
+  hi_status: draft
+- id: royal_39_11
+  name: Royal connection, Venus (39.11)
+  name_hi: राजसंबंध, शुक्र (39.11)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - any:
+      - navamsa_count:
+          planets: [venus]
+          from: karakamsa
+          in: [1, 5]
+          min: 1
+      - house_of:
+          planet: venus
+          from: lagna
+          in: [1]
+      - house_of:
+          planet: venus
+          from: arudha_lagna
+          in: [1]
+    - any:
+      - joined:
+          point: venus
+          with: [jupiter, moon]
+          min: 1
+      - aspect_count:
+          target: venus
+          planets: [jupiter, moon]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.11'}
+  text: With Jupiter or the Moon conjoining or aspecting it, Venus occupies the karakamsa or its 5th in navamsa, else the
+    lagna or arudha lagna. Read for access to royal or elite circles.
+  text_hi: गुरु या चन्द्र की युति या दृष्टि के साथ, शुक्र नवांश में कारकांश या उससे पाँचवीं राशि में हो, अन्यथा लग्न या आरूढ़
+    लग्न में हो। इसे राजसी या विशिष्ट वर्गों तक पहुँच के संकेत के रूप में पढ़ें।
+  hi_status: draft
+- id: raja_39_12
+  name: Raja Yoga (39.12)
+  name_hi: राजयोग (39.12)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: true
+  condition:
+    any_planet:
+      planets: seven
+      where:
+        any:
+        - aspect_count:
+            target: lagna
+            planets: [$p]
+            min: 1
+        - aspect_count:
+            target: hora_lagna
+            planets: [$p]
+            min: 1
+        - aspect_count:
+            target: ghatika_lagna
+            planets: [$p]
+            min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.12'}
+  text: Arises when any of the seven classical grahas casts an aspect on the janma lagna, hora lagna or ghatika lagna.
+  text_hi: तब बनता है जब सात शास्त्रीय ग्रहों में से कोई भी जन्म लग्न, होरा लग्न या घटिका लग्न पर दृष्टि डाले।
+  hi_status: draft
+- id: raja_39_15
+  name: Raja Yoga (39.15, three lagnas)
+  name_hi: राजयोग (39.15, तीन लग्न)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - any_planet:
+        planets: seven
+        where:
+          all:
+          - dignity:
+              planet: $p
+              in: [exalted, own]
+          - house_of:
+              planet: $p
+              from: lagna
+              in: [1]
+    - any_planet:
+        planets: seven
+        where:
+          all:
+          - dignity:
+              planet: $p
+              in: [exalted, own]
+          - house_of:
+              planet: $p
+              from: hora_lagna
+              in: [1]
+    - any_planet:
+        planets: seven
+        where:
+          all:
+          - dignity:
+              planet: $p
+              in: [exalted, own]
+          - house_of:
+              planet: $p
+              from: ghatika_lagna
+              in: [1]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.15'}
+  text: Each of janma lagna, hora lagna and ghatika lagna is occupied by a planet in exaltation or its own sign.
+  text_hi: जन्म लग्न, होरा लग्न और घटिका लग्न, प्रत्येक में उच्च या स्वराशि का कोई ग्रह स्थित हो।
+  hi_status: draft
+- id: raja_39_16
+  name: Raja Yoga (39.16)
+  name_hi: राजयोग (39.16)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: arudha_lagna
+        in: [1]
+    - count:
+        planets: natural_benefics
+        from: arudha_lagna
+        in: [1]
+        min: 1
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [2]
+    - any_planet:
+        planets: seven
+        where:
+          all:
+          - dignity:
+              planet: $p
+              in: [exalted, own]
+          - aspect_count:
+              target: arudha_lagna
+              planets: [$p]
+              min: 1
+    - any_planet:
+        planets: seven
+        where:
+          all:
+          - dignity:
+              planet: $p
+              in: [exalted, own]
+          - aspect_count:
+              target: house_2
+              planets: [$p]
+              min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.16'}
+  text: Moon plus a natural benefic occupy the arudha lagna, Jupiter tenants the 2nd house, and own-sign or exalted planets
+    aspect both the arudha lagna and the 2nd.
+  text_hi: चन्द्र और कोई नैसर्गिक शुभ ग्रह आरूढ़ लग्न में हों, गुरु दूसरे भाव में हो, और स्वराशि या उच्च के ग्रह आरूढ़ लग्न
+    और दूसरे भाव, दोनों पर दृष्टि डालें।
+  hi_status: draft
+- id: dhana_39_22
+  name: Wealth from the atmakaraka (39.22, first half)
+  name_hi: आत्मकारक से धन (39.22, पूर्वार्ध)
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - in_set:
+        point: {dispositor: atmakaraka}
+        set: natural_benefics
+    - in_set:
+        point: {navamsa_lord: atmakaraka}
+        set: natural_benefics
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.22'}
+  text: The dispositor of the atmakaraka, by rasi or by navamsa, is a natural benefic.
+  text_hi: आत्मकारक का राशि-स्वामी, राशि के अनुसार या नवांश के अनुसार, नैसर्गिक शुभ ग्रह हो।
+  hi_status: draft
+- id: raja_39_22
+  name: Raja Yoga from the karakamsa (39.22, second half)
+  name_hi: कारकांश से राजयोग (39.22, उत्तरार्ध)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    navamsa_count: {planets: natural_benefics, from: karakamsa, in: kendra, min: 1}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.22'}
+  text: Present when at least one natural benefic falls in a kendra counted from the karakamsa.
+  text_hi: तब होता है जब कम से कम एक नैसर्गिक शुभ ग्रह कारकांश से गिने गए किसी केंद्र में हो।
+  hi_status: draft
+- id: raja_39_23
+  name: Raja Yoga, arudha lagna and dara pada (39.23)
+  name_hi: राजयोग, आरूढ़ लग्न और दारा पद (39.23)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: arudha_7
+      from: arudha_lagna
+      in: [1, 4, 7, 10, 3, 11, 5, 9]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.23'}
+  - {book: Brihat Parashara Hora Shastra, ref: '29.30-37 (same combination: a king)'}
+  text: The A7 (dara pada) falls 1st, 4th, 7th, 10th, 3rd, 11th, 5th or 9th from the arudha lagna.
+  text_hi: A7 (दारा पद) आरूढ़ लग्न से पहले, चौथे, सातवें, दसवें, तीसरे, ग्यारहवें, पाँचवें या नौवें स्थान पर हो।
+  hi_status: draft
+- id: raja_39_24
+  name: Raja Yoga, special lagnas aspected by exalted planets (39.24)
+  name_hi: राजयोग, उच्च ग्रहों से दृष्ट विशेष लग्न (39.24)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    n_of:
+      min: 2
+      conditions:
+      - any_planet:
+          planets: seven
+          where:
+            all:
+            - dignity:
+                planet: $p
+                in: [exalted]
+            - aspect_count:
+                target: bhava_lagna
+                planets: [$p]
+                min: 1
+      - any_planet:
+          planets: seven
+          where:
+            all:
+            - dignity:
+                planet: $p
+                in: [exalted]
+            - aspect_count:
+                target: hora_lagna
+                planets: [$p]
+                min: 1
+      - any_planet:
+          planets: seven
+          where:
+            all:
+            - dignity:
+                planet: $p
+                in: [exalted]
+            - aspect_count:
+                target: ghatika_lagna
+                planets: [$p]
+                min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.24'}
+  text: Two or more of the bhava, hora and ghatika lagnas each receive aspect from an exalted planet.
+  text_hi: भाव, होरा और घटिका लग्नों में से दो या अधिक, प्रत्येक पर किसी उच्च ग्रह की दृष्टि हो।
+  hi_status: draft
+- id: raja_39_25
+  name: Raja Yoga, one planet aspects the special lagnas (39.25)
+  name_hi: राजयोग, एक ग्रह की विशेष लग्नों पर दृष्टि (39.25)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    any_planet:
+      planets: seven
+      where:
+        all:
+        - aspect_count:
+            target: bhava_lagna
+            planets: [$p]
+            min: 1
+        - aspect_count:
+            target: hora_lagna
+            planets: [$p]
+            min: 1
+        - aspect_count:
+            target: ghatika_lagna
+            planets: [$p]
+            min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.25'}
+  text: A single graha aspects all three of bhava lagna, hora lagna and ghatika lagna; the drekkana and navamsa portions of
+    the classical rule are not evaluated.
+  text_hi: एक ही ग्रह भाव लग्न, होरा लग्न और घटिका लग्न, तीनों पर दृष्टि डाले; शास्त्रीय नियम के द्रेष्काण और नवांश वाले अंशों
+    का मूल्यांकन नहीं किया जाता।
+  hi_status: draft
+- id: raja_39_26
+  name: Raja Yoga, arudha lagna occupied (39.26)
+  name_hi: राजयोग, आरूढ़ लग्न में ग्रह (39.26)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    any:
+    - any_planet:
+        planets: seven
+        where:
+          all:
+          - dignity:
+              planet: $p
+              in: [exalted]
+          - house_of:
+              planet: $p
+              from: arudha_lagna
+              in: [1]
+    - count:
+        planets: [jupiter, venus]
+        from: arudha_lagna
+        in: [1]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 39.26-27}
+  text: An exalted planet, or Jupiter or Venus, occupies the arudha lagna; the absence of malefic argala is not evaluated
+    here.
+  text_hi: कोई उच्च ग्रह, या गुरु या शुक्र, आरूढ़ लग्न में स्थित हो; पाप अर्गला के अभाव का यहाँ मूल्यांकन नहीं किया जाता।
+  hi_status: draft
+- id: raja_39_27
+  name: Raja Yoga, Moon in a benefic arudha lagna (39.27)
+  name_hi: राजयोग, शुभ आरूढ़ लग्न में चन्द्र (39.27)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: arudha_lagna
+        in: [1]
+    - in_set:
+        point: {dispositor: moon}
+        set: natural_benefics
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [2]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 39.26-27}
+  text: Moon sits in the arudha lagna in a sign ruled by a natural benefic, while Jupiter occupies the 2nd house.
+  text_hi: चन्द्र आरूढ़ लग्न में किसी नैसर्गिक शुभ ग्रह की राशि में हो, जबकि गुरु दूसरे भाव में हो।
+  hi_status: draft
+- id: raja_39_29
+  name: Raja Yoga (39.29, first form)
+  name_hi: राजयोग (39.29, पहला रूप)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - aspect_count:
+        target: lagna
+        planets: [lord_2, lord_4, lord_10, lord_11]
+        min: 1
+    - aspect_count:
+        target: house_11_from_arudha_lagna
+        planets: [venus]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: arudha_lagna
+        in: [1]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 39.29-31}
+  text: Lagna receives aspect from the 2nd, 4th, 10th or 11th lord, Venus aspects the 11th counted from the arudha lagna,
+    and a natural benefic occupies the arudha lagna.
+  text_hi: लग्न पर दूसरे, चौथे, दसवें या ग्यारहवें भाव के स्वामी की दृष्टि हो, शुक्र आरूढ़ लग्न से गिने गए ग्यारहवें स्थान
+    पर दृष्टि डाले, और कोई नैसर्गिक शुभ ग्रह आरूढ़ लग्न में हो।
+  hi_status: draft
+- id: raja_39_40
+  name: Raja Yoga, birth near midday or midnight (39.40)
+  name_hi: राजयोग, मध्याह्न या मध्यरात्रि के निकट जन्म (39.40)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    near_meridian: {minutes: 60}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.40'}
+  text: Birth time lies within 60 minutes (about two and a half ghatis) of local noon or midnight.
+  text_hi: जन्म समय स्थानीय मध्याह्न या मध्यरात्रि से 60 मिनट (लगभग ढाई घटी) के भीतर हो।
+  hi_status: draft
+- id: royal_40_1
+  name: Chief in the royal court (40.1)
+  name_hi: राजदरबार में प्रमुख (40.1)
+  category: royal_association
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - joined:
+        point: lord_10
+        with:
+        - amatyakaraka
+        - {dispositor: amatyakaraka}
+        min: 1
+    - aspect_count:
+        target: lord_10
+        planets:
+        - amatyakaraka
+        - {dispositor: amatyakaraka}
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.1'}
+  text: Lord of the 10th is conjoined or aspected by the amatyakaraka or by that karaka's dispositor.
+  text_hi: दसवें भाव के स्वामी की अमात्यकारक से या उस कारक के राशि-स्वामी से युति हो, या उस पर उनकी दृष्टि हो।
+  hi_status: draft
+- id: royal_40_3
+  name: King's minister (40.3)
+  name_hi: राजा का मंत्री (40.3)
+  category: royal_association
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - distinct_planets:
+        planets:
+        - amatyakaraka
+        - {dispositor: atmakaraka}
+    - same_sign:
+        planets:
+        - amatyakaraka
+        - {dispositor: atmakaraka}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.3'}
+  text: Amatyakaraka shares a sign with the dispositor of the atmakaraka, the two being separate planets.
+  text_hi: अमात्यकारक आत्मकारक के राशि-स्वामी के साथ एक ही राशि में हो, और दोनों अलग-अलग ग्रह हों।
+  hi_status: draft
+- id: royal_40_4
+  name: King's minister (40.4)
+  name_hi: राजा का मंत्री (40.4)
+  category: royal_association
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - strong: {point: atmakaraka}
+      - joined: {point: atmakaraka, with: natural_benefics, min: 1}
+    - dignity:
+        planet: amatyakaraka
+        in: [own, exalted]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.4'}
+  text: Either a strong atmakaraka conjoins a natural benefic, or the amatyakaraka occupies its own or exaltation sign.
+  text_hi: या तो बली आत्मकारक की किसी नैसर्गिक शुभ ग्रह से युति हो, या अमात्यकारक स्वराशि या उच्च राशि में हो।
+  hi_status: draft
+- id: royal_40_5
+  name: Famous minister (40.5)
+  name_hi: प्रसिद्ध मंत्री (40.5)
+  category: royal_association
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: atmakaraka
+      from: lagna
+      in: [1, 5, 9]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.5'}
+  text: Atmakaraka placed in a trikona (1st, 5th or 9th) from lagna.
+  text_hi: आत्मकारक लग्न से त्रिकोण (पहले, पाँचवें या नौवें भाव) में हो।
+  hi_status: draft
+- id: royal_40_6
+  name: Royal favour (40.6)
+  name_hi: राजकृपा (40.6)
+  category: royal_association
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - house_of:
+        planet: atmakaraka
+        from: lagna
+        in: [1, 4, 7, 10, 5, 9]
+    - house_of:
+        planet: amatyakaraka
+        from: lagna
+        in: [1, 4, 7, 10, 5, 9]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.6'}
+  text: Atmakaraka or amatyakaraka occupies an angle or a trine from lagna.
+  text_hi: आत्मकारक या अमात्यकारक लग्न से केंद्र या त्रिकोण में हो।
+  hi_status: draft
+- id: royal_40_7
+  name: Army chief (40.7)
+  name_hi: सेनापति (40.7)
+  category: royal_association
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - count:
+          planets: natural_malefics
+          from: atmakaraka
+          in: [3]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: atmakaraka
+          in: [6]
+          min: 1
+    - all:
+      - count:
+          planets: natural_malefics
+          from: arudha_lagna
+          in: [3]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: arudha_lagna
+          in: [6]
+          min: 1
+    - all:
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [3]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [6]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.7'}
+  text: Natural malefics tenant both the 3rd and 6th as counted from the atmakaraka, the arudha lagna, or the lagna.
+  text_hi: आत्मकारक, आरूढ़ लग्न या लग्न से गिने गए तीसरे और छठे, दोनों स्थानों में नैसर्गिक पाप ग्रह हों।
+  hi_status: draft
+- id: royal_40_8
+  name: King's minister (40.8)
+  name_hi: राजा का मंत्री (40.8)
+  category: royal_association
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - any:
+      - house_of:
+          planet: atmakaraka
+          from: lagna
+          in: [1, 4, 7, 10, 5, 9]
+      - dignity:
+          planet: atmakaraka
+          in: [exalted, own]
+    - aspect_count:
+        target: lord_9
+        planets: [atmakaraka]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.8'}
+  text: Atmakaraka, placed in an angle or trine or else exalted or own-sign, casts aspect on the 9th lord.
+  text_hi: केंद्र या त्रिकोण में स्थित, अथवा उच्च या स्वराशि का आत्मकारक, नौवें भाव के स्वामी पर दृष्टि डाले।
+  hi_status: draft
+- id: royal_40_9
+  name: Minister late in life (40.9)
+  name_hi: जीवन के उत्तरार्ध में मंत्री (40.9)
+  category: royal_association
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - not:
+        distinct_planets:
+          planets: [lord_1_from_moon, atmakaraka]
+    - house_of:
+        planet: atmakaraka
+        from: lagna
+        in: [1]
+    - joined: {point: atmakaraka, with: natural_benefics, min: 1}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.9'}
+  text: Atmakaraka is also the lord of the Moon's sign and sits in lagna together with a natural benefic.
+  text_hi: आत्मकारक ही चन्द्र राशि का स्वामी भी हो और किसी नैसर्गिक शुभ ग्रह के साथ लग्न में हो।
+  hi_status: draft
+- id: royal_40_10
+  name: Wealth through royal favour (40.10)
+  name_hi: राजकृपा से धन (40.10)
+  category: royal_association
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: atmakaraka
+        from: lagna
+        in: [5, 7, 9, 10]
+    - joined: {point: atmakaraka, with: natural_benefics, min: 1}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.10'}
+  text: Atmakaraka in the 5th, 7th, 9th or 10th house conjoined with a natural benefic.
+  text_hi: आत्मकारक पाँचवें, सातवें, नौवें या दसवें भाव में किसी नैसर्गिक शुभ ग्रह से युत हो।
+  hi_status: draft
+- id: royal_40_11
+  name: Royal association (40.11)
+  name_hi: राजसंबंध (40.11)
+  category: royal_association
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - house_of:
+        planet: arudha_9
+        from: lagna
+        in: [1]
+    - house_of:
+        planet: atmakaraka
+        from: lagna
+        in: [9]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.11'}
+  text: The A9 (arudha pada of the 9th) coincides with the lagna sign, or else the atmakaraka tenants the 9th.
+  text_hi: A9 (नौवें भाव का आरूढ़ पद) लग्न राशि में ही पड़े, अथवा आत्मकारक नौवें भाव में हो।
+  hi_status: draft
+- id: royal_40_12
+  name: Gain through royal association (40.12)
+  name_hi: राजसंबंध से लाभ (40.12)
+  category: royal_association
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 11
+        from: lagna
+        in: [11]
+    - aspect_count: {target: house_11, planets: natural_malefics, max: 0}
+    - joined: {point: atmakaraka, with: natural_benefics, min: 1}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.12'}
+  text: Lord of the 11th resides in the 11th, which receives no malefic aspect, and the atmakaraka conjoins a natural benefic.
+  text_hi: ग्यारहवें भाव का स्वामी ग्यारहवें भाव में हो, जिस पर किसी पाप ग्रह की दृष्टि न हो, और आत्मकारक की किसी नैसर्गिक
+    शुभ ग्रह से युति हो।
+  hi_status: draft
+- id: royal_40_14
+  name: Royal insignia (40.14)
+  name_hi: राजचिह्न (40.14)
+  category: royal_association
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - navamsa_count:
+        planets: [venus]
+        from: karakamsa
+        in: [4]
+        min: 1
+    - navamsa_count:
+        planets: [moon]
+        from: karakamsa
+        in: [4]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.14'}
+  - {book: Brihat Parashara Hora Shastra, ref: '33.33-35 (same placement: palaces)'}
+  text: In navamsa, Venus and Moon both occupy the 4th sign from the karakamsa.
+  text_hi: नवांश में शुक्र और चन्द्र दोनों कारकांश से चौथी राशि में हों।
+  hi_status: draft
+- id: royal_40_15
+  name: King or minister (40.15)
+  name_hi: राजा या मंत्री (40.15)
+  category: royal_association
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - distinct_planets:
+          planets: [lord_1, lord_5]
+      - same_sign:
+          planets: [lord_1, lord_5]
+      - house_of:
+          planet: lord_1
+          from: lagna
+          in: [1, 4, 7, 10, 5, 9]
+    - all:
+      - distinct_planets:
+          planets: [atmakaraka, lord_5]
+      - same_sign:
+          planets: [atmakaraka, lord_5]
+      - house_of:
+          planet: atmakaraka
+          from: lagna
+          in: [1, 4, 7, 10, 5, 9]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.15'}
+  text: Lord of the 5th conjoins either the lagna lord or the atmakaraka, with that pair placed in an angle or trine.
+  text_hi: पाँचवें भाव का स्वामी लग्न के स्वामी या आत्मकारक से युत हो, और वह जोड़ा केंद्र या त्रिकोण में हो।
+  hi_status: draft
+- id: karakamsa_raja_33_9
+  name: Raja Yoga from the karakamsa (33.9)
+  name_hi: कारकांश से राजयोग (33.9)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - navamsa_count:
+        planets: natural_benefics
+        from: karakamsa
+        in: [1]
+        min: 1
+    - navamsa_count:
+        planets: natural_malefics
+        from: karakamsa
+        in: [1]
+        max: 0
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.9-11}
+  text: A natural benefic occupies the karakamsa and no natural malefic is there; the benefic aspect on the navamsa lagna
+    is not evaluated.
+  text_hi: कोई नैसर्गिक शुभ ग्रह कारकांश में हो और वहाँ कोई नैसर्गिक पाप ग्रह न हो; नवांश लग्न पर शुभ दृष्टि का मूल्यांकन
+    नहीं किया जाता।
+  hi_status: draft
+- id: karakamsa_33_10
+  name: Wealth and learning from the karakamsa (33.10)
+  name_hi: कारकांश से धन और विद्या (33.10)
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - navamsa_count:
+        planets: natural_benefics
+        from: karakamsa
+        in: [1, 4, 7, 10, 5, 9]
+        min: 1
+    - navamsa_count:
+        planets: natural_malefics
+        from: karakamsa
+        in: [1, 4, 7, 10, 5, 9]
+        max: 0
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.9-11}
+  text: Natural benefics occupy angles or trines from the karakamsa, while none of those places holds a natural malefic.
+  text_hi: कारकांश से केंद्रों या त्रिकोणों में नैसर्गिक शुभ ग्रह हों, जबकि इनमें से किसी भी स्थान में कोई नैसर्गिक पाप ग्रह
+    न हो।
+  hi_status: draft

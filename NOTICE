@@ -1,0 +1,12 @@
+Phalit
+Copyright © 2026 Chayan Tank. Licensed under the GNU Affero General Public License, version 3 or (at your option)
+any later version: see LICENSE.
+
+Third-party code, data and fonts, with their licence texts: app/assets/licenses/third_party_notices.txt
+(written by tools/third_party_notices.py; the app shows it under Settings > About > Licences, next to the
+Flutter/pub packages' licences). In short:
+- Swiss Ephemeris 2.10.03 © Astrodienst AG, used under AGPL-3.0; ephemeris data files DE441.
+- Place data © GeoNames (geonames.org), CC BY 4.0.
+- tzdata (IANA time zone database): public domain.
+- Noto fonts: SIL Open Font License 1.1.
+- Typst and the other Rust crates: Apache-2.0 / MIT / BSD and similar permissive licences.

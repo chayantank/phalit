@@ -1,0 +1,122 @@
+# Divisional charts (vargas) and vimshopaka bala read by engine_rs/src/vargas.rs.
+# Rule keys: parts (equal parts of a sign); start (first sign of the count, keyed by all | odd | even | movable | fixed |
+# dual; an integer is an offset from the occupied sign, a sign name an absolute start); step (signs per part, default 1);
+# continuous (count on from Aries across signs); lords (planet lords instead of signs: [[lord, degrees], ...]).
+
+sources: {BPHS: Brihat Parashara Hora Shastra (Santhanam numbering). Ref = chapter.verse, BPHS_MI: 'Brihat Parashara Hora
+    Shastra, ed. with Hindi commentary by Suresh Chandra Mishra (Ranjan, 1996), vol. 1. Ref = chapter.verse', note: 'ref in
+    each varga is BPHS chapter.verse; vimshopaka weights BPHS 7.17-25, varga vishwa BPHS 7.21-25 and BPHS_MI 8.24-25.'}
+vargas:
+  D1:
+    name: Rasi
+    parts: 1
+    start: {all: 0}
+    ref: 6.5-6
+  D2:
+    name: Hora
+    lords:
+      odd:
+      - [sun, 15]
+      - [moon, 15]
+      even:
+      - [moon, 15]
+      - [sun, 15]
+    ref: 6.5-6
+    variants:
+    - {name: count_from_aries, parts: 2, continuous: true, ref: 6.5-6}
+  D3:
+    name: Drekkana
+    parts: 3
+    start: {all: 0}
+    step: 4
+    ref: 6.7-8
+    variants:
+    - {name: parivritti, parts: 3, continuous: true, ref: BPHS_MI 7.6}
+  D4:
+    name: Chaturthamsa
+    parts: 4
+    start: {all: 0}
+    step: 3
+    ref: '6.9'
+  D7:
+    name: Saptamsa
+    parts: 7
+    start: {odd: 0, even: 6}
+    ref: 6.10-11
+  D9:
+    name: Navamsa
+    parts: 9
+    start: {movable: 0, fixed: 8, dual: 4}
+    ref: '6.12'
+  D10:
+    name: Dasamsa
+    parts: 10
+    start: {odd: 0, even: 8}
+    ref: 6.13-14
+  D12:
+    name: Dvadasamsa
+    parts: 12
+    start: {all: 0}
+    ref: '6.15'
+  D16:
+    name: Shodasamsa (Kalamsa)
+    parts: 16
+    start: {movable: aries, fixed: leo, dual: sagittarius}
+    ref: '6.16'
+  D20:
+    name: Vimsamsa
+    parts: 20
+    start: {movable: aries, fixed: sagittarius, dual: leo}
+    ref: 6.17-21
+  D24:
+    name: Chaturvimsamsa
+    parts: 24
+    start: {odd: leo, even: cancer}
+    ref: 6.22-23
+  D27: {name: 'Saptavimsamsa (Nakshatramsa, Bhamsa)', parts: 27, continuous: true, ref: 6.24-26}
+  D30:
+    name: Trimsamsa
+    lords:
+      odd:
+      - [mars, 5]
+      - [saturn, 5]
+      - [jupiter, 8]
+      - [mercury, 7]
+      - [venus, 5]
+      even:
+      - [venus, 5]
+      - [mercury, 7]
+      - [jupiter, 8]
+      - [saturn, 5]
+      - [mars, 5]
+    ref: 6.27-28
+  D40:
+    name: Khavedamsa (Chatvarimsamsa)
+    parts: 40
+    start: {odd: aries, even: libra}
+    ref: 6.29-30
+  D45:
+    name: Akshavedamsa
+    parts: 45
+    start: {movable: aries, fixed: leo, dual: sagittarius}
+    ref: 6.31-32
+  D60:
+    name: Shashtiamsa
+    parts: 60
+    start: {all: 0}
+    ref: 6.33-41; BPHS_MI 7.32 (count from the occupied sign)
+    variants:
+    - name: from_aries
+      parts: 60
+      start: {all: aries}
+      ref: 6.33-41
+vimshopaka:
+  ref_scheme: 7.17-25
+  schemes:
+    shadvarga: {D1: 6, D2: 2, D3: 4, D9: 5, D12: 2, D30: 1}
+    saptavarga: {D1: 5, D2: 2, D3: 3, D7: 2.5, D9: 4.5, D12: 2, D30: 1}
+    dasavarga: {D1: 3, D2: 1.5, D3: 1.5, D7: 1.5, D9: 1.5, D10: 1.5, D12: 1.5, D16: 1.5, D30: 1.5, D60: 5}
+    shodasavarga: {D1: 3.5, D2: 1, D3: 1, D4: 0.5, D7: 0.5, D9: 3, D10: 0.5, D12: 0.5, D16: 2, D20: 0.5, D24: 0.5, D27: 0.5,
+      D30: 1, D40: 0.5, D45: 0.5, D60: 4}
+  varga_vishwa: {own: 20, great_friend: 18, friend: 15, neutral: 10, enemy: 7, great_enemy: 5}
+  grades: {not_auspicious_below: 5, some_good_below: 10, mediocre_up_to: 15}

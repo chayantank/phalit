@@ -1,0 +1,43 @@
+name: Reading or source correction
+description: A yoga, reading, table or calculation differs from the classical source it cites.
+labels: [content]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Corrections are checked against the text itself, so please give the exact reference. Use made-up birth
+        data or a well-known public event if an example chart is needed.
+  - type: input
+    id: item
+    attributes:
+      label: Yoga, reading or value
+      description: Its name as shown in the app or report, or the value that looks wrong.
+      placeholder: "Gaja Kesari Yoga"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Book, chapter and verse, or book and page for a modern work.
+      placeholder: "Brihat Parashara Hora Shastra 36.3"
+    validations:
+      required: true
+  - type: textarea
+    id: text_says
+    attributes:
+      label: What the source says
+      description: The relevant verse or passage, and the edition or translation you used.
+    validations:
+      required: true
+  - type: textarea
+    id: app_says
+    attributes:
+      label: What Phalit says or calculates
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example chart (optional)
+      description: Date, time and place of a made-up or public chart where the difference shows.

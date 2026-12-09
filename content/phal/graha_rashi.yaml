@@ -1,0 +1,4305 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: phal_gr_sun_aries
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.1'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 124}
+  text: The Sun is exalted in Aries, and the classics see a capable, well-known person with a strong drive to lead and to
+    start new things. Travel and an active, competitive life suit this placement, and courage comes naturally. Finances can
+    swing rather than build steadily, and impulsiveness or a quick temper is the thing to manage.
+  text_hi: सूर्य मेष राशि में उच्च का होता है। शास्त्र ऐसे जातक को योग्य, प्रसिद्ध और आगे बढ़कर नेतृत्व करने वाला बताते हैं।
+    यात्रा और सक्रिय, प्रतिस्पर्धी जीवन इसके अनुकूल है तथा साहस स्वाभाविक रहता है। धन स्थिर रूप से जमा होने के बजाय उतार-चढ़ाव
+    दिखा सकता है; आवेग और जल्दी क्रोध पर संयम रखना चाहिए।
+  hi_status: draft
+  note: BJ 18.1 gives only modest wealth; Raman lists wealth with variable fortune. BJ excludes the exact exaltation degree,
+    which has its own entry (phal_gr_sun_aries_deep).
+- id: phal_gr_sun_aries_deep
+  topic: wealth
+  tier: secondary
+  tone: favourable
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [sun]
+        signs: [aries]
+        min: 1
+    - degree_in_sign: {point: sun, min: 9, max: 10}
+  source:
+  - {book: 'Brihat Jataka', ref: '18.1 and translator''s note (a)'}
+  text: 'The translator''s note to Brihat Jataka promises far more here than the ordinary Aries reading: substantial
+    wealth, a settled home base, people working under the native, and wide fame and competence. Treat it as a strong
+    amplifier, to be confirmed by the rest of the chart.'
+  text_hi: 'बृहज्जातक के अनुवादक की टिप्पणी के अनुसार यहाँ सामान्य मेष-फल से कहीं अधिक फल मिलता है: अच्छा धन, स्थिर
+    निवास, अधीन काम करने वाले लोग, और व्यापक यश व योग्यता। इसे सूर्य के बल को बढ़ाने वाला योग मानें और कुंडली के अन्य
+    भागों से पुष्टि करें।'
+  hi_status: draft
+  note: 'Varahamihira''s verse only excludes the exaltation degree from the Aries result; the positive result for that degree
+    is in the translator''s note (a), probably from a commentary, so tier secondary. Degree window 9-10 (the tenth degree)
+    is our reading of ''exaltation degree'' (core.yaml: Sun deep exaltation 10 Aries).'
+- id: phal_gr_sun_taurus
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [taurus]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.1'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 124}
+  text: With the Sun in Taurus the native tends to be steady, reflective and self-assured, with a taste for music, fragrance
+    and fine things. Trade in goods such as textiles, cosmetics or luxury items is a classical indication. Action can be slow
+    to start, and the texts note some friction in dealings with women, so patience and tact in close relationships help.
+  text_hi: सूर्य वृषभ राशि में हो तो जातक स्थिर, विचारशील और आत्मविश्वासी होता है तथा संगीत, सुगंध और सुंदर वस्तुओं में रुचि
+    रखता है। वस्त्र, सौंदर्य-प्रसाधन या विलास की वस्तुओं का व्यापार शास्त्रीय संकेत है। काम शुरू करने में देर हो सकती है और
+    स्त्रियों से व्यवहार में कुछ खिंचाव बताया गया है, इसलिए निकट संबंधों में धैर्य और विवेक रखें।
+  hi_status: draft
+- id: phal_gr_sun_gemini
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [gemini]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.2'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 124}
+  text: The Sun in Gemini gives an educated, articulate mind with a gift for language, analysis and technical study; the texts
+    name astrology and the calculating sciences in particular. Prosperity is promised through learning. The native is courteous
+    and a good talker, though sometimes reserved, and is better at absorbing and organising knowledge than at inventing it.
+  text_hi: सूर्य मिथुन राशि में हो तो जातक शिक्षित और वाक्पटु होता है, भाषा, विश्लेषण और तकनीकी अध्ययन में निपुण; शास्त्र
+    विशेष रूप से ज्योतिष और गणित-संबंधी विद्याओं का उल्लेख करते हैं। विद्या से समृद्धि का वचन है। जातक विनम्र और अच्छा वक्ता
+    होता है, कभी-कभी संकोची भी; नया आविष्कार करने से अधिक ज्ञान को ग्रहण और व्यवस्थित करने में कुशल रहता है।
+  hi_status: draft
+- id: phal_gr_sun_cancer
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.2'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 124}
+  text: In Cancer the Sun makes the native independent-minded but sometimes sharp in manner. The classics describe a working
+    life spent largely in the service of others, with much tiring travel; money comes and goes, and contentment does not come
+    easily. Attention to digestion and general vitality is advised, and an interest in astrology or other subtle subjects
+    is common.
+  text_hi: सूर्य कर्क राशि में हो तो जातक स्वतंत्र विचारों वाला पर कभी-कभी कठोर व्यवहार वाला होता है। शास्त्रों के अनुसार
+    उसका कार्य-जीवन अधिकतर दूसरों की सेवा में और थकाने वाली यात्राओं में बीतता है; धन आता-जाता रहता है और संतोष आसानी से नहीं
+    मिलता। पाचन और जीवन-शक्ति का ध्यान रखें; ज्योतिष जैसे सूक्ष्म विषयों में रुचि प्रायः रहती है।
+  hi_status: draft
+  note: 'BJ 18.2: lacking wealth; Raman: wealthy but unhappy and in poor health. Fortune depends on the rest of the chart.'
+- id: phal_gr_sun_leo
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.2'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 124}
+  text: 'The Sun is in its own sign in Leo, giving strength, independence and natural authority. The native organises well,
+    holds firm views, can be generous and public-spirited, and often becomes known in his or her field. A love of open country
+    and solitude is typical. The caution is rigidity: stubbornness can override good judgement, so listening to advice pays.'
+  text_hi: सूर्य सिंह राशि में स्वगृही होता है, जो बल, स्वतंत्रता और स्वाभाविक अधिकार देता है। जातक अच्छा संगठनकर्ता, दृढ़
+    विचारों वाला, उदार और लोकहित में रुचि रखने वाला होता है और अपने क्षेत्र में प्रायः प्रसिद्ध होता है। खुले प्रकृति-स्थल
+    और एकांत उसे प्रिय होते हैं। सावधानी यह है कि हठ विवेक पर हावी न हो; दूसरों की सलाह सुनना लाभ देता है।
+  hi_status: draft
+  note: BJ 18.2 calls the native strong but unwise; Raman describes a capable, generous and famous person. The text follows
+    the strength and independence both share.
+- id: phal_gr_sun_virgo
+  topic: education
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [virgo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.2'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 124}
+  text: 'With the Sun in Virgo the mind is precise and cultured: writing, languages, mathematics, art and practical worldly
+    knowledge come easily, and the memory is good. The build tends to be slight or delicate. The native can be reserved yet
+    enjoys appreciation, and does best in work where careful skill and analysis are valued.'
+  text_hi: 'सूर्य कन्या राशि में हो तो बुद्धि सूक्ष्म और सुसंस्कृत होती है: लेखन, भाषाएँ, गणित, कला और व्यावहारिक ज्ञान सहज
+    आते हैं और स्मरण-शक्ति अच्छी रहती है। शरीर प्रायः हल्का या कोमल होता है। जातक संकोची होते हुए भी प्रशंसा पसंद करता है
+    और ऐसे काम में सफल होता है जहाँ बारीक कौशल और विश्लेषण की कद्र हो।'
+  hi_status: draft
+- id: phal_gr_sun_libra
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [libra]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 124}
+  text: The Sun is debilitated in Libra, so its confidence and authority work less smoothly. The classics describe a restless,
+    travelling life and links with trades such as beverages, chemicals or metal work. The native can be popular and frank
+    but also proud or tactless. Self-discipline, moderation with alcohol and steady ethics bring out the better side of this
+    placement.
+  text_hi: सूर्य तुला राशि में नीच का होता है, इसलिए उसका आत्मविश्वास और अधिकार सहजता से काम नहीं करते। शास्त्र अस्थिर, यात्राओं
+    वाला जीवन और पेय, रसायन या धातु-कर्म जैसे व्यवसायों से संबंध बताते हैं। जातक लोकप्रिय और स्पष्टवादी हो सकता है पर अभिमानी
+    या रूखा भी। आत्म-अनुशासन, मद्यपान में संयम और स्थिर नैतिकता इस स्थिति का अच्छा पक्ष उभारते हैं।
+  hi_status: draft
+- id: phal_gr_sun_libra_sens
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [libra]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 124}
+  text: 'Both Brihat Jataka and Raman attach moral cautions to the debilitated Sun in Libra: a pull toward intoxicants and
+    toward conduct that others may judge harshly. Raman adds loose morals and arrogance. Mention this only when other factors
+    in the chart point the same way.'
+  text_hi: 'बृहज्जातक और रमन दोनों तुला के नीच सूर्य के साथ नैतिक चेतावनी जोड़ते हैं: नशे की ओर झुकाव और ऐसा आचरण जिसे दूसरे
+    कठोरता से आँकें। रमन शिथिल नैतिकता और अहंकार भी जोड़ते हैं। इसे तभी कहें जब कुंडली के अन्य कारक भी यही दिखाएँ।'
+  hi_status: draft
+- id: phal_gr_sun_scorpio
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII pp. 124-125}
+  text: In Scorpio the Sun gives boldness, intensity and a readiness to act. Brihat Jataka links it with skill in weapons
+    and Raman with surgical and military ability, so work in defence, surgery, chemistry or other high-risk technical fields
+    suits it. The weakness is rash, harsh or stubborn behaviour; thinking before acting protects both money and relationships.
+  text_hi: सूर्य वृश्चिक राशि में हो तो साहस, तीव्रता और तुरंत कर्म करने की तत्परता देता है। बृहज्जातक इसे शस्त्र-कौशल से
+    और रमन शल्य-चिकित्सा व सैन्य योग्यता से जोड़ते हैं, इसलिए रक्षा, शल्य-चिकित्सा, रसायन या जोखिम वाले तकनीकी क्षेत्र अनुकूल
+    हैं। कमजोरी है जल्दबाज़ी, कठोरता और हठ; सोच-समझकर कदम उठाने से धन और संबंध दोनों सुरक्षित रहते हैं।
+  hi_status: draft
+  note: BJ 18.3 says earnings come through work with poisons; another reading (translator's note) says the earnings slip away.
+- id: phal_gr_sun_sagittarius
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [sagittarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 125}
+  text: The Sun in Sagittarius gives a principled, independent person who earns respect from learned and good people. Prosperity
+    is indicated, and the texts mention skill in medicine and in crafts or sculpture; a religious or philosophical bent is
+    common. A quick temper and obstinacy are the main faults to watch.
+  text_hi: सूर्य धनु राशि में हो तो जातक सिद्धांतवादी और स्वतंत्र होता है तथा विद्वानों और सज्जनों से सम्मान पाता है। समृद्धि
+    का संकेत है और शास्त्र चिकित्सा तथा शिल्प या मूर्तिकला में निपुणता बताते हैं; धार्मिक या दार्शनिक झुकाव प्रायः रहता है।
+    जल्दी क्रोध और हठ मुख्य दोष हैं जिन पर ध्यान रखें।
+  hi_status: draft
+- id: phal_gr_sun_capricorn
+  topic: career
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [capricorn]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 125}
+  text: 'In Capricorn the Sun is in an unfriendly sign, and the classics are cautious: work may fall below the native''s station,
+    earnings stay modest, and the temperament can be close-fisted or stubborn. Raman also notes real strengths: firmness,
+    prudence, wit and a willingness to oblige. Building skills, choosing dignified work and guarding against greed or meddling
+    lift the results.'
+  text_hi: 'सूर्य मकर राशि में शत्रु-राशि में होता है और शास्त्र सतर्क फल बताते हैं: काम जातक की प्रतिष्ठा से नीचे का हो सकता
+    है, आय सीमित रहती है और स्वभाव कंजूस या हठी हो सकता है। रमन वास्तविक गुण भी बताते हैं: दृढ़ता, विवेक, विनोदप्रियता और
+    सहायता की तत्परता। कौशल बढ़ाना, सम्मानजनक काम चुनना और लोभ व दखलंदाज़ी से बचना फल को उन्नत करता है।'
+  hi_status: draft
+- id: phal_gr_sun_aquarius
+  topic: wealth
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.4'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 125}
+  text: The Sun in Aquarius, Saturn's sign, is considered a difficult position. Recognition and material security come slowly,
+    and the native may feel that effort is not rewarded in proportion. Raman also credits unusual talents and self-respect.
+    Patient, honest work and realistic expectations make the most of this placement.
+  text_hi: सूर्य शनि की राशि कुंभ में कठिन स्थिति माना जाता है। मान-सम्मान और आर्थिक सुरक्षा धीरे-धीरे आते हैं और जातक को
+    लग सकता है कि परिश्रम के अनुपात में फल नहीं मिल रहा। रमन असाधारण प्रतिभा और आत्म-सम्मान भी बताते हैं। धैर्यपूर्ण, ईमानदार
+    परिश्रम और व्यावहारिक अपेक्षाएँ इस स्थिति का सर्वोत्तम उपयोग कराती हैं।
+  hi_status: draft
+- id: phal_gr_sun_aquarius_sens
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.4'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 125}
+  text: Brihat Jataka links the Sun in Aquarius with poverty, lack of property and no sons, and Raman also speaks of poverty
+    and ill luck. Judge wealth and children from the 2nd and 5th houses and their lords before saying anything about either.
+  text_hi: बृहज्जातक कुंभ के सूर्य को निर्धनता, संपत्ति के अभाव और पुत्र न होने से जोड़ता है, और रमन भी दरिद्रता व दुर्भाग्य
+    बताते हैं। धन और संतान के बारे में कुछ कहने से पहले द्वितीय और पंचम भाव तथा उनके स्वामियों का विचार करें।
+  hi_status: draft
+- id: phal_gr_sun_pisces
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [sun]
+      signs: [pisces]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.4'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 125}
+  text: The Sun in Pisces gives a peaceful, religious-minded and generally prosperous person. The classics tie earnings to
+    the sea and water-borne trade such as pearls, shipping or liquids, and the native is liked and respected by women. Generosity
+    can turn into overspending, so some financial discipline is wise.
+  text_hi: सूर्य मीन राशि में हो तो जातक शांत, धर्मनिष्ठ और प्रायः समृद्ध होता है। शास्त्र आय को समुद्र और जल-मार्ग के व्यापार,
+    जैसे मोती, जहाज़रानी या तरल पदार्थों से जोड़ते हैं, और स्त्रियाँ जातक को पसंद व सम्मान करती हैं। उदारता फिज़ूलखर्ची में
+    न बदले, इसके लिए आर्थिक अनुशासन रखें।
+  hi_status: draft
+- id: phal_gr_moon_aries
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.1'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 125}
+  text: With the Moon in Aries the native is quick, enterprising and restless, decides fast, loves travel and does not stay
+    angry for long. Self-respect and courage are strong, and he or she is often the eldest or the leader among siblings. Wealth
+    tends not to stay put, the mind can be changeable, and care around water and knocks to the head is traditional advice.
+  text_hi: चंद्रमा मेष राशि में हो तो जातक फुर्तीला, उद्यमी और चंचल होता है, जल्दी निर्णय लेता है, यात्रा पसंद करता है और
+    देर तक क्रोध नहीं रखता। आत्म-सम्मान और साहस प्रबल रहते हैं और प्रायः भाई-बहनों में बड़ा या अगुवा होता है। धन टिकता नहीं,
+    मन बदलता रहता है, और जल तथा सिर की चोट से सावधानी की पारंपरिक सलाह है।
+  hi_status: draft
+- id: phal_gr_moon_taurus
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [taurus]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.2'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 125}
+  text: The Moon is exalted in Taurus, giving an attractive, graceful and patient person with natural authority and a generous
+    hand. Friends find the native loyal, and people in general like him or her. Appetite and love of comfort are strong, and
+    colds or phlegm can trouble. The classics say life grows happier from middle age onward, after a harder start.
+  text_hi: चंद्रमा वृषभ राशि में उच्च का होता है, जो आकर्षक, सुंदर चाल वाला, धैर्यवान, स्वाभाविक प्रभाव वाला और उदार जातक
+    देता है। मित्र उसे निष्ठावान पाते हैं और लोग सामान्यतः उसे पसंद करते हैं। भूख और सुख-सुविधा की चाह प्रबल रहती है, कफ या
+    सर्दी-जुकाम परेशान कर सकते हैं। शास्त्रों के अनुसार आरंभिक कठिनाई के बाद मध्य आयु से जीवन अधिक सुखी होता है।
+  hi_status: draft
+  note: BJ 17.2 also mentions periods of separation from kin, wealth and sons, and daughters in the family; Raman omits this.
+- id: phal_gr_moon_gemini
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [gemini]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.3'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 125}
+  text: In Gemini the Moon gives a quick, witty and well-read mind, a pleasant voice and a talent for sensing what others
+    are thinking. Communication, diplomacy, teaching, music and dance all suit the native. Charm and a romantic streak are
+    strong; the main need is focus, because many interests can scatter energy.
+  text_hi: चंद्रमा मिथुन राशि में हो तो बुद्धि तेज़, विनोदी और पढ़ी-लिखी होती है, वाणी मधुर होती है और दूसरों के मन की बात
+    भाँपने की क्षमता रहती है। संवाद, कूटनीति, अध्यापन, संगीत और नृत्य जातक के अनुकूल हैं। आकर्षण और रोमानी स्वभाव प्रबल रहते
+    हैं; मुख्य आवश्यकता एकाग्रता की है, क्योंकि अनेक रुचियाँ ऊर्जा बिखेर सकती हैं।
+  hi_status: draft
+- id: phal_gr_moon_cancer
+  topic: family
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.4'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII pp. 125-126}
+  text: 'The Moon is in its own sign in Cancer: the native is sensitive, kind, prudent and devoted to friends, and responds
+    far better to gentle words than to pressure. Property and homes are well indicated, and interest in astrology or reflective
+    study is common. Finances rise and fall in cycles, so saving in good phases is wise. Water, gardens and nature refresh
+    the mind.'
+  text_hi: 'चंद्रमा कर्क राशि में स्वगृही होता है: जातक संवेदनशील, दयालु, विवेकी और मित्रों के प्रति समर्पित होता है, और दबाव
+    से अधिक मीठे शब्दों से मानता है। भूमि-भवन का अच्छा योग है और ज्योतिष या चिंतनशील अध्ययन में रुचि प्रायः रहती है। धन चंद्रमा
+    की कलाओं की तरह घटता-बढ़ता है, इसलिए अच्छे समय में बचत करें। जल, बाग़-बगीचे और प्रकृति मन को ताज़ा करते हैं।'
+  hi_status: draft
+- id: phal_gr_moon_leo
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.5'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 126}
+  text: 'With the Moon in Leo the native is proud, brave, generous and firm in principle, with an aristocratic, ambitious
+    streak and a strong attachment to the mother. Hills and open country appeal. Temper is the weak point: small slights can
+    rankle for long, and worry, stomach or dental trouble follow stress. Calm habits and regular meals help.'
+  text_hi: 'चंद्रमा सिंह राशि में हो तो जातक स्वाभिमानी, साहसी, उदार और सिद्धांतों पर दृढ़ होता है, उसमें कुलीनता और महत्वाकांक्षा
+    रहती है और माता से गहरा लगाव होता है। पहाड़ और खुले स्थान उसे भाते हैं। क्रोध कमज़ोर पक्ष है: छोटी बातें देर तक मन में
+    रहती हैं, और तनाव से चिंता, पेट या दाँत की तकलीफ़ हो सकती है। शांत दिनचर्या और नियमित भोजन सहायक हैं।'
+  hi_status: draft
+  note: BJ 17.5 and Raman also mention few sons and dislike of (or by) women; omitted from the client text.
+- id: phal_gr_moon_virgo
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [virgo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.6'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 126}
+  text: The Moon in Virgo gives modest, pleasant manners, gentle speech and a truthful, intelligent nature. Arts such as music,
+    dance, painting and writing come easily, along with learning and an interest in astrology. Comfort is usually assured,
+    sometimes through other people's property or by living away from the birthplace.
+  text_hi: चंद्रमा कन्या राशि में हो तो व्यवहार विनम्र और सुखद, वाणी कोमल, और स्वभाव सत्यनिष्ठ व बुद्धिमान होता है। संगीत,
+    नृत्य, चित्रकला और लेखन जैसी कलाएँ सहज आती हैं, साथ में विद्या और ज्योतिष में रुचि भी। सुख-सुविधा प्रायः मिलती है, कभी
+    दूसरों की संपत्ति के माध्यम से या जन्मस्थान से दूर रहकर।
+  hi_status: draft
+  note: 'BJ 17.6 and Raman: many daughters and few sons; omitted from the client text.'
+- id: phal_gr_moon_libra
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [libra]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 126}
+  text: With the Moon in Libra the native is fair-minded, principled and respectful toward teachers and holy people, with
+    a sharp, far-sighted intelligence. Trade and business bring wealth, travel is frequent, and the native may receive an
+    honorary title or a respected name. The physique can be slight, so health needs care, and some relatives may stay cool
+    despite the support the native gives the family.
+  text_hi: चंद्रमा तुला राशि में हो तो जातक न्यायप्रिय, सिद्धांतवादी और गुरुजनों व संतों का आदर करने वाला होता है, उसकी बुद्धि
+    तीक्ष्ण और दूरदर्शी होती है। व्यापार से धन आता है, यात्राएँ अधिक होती हैं और कोई सम्मानसूचक उपाधि या नाम मिल सकता है।
+    शरीर दुबला हो सकता है, इसलिए स्वास्थ्य का ध्यान रखें; परिवार का सहारा बनने पर भी कुछ संबंधी उदासीन रह सकते हैं।
+  hi_status: draft
+- id: phal_gr_moon_scorpio
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 126}
+  text: The Moon is debilitated in Scorpio, so emotions run deep and can be hard to read. The native is resilient and often
+    wins regard from people in authority, and Raman also notes wealth. Childhood can be demanding. Openness and letting go
+    of grudges are the main areas of growth.
+  text_hi: चंद्रमा वृश्चिक राशि में नीच का होता है, इसलिए भावनाएँ गहरी और कठिनाई से समझ में आने वाली होती हैं। जातक जुझारू
+    होता है और प्रायः सत्ता से जुड़े लोगों का सम्मान पाता है; रमन धन भी बताते हैं। बचपन कुछ कठिन हो सकता है। खुलापन और मन
+    की गाँठें छोड़ना विकास के मुख्य क्षेत्र हैं।
+  hi_status: draft
+  note: 'BJ 17.8: not straightforward, hides faults; Raman''s list has both ''frank'' and ''simulator''.'
+- id: phal_gr_moon_scorpio_sens
+  topic: family
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 126}
+  text: Brihat Jataka links the Moon in Scorpio with separation from parents and teachers and with illness in early childhood;
+    Raman adds difficulty with progeny. Read these only alongside the 4th, 9th and 5th houses and their lords.
+  text_hi: बृहज्जातक वृश्चिक के चंद्रमा को माता-पिता और गुरुओं से वियोग तथा बचपन में रोग से जोड़ता है; रमन संतान-संबंधी कठिनाई
+    जोड़ते हैं। इन्हें केवल चतुर्थ, नवम और पंचम भाव तथा उनके स्वामियों के साथ मिलाकर ही पढ़ें।
+  hi_status: draft
+- id: phal_gr_moon_sagittarius
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [sagittarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.9'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 126}
+  text: In Sagittarius the Moon gives a deep, inventive mind, eloquence and a gift for writing and the fine arts. Inheritance
+    from the father's side is indicated, and the native is generous and active in many undertakings. He or she cannot be forced
+    but readily responds to kindness. Raman adds a supportive spouse and a happy family life, while relations with wider kin
+    can be uneasy.
+  text_hi: चंद्रमा धनु राशि में हो तो बुद्धि गहरी और आविष्कारशील होती है, वाणी प्रभावी होती है और लेखन व ललित कलाओं में प्रतिभा
+    रहती है। पिता की ओर से विरासत का संकेत है, और जातक उदार तथा अनेक कार्यों में सक्रिय रहता है। उसे दबाव से नहीं, स्नेह से
+    मनाया जा सकता है। रमन सहयोगी जीवनसाथी और सुखी पारिवारिक जीवन जोड़ते हैं; दूर के संबंधियों से कुछ असहजता रह सकती है।
+  hi_status: draft
+- id: phal_gr_moon_capricorn
+  topic: family
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [capricorn]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 127}
+  text: With the Moon in Capricorn the native is devoted to spouse and children, quick to grasp what is said, clever and strategic.
+    Work may proceed at an unhurried pace, cold climates do not suit, and travel is frequent. The classics warn against a
+    calculating or hard-hearted streak and against piety kept up only for show; genuine generosity balances this placement.
+  text_hi: चंद्रमा मकर राशि में हो तो जातक जीवनसाथी और संतान के प्रति समर्पित, बात को तुरंत समझने वाला, चतुर और रणनीतिक होता
+    है। काम की गति धीमी हो सकती है, ठंडा वातावरण अनुकूल नहीं रहता और यात्राएँ अधिक होती हैं। शास्त्र हिसाबी या कठोर स्वभाव
+    और दिखावे की धार्मिकता से सावधान करते हैं; सच्ची उदारता इस स्थिति को संतुलित करती है।
+  hi_status: draft
+  note: BJ 17.10 and Raman also speak of low morals and stinginess; omitted from the client text.
+- id: phal_gr_moon_aquarius
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.11'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 127}
+  text: The Moon in Aquarius brings a tall, sturdy build, great stamina and loyalty to friends. Fortunes rise and fall sharply
+    over the course of life. Raman sees an intuitive, artistic and diplomatic mind with a mystical or healing bent, and a
+    fondness for flowers and fragrance is classical. Hearing should be looked after.
+  text_hi: चंद्रमा कुंभ राशि में हो तो शरीर लंबा और मज़बूत, सहनशक्ति अधिक और मित्रों के प्रति निष्ठा होती है। जीवन में भाग्य
+    तेज़ी से चढ़ता-उतरता है। रमन अंतर्ज्ञानी, कलात्मक और कूटनीतिक मन देखते हैं जिसमें रहस्य-विद्या या उपचार की ओर झुकाव हो;
+    फूलों और सुगंध का शौक़ शास्त्रीय संकेत है। सुनने की क्षमता का ध्यान रखें।
+  hi_status: draft
+  note: 'Strong disagreement: BJ 17.11 describes wrongful acts and interest in others'' partners and property (see phal_gr_moon_aquarius_sens);
+    Raman calls the native pure-minded and intuitive.'
+- id: phal_gr_moon_aquarius_sens
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.11'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 127}
+  text: Brihat Jataka attributes to the Moon in Aquarius a pull toward other people's partners and property and toward wrongful
+    acts. Raman does not repeat this and instead calls the native pure-minded. Mention it only if other factors agree.
+  text_hi: बृहज्जातक कुंभ के चंद्रमा को दूसरों के जीवनसाथी और संपत्ति की ओर आकर्षण तथा अनुचित कर्मों से जोड़ता है। रमन ऐसा
+    नहीं कहते, बल्कि जातक को शुद्ध मन वाला बताते हैं। इसे तभी कहें जब अन्य कारक भी सहमत हों।
+  hi_status: draft
+- id: phal_gr_moon_pisces
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [pisces]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '17.12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 127}
+  text: With the Moon in Pisces the native is good-looking, learned and well regarded, fond of spouse, family and fine clothes,
+    and able to overcome opponents. Wealth is indicated, including through water-related trade and from unexpected or hidden
+    sources. Raman adds a spiritual turn later in life. Being guided by a partner's counsel comes naturally.
+  text_hi: चंद्रमा मीन राशि में हो तो जातक सुंदर, विद्वान और प्रतिष्ठित होता है, जीवनसाथी, परिवार और अच्छे वस्त्रों का शौक़ीन
+    होता है और विरोधियों पर विजय पाता है। धन का योग है, जल से जुड़े व्यापार और अप्रत्याशित या गुप्त स्रोतों से भी। रमन बाद
+    की आयु में आध्यात्मिक झुकाव जोड़ते हैं। जीवनसाथी की सलाह मानना जातक के स्वभाव में रहता है।
+  hi_status: draft
+- id: phal_gr_moon_aries_asp_mars
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [aries]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mars]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+  note: 'BJ 19.9: aspect results are full, partial or small as the Moon is vargottama, in her own navamsa or elsewhere (navamsa
+    scaling not encoded).'
+- id: phal_gr_moon_aries_asp_mercury
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [aries]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises learning and scholarly ability. The result is fullest when both the Moon and the
+    aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार विद्या और विद्वत्ता का फल मिलता है। चंद्रमा और दृष्टि डालने वाला ग्रह दोनों
+    बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_aries_asp_jupiter
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [aries]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises a life of comfort and standing comparable to people in high office. The result is
+    fullest when both the Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार उच्च पद वालों जैसी सुख-सुविधा और प्रतिष्ठा का फल मिलता है। चंद्रमा और
+    दृष्टि डालने वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_aries_asp_venus
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [aries]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [venus]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises refined, well-mannered conduct (another reading: success in trade). The result is
+    fullest when both the Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार सुसंस्कृत, शिष्ट आचरण (दूसरे पाठ में: व्यापार में सफलता) का फल मिलता है।
+    चंद्रमा और दृष्टि डालने वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_aries_asp_saturn
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [aries]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [saturn]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka reads a pull toward dishonest gain. Treat this as a tendency to confirm from the rest of the
+    chart, not as a verdict on its own.'
+  text_hi: 'इस दृष्टि से बृहज्जातक अनुचित तरीक़ों से लाभ की ओर झुकाव बताता है। इसे स्वतंत्र निर्णय नहीं, केवल एक
+    प्रवृत्ति मानें जिसकी पुष्टि कुंडली के अन्य भागों से हो।'
+  hi_status: draft
+- id: phal_gr_moon_aries_asp_sun
+  topic: wealth
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [aries]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [sun]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka reads financial hardship. Treat this as a tendency to confirm from the rest of the chart, not as
+    a verdict on its own.'
+  text_hi: 'इस दृष्टि से बृहज्जातक आर्थिक कठिनाई बताता है। इसे स्वतंत्र निर्णय नहीं, केवल एक प्रवृत्ति मानें जिसकी
+    पुष्टि कुंडली के अन्य भागों से हो।'
+  hi_status: draft
+- id: phal_gr_moon_taurus_asp_mars
+  topic: wealth
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [taurus]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mars]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka reads financial hardship. Treat this as a tendency to confirm from the rest of the chart, not as
+    a verdict on its own.'
+  text_hi: 'इस दृष्टि से बृहज्जातक आर्थिक कठिनाई बताता है। इसे स्वतंत्र निर्णय नहीं, केवल एक प्रवृत्ति मानें जिसकी
+    पुष्टि कुंडली के अन्य भागों से हो।'
+  hi_status: draft
+- id: phal_gr_moon_taurus_asp_mercury
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [taurus]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka reads a pull toward dishonest gain. Treat this as a tendency to confirm from the rest of the
+    chart, not as a verdict on its own.'
+  text_hi: 'इस दृष्टि से बृहज्जातक अनुचित तरीक़ों से लाभ की ओर झुकाव बताता है। इसे स्वतंत्र निर्णय नहीं, केवल एक
+    प्रवृत्ति मानें जिसकी पुष्टि कुंडली के अन्य भागों से हो।'
+  hi_status: draft
+- id: phal_gr_moon_taurus_asp_jupiter
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [taurus]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises public respect (another reading: wealth and rule). The result is fullest when both the
+    Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार जन-सम्मान (दूसरे पाठ में: धन और शासन) का फल मिलता है। चंद्रमा और दृष्टि
+    डालने वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_taurus_asp_venus
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [taurus]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [venus]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_taurus_asp_saturn
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [taurus]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [saturn]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises wealth. The result is fullest when both the Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार धन-संपत्ति का फल मिलता है। चंद्रमा और दृष्टि डालने वाला ग्रह दोनों बलवान
+    हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_taurus_asp_sun
+  topic: career
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [taurus]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [sun]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises a livelihood in the service of an employer. The result is fullest when both the Moon and
+    the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार किसी नियोक्ता की सेवा से आजीविका का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_gemini_asp_mars
+  topic: career
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [gemini]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mars]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises trade in arms, metals or tools. The result is fullest when both the Moon and the
+    aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार शस्त्र, धातु या औज़ारों का व्यापार का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_gemini_asp_mercury
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [gemini]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_gemini_asp_jupiter
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [gemini]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises learning and scholarly ability. The result is fullest when both the Moon and the
+    aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार विद्या और विद्वत्ता का फल मिलता है। चंद्रमा और दृष्टि डालने वाला ग्रह दोनों
+    बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_gemini_asp_venus
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [gemini]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [venus]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises fearlessness. The result is fullest when both the Moon and the aspecting planet are
+    strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार निर्भयता का फल मिलता है। चंद्रमा और दृष्टि डालने वाला ग्रह दोनों बलवान हों
+    तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_gemini_asp_saturn
+  topic: career
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [gemini]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [saturn]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises skilled manual craft such as textiles. The result is fullest when both the Moon and the
+    aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार वस्त्र-निर्माण जैसा हस्त-कौशल का फल मिलता है। चंद्रमा और दृष्टि डालने वाला
+    ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_gemini_asp_sun
+  topic: wealth
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [gemini]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [sun]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka reads financial hardship. Treat this as a tendency to confirm from the rest of the chart, not as
+    a verdict on its own.'
+  text_hi: 'इस दृष्टि से बृहज्जातक आर्थिक कठिनाई बताता है। इसे स्वतंत्र निर्णय नहीं, केवल एक प्रवृत्ति मानें जिसकी
+    पुष्टि कुंडली के अन्य भागों से हो।'
+  hi_status: draft
+- id: phal_gr_moon_cancer_asp_mars
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [cancer]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mars]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises bravery suited to defence, police or other uniformed service. The result is fullest when
+    both the Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार रक्षा, पुलिस या अन्य वर्दीधारी सेवा के योग्य वीरता का फल मिलता है। चंद्रमा
+    और दृष्टि डालने वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_cancer_asp_mercury
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [cancer]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises talent as a writer or author. The result is fullest when both the Moon and the aspecting
+    planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार लेखक या ग्रंथकार की प्रतिभा का फल मिलता है। चंद्रमा और दृष्टि डालने वाला
+    ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_cancer_asp_jupiter
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [cancer]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises learning and scholarly ability. The result is fullest when both the Moon and the
+    aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार विद्या और विद्वत्ता का फल मिलता है। चंद्रमा और दृष्टि डालने वाला ग्रह दोनों
+    बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_cancer_asp_venus
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [cancer]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [venus]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_cancer_asp_saturn
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [cancer]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [saturn]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises a livelihood in security, defence or work with arms and tools. The result is fullest
+    when both the Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार सुरक्षा, रक्षा या शस्त्र-औज़ारों से जुड़ी आजीविका का फल मिलता है। चंद्रमा
+    और दृष्टि डालने वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_cancer_asp_sun
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [cancer]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [sun]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.1'}
+  text: 'Brihat Jataka promises eyes that need regular care. The result is fullest when both the Moon and the aspecting
+    planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार आँखों की नियमित देखभाल की आवश्यकता का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_leo_asp_mercury
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [leo]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises aptitude for astrology, astronomy or calculation. The result is fullest when both the
+    Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार ज्योतिष, खगोल या गणना में योग्यता का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_leo_asp_jupiter
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [leo]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises wealth. The result is fullest when both the Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार धन-संपत्ति का फल मिलता है। चंद्रमा और दृष्टि डालने वाला ग्रह दोनों बलवान
+    हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_leo_asp_venus
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [leo]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [venus]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_leo_asp_saturn
+  topic: career
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [leo]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [saturn]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises hands-on personal-service work such as grooming or care. The result is fullest when both
+    the Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार सौंदर्य-सेवा या देखभाल जैसे व्यक्तिगत सेवा के काम का फल मिलता है। चंद्रमा
+    और दृष्टि डालने वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_leo_asp_sun_mars
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [leo]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [sun, mars]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_virgo_asp_mercury
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [virgo]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_virgo_asp_jupiter
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [virgo]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises leadership of a team or organisation. The result is fullest when both the Moon and the
+    aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार किसी दल या संस्था का नेतृत्व का फल मिलता है। चंद्रमा और दृष्टि डालने वाला
+    ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_virgo_asp_venus
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [virgo]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [venus]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises an alert, capable and watchful nature. The result is fullest when both the Moon and the
+    aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार सजग, सक्षम और सावधान स्वभाव का फल मिलता है। चंद्रमा और दृष्टि डालने वाला
+    ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_virgo_asp_malefics
+  topic: career
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [virgo]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [saturn, sun, mars]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises a livelihood tied to working for or under women. The result is fullest when both the
+    Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार स्त्रियों के लिए या उनके अधीन काम से जुड़ी आजीविका का फल मिलता है। चंद्रमा
+    और दृष्टि डालने वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_libra_asp_mercury
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [libra]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_libra_asp_jupiter
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [libra]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises work with gold, jewellery or precious metals. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार सोना, आभूषण या बहुमूल्य धातुओं का काम का फल मिलता है। चंद्रमा और दृष्टि
+    डालने वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_libra_asp_venus
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [libra]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [venus]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises success in trade. The result is fullest when both the Moon and the aspecting planet are
+    strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार व्यापार में सफलता का फल मिलता है। चंद्रमा और दृष्टि डालने वाला ग्रह दोनों
+    बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_libra_asp_malefics
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [libra]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [saturn, sun, mars]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka reads a tendency toward deceit. Treat this as a tendency to confirm from the rest of the chart,
+    not as a verdict on its own.'
+  text_hi: 'इस दृष्टि से बृहज्जातक छल-कपट की प्रवृत्ति बताता है। इसे स्वतंत्र निर्णय नहीं, केवल एक प्रवृत्ति मानें जिसकी
+    पुष्टि कुंडली के अन्य भागों से हो।'
+  hi_status: draft
+- id: phal_gr_moon_scorpio_asp_mercury
+  topic: children
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [scorpio]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises twins in the family (some commentators read two father figures). The result is fullest
+    when both the Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार परिवार में जुड़वाँ संतान (कुछ टीकाकार दो पितृ-तुल्य व्यक्ति पढ़ते हैं) का
+    फल मिलता है। चंद्रमा और दृष्टि डालने वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_scorpio_asp_jupiter
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [scorpio]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises a dutiful, cooperative nature. The result is fullest when both the Moon and the
+    aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार कर्तव्यनिष्ठ, सहयोगी स्वभाव का फल मिलता है। चंद्रमा और दृष्टि डालने वाला
+    ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_scorpio_asp_venus
+  topic: career
+  tier: primary
+  tone: neutral
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [scorpio]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [venus]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises service trades such as cleaning or textile care. The result is fullest when both the
+    Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार सफ़ाई या वस्त्र-देखभाल जैसे सेवा-व्यवसाय का फल मिलता है। चंद्रमा और दृष्टि
+    डालने वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_scorpio_asp_saturn
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [scorpio]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [saturn]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka reads some physical impairment of the limbs. Treat this as a tendency to confirm from the rest of
+    the chart, not as a verdict on its own.'
+  text_hi: 'इस दृष्टि से बृहज्जातक अंगों में कोई शारीरिक कमी बताता है। इसे स्वतंत्र निर्णय नहीं, केवल एक प्रवृत्ति मानें
+    जिसकी पुष्टि कुंडली के अन्य भागों से हो।'
+  hi_status: draft
+- id: phal_gr_moon_scorpio_asp_sun
+  topic: wealth
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [scorpio]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [sun]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka reads financial hardship. Treat this as a tendency to confirm from the rest of the chart, not as
+    a verdict on its own.'
+  text_hi: 'इस दृष्टि से बृहज्जातक आर्थिक कठिनाई बताता है। इसे स्वतंत्र निर्णय नहीं, केवल एक प्रवृत्ति मानें जिसकी
+    पुष्टि कुंडली के अन्य भागों से हो।'
+  hi_status: draft
+- id: phal_gr_moon_scorpio_asp_mars
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [scorpio]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mars]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.2'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_sagittarius_asp_mercury
+  topic: family
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [sagittarius]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka promises care and protection of relatives. The result is fullest when both the Moon and the
+    aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार संबंधियों की देखभाल और रक्षा का फल मिलता है। चंद्रमा और दृष्टि डालने वाला
+    ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_sagittarius_asp_jupiter
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [sagittarius]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_sagittarius_asp_venus
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [sagittarius]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [venus]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka promises providing for and protecting many people. The result is fullest when both the Moon and
+    the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अनेक लोगों का पालन और संरक्षण का फल मिलता है। चंद्रमा और दृष्टि डालने वाला
+    ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_sagittarius_asp_malefics
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [sagittarius]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [saturn, sun, mars]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka reads showiness, piety kept for display and reluctance to help others. Treat this as a tendency
+    to confirm from the rest of the chart, not as a verdict on its own.'
+  text_hi: 'इस दृष्टि से बृहज्जातक दिखावा, प्रदर्शन की धार्मिकता और दूसरों की मदद से कतराना बताता है। इसे स्वतंत्र
+    निर्णय नहीं, केवल एक प्रवृत्ति मानें जिसकी पुष्टि कुंडली के अन्य भागों से हो।'
+  hi_status: draft
+- id: phal_gr_moon_capricorn_asp_mercury
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [capricorn]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka promises very high authority. The result is fullest when both the Moon and the aspecting planet
+    are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अत्यंत उच्च अधिकार का फल मिलता है। चंद्रमा और दृष्टि डालने वाला ग्रह दोनों
+    बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_capricorn_asp_jupiter
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [capricorn]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_capricorn_asp_venus
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [capricorn]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [venus]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka promises learning and scholarly ability. The result is fullest when both the Moon and the
+    aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार विद्या और विद्वत्ता का फल मिलता है। चंद्रमा और दृष्टि डालने वाला ग्रह दोनों
+    बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_capricorn_asp_saturn
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [capricorn]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [saturn]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka promises wealth. The result is fullest when both the Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार धन-संपत्ति का फल मिलता है। चंद्रमा और दृष्टि डालने वाला ग्रह दोनों बलवान
+    हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_capricorn_asp_sun
+  topic: wealth
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [capricorn]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [sun]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka reads financial hardship. Treat this as a tendency to confirm from the rest of the chart, not as
+    a verdict on its own.'
+  text_hi: 'इस दृष्टि से बृहज्जातक आर्थिक कठिनाई बताता है। इसे स्वतंत्र निर्णय नहीं, केवल एक प्रवृत्ति मानें जिसकी
+    पुष्टि कुंडली के अन्य भागों से हो।'
+  hi_status: draft
+- id: phal_gr_moon_capricorn_asp_mars
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [capricorn]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mars]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_aquarius_asp_mercury
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [aquarius]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_aquarius_asp_jupiter
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [aquarius]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka promises a life of comfort and standing comparable to people in high office. The result is
+    fullest when both the Moon and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार उच्च पद वालों जैसी सुख-सुविधा और प्रतिष्ठा का फल मिलता है। चंद्रमा और
+    दृष्टि डालने वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_aquarius_asp_others
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [aquarius]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [venus, saturn, sun, mars]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka reads attraction to other people''s partners. Treat this as a tendency to confirm from the rest
+    of the chart, not as a verdict on its own.'
+  text_hi: 'इस दृष्टि से बृहज्जातक दूसरों के जीवनसाथी की ओर आकर्षण बताता है। इसे स्वतंत्र निर्णय नहीं, केवल एक प्रवृत्ति
+    मानें जिसकी पुष्टि कुंडली के अन्य भागों से हो।'
+  hi_status: draft
+- id: phal_gr_moon_pisces_asp_mercury
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [pisces]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [mercury]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka promises wit and a lively sense of humour. The result is fullest when both the Moon and the
+    aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार हाज़िरजवाबी और विनोदप्रियता का फल मिलता है। चंद्रमा और दृष्टि डालने वाला
+    ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_pisces_asp_jupiter
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [pisces]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [jupiter]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon
+    and the aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
+    वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_pisces_asp_venus
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [pisces]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [venus]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka promises learning and scholarly ability. The result is fullest when both the Moon and the
+    aspecting planet are strong.'
+  text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार विद्या और विद्वत्ता का फल मिलता है। चंद्रमा और दृष्टि डालने वाला ग्रह दोनों
+    बलवान हों तो फल पूर्ण होता है।'
+  hi_status: draft
+- id: phal_gr_moon_pisces_asp_malefics
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [moon]
+        signs: [pisces]
+        min: 1
+    - aspected_by:
+        target: moon
+        by: [saturn, sun, mars]
+        min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '19.3'}
+  text: 'Brihat Jataka reads a pull toward wrongful acts. Treat this as a tendency to confirm from the rest of the
+    chart, not as a verdict on its own.'
+  text_hi: 'इस दृष्टि से बृहज्जातक अनुचित कर्मों की ओर झुकाव बताता है। इसे स्वतंत्र निर्णय नहीं, केवल एक प्रवृत्ति मानें
+    जिसकी पुष्टि कुंडली के अन्य भागों से हो।'
+  hi_status: draft
+- id: phal_gr_mars_aries
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.5'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 127}
+  text: Mars is in its own sign in Aries, giving courage, drive and a talent for command. The classics promise favour from
+    people in power, leadership of teams or forces, success in trade and good earnings, with much movement and travel. Scars
+    from cuts or burns are common, and a combative, hard-driving manner needs softening in close relationships.
+  text_hi: मंगल मेष राशि में स्वगृही होता है, जो साहस, ऊर्जा और नेतृत्व की क्षमता देता है। शास्त्र सत्ताधारियों की कृपा, दल
+    या सेना का नेतृत्व, व्यापार में सफलता और अच्छी आय बताते हैं, साथ में बहुत भ्रमण। कटने-जलने के निशान आम हैं, और निकट संबंधों
+    में लड़ाकू, कठोर रवैये को नरम करना चाहिए।
+  hi_status: draft
+  note: BJ 18.5 also lists thieving tendencies and indulgence; Raman does not.
+- id: phal_gr_mars_taurus
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [taurus]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.5'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 127}
+  text: Mars in Taurus gives strong desires, a stubborn will and a taste for display, sport and showmanship or conjuring.
+    The native can be emotional and rash yet surprisingly timid when tested, and tends not to heed friends' advice. Partners
+    have strong influence over decisions. Patience and listening to well-wishers improve the results.
+  text_hi: मंगल वृषभ राशि में हो तो प्रबल इच्छाएँ, हठी इच्छाशक्ति और सजावट, खेल तथा जादू-करतब जैसी कलाओं में रुचि देता है।
+    जातक भावुक और जल्दबाज़ होकर भी परीक्षा के समय डरपोक निकल सकता है और मित्रों की सलाह कम मानता है। जीवनसाथी का निर्णयों
+    पर गहरा प्रभाव रहता है। धैर्य और शुभचिंतकों की बात सुनना फल सुधारता है।
+  hi_status: draft
+  note: BJ 18.5 also attributes attraction to others' spouses (Taurus and Libra); omitted from the client text.
+- id: phal_gr_mars_gemini
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [gemini]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.6'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 127}
+  text: Mars in Gemini gives a bright, quick and fearless person with a scientific or investigative mind, skill in music and
+    in competitive or martial pursuits, and real affection for his or her children. The native helps others but keeps few
+    close friends. Thrift can turn into stinginess, and tactless or rash speech is the main fault.
+  text_hi: मंगल मिथुन राशि में हो तो जातक तेजस्वी, फुर्तीला और निडर होता है, उसका मन वैज्ञानिक या खोजी होता है, संगीत और प्रतियोगी
+    या युद्ध-कलाओं में कौशल रहता है और संतान से सच्चा स्नेह होता है। वह दूसरों की मदद करता है पर घनिष्ठ मित्र कम रखता है।
+    मितव्ययिता कंजूसी न बने, और बिना सोचे कठोर बोलना मुख्य दोष है।
+  hi_status: draft
+- id: phal_gr_mars_cancer
+  topic: wealth
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.6'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 127}
+  text: Mars is debilitated in Cancer, yet the classics still promise intelligence and wealth, often earned abroad or through
+    sea travel. Raman adds aptitude for medicine, surgery and farming. The temperament can be headstrong, speculative and
+    self-centred, and the eyes and limbs need protection. Channelling boldness into skilled work brings the best results.
+  text_hi: मंगल कर्क राशि में नीच का होता है, फिर भी शास्त्र बुद्धि और धन का वचन देते हैं, जो प्रायः विदेश या समुद्र-यात्रा
+    से कमाया जाता है। रमन चिकित्सा, शल्य-क्रिया और कृषि में योग्यता जोड़ते हैं। स्वभाव हठी, सट्टे की ओर झुका और आत्मकेंद्रित
+    हो सकता है, तथा आँखों और अंगों की रक्षा करनी चाहिए। साहस को कुशल कार्य में लगाना सर्वोत्तम फल देता है।
+  hi_status: draft
+- id: phal_gr_mars_leo
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 128}
+  text: Mars in Leo gives a fearless, independent and enduring person. Raman sees generosity, respect for parents and elders,
+    success and an early start as a writer, with interest in mathematics, astrology or the occult. Brihat Jataka is harsher,
+    describing hardship and a life spent outdoors or on the move. Worry and stomach upsets tend to follow stress.
+  text_hi: 'मंगल सिंह राशि में हो तो जातक निडर, स्वतंत्र और सहनशील होता है। रमन उदारता, माता-पिता और बड़ों के प्रति आदर, सफलता
+    और कम आयु में लेखन की शुरुआत देखते हैं, साथ में गणित, ज्योतिष या गूढ़ विद्या में रुचि। बृहज्जातक कठोर फल बताता है: कठिनाइयाँ
+    और घूमते-फिरते बाहर का जीवन। तनाव से चिंता और पेट की गड़बड़ी हो सकती है।'
+  hi_status: draft
+  note: 'Disagreement: BJ 18.7 gives poverty and few spouses and children; Raman gives success and generosity.'
+- id: phal_gr_mars_virgo
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [virgo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.6'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 128}
+  text: 'In Virgo Mars brings energy into analytical and technical work and suits scientific enterprises. Brihat Jataka gives
+    the same picture as for Gemini: an attractive presence, skill in music and contests, children, and few close friends.
+    Raman warns of irritability, boastfulness and a sensitive digestion, and of friction at home, so patience with the spouse
+    and regular eating habits are advised.'
+  text_hi: 'मंगल कन्या राशि में हो तो विश्लेषणात्मक और तकनीकी कार्य में ऊर्जा लाता है और वैज्ञानिक उद्यमों के अनुकूल है। बृहज्जातक
+    मिथुन जैसा ही फल देता है: आकर्षक व्यक्तित्व, संगीत और प्रतियोगिताओं में कौशल, संतान, और घनिष्ठ मित्र कम। रमन चिड़चिड़ेपन,
+    डींग और कमज़ोर पाचन तथा घर में खिंचाव की चेतावनी देते हैं, इसलिए जीवनसाथी के साथ धैर्य और नियमित भोजन उचित है।'
+  hi_status: draft
+- id: phal_gr_mars_libra
+  topic: wealth
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [libra]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.5'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 128}
+  text: 'In Libra Mars works through Venus''s sign: the native is well built, self-confident and business-minded, earns by
+    personal effort and cares for the family. Brihat Jataka notes the strong influence of partners, care over appearance and
+    a skill with illusion or entertainment. Being easily flattered or misled in relationships, and some boastfulness, are
+    the cautions.'
+  text_hi: 'मंगल तुला राशि में शुक्र की राशि से फल देता है: जातक सुगठित, आत्मविश्वासी और व्यापार-बुद्धि वाला होता है, अपने
+    परिश्रम से कमाता है और परिवार की चिंता करता है। बृहज्जातक जीवनसाथी के गहरे प्रभाव, सजने-सँवरने और जादू या मनोरंजन की कला
+    का उल्लेख करता है। प्रशंसा से जल्दी प्रभावित होना या संबंधों में धोखा खाना, और कुछ डींग, सावधानी के विषय हैं।'
+  hi_status: draft
+  note: BJ groups Libra with Taurus (influence of women, attraction to others' spouses, timidity); Raman's Libra list is far
+    more positive (self-earned wealth, love of family).
+- id: phal_gr_mars_scorpio
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.5'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 128}
+  text: 'Mars in its own sign Scorpio makes the native forceful, tenacious and shrewd, with a long memory and the ability
+    to make large strides in life. Brihat Jataka gives the same strong results as for Aries: recognition from authority, leadership,
+    trade and wealth. Pride, aggression and holding grudges are the traits to keep in check.'
+  text_hi: 'मंगल अपनी राशि वृश्चिक में जातक को प्रबल, दृढ़ और चतुर बनाता है, स्मरण-शक्ति गहरी होती है और जीवन में बड़ी प्रगति
+    की क्षमता रहती है। बृहज्जातक मेष जैसा ही बलवान फल देता है: सत्ता से मान्यता, नेतृत्व, व्यापार और धन। अभिमान, आक्रामकता
+    और मन में बैर रखना नियंत्रित करने योग्य गुण हैं।'
+  hi_status: draft
+- id: phal_gr_mars_sagittarius
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [sagittarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 128}
+  text: 'Mars in Sagittarius suits public life: Brihat Jataka and Raman both speak of a fearless, well-known person who can
+    rise to an advisory or ministerial role. Frankness and high standards win respect but also make opponents, and disputes
+    or litigation can arise. Choosing battles carefully keeps the reputation intact.'
+  text_hi: 'मंगल धनु राशि में सार्वजनिक जीवन के अनुकूल है: बृहज्जातक और रमन दोनों निडर, प्रसिद्ध जातक बताते हैं जो सलाहकार
+    या मंत्री-पद तक पहुँच सकता है। स्पष्टवादिता और ऊँचे मानदंड सम्मान दिलाते हैं पर विरोधी भी बनाते हैं, और विवाद या मुक़दमे
+    हो सकते हैं। संघर्ष सोच-समझकर चुनना प्रतिष्ठा को सुरक्षित रखता है।'
+  hi_status: draft
+- id: phal_gr_mars_sagittarius_sens
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [sagittarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 128}
+  text: Both Brihat Jataka and Raman link Mars in Sagittarius (BJ also Pisces) with few children. Check the 5th house, its
+    lord and Jupiter before saying anything about progeny.
+  text_hi: बृहज्जातक और रमन दोनों धनु के मंगल (बृहज्जातक में मीन भी) को कम संतान से जोड़ते हैं। संतान के बारे में कुछ कहने
+    से पहले पंचम भाव, उसके स्वामी और गुरु का विचार करें।
+  hi_status: draft
+- id: phal_gr_mars_capricorn
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [capricorn]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 128}
+  text: Mars is exalted in Capricorn, one of the strongest placements in a chart. Both Brihat Jataka and Raman promise wealth,
+    a high or even ruling position, and a large family with many children. The native is brave, hard-working, generous and
+    respected, and tends to succeed through persistent effort.
+  text_hi: मंगल मकर राशि में उच्च का होता है, जो कुंडली की सबसे बलवान स्थितियों में से एक है। बृहज्जातक और रमन दोनों धन, ऊँचा
+    या शासन जैसा पद और अनेक संतानों वाला बड़ा परिवार बताते हैं। जातक वीर, परिश्रमी, उदार और सम्मानित होता है और लगातार प्रयास
+    से सफल होता है।
+  hi_status: draft
+- id: phal_gr_mars_aquarius
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 128}
+  text: Mars in Aquarius is counted among its weaker placements. The native is independent, outspoken and quick to forgive,
+    often moves from place to place, and may have a talent for languages or dialects. Money needs careful handling, and impulsive
+    or loose speech can start arguments. Care near water is advised.
+  text_hi: मंगल कुंभ राशि में कमज़ोर स्थितियों में गिना जाता है। जातक स्वतंत्र, मुखर और जल्दी क्षमा करने वाला होता है, प्रायः
+    स्थान बदलता रहता है और भाषाओं या बोलियों में प्रतिभा हो सकती है। धन का सावधानी से प्रबंधन करें, और आवेग में या बिना सोचे
+    बोलना विवाद खड़े कर सकता है। जल के पास सावधानी रखें।
+  hi_status: draft
+- id: phal_gr_mars_aquarius_sens
+  topic: wealth
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 128}
+  text: Brihat Jataka and Raman both describe Mars in Aquarius with poverty, unhappiness and untruthful speech, and BJ adds
+    lasting grief. Weigh Mars's aspects and the 2nd and 11th houses before mentioning this.
+  text_hi: बृहज्जातक और रमन दोनों कुंभ के मंगल को दरिद्रता, दुख और असत्य वाणी से जोड़ते हैं, और बृहज्जातक स्थायी शोक भी कहता
+    है। इसे कहने से पहले मंगल पर दृष्टियों और द्वितीय व एकादश भाव का विचार करें।
+  hi_status: draft
+- id: phal_gr_mars_pisces
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars]
+      signs: [pisces]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII pp. 128-129}
+  text: In Pisces Mars still gives fame, courage and the chance of an advisory or official role, since Brihat Jataka groups
+    it with Sagittarius. Raman describes a passionate, restless and faithful nature that meets ups and downs in love, along
+    with some indolence. Opponents are numerous, so diplomacy matters, and digestion needs care.
+  text_hi: मंगल मीन राशि में भी यश, साहस और सलाहकार या अधिकारी पद का अवसर देता है, क्योंकि बृहज्जातक इसे धनु के साथ रखता है।
+    रमन भावुक, बेचैन और निष्ठावान स्वभाव बताते हैं जिसे प्रेम में उतार-चढ़ाव मिलते हैं, साथ में कुछ आलस्य भी। विरोधी अनेक
+    होते हैं, इसलिए कूटनीति आवश्यक है, और पाचन का ध्यान रखें।
+  hi_status: draft
+  note: Both texts also give few children for this placement (see phal_gr_mars_sagittarius_sens for the shared BJ verse).
+- id: phal_gr_mercury_aries
+  topic: wealth
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 129}
+  text: Mercury in Aries gives a clever, sociable and quick-thinking person with great stamina but a restless, impulsive mind.
+    Both classics warn against speculation, gambling and borrowing, so firm money rules are essential. A sceptical, materialistic
+    outlook is typical, and decisions improve when they are slowed down and checked with others.
+  text_hi: बुध मेष राशि में हो तो जातक चतुर, मिलनसार और तेज़ सोचने वाला होता है, सहनशक्ति अधिक पर मन बेचैन और आवेगी रहता है।
+    दोनों शास्त्र सट्टे, जुए और उधार से सावधान करते हैं, इसलिए धन के पक्के नियम आवश्यक हैं। संशयी, भौतिकवादी दृष्टिकोण सामान्य
+    है, और निर्णय धीमे होकर तथा दूसरों से परामर्श करके लेने पर बेहतर होते हैं।
+  hi_status: draft
+- id: phal_gr_mercury_aries_sens
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 129}
+  text: 'Brihat Jataka gives Mercury in Aries (and Scorpio) a harsh reading: debt, drink, dishonesty, poverty and an unhappy
+    choice of spouse. Raman also calls the native unscrupulous and deceitful. Present this only after weighing benefic influences
+    on Mercury.'
+  text_hi: 'बृहज्जातक मेष (और वृश्चिक) के बुध को कठोर फल देता है: ऋण, मद्यपान, बेईमानी, दरिद्रता और अनुपयुक्त जीवनसाथी। रमन
+    भी जातक को सिद्धांतहीन और कपटी कहते हैं। बुध पर शुभ प्रभावों को तौलने के बाद ही इसे कहें।'
+  hi_status: draft
+- id: phal_gr_mercury_taurus
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [taurus]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 129}
+  text: Mercury in Taurus gives a clever, logical and practical mind that stays steadily focused on earning. The native can
+    teach or advise well, is generous, respects teachers and elders, and has a large family. Raman adds wealth, a good position
+    and influential friends. Love of comfort and display should not override good sense.
+  text_hi: बुध वृषभ राशि में हो तो बुद्धि चतुर, तार्किक और व्यावहारिक होती है जो लगातार कमाई पर केंद्रित रहती है। जातक अच्छा
+    शिक्षक या सलाहकार, उदार और गुरुजनों व बड़ों का आदर करने वाला होता है, और उसका परिवार बड़ा होता है। रमन धन, अच्छा पद और
+    प्रभावशाली मित्र जोड़ते हैं। सुख और दिखावे का शौक़ विवेक पर हावी न हो।
+  hi_status: draft
+  note: BJ 18.8 says 'many wives and sons'; the text keeps only 'a large family'.
+- id: phal_gr_mercury_gemini
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [gemini]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.9'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 129}
+  text: Mercury is in its own sign in Gemini, giving a cultured, studious and inventive mind and a sweet way of speaking.
+    Science, literature, music, dance and painting all suit the native, who usually lives comfortably. A tendency to boast,
+    and a sensitive throat and chest, are the minor cautions.
+  text_hi: बुध मिथुन राशि में स्वगृही होता है, जो सुसंस्कृत, अध्ययनशील और आविष्कारक बुद्धि तथा मधुर वाणी देता है। विज्ञान,
+    साहित्य, संगीत, नृत्य और चित्रकला जातक के अनुकूल हैं और जीवन प्रायः सुख से बीतता है। डींग मारने की आदत और गले व छाती की
+    संवेदनशीलता छोटी सावधानियाँ हैं।
+  hi_status: draft
+- id: phal_gr_mercury_cancer
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.9'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 129}
+  text: Mercury in Cancer gives a witty, diplomatic and discreet mind with a liking for music. Income through water-related
+    trades or liquids is a classical indication, and Raman adds a speculative streak and deep love for one's children. Relations
+    with relatives can be strained, so tact within the family matters, and the chest and lungs deserve care.
+  text_hi: बुध कर्क राशि में हो तो बुद्धि विनोदी, कूटनीतिक और विवेकी होती है और संगीत में रुचि रहती है। जल या तरल पदार्थों
+    से जुड़े व्यवसाय से आय शास्त्रीय संकेत है, और रमन सट्टे की प्रवृत्ति तथा संतान के प्रति गहरा प्रेम जोड़ते हैं। संबंधियों
+    से संबंध तनावपूर्ण हो सकते हैं, इसलिए परिवार में सूझबूझ आवश्यक है, और छाती व फेफड़ों का ध्यान रखें।
+  hi_status: draft
+  note: Raman lists liability to consumption (a lung condition); kept only as general chest care.
+- id: phal_gr_mercury_leo
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 129}
+  text: Mercury in Leo gives a proud, independent thinker and a capable speaker with a good memory and a liking for travel.
+    Raman also allows a well-paid profession and an early marriage. Brihat Jataka is less kind, warning of restlessness and
+    setbacks to comfort and standing. Humility and steady study keep this placement on its better side.
+  text_hi: बुध सिंह राशि में हो तो जातक स्वाभिमानी, स्वतंत्र विचारक और अच्छा वक्ता होता है, स्मरण-शक्ति अच्छी और यात्रा में
+    रुचि रहती है। रमन अच्छी आय वाला व्यवसाय और जल्दी विवाह भी बताते हैं। बृहज्जातक कम अनुकूल है और बेचैनी तथा सुख व प्रतिष्ठा
+    में बाधा की चेतावनी देता है। विनम्रता और नियमित अध्ययन इस स्थिति को अच्छे पक्ष में रखते हैं।
+  hi_status: draft
+- id: phal_gr_mercury_leo_sens
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 129}
+  text: Both texts associate Mercury in Leo with poverty and few or no children, and Brihat Jataka also with disgrace; Raman
+    mentions two mother figures. Confirm from the 2nd, 5th and 4th houses before mentioning any of this.
+  text_hi: दोनों शास्त्र सिंह के बुध को दरिद्रता और कम या न संतान से जोड़ते हैं, बृहज्जातक अपमान से भी; रमन दो माता-तुल्य
+    स्त्रियों का उल्लेख करते हैं। इनमें से कुछ भी कहने से पहले द्वितीय, पंचम और चतुर्थ भाव से पुष्टि करें।
+  hi_status: draft
+- id: phal_gr_mercury_virgo
+  topic: education
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [virgo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 129}
+  text: Mercury is exalted in Virgo, its best placement. The native is learned, virtuous, generous and fearless, patient and
+    inventive, and usually enjoys a comfortable life. Writing, teaching, research, astronomy and astrology are all favoured.
+    Raman cautions only about irritability, an overactive imagination and a delicate digestion.
+  text_hi: बुध कन्या राशि में उच्च का होता है, जो उसकी सर्वश्रेष्ठ स्थिति है। जातक विद्वान, सदाचारी, उदार, निडर, धैर्यवान
+    और आविष्कारक होता है और प्रायः सुखी जीवन जीता है। लेखन, अध्यापन, शोध, खगोल और ज्योतिष सब अनुकूल हैं। रमन केवल चिड़चिड़ेपन,
+    अति-कल्पना और नाज़ुक पाचन की सावधानी बताते हैं।
+  hi_status: draft
+- id: phal_gr_mercury_libra
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [libra]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 129}
+  text: In Libra Mercury makes the native courteous, agreeable and philosophical, a good adviser or teacher with a steady
+    interest in earning. Brihat Jataka promises a large family, generosity and respect for teachers and parents. Raman adds
+    sociability, faithfulness and frugality, with some tendency to overdo pleasures.
+  text_hi: बुध तुला राशि में हो तो जातक विनम्र, मिलनसार और दार्शनिक होता है, अच्छा सलाहकार या शिक्षक जिसकी कमाई में निरंतर
+    रुचि रहती है। बृहज्जातक बड़ा परिवार, उदारता और गुरु तथा माता-पिता के प्रति आदर बताता है। रमन सामाजिकता, निष्ठा और मितव्ययिता
+    जोड़ते हैं, साथ में भोगों में अति की कुछ प्रवृत्ति।
+  hi_status: draft
+- id: phal_gr_mercury_scorpio
+  topic: health
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 130}
+  text: 'In Scorpio Mercury makes the mind sharp, secretive and bold, good at investigation but inclined to recklessness.
+    Brihat Jataka gives the same cautions as for Aries: avoid gambling, debt and intoxicants. Raman also notes a tendency
+    to overindulge and a need to protect general vitality and reproductive health. Discipline turns this shrewdness into an
+    asset.'
+  text_hi: 'बुध वृश्चिक राशि में बुद्धि को तीक्ष्ण, गोपनीय और साहसी बनाता है, जो खोजबीन में कुशल पर लापरवाही की ओर झुकी रहती
+    है। बृहज्जातक मेष जैसी ही सावधानियाँ देता है: जुआ, ऋण और नशे से बचें। रमन भोग में अति की प्रवृत्ति और सामान्य जीवन-शक्ति
+    तथा प्रजनन-स्वास्थ्य की रक्षा की आवश्यकता बताते हैं। अनुशासन इस चतुराई को गुण बना देता है।'
+  hi_status: draft
+- id: phal_gr_mercury_scorpio_sens
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 130}
+  text: Brihat Jataka reads Mercury in Scorpio, as in Aries, with debt, drink, dishonesty, poverty and an unsuitable spouse;
+    Raman adds malice and disease of the reproductive organs. Mention only when Mercury is also afflicted elsewhere in the
+    chart.
+  text_hi: बृहज्जातक वृश्चिक के बुध को भी, मेष की तरह, ऋण, मद्यपान, बेईमानी, दरिद्रता और अनुपयुक्त जीवनसाथी से जोड़ता है;
+    रमन द्वेष और जननेंद्रिय के रोग जोड़ते हैं। इसे तभी कहें जब बुध कुंडली में अन्यत्र भी पीड़ित हो।
+  hi_status: draft
+- id: phal_gr_mercury_sagittarius
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [sagittarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.11'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 130}
+  text: Mercury in Sagittarius gives a learned, capable and just person, well versed in science and law and respected by those
+    in authority. Raman adds executive and diplomatic skill. The cautions are hastiness and a superstitious streak, so decisions
+    benefit from evidence and a second look.
+  text_hi: बुध धनु राशि में हो तो जातक विद्वान, सक्षम और न्यायप्रिय होता है, विज्ञान और क़ानून का जानकार, और अधिकारी वर्ग
+    से सम्मानित। रमन प्रशासनिक और कूटनीतिक कौशल जोड़ते हैं। सावधानी जल्दबाज़ी और अंधविश्वास की है, इसलिए निर्णय प्रमाण देखकर
+    और दोबारा सोचकर लें।
+  hi_status: draft
+- id: phal_gr_mercury_capricorn
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [capricorn]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.11'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 130}
+  text: Mercury in Capricorn gives a practical, economical and inventive mind with a talent for skilled handwork and business.
+    The classics see the native working mainly for others, often harder than the pay justifies, and warn about debt. Restlessness
+    or suspicion can hold the native back; fair contracts and careful budgeting are the remedy.
+  text_hi: बुध मकर राशि में हो तो बुद्धि व्यावहारिक, मितव्ययी और आविष्कारक होती है, हस्त-कौशल और व्यापार में प्रतिभा रहती
+    है। शास्त्रों के अनुसार जातक प्रायः दूसरों के लिए काम करता है, अक्सर पारिश्रमिक से अधिक मेहनत करता है, और ऋण से सावधान
+    रहना चाहिए। बेचैनी या शक्की स्वभाव प्रगति रोक सकते हैं; उचित अनुबंध और सावधान बजट इसका उपाय हैं।
+  hi_status: draft
+  note: BJ 18.11 also says poor; Raman says economical, a debtor.
+- id: phal_gr_mercury_aquarius
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.11'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 130}
+  text: 'In Aquarius Mercury can work in two ways. Brihat Jataka groups it with Capricorn: service to others, skilled craft
+    and a need to watch debts. Raman sees a frank, sociable scholar who can rise quickly and become well known, though quarrelsome
+    and not robust. Steady health habits and fair dealing support the brighter outcome.'
+  text_hi: 'बुध कुंभ राशि में दो प्रकार से फल दे सकता है। बृहज्जातक इसे मकर के साथ रखता है: दूसरों की सेवा, हस्त-कौशल और ऋण
+    से सावधानी। रमन स्पष्टवादी, मिलनसार विद्वान देखते हैं जो तेज़ी से आगे बढ़कर प्रसिद्ध हो सकता है, यद्यपि झगड़ालू और कम
+    बलवान। नियमित स्वास्थ्य-आदतें और निष्पक्ष व्यवहार अच्छे फल को सहारा देते हैं।'
+  hi_status: draft
+  note: 'Disagreement: BJ 18.11 (poor, works for others, in debt) vs Raman (famous scholar, rapid rise).'
+- id: phal_gr_mercury_pisces
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mercury]
+      signs: [pisces]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.11'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 130}
+  text: Mercury is debilitated in Pisces, so the intellect works more through feeling than logic. The native reads others'
+    views well, makes friends easily and is good with the hands in practical crafts. Raman notes a tendency to depend on or
+    serve others, some laziness and irritability, together with sincere religious respect.
+  text_hi: बुध मीन राशि में नीच का होता है, इसलिए बुद्धि तर्क से अधिक भावना से काम करती है। जातक दूसरों के विचार अच्छी तरह
+    समझता है, आसानी से मित्र बनाता है और व्यावहारिक हस्त-कलाओं में निपुण होता है। रमन दूसरों पर निर्भर रहने या उनकी सेवा करने
+    की प्रवृत्ति, कुछ आलस्य और चिड़चिड़ापन, तथा सच्ची धार्मिक श्रद्धा बताते हैं।
+  hi_status: draft
+- id: phal_gr_jupiter_aries
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [jupiter]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 130}
+  text: Jupiter in Aries gives a dignified, generous and patient person with a commanding presence and a taste for grandeur.
+    Wealth, leadership roles, capable staff, fame and a happy marriage with several children are all promised in the classics.
+    Prudence and courtesy keep these gifts secure.
+  text_hi: गुरु मेष राशि में हो तो जातक गरिमामय, उदार, धैर्यवान, प्रभावशाली व्यक्तित्व वाला और वैभव-प्रिय होता है। शास्त्र
+    धन, नेतृत्व के पद, योग्य सहायक, यश और अनेक संतानों के साथ सुखी विवाह का वचन देते हैं। विवेक और शिष्टता इन वरदानों को सुरक्षित
+    रखते हैं।
+  hi_status: draft
+  note: BJ 18.12 says 'many wives'; the text keeps a happy marriage.
+- id: phal_gr_jupiter_taurus
+  topic: family
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [jupiter]
+      signs: [taurus]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 130}
+  text: Jupiter in Taurus promises good health, comfort, wealth, loyal friends and dutiful children. The native is generous,
+    just and well read, with an elegant, stately manner, and is widely liked. Raman adds a happy marriage and creative ability;
+    an overbearing streak and over-indulgence are the only cautions.
+  text_hi: गुरु वृषभ राशि में अच्छा स्वास्थ्य, सुख, धन, निष्ठावान मित्र और आज्ञाकारी संतान देता है। जातक उदार, न्यायप्रिय,
+    विद्वान, गरिमामय और सर्वप्रिय होता है। रमन सुखी विवाह और रचनात्मक क्षमता जोड़ते हैं; दबदबा जमाने की प्रवृत्ति और भोग में
+    अति ही सावधानी के विषय हैं।
+  hi_status: draft
+- id: phal_gr_jupiter_gemini
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [jupiter]
+      signs: [gemini]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 130}
+  text: Jupiter in Gemini gives a scholarly, eloquent and benevolent person, often a gifted speaker, linguist or writer. The
+    classics promise ample property, good clothes, helpers, children and friends, and an advisory or ministerial role. Diplomacy
+    comes naturally; the main need is to turn wide learning into focused achievement.
+  text_hi: गुरु मिथुन राशि में हो तो जातक विद्वान, वाक्पटु और परोपकारी होता है, प्रायः कुशल वक्ता, भाषाविद् या लेखक। शास्त्र
+    पर्याप्त संपत्ति, अच्छे वस्त्र, सहायक, संतान, मित्र और सलाहकार या मंत्री का पद बताते हैं। कूटनीति स्वाभाविक है; मुख्य
+    आवश्यकता व्यापक ज्ञान को केंद्रित उपलब्धि में बदलने की है।
+  hi_status: draft
+- id: phal_gr_jupiter_cancer
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [jupiter]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.13'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 130}
+  text: Jupiter is exalted in Cancer, among the best placements in a chart. The classics promise precious possessions, wealth,
+    a good spouse and children, influence, sound intelligence and a comfortable life. Raman adds learning, dignity and loyalty,
+    with a liking for social talk that is best kept kindly.
+  text_hi: गुरु कर्क राशि में उच्च का होता है, जो कुंडली की श्रेष्ठ स्थितियों में है। शास्त्र रत्न-आभूषण, धन, अच्छा जीवनसाथी
+    और संतान, प्रभाव, सुदृढ़ बुद्धि और सुखी जीवन का वचन देते हैं। रमन विद्या, गरिमा और निष्ठा जोड़ते हैं; सामाजिक बातचीत का
+    शौक़ रहता है जिसे सदा सौम्य रखना अच्छा है।
+  hi_status: draft
+- id: phal_gr_jupiter_leo
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [jupiter]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.13'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 130}
+  text: Jupiter in Leo gives all the blessings Brihat Jataka gives for an exalted Jupiter, wealth, family, influence and comfort,
+    and adds leadership of people. Raman describes a tall, commanding, wise and generous person with broad views and literary
+    gifts, who may be easily offended. Mountains and open spaces appeal.
+  text_hi: गुरु सिंह राशि में वे सब शुभ फल देता है जो बृहज्जातक उच्च गुरु के लिए बताता है, धन, परिवार, प्रभाव और सुख, और साथ
+    में लोगों का नेतृत्व भी। रमन लंबे, प्रभावशाली, बुद्धिमान, उदार, व्यापक दृष्टि वाले और साहित्यिक प्रतिभा वाले जातक का वर्णन
+    करते हैं जो जल्दी आहत हो सकता है। पहाड़ और खुले स्थान उसे भाते हैं।
+  hi_status: draft
+- id: phal_gr_jupiter_virgo
+  topic: family
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [jupiter]
+      signs: [virgo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 131}
+  text: 'In Virgo Jupiter brings the same material blessings Brihat Jataka gives for Gemini: comfortable homes, helpers, children,
+    friends and an advisory role. Raman describes a learned, fortunate and enduring person with an attractive spouse, though
+    ambitious and somewhat careful with money. Generosity toward others balances the thrifty side.'
+  text_hi: 'गुरु कन्या राशि में वही भौतिक सुख देता है जो बृहज्जातक मिथुन के लिए बताता है: सुखद घर, सहायक, संतान, मित्र और
+    सलाहकार का पद। रमन विद्वान, भाग्यशाली और सहनशील जातक बताते हैं जिसका जीवनसाथी सुंदर होता है, यद्यपि वह महत्वाकांक्षी और
+    धन में कुछ कंजूस होता है। दूसरों के प्रति उदारता इस मितव्ययिता को संतुलित करती है।'
+  hi_status: draft
+- id: phal_gr_jupiter_libra
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [jupiter]
+      signs: [libra]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 131}
+  text: In Libra Jupiter gives a handsome, fair-minded and courteous person who enjoys health, comfort, wealth, friends and
+    children, and is liked by all. Raman adds competence, religious feeling and openness. The native can overwork or act in
+    haste, so pacing effort protects energy.
+  text_hi: गुरु तुला राशि में हो तो जातक सुंदर, न्यायप्रिय और विनम्र होता है, स्वास्थ्य, सुख, धन, मित्र और संतान का आनंद लेता
+    है और सबका प्रिय होता है। रमन योग्यता, धार्मिक भावना और खुलापन जोड़ते हैं। जातक अधिक काम या जल्दबाज़ी कर सकता है, इसलिए
+    प्रयास को संतुलित रखना ऊर्जा बचाता है।
+  hi_status: draft
+- id: phal_gr_jupiter_scorpio
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [jupiter]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 131}
+  text: 'Brihat Jataka gives Jupiter in Scorpio the same fine results as in Aries: leadership, wealth, a happy family life,
+    generosity and fame. Raman is more reserved, describing a serious, proud and exacting person whose health and contentment
+    need attention and who is strongly guided by the spouse. The native''s ethics and self-restraint decide which picture
+    prevails.'
+  text_hi: 'बृहज्जातक वृश्चिक के गुरु को मेष जैसे ही शुभ फल देता है: नेतृत्व, धन, सुखी पारिवारिक जीवन, उदारता और यश। रमन अधिक
+    संयत हैं और गंभीर, स्वाभिमानी, कड़े मानदंड वाले जातक का वर्णन करते हैं जिसके स्वास्थ्य और संतोष पर ध्यान देना होता है
+    और जो जीवनसाथी से बहुत प्रभावित रहता है। जातक की नैतिकता और संयम तय करते हैं कि कौन-सा फल प्रबल होगा।'
+  hi_status: draft
+  note: 'Disagreement: BJ 18.12 (as Aries: commander, rich, happy with spouse) vs Raman (weak constitution, unhappy life).'
+- id: phal_gr_jupiter_sagittarius
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [jupiter]
+      signs: [sagittarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.13'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 131}
+  text: 'Jupiter in its own sign Sagittarius points to high standing: Brihat Jataka speaks of governing, advising those in
+    power, leading, or great wealth. Raman adds a good inheritance, nobility, trustworthiness and charity, with strong executive
+    ability. The physical constitution is less robust than the fortune, so health habits deserve attention.'
+  text_hi: 'गुरु अपनी राशि धनु में ऊँची प्रतिष्ठा का संकेत देता है: बृहज्जातक शासन, सत्ता को परामर्श, नेतृत्व या अपार धन की
+    बात करता है। रमन अच्छी विरासत, कुलीनता, विश्वसनीयता, दानशीलता और प्रबल प्रशासनिक क्षमता जोड़ते हैं। शरीर भाग्य जितना बलवान
+    नहीं होता, इसलिए स्वास्थ्य की आदतों पर ध्यान दें।'
+  hi_status: draft
+- id: phal_gr_jupiter_capricorn
+  topic: wealth
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [jupiter]
+      signs: [capricorn]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.13'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 131}
+  text: Jupiter is debilitated in Capricorn, so its wisdom and protection work under strain. Intentions are good and the native
+    can be generous, but tact, judgement and contentment are harder to maintain, and wealth tends to be modest. Both classics
+    advise guarding one's conduct and reputation; consistent ethics and patience bring steady improvement.
+  text_hi: गुरु मकर राशि में नीच का होता है, इसलिए उसका ज्ञान और संरक्षण दबाव में काम करते हैं। इरादे अच्छे होते हैं और जातक
+    उदार हो सकता है, पर सूझबूझ, विवेक और संतोष बनाए रखना कठिन होता है और धन सीमित रहता है। दोनों शास्त्र आचरण और प्रतिष्ठा
+    की रक्षा की सलाह देते हैं; निरंतर नैतिकता और धैर्य से स्थिर सुधार होता है।
+  hi_status: draft
+- id: phal_gr_jupiter_aquarius
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [jupiter]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.13'}
+  - {book: 'Brihat Jataka', ref: '17.4'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 131}
+  text: 'Brihat Jataka gives Jupiter in Aquarius the results of the Moon in Cancer: a kind, prudent native, loyal to friends,
+    with homes and property and finances that move in cycles. Raman sees a learned, compassionate and philosophical humanitarian,
+    popular yet sometimes controversial or melancholy, and not especially rich. Dental care is advised.'
+  text_hi: 'बृहज्जातक कुंभ के गुरु को कर्क के चंद्रमा जैसा फल देता है: दयालु, विवेकी, मित्रों के प्रति निष्ठावान जातक, जिसके
+    पास घर-संपत्ति होती है और धन चक्र की तरह घटता-बढ़ता है। रमन विद्वान, करुणामय और दार्शनिक मानवतावादी देखते हैं, जो लोकप्रिय
+    होते हुए भी कभी विवादास्पद या उदास रहता है और बहुत धनी नहीं होता। दाँतों का ध्यान रखें।'
+  hi_status: draft
+  note: BJ 18.13 refers to its Moon-in-Cancer verse (17.4); Raman says 'not rich'.
+- id: phal_gr_jupiter_pisces
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [jupiter]
+      signs: [pisces]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.13'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 131}
+  text: 'Jupiter in its own sign Pisces gives the same high promise as in Sagittarius: authority, an advisory role or great
+    wealth. Raman adds an inheritance, enterprise, political tact and a high position. The native tends toward a sturdy build
+    and a well-provided life.'
+  text_hi: 'गुरु अपनी राशि मीन में धनु जैसा ही ऊँचा फल देता है: अधिकार, सलाहकार का पद या अपार धन। रमन विरासत, उद्यमशीलता,
+    राजनीतिक सूझबूझ और ऊँचा पद जोड़ते हैं। जातक प्रायः हृष्ट-पुष्ट शरीर वाला और सुख-साधनों से संपन्न होता है।'
+  hi_status: draft
+- id: phal_gr_jupiter_pisces_malefic
+  topic: marriage
+  tier: secondary
+  tone: challenging
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [jupiter]
+        signs: [pisces]
+        min: 1
+    - joined: {point: jupiter, with: natural_malefics, min: 1}
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 131}
+  text: 'Raman reads a likelihood of a second marriage. Judge this only together with the 7th house, its lord and
+    Venus.'
+  text_hi: 'रमन दो विवाह की संभावना बताते हैं। इसका निर्णय केवल सप्तम भाव, सप्तमेश और शुक्र को साथ देखकर करें।'
+  hi_status: draft
+  note: Raman's 'with malefics' read as conjunction with a natural malefic (core.yaml set, nodes included).
+- id: phal_gr_venus_aries
+  topic: wealth
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.14'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 131}
+  text: Venus in Aries gives an active, idealistic and artistic nature with talent in the fine arts, but feelings change quickly.
+    The classics warn that pleasure-seeking and extravagance can drain wealth and harm the family's good name, so restraint
+    in spending and in romance protects the native.
+  text_hi: शुक्र मेष राशि में हो तो स्वभाव सक्रिय, आदर्शवादी और कलात्मक होता है, ललित कलाओं में प्रतिभा रहती है, पर भावनाएँ
+    जल्दी बदलती हैं। शास्त्र चेताते हैं कि भोग-विलास और फिज़ूलखर्ची धन को घटा सकते हैं और कुल की प्रतिष्ठा को हानि पहुँचा
+    सकते हैं, इसलिए खर्च और प्रेम-संबंधों में संयम जातक की रक्षा करता है।
+  hi_status: draft
+- id: phal_gr_venus_aries_sens
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.14'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 131}
+  text: Brihat Jataka links Venus in Aries (and Scorpio) with attraction to other people's spouses and loss of property through
+    such affairs; Raman uses similar language. State this only if the 7th house and Venus are otherwise afflicted.
+  text_hi: बृहज्जातक मेष (और वृश्चिक) के शुक्र को दूसरों के जीवनसाथी की ओर आकर्षण और ऐसे संबंधों से संपत्ति-हानि से जोड़ता
+    है; रमन भी ऐसा ही कहते हैं। इसे तभी कहें जब सप्तम भाव और शुक्र अन्यथा भी पीड़ित हों।
+  hi_status: draft
+- id: phal_gr_venus_taurus
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [taurus]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.14'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 131}
+  text: Venus is in its own sign in Taurus, giving charm, good looks and a refined love of music, dance and nature. The native
+    earns through personal ability and intelligence, gains the favour of people in authority, stands out within the family
+    and becomes known. Enjoyment of pleasure is strong, so balance keeps it healthy.
+  text_hi: शुक्र वृषभ राशि में स्वगृही होता है, जो आकर्षण, सुंदरता और संगीत, नृत्य व प्रकृति के प्रति परिष्कृत प्रेम देता
+    है। जातक अपनी योग्यता और बुद्धि से कमाता है, सत्ताधारियों की कृपा पाता है, परिवार में प्रमुख होता है और प्रसिद्ध होता
+    है। भोग की चाह प्रबल रहती है, इसलिए संतुलन उसे स्वस्थ रखता है।
+  hi_status: draft
+- id: phal_gr_venus_gemini
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [gemini]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.15'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 131}
+  text: Venus in Gemini gives a gentle, kind and eloquent person, learned in the arts and in music, who often works for the
+    government or a powerful employer and becomes well off. Raman adds respect, logic and fairness, but notes the native can
+    be too trusting. Materialistic leanings should be balanced with deeper values.
+  text_hi: शुक्र मिथुन राशि में हो तो जातक सौम्य, दयालु और वाक्पटु होता है, कलाओं और संगीत का जानकार, जो प्रायः सरकार या किसी
+    प्रभावशाली नियोक्ता के लिए काम करके संपन्न होता है। रमन सम्मान, तर्क और न्यायप्रियता जोड़ते हैं पर बताते हैं कि जातक जल्दी
+    भरोसा कर लेता है। भौतिकवादी झुकाव को गहरे मूल्यों से संतुलित करें।
+  hi_status: draft
+  note: Raman also lists 'dual marriage'; BJ 18.15 does not.
+- id: phal_gr_venus_cancer
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.16'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 132}
+  text: Venus in Cancer gives a sensitive, emotional and learned person, though timid and at times proud. Both classics see
+    a tendency to sorrow and mood swings, and finances that need careful handling. Raman adds many children. Emotional steadiness
+    and supportive company bring out the best in this placement.
+  text_hi: शुक्र कर्क राशि में हो तो जातक संवेदनशील, भावुक और विद्वान होता है, यद्यपि डरपोक और कभी-कभी अभिमानी भी। दोनों शास्त्र
+    उदासी और मनोदशा के उतार-चढ़ाव की प्रवृत्ति तथा सावधानी से धन-प्रबंधन की आवश्यकता बताते हैं। रमन अनेक संतानें जोड़ते हैं।
+    भावनात्मक स्थिरता और सहयोगी संगति इस स्थिति का सर्वोत्तम पक्ष उभारती हैं।
+  hi_status: draft
+- id: phal_gr_venus_cancer_sens
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.16'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 132}
+  text: Brihat Jataka and Raman both associate Venus in Cancer with more than one marriage, and Brihat Jataka also with poverty
+    and much grief. Confirm from the 7th house and its lord before mentioning this.
+  text_hi: बृहज्जातक और रमन दोनों कर्क के शुक्र को एक से अधिक विवाह से जोड़ते हैं, और बृहज्जातक दरिद्रता व अधिक शोक से भी।
+    इसे कहने से पहले सप्तम भाव और सप्तमेश से पुष्टि करें।
+  hi_status: draft
+- id: phal_gr_venus_leo
+  topic: marriage
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.16'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 132}
+  text: Venus in Leo brings a fine, attractive spouse and gains through women or through the partner. The native is passionate,
+    emotional and proud, with an air of superiority, but is hard for opponents to defeat. Conceit and hasty conclusions are
+    the faults to watch.
+  text_hi: शुक्र सिंह राशि में सुंदर, गुणवान जीवनसाथी और स्त्रियों या जीवनसाथी के माध्यम से लाभ देता है। जातक भावुक, उत्साही
+    और स्वाभिमानी होता है, उसमें श्रेष्ठता का भाव रहता है, पर विरोधी उसे आसानी से पराजित नहीं कर पाते। अहंकार और जल्दबाज़ी
+    में निष्कर्ष निकालना ऐसे दोष हैं जिन पर ध्यान रखें।
+  hi_status: draft
+  note: BJ 18.16 also gives very few sons; omitted from the client text.
+- id: phal_gr_venus_virgo
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [virgo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.15'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 132}
+  text: Venus is debilitated in Virgo, and Brihat Jataka simply says the native must work hard for what he or she gets. Raman
+    allows learning, agility and some wealth, but sees dissatisfaction in love and a critical, petty streak. Honest relationships
+    and generosity of spirit improve the results.
+  text_hi: शुक्र कन्या राशि में नीच का होता है, और बृहज्जातक केवल इतना कहता है कि जातक को जो मिलता है वह कड़ी मेहनत से मिलता
+    है। रमन विद्या, फुर्ती और कुछ धन देते हैं, पर प्रेम में असंतोष और आलोचनात्मक, संकीर्ण प्रवृत्ति देखते हैं। ईमानदार संबंध
+    और उदार मन फल को सुधारते हैं।
+  hi_status: draft
+  note: Raman also lists illicit love and unscrupulousness; omitted from the client text.
+- id: phal_gr_venus_libra
+  topic: marriage
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [libra]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.14'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 132}
+  text: Venus in its own sign Libra gives wealth earned by one's own talent, favour from those in power, fame and a leading
+    place among relatives. Raman adds poetic and philosophical gifts, generosity, intuition, wide travel and a happy, successful
+    marriage. Strong passions and pride are the only cautions.
+  text_hi: शुक्र अपनी राशि तुला में अपनी प्रतिभा से कमाया धन, सत्ताधारियों की कृपा, यश और संबंधियों में प्रमुख स्थान देता
+    है। रमन काव्य और दर्शन की प्रतिभा, उदारता, अंतर्ज्ञान, दूर-दूर की यात्राएँ और सुखी, सफल विवाह जोड़ते हैं। प्रबल वासनाएँ
+    और अभिमान ही सावधानी के विषय हैं।
+  hi_status: draft
+- id: phal_gr_venus_scorpio
+  topic: marriage
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.14'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 132}
+  text: In Scorpio Venus gives an independent, proud and artistic person with strong passions. Raman speaks of disappointment
+    in love and a quarrelsome streak, and both texts caution that pleasures and spending can erode wealth. Fair dealing, patience
+    in relationships and financial restraint are the keys to happiness here.
+  text_hi: शुक्र वृश्चिक राशि में हो तो जातक स्वतंत्र, स्वाभिमानी, कलात्मक और प्रबल भावनाओं वाला होता है। रमन प्रेम में निराशा
+    और झगड़ालू प्रवृत्ति की बात करते हैं, और दोनों शास्त्र चेताते हैं कि भोग और खर्च धन को घटा सकते हैं। निष्पक्ष व्यवहार,
+    संबंधों में धैर्य और आर्थिक संयम यहाँ सुख की कुंजी हैं।
+  hi_status: draft
+- id: phal_gr_venus_scorpio_sens
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.14'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 132}
+  text: 'Brihat Jataka gives Venus in Scorpio the same warning as in Aries: attraction to other people''s spouses, with loss
+    of property and family honour. Raman calls the native unjust and disappointed in love. State only if Venus and the 7th
+    house are afflicted elsewhere.'
+  text_hi: 'बृहज्जातक वृश्चिक के शुक्र को मेष जैसी ही चेतावनी देता है: दूसरों के जीवनसाथी की ओर आकर्षण, जिससे संपत्ति और कुल-मान
+    की हानि। रमन जातक को अन्यायी और प्रेम में निराश बताते हैं। इसे तभी कहें जब शुक्र और सप्तम भाव अन्यत्र भी पीड़ित हों।'
+  hi_status: draft
+- id: phal_gr_venus_sagittarius
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [sagittarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.16'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 132}
+  text: Venus in Sagittarius gives fine personal qualities and wealth. Raman adds power, respect, a high position, a frank
+    and generous nature, a philosophical mind and a happy home life. Occasional bluntness or impertinence is the only caution.
+  text_hi: शुक्र धनु राशि में उत्तम गुण और धन देता है। रमन शक्ति, सम्मान, ऊँचा पद, स्पष्टवादी और उदार स्वभाव, दार्शनिक बुद्धि
+    और सुखी गृहस्थ जीवन जोड़ते हैं। कभी-कभी रूखापन या धृष्टता ही सावधानी का विषय है।
+  hi_status: draft
+- id: phal_gr_venus_capricorn
+  topic: marriage
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [capricorn]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.15'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 132}
+  text: Venus in Capricorn makes the native popular and ambitious, learned and persuasive, but strongly swayed by partners
+    and prone to imprudent choices in love. Raman warns of boastfulness and a less robust physique. Choosing relationships
+    with care and keeping promises bring stability.
+  text_hi: शुक्र मकर राशि में जातक को लोकप्रिय, महत्वाकांक्षी, विद्वान और प्रभावशाली वक्ता बनाता है, पर वह जीवनसाथी से बहुत
+    प्रभावित रहता है और प्रेम में अविवेकी निर्णय ले सकता है। रमन डींग और कम बलवान शरीर की चेतावनी देते हैं। संबंध सावधानी
+    से चुनना और वचन निभाना स्थिरता लाता है।
+  hi_status: draft
+  note: BJ 18.15 and Raman also speak of low company in love; omitted from the client text.
+- id: phal_gr_venus_aquarius
+  topic: personality
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.15'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 132}
+  text: In Aquarius Venus makes the native liked by everyone. Raman describes a handsome, affable, witty and calm person,
+    helpful and humanitarian, faithful in love though a little shy. Brihat Jataka adds that partners hold strong influence
+    over the native.
+  text_hi: शुक्र कुंभ राशि में जातक को सबका प्रिय बनाता है। रमन सुंदर, मिलनसार, हाज़िरजवाब, शांत, सहायक और मानवतावादी जातक
+    का वर्णन करते हैं जो प्रेम में निष्ठावान पर कुछ संकोची होता है। बृहज्जातक जोड़ता है कि जीवनसाथी का जातक पर गहरा प्रभाव
+    रहता है।
+  hi_status: draft
+  note: 'Disagreement: BJ 18.15 groups Aquarius with Capricorn (fond of low company); Raman calls the native chaste.'
+- id: phal_gr_venus_pisces
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [venus]
+      signs: [pisces]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.16'}
+  - {book: 'Brihat Jataka', ref: '20.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 132}
+  text: Venus is exalted in Pisces, one of its finest placements. The native is learned, wealthy, popular and honoured by
+    people in authority; Raman adds wit, tact, refinement, fairness and creative, even humorous, talent. Love of pleasure
+    is natural and needs only moderation.
+  text_hi: शुक्र मीन राशि में उच्च का होता है, जो उसकी श्रेष्ठ स्थितियों में है। जातक विद्वान, धनी, लोकप्रिय और सत्ताधारियों
+    से सम्मानित होता है; रमन हाज़िरजवाबी, सूझबूझ, परिष्कार, न्यायप्रियता और रचनात्मक, विनोदपूर्ण प्रतिभा जोड़ते हैं। भोग की
+    रुचि स्वाभाविक है, बस संयम चाहिए।
+  hi_status: draft
+- id: phal_gr_saturn_aries
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.17'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 132}
+  text: Saturn is debilitated in Aries, where its patience clashes with the sign's haste. The classics describe a restless
+    life with much moving about, few dependable friendships, and a gloomy or quarrelsome mood when things go wrong. Poor judgement
+    in haste is the main risk; slowing down, seeking advice and keeping commitments strengthen this placement.
+  text_hi: शनि मेष राशि में नीच का होता है, जहाँ उसका धैर्य राशि की जल्दबाज़ी से टकराता है। शास्त्र बेचैन, घूमते-फिरते जीवन,
+    कम भरोसेमंद मित्रता और बात बिगड़ने पर उदास या झगड़ालू मनोदशा बताते हैं। जल्दबाज़ी में गलत निर्णय मुख्य जोखिम है; गति धीमी
+    करना, सलाह लेना और वचन निभाना इस स्थिति को बल देते हैं।
+  hi_status: draft
+  note: Raman also lists fraudulent and immoral traits; omitted from the client text.
+- id: phal_gr_saturn_taurus
+  topic: personality
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [taurus]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII pp. 132-133}
+  text: Saturn in Taurus gives a clever, persuasive and self-controlled person who can be successful and powerful in an unconventional
+    way, and who likes solitude. Brihat Jataka limits the wealth to modest means. Worry and a large appetite need watching.
+  text_hi: शनि वृषभ राशि में हो तो जातक चतुर, प्रभावशाली वक्ता और संयमी होता है, जो अपरंपरागत ढंग से सफल और शक्तिशाली हो सकता
+    है और एकांत पसंद करता है। बृहज्जातक धन को सीमित बताता है। चिंता और अधिक भूख पर ध्यान रखें।
+  hi_status: draft
+- id: phal_gr_saturn_taurus_sens
+  topic: marriage
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [taurus]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII pp. 132-133}
+  text: Both texts speak of more than one marriage for Saturn in Taurus, and Brihat Jataka of unsuitable company; Raman adds
+    contagious disease. Confirm from the 7th house before mentioning any of this.
+  text_hi: दोनों शास्त्र वृषभ के शनि के लिए एक से अधिक विवाह की बात करते हैं, और बृहज्जातक अनुचित संगति की; रमन संक्रामक रोग
+    जोड़ते हैं। इनमें से कुछ भी कहने से पहले सप्तम भाव से पुष्टि करें।
+  hi_status: draft
+- id: phal_gr_saturn_gemini
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [gemini]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.17'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: Saturn in Gemini gives a thin build and a subtle, ingenious, strategic mind suited to chemistry, mechanics and logical
+    work. Brihat Jataka also allows a post in policing or administration, even a senior one. Restlessness and periods of discouragement
+    are common, so order in daily habits and steady work help.
+  text_hi: शनि मिथुन राशि में दुबला शरीर और सूक्ष्म, आविष्कारक, रणनीतिक बुद्धि देता है जो रसायन, यंत्र-विद्या और तार्किक काम
+    के अनुकूल है। बृहज्जातक पुलिस या प्रशासन में पद, यहाँ तक कि वरिष्ठ पद भी बताता है। बेचैनी और निराशा के दौर सामान्य हैं,
+    इसलिए दिनचर्या में व्यवस्था और नियमित परिश्रम सहायक हैं।
+  hi_status: draft
+- id: phal_gr_saturn_gemini_sens
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [gemini]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.17'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: Brihat Jataka gives Saturn in Gemini (and Virgo) poverty, sorrow and no sons; Raman says few children. Judge from
+    the 5th house and Jupiter before mentioning this.
+  text_hi: बृहज्जातक मिथुन (और कन्या) के शनि को दरिद्रता, शोक और पुत्र-अभाव देता है; रमन कम संतान कहते हैं। इसे कहने से पहले
+    पंचम भाव और गुरु से विचार करें।
+  hi_status: draft
+- id: phal_gr_saturn_cancer
+  topic: family
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: Saturn in Cancer is a demanding placement for emotional security. The native can be slow, stubborn and guarded, and
+    the teeth need care. Finances are uncertain in the classical reading, though Raman also allows wealth. Building warmth
+    in relationships and careful money habits soften this position.
+  text_hi: शनि कर्क राशि में भावनात्मक सुरक्षा के लिए कठिन स्थिति है। जातक धीमा, हठी और संकोची हो सकता है, और दाँतों का ध्यान
+    रखना चाहिए। शास्त्रीय फल में धन अनिश्चित है, यद्यपि रमन धन भी बताते हैं। संबंधों में आत्मीयता बढ़ाना और धन की सावधान आदतें
+    इस स्थिति को नरम करती हैं।
+  hi_status: draft
+  note: Raman lists both 'poor' and 'rich'.
+- id: phal_gr_saturn_cancer_sens
+  topic: family
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: Both Brihat Jataka and Raman link Saturn in Cancer with separation from the mother or lack of maternal care, few or
+    no sons, and poverty. Check the 4th and 5th houses and the Moon before mentioning this.
+  text_hi: बृहज्जातक और रमन दोनों कर्क के शनि को माता से वियोग या मातृ-स्नेह के अभाव, कम या न पुत्र, और दरिद्रता से जोड़ते
+    हैं। इसे कहने से पहले चतुर्थ और पंचम भाव तथा चंद्रमा का विचार करें।
+  hi_status: draft
+- id: phal_gr_saturn_leo
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: Saturn in Leo, the Sun's sign, makes the native a hard worker who shoulders heavy responsibilities, often without
+    the recognition he or she deserves. Raman credits a good writing ability but warns of severity and stubbornness. Humility
+    and patience convert effort into eventual respect.
+  text_hi: शनि सूर्य की राशि सिंह में जातक को कठोर परिश्रमी बनाता है जो भारी ज़िम्मेदारियाँ उठाता है, अक्सर उचित मान्यता के
+    बिना। रमन अच्छी लेखन-क्षमता देते हैं पर कठोरता और हठ की चेतावनी देते हैं। विनम्रता और धैर्य परिश्रम को अंततः सम्मान में
+    बदलते हैं।
+  hi_status: draft
+- id: phal_gr_saturn_leo_sens
+  topic: children
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: Both texts associate Saturn in Leo with few or no sons, and Brihat Jataka with sorrow. Judge from the 5th house and
+    Jupiter first.
+  text_hi: दोनों शास्त्र सिंह के शनि को कम या न पुत्र से, और बृहज्जातक शोक से जोड़ते हैं। पहले पंचम भाव और गुरु से विचार करें।
+  hi_status: draft
+- id: phal_gr_saturn_virgo
+  topic: career
+  tier: primary
+  tone: mixed
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [virgo]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.17'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: In Virgo Saturn gives a conservative, practical person drawn to public service; Brihat Jataka allows a role in policing
+    or administration, possibly as a chief officer. Raman warns of a quarrelsome, narrow outlook and delicate health. Patience
+    with others and regular care of the body bring better results.
+  text_hi: शनि कन्या राशि में रूढ़िवादी, व्यावहारिक और सार्वजनिक सेवा की ओर झुका जातक देता है; बृहज्जातक पुलिस या प्रशासन
+    में, संभवतः प्रमुख अधिकारी के रूप में, भूमिका बताता है। रमन झगड़ालू, संकीर्ण दृष्टि और नाज़ुक स्वास्थ्य की चेतावनी देते
+    हैं। दूसरों के साथ धैर्य और शरीर की नियमित देखभाल बेहतर फल लाते हैं।
+  hi_status: draft
+  note: BJ 18.17 also gives poverty and no sons for Gemini and Virgo (see phal_gr_saturn_gemini_sens).
+- id: phal_gr_saturn_libra
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [libra]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: Saturn is exalted in Libra, its strongest placement. The classics promise fame, wealth and leadership of a community
+    or organisation; Raman adds founding institutions, sound judgement, tact, charity and real influence. Pride and an independent
+    streak can create opposition, so consultation keeps support strong.
+  text_hi: शनि तुला राशि में उच्च का होता है, जो उसकी सबसे बलवान स्थिति है। शास्त्र यश, धन और किसी समुदाय या संस्था का नेतृत्व
+    बताते हैं; रमन संस्थाओं की स्थापना, सही निर्णय-क्षमता, सूझबूझ, दानशीलता और वास्तविक प्रभाव जोड़ते हैं। अभिमान और स्वतंत्र
+    प्रवृत्ति विरोध पैदा कर सकते हैं, इसलिए परामर्श से समर्थन मज़बूत रहता है।
+  hi_status: draft
+- id: phal_gr_saturn_scorpio
+  topic: personality
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.17'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: Saturn in Scorpio gives a reserved, adventurous and tough nature, but both classics read it as a hard placement. Rashness,
+    a hard-hearted manner and wastefulness are warned against, and work can feel like a burden. Caution with fire, sharp tools
+    and risky situations, and patient, lawful conduct, keep difficulties small.
+  text_hi: शनि वृश्चिक राशि में संकोची, साहसिक और कठोर स्वभाव देता है, पर दोनों शास्त्र इसे कठिन स्थिति मानते हैं। जल्दबाज़ी,
+    कठोर व्यवहार और फिज़ूलखर्ची से सावधान किया गया है, और काम बोझ-सा लग सकता है। आग, धारदार औज़ारों और जोखिम भरी स्थितियों
+    में सावधानी तथा धैर्यपूर्ण, क़ानून-सम्मत आचरण कठिनाइयों को छोटा रखते हैं।
+  hi_status: draft
+- id: phal_gr_saturn_scorpio_sens
+  topic: health
+  tier: primary
+  tone: challenging
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.17'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: Brihat Jataka connects Saturn in Scorpio with imprisonment and physical blows; Raman with danger from poison, fire
+    and weapons, and with poor health. Mention this only if other factors confirm it.
+  text_hi: बृहज्जातक वृश्चिक के शनि को कारावास और शारीरिक चोट से जोड़ता है; रमन विष, आग और शस्त्र से भय तथा ख़राब स्वास्थ्य
+    से। इसे तभी कहें जब अन्य कारक पुष्टि करें।
+  hi_status: draft
+- id: phal_gr_saturn_sagittarius
+  topic: career
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [sagittarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.19'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: 'Saturn in Sagittarius is favourable: the native becomes a trusted official, has a good spouse and children, builds
+    wealth and can head a town, unit or organisation. Raman adds fame, faithfulness and a generally happy life, though with
+    some friction with the spouse. Steady, dutiful work is well rewarded.'
+  text_hi: 'शनि धनु राशि में शुभ है: जातक विश्वसनीय अधिकारी बनता है, उसे अच्छा जीवनसाथी और संतान मिलती है, धन बढ़ता है और
+    वह किसी नगर, इकाई या संस्था का प्रमुख हो सकता है। रमन यश, निष्ठा और सामान्यतः सुखी जीवन जोड़ते हैं, यद्यपि जीवनसाथी से
+    कुछ खिंचाव रहता है। नियमित, कर्तव्यनिष्ठ परिश्रम का अच्छा फल मिलता है।'
+  hi_status: draft
+  note: BJ 18.19 also promises a good end of life (Sagittarius and Pisces); omitted from the client text.
+- id: phal_gr_saturn_capricorn
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [capricorn]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.19'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: Saturn is in its own sign in Capricorn, giving lasting wealth, settled authority and leadership of a community or
+    organisation, with money earned by one's own effort. Raman adds intelligence, prudence, harmony at home and support from
+    the spouse's family. Suspicion, melancholy and neglect of personal care or eyesight are the cautions.
+  text_hi: शनि मकर राशि में स्वगृही होता है, जो स्थायी धन, स्थिर अधिकार और किसी समुदाय या संस्था का नेतृत्व देता है, धन अपने
+    परिश्रम से कमाया जाता है। रमन बुद्धि, विवेक, घर में सामंजस्य और जीवनसाथी के परिवार से सहयोग जोड़ते हैं। शक, उदासी और व्यक्तिगत
+    स्वच्छता या आँखों की उपेक्षा सावधानी के विषय हैं।
+  hi_status: draft
+  note: BJ 18.19 also mentions involvement with others' spouses and property (Capricorn and Aquarius); omitted.
+- id: phal_gr_saturn_aquarius
+  topic: wealth
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.19'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: Saturn in its own sign Aquarius, as in Capricorn, gives enduring wealth and authority built by the native's own work.
+    Raman describes a practical, diplomatic, ingenious and philosophical person who is generally happy, though rivals can
+    sometimes get the upper hand. Attention to eyesight and personal care is advised.
+  text_hi: शनि अपनी राशि कुंभ में, मकर की तरह, जातक के अपने परिश्रम से बना स्थायी धन और अधिकार देता है। रमन व्यावहारिक, कूटनीतिक,
+    आविष्कारक और दार्शनिक जातक बताते हैं जो सामान्यतः सुखी रहता है, यद्यपि कभी-कभी प्रतिद्वंद्वी भारी पड़ सकते हैं। आँखों
+    और व्यक्तिगत स्वच्छता पर ध्यान दें।
+  hi_status: draft
+- id: phal_gr_saturn_pisces
+  topic: status
+  tier: primary
+  tone: favourable
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [saturn]
+      signs: [pisces]
+      min: 1
+  source:
+  - {book: 'Brihat Jataka', ref: '18.19'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
+  text: 'Saturn in Pisces brings the same good results Brihat Jataka gives for Sagittarius: a position of trust, a good spouse
+    and children, wealth and leadership. Raman describes a clever, gifted, polite and happy person with a trustworthy partner.
+    Hard work is well rewarded.'
+  text_hi: 'शनि मीन राशि में वही शुभ फल देता है जो बृहज्जातक धनु के लिए बताता है: विश्वास का पद, अच्छा जीवनसाथी और संतान,
+    धन और नेतृत्व। रमन चतुर, प्रतिभाशाली, विनम्र और सुखी जातक बताते हैं जिसका जीवनसाथी विश्वसनीय होता है। कठोर परिश्रम का
+    अच्छा फल मिलता है।'
+  hi_status: draft
+- id: phal_gr_rahu_aries
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [rahu]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Mars,
+    so the strength and placement of Mars largely decide how Rahu in Aries works out. Phaladeepika adds that Rahu acts like
+    Saturn.
+  text_hi: शास्त्रों में राहु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ मंगल, के माध्यम से पढ़ते हैं, इसलिए
+    मेष राशि का राहु कैसा फल देगा यह मुख्यतः मंगल के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
+    है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_rahu_taurus
+  topic: personality
+  tier: secondary
+  tone: favourable
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [rahu]
+      signs: [taurus]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Brihat Parashara Hora Shastra', ref: '47.34-39'}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Venus,
+    so the strength and placement of Venus largely decide how Rahu in Taurus works out. Phaladeepika adds that Rahu acts like
+    Saturn. Parashara names Taurus as Rahu's exaltation sign, which he links with prosperity and recognition in Rahu's period.
+  text_hi: शास्त्रों में राहु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ शुक्र, के माध्यम से पढ़ते हैं, इसलिए
+    वृषभ राशि का राहु कैसा फल देगा यह मुख्यतः शुक्र के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
+    है। पराशर वृषभ को राहु की उच्च राशि बताते हैं और इसे राहु की दशा में समृद्धि और मान-सम्मान से जोड़ते हैं।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_rahu_gemini
+  topic: personality
+  tier: secondary
+  tone: favourable
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [rahu]
+      signs: [gemini]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Brihat Parashara Hora Shastra', ref: '47.34-39'}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Mercury,
+    so the strength and placement of Mercury largely decide how Rahu in Gemini works out. Phaladeepika adds that Rahu acts
+    like Saturn. Parashara names Gemini as Rahu's moolatrikona sign, a favourable dignity.
+  text_hi: शास्त्रों में राहु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ बुध, के माध्यम से पढ़ते हैं, इसलिए
+    मिथुन राशि का राहु कैसा फल देगा यह मुख्यतः बुध के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
+    है। पराशर मिथुन को राहु की मूलत्रिकोण राशि बताते हैं, जो शुभ स्थिति है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_rahu_cancer
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [rahu]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here the
+    Moon, so the strength and placement of the Moon largely decide how Rahu in Cancer works out. Phaladeepika adds that Rahu
+    acts like Saturn.
+  text_hi: शास्त्रों में राहु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ चंद्रमा, के माध्यम से पढ़ते हैं,
+    इसलिए कर्क राशि का राहु कैसा फल देगा यह मुख्यतः चंद्रमा के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान
+    फल देता है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_rahu_leo
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [rahu]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here the
+    Sun, so the strength and placement of the Sun largely decide how Rahu in Leo works out. Phaladeepika adds that Rahu acts
+    like Saturn.
+  text_hi: शास्त्रों में राहु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ सूर्य, के माध्यम से पढ़ते हैं, इसलिए
+    सिंह राशि का राहु कैसा फल देगा यह मुख्यतः सूर्य के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
+    है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_rahu_virgo
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [rahu]
+      signs: [virgo]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Brihat Parashara Hora Shastra', ref: '47.34-39'}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Mercury,
+    so the strength and placement of Mercury largely decide how Rahu in Virgo works out. Phaladeepika adds that Rahu acts
+    like Saturn. Some sages quoted by Parashara treat Virgo as Rahu's own sign.
+  text_hi: शास्त्रों में राहु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ बुध, के माध्यम से पढ़ते हैं, इसलिए
+    कन्या राशि का राहु कैसा फल देगा यह मुख्यतः बुध के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
+    है। पराशर द्वारा उद्धृत कुछ ऋषि कन्या को राहु की स्वराशि मानते हैं।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_rahu_libra
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [rahu]
+      signs: [libra]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Venus,
+    so the strength and placement of Venus largely decide how Rahu in Libra works out. Phaladeepika adds that Rahu acts like
+    Saturn.
+  text_hi: शास्त्रों में राहु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ शुक्र, के माध्यम से पढ़ते हैं, इसलिए
+    तुला राशि का राहु कैसा फल देगा यह मुख्यतः शुक्र के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
+    है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_rahu_scorpio
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [rahu]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Mars,
+    so the strength and placement of Mars largely decide how Rahu in Scorpio works out. Phaladeepika adds that Rahu acts like
+    Saturn.
+  text_hi: शास्त्रों में राहु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ मंगल, के माध्यम से पढ़ते हैं, इसलिए
+    वृश्चिक राशि का राहु कैसा फल देगा यह मुख्यतः मंगल के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल
+    देता है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_rahu_sagittarius
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [rahu]
+      signs: [sagittarius]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Jupiter,
+    so the strength and placement of Jupiter largely decide how Rahu in Sagittarius works out. Phaladeepika adds that Rahu
+    acts like Saturn.
+  text_hi: शास्त्रों में राहु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ गुरु, के माध्यम से पढ़ते हैं, इसलिए
+    धनु राशि का राहु कैसा फल देगा यह मुख्यतः गुरु के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
+    है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_rahu_capricorn
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [rahu]
+      signs: [capricorn]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Saturn,
+    so the strength and placement of Saturn largely decide how Rahu in Capricorn works out. Phaladeepika adds that Rahu acts
+    like Saturn.
+  text_hi: शास्त्रों में राहु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ शनि, के माध्यम से पढ़ते हैं, इसलिए
+    मकर राशि का राहु कैसा फल देगा यह मुख्यतः शनि के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
+    है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_rahu_aquarius
+  topic: personality
+  tier: secondary
+  tone: favourable
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [rahu]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Brihat Parashara Hora Shastra', ref: '47.34-39'}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Saturn,
+    so the strength and placement of Saturn largely decide how Rahu in Aquarius works out. Phaladeepika adds that Rahu acts
+    like Saturn. Parashara names Aquarius as Rahu's own sign, a supportive placement.
+  text_hi: शास्त्रों में राहु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ शनि, के माध्यम से पढ़ते हैं, इसलिए
+    कुंभ राशि का राहु कैसा फल देगा यह मुख्यतः शनि के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
+    है। पराशर कुंभ को राहु की स्वराशि बताते हैं, जो सहायक स्थिति है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_rahu_pisces
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [rahu]
+      signs: [pisces]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Jupiter,
+    so the strength and placement of Jupiter largely decide how Rahu in Pisces works out. Phaladeepika adds that Rahu acts
+    like Saturn.
+  text_hi: शास्त्रों में राहु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ गुरु, के माध्यम से पढ़ते हैं, इसलिए
+    मीन राशि का राहु कैसा फल देगा यह मुख्यतः गुरु के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
+    है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_ketu_aries
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [ketu]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Mars,
+    so the strength and placement of Mars largely decide how Ketu in Aries works out. Phaladeepika adds that Ketu acts like
+    Mars.
+  text_hi: शास्त्रों में केतु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ मंगल, के माध्यम से पढ़ते हैं, इसलिए
+    मेष राशि का केतु कैसा फल देगा यह मुख्यतः मंगल के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
+    है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_ketu_taurus
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [ketu]
+      signs: [taurus]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Venus,
+    so the strength and placement of Venus largely decide how Ketu in Taurus works out. Phaladeepika adds that Ketu acts like
+    Mars.
+  text_hi: शास्त्रों में केतु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ शुक्र, के माध्यम से पढ़ते हैं, इसलिए
+    वृषभ राशि का केतु कैसा फल देगा यह मुख्यतः शुक्र के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल
+    देता है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_ketu_gemini
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [ketu]
+      signs: [gemini]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Mercury,
+    so the strength and placement of Mercury largely decide how Ketu in Gemini works out. Phaladeepika adds that Ketu acts
+    like Mars.
+  text_hi: शास्त्रों में केतु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ बुध, के माध्यम से पढ़ते हैं, इसलिए
+    मिथुन राशि का केतु कैसा फल देगा यह मुख्यतः बुध के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
+    है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_ketu_cancer
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [ketu]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here the
+    Moon, so the strength and placement of the Moon largely decide how Ketu in Cancer works out. Phaladeepika adds that Ketu
+    acts like Mars.
+  text_hi: शास्त्रों में केतु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ चंद्रमा, के माध्यम से पढ़ते हैं,
+    इसलिए कर्क राशि का केतु कैसा फल देगा यह मुख्यतः चंद्रमा के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के
+    समान फल देता है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_ketu_leo
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [ketu]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here the
+    Sun, so the strength and placement of the Sun largely decide how Ketu in Leo works out. Phaladeepika adds that Ketu acts
+    like Mars.
+  text_hi: शास्त्रों में केतु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ सूर्य, के माध्यम से पढ़ते हैं, इसलिए
+    सिंह राशि का केतु कैसा फल देगा यह मुख्यतः सूर्य के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल
+    देता है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_ketu_virgo
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [ketu]
+      signs: [virgo]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Mercury,
+    so the strength and placement of Mercury largely decide how Ketu in Virgo works out. Phaladeepika adds that Ketu acts
+    like Mars.
+  text_hi: शास्त्रों में केतु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ बुध, के माध्यम से पढ़ते हैं, इसलिए
+    कन्या राशि का केतु कैसा फल देगा यह मुख्यतः बुध के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
+    है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_ketu_libra
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [ketu]
+      signs: [libra]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Venus,
+    so the strength and placement of Venus largely decide how Ketu in Libra works out. Phaladeepika adds that Ketu acts like
+    Mars.
+  text_hi: शास्त्रों में केतु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ शुक्र, के माध्यम से पढ़ते हैं, इसलिए
+    तुला राशि का केतु कैसा फल देगा यह मुख्यतः शुक्र के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल
+    देता है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_ketu_scorpio
+  topic: personality
+  tier: secondary
+  tone: favourable
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [ketu]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Brihat Parashara Hora Shastra', ref: '47.34-39'}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Mars,
+    so the strength and placement of Mars largely decide how Ketu in Scorpio works out. Phaladeepika adds that Ketu acts like
+    Mars. Parashara names Scorpio as both the exaltation and the own sign of Ketu, linked with prosperity in Ketu's period.
+  text_hi: शास्त्रों में केतु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ मंगल, के माध्यम से पढ़ते हैं, इसलिए
+    वृश्चिक राशि का केतु कैसा फल देगा यह मुख्यतः मंगल के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल
+    देता है। पराशर वृश्चिक को केतु की उच्च और स्वराशि दोनों बताते हैं, जो केतु की दशा में समृद्धि से जुड़ी है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_ketu_sagittarius
+  topic: personality
+  tier: secondary
+  tone: favourable
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [ketu]
+      signs: [sagittarius]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Brihat Parashara Hora Shastra', ref: '47.34-39'}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Jupiter,
+    so the strength and placement of Jupiter largely decide how Ketu in Sagittarius works out. Phaladeepika adds that Ketu
+    acts like Mars. Parashara names Sagittarius as Ketu's moolatrikona sign, a favourable dignity.
+  text_hi: शास्त्रों में केतु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ गुरु, के माध्यम से पढ़ते हैं, इसलिए
+    धनु राशि का केतु कैसा फल देगा यह मुख्यतः गुरु के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
+    है। पराशर धनु को केतु की मूलत्रिकोण राशि बताते हैं, जो शुभ स्थिति है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_ketu_capricorn
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [ketu]
+      signs: [capricorn]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Saturn,
+    so the strength and placement of Saturn largely decide how Ketu in Capricorn works out. Phaladeepika adds that Ketu acts
+    like Mars.
+  text_hi: शास्त्रों में केतु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ शनि, के माध्यम से पढ़ते हैं, इसलिए
+    मकर राशि का केतु कैसा फल देगा यह मुख्यतः शनि के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
+    है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_ketu_aquarius
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [ketu]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Saturn,
+    so the strength and placement of Saturn largely decide how Ketu in Aquarius works out. Phaladeepika adds that Ketu acts
+    like Mars.
+  text_hi: शास्त्रों में केतु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ शनि, के माध्यम से पढ़ते हैं, इसलिए
+    कुंभ राशि का केतु कैसा फल देगा यह मुख्यतः शनि के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
+    है।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.
+- id: phal_gr_ketu_pisces
+  topic: personality
+  tier: secondary
+  tone: neutral
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [ketu]
+      signs: [pisces]
+      min: 1
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 134}
+  - {book: 'Brihat Parashara Hora Shastra', ref: '47.34-39'}
+  - {book: 'Phaladeepika', ref: '8.34'}
+  text: Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here Jupiter,
+    so the strength and placement of Jupiter largely decide how Ketu in Pisces works out. Phaladeepika adds that Ketu acts
+    like Mars. Some sages quoted by Parashara treat Pisces as Ketu's own sign.
+  text_hi: शास्त्रों में केतु के राशिवार फल नहीं दिए गए; रमन इसे उस राशि के स्वामी, यहाँ गुरु, के माध्यम से पढ़ते हैं, इसलिए
+    मीन राशि का केतु कैसा फल देगा यह मुख्यतः गुरु के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
+    है। पराशर द्वारा उद्धृत कुछ ऋषि मीन को केतु की स्वराशि मानते हैं।
+  hi_status: draft
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+    in a dasha context only.

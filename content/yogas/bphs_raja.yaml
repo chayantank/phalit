@@ -1,0 +1,1027 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: bphs_raja_34_11
+  name: Raja Yoga, kendra and kona lords (BPHS 34.11-12)
+  name_hi: राजयोग, केंद्र और त्रिकोण के स्वामी (BPHS 34.11-12)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    any:
+    - exchange:
+        a: [1, 4, 7, 10]
+        b: [1, 5, 9]
+    - association:
+        a: [1, 4, 7, 10]
+        b: [1, 5, 9]
+        kinds: [mutual_aspect]
+    - lord_in: {lord_of: 5, from: lagna, in: kendra}
+    - lord_in: {lord_of: 9, from: lagna, in: kendra}
+    - lord_in:
+        lord_of: 4
+        from: lagna
+        in: [5, 9]
+    - lord_in:
+        lord_of: 7
+        from: lagna
+        in: [5, 9]
+    - lord_in:
+        lord_of: 10
+        from: lagna
+        in: [5, 9]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 34.11-12}
+  - {book: Brihat Parashara Hora Shastra, ref: '34.15'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 100}
+  text: An angle lord and a trine lord swap signs or aspect one another, or the 5th or 9th lord sits in an angle, or the 4th,
+    7th or 10th lord sits in the 5th or 9th.
+  text_hi: किसी केंद्र के स्वामी और किसी त्रिकोण के स्वामी में राशि-परिवर्तन हो या परस्पर दृष्टि हो, या पाँचवें या नौवें भाव
+    का स्वामी केंद्र में हो, या चौथे, सातवें या दसवें भाव का स्वामी पाँचवें या नौवें भाव में हो।
+  hi_status: draft
+- id: node_yogakaraka
+  name: Rahu or Ketu as yogakaraka
+  name_hi: योगकारक के रूप में राहु या केतु
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - house_of: {planet: rahu, from: lagna, in: kendra}
+      - any:
+        - any:
+          - same_sign:
+              planets: [rahu, lord_1]
+          - aspect_count:
+              target: rahu
+              planets: [lord_1]
+              min: 1
+        - any:
+          - same_sign:
+              planets: [rahu, lord_4]
+          - aspect_count:
+              target: rahu
+              planets: [lord_4]
+              min: 1
+        - any:
+          - same_sign:
+              planets: [rahu, lord_5]
+          - aspect_count:
+              target: rahu
+              planets: [lord_5]
+              min: 1
+        - any:
+          - same_sign:
+              planets: [rahu, lord_7]
+          - aspect_count:
+              target: rahu
+              planets: [lord_7]
+              min: 1
+        - any:
+          - same_sign:
+              planets: [rahu, lord_9]
+          - aspect_count:
+              target: rahu
+              planets: [lord_9]
+              min: 1
+        - any:
+          - same_sign:
+              planets: [rahu, lord_10]
+          - aspect_count:
+              target: rahu
+              planets: [lord_10]
+              min: 1
+    - all:
+      - house_of: {planet: ketu, from: lagna, in: kendra}
+      - any:
+        - any:
+          - same_sign:
+              planets: [ketu, lord_1]
+          - aspect_count:
+              target: ketu
+              planets: [lord_1]
+              min: 1
+        - any:
+          - same_sign:
+              planets: [ketu, lord_4]
+          - aspect_count:
+              target: ketu
+              planets: [lord_4]
+              min: 1
+        - any:
+          - same_sign:
+              planets: [ketu, lord_5]
+          - aspect_count:
+              target: ketu
+              planets: [lord_5]
+              min: 1
+        - any:
+          - same_sign:
+              planets: [ketu, lord_7]
+          - aspect_count:
+              target: ketu
+              planets: [lord_7]
+              min: 1
+        - any:
+          - same_sign:
+              planets: [ketu, lord_9]
+          - aspect_count:
+              target: ketu
+              planets: [lord_9]
+              min: 1
+        - any:
+          - same_sign:
+              planets: [ketu, lord_10]
+          - aspect_count:
+              target: ketu
+              planets: [lord_10]
+              min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '34.17'}
+  text: Rahu or Ketu in an angle, sharing a sign with or aspected by the lord of the 1st, 4th, 5th, 7th, 9th or 10th.
+  text_hi: केंद्र में राहु या केतु, जो पहले, चौथे, पाँचवें, सातवें, नौवें या दसवें भाव के स्वामी के साथ एक राशि में हो या
+    उसकी दृष्टि में हो।
+  hi_status: draft
+- id: raja_39_17
+  name: Raja Yoga (39.17)
+  name_hi: राजयोग (39.17)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [1]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [2]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [4]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [3]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.17'}
+  text: Natural benefics occupy each of the 1st, 2nd and 4th houses, and a natural malefic tenants the 3rd.
+  text_hi: पहले, दूसरे और चौथे, प्रत्येक भाव में नैसर्गिक शुभ ग्रह हों, और तीसरे भाव में कोई नैसर्गिक पाप ग्रह हो।
+  hi_status: draft
+- id: dhana_39_18
+  name: 'Wealth: benefic exalted in the 2nd (39.18)'
+  name_hi: 'धन: दूसरे भाव में उच्च का शुभ ग्रह (39.18)'
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - house_of:
+          planet: moon
+          from: lagna
+          in: [2]
+      - dignity:
+          planet: moon
+          in: [exalted]
+    - all:
+      - house_of:
+          planet: jupiter
+          from: lagna
+          in: [2]
+      - dignity:
+          planet: jupiter
+          in: [exalted]
+    - all:
+      - house_of:
+          planet: venus
+          from: lagna
+          in: [2]
+      - dignity:
+          planet: venus
+          in: [exalted]
+    - all:
+      - house_of:
+          planet: mercury
+          from: lagna
+          in: [2]
+      - dignity:
+          planet: mercury
+          in: [exalted]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.18'}
+  text: Moon, Jupiter, Venus or Mercury placed in the 2nd house in its exaltation sign.
+  text_hi: चन्द्र, गुरु, शुक्र या बुध दूसरे भाव में अपनी उच्च राशि में स्थित हो।
+  hi_status: draft
+- id: raja_39_19
+  name: Raja Yoga (39.19)
+  name_hi: राजयोग (39.19)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - any:
+      - all:
+        - house_of:
+            planet: sun
+            from: lagna
+            in: [3]
+        - dignity:
+            planet: sun
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: moon
+            from: lagna
+            in: [3]
+        - dignity:
+            planet: moon
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: mars
+            from: lagna
+            in: [3]
+        - dignity:
+            planet: mars
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: mercury
+            from: lagna
+            in: [3]
+        - dignity:
+            planet: mercury
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: jupiter
+            from: lagna
+            in: [3]
+        - dignity:
+            planet: jupiter
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: venus
+            from: lagna
+            in: [3]
+        - dignity:
+            planet: venus
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: saturn
+            from: lagna
+            in: [3]
+        - dignity:
+            planet: saturn
+            in: [debilitated]
+    - any:
+      - all:
+        - house_of:
+            planet: sun
+            from: lagna
+            in: [6]
+        - dignity:
+            planet: sun
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: moon
+            from: lagna
+            in: [6]
+        - dignity:
+            planet: moon
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: mars
+            from: lagna
+            in: [6]
+        - dignity:
+            planet: mars
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: mercury
+            from: lagna
+            in: [6]
+        - dignity:
+            planet: mercury
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: jupiter
+            from: lagna
+            in: [6]
+        - dignity:
+            planet: jupiter
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: venus
+            from: lagna
+            in: [6]
+        - dignity:
+            planet: venus
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: saturn
+            from: lagna
+            in: [6]
+        - dignity:
+            planet: saturn
+            in: [debilitated]
+    - any:
+      - all:
+        - house_of:
+            planet: sun
+            from: lagna
+            in: [8]
+        - dignity:
+            planet: sun
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: moon
+            from: lagna
+            in: [8]
+        - dignity:
+            planet: moon
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: mars
+            from: lagna
+            in: [8]
+        - dignity:
+            planet: mars
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: mercury
+            from: lagna
+            in: [8]
+        - dignity:
+            planet: mercury
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: jupiter
+            from: lagna
+            in: [8]
+        - dignity:
+            planet: jupiter
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: venus
+            from: lagna
+            in: [8]
+        - dignity:
+            planet: venus
+            in: [debilitated]
+      - all:
+        - house_of:
+            planet: saturn
+            from: lagna
+            in: [8]
+        - dignity:
+            planet: saturn
+            in: [debilitated]
+    - dignity:
+        planet: lord_1
+        in: [own, exalted]
+    - aspect_count:
+        target: lagna
+        planets: [lord_1]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.19'}
+  text: Debilitated planets occupy each of the 3rd, 6th and 8th, while an own-sign or exalted lagna lord aspects the lagna.
+  text_hi: तीसरे, छठे और आठवें, प्रत्येक भाव में नीच ग्रह हों, जबकि स्वराशि या उच्च का लग्न का स्वामी लग्न पर दृष्टि डाले।
+  hi_status: draft
+- id: raja_39_20
+  name: Raja Yoga (39.20)
+  name_hi: राजयोग (39.20)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: lord_6
+        in: [debilitated, enemy]
+    - dignity:
+        planet: lord_8
+        in: [debilitated, enemy]
+    - dignity:
+        planet: lord_12
+        in: [debilitated, enemy]
+    - dignity:
+        planet: lord_1
+        in: [own, exalted]
+    - aspect_count:
+        target: lagna
+        planets: [lord_1]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.20'}
+  text: Lords of the 6th, 8th and 12th each stand debilitated or in an enemy sign, and an own-sign or exalted lagna lord aspects
+    lagna; combustion is not evaluated.
+  text_hi: छठे, आठवें और बारहवें भाव के स्वामी प्रत्येक नीच या शत्रु राशि में हों, और स्वराशि या उच्च का लग्न का स्वामी लग्न
+    पर दृष्टि डाले; अस्त होने का मूल्यांकन नहीं किया जाता।
+  hi_status: draft
+- id: raja_39_21
+  name: Raja Yoga (39.21)
+  name_hi: राजयोग (39.21)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - dignity:
+          planet: lord_10
+          in: [own, exalted]
+      - aspect_count:
+          target: lagna
+          planets: [lord_10]
+          min: 1
+    - count: {planets: natural_benefics, from: lagna, in: kendra, min: 3}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.21'}
+  text: Either an own-sign or exalted 10th lord aspects lagna, or Jupiter, Venus and Mercury all occupy angles.
+  text_hi: या तो स्वराशि या उच्च का दसवें भाव का स्वामी लग्न पर दृष्टि डाले, या गुरु, शुक्र और बुध तीनों केंद्रों में हों।
+  hi_status: draft
+- id: raja_39_28
+  name: Raja Yoga (39.28)
+  name_hi: राजयोग (39.28)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - dignity:
+          planet: lord_6
+          in: [debilitated]
+      - aspect_count:
+          target: lagna
+          planets: [lord_6]
+          min: 1
+    - all:
+      - dignity:
+          planet: lord_8
+          in: [debilitated]
+      - aspect_count:
+          target: lagna
+          planets: [lord_8]
+          min: 1
+    - all:
+      - dignity:
+          planet: lord_12
+          in: [debilitated]
+      - aspect_count:
+          target: lagna
+          planets: [lord_12]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.28'}
+  text: A debilitated lord of the 6th, 8th or 12th casts aspect on the lagna.
+  text_hi: छठे, आठवें या बारहवें भाव का नीच स्वामी लग्न पर दृष्टि डाले।
+  hi_status: draft
+- id: raja_39_30
+  name: Raja Yoga (39.29-31, second and third forms)
+  name_hi: राजयोग (39.29-31, दूसरा और तीसरा रूप)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - any:
+      - all:
+        - dignity:
+            planet: sun
+            in: [debilitated]
+        - house_of:
+            planet: sun
+            from: lagna
+            in: &id001 [6, 8]
+        - aspect_count:
+            target: lagna
+            planets: [sun]
+            min: 1
+      - all:
+        - dignity:
+            planet: moon
+            in: [debilitated]
+        - house_of:
+            planet: moon
+            from: lagna
+            in: *id001
+        - aspect_count:
+            target: lagna
+            planets: [moon]
+            min: 1
+      - all:
+        - dignity:
+            planet: mars
+            in: [debilitated]
+        - house_of:
+            planet: mars
+            from: lagna
+            in: *id001
+        - aspect_count:
+            target: lagna
+            planets: [mars]
+            min: 1
+      - all:
+        - dignity:
+            planet: mercury
+            in: [debilitated]
+        - house_of:
+            planet: mercury
+            from: lagna
+            in: *id001
+        - aspect_count:
+            target: lagna
+            planets: [mercury]
+            min: 1
+      - all:
+        - dignity:
+            planet: jupiter
+            in: [debilitated]
+        - house_of:
+            planet: jupiter
+            from: lagna
+            in: *id001
+        - aspect_count:
+            target: lagna
+            planets: [jupiter]
+            min: 1
+      - all:
+        - dignity:
+            planet: venus
+            in: [debilitated]
+        - house_of:
+            planet: venus
+            from: lagna
+            in: *id001
+        - aspect_count:
+            target: lagna
+            planets: [venus]
+            min: 1
+      - all:
+        - dignity:
+            planet: saturn
+            in: [debilitated]
+        - house_of:
+            planet: saturn
+            from: lagna
+            in: *id001
+        - aspect_count:
+            target: lagna
+            planets: [saturn]
+            min: 1
+    - any:
+      - all:
+        - dignity:
+            planet: sun
+            in: [debilitated]
+        - house_of:
+            planet: sun
+            from: lagna
+            in: &id002 [3, 11]
+        - aspect_count:
+            target: lagna
+            planets: [sun]
+            min: 1
+      - all:
+        - dignity:
+            planet: moon
+            in: [debilitated]
+        - house_of:
+            planet: moon
+            from: lagna
+            in: *id002
+        - aspect_count:
+            target: lagna
+            planets: [moon]
+            min: 1
+      - all:
+        - dignity:
+            planet: mars
+            in: [debilitated]
+        - house_of:
+            planet: mars
+            from: lagna
+            in: *id002
+        - aspect_count:
+            target: lagna
+            planets: [mars]
+            min: 1
+      - all:
+        - dignity:
+            planet: mercury
+            in: [debilitated]
+        - house_of:
+            planet: mercury
+            from: lagna
+            in: *id002
+        - aspect_count:
+            target: lagna
+            planets: [mercury]
+            min: 1
+      - all:
+        - dignity:
+            planet: jupiter
+            in: [debilitated]
+        - house_of:
+            planet: jupiter
+            from: lagna
+            in: *id002
+        - aspect_count:
+            target: lagna
+            planets: [jupiter]
+            min: 1
+      - all:
+        - dignity:
+            planet: venus
+            in: [debilitated]
+        - house_of:
+            planet: venus
+            from: lagna
+            in: *id002
+        - aspect_count:
+            target: lagna
+            planets: [venus]
+            min: 1
+      - all:
+        - dignity:
+            planet: saturn
+            in: [debilitated]
+        - house_of:
+            planet: saturn
+            from: lagna
+            in: *id002
+        - aspect_count:
+            target: lagna
+            planets: [saturn]
+            min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 39.29-31}
+  text: A debilitated planet placed in the 6th, 8th, 3rd or 11th aspects the lagna.
+  text_hi: छठे, आठवें, तीसरे या ग्यारहवें भाव में स्थित कोई नीच ग्रह लग्न पर दृष्टि डाले।
+  hi_status: draft
+- id: raja_39_33
+  name: Raja Yoga, 5th and 9th lords (39.33-34)
+  name_hi: राजयोग, पाँचवें और नौवें भाव के स्वामी (39.33-34)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    association:
+      a: [5]
+      b: [9]
+      kinds: [conjunction, mutual_aspect]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 39.33-34}
+  text: Lords of the 5th and 9th are conjunct or in mutual aspect (including mutual opposition).
+  text_hi: पाँचवें और नौवें भाव के स्वामियों की युति हो या परस्पर दृष्टि हो (आमने-सामने की स्थिति सहित)।
+  hi_status: draft
+- id: raja_39_35
+  name: Raja Yoga (39.35)
+  name_hi: राजयोग (39.35)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - exchange:
+        a: [4]
+        b: [10]
+    - aspect_count:
+        target: lord_5
+        planets: [lord_4, lord_10]
+        min: 1
+    - aspect_count:
+        target: lord_9
+        planets: [lord_4, lord_10]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.35'}
+  text: Lords of the 4th and 10th swap signs, and between them they aspect both the 5th lord and the 9th lord.
+  text_hi: चौथे और दसवें भाव के स्वामियों में राशि-परिवर्तन हो, और दोनों मिलकर पाँचवें भाव के स्वामी तथा नौवें भाव के स्वामी,
+    दोनों पर दृष्टि डालें।
+  hi_status: draft
+- id: raja_39_36
+  name: Raja Yoga (39.36)
+  name_hi: राजयोग (39.36)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 1
+        from: lagna
+        in: [9]
+    - lord_in:
+        lord_of: 4
+        from: lagna
+        in: [9]
+    - lord_in:
+        lord_of: 5
+        from: lagna
+        in: [9]
+    - lord_in:
+        lord_of: 10
+        from: lagna
+        in: [9]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.36'}
+  text: 'The 9th house hosts all four lords: those of lagna, 4th, 5th and 10th.'
+  text_hi: 'नौवें भाव में चारों स्वामी हों: लग्न, चौथे, पाँचवें और दसवें भाव के स्वामी।'
+  hi_status: draft
+- id: raja_39_37
+  name: Raja Yoga (39.37)
+  name_hi: राजयोग (39.37)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    association:
+      a: [4, 10]
+      b: [5, 9]
+      kinds: [conjunction]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.37'}
+  text: A lord of the 4th or 10th shares a sign with a lord of the 5th or 9th.
+  text_hi: चौथे या दसवें भाव का कोई स्वामी पाँचवें या नौवें भाव के किसी स्वामी के साथ एक राशि में हो।
+  hi_status: draft
+- id: raja_39_38
+  name: Raja Yoga (39.38)
+  name_hi: राजयोग (39.38)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 5
+        from: lagna
+        in: [1, 4, 10]
+    - any:
+      - all:
+        - distinct_planets:
+            planets: [lord_5, lord_9]
+        - same_sign:
+            planets: [lord_5, lord_9]
+      - all:
+        - distinct_planets:
+            planets: [lord_5, lord_1]
+        - same_sign:
+            planets: [lord_5, lord_1]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.38'}
+  text: 5th lord placed in lagna, 4th or 10th, sharing that sign with either the 9th lord or the lagna lord.
+  text_hi: पाँचवें भाव का स्वामी लग्न, चौथे या दसवें भाव में हो, और उसी राशि में नौवें भाव का स्वामी या लग्न का स्वामी भी
+    हो।
+  hi_status: draft
+- id: raja_39_39
+  name: Raja Yoga (39.39)
+  name_hi: राजयोग (39.39)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [9]
+    - dignity:
+        planet: jupiter
+        in: [own]
+    - any:
+      - same_sign:
+          planets: [jupiter, venus]
+      - all:
+        - distinct_planets:
+            planets: [jupiter, lord_5]
+        - same_sign:
+            planets: [jupiter, lord_5]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.39'}
+  text: Jupiter in own sign in the 9th, conjoined with Venus or with the 5th lord.
+  text_hi: नौवें भाव में स्वराशि का गुरु, जिसकी शुक्र से या पाँचवें भाव के स्वामी से युति हो।
+  hi_status: draft
+- id: raja_39_44
+  name: Raja Yoga (39.44)
+  name_hi: राजयोग (39.44)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    dignity_count:
+      planets: seven
+      in: [exalted]
+      min: 1
+      max: 3
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.44'}
+  text: One to three of the seven grahas in exaltation. Classically read as kingship for those born to royalty, otherwise
+    affluence.
+  text_hi: सात ग्रहों में से एक से तीन उच्च में। शास्त्रीय रूप से राजवंश में जन्मे व्यक्ति के लिए राजत्व, अन्यथा समृद्धि।
+  hi_status: draft
+- id: raja_39_45
+  name: Raja Yoga (39.45)
+  name_hi: राजयोग (39.45)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    dignity_count:
+      planets: seven
+      in: [exalted, moolatrikona]
+      min: 4
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.45'}
+  text: Four or more of the seven grahas exalted or in moolatrikona. Classically gives royal status even to one of humble
+    origin.
+  text_hi: सात ग्रहों में से चार या अधिक उच्च या मूलत्रिकोण में। शास्त्रीय रूप से साधारण कुल में जन्मे व्यक्ति को भी राजपद
+    देता है।
+  hi_status: draft
+- id: raja_39_46
+  name: Raja Yoga (39.46)
+  name_hi: राजयोग (39.46)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    dignity_count:
+      planets: seven
+      in: [exalted]
+      min: 6
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.46'}
+  text: Six or more of the seven grahas in exaltation. Classically read as imperial rank.
+  text_hi: सात ग्रहों में से छह या अधिक उच्च में। शास्त्रीय रूप से इसे सम्राट-पद माना जाता है।
+  hi_status: draft
+- id: raja_39_47
+  name: Raja Yoga (39.47)
+  name_hi: राजयोग (39.47)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - dignity_count:
+        planets: [mercury, jupiter, venus]
+        in: [exalted]
+        min: 1
+    - count: {planets: natural_benefics, from: lagna, in: kendra, min: 1}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.47'}
+  text: Mercury, Jupiter or Venus exalted, together with some natural benefic in an angle.
+  text_hi: बुध, गुरु या शुक्र उच्च में हो, साथ में कोई नैसर्गिक शुभ ग्रह केंद्र में हो।
+  hi_status: draft
+- id: raja_39_48
+  name: Raja Yoga (39.48)
+  name_hi: राजयोग (39.48)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count: {planets: natural_benefics, from: lagna, in: kendra, min: 3}
+    - count:
+        planets: [sun, mars, saturn]
+        from: lagna
+        in: [3, 6, 11]
+        min: 3
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '39.48'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: item 3.6 (pp. 102-104)}
+  text: Jupiter, Venus and Mercury all in angles while Sun, Mars and Saturn all fall in the 3rd, 6th or 11th.
+  text_hi: गुरु, शुक्र और बुध तीनों केंद्रों में हों, जबकि सूर्य, मंगल और शनि तीनों तीसरे, छठे या ग्यारहवें भाव में हों।
+  hi_status: draft
+- id: royal_40_2
+  name: Royal association (40.2)
+  name_hi: राजसंबंध (40.2)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [10, 11]
+        max: 0
+    - aspect_count: {target: house_10, planets: natural_malefics, max: 0}
+    - aspect_count: {target: house_11, planets: natural_malefics, max: 0}
+    - aspect_count:
+        target: house_11
+        planets: [lord_11]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.2'}
+  text: 10th and 11th are neither occupied nor aspected by natural malefics, and lord of the 11th aspects the 11th.
+  text_hi: दसवें और ग्यारहवें भाव में न कोई नैसर्गिक पाप ग्रह स्थित हो, न उन पर किसी नैसर्गिक पाप ग्रह की दृष्टि हो, और ग्यारहवें
+    भाव का स्वामी ग्यारहवें भाव पर दृष्टि डाले।
+  hi_status: draft
+- id: royal_40_13
+  name: Royal association (40.13)
+  name_hi: राजसंबंध (40.13)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    exchange:
+      a: [1]
+      b: [10]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '40.13'}
+  text: Lords of the 1st and 10th swap signs.
+  text_hi: पहले और दसवें भाव के स्वामी परस्पर राशि परिवर्तन करें।
+  hi_status: draft

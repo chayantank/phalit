@@ -1,0 +1,57 @@
+name: Bug report
+description: Something in Phalit does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. Please do not include the birth details of a real person; use made-up
+        data or a well-known public event. For security problems, use the Security tab instead of an issue.
+  - type: input
+    id: version
+    attributes:
+      label: Phalit version
+      description: Shown under Settings → About.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - macOS
+        - Android phone
+        - Android tablet
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system version
+      placeholder: "Windows 11 23H2, macOS 15.2, Android 14"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, step by step?
+      placeholder: |
+        1. Open a chart
+        2. Go to …
+        3. Select …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: Include any error message. Screenshots help; please hide any real names or birth data.
+    validations:
+      required: true

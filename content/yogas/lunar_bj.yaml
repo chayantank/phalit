@@ -1,0 +1,103 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: moon_from_sun_adhama
+  name: Adhama Yoga (Moon in a kendra from the Sun)
+  name_hi: अधम योग (सूर्य से केंद्र में चन्द्र)
+  category: chandra
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of: {planet: moon, from: sun, in: kendra}
+  source:
+  - {book: Brihat Jataka, ref: '13.1'}
+  - {book: Saravali, ref: '13.30'}
+  - {book: Phaladeepika, ref: '6.14'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 203 (Uttamadhi group)}
+  - {book: Phaladeepika, ref: 6.14 (grades 6.18)}
+  text: Formed when the Moon falls in an angle (1, 4, 7, 10) counted from the Sun; the lowest of the three tiers of wealth
+    and ability.
+  text_hi: तब बनता है जब चन्द्र सूर्य से गिने गए किसी केंद्र (1, 4, 7, 10) में हो; धन और योग्यता के तीन स्तरों में सबसे निम्न।
+  hi_status: draft
+- id: moon_from_sun_sama
+  name: Sama Yoga (Moon in a panaphara from the Sun)
+  name_hi: सम योग (सूर्य से पणफर में चन्द्र)
+  category: chandra
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of: {planet: moon, from: sun, in: panaphara}
+  source:
+  - {book: Brihat Jataka, ref: '13.1'}
+  - {book: Saravali, ref: '13.30'}
+  - {book: Phaladeepika, ref: '6.14'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 204}
+  - {book: Phaladeepika, ref: 6.14 (grades 6.18)}
+  text: Formed when the Moon falls in a succedent house (2, 5, 8, 11) counted from the Sun; the intermediate tier.
+  text_hi: तब बनता है जब चन्द्र सूर्य से गिने गए किसी पणफर भाव (2, 5, 8, 11) में हो; मध्यम स्तर।
+  hi_status: draft
+- id: moon_from_sun_varishtha
+  name: Varishtha Yoga (Moon in an apoklima from the Sun)
+  name_hi: वरिष्ठ योग (सूर्य से आपोक्लिम में चन्द्र)
+  category: chandra
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of: {planet: moon, from: sun, in: apoklima}
+  source:
+  - {book: Brihat Jataka, ref: '13.1'}
+  - {book: Saravali, ref: '13.30'}
+  - {book: Phaladeepika, ref: '6.14'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 204}
+  - {book: Phaladeepika, ref: 6.14 (grades 6.18)}
+  text: Formed when the Moon falls in a cadent house (3, 6, 9, 12) counted from the Sun; the highest tier.
+  text_hi: तब बनता है जब चन्द्र सूर्य से गिने गए किसी आपोक्लिम भाव (3, 6, 9, 12) में हो; सर्वोच्च स्तर।
+  hi_status: draft
+- id: dhandhana
+  name: Dhandhana Yoga (Moon in own or a very friendly navamsa, aspected by Jupiter by day or Venus by night)
+  name_hi: धंधन योग (स्वनवांश या अधिमित्र के नवांश में चन्द्र, दिन में गुरु या रात में शुक्र से दृष्ट)
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - any:
+      - navamsa_dignity:
+          planet: moon
+          in: [own]
+      - compound_relation:
+          from: moon
+          to: {navamsa_lord: moon}
+          in: [adhimitra]
+    - any:
+      - all:
+        - {day_birth: true}
+        - aspect_count:
+            planets: [jupiter]
+            target: moon
+            min: 1
+      - all:
+        - {day_birth: false}
+        - aspect_count:
+            planets: [venus]
+            target: moon
+            min: 1
+  source:
+  - {book: Brihat Jataka, ref: 13.1 (second half; Iyer gives no yoga name)}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 178}
+  text: Formed when the Moon occupies its own navamsa or that of an adhimitra, and receives Jupiter's aspect in a day birth
+    or Venus's aspect in a night birth.
+  text_hi: तब बनता है जब चन्द्र अपने नवांश में या किसी अधिमित्र के नवांश में हो, और दिन के जन्म में गुरु की या रात के जन्म
+    में शुक्र की दृष्टि पाए।
+  hi_status: draft

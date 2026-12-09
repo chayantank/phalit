@@ -1,0 +1,363 @@
+# Dasha systems read by engine_rs/src/dasha.rs. Keys as the code reads them.
+# Every table lists its sources as {text, ref}: text is a label from `sources` or a full title, ref = chapter.verse.
+# Signs are indexed 0 = aries ... 11 = pisces.
+
+sources:
+  BPHS: Brihat Parashara Hora Shastra (Santhanam numbering). Ref = chapter.verse
+  BPHS_MI: Brihat Parashara Hora Shastra, ed. with Hindi commentary by Suresh Chandra Mishra (Ranjan, 1996), vol. 1. Ref =
+    chapter.verse
+  tables:
+    nakshatras:
+    - {book: Brihat Parashara Hora Shastra, ref: 46.56-58}
+    nakshatra_kalas:
+    - {book: Brihat Parashara Hora Shastra, ref: '46.95 (example: 800 kalas a nakshatra)'}
+    pada_kalas:
+    - {book: Brihat Parashara Hora Shastra, ref: '46.95 (example: 200 kalas a pada)'}
+nakshatras: [ashvini, bharani, krittika, rohini, mrigashira, ardra, punarvasu, pushya, ashlesha, magha, purva_phalguni, uttara_phalguni,
+  hasta, chitra, swati, vishakha, anuradha, jyeshtha, mula, purva_ashadha, uttara_ashadha, shravana, dhanishtha, shatabhisha,
+  purva_bhadrapada, uttara_bhadrapada, revati]
+nakshatra_kalas: 800
+pada_kalas: 200
+sub_periods:
+  levels: [maha, antar, pratyantar, sookshma, prana]
+  sources:
+  - {text: Brihat Parashara Hora Shastra, ref: 51.1-2}
+  - {text: Brihat Parashara Hora Shastra, ref: '61.1'}
+  - {text: Brihat Parashara Hora Shastra, ref: '62.1'}
+  - {text: Brihat Parashara Hora Shastra, ref: '63.1'}
+  - {text: Brihat Jataka, ref: 'ch. 8, note by N. Chidambaram Iyer (2nd ed., 1905), pp. 96-97'}
+systems:
+  vimshottari:
+    status: complete
+    lords: [sun, moon, mars, rahu, jupiter, saturn, mercury, ketu, venus]
+    years: {sun: 6, moon: 10, mars: 7, rahu: 18, jupiter: 16, saturn: 19, mercury: 17, ketu: 7, venus: 20}
+    total_years: 120
+    start: {count_from: krittika}
+    balance: per_nakshatra
+    applicability: {condition: null}
+    sources:
+    - {text: Brihat Parashara Hora Shastra, ref: 46.12-14}
+    - {text: Brihat Parashara Hora Shastra, ref: '46.15'}
+    - {text: Brihat Parashara Hora Shastra, ref: '46.16'}
+    - {text: Brihat Jataka, ref: 'ch. 8, note by N. Chidambaram Iyer (2nd ed., 1905), pp. 94-96'}
+  ashtottari:
+    status: complete
+    lords: [sun, moon, mars, mercury, saturn, jupiter, rahu, venus]
+    years: {sun: 6, moon: 15, mars: 8, mercury: 17, saturn: 10, jupiter: 19, rahu: 12, venus: 21}
+    total_years: 108
+    groups:
+      sun: [ardra, punarvasu, pushya, ashlesha]
+      moon: [magha, purva_phalguni, uttara_phalguni]
+      mars: [hasta, chitra, swati, vishakha]
+      mercury: [anuradha, jyeshtha, mula]
+      saturn: [purva_ashadha, uttara_ashadha, abhijit, shravana]
+      jupiter: [dhanishtha, shatabhisha, purva_bhadrapada]
+      rahu: [uttara_bhadrapada, revati, ashvini, bharani]
+      venus: [krittika, rohini, mrigashira]
+    abhijit:
+      from: [uttara_ashadha, 3, 4]
+      to: [shravana, 1, 15]
+    balance: per_group
+    applicability:
+      condition:
+        all:
+        - not:
+            house_of:
+              planet: rahu
+              from: lagna
+              in: [1]
+        - house_of:
+            planet: rahu
+            from: lord_1
+            in: [1, 4, 7, 10, 5, 9]
+    sources:
+    - {text: Brihat Parashara Hora Shastra, ref: 46.17-20}
+    - {text: Brihat Parashara Hora Shastra, ref: 46.21-22}
+    - {text: 'Brihat Parashara Hora Shastra (Mishra numbering)', ref: '45.15-18, 45.20 (= 46.17-22 in the Santhanam numbering)', status: verified}
+  ashtottari_krittika:
+    status: complete
+    lords: [sun, moon, mars, mercury, saturn, jupiter, rahu, venus]
+    years: {sun: 6, moon: 15, mars: 8, mercury: 17, saturn: 10, jupiter: 19, rahu: 12, venus: 21}
+    total_years: 108
+    groups:
+      sun: [krittika, rohini, mrigashira, ardra]
+      moon: [punarvasu, pushya, ashlesha]
+      mars: [magha, purva_phalguni, uttara_phalguni, hasta]
+      mercury: [chitra, swati, vishakha]
+      saturn: [anuradha, jyeshtha, mula, purva_ashadha]
+      jupiter: [uttara_ashadha, abhijit, shravana]
+      rahu: [dhanishtha, shatabhisha, purva_bhadrapada, uttara_bhadrapada]
+      venus: [revati, ashvini, bharani]
+    abhijit:
+      from: [uttara_ashadha, 3, 4]
+      to: [shravana, 1, 15]
+    balance: per_group
+    applicability:
+      condition:
+        all:
+        - not:
+            house_of:
+              planet: rahu
+              from: lagna
+              in: [1]
+        - house_of:
+            planet: rahu
+            from: lord_1
+            in: [1, 4, 7, 10, 5, 9]
+        - not:
+            any:
+            - house_of:
+                planet: sun
+                from: lagna
+                in: [1]
+            - house_of:
+                planet: moon
+                from: lagna
+                in: [1]
+            - house_of:
+                planet: mars
+                from: lagna
+                in: [1]
+            - house_of:
+                planet: mercury
+                from: lagna
+                in: [1]
+            - house_of:
+                planet: jupiter
+                from: lagna
+                in: [1]
+            - house_of:
+                planet: venus
+                from: lagna
+                in: [1]
+            - house_of:
+                planet: saturn
+                from: lagna
+                in: [1]
+            - house_of:
+                planet: ketu
+                from: lagna
+                in: [1]
+    sources:
+    - {text: 'Brihat Parashara Hora Shastra (Mishra numbering)', ref: 45.15-17, status: verified}
+  shodashottari:
+    status: complete
+    lords: [sun, mars, jupiter, saturn, ketu, moon, mercury, venus]
+    years: {sun: 11, mars: 12, jupiter: 13, saturn: 14, ketu: 15, moon: 16, mercury: 17, venus: 18}
+    total_years: 116
+    start: {count_from: pushya}
+    balance: per_nakshatra
+    applicability:
+      condition:
+        any:
+        - all:
+          - {day_birth: true}
+          - moon_phase:
+              in: [waning]
+        - all:
+          - {day_birth: false}
+          - moon_phase:
+              in: [waxing]
+    sources:
+    - {text: Brihat Parashara Hora Shastra, ref: 46.23-26}
+    - {text: 'Brihat Parashara Hora Shastra (Mishra numbering)', ref: 45.21-23 (= 46.24-26 in the Santhanam numbering), status: verified}
+  dwadashottari:
+    status: complete
+    lords: [sun, jupiter, ketu, mercury, rahu, mars, saturn, moon]
+    years: {sun: 7, jupiter: 9, ketu: 11, mercury: 13, rahu: 15, mars: 17, saturn: 19, moon: 21}
+    total_years: 112
+    start: {count_to: revati}
+    balance: per_nakshatra
+    applicability:
+      condition:
+        navamsa_in:
+          point: lagna
+          signs: [taurus, libra]
+    sources:
+    - {text: Brihat Parashara Hora Shastra, ref: 46.27-28}
+  panchottari:
+    status: complete
+    lords: [sun, mercury, saturn, mars, venus, moon, jupiter]
+    years: {sun: 12, mercury: 13, saturn: 14, mars: 15, venus: 16, moon: 17, jupiter: 18}
+    total_years: 105
+    start: {count_from: anuradha}
+    balance: per_nakshatra
+    applicability:
+      condition:
+        sign_count:
+          planets: [lagna]
+          signs: [cancer]
+          min: 1
+    sources:
+    - {text: Brihat Parashara Hora Shastra, ref: 46.29-30}
+  shatabdika:
+    status: complete
+    lords: [sun, moon, venus, mercury, jupiter, mars, saturn]
+    years: {sun: 5, moon: 5, venus: 10, mercury: 10, jupiter: 20, mars: 20, saturn: 30}
+    total_years: 100
+    start: {count_from: revati}
+    balance: per_nakshatra
+    applicability:
+      condition:
+        vargottama: {point: lagna}
+    sources:
+    - {text: Brihat Parashara Hora Shastra, ref: 46.31-34}
+  chaturashiti_sama:
+    status: complete
+    lords: [sun, moon, mars, mercury, jupiter, venus, saturn]
+    years: {sun: 12, moon: 12, mars: 12, mercury: 12, jupiter: 12, venus: 12, saturn: 12}
+    total_years: 84
+    start: {count_from: swati}
+    balance: per_nakshatra
+    applicability:
+      condition:
+        lord_in:
+          lord_of: 10
+          from: lagna
+          in: [10]
+    sources:
+    - {text: Brihat Parashara Hora Shastra, ref: 46.35-36}
+  dwisaptati_sama:
+    status: complete
+    lords: [sun, moon, mars, mercury, jupiter, venus, saturn, rahu]
+    years: {sun: 9, moon: 9, mars: 9, mercury: 9, jupiter: 9, venus: 9, saturn: 9, rahu: 9}
+    total_years: 72
+    start: {count_from: mula}
+    balance: per_nakshatra
+    applicability:
+      condition:
+        any:
+        - lord_in:
+            lord_of: 1
+            from: lagna
+            in: [7]
+        - lord_in:
+            lord_of: 7
+            from: lagna
+            in: [1]
+    sources:
+    - {text: Brihat Parashara Hora Shastra, ref: 46.37-39}
+    - {text: 'Brihat Parashara Hora Shastra (Mishra numbering)', ref: 45.32-34 (= 46.37-39 in the Santhanam numbering), status: verified}
+  shat_trimsha_sama:
+    status: complete
+    lords: [moon, sun, jupiter, mars, mercury, saturn, venus, rahu]
+    years: {moon: 1, sun: 2, jupiter: 3, mars: 4, mercury: 5, saturn: 6, venus: 7, rahu: 8}
+    total_years: 36
+    start: {count_from: shravana}
+    balance: per_nakshatra
+    applicability: {condition: null}
+    sources:
+    - {text: Brihat Parashara Hora Shastra, ref: 46.42-43}
+  yogini:
+    status: complete
+    yoginis: [mangala, pingala, dhanya, bhramari, bhadrika, ulka, siddha, sankata]
+    lords: [moon, sun, jupiter, mars, mercury, saturn, venus, rahu]
+    years: {moon: 1, sun: 2, jupiter: 3, mars: 4, mercury: 5, saturn: 6, venus: 7, rahu: 8}
+    total_years: 36
+    start: {add: 3}
+    balance: per_nakshatra
+    applicability: {condition: null}
+    sources:
+    - {text: Brihat Parashara Hora Shastra, ref: 46.195-199}
+    - {text: 'Brihat Parashara Hora Shastra (Mishra numbering)', ref: 47.52-56 (= 46.195-199 in the Santhanam numbering), status: verified}
+  shashtihayani:
+    status: complete
+    lords: [jupiter, sun, mars, moon, mercury, venus, saturn, rahu]
+    years: {jupiter: 10, sun: 10, mars: 10, moon: 6, mercury: 6, venus: 6, saturn: 6, rahu: 6}
+    total_years: 60
+    groups:
+      jupiter: [ashvini, bharani, krittika]
+      sun: [rohini, mrigashira, ardra, punarvasu]
+      mars: [pushya, ashlesha, magha]
+      moon: [purva_phalguni, uttara_phalguni, hasta, chitra]
+      mercury: [swati, vishakha, anuradha]
+      venus: [jyeshtha, mula, purva_ashadha, uttara_ashadha]
+      saturn: [abhijit, shravana, dhanishtha]
+      rahu: [shatabhisha, purva_bhadrapada, uttara_bhadrapada, revati]
+    abhijit:
+      from: [uttara_ashadha, 3, 4]
+      to: [shravana, 1, 15]
+    balance: per_group
+    applicability:
+      condition:
+        house_of:
+          planet: sun
+          from: lagna
+          in: [1]
+    sources:
+    - {text: Brihat Parashara Hora Shastra, ref: 46.40-41}
+    - {text: 'Brihat Parashara Hora Shastra (Mishra numbering)', ref: 45.35-36 (= 46.40-41 in the Santhanam numbering), status: verified}
+kalachakra:
+  types:
+    ashvini: [ashvini, krittika, punarvasu, ashlesha, hasta, swati, mula, uttara_ashadha, purva_bhadrapada, revati]
+    bharani: [bharani, pushya, chitra, purva_ashadha, uttara_bhadrapada]
+    rohini: [rohini, magha, vishakha, shravana]
+    mrigashira: [mrigashira, ardra, purva_phalguni, uttara_phalguni, anuradha, jyeshtha, dhanishtha, shatabhisha]
+  sequences:
+    ashvini:
+    - [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    - [9, 10, 11, 7, 6, 5, 3, 4, 2]
+    - [1, 0, 11, 10, 9, 8, 0, 1, 2]
+    - [3, 4, 5, 6, 7, 8, 9, 10, 11]
+    bharani:
+    - [7, 6, 5, 3, 4, 2, 1, 0, 11]
+    - [10, 9, 8, 0, 1, 2, 3, 4, 5]
+    - [6, 7, 8, 9, 10, 11, 7, 6, 5]
+    - [3, 4, 2, 1, 0, 11, 10, 9, 8]
+    rohini:
+    - [8, 9, 10, 11, 0, 1, 2, 4, 3]
+    - [5, 6, 7, 11, 10, 9, 8, 7, 6]
+    - [5, 4, 3, 2, 1, 0, 8, 9, 10]
+    - [11, 0, 1, 2, 4, 3, 5, 6, 7]
+    mrigashira:
+    - [11, 10, 9, 8, 7, 6, 5, 4, 3]
+    - [2, 1, 0, 8, 9, 10, 11, 0, 1]
+    - [2, 4, 3, 5, 6, 7, 11, 10, 9]
+    - [8, 7, 6, 5, 4, 3, 2, 1, 0]
+  sign_years: [7, 16, 9, 21, 5, 9, 16, 7, 10, 4, 4, 10]
+  sources:
+  - {text: 'Brihat Parashara Hora Shastra (Mishra numbering)', ref: '46.5-32, 46.36-43', status: verified}
+  - {text: Brihat Parashara Hora Shastra, ref: 46.56-95}
+kala:
+  lords: [sun, moon, mars, mercury, jupiter, venus, saturn, rahu, ketu]
+  factor: {purna: 2, mugdha: 2, khanda: 4, sudha: 4}
+  sources:
+  - {text: 'Brihat Parashara Hora Shastra (Mishra numbering)', ref: 45.39-44, status: verified}
+  - {text: Brihat Parashara Hora Shastra, ref: 46.44-49}
+chakra:
+  years_per_sign: 10
+  sources:
+  - {text: 'Brihat Parashara Hora Shastra (Mishra numbering)', ref: 45.45-46, status: verified}
+  - {text: Brihat Parashara Hora Shastra, ref: 46.50-51}
+year_lengths:
+  savana:
+    days: 360
+    sources:
+    - {text: Surya Siddhanta, ref: 1.12-13}
+    - {text: Brihat Jataka, ref: 'ch. 8, note by N. Chidambaram Iyer (2nd ed., 1905), p. 96'}
+    - {text: Brihat Parashara Hora Shastra, ref: 46.95 example; 74.21-23}
+  saura:
+    days: 365.2422
+    sources:
+    - {text: 'Report of the Calendar Reform Committee (1955)', ref: p.198-199 (sec. 4.8)}
+  sidereal:
+    days: 365.25636
+    sources:
+    - {text: 'Report of the Calendar Reform Committee (1955)', ref: pp.205-206 (sec. 4.9)}
+  tropical_year:
+    days: 365.24219
+    sources:
+    - {text: 'J.L. Simon et al., Astronomy & Astrophysics 282 (1994)', ref: 'mean tropical year at J2000.0 from the mean longitude rate: 365.242190 d (rounded to 365.24219)'}
+  sidereal_year:
+    days: 365.256364
+    sources:
+    - {text: 'J.L. Simon et al., Astronomy & Astrophysics 282 (1994)', ref: 'sidereal year at J2000.0 from the mean longitude rate: 365.256363 d; 365.256364 is the value earlier versions shipped, kept so saved charts keep their dates'}
+  solar_return:
+    days: null
+    sources:
+    - {text: Surya Siddhanta, ref: 1.13; Burgess note to 14.3}
+  tithi:
+    days: null
+    sources:
+    - {text: Surya Siddhanta, ref: 1.13 and Burgess note}
+    - {text: Surya Siddhanta, ref: 'ch. 2, Burgess note on the lunar day'}

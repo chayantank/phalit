@@ -1,0 +1,2924 @@
+[
+{
+"groom": {
+"year": 2044,
+"month": 5,
+"day": 25,
+"hour_ut": 23.71149438385872,
+"lat": -44.218,
+"lon": 88.347
+},
+"bride": {
+"year": 2007,
+"month": 12,
+"day": 6,
+"hour_ut": 4.661630415405009,
+"lat": 59.6885,
+"lon": 78.1964
+},
+"aya": "kp_old",
+"kootas": [
+1,
+0,
+1.5,
+2,
+3,
+4,
+7,
+8
+],
+"total": 26.5,
+"doshas": [],
+"cancelled": [],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+null,
+false,
+true,
+null,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 6,
+"ignored": []
+},
+{
+"groom": {
+"year": 1903,
+"month": 9,
+"day": 16,
+"hour_ut": 10.211556646854056,
+"lat": 3.6951,
+"lon": -55.3291
+},
+"bride": {
+"year": 2001,
+"month": 10,
+"day": 10,
+"hour_ut": 17.87355275330453,
+"lat": 43.3006,
+"lon": 116.387
+},
+"aya": "kp_new",
+"kootas": [
+0,
+2,
+3,
+4,
+1,
+6,
+0,
+0
+],
+"total": 16,
+"doshas": [
+"nadi",
+"bhakoot",
+"graha_maitri"
+],
+"cancelled": [
+"nadi",
+"bhakoot"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+true,
+false,
+false,
+true,
+true,
+true,
+false,
+false,
+true
+],
+"agreements": 6,
+"ignored": [
+"rajju"
+]
+},
+{
+"groom": {
+"year": 2030,
+"month": 4,
+"day": 9,
+"hour_ut": 5.279760377481982,
+"lat": 49.6934,
+"lon": -29.1487
+},
+"bride": {
+"year": 2042,
+"month": 10,
+"day": 26,
+"hour_ut": 1.4424023929305854,
+"lat": -21.3542,
+"lon": 128.2091
+},
+"aya": "kp_old",
+"kootas": [
+1,
+2,
+1.5,
+2,
+4,
+5,
+0,
+8
+],
+"total": 23.5,
+"doshas": [
+"bhakoot"
+],
+"cancelled": [
+"bhakoot"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+true,
+false,
+false,
+null,
+false,
+true,
+false,
+true,
+true
+],
+"agreements": 6,
+"ignored": [
+"rasi"
+]
+},
+{
+"groom": {
+"year": 2029,
+"month": 4,
+"day": 7,
+"hour_ut": 14.817372893004293,
+"lat": 15.373,
+"lon": -28.3002
+},
+"bride": {
+"year": 1927,
+"month": 4,
+"day": 5,
+"hour_ut": 12.527421289953836,
+"lat": -45.6546,
+"lon": 133.4
+},
+"aya": "lahiri",
+"kootas": [
+1,
+0,
+3,
+0,
+5,
+0,
+0,
+0
+],
+"total": 9,
+"doshas": [
+"nadi",
+"bhakoot",
+"gana"
+],
+"cancelled": [
+"gana"
+],
+"notes": 1,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+false,
+false,
+true,
+false,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 7,
+"ignored": [
+"gana"
+]
+},
+{
+"groom": {
+"year": 1938,
+"month": 8,
+"day": 19,
+"hour_ut": 17.50706567016669,
+"lat": -41.4759,
+"lon": 141.9365
+},
+"bride": {
+"year": 1951,
+"month": 4,
+"day": 24,
+"hour_ut": 9.655006251108363,
+"lat": 58.8913,
+"lon": 124.7953
+},
+"aya": "kp_new",
+"kootas": [
+0,
+0,
+1.5,
+2,
+3,
+4,
+7,
+8
+],
+"total": 25.5,
+"doshas": [],
+"cancelled": [],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+null,
+false,
+true,
+null,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 6,
+"ignored": []
+},
+{
+"groom": {
+"year": 1958,
+"month": 3,
+"day": 13,
+"hour_ut": 10.93219139195275,
+"lat": 6.8048,
+"lon": -77.2547
+},
+"bride": {
+"year": 1945,
+"month": 11,
+"day": 17,
+"hour_ut": 7.9837908398783295,
+"lat": 22.1347,
+"lon": 65.7493
+},
+"aya": "kp_new",
+"kootas": [
+0,
+2,
+3,
+2,
+5,
+2,
+7,
+8
+],
+"total": 29,
+"doshas": [
+"gana"
+],
+"cancelled": [
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+false,
+false,
+true,
+null,
+true,
+true,
+true,
+false,
+true
+],
+"agreements": 8,
+"ignored": [
+"rajju",
+"gana"
+]
+},
+{
+"groom": {
+"year": 1937,
+"month": 9,
+"day": 19,
+"hour_ut": 18.67538223671593,
+"lat": -52.4728,
+"lon": 110.6693
+},
+"bride": {
+"year": 1939,
+"month": 8,
+"day": 11,
+"hour_ut": 13.299510501196163,
+"lat": -31.1094,
+"lon": -10.5405
+},
+"aya": "kp_new",
+"kootas": [
+1,
+0,
+1.5,
+2,
+4,
+4,
+0,
+8
+],
+"total": 20.5,
+"doshas": [
+"bhakoot"
+],
+"cancelled": [],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+null,
+false,
+true,
+null,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 6,
+"ignored": []
+},
+{
+"groom": {
+"year": 1955,
+"month": 9,
+"day": 9,
+"hour_ut": 15.447552452162029,
+"lat": -4.848,
+"lon": 171.722
+},
+"bride": {
+"year": 1959,
+"month": 6,
+"day": 13,
+"hour_ut": 6.897895850942051,
+"lat": -15.5208,
+"lon": -157.8539
+},
+"aya": "kp_new",
+"kootas": [
+0,
+2,
+1.5,
+2,
+0,
+5,
+7,
+0
+],
+"total": 17.5,
+"doshas": [
+"nadi",
+"graha_maitri"
+],
+"cancelled": [
+"graha_maitri"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+true,
+true,
+true,
+false,
+true,
+false,
+true,
+true,
+true
+],
+"agreements": 7,
+"ignored": []
+},
+{
+"groom": {
+"year": 2014,
+"month": 7,
+"day": 1,
+"hour_ut": 11.819568452395341,
+"lat": -11.8663,
+"lon": 132.3829
+},
+"bride": {
+"year": 1902,
+"month": 9,
+"day": 2,
+"hour_ut": 10.66000997189687,
+"lat": 9.2774,
+"lon": -134.4584
+},
+"aya": "kp_new",
+"kootas": [
+1,
+2,
+3,
+4,
+5,
+1,
+7,
+8
+],
+"total": 31,
+"doshas": [
+"gana"
+],
+"cancelled": [
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+false,
+false,
+true,
+true,
+null,
+true,
+false,
+true,
+true
+],
+"agreements": 6,
+"ignored": [
+"gana"
+]
+},
+{
+"groom": {
+"year": 2006,
+"month": 4,
+"day": 24,
+"hour_ut": 20.78634155278145,
+"lat": 6.5785,
+"lon": 79.5006
+},
+"bride": {
+"year": 1942,
+"month": 4,
+"day": 8,
+"hour_ut": 22.60521788645655,
+"lat": 14.6707,
+"lon": -179.4401
+},
+"aya": "kp_old",
+"kootas": [
+1,
+2,
+1.5,
+2,
+3,
+6,
+7,
+8
+],
+"total": 30.5,
+"doshas": [],
+"cancelled": [],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+true,
+false,
+false,
+null,
+false,
+false,
+true,
+false,
+true
+],
+"agreements": 3,
+"ignored": []
+},
+{
+"groom": {
+"year": 2020,
+"month": 5,
+"day": 22,
+"hour_ut": 14.41109618989033,
+"lat": -32.7686,
+"lon": -121.5592
+},
+"bride": {
+"year": 1992,
+"month": 8,
+"day": 24,
+"hour_ut": 9.056841425026906,
+"lat": -23.149,
+"lon": 42.3649
+},
+"aya": "lahiri",
+"kootas": [
+1,
+0,
+1.5,
+2,
+5,
+1,
+0,
+8
+],
+"total": 18.5,
+"doshas": [
+"bhakoot",
+"gana"
+],
+"cancelled": [
+"bhakoot",
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+true,
+false,
+true
+],
+"dashakoota": [
+true,
+false,
+true,
+true,
+null,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 8,
+"ignored": [
+"gana"
+]
+},
+{
+"groom": {
+"year": 1965,
+"month": 3,
+"day": 13,
+"hour_ut": 7.197459814988823,
+"lat": -30.0785,
+"lon": -113.0227
+},
+"bride": {
+"year": 1948,
+"month": 4,
+"day": 27,
+"hour_ut": 10.04109581404106,
+"lat": -20.7356,
+"lon": -68.722
+},
+"aya": "kp_old",
+"kootas": [
+1,
+2,
+1.5,
+2,
+4,
+0,
+0,
+0
+],
+"total": 10.5,
+"doshas": [
+"nadi",
+"bhakoot",
+"gana"
+],
+"cancelled": [],
+"notes": 1,
+"manglik": [
+false,
+true,
+false,
+true
+],
+"dashakoota": [
+true,
+false,
+true,
+true,
+null,
+true,
+true,
+true,
+true,
+true
+],
+"agreements": 9,
+"ignored": [
+"gana"
+]
+},
+{
+"groom": {
+"year": 1949,
+"month": 9,
+"day": 18,
+"hour_ut": 15.903036125961231,
+"lat": -4.2455,
+"lon": 100.685
+},
+"bride": {
+"year": 1959,
+"month": 10,
+"day": 22,
+"hour_ut": 13.656227602773097,
+"lat": -19.8307,
+"lon": 37.8785
+},
+"aya": "lahiri",
+"kootas": [
+1,
+0,
+1.5,
+2,
+1,
+5,
+0,
+8
+],
+"total": 18.5,
+"doshas": [
+"bhakoot",
+"graha_maitri"
+],
+"cancelled": [],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+true,
+false,
+false,
+null,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 5,
+"ignored": []
+},
+{
+"groom": {
+"year": 1952,
+"month": 1,
+"day": 2,
+"hour_ut": 7.566257164804183,
+"lat": -34.1414,
+"lon": 107.5095
+},
+"bride": {
+"year": 1918,
+"month": 2,
+"day": 28,
+"hour_ut": 16.017115465076706,
+"lat": 50.8562,
+"lon": -121.878
+},
+"aya": "lahiri",
+"kootas": [
+0,
+0,
+1.5,
+2,
+4,
+4,
+0,
+0
+],
+"total": 11.5,
+"doshas": [
+"nadi",
+"bhakoot"
+],
+"cancelled": [],
+"notes": 1,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+null,
+true,
+false,
+null,
+false,
+true,
+false,
+true,
+true
+],
+"agreements": 6,
+"ignored": [
+"rasi"
+]
+},
+{
+"groom": {
+"year": 2016,
+"month": 10,
+"day": 2,
+"hour_ut": 10.731724326196089,
+"lat": 23.6759,
+"lon": 156.9197
+},
+"bride": {
+"year": 2045,
+"month": 3,
+"day": 6,
+"hour_ut": 10.690272525897537,
+"lat": -16.8847,
+"lon": -102.931
+},
+"aya": "kp_new",
+"kootas": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+0
+],
+"total": 28,
+"doshas": [
+"nadi"
+],
+"cancelled": [],
+"notes": 1,
+"manglik": [
+true,
+false,
+false,
+true
+],
+"dashakoota": [
+false,
+true,
+false,
+false,
+true,
+null,
+true,
+false,
+false,
+true
+],
+"agreements": 5,
+"ignored": [
+"rajju"
+]
+},
+{
+"groom": {
+"year": 1946,
+"month": 7,
+"day": 11,
+"hour_ut": 13.495942076941033,
+"lat": -58.7197,
+"lon": -35.9526
+},
+"bride": {
+"year": 1950,
+"month": 12,
+"day": 5,
+"hour_ut": 5.461966022749987,
+"lat": 58.4868,
+"lon": 175.0606
+},
+"aya": "kp_new",
+"kootas": [
+1,
+2,
+1.5,
+2,
+0.5,
+2,
+7,
+0
+],
+"total": 16.0,
+"doshas": [
+"nadi",
+"gana",
+"graha_maitri"
+],
+"cancelled": [
+"graha_maitri"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+false,
+false,
+false,
+null,
+false,
+true,
+true,
+true,
+true
+],
+"agreements": 7,
+"ignored": [
+"gana",
+"rasi"
+]
+},
+{
+"groom": {
+"year": 1993,
+"month": 7,
+"day": 11,
+"hour_ut": 8.27465334394098,
+"lat": -10.4498,
+"lon": 75.5044
+},
+"bride": {
+"year": 2023,
+"month": 9,
+"day": 18,
+"hour_ut": 4.159428118623762,
+"lat": -46.9392,
+"lon": 160.5914
+},
+"aya": "kp_new",
+"kootas": [
+1,
+0,
+1.5,
+2,
+0.5,
+0,
+0,
+8
+],
+"total": 13.0,
+"doshas": [
+"bhakoot",
+"gana",
+"graha_maitri"
+],
+"cancelled": [
+"bhakoot",
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+false,
+false,
+true,
+null,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 7,
+"ignored": [
+"gana"
+]
+},
+{
+"groom": {
+"year": 1914,
+"month": 8,
+"day": 3,
+"hour_ut": 22.086325460124478,
+"lat": 50.8296,
+"lon": -71.6648
+},
+"bride": {
+"year": 1920,
+"month": 8,
+"day": 22,
+"hour_ut": 20.840992263645596,
+"lat": 20.9667,
+"lon": 133.9206
+},
+"aya": "kp_old",
+"kootas": [
+0,
+0,
+1.5,
+2,
+5,
+0,
+0,
+8
+],
+"total": 16.5,
+"doshas": [
+"bhakoot",
+"gana"
+],
+"cancelled": [
+"bhakoot",
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+false,
+false,
+false,
+null,
+false,
+false,
+false,
+true,
+true
+],
+"agreements": 2,
+"ignored": []
+},
+{
+"groom": {
+"year": 2038,
+"month": 2,
+"day": 23,
+"hour_ut": 10.081150643766925,
+"lat": -22.5682,
+"lon": 51.0272
+},
+"bride": {
+"year": 2026,
+"month": 5,
+"day": 14,
+"hour_ut": 10.681908424235283,
+"lat": 39.9094,
+"lon": 64.377
+},
+"aya": "kp_new",
+"kootas": [
+0,
+2,
+1.5,
+2,
+0.5,
+2,
+0,
+8
+],
+"total": 16.0,
+"doshas": [
+"bhakoot",
+"gana",
+"graha_maitri"
+],
+"cancelled": [
+"bhakoot",
+"gana"
+],
+"notes": 0,
+"manglik": [
+true,
+false,
+false,
+true
+],
+"dashakoota": [
+true,
+false,
+false,
+true,
+null,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 7,
+"ignored": [
+"gana"
+]
+},
+{
+"groom": {
+"year": 1932,
+"month": 12,
+"day": 1,
+"hour_ut": 4.823726395186583,
+"lat": 28.4018,
+"lon": -81.9827
+},
+"bride": {
+"year": 1976,
+"month": 6,
+"day": 23,
+"hour_ut": 19.72500900314686,
+"lat": 43.0298,
+"lon": -167.8579
+},
+"aya": "kp_new",
+"kootas": [
+0,
+2,
+3,
+2,
+0.5,
+6,
+7,
+8
+],
+"total": 28.5,
+"doshas": [
+"graha_maitri"
+],
+"cancelled": [
+"graha_maitri"
+],
+"notes": 0,
+"manglik": [
+false,
+true,
+false,
+true
+],
+"dashakoota": [
+true,
+true,
+false,
+true,
+null,
+true,
+false,
+true,
+true,
+true
+],
+"agreements": 7,
+"ignored": []
+},
+{
+"groom": {
+"year": 1996,
+"month": 12,
+"day": 9,
+"hour_ut": 19.24418657541826,
+"lat": -36.2456,
+"lon": -103.9787
+},
+"bride": {
+"year": 1989,
+"month": 3,
+"day": 24,
+"hour_ut": 22.677868457243918,
+"lat": -6.2235,
+"lon": 176.1251
+},
+"aya": "kp_old",
+"kootas": [
+1,
+0,
+1.5,
+2,
+3,
+6,
+0,
+8
+],
+"total": 21.5,
+"doshas": [
+"bhakoot"
+],
+"cancelled": [],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+true,
+false,
+false,
+null,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 5,
+"ignored": []
+},
+{
+"groom": {
+"year": 1984,
+"month": 5,
+"day": 24,
+"hour_ut": 15.61382846241375,
+"lat": -49.4737,
+"lon": -21.8723
+},
+"bride": {
+"year": 1920,
+"month": 8,
+"day": 4,
+"hour_ut": 23.26702680583133,
+"lat": -35.0369,
+"lon": 56.7159
+},
+"aya": "lahiri",
+"kootas": [
+1,
+0,
+1.5,
+0,
+5,
+4,
+7,
+8
+],
+"total": 26.5,
+"doshas": [],
+"cancelled": [],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+null,
+false,
+true,
+null,
+null,
+true,
+false,
+true,
+true
+],
+"agreements": 5,
+"ignored": []
+},
+{
+"groom": {
+"year": 1920,
+"month": 6,
+"day": 19,
+"hour_ut": 11.266662564385408,
+"lat": -40.4385,
+"lon": -11.8948
+},
+"bride": {
+"year": 2029,
+"month": 4,
+"day": 15,
+"hour_ut": 20.907419161895852,
+"lat": -2.4697,
+"lon": -165.924
+},
+"aya": "kp_old",
+"kootas": [
+1,
+0,
+1.5,
+2,
+4,
+5,
+7,
+0
+],
+"total": 20.5,
+"doshas": [
+"nadi"
+],
+"cancelled": [],
+"notes": 0,
+"manglik": [
+true,
+false,
+false,
+true
+],
+"dashakoota": [
+false,
+true,
+true,
+false,
+null,
+false,
+false,
+false,
+false,
+true
+],
+"agreements": 3,
+"ignored": []
+},
+{
+"groom": {
+"year": 1998,
+"month": 2,
+"day": 20,
+"hour_ut": 8.0286246549908,
+"lat": -56.0857,
+"lon": 41.5854
+},
+"bride": {
+"year": 2013,
+"month": 4,
+"day": 20,
+"hour_ut": 9.183816749472753,
+"lat": -34.8147,
+"lon": 73.1755
+},
+"aya": "lahiri",
+"kootas": [
+1,
+2,
+3,
+2,
+4,
+0,
+0,
+8
+],
+"total": 20,
+"doshas": [
+"bhakoot",
+"gana"
+],
+"cancelled": [
+"bhakoot",
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+false,
+false,
+false,
+null,
+false,
+false,
+true,
+true,
+true
+],
+"agreements": 3,
+"ignored": []
+},
+{
+"groom": {
+"year": 1980,
+"month": 5,
+"day": 28,
+"hour_ut": 19.367465852676478,
+"lat": -42.3253,
+"lon": -138.1351
+},
+"bride": {
+"year": 1904,
+"month": 1,
+"day": 16,
+"hour_ut": 12.262402509020955,
+"lat": 24.2515,
+"lon": 142.1201
+},
+"aya": "lahiri",
+"kootas": [
+1,
+0,
+1.5,
+2,
+5,
+1,
+0,
+8
+],
+"total": 18.5,
+"doshas": [
+"bhakoot",
+"gana"
+],
+"cancelled": [
+"bhakoot",
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+false,
+false,
+true,
+null,
+true,
+false,
+false,
+true,
+true
+],
+"agreements": 5,
+"ignored": []
+},
+{
+"groom": {
+"year": 1960,
+"month": 10,
+"day": 25,
+"hour_ut": 23.408718278857645,
+"lat": -33.9241,
+"lon": -101.7398
+},
+"bride": {
+"year": 1945,
+"month": 10,
+"day": 23,
+"hour_ut": 13.218578222502808,
+"lat": -42.5439,
+"lon": -39.7396
+},
+"aya": "kp_new",
+"kootas": [
+1,
+0,
+3,
+0,
+0.5,
+0,
+0,
+8
+],
+"total": 12.5,
+"doshas": [
+"bhakoot",
+"gana",
+"graha_maitri"
+],
+"cancelled": [
+"bhakoot"
+],
+"notes": 0,
+"manglik": [
+false,
+true,
+false,
+true
+],
+"dashakoota": [
+false,
+false,
+false,
+true,
+false,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 6,
+"ignored": [
+"gana"
+]
+},
+{
+"groom": {
+"year": 2049,
+"month": 3,
+"day": 14,
+"hour_ut": 17.13434735098962,
+"lat": -43.2325,
+"lon": 135.8882
+},
+"bride": {
+"year": 1934,
+"month": 12,
+"day": 8,
+"hour_ut": 11.573250730469512,
+"lat": 2.931,
+"lon": 131.7943
+},
+"aya": "lahiri",
+"kootas": [
+1,
+2,
+1.5,
+0,
+4,
+5,
+0,
+0
+],
+"total": 13.5,
+"doshas": [
+"nadi",
+"bhakoot"
+],
+"cancelled": [],
+"notes": 1,
+"manglik": [
+true,
+true,
+true,
+false
+],
+"dashakoota": [
+true,
+true,
+true,
+true,
+false,
+true,
+true,
+true,
+false,
+false
+],
+"agreements": 9,
+"ignored": [
+"rajju",
+"vedha"
+]
+},
+{
+"groom": {
+"year": 1952,
+"month": 7,
+"day": 10,
+"hour_ut": 2.59791977612014,
+"lat": -22.6933,
+"lon": -137.6743
+},
+"bride": {
+"year": 1986,
+"month": 1,
+"day": 24,
+"hour_ut": 20.086030653010226,
+"lat": -23.6688,
+"lon": -173.2614
+},
+"aya": "lahiri",
+"kootas": [
+1,
+0,
+1.5,
+2,
+4,
+2,
+0,
+8
+],
+"total": 18.5,
+"doshas": [
+"bhakoot",
+"gana"
+],
+"cancelled": [
+"bhakoot",
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+false,
+false,
+true,
+null,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 7,
+"ignored": [
+"gana"
+]
+},
+{
+"groom": {
+"year": 2021,
+"month": 10,
+"day": 21,
+"hour_ut": 14.626963273101602,
+"lat": -18.1708,
+"lon": 66.1585
+},
+"bride": {
+"year": 1965,
+"month": 6,
+"day": 26,
+"hour_ut": 10.582535251196575,
+"lat": -54.7238,
+"lon": -160.0992
+},
+"aya": "kp_old",
+"kootas": [
+1,
+0,
+3,
+2,
+3,
+0,
+0,
+8
+],
+"total": 17,
+"doshas": [
+"bhakoot",
+"gana"
+],
+"cancelled": [
+"bhakoot"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+false,
+false,
+true,
+null,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 6,
+"ignored": [
+"gana"
+]
+},
+{
+"groom": {
+"year": 1963,
+"month": 5,
+"day": 9,
+"hour_ut": 20.627501068401212,
+"lat": 37.5289,
+"lon": -129.2882
+},
+"bride": {
+"year": 1984,
+"month": 7,
+"day": 6,
+"hour_ut": 12.399881973180271,
+"lat": 14.4886,
+"lon": 52.1419
+},
+"aya": "kp_old",
+"kootas": [
+1,
+2,
+1.5,
+2,
+0.5,
+0,
+7,
+0
+],
+"total": 14.0,
+"doshas": [
+"nadi",
+"gana",
+"graha_maitri"
+],
+"cancelled": [
+"gana",
+"graha_maitri"
+],
+"notes": 0,
+"manglik": [
+false,
+true,
+false,
+true
+],
+"dashakoota": [
+true,
+false,
+true,
+false,
+null,
+false,
+true,
+true,
+true,
+true
+],
+"agreements": 8,
+"ignored": [
+"gana",
+"rasi"
+]
+},
+{
+"groom": {
+"year": 1944,
+"month": 8,
+"day": 12,
+"hour_ut": 9.0957279678804,
+"lat": -55.1264,
+"lon": -158.7487
+},
+"bride": {
+"year": 2030,
+"month": 9,
+"day": 4,
+"hour_ut": 16.798373735351717,
+"lat": -58.8426,
+"lon": 120.92
+},
+"aya": "lahiri",
+"kootas": [
+0,
+0,
+1.5,
+2,
+3,
+4,
+7,
+8
+],
+"total": 25.5,
+"doshas": [],
+"cancelled": [],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+null,
+false,
+true,
+null,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 6,
+"ignored": []
+},
+{
+"groom": {
+"year": 1942,
+"month": 5,
+"day": 22,
+"hour_ut": 11.220481396650149,
+"lat": 6.9928,
+"lon": 69.7199
+},
+"bride": {
+"year": 1972,
+"month": 6,
+"day": 23,
+"hour_ut": 19.06259542529402,
+"lat": 11.8381,
+"lon": 107.9312
+},
+"aya": "lahiri",
+"kootas": [
+1,
+2,
+3,
+2,
+4,
+2,
+0,
+8
+],
+"total": 22,
+"doshas": [
+"bhakoot",
+"gana"
+],
+"cancelled": [
+"bhakoot",
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+true,
+false,
+true
+],
+"dashakoota": [
+true,
+false,
+false,
+true,
+null,
+true,
+false,
+true,
+true,
+true
+],
+"agreements": 6,
+"ignored": []
+},
+{
+"groom": {
+"year": 2007,
+"month": 4,
+"day": 6,
+"hour_ut": 23.633069208557252,
+"lat": -7.4843,
+"lon": -135.9394
+},
+"bride": {
+"year": 2033,
+"month": 7,
+"day": 14,
+"hour_ut": 20.804865854840045,
+"lat": 10.9044,
+"lon": -148.6648
+},
+"aya": "lahiri",
+"kootas": [
+1,
+0,
+1.5,
+2,
+0.5,
+0,
+7,
+0
+],
+"total": 12.0,
+"doshas": [
+"nadi",
+"gana",
+"graha_maitri"
+],
+"cancelled": [
+"gana",
+"graha_maitri"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+false,
+true,
+true,
+null,
+true,
+false,
+false,
+true,
+true
+],
+"agreements": 5,
+"ignored": []
+},
+{
+"groom": {
+"year": 2017,
+"month": 11,
+"day": 9,
+"hour_ut": 4.019817054838057,
+"lat": -27.9263,
+"lon": -17.9433
+},
+"bride": {
+"year": 1950,
+"month": 8,
+"day": 27,
+"hour_ut": 21.17797488956654,
+"lat": -21.1609,
+"lon": 119.5205
+},
+"aya": "kp_new",
+"kootas": [
+1,
+0,
+3,
+2,
+0.5,
+0,
+0,
+0
+],
+"total": 6.5,
+"doshas": [
+"nadi",
+"bhakoot",
+"gana",
+"graha_maitri"
+],
+"cancelled": [],
+"notes": 1,
+"manglik": [
+true,
+false,
+false,
+true
+],
+"dashakoota": [
+true,
+false,
+false,
+false,
+null,
+true,
+false,
+false,
+true,
+true
+],
+"agreements": 4,
+"ignored": []
+},
+{
+"groom": {
+"year": 1901,
+"month": 8,
+"day": 1,
+"hour_ut": 10.21455222618481,
+"lat": 34.6488,
+"lon": 100.191
+},
+"bride": {
+"year": 1937,
+"month": 10,
+"day": 15,
+"hour_ut": 21.008705202736753,
+"lat": -28.3608,
+"lon": 177.5536
+},
+"aya": "kp_new",
+"kootas": [
+1,
+2,
+3,
+4,
+5,
+6,
+0,
+0
+],
+"total": 21,
+"doshas": [
+"nadi",
+"bhakoot"
+],
+"cancelled": [
+"nadi",
+"bhakoot"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+true,
+false,
+false,
+true,
+true,
+true,
+true,
+false,
+true
+],
+"agreements": 7,
+"ignored": [
+"rajju"
+]
+},
+{
+"groom": {
+"year": 2031,
+"month": 11,
+"day": 17,
+"hour_ut": 6.743044647770741,
+"lat": -54.0886,
+"lon": 16.1833
+},
+"bride": {
+"year": 1994,
+"month": 3,
+"day": 12,
+"hour_ut": 23.114394883231533,
+"lat": 4.7209,
+"lon": 166.6326
+},
+"aya": "lahiri",
+"kootas": [
+0,
+2,
+1.5,
+2,
+5,
+1,
+7,
+8
+],
+"total": 26.5,
+"doshas": [
+"gana"
+],
+"cancelled": [
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+false,
+false,
+true,
+null,
+true,
+true,
+true,
+true,
+true
+],
+"agreements": 8,
+"ignored": [
+"gana"
+]
+},
+{
+"groom": {
+"year": 2037,
+"month": 1,
+"day": 2,
+"hour_ut": 23.41268703168881,
+"lat": -1.5012,
+"lon": 143.3734
+},
+"bride": {
+"year": 1929,
+"month": 3,
+"day": 11,
+"hour_ut": 19.695556156834996,
+"lat": -47.1317,
+"lon": 60.0291
+},
+"aya": "lahiri",
+"kootas": [
+1,
+0,
+3,
+2,
+4,
+5,
+0,
+8
+],
+"total": 23,
+"doshas": [
+"bhakoot"
+],
+"cancelled": [
+"bhakoot"
+],
+"notes": 0,
+"manglik": [
+false,
+true,
+false,
+true
+],
+"dashakoota": [
+false,
+true,
+false,
+false,
+null,
+false,
+true,
+false,
+true,
+true
+],
+"agreements": 5,
+"ignored": [
+"rasi"
+]
+},
+{
+"groom": {
+"year": 1979,
+"month": 6,
+"day": 23,
+"hour_ut": 5.177300225007091,
+"lat": -9.9743,
+"lon": -52.341
+},
+"bride": {
+"year": 1954,
+"month": 5,
+"day": 13,
+"hour_ut": 2.865445318313161,
+"lat": 1.7784,
+"lon": -103.304
+},
+"aya": "kp_new",
+"kootas": [
+1,
+0,
+3,
+2,
+5,
+6,
+0,
+8
+],
+"total": 25,
+"doshas": [
+"bhakoot"
+],
+"cancelled": [
+"bhakoot"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+true,
+false,
+true,
+null,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 7,
+"ignored": []
+},
+{
+"groom": {
+"year": 2029,
+"month": 4,
+"day": 8,
+"hour_ut": 0.172468610126308,
+"lat": -9.653,
+"lon": 72.8027
+},
+"bride": {
+"year": 1999,
+"month": 5,
+"day": 21,
+"hour_ut": 20.539853271743297,
+"lat": 19.921,
+"lon": -79.2075
+},
+"aya": "lahiri",
+"kootas": [
+0,
+0,
+1.5,
+2,
+0,
+0,
+0,
+0
+],
+"total": 3.5,
+"doshas": [
+"nadi",
+"bhakoot",
+"gana",
+"graha_maitri"
+],
+"cancelled": [],
+"notes": 1,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+false,
+true,
+false,
+null,
+true,
+false,
+false,
+true,
+true
+],
+"agreements": 5,
+"ignored": []
+},
+{
+"groom": {
+"year": 1900,
+"month": 10,
+"day": 17,
+"hour_ut": 22.64929542185235,
+"lat": -44.9303,
+"lon": -39.0506
+},
+"bride": {
+"year": 1989,
+"month": 2,
+"day": 5,
+"hour_ut": 21.464574568605823,
+"lat": 25.0038,
+"lon": -122.6128
+},
+"aya": "kp_old",
+"kootas": [
+1,
+2,
+1.5,
+2,
+0,
+2,
+0,
+0
+],
+"total": 8.5,
+"doshas": [
+"nadi",
+"bhakoot",
+"gana",
+"graha_maitri"
+],
+"cancelled": [],
+"notes": 1,
+"manglik": [
+false,
+true,
+false,
+true
+],
+"dashakoota": [
+true,
+false,
+true,
+true,
+null,
+true,
+false,
+false,
+true,
+true
+],
+"agreements": 6,
+"ignored": []
+},
+{
+"groom": {
+"year": 1925,
+"month": 5,
+"day": 3,
+"hour_ut": 17.258316315383162,
+"lat": -3.0448,
+"lon": -173.7599
+},
+"bride": {
+"year": 1955,
+"month": 10,
+"day": 10,
+"hour_ut": 23.569424907138107,
+"lat": -7.6751,
+"lon": 19.7531
+},
+"aya": "lahiri",
+"kootas": [
+0,
+2,
+1.5,
+0,
+5,
+0,
+0,
+8
+],
+"total": 16.5,
+"doshas": [
+"bhakoot",
+"gana"
+],
+"cancelled": [
+"bhakoot",
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+true,
+true
+],
+"agreements": 2,
+"ignored": []
+},
+{
+"groom": {
+"year": 2015,
+"month": 9,
+"day": 18,
+"hour_ut": 19.863533179461133,
+"lat": 10.972,
+"lon": -24.4444
+},
+"bride": {
+"year": 1918,
+"month": 3,
+"day": 19,
+"hour_ut": 17.404131766579486,
+"lat": -36.026,
+"lon": 83.1684
+},
+"aya": "kp_new",
+"kootas": [
+1,
+0,
+3,
+2,
+0.5,
+1,
+0,
+8
+],
+"total": 15.5,
+"doshas": [
+"bhakoot",
+"gana",
+"graha_maitri"
+],
+"cancelled": [
+"bhakoot"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+false,
+false,
+false,
+null,
+true,
+true,
+false,
+true,
+true
+],
+"agreements": 6,
+"ignored": [
+"gana"
+]
+},
+{
+"groom": {
+"year": 2014,
+"month": 1,
+"day": 20,
+"hour_ut": 20.763209428638717,
+"lat": -16.1487,
+"lon": 70.0667
+},
+"bride": {
+"year": 1969,
+"month": 2,
+"day": 6,
+"hour_ut": 23.635362569917064,
+"lat": 55.3196,
+"lon": 136.4633
+},
+"aya": "lahiri",
+"kootas": [
+1,
+2,
+3,
+2,
+4,
+4,
+0,
+0
+],
+"total": 16,
+"doshas": [
+"nadi",
+"bhakoot"
+],
+"cancelled": [],
+"notes": 1,
+"manglik": [
+false,
+true,
+false,
+true
+],
+"dashakoota": [
+false,
+null,
+false,
+true,
+null,
+true,
+false,
+false,
+true,
+true
+],
+"agreements": 4,
+"ignored": []
+},
+{
+"groom": {
+"year": 1940,
+"month": 9,
+"day": 8,
+"hour_ut": 7.533510593269809,
+"lat": 45.4501,
+"lon": -105.3688
+},
+"bride": {
+"year": 1912,
+"month": 1,
+"day": 10,
+"hour_ut": 6.4036437259314845,
+"lat": 10.2348,
+"lon": 157.3669
+},
+"aya": "kp_old",
+"kootas": [
+1,
+2,
+1.5,
+2,
+0.5,
+6,
+7,
+8
+],
+"total": 28.0,
+"doshas": [
+"graha_maitri"
+],
+"cancelled": [
+"graha_maitri"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+true,
+false,
+false,
+null,
+false,
+true,
+true,
+true,
+true
+],
+"agreements": 6,
+"ignored": [
+"rasi"
+]
+},
+{
+"groom": {
+"year": 1991,
+"month": 11,
+"day": 9,
+"hour_ut": 19.329475915574715,
+"lat": -33.6713,
+"lon": -1.95
+},
+"bride": {
+"year": 2027,
+"month": 6,
+"day": 2,
+"hour_ut": 16.84778051450295,
+"lat": -22.8883,
+"lon": -28.3126
+},
+"aya": "kp_new",
+"kootas": [
+1,
+0,
+3,
+2,
+5,
+1,
+0,
+8
+],
+"total": 20,
+"doshas": [
+"bhakoot",
+"gana"
+],
+"cancelled": [
+"bhakoot",
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+false,
+false,
+false,
+true,
+null,
+true,
+false,
+false,
+true,
+true
+],
+"agreements": 4,
+"ignored": []
+},
+{
+"groom": {
+"year": 1940,
+"month": 3,
+"day": 5,
+"hour_ut": 6.184104067463855,
+"lat": 29.6736,
+"lon": 77.8669
+},
+"bride": {
+"year": 1967,
+"month": 10,
+"day": 4,
+"hour_ut": 19.289598150604654,
+"lat": 18.026,
+"lon": 161.5655
+},
+"aya": "kp_old",
+"kootas": [
+1,
+0,
+1.5,
+2,
+5,
+0,
+7,
+8
+],
+"total": 24.5,
+"doshas": [
+"gana"
+],
+"cancelled": [
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+false,
+false,
+false,
+false,
+false,
+true,
+true,
+true,
+true
+],
+"agreements": 7,
+"ignored": [
+"gana",
+"rasi"
+]
+},
+{
+"groom": {
+"year": 2006,
+"month": 6,
+"day": 20,
+"hour_ut": 7.356004414165641,
+"lat": 2.0836,
+"lon": -178.4948
+},
+"bride": {
+"year": 2005,
+"month": 5,
+"day": 16,
+"hour_ut": 3.04914990263966,
+"lat": 18.3219,
+"lon": 128.787
+},
+"aya": "lahiri",
+"kootas": [
+1,
+0,
+3,
+2,
+4,
+0,
+0,
+0
+],
+"total": 10,
+"doshas": [
+"nadi",
+"bhakoot",
+"gana"
+],
+"cancelled": [
+"gana"
+],
+"notes": 1,
+"manglik": [
+true,
+true,
+true,
+false
+],
+"dashakoota": [
+false,
+false,
+true,
+true,
+null,
+true,
+true,
+false,
+false,
+true
+],
+"agreements": 7,
+"ignored": [
+"rajju",
+"gana"
+]
+},
+{
+"groom": {
+"year": 1910,
+"month": 7,
+"day": 6,
+"hour_ut": 19.535237959077737,
+"lat": -0.76,
+"lon": 77.9623
+},
+"bride": {
+"year": 1935,
+"month": 11,
+"day": 20,
+"hour_ut": 3.7292628610299383,
+"lat": 13.7503,
+"lon": 60.0786
+},
+"aya": "kp_old",
+"kootas": [
+0,
+0,
+1.5,
+2,
+4,
+5,
+7,
+0
+],
+"total": 19.5,
+"doshas": [
+"nadi"
+],
+"cancelled": [],
+"notes": 0,
+"manglik": [
+true,
+false,
+false,
+true
+],
+"dashakoota": [
+true,
+true,
+false,
+true,
+null,
+true,
+false,
+false,
+false,
+true
+],
+"agreements": 5,
+"ignored": []
+},
+{
+"groom": {
+"year": 1993,
+"month": 9,
+"day": 7,
+"hour_ut": 3.418549834054496,
+"lat": -18.4986,
+"lon": 110.7906
+},
+"bride": {
+"year": 1979,
+"month": 10,
+"day": 6,
+"hour_ut": 0.4366348638567148,
+"lat": 46.3764,
+"lon": -9.6737
+},
+"aya": "kp_old",
+"kootas": [
+0,
+0,
+1.5,
+2,
+5,
+2,
+0,
+0
+],
+"total": 10.5,
+"doshas": [
+"nadi",
+"bhakoot",
+"gana"
+],
+"cancelled": [
+"gana"
+],
+"notes": 1,
+"manglik": [
+false,
+true,
+false,
+true
+],
+"dashakoota": [
+true,
+false,
+true,
+false,
+null,
+false,
+false,
+false,
+true,
+true
+],
+"agreements": 4,
+"ignored": []
+},
+{
+"groom": {
+"year": 1901,
+"month": 4,
+"day": 24,
+"hour_ut": 4.112914405788611,
+"lat": -7.1379,
+"lon": -36.5212
+},
+"bride": {
+"year": 1951,
+"month": 5,
+"day": 18,
+"hour_ut": 15.346890945895057,
+"lat": 41.8413,
+"lon": -76.8721
+},
+"aya": "lahiri",
+"kootas": [
+0,
+2,
+1.5,
+2,
+5,
+0,
+7,
+8
+],
+"total": 25.5,
+"doshas": [
+"gana"
+],
+"cancelled": [
+"gana"
+],
+"notes": 0,
+"manglik": [
+false,
+false,
+false,
+false
+],
+"dashakoota": [
+true,
+false,
+false,
+true,
+null,
+true,
+true,
+true,
+true,
+true
+],
+"agreements": 8,
+"ignored": [
+"gana"
+]
+}
+]

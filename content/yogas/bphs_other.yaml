@@ -1,0 +1,791 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: subha
+  name: Subha Yoga
+  name_hi: शुभ योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [1]
+        min: 1
+    - all:
+      - count:
+          planets: natural_benefics
+          from: lagna
+          in: [2]
+          min: 1
+      - count:
+          planets: natural_benefics
+          from: lagna
+          in: [12]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.1-2}
+  text: A natural benefic in lagna, or natural benefics flanking it in both the 2nd and 12th.
+  text_hi: लग्न में कोई नैसर्गिक शुभ ग्रह, या दूसरे और बारहवें दोनों भावों में नैसर्गिक शुभ ग्रह जो लग्न को दोनों ओर से घेरें।
+  hi_status: draft
+- id: asubha
+  name: Asubha Yoga
+  name_hi: अशुभ योग
+  category: inauspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [1]
+        min: 1
+    - all:
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [2]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [12]
+          min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.1-2}
+  text: A natural malefic in lagna, or natural malefics flanking it in both the 2nd and 12th.
+  text_hi: लग्न में कोई नैसर्गिक पाप ग्रह, या दूसरे और बारहवें दोनों भावों में नैसर्गिक पाप ग्रह जो लग्न को दोनों ओर से घेरें।
+  hi_status: draft
+- id: parvata
+  name: Parvata Yoga
+  name_hi: पर्वत योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count: {planets: natural_benefics, from: lagna, in: kendra, min: 1}
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [7, 8]
+        max: 0
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.7-8}
+  text: Some natural benefic occupies an angle and no natural malefic tenants the 7th or 8th.
+  text_hi: कोई नैसर्गिक शुभ ग्रह केंद्र में हो और सातवें या आठवें भाव में कोई नैसर्गिक पाप ग्रह न हो।
+  hi_status: draft
+- id: kahala
+  name: Kahala Yoga
+  name_hi: काहल योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    any:
+    - all:
+      - distinct_planets:
+          planets: [lord_4, jupiter]
+      - house_of: {planet: jupiter, from: lord_4, in: kendra}
+    - all:
+      - distinct_planets:
+          planets: [lord_4, lord_10]
+      - dignity:
+          planet: lord_4
+          in: [own, exalted]
+      - same_sign:
+          planets: [lord_4, lord_10]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.9-10}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 108 (first form only; lagna-lord strength)}
+  text: Jupiter falls in an angle from the 4th lord, or an own-sign or exalted 4th lord conjoins the 10th lord; lagna lord
+    strength is not evaluated.
+  text_hi: चौथे भाव के स्वामी से केंद्र में गुरु हो, या स्वराशि या उच्च का चौथे भाव का स्वामी दसवें भाव के स्वामी से युति
+    करे; लग्न के स्वामी के बल का मूल्यांकन नहीं किया जाता।
+  hi_status: draft
+- id: chamara
+  name: Chamara Yoga
+  name_hi: चामर योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - dignity:
+          planet: lord_1
+          in: [exalted]
+      - house_of: {planet: lord_1, from: lagna, in: kendra}
+      - aspect_count:
+          target: lord_1
+          planets: [jupiter]
+          min: 1
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [1]
+        min: 2
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [7]
+        min: 2
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [9]
+        min: 2
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [10]
+        min: 2
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.11-12}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 116}
+  text: An exalted lagna lord in an angle receiving Jupiter's aspect, or a pair of natural benefics sharing one of lagna,
+    7th, 9th or 10th.
+  text_hi: केंद्र में स्थित उच्च का लग्न का स्वामी जिस पर गुरु की दृष्टि हो, या दो नैसर्गिक शुभ ग्रह एक साथ लग्न, सातवें,
+    नौवें या दसवें भाव में से किसी एक में।
+  hi_status: draft
+- id: shankha
+  name: Shankha Yoga
+  name_hi: शंख योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    any:
+    - all:
+      - distinct_planets:
+          planets: [lord_5, lord_6]
+      - house_of: {planet: lord_6, from: lord_5, in: kendra}
+    - sign_count:
+        planets: [lord_1, lord_10]
+        signs: movable
+        min: 2
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.13-14}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 229}
+  text: Lords of the 5th and 6th sit in mutual angles, or lagna and 10th lords both occupy movable signs; lagna lord and 9th
+    lord strength are not evaluated.
+  text_hi: पाँचवें और छठे भाव के स्वामी परस्पर केंद्र में हों, या लग्न और दसवें भाव के स्वामी दोनों चर राशियों में हों; लग्न
+    के स्वामी और नौवें भाव के स्वामी के बल का मूल्यांकन नहीं किया जाता।
+  hi_status: draft
+- id: bheri
+  name: Bheri Yoga
+  name_hi: भेरी योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    any:
+    - all:
+      - count:
+          planets: seven
+          from: lagna
+          in: [12]
+          min: 1
+      - count:
+          planets: seven
+          from: lagna
+          in: [1]
+          min: 1
+      - count:
+          planets: seven
+          from: lagna
+          in: [2]
+          min: 1
+      - count:
+          planets: seven
+          from: lagna
+          in: [7]
+          min: 1
+    - all:
+      - house_of: {planet: venus, from: lagna, in: kendra}
+      - house_of: {planet: jupiter, from: lagna, in: kendra}
+      - house_of: {planet: lord_1, from: lagna, in: kendra}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.15-16}
+  text: Planets tenant all of the 12th, 1st, 2nd and 7th, or Venus, Jupiter and the lagna lord all occupy angles; 9th lord
+    strength is not evaluated.
+  text_hi: बारहवें, पहले, दूसरे और सातवें, सभी भावों में ग्रह हों, या शुक्र, गुरु और लग्न का स्वामी तीनों केंद्रों में हों;
+    नौवें भाव के स्वामी के बल का मूल्यांकन नहीं किया जाता।
+  hi_status: draft
+- id: shrinatha
+  name: Shrinatha Yoga
+  name_hi: श्रीनाथ योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: lord_7
+        from: lagna
+        in: [10]
+    - dignity:
+        planet: lord_10
+        in: [exalted]
+    - distinct_planets:
+        planets: [lord_10, lord_9]
+    - same_sign:
+        planets: [lord_10, lord_9]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '36.18'}
+  text: Lord of the 7th placed in the 10th, with an exalted 10th lord sharing its sign with the 9th lord.
+  text_hi: सातवें भाव का स्वामी दसवें भाव में हो, और उच्च का दसवें भाव का स्वामी नौवें भाव के स्वामी के साथ एक ही राशि में
+    हो।
+  hi_status: draft
+- id: sharada
+  name: Sharada Yoga
+  name_hi: शारदा योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    any:
+    - all:
+      - lord_in:
+          lord_of: 10
+          from: lagna
+          in: [5]
+      - house_of: {planet: mercury, from: lagna, in: kendra}
+      - sign_count:
+          planets: [sun]
+          signs: [leo]
+          min: 1
+    - all:
+      - any:
+        - house_of:
+            planet: jupiter
+            from: moon
+            in: [5, 9]
+        - house_of:
+            planet: mercury
+            from: moon
+            in: [5, 9]
+      - house_of:
+          planet: mars
+          from: lagna
+          in: [11]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.19-20}
+  text: Either 10th lord in 5th, Mercury angular and the Sun in Leo; or, with Mars placed 11th, Jupiter or Mercury occupies
+    the 5th or 9th counted from the Moon. Sun's strength is not evaluated.
+  text_hi: या तो दसवें भाव का स्वामी पाँचवें में, बुध केंद्र में और सूर्य सिंह में; या, मंगल के ग्यारहवें भाव में होने पर,
+    गुरु या बुध चन्द्र से गिनने पर पाँचवें या नौवें स्थान में। सूर्य के बल का मूल्यांकन नहीं किया जाता।
+  hi_status: draft
+- id: matsya
+  name: Matsya Yoga
+  name_hi: मत्स्य योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [1]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [9]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [5]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [5]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [4]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [8]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.21-22}
+  text: Natural benefics in the 1st and 9th, both a benefic and a malefic in the 5th, and natural malefics in the 4th and
+    8th.
+  text_hi: पहले और नौवें भाव में नैसर्गिक शुभ ग्रह, पाँचवें भाव में एक शुभ और एक पाप ग्रह दोनों, और चौथे तथा आठवें भाव में
+    नैसर्गिक पाप ग्रह।
+  hi_status: draft
+- id: khadga
+  name: Khadga Yoga
+  name_hi: खड्ग योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - exchange:
+        a: [2]
+        b: [9]
+    - lord_in:
+        lord_of: 1
+        from: lagna
+        in: [1, 4, 5, 7, 9, 10]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.25-26}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 227}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 109}
+  text: Lords of the 2nd and 9th swap signs while the lagna lord occupies an angle or trine.
+  text_hi: दूसरे और नौवें भाव के स्वामियों में राशि-परिवर्तन हो, जबकि लग्न का स्वामी केंद्र या त्रिकोण में हो।
+  hi_status: draft
+- id: kurma
+  name: Kurma Yoga
+  name_hi: कूर्म योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - any:
+      - any:
+        - all:
+          - house_of:
+              planet: mercury
+              from: lagna
+              in: [5]
+          - dignity:
+              planet: mercury
+              in: &id001 [own, exalted, friend]
+        - all:
+          - house_of:
+              planet: jupiter
+              from: lagna
+              in: [5]
+          - dignity:
+              planet: jupiter
+              in: *id001
+        - all:
+          - house_of:
+              planet: venus
+              from: lagna
+              in: [5]
+          - dignity:
+              planet: venus
+              in: *id001
+      - any:
+        - all:
+          - house_of:
+              planet: mercury
+              from: lagna
+              in: [6]
+          - dignity:
+              planet: mercury
+              in: &id002 [own, exalted, friend]
+        - all:
+          - house_of:
+              planet: jupiter
+              from: lagna
+              in: [6]
+          - dignity:
+              planet: jupiter
+              in: *id002
+        - all:
+          - house_of:
+              planet: venus
+              from: lagna
+              in: [6]
+          - dignity:
+              planet: venus
+              in: *id002
+      - any:
+        - all:
+          - house_of:
+              planet: mercury
+              from: lagna
+              in: [7]
+          - dignity:
+              planet: mercury
+              in: &id003 [own, exalted, friend]
+        - all:
+          - house_of:
+              planet: jupiter
+              from: lagna
+              in: [7]
+          - dignity:
+              planet: jupiter
+              in: *id003
+        - all:
+          - house_of:
+              planet: venus
+              from: lagna
+              in: [7]
+          - dignity:
+              planet: venus
+              in: *id003
+    - any:
+      - any:
+        - all:
+          - house_of:
+              planet: sun
+              from: lagna
+              in: [1]
+          - dignity:
+              planet: sun
+              in: &id004 [own, exalted]
+        - all:
+          - house_of:
+              planet: mars
+              from: lagna
+              in: [1]
+          - dignity:
+              planet: mars
+              in: *id004
+        - all:
+          - house_of:
+              planet: saturn
+              from: lagna
+              in: [1]
+          - dignity:
+              planet: saturn
+              in: *id004
+      - any:
+        - all:
+          - house_of:
+              planet: sun
+              from: lagna
+              in: [3]
+          - dignity:
+              planet: sun
+              in: &id005 [own, exalted]
+        - all:
+          - house_of:
+              planet: mars
+              from: lagna
+              in: [3]
+          - dignity:
+              planet: mars
+              in: *id005
+        - all:
+          - house_of:
+              planet: saturn
+              from: lagna
+              in: [3]
+          - dignity:
+              planet: saturn
+              in: *id005
+      - any:
+        - all:
+          - house_of:
+              planet: sun
+              from: lagna
+              in: [11]
+          - dignity:
+              planet: sun
+              in: &id006 [own, exalted]
+        - all:
+          - house_of:
+              planet: mars
+              from: lagna
+              in: [11]
+          - dignity:
+              planet: mars
+              in: *id006
+        - all:
+          - house_of:
+              planet: saturn
+              from: lagna
+              in: [11]
+          - dignity:
+              planet: saturn
+              in: *id006
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [5, 6, 7]
+        max: 0
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [1, 3, 11]
+        max: 0
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.23-24}
+  text: At least one benefic (own, exalted or friendly sign) in the 5th, 6th or 7th and at least one of Sun, Mars or Saturn
+    (own or exalted) in the 1st, 3rd or 11th, with no malefic in 5th to 7th and no benefic in 1st, 3rd or 11th.
+  text_hi: पाँचवें, छठे या सातवें भाव में कम से कम एक शुभ ग्रह (स्वराशि, उच्च या मित्र राशि में) और पहले, तीसरे या ग्यारहवें
+    भाव में सूर्य, मंगल या शनि में से कम से कम एक (स्वराशि या उच्च में), साथ ही पाँचवें से सातवें भाव तक कोई पाप ग्रह न हो
+    और पहले, तीसरे या ग्यारहवें भाव में कोई शुभ ग्रह न हो।
+  hi_status: draft
+  note: to confirm
+- id: lakshmi
+  name: Lakshmi Yoga
+  name_hi: लक्ष्मी योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - house_of: {planet: lord_9, from: lagna, in: kendra}
+    - dignity:
+        planet: lord_9
+        in: [own, moolatrikona, exalted]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.27-28}
+  text: Lord of the 9th in an angle and in its own, moolatrikona or exaltation sign; lagna lord strength is not evaluated.
+  text_hi: नौवें भाव का स्वामी केंद्र में और अपनी स्वराशि, मूलत्रिकोण या उच्च राशि में; लग्न के स्वामी के बल का मूल्यांकन
+    नहीं किया जाता।
+  hi_status: draft
+- id: kusuma
+  name: Kusuma Yoga
+  name_hi: कुसुम योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: fixed
+        min: 1
+    - house_of: {planet: venus, from: lagna, in: kendra}
+    - house_of: {planet: moon, from: lagna, in: trikona}
+    - count:
+        planets: natural_benefics
+        from: moon
+        in: [1]
+        min: 1
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [10]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.29-30}
+  text: Lagna in a fixed sign, Venus in an angle, Moon in a trine accompanied by a natural benefic, and Saturn in the 10th.
+  text_hi: स्थिर राशि में लग्न, केंद्र में शुक्र, त्रिकोण में किसी नैसर्गिक शुभ ग्रह के साथ चन्द्र, और दसवें भाव में शनि।
+  hi_status: draft
+- id: kalanidhi
+  name: Kalanidhi Yoga
+  name_hi: कलानिधि योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [2, 5]
+    - aspect_count:
+        target: jupiter
+        planets: [mercury, venus]
+        min: 2
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.31-32}
+  text: Jupiter in the 2nd or 5th receiving aspect from both Mercury and Venus.
+  text_hi: दूसरे या पाँचवें भाव में गुरु, जिस पर बुध और शुक्र दोनों की दृष्टि हो।
+  hi_status: draft
+- id: hari
+  name: Hari Yoga
+  name_hi: हरि योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_benefics
+        from: lord_2
+        in: [2]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lord_2
+        in: [12]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lord_2
+        in: [8]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.35-36}
+  text: Counting from the 2nd lord, natural benefics occupy each of the 2nd, 8th and 12th signs.
+  text_hi: दूसरे भाव के स्वामी से गिनने पर, दूसरी, आठवीं और बारहवीं, प्रत्येक राशि में नैसर्गिक शुभ ग्रह हों।
+  hi_status: draft
+- id: hara
+  name: Hara Yoga
+  name_hi: हर योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_benefics
+        from: lord_7
+        in: [4]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lord_7
+        in: [9]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lord_7
+        in: [8]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.35-36}
+  text: Counting from the 7th lord, natural benefics occupy each of the 4th, 8th and 9th signs.
+  text_hi: सातवें भाव के स्वामी से गिनने पर, चौथी, आठवीं और नौवीं, प्रत्येक राशि में नैसर्गिक शुभ ग्रह हों।
+  hi_status: draft
+- id: brahma
+  name: Brahma Yoga
+  name_hi: ब्रह्म योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_benefics
+        from: lord_1
+        in: [4]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lord_1
+        in: [10]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lord_1
+        in: [11]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 36.35-36}
+  text: Counting from the lagna lord, natural benefics occupy each of the 4th, 10th and 11th signs.
+  text_hi: लग्न के स्वामी से गिनने पर, चौथी, दसवीं और ग्यारहवीं, प्रत्येक राशि में नैसर्गिक शुभ ग्रह हों।
+  hi_status: draft
+- id: lagnadhi
+  name: Lagnadhi Yoga
+  name_hi: लग्नाधि योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [7]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [8]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [7, 8]
+        max: 0
+    - any:
+      - not:
+          house_of:
+            planet: mercury
+            from: lagna
+            in: [7, 8]
+      - aspect_count: {target: mercury, planets: natural_malefics, max: 0}
+    - any:
+      - not:
+          house_of:
+            planet: jupiter
+            from: lagna
+            in: [7, 8]
+      - aspect_count: {target: jupiter, planets: natural_malefics, max: 0}
+    - any:
+      - not:
+          house_of:
+            planet: venus
+            from: lagna
+            in: [7, 8]
+      - aspect_count: {target: venus, planets: natural_malefics, max: 0}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: '36.37'}
+  text: Natural benefics tenant both the 7th and 8th, no natural malefic is there, and none of those benefics receives a malefic
+    aspect.
+  text_hi: सातवें और आठवें दोनों भावों में नैसर्गिक शुभ ग्रह हों, वहाँ कोई नैसर्गिक पाप ग्रह न हो, और उन शुभ ग्रहों में से
+    किसी पर पाप ग्रह की दृष्टि न हो।
+  hi_status: draft

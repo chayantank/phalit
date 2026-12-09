@@ -1,0 +1,1939 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: panchagraha_mars_mercury_jupiter_venus_saturn
+  name: Mars-Mercury-Jupiter-Venus-Saturn conjunction (panchagraha)
+  name_hi: मंगल-बुध-गुरु-शुक्र-शनि युति (पंचग्रह)
+  category: panchagraha
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - same_sign:
+        planets: [mars, mercury, jupiter, venus, saturn]
+    - count:
+        planets: [sun, moon]
+        from: mars
+        in: [1]
+        max: 0
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 94 (6.21)}
+  text: Mars, Mercury, Jupiter, Venus and Saturn share one sign, and neither the Sun nor the Moon joins them there.
+  text_hi: मंगल, बुध, गुरु, शुक्र और शनि एक ही राशि में हों, और न सूर्य न चन्द्र वहाँ उनके साथ हो।
+  hi_status: draft
+- id: chandra_yoga_adawal
+  name: Chandra Yoga
+  name_hi: चन्द्र योग
+  category: chandra
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: mars
+        from: moon
+        in: [3]
+    - house_of:
+        planet: jupiter
+        from: moon
+        in: [2]
+    - house_of:
+        planet: saturn
+        from: moon
+        in: [2]
+    - house_of:
+        planet: venus
+        from: moon
+        in: [5]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 199}
+  text: 'Counted from the Moon: Jupiter and Saturn in the 2nd, Mars in the 3rd and Venus in the 5th.'
+  text_hi: 'चन्द्र से गिनने पर: गुरु और शनि दूसरे भाव में, मंगल तीसरे में और शुक्र पाँचवें में।'
+  hi_status: draft
+- id: garuda
+  name: Garuda Yoga
+  name_hi: गरुड़ योग
+  category: chandra
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - {day_birth: true}
+    - moon_phase:
+        in: [waxing]
+    - dignity:
+        planet: {navamsa_lord: moon}
+        in: [exalted]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 201}
+  text: A daytime birth with a waxing Moon, where the planet ruling the Moon's navamsa sign is exalted.
+  text_hi: दिन का जन्म, बढ़ता चन्द्र, और चन्द्र की नवांश राशि का स्वामी ग्रह उच्च हो।
+  hi_status: draft
+- id: hatha_hanta
+  name: Hatha-hanta Yoga
+  name_hi: हठ-हन्ता योग
+  category: inauspicious
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [sun]
+        signs: [cancer]
+        min: 1
+    - any:
+      - sign_count:
+          planets: [moon]
+          signs: [leo]
+          min: 1
+      - house_of:
+          planet: moon
+          from: lagna
+          in: [11]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 201}
+  text: The Sun occupies Cancer while the Moon is either in Leo or in the 11th house from the ascendant.
+  text_hi: सूर्य कर्क में हो, जबकि चन्द्र या तो सिंह में हो या लग्न से ग्यारहवें भाव में।
+  hi_status: draft
+- id: indra_yoga_adawal
+  name: Indra Yoga
+  name_hi: इन्द्र योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - exchange:
+          a: [5]
+          b: [11]
+      - house_of:
+          planet: moon
+          from: lagna
+          in: [5]
+    - all:
+      - house_of:
+          planet: mars
+          from: moon
+          in: [3]
+      - house_of:
+          planet: venus
+          from: moon
+          in: [3]
+      - house_of:
+          planet: saturn
+          from: moon
+          in: [9]
+      - house_of:
+          planet: jupiter
+          from: moon
+          in: [9]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 201; also p. 250 (5th-11th exchange)}
+  text: 'Two routes: a 5th-11th lord exchange with the Moon placed in the 5th; or, reckoned from the Moon, Mars and Venus
+    third and Jupiter and Saturn ninth.'
+  text_hi: 'दो मार्ग: पाँचवें और ग्यारहवें भाव के स्वामियों में राशि-परिवर्तन, साथ में चन्द्र पाँचवें भाव में; या, चन्द्र
+    से गिनने पर, मंगल और शुक्र तीसरे तथा गुरु और शनि नौवें स्थान में।'
+  hi_status: draft
+- id: maha_pataka
+  name: Maha Pataka Yoga
+  name_hi: महापातक योग
+  category: inauspicious
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    all:
+    - same_sign:
+        planets: [moon, rahu]
+    - aspect_count:
+        planets: [jupiter]
+        target: moon
+        min: 1
+    - count:
+        planets: [sun, mars, saturn, rahu, ketu]
+        from: jupiter
+        in: [1]
+        min: 1
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 201}
+  text: The Moon conjoins Rahu and receives Jupiter's aspect, while a malefic shares Jupiter's sign.
+  text_hi: चन्द्र की राहु से युति हो और उस पर गुरु की दृष्टि हो, तथा कोई पाप ग्रह गुरु की राशि में उसके साथ हो।
+  hi_status: draft
+- id: maha_shakti
+  name: Maha Shakti Yoga
+  name_hi: महाशक्ति योग
+  category: auspicious
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    any:
+    - house_of:
+        planet: moon
+        from: saturn
+        in: [2]
+    - house_of:
+        planet: moon
+        from: rahu
+        in: [2]
+    - house_of:
+        planet: moon
+        from: ketu
+        in: [2]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 202}
+  text: Formed when the Moon falls in the sign immediately after Saturn, Rahu or Ketu, that is, second from one of them.
+  text_hi: तब बनता है जब चन्द्र शनि, राहु या केतु से ठीक अगली राशि में, अर्थात् इनमें से किसी एक से दूसरे स्थान पर हो।
+  hi_status: draft
+- id: ravi_yoga
+  name: Ravi Yoga
+  name_hi: रवि योग
+  category: surya
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [10]
+    - lord_in:
+        lord_of: 10
+        from: lagna
+        in: [3]
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [3]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 192}
+  text: Requires the Sun in the 10th house while both the 10th lord and Saturn occupy the 3rd.
+  text_hi: 'आवश्यक: दसवें भाव में सूर्य, और दसवें भाव का स्वामी तथा शनि दोनों तीसरे भाव में।'
+  hi_status: draft
+- id: sun_moon_6_8
+  name: Sun and Moon in 6/8 position
+  name_hi: सूर्य और चन्द्र षडाष्टक (6/8) स्थिति में
+  category: inauspicious
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: sun
+      in: [6, 8]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 204}
+  text: The Moon is placed sixth or eighth from the Sun, a shashtashtaka relationship between the luminaries.
+  text_hi: चन्द्र सूर्य से छठे या आठवें स्थान पर हो, जो दोनों प्रकाश-ग्रहों के बीच षडाष्टक संबंध है।
+  hi_status: draft
+- id: bhaskara
+  name: Bhaskara Yoga
+  name_hi: भास्कर योग
+  category: intellect
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: mercury
+        from: sun
+        in: [2]
+    - house_of:
+        planet: moon
+        from: mercury
+        in: [11]
+    - house_of: {planet: jupiter, from: moon, in: trikona}
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 221}
+  text: Requires Mercury second from the Sun, the Moon eleventh from Mercury, and Jupiter trine to the Moon.
+  text_hi: 'आवश्यक: सूर्य से दूसरे स्थान पर बुध, बुध से ग्यारहवें स्थान पर चन्द्र, और चन्द्र से त्रिकोण में गुरु।'
+  hi_status: draft
+- id: budha_yoga_adawal
+  name: Budha Yoga
+  name_hi: बुध योग
+  category: intellect
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [1]
+    - house_of: {planet: moon, from: lagna, in: kendra}
+    - house_of:
+        planet: rahu
+        from: moon
+        in: [2]
+    - house_of:
+        planet: sun
+        from: rahu
+        in: [3]
+    - house_of:
+        planet: mars
+        from: rahu
+        in: [3]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 224}
+  text: Jupiter in the ascendant and the Moon in a kendra, with Rahu second from the Moon and both the Sun and Mars third
+    from Rahu.
+  text_hi: लग्न में गुरु और केंद्र में चन्द्र, साथ में चन्द्र से दूसरे स्थान पर राहु तथा राहु से तीसरे स्थान पर सूर्य और मंगल
+    दोनों।
+  hi_status: draft
+- id: chandra_budha
+  name: Chandra-Budha Yoga
+  name_hi: चन्द्र-बुध योग
+  category: intellect
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - same_sign:
+        planets: [moon, mercury]
+    - moon_phase:
+        in: [waxing]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 225}
+  text: Mercury, free of affliction, conjoins a waxing Moon in the same sign.
+  text_hi: पीड़ा-रहित बुध की बढ़ते चन्द्र से एक ही राशि में युति हो।
+  hi_status: draft
+  note: to confirm
+- id: amar_kendras
+  name: Amar Yoga (kendras all benefic or all malefic)
+  name_hi: अमर योग (सभी केंद्रों में केवल शुभ या केवल पाप ग्रह)
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    any:
+    - all:
+      - count:
+          planets: natural_benefics
+          from: lagna
+          in: [1]
+          min: 1
+      - count:
+          planets: natural_benefics
+          from: lagna
+          in: [4]
+          min: 1
+      - count:
+          planets: natural_benefics
+          from: lagna
+          in: [7]
+          min: 1
+      - count:
+          planets: natural_benefics
+          from: lagna
+          in: [10]
+          min: 1
+      - count: {planets: natural_malefics, from: lagna, in: kendra, max: 0}
+    - all:
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [1]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [4]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [7]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [10]
+          min: 1
+      - count: {planets: natural_benefics, from: lagna, in: kendra, max: 0}
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 175}
+  text: All four kendras are occupied, and either every occupant is a natural benefic or every occupant is a natural malefic.
+  text_hi: चारों केंद्र भरे हों, और या तो प्रत्येक स्थित ग्रह नैसर्गिक शुभ ग्रह हो या प्रत्येक स्थित ग्रह नैसर्गिक पाप ग्रह
+    हो।
+  hi_status: draft
+- id: ashta_lakshmi
+  name: Ashta-Lakshmi Yoga
+  name_hi: अष्टलक्ष्मी योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of: {planet: jupiter, from: lagna, in: kendra}
+    - house_of:
+        planet: rahu
+        from: lagna
+        in: [6]
+    - count:
+        planets: seven
+        from: lagna
+        in: [6]
+        max: 0
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 176}
+  text: Jupiter holds a kendra while Rahu occupies the 6th house with none of the seven planets beside it.
+  text_hi: गुरु केंद्र में हो, जबकि राहु छठे भाव में हो और सात ग्रहों में से कोई उसके साथ न हो।
+  hi_status: draft
+- id: bahudra_vyarjana
+  name: Bahudra-Vyarjana Yoga
+  name_hi: बहुद्र-व्यर्जन योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 1
+        in: [2]
+    - lord_in:
+        lord_of: 2
+        in: [11]
+    - lord_in:
+        lord_of: 11
+        in: [1]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 176}
+  text: 'A chain of lords: the ascendant lord sits in the 2nd, the 2nd lord sits in the 11th, and the 11th lord returns to
+    the ascendant.'
+  text_hi: 'स्वामियों की एक श्रृंखला: लग्न का स्वामी दूसरे भाव में, दूसरे भाव का स्वामी ग्यारहवें भाव में, और ग्यारहवें भाव
+    का स्वामी लौटकर लग्न में।'
+  hi_status: draft
+- id: chaturmukha
+  name: Chaturmukha Yoga
+  name_hi: चतुर्मुख योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of: {planet: jupiter, from: lord_9, in: kendra}
+    - house_of: {planet: venus, from: lord_11, in: kendra}
+    - same_sign:
+        planets: [lord_1, lord_10]
+    - lord_in: {lord_of: 1, in: kendra}
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 177}
+  text: Jupiter angular to the 9th lord, Venus angular to the 11th lord, and the 1st and 10th lords conjoined in a kendra.
+  text_hi: नौवें भाव के स्वामी से केंद्र में गुरु, ग्यारहवें भाव के स्वामी से केंद्र में शुक्र, और पहले तथा दसवें भाव के स्वामियों
+    की केंद्र में युति।
+  hi_status: draft
+- id: data_yoga
+  name: Data Yoga
+  name_hi: दाता योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [1]
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [4]
+    - house_of:
+        planet: mercury
+        from: lagna
+        in: [7]
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [10]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 178}
+  text: 'A kendra pattern: Mars holds the 10th, Mercury the 7th, Venus the 4th and Jupiter the ascendant.'
+  text_hi: 'एक केंद्र-विन्यास: दसवें भाव में मंगल, सातवें में बुध, चौथे में शुक्र और लग्न में गुरु।'
+  hi_status: draft
+- id: go_yoga
+  name: Go Yoga
+  name_hi: गो योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - dignity:
+        planet: jupiter
+        in: [moolatrikona]
+    - same_sign:
+        planets: [jupiter, lord_2]
+    - dignity:
+        planet: lord_1
+        in: [exalted]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 178-179}
+  text: Jupiter in its moolatrikona portion of Sagittarius shares the sign with the 2nd lord, and the ascendant lord is exalted.
+  text_hi: धनु के मूलत्रिकोण अंश में स्थित गुरु दूसरे भाव के स्वामी के साथ एक ही राशि में हो, और लग्न का स्वामी उच्च हो।
+  hi_status: draft
+- id: kanduka
+  name: Kanduka Yoga
+  name_hi: कन्दुक योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 10
+        in: [9]
+    - lord_in:
+        lord_of: 2
+        in: [1]
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [2]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [10]
+        min: 1
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 179}
+  text: The 2nd lord sits in the ascendant and the 10th lord in the 9th, with natural benefics occupying both the 2nd and
+    10th houses.
+  text_hi: दूसरे भाव का स्वामी लग्न में और दसवें भाव का स्वामी नौवें भाव में हो, तथा दूसरे और दसवें दोनों भावों में नैसर्गिक
+    शुभ ग्रह हों।
+  hi_status: draft
+- id: kshema
+  name: Kshema Yoga
+  name_hi: क्षेम योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - lord_in:
+        lord_of: 1
+        in: [1]
+    - lord_in:
+        lord_of: 8
+        in: [8]
+    - lord_in:
+        lord_of: 9
+        in: [9]
+    - lord_in:
+        lord_of: 10
+        in: [10]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 179}
+  text: Each of the 1st, 8th, 9th and 10th lords occupies its own house.
+  text_hi: पहले, आठवें, नौवें और दसवें भाव का प्रत्येक स्वामी अपने ही भाव में हो।
+  hi_status: draft
+- id: kubera
+  name: Kubera Yoga
+  name_hi: कुबेर योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [mars, venus, saturn, rahu]
+      signs: [virgo]
+      min: 4
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 180}
+  text: Formed when Mars, Venus, Saturn and Rahu are all placed in Virgo.
+  text_hi: तब बनता है जब मंगल, शुक्र, शनि और राहु सभी कन्या में हों।
+  hi_status: draft
+- id: marud
+  name: Marud Yoga
+  name_hi: मरुद योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of: {planet: jupiter, from: venus, in: trikona}
+    - house_of:
+        planet: moon
+        from: jupiter
+        in: [5]
+    - house_of: {planet: sun, from: moon, in: kendra}
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 181}
+  text: Requires Jupiter trine to Venus, the Moon fifth from Jupiter, and the Sun angular to the Moon.
+  text_hi: 'आवश्यक: शुक्र से त्रिकोण में गुरु, गुरु से पाँचवें स्थान पर चन्द्र, और चन्द्र से केंद्र में सूर्य।'
+  hi_status: draft
+- id: nabhi
+  name: Nabhi Yoga
+  name_hi: नाभि योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [9]
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [9]
+    - lord_in:
+        lord_of: 9
+        in: [7]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 182}
+  text: Jupiter and the Moon share the 9th house while the 9th lord occupies the 7th.
+  text_hi: गुरु और चन्द्र दोनों नौवें भाव में हों, जबकि नौवें भाव का स्वामी सातवें भाव में हो।
+  hi_status: draft
+- id: trilochana
+  name: Trilochana Yoga
+  name_hi: त्रिलोचन योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of: {planet: moon, from: sun, in: trikona}
+    - house_of: {planet: mars, from: sun, in: trikona}
+    - house_of: {planet: mars, from: moon, in: trikona}
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 183}
+  text: The Sun, Moon and Mars stand in mutual trine, each in the 1st, 5th or 9th sign counted from the others.
+  text_hi: सूर्य, चन्द्र और मंगल परस्पर त्रिकोण में हों, प्रत्येक शेष दोनों से गिनने पर पहली, पाँचवीं या नौवीं राशि में।
+  hi_status: draft
+- id: vidyut
+  name: Vidyut Yoga
+  name_hi: विद्युत योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - dignity:
+        planet: lord_11
+        in: [exalted]
+    - same_sign:
+        planets: [venus, lord_11]
+    - house_of: {planet: venus, from: lord_1, in: kendra}
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 184}
+  text: An exalted 11th lord conjoins Venus, and that pair falls in a kendra counted from the ascendant lord.
+  text_hi: ग्यारहवें भाव का उच्च स्वामी शुक्र के साथ युति में हो, और यह जोड़ी लग्न के स्वामी से गिनने पर केंद्र में हो।
+  hi_status: draft
+- id: aajivan_sukhi
+  name: Aajivan Sukhi Yoga
+  name_hi: आजीवन सुखी योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - dignity_count:
+        planets: seven
+        in: [own]
+        min: 3
+    - vargottama: {point: lagna}
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [1]
+    - strong: {point: jupiter}
+    - aspect_count:
+        planets: [jupiter]
+        target: lord_4
+        min: 1
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 174}
+  text: At least three planets in own signs, a vargottama ascendant, and Jupiter strong in the ascendant aspecting the 4th
+    lord.
+  text_hi: कम से कम तीन ग्रह स्वराशि में, वर्गोत्तम लग्न, और लग्न में बलवान गुरु जिसकी दृष्टि चौथे भाव के स्वामी पर हो।
+  hi_status: draft
+  note: to confirm
+- id: amsavatara
+  name: Amsavatara Yoga
+  name_hi: अंशावतार योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of: {planet: jupiter, from: lagna, in: kendra}
+    - house_of: {planet: venus, from: lagna, in: kendra}
+    - sign_count:
+        planets: [lagna]
+        signs: movable
+        min: 1
+    - dignity:
+        planet: saturn
+        in: [exalted]
+    - house_of: {planet: saturn, from: lagna, in: kendra}
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 114}
+  text: A movable sign rises, Jupiter and Venus occupy kendras, and an exalted Saturn also sits in a kendra.
+  text_hi: चर राशि लग्न में उदित हो, गुरु और शुक्र केंद्रों में हों, और उच्च का शनि भी केंद्र में हो।
+  hi_status: draft
+- id: chandika
+  name: Chandika Yoga
+  name_hi: चण्डिका योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: fixed
+        min: 1
+    - same_sign:
+        planets:
+        - sun
+        - {navamsa_lord: lord_6}
+        - {navamsa_lord: lord_9}
+    - aspect_count:
+        planets: [lord_6]
+        target: lagna
+        min: 1
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 117}
+  text: With a fixed ascendant, the Sun conjoins the navamsa dispositors of both the 6th and 9th lords, and the 6th lord aspects
+    the ascendant.
+  text_hi: स्थिर लग्न के साथ, सूर्य की छठे और नौवें दोनों भावों के स्वामियों के नवांश राशि-स्वामियों से युति हो, और छठे भाव
+    के स्वामी की लग्न पर दृष्टि हो।
+  hi_status: draft
+- id: chatussagara
+  name: Chatussagara Yoga
+  name_hi: चतुःसागर योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: seven
+        from: lagna
+        in: [1]
+        min: 1
+    - count:
+        planets: seven
+        from: lagna
+        in: [4]
+        min: 1
+    - count:
+        planets: seven
+        from: lagna
+        in: [7]
+        min: 1
+    - count:
+        planets: seven
+        from: lagna
+        in: [10]
+        min: 1
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 117}
+  text: Each of the four angles, the 1st, 4th, 7th and 10th, is tenanted by at least one of the seven planets.
+  text_hi: चारों केंद्रों, अर्थात् पहले, चौथे, सातवें और दसवें भाव, में से प्रत्येक में सात ग्रहों में से कम से कम एक स्थित
+    हो।
+  hi_status: draft
+- id: danda_raja
+  name: Danda Yoga (raja; not the Nabhasa Danda)
+  name_hi: दण्ड योग (राजयोग; नाभस दण्ड योग नहीं)
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - house_of:
+          planet: jupiter
+          from: lagna
+          in: [3]
+      - aspect_count:
+          planets: [venus]
+          target: jupiter
+          min: 1
+      - dignity:
+          planet: lord_3
+          in: [exalted]
+    - count:
+        planets: seven
+        from: lagna
+        in: [3, 4, 6, 8, 12]
+        min: 7
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 117}
+  text: Either Jupiter occupies the 3rd under Venus's aspect with an exalted 3rd lord, or all seven planets are confined to
+    houses 3, 4, 6, 8 and 12.
+  text_hi: या तो गुरु तीसरे भाव में शुक्र की दृष्टि में हो और तीसरे भाव का स्वामी उच्च हो, या सातों ग्रह भाव 3, 4, 6, 8 और
+    12 तक सीमित हों।
+  hi_status: draft
+- id: dhwaja_raja
+  name: Dhwaja Yoga (raja)
+  name_hi: ध्वज योग (राजयोग)
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: [sun, mars, saturn]
+        from: lagna
+        in: [8]
+        min: 3
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [1]
+        min: 3
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 117}
+  text: The Sun, Mars and Saturn all occupy the 8th house, while Mercury, Jupiter and Venus all occupy the ascendant.
+  text_hi: सूर्य, मंगल और शनि तीनों आठवें भाव में हों, जबकि बुध, गुरु और शुक्र तीनों लग्न में हों।
+  hi_status: draft
+- id: ekavali
+  name: Ekavali Yoga
+  name_hi: एकावली योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - distinct_signs: {planets: seven, min: 6, max: 6}
+    - any:
+      - count:
+          planets: seven
+          from: lagna
+          in: [1, 2, 3, 4, 5, 6]
+          min: 7
+      - count:
+          planets: seven
+          from: lagna
+          in: [2, 3, 4, 5, 6, 7]
+          min: 7
+      - count:
+          planets: seven
+          from: lagna
+          in: [3, 4, 5, 6, 7, 8]
+          min: 7
+      - count:
+          planets: seven
+          from: lagna
+          in: [4, 5, 6, 7, 8, 9]
+          min: 7
+      - count:
+          planets: seven
+          from: lagna
+          in: [5, 6, 7, 8, 9, 10]
+          min: 7
+      - count:
+          planets: seven
+          from: lagna
+          in: [6, 7, 8, 9, 10, 11]
+          min: 7
+      - count:
+          planets: seven
+          from: lagna
+          in: [7, 8, 9, 10, 11, 12]
+          min: 7
+      - count:
+          planets: seven
+          from: lagna
+          in: [8, 9, 10, 11, 12, 1]
+          min: 7
+      - count:
+          planets: seven
+          from: lagna
+          in: [9, 10, 11, 12, 1, 2]
+          min: 7
+      - count:
+          planets: seven
+          from: lagna
+          in: [10, 11, 12, 1, 2, 3]
+          min: 7
+      - count:
+          planets: seven
+          from: lagna
+          in: [11, 12, 1, 2, 3, 4]
+          min: 7
+      - count:
+          planets: seven
+          from: lagna
+          in: [12, 1, 2, 3, 4, 5]
+          min: 7
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 117-118}
+  text: The seven planets fill a run of six successive houses, with every one of those six signs holding at least one planet.
+  text_hi: सातों ग्रह लगातार छह भावों की एक श्रृंखला में हों, और उन छह राशियों में से प्रत्येक में कम से कम एक ग्रह हो।
+  hi_status: draft
+- id: jaya
+  name: Jaya Yoga
+  name_hi: जय योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: lord_6
+        in: [debilitated]
+    - dignity:
+        planet: lord_10
+        in: [exalted]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 118}
+  text: The 6th lord is debilitated and the 10th lord exalted; the deep-exaltation requirement is tested as exaltation sign
+    only.
+  text_hi: छठे भाव का स्वामी नीच हो और दसवें भाव का स्वामी उच्च; परम-उच्च की शर्त केवल उच्च राशि के रूप में जाँची जाती है।
+  hi_status: draft
+- id: karika
+  name: Kaarika Yoga
+  name_hi: कारिका योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    count:
+      planets: seven
+      from: lagna
+      in: [7, 10, 11]
+      min: 7
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 118}
+  text: All seven planets confined to the 7th, 10th and 11th houses.
+  text_hi: सातों ग्रह सातवें, दसवें और ग्यारहवें भावों तक सीमित हों।
+  hi_status: draft
+- id: kuladeepaka_raja
+  name: Kuladeepaka Yoga (raja form)
+  name_hi: कुलदीपक योग (राजयोग रूप)
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - all:
+      - lord_in:
+          lord_of: 3
+          in: [9]
+      - lord_in:
+          lord_of: 9
+          in: [1]
+    - all:
+      - lord_in:
+          lord_of: 3
+          in: [10]
+      - lord_in:
+          lord_of: 10
+          in: [1]
+    - all:
+      - count:
+          planets: natural_benefics
+          from: lagna
+          in: [1]
+          min: 2
+      - house_of:
+          planet: mars
+          from: lagna
+          in: [10]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 119-120}
+  text: Either the 3rd lord sits in the 9th or 10th while that house's lord occupies the ascendant, or at least two of Mercury,
+    Jupiter and Venus occupy the ascendant with Mars in the 10th.
+  text_hi: या तो तीसरे भाव का स्वामी नौवें या दसवें भाव में हो और उस भाव का स्वामी लग्न में, या बुध, गुरु और शुक्र में से
+    कम से कम दो लग्न में हों और मंगल दसवें भाव में।
+  hi_status: draft
+- id: madana
+  name: Madana Yoga
+  name_hi: मदन योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 10
+        in: [1]
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [1]
+    - lord_in:
+        lord_of: 11
+        in: [11]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 120}
+  text: Venus and the 10th lord both occupy the ascendant, and the 11th lord is in its own house.
+  text_hi: शुक्र और दसवें भाव का स्वामी दोनों लग्न में हों, और ग्यारहवें भाव का स्वामी अपने ही भाव में हो।
+  hi_status: draft
+- id: mala_raja
+  name: Mala Yoga (raja; lords in dignity)
+  name_hi: माला योग (राजयोग; स्वामी स्वराशि या उच्च में)
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - dignity:
+        planet: lord_2
+        in: [own, exalted]
+    - dignity:
+        planet: lord_7
+        in: [own, exalted]
+    - dignity:
+        planet: lord_9
+        in: [own, exalted]
+    - dignity:
+        planet: lord_11
+        in: [own, exalted]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 120}
+  text: Each of the 2nd, 7th, 9th and 11th lords is own-sign or exalted.
+  text_hi: दूसरे, सातवें, नौवें और ग्यारहवें भाव का प्रत्येक स्वामी स्वराशि में या उच्च हो।
+  hi_status: draft
+- id: mridanga
+  name: Mridanga Yoga
+  name_hi: मृदंग योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  needs: [strength]
+  condition:
+    any_planet:
+      planets: seven
+      where:
+        all:
+        - dignity:
+            planet: $p
+            in: [exalted]
+        - house_of:
+            planet: {navamsa_lord: $p}
+            from: lagna
+            in: [1, 4, 5, 7, 9, 10]
+        - dignity:
+            planet: {navamsa_lord: $p}
+            in: [own, exalted, friend]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 121}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 109}
+  text: An exalted planet whose navamsa dispositor is own-sign, exalted or in a friend's sign and placed in a kendra or trikona;
+    the rule also requires a strongly placed ascendant lord.
+  text_hi: कोई उच्च ग्रह, जिसका नवांश राशि-स्वामी स्वराशि, उच्च या मित्र राशि में हो और केंद्र या त्रिकोण में स्थित हो; नियम
+    में लग्न के स्वामी का बलवान स्थिति में होना भी आवश्यक है।
+  hi_status: draft
+- id: mudrika
+  name: Mudrika Yoga
+  name_hi: मुद्रिका योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: venus
+        from: jupiter
+        in: [1, 4, 5, 7, 9, 10]
+    - house_of:
+        planet: moon
+        from: jupiter
+        in: [1, 4, 5, 7, 9, 10]
+    - house_of:
+        planet: moon
+        from: venus
+        in: [1, 4, 5, 7, 9, 10]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 121}
+  text: Jupiter, Venus and the Moon are each in a kendra or trikona when counted from the other two.
+  text_hi: गुरु, शुक्र और चन्द्र में से प्रत्येक, शेष दोनों से गिनने पर, केंद्र या त्रिकोण में हो।
+  hi_status: draft
+- id: mukuta
+  name: Mukuta Yoga
+  name_hi: मुकुट योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lord_9
+        in: [9]
+    - count:
+        planets: [venus, mercury]
+        from: jupiter
+        in: [9]
+        min: 1
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [10]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 121}
+  text: Jupiter is ninth from the 9th lord, Venus or Mercury is ninth from Jupiter, and Saturn holds the 10th house.
+  text_hi: नौवें भाव के स्वामी से नौवें स्थान पर गुरु, गुरु से नौवें स्थान पर शुक्र या बुध, और दसवें भाव में शनि।
+  hi_status: draft
+- id: parijata_adawal
+  name: Parijata Yoga
+  name_hi: पारिजात योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - dignity:
+        planet: {dispositor: lord_1}
+        in: [exalted]
+    - house_of:
+        planet: {dispositor: lord_1}
+        from: lagna
+        in: [1, 4, 5, 7, 9, 10]
+    - dignity:
+        planet:
+          navamsa_lord: {dispositor: lord_1}
+        in: [exalted]
+    - house_of:
+        planet:
+          navamsa_lord: {dispositor: lord_1}
+        from: lagna
+        in: [1, 4, 5, 7, 9, 10]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 121}
+  text: The ascendant lord's dispositor, or the navamsa lord of that dispositor, is exalted or placed in a kendra or trikona
+    from the ascendant.
+  text_hi: लग्न के स्वामी का राशि-स्वामी, या उस राशि-स्वामी का नवांश स्वामी, उच्च हो या लग्न से केंद्र या त्रिकोण में स्थित
+    हो।
+  hi_status: draft
+- id: raja_lakshana
+  name: Raja Lakshana Yoga
+  name_hi: राजलक्षण योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    count:
+      planets: [jupiter, venus, moon, mercury]
+      from: lagna
+      in: kendra
+      min: 4
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 122}
+  text: Jupiter, Venus, the Moon and Mercury all occupy kendras, whether conjoined or spread across them.
+  text_hi: गुरु, शुक्र, चन्द्र और बुध सभी केंद्रों में हों, चाहे युति में हों या अलग-अलग केंद्रों में फैले हों।
+  hi_status: draft
+- id: rajya_poojita
+  name: Rajya Poojita Yoga (female charts)
+  name_hi: राज्यपूजित योग (स्त्री कुंडली)
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - {native_sex: female}
+    - strong: {point: lord_7}
+    - any_planet:
+        planets: [lord_5, lord_9]
+        where:
+          all:
+          - strong: {point: $p}
+          - any:
+            - house_of:
+                planet: $p
+                from: lagna
+                in: [7]
+            - aspect_count:
+                planets: [$p]
+                target: house_7
+                min: 1
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 123}
+  text: In a female chart, the 7th lord is strong and a strong 5th or 9th lord occupies or aspects the 7th house.
+  text_hi: स्त्री कुंडली में, सातवें भाव का स्वामी बलवान हो और पाँचवें या नौवें भाव का बलवान स्वामी सातवें भाव में स्थित हो
+    या उस पर दृष्टि डाले।
+  hi_status: draft
+  note: to confirm
+- id: rasatala
+  name: Rasatala Yoga
+  name_hi: रसातल योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [12]
+    - aspect_count:
+        planets: [lord_4]
+        target: venus
+        min: 1
+    - dignity:
+        planet: lord_12
+        in: [exalted]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 123}
+  text: Venus in the 12th house receives the aspect of the 4th lord, and the 12th lord is exalted.
+  text_hi: बारहवें भाव में शुक्र पर चौथे भाव के स्वामी की दृष्टि हो, और बारहवें भाव का स्वामी उच्च हो।
+  hi_status: draft
+- id: simhasana
+  name: Simhasana Yoga
+  name_hi: सिंहासन योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    count:
+      planets: seven
+      from: lagna
+      in: [2, 6, 8, 12]
+      min: 7
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 123}
+  text: All seven planets confined to the 2nd, 6th, 8th and 12th houses.
+  text_hi: सातों ग्रह दूसरे, छठे, आठवें और बारहवें भावों तक सीमित हों।
+  hi_status: draft
+- id: viparita_raja_uk
+  name: Viparita Raja Yoga (Uttara Kalamrita form, per Adawal)
+  name_hi: विपरीत राजयोग (उत्तर कालामृत रूप, अदावल के अनुसार)
+  category: viparita_raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    any:
+    - lord_in:
+        lord_of: 6
+        in: [8, 12]
+    - lord_in:
+        lord_of: 8
+        in: [6, 12]
+    - lord_in:
+        lord_of: 12
+        in: [6, 8]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 113-114}
+  text: 'A dusthana lord placed in a different dusthana: 6th lord in 8th or 12th, 8th lord in 6th or 12th, or 12th lord in
+    6th or 8th.'
+  text_hi: 'किसी दुःस्थान का स्वामी किसी अन्य दुःस्थान में हो: छठे भाव का स्वामी आठवें या बारहवें में, आठवें भाव का स्वामी
+    छठे या बारहवें में, या बारहवें भाव का स्वामी छठे या आठवें में।'
+  hi_status: draft
+- id: three_planets_own_or_exalted
+  name: Raja yoga from three dignified planets (Adawal 3.2)
+  name_hi: स्वराशि या उच्च के तीन ग्रहों से राजयोग (अदावल 3.2)
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    dignity_count:
+      planets: seven
+      in: [own, exalted]
+      min: 3
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 102}
+  text: At least three of the seven planets are in their own or exaltation signs.
+  text_hi: सात ग्रहों में से कम से कम तीन अपनी स्वराशि या उच्च राशि में हों।
+  hi_status: draft
+- id: jupiter_venus_ninth
+  name: Raja yoga, Jupiter and Venus in the 9th (Adawal 3.9)
+  name_hi: राजयोग, नौवें भाव में गुरु और शुक्र (अदावल 3.9)
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - same_sign:
+        planets: [jupiter, venus]
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [9]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 104}
+  text: Jupiter and Venus conjoin in the 9th house.
+  text_hi: गुरु और शुक्र की नौवें भाव में युति हो।
+  hi_status: draft
+- id: jupiter_aspects_moon_in_kendra
+  name: Raja yoga, Jupiter aspects the Moon in a kendra (Adawal 3.11)
+  name_hi: राजयोग, केंद्र में चन्द्र पर गुरु की दृष्टि (अदावल 3.11)
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [4, 7, 10]
+    - aspect_count:
+        planets: [jupiter]
+        target: moon
+        min: 1
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 105}
+  text: The Moon occupies the 4th, 7th or 10th house, excluding the ascendant, and receives Jupiter's aspect.
+  text_hi: चन्द्र लग्न को छोड़कर चौथे, सातवें या दसवें भाव में हो, और उस पर गुरु की दृष्टि हो।
+  hi_status: draft
+- id: lords_2_9_11_kendra_from_moon
+  name: Raja yoga, lords of 2/9/11 in a kendra from the Moon (Adawal 3.15)
+  name_hi: राजयोग, चन्द्र से केंद्र में दूसरे/नौवें/ग्यारहवें भाव के स्वामी (अदावल 3.15)
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - house_of: {planet: lord_2, from: moon, in: kendra}
+    - house_of: {planet: lord_9, from: moon, in: kendra}
+    - house_of: {planet: lord_11, from: moon, in: kendra}
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 105-106}
+  text: At least one of the 2nd, 9th or 11th lords is placed in a kendra counted from the Moon.
+  text_hi: दूसरे, नौवें या ग्यारहवें भाव के स्वामियों में से कम से कम एक चन्द्र से गिनने पर केंद्र में स्थित हो।
+  hi_status: draft
+- id: lords_2_5_in_good_houses
+  name: Raja yoga, lords of 2nd and 5th in 2/5/9/10 (Adawal 3.18, citing Sarvartha Chintamani)
+  name_hi: राजयोग, दूसरे और पाँचवें भाव के स्वामी 2/5/9/10 में (अदावल 3.18, सर्वार्थ चिन्तामणि के हवाले से)
+  category: raja
+  classical: true
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - same_sign:
+        planets: [lord_2, lord_5]
+    - lord_in:
+        lord_of: 2
+        in: [2, 5, 9, 10]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 106}
+  text: The 2nd and 5th lords are conjoined in one of the 2nd, 5th, 9th or 10th houses.
+  text_hi: दूसरे और पाँचवें भाव के स्वामियों की दूसरे, पाँचवें, नौवें या दसवें भाव में से किसी एक में युति हो।
+  hi_status: draft
+- id: chapa_lords
+  name: Chapa Yoga (lords; not the Nabhasa Chapa)
+  name_hi: चाप योग (स्वामियों से; नाभस चाप योग नहीं)
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - dignity:
+        planet: lord_1
+        in: [exalted]
+    - exchange:
+        a: [4]
+        b: [10]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 208}
+  text: The ascendant lord is exalted and the lords of the 4th and 10th houses exchange signs.
+  text_hi: लग्न का स्वामी उच्च हो और चौथे तथा दसवें भाव के स्वामियों में राशि-परिवर्तन हो।
+  hi_status: draft
+- id: kuladeepaka_kendra
+  name: Kuladeepaka Yoga (kendra form)
+  name_hi: कुलदीपक योग (केंद्र रूप)
+  category: auspicious
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: mercury
+        from: lagna
+        in: [1]
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [1]
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [4, 7, 10]
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [10]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 208}
+  text: Mercury and Venus occupy the ascendant, Mars the 10th, and Jupiter the 4th, 7th or 10th.
+  text_hi: बुध और शुक्र लग्न में, मंगल दसवें भाव में, और गुरु चौथे, सातवें या दसवें भाव में हो।
+  hi_status: draft
+- id: lagna_yoga_benefic
+  name: Lagna Yoga (benefic)
+  name_hi: लग्न योग (शुभ)
+  category: auspicious
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    count:
+      planets: natural_benefics
+      from: lagna
+      in: [1]
+      min: 3
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 208}
+  text: Three or more natural benefics occupy the ascendant.
+  text_hi: तीन या अधिक नैसर्गिक शुभ ग्रह लग्न में हों।
+  hi_status: draft
+- id: sareera_soukhya
+  name: Sareera Soukhya Yoga
+  name_hi: शरीर सौख्य योग
+  category: auspicious
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in: {lord_of: 1, in: kendra}
+    - house_of: {planet: jupiter, from: lagna, in: kendra}
+    - house_of: {planet: venus, from: lagna, in: kendra}
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 209}
+  text: The ascendant lord, Jupiter and Venus each sit in a kendra, conjoined or in separate angles.
+  text_hi: लग्न का स्वामी, गुरु और शुक्र प्रत्येक केंद्र में हों, युति में या अलग-अलग केंद्रों में।
+  hi_status: draft
+- id: bhagya_adawal
+  name: Bhagya Yoga (Adawal)
+  name_hi: भाग्य योग (अदावल)
+  category: auspicious
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    any:
+    - all:
+      - lord_in:
+          lord_of: 9
+          in: [11]
+      - house_of:
+          planet: jupiter
+          from: lagna
+          in: [11]
+    - all:
+      - house_of:
+          planet: jupiter
+          from: lagna
+          in: [1, 3, 5]
+      - strong: {point: jupiter}
+      - aspect_count:
+          planets: [jupiter]
+          target: house_9
+          min: 1
+    - all:
+      - house_of:
+          planet: venus
+          from: lagna
+          in: [1, 3, 5]
+      - strong: {point: venus}
+      - aspect_count:
+          planets: [venus]
+          target: house_9
+          min: 1
+    - all:
+      - house_of:
+          planet: mercury
+          from: lagna
+          in: [1, 3, 5]
+      - strong: {point: mercury}
+      - aspect_count:
+          planets: [mercury]
+          target: house_9
+          min: 1
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 212}
+  text: Either the 9th lord and Jupiter share the 11th house, or a strong Jupiter, Venus or Mercury in the 1st, 3rd or 5th
+    aspects the 9th house.
+  text_hi: या तो नौवें भाव का स्वामी और गुरु दोनों ग्यारहवें भाव में हों, या पहले, तीसरे या पाँचवें भाव में स्थित बलवान गुरु,
+    शुक्र या बुध की नौवें भाव पर दृष्टि हो।
+  hi_status: draft
+  note: to confirm
+- id: gala_trikona
+  name: Gala Yoga (not the Nabhasa Gada)
+  name_hi: गल योग (नाभस गदा योग नहीं)
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [9]
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [9]
+    - moon_phase:
+        in: [full]
+    - any:
+      - navamsa_in:
+          point: venus
+          houses: [1]
+      - navamsa_in:
+          point: mercury
+          houses: [1]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 213}
+  text: Jupiter and a full Moon share the 9th house, and Venus or Mercury falls in the sign of the navamsa ascendant.
+  text_hi: गुरु और पूर्ण चन्द्र दोनों नौवें भाव में हों, और शुक्र या बुध नवांश लग्न की राशि में हो।
+  hi_status: draft
+- id: kulavardhana
+  name: Kulavardhana Yoga
+  name_hi: कुलवर्धन योग
+  category: auspicious
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - count:
+        planets: seven
+        from: lagna
+        in: [5]
+        min: 7
+    - count:
+        planets: seven
+        from: moon
+        in: [5]
+        min: 7
+    - count:
+        planets: seven
+        from: sun
+        in: [5]
+        min: 7
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 214}
+  text: All seven planets are fifth counted from the ascendant, the Moon or the Sun.
+  text_hi: सातों ग्रह लग्न, चन्द्र या सूर्य से गिनने पर पाँचवें स्थान पर हों।
+  hi_status: draft
+- id: nagendra
+  name: Nagendra Yoga
+  name_hi: नागेन्द्र योग
+  category: auspicious
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 9
+        in: [3]
+    - aspect_count:
+        planets: [jupiter]
+        target: lord_9
+        min: 1
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 214}
+  text: The 9th lord occupies the 3rd house and receives Jupiter's aspect.
+  text_hi: नौवें भाव का स्वामी तीसरे भाव में हो और उस पर गुरु की दृष्टि हो।
+  hi_status: draft
+- id: padma
+  name: Padma Yoga
+  name_hi: पद्म योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: lord_9
+        from: venus
+        in: [7]
+    - house_of:
+        planet: lord_9_from_moon
+        from: venus
+        in: [7]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 214}
+  text: Counted from Venus, the 7th house holds both the 9th lord from the ascendant and the 9th lord from the Moon.
+  text_hi: शुक्र से गिनने पर, सातवें स्थान में लग्न से नौवें भाव का स्वामी और चन्द्र से नौवें भाव का स्वामी, दोनों हों।
+  hi_status: draft
+- id: shiva
+  name: Shiva Yoga
+  name_hi: शिव योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 9
+        in: [10]
+    - any:
+      - lord_in:
+          lord_of: 5
+          in: [9]
+      - lord_in:
+          lord_of: 10
+          in: [5]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 215}
+  text: The 9th lord is in the 10th house, and in addition either the 5th lord is in the 9th or the 10th lord is in the 5th.
+  text_hi: नौवें भाव का स्वामी दसवें भाव में हो, और साथ ही या तो पाँचवें भाव का स्वामी नौवें में हो या दसवें भाव का स्वामी
+    पाँचवें में।
+  hi_status: draft
+- id: vibhavasu
+  name: Vibhavasu Yoga
+  name_hi: विभावसु योग
+  category: dhana
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [9]
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [9]
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [10]
+    - dignity:
+        planet: mars
+        in: [own, exalted]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 217}
+  text: Jupiter and the Moon in the 9th house, with Mars in the 10th in its own or exaltation sign.
+  text_hi: गुरु और चन्द्र नौवें भाव में, तथा मंगल दसवें भाव में अपनी स्वराशि या उच्च राशि में।
+  hi_status: draft
+- id: gandharva
+  name: Gandharva Yoga
+  name_hi: गन्धर्व योग
+  category: intellect
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 10
+        in: [3, 7, 11]
+    - same_sign:
+        planets: [jupiter, lord_1]
+    - dignity:
+        planet: sun
+        in: [exalted]
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [9]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 226-227}
+  text: An exalted Sun, the Moon placed ninth, Jupiter conjoined with the ascendant lord, and the 10th lord occupying house
+    3, 7 or 11.
+  text_hi: उच्च का सूर्य, नौवें भाव में चन्द्र, लग्न के स्वामी के साथ गुरु की युति, और दसवें भाव का स्वामी तीसरे, सातवें या
+    ग्यारहवें भाव में।
+  hi_status: draft
+- id: naga_yoga
+  name: Naga Yoga
+  name_hi: नाग योग
+  category: intellect
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: {navamsa_lord: lord_10}
+        from: lagna
+        in: [10]
+    - same_sign:
+        planets:
+        - {navamsa_lord: lord_10}
+        - lord_1
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 228}
+  text: The navamsa dispositor of the 10th lord occupies the 10th house together with the ascendant lord.
+  text_hi: दसवें भाव के स्वामी का नवांश राशि-स्वामी लग्न के स्वामी के साथ दसवें भाव में स्थित हो।
+  hi_status: draft
+- id: nalika
+  name: Nalika Yoga
+  name_hi: नालिका योग
+  category: intellect
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 5
+        in: [9]
+    - lord_in:
+        lord_of: 9
+        in: [2]
+    - lord_in:
+        lord_of: 11
+        in: [2]
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1, 2]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 228}
+  text: Requires the 5th lord placed ninth, the 9th and 11th lords both placed second, and the Moon in house 1 or 2.
+  text_hi: 'आवश्यक: पाँचवें भाव का स्वामी नौवें में, नौवें और ग्यारहवें भाव के स्वामी दोनों दूसरे में, और चन्द्र पहले या दूसरे
+    भाव में।'
+  hi_status: draft
+- id: bhavya
+  name: Bhavya Yoga
+  name_hi: भव्य योग
+  category: intellect
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [10]
+    - dignity:
+        planet: {navamsa_lord: moon}
+        in: [exalted, own]
+    - same_sign:
+        planets: [lord_2, lord_9]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 222}
+  text: The Moon in the 10th, its navamsa dispositor in own sign or exaltation, and the 2nd and 9th lords conjoined.
+  text_hi: दसवें भाव में चन्द्र, उसका नवांश राशि-स्वामी स्वराशि या उच्च में, और दूसरे तथा नौवें भाव के स्वामियों की युति।
+  hi_status: draft
+- id: devendra
+  name: Devendra Yoga
+  name_hi: देवेन्द्र योग
+  category: raja
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna]
+        signs: fixed
+        min: 1
+    - exchange:
+        a: [1]
+        b: [11]
+    - exchange:
+        a: [2]
+        b: [10]
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 236}
+  text: With a fixed sign rising, the 1st and 11th lords exchange signs and the 2nd and 10th lords also exchange.
+  text_hi: स्थिर राशि लग्न में उदित हो, पहले और ग्यारहवें भाव के स्वामियों में राशि-परिवर्तन हो, और दूसरे तथा दसवें भाव के
+    स्वामियों में भी परिवर्तन हो।
+  hi_status: draft
+- id: kala_sarpa
+  name: Kala Sarpa Yoga
+  name_hi: कालसर्प योग
+  category: inauspicious
+  classical: false
+  tier: secondary
+  verified: false
+  sensitive: false
+  broad: false
+  condition:
+    hemmed_by_nodes: {planets: seven}
+  source:
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: 'p. 355 (Adawal: not classical)'}
+  text: All seven planets fall within one half of the zodiac bounded by Rahu and Ketu.
+  text_hi: सातों ग्रह राहु और केतु से घिरे राशिचक्र के एक ही आधे भाग में हों।
+  hi_status: draft

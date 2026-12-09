@@ -1,0 +1,284 @@
+# Regional civil times that IANA (one zone, Asia/Kolkata, for all of India) leaves out.
+# Read by tools/atlas.py and engine_rs/src/atlas.rs; every rule carries its sources.
+#
+# Fields
+#   region:   countries [ISO], admin1 [GeoNames state names, today's borders], exclude_admin1,
+#             center [lat, lon] + radius_km (city rules). All given keys must hold.
+#   from/to:  local wall-clock dates, half-open [from, to). Missing = open-ended.
+#   offset:   "+HH:MM[:SS]" or LMT (= the birth place's own longitude / 15).
+#   default:  true  -> this offset is the answer, IANA's reading becomes an alternative.
+#             false -> IANA (or an earlier default rule) stays the answer, this is an alternative.
+#             Later default rules in this file win over earlier ones (most specific last).
+#   warning:  shown to the user whenever the rule matches.
+
+rules:
+
+# ---------------------------------------------------------------- before standard time (1906)
+- id: india_local_mean_time_pre1906
+  region: {countries: [IN, BD]}
+  to: 1906-01-01
+  offset: LMT
+  zone_name: Local mean time (place longitude)
+  default: true
+  confidence: medium
+  reason: >-
+    IANA's 1870-1906 entry (Madras time +05:21:10) is railway and telegraph time, chosen by IANA
+    because it is "better documented"; its own sources say towns kept their own local time for
+    civil purposes. A birth noted at home used the local clock, so LMT is the default.
+  sources:
+    - cite: "IANA tzdata 2026f, file `asia`, India comments (Eggert), citing Reed S, Low F, The Indian Year Book 1936-37, pp 27-8"
+      type: reference (public-domain database comment citing a reference annual)
+      quote: "on 1906-01-01 railways and telegraphs in India switched to +0530. Some municipalities retained their former time ... Railway time is more appropriate for our purposes, as it was better documented"
+    - cite: "Prasad R. Tracks of Change: Railways and Everyday Life in Colonial India. Cambridge University Press, 2016, p 145 (quoted in IANA `asia`)"
+      type: scholarly book
+      quote: "Madras time ... was suggested as a standard railway time ... Calcutta, Bombay, and Karachi, were to be allowed to continue with their local time for civil purposes."
+  warning: >-
+    Before 1906 India had no single civil time: towns kept local mean time, railways and
+    telegraphs kept Madras time (+05:21:10). Using local mean time of the birth place; if the
+    record came from a railway or telegraph office, use the Madras-time alternative.
+
+- id: bombay_time_pre1906
+  region: {countries: [IN], center: [18.97, 72.83], radius_km: 14}  # Bombay island city (Colaba-Sion) + GeoNames Mumbai point; approximate
+  to: 1906-01-01
+  offset: "+04:51:00"
+  zone_name: Bombay Time
+  default: true
+  confidence: high
+  reason: Bombay kept its own observatory time for civil use (Prasad 2016; Indian Year Book).
+  sources:
+    - cite: "The Indian Year Book (Times of India, ed. Reed), 1938 and 1941 editions, section on Standard Time (Google Books TCodAQAAMAAJ, RakSAAAAIAAJ)"
+      type: reference annual
+      quote: "Bombay time which is thirty-nine minutes behind Standard Time"
+    - cite: "Robb P. On Time. Taylor & Francis, 2026 (Google Books uoTBEQAAQBAJ)"
+      type: scholarly book
+      quote: "Bombay time was one hour, two minutes and 20 seconds behind Calcutta time"
+    - cite: "Yildiz H. The Politics of Time in Colonial Bombay. Oxford Research Archive preprint, citing Masselos J, 'Bombay Time', in Kosambi M (ed), Intersections, 2000, pp 162-80"
+      type: peer-reviewed / scholarly
+      paraphrase: "Government offices moved to railway time in 1881; the change was reversed in 1883."
+  warning: >-
+    Bombay city kept Bombay Time (IST - 39 min = +04:51) before 1906; government offices used
+    Madras railway time briefly in 1881-83. The value is stated as 39 min behind IST; popular
+    sources give 38 min 50 s (+04:51:10), a difference of 10 s.
+
+# ---------------------------------------------------------------- 1906-1950 regional civil times
+- id: bombay_time_1906_1950
+  region: {countries: [IN], center: [18.97, 72.83], radius_km: 14}  # Bombay island city (Colaba-Sion) + GeoNames Mumbai point; approximate
+  from: 1906-01-01
+  to: 1950-01-01
+  offset: "+04:51:00"
+  zone_name: Bombay Time (municipal clocks)
+  default: false
+  confidence: high
+  reason: >-
+    The Indian Year Book (1927-1950 editions) says Standard Time was "universal" in Bombay apart
+    from municipal clocks and some orthodox Hindu households; mills went back to Bombay time after
+    the January 1906 strike. Standard Time (IANA) therefore stays the default and Bombay Time is
+    offered.
+  sources:
+    - cite: "The Indian Year Book (Times of India), 1927-1950 editions, e.g. 1950 (Google Books X_sTAAAAIAAJ)"
+      type: reference annual
+      quote: "Bombay local time is retained only in the clocks which are maintained by the Municipality and in the establishments of some orthodox Hindus. Elsewhere Standard Time is universal."
+    - cite: "The Indian Year Book, 1952 (Google Books qf0TAAAAIAAJ)"
+      type: reference annual (near-contemporary)
+      quote: "... ending ultimately in the defeat of the 'no-changers' in January 1950, when Municipal clocks were put forward by 39 minutes - the difference between Bombay time and Standard time"
+    - cite: "Yildiz H. The Politics of Time in Colonial Bombay (citing Times of India, 6 Jan 1906, p 6, 'Turbulent Millhands: No Standard Time, No Electric Light')"
+      type: scholarly article citing a newspaper
+      quote: "From then on, Bombay mills continued to use Bombay time."
+  warning: >-
+    Bombay: the city municipality and many mills kept Bombay Time (IST - 39 min) until January
+    1950. Using Indian Standard Time; confirm which time the birth record used. If the time came
+    from a municipal birth register or a family that kept Bombay time, choose the Bombay Time
+    alternative. War time 1942-45: IST was +06:30; no source says whether Bombay Time clocks
+    were advanced too.
+
+- id: bombay_time_1950_1955_disputed
+  region: {countries: [IN], center: [18.97, 72.83], radius_km: 14}  # Bombay island city (Colaba-Sion) + GeoNames Mumbai point; approximate
+  from: 1950-01-01
+  to: 1956-01-01
+  offset: "+04:51:00"
+  zone_name: Bombay Time (disputed 1950-55)
+  default: false
+  confidence: low
+  reason: >-
+    Many secondary sources (Wikipedia, Britannica, railway-fan FAQs) say Bombay Time lasted until
+    1955, but none cites a primary record; the 1952 Indian Year Book dates the end to January
+    1950. Kept as a low-confidence alternative.
+  sources:
+    - cite: "The Indian Year Book, 1952 (Google Books qf0TAAAAIAAJ)"
+      type: reference annual
+      quote: "defeat of the 'no-changers' in January 1950, when Municipal clocks were put forward"
+    - cite: "Wikipedia 'Bombay Time' (pointer only; its 1955 claim traces to a 2001 forum post on mumbai-central.com, not a primary source)"
+      type: pointer
+  warning: >-
+    Bombay: some references say Bombay Time stayed in use until 1955; the best near-contemporary
+    source says municipal clocks moved to IST in January 1950. Using IST; confirm if the record
+    may have used the old Bombay Time.
+
+- id: calcutta_time_1906_1941
+  region: {countries: [IN], admin1: [West Bengal]}
+  from: 1906-01-01
+  to: 1941-10-01
+  offset: "+05:53:20"
+  zone_name: Calcutta Time
+  default: true
+  confidence: medium
+  reason: >-
+    The 1941 Bengal order is described as moving clocks forward 36 minutes from "Calcutta local
+    time", which shows Calcutta Time was Bengal's civil time until then; Lahiri's table for West
+    Bengal also lists local time before 1.10.41. Railways and telegraphs used IST from 1906, so IST
+    is offered as the alternative. Confidence is high for Calcutta city, lower for the districts.
+  sources:
+    - cite: "The Indian Year Book, 1945 (Google Books MKi3TNUH5_sC); same text in 1950-52 editions and The Indian and Pakistan Year Book 1951"
+      type: reference annual
+      quote: "Bengal Government decided from October 1, 1941, to move forward their clocks by 36 minutes; Bengal time therefore became an hour ahead of Indian Standard Time and 36 minutes ahead of Calcutta local time."
+    - cite: "IANA tzdata 2026f `asia`, citing Reed & Low, Indian Year Book 1936-37 pp 27-8, and Shanks"
+      type: reference (public domain comment)
+      quote: "the time in Calcutta continued to depend on whether you were at the railway station or at government offices. Government time was at +055320 (according to Shanks) or at +0554 (according to the Indian Year Book)."
+    - cite: "Lahiri NC. Indian Ephemeris, 2004/2005 eds, 'Time changes in India' (Google Books pFNGAAAAYAAJ, xFNGAAAAYAAJ; snippets)"
+      type: astrological reference ephemeris
+      quote: "Calcutta time is less by 36m 39s from Bengal time"
+  warning: >-
+    Bengal 1906-1941: Calcutta Time (+05:53:20) was the civil time; railways and telegraphs used
+    IST (+05:30). Using Calcutta Time; if the record came from a railway, post or central
+    government office, choose IST. Sources differ on the exact value (+05:53:20 / +05:54).
+
+- id: bihar_orissa_local_time_1906_1941
+  region: {countries: [IN], admin1: [Bihar, Jharkhand, Odisha]}
+  from: 1906-01-01
+  to: 1941-12-01
+  offset: LMT
+  zone_name: Local mean time (place longitude)
+  default: false
+  confidence: low
+  reason: Lahiri's table (seen only in snippets) says these provinces kept local time; details incomplete.
+  sources:
+    - cite: "Lahiri NC. Indian Ephemeris, 'Time changes in India' (Google Books pFNGAAAAYAAJ; snippet)"
+      type: astrological reference ephemeris
+      quote: "Bihar, Assam and Orissa used to maintain local time instead of the standard"
+  warning: >-
+    Bihar/Orissa before Dec 1941 may have kept local mean time rather than IST (Lahiri; details
+    not confirmed). Using IST; the local-mean-time reading is offered.
+
+# ---------------------------------------------------------------- Second World War
+- id: india_no_war_time_1941_42
+  region: {countries: [IN], exclude_admin1: [West Bengal]}
+  from: 1941-10-01
+  to: 1942-05-15
+  offset: "+05:30"
+  zone_name: Indian Standard Time
+  default: true
+  confidence: medium
+  reason: >-
+    IANA puts all of India on +06:30 from Oct 1941, from Shanks, which IANA itself calls "our only
+    (and dubious) source for the 1941-1945 data". The Indian Year Book says the Oct 1941 advance
+    was a decision of the Bengal Government; the all-India advance came on 1 Sep 1942. So outside
+    Bengal (and Assam from 1 Nov 1941) IST +05:30 is the default; IANA's +06:30 is the alternative.
+  sources:
+    - cite: "The Indian Year Book, 1945 (Google Books MKi3TNUH5_sC)"
+      type: reference annual
+      quote: "Bengal Government decided from October 1, 1941, to move forward their clocks by 36 minutes"
+    - cite: "IANA tzdata 2026f `asia`, India comments"
+      type: reference (public domain comment)
+      quote: "Shanks is our only (and dubious) source for the 1941-1945 data."
+  warning: >-
+    Oct 1941 - May 1942: the clock advance (war time, +06:30) was a Bengal/Assam measure; IANA
+    applies it to all India. Using IST (+05:30) here; the IANA reading is offered.
+
+- id: assam_bengal_time_1941_42
+  region: {countries: [IN], admin1: [Assam, Meghalaya, Nagaland, Mizoram]}
+  from: 1941-11-01
+  to: 1942-05-15
+  offset: "+06:30"
+  zone_name: Bengal Time (Assam)
+  default: true
+  confidence: medium
+  reason: Railway Gazette reports Assam adopted Bengal time from midnight 31 Oct 1941; Lahiri agrees. Region = undivided Assam province mapped to today's states (approximate).
+  sources:
+    - cite: "The Railway Gazette, Nov 1941 (Google Books fURU1foEAWAC)"
+      type: trade journal (contemporary)
+      quote: "Assam is adopting the new Bengal time, and clocks in the province were advanced an hour ... from midnight on October 31"
+    - cite: "Lahiri NC. Indian Ephemeris, 'Time changes in India' (snippet)"
+      type: astrological reference ephemeris
+      paraphrase: "Assam: LMT before 1.11.1941; Bengal Time 1.11.41-14.5.42 and 1.9.42-14.10.45"
+  warning: Assam adopted Bengal Time (+06:30) from 1 Nov 1941 to 14 May 1942.
+
+- id: bengal_time_1941_42
+  region: {countries: [IN], admin1: [West Bengal]}
+  from: 1941-10-01
+  to: 1942-05-15
+  offset: "+06:30"
+  zone_name: Bengal Time
+  default: false   # same as IANA; rule exists for its warning and sources
+  confidence: high
+  sources:
+    - cite: "The Indian Year Book, 1945 (Google Books MKi3TNUH5_sC)"
+      type: reference annual
+      quote: "Bengal time therefore became an hour ahead of Indian Standard Time and 36 minutes ahead of Calcutta local time."
+    - cite: "Lahiri NC. Indian Ephemeris, 2005 ed (Google Books xFNGAAAAYAAJ; snippet)"
+      type: astrological reference ephemeris
+      quote: "Bengal Time was introduced from 1.10.41 during war time by Bengal Govt"
+  warning: >-
+    Bengal: Bengal Time (+06:30) from 1 Oct 1941 (clocks moved 36 min ahead of Calcutta Time), back
+    to IST 15 May 1942. Confirm the record did not use Calcutta Time or IST.
+
+- id: india_war_time_1942_45
+  region: {countries: [IN]}
+  from: 1942-09-01
+  to: 1945-10-15
+  offset: "+06:30"
+  zone_name: Indian war time (IST + 1 h)
+  default: false   # same as IANA; rule exists for its warning and sources
+  confidence: high
+  sources:
+    - cite: "Government of India statement (Labour Member), printed in Indian Information 1942 and Legislative Assembly Debates 1943 (Google Books vCDZDwM13BMC)"
+      type: government publication
+      quote: "Indian Standard Time throughout the country should be 6 1/2 hours ahead of Greenwich Mean Time. The change will take effect from midnight of the 31st August-1st September, from which date clocks will be advanced by one hour."
+    - cite: "The Indian Year Book, 1948 (Google Books NP0TAAAAIAAJ)"
+      type: reference annual
+      quote: "the old Indian standard time was restored with effect from 2 a.m. on October 15, 1945"
+  warning: >-
+    War time: from 1 Sep 1942 to 15 Oct 1945 Indian clocks were IST + 1 h (+06:30). Some families
+    noted births in 'old' time; confirm the record did not use plain IST (+05:30).
+
+- id: bengal_time_postwar_1945_47
+  region: {countries: [IN], admin1: [West Bengal]}
+  from: 1945-10-15
+  to: 1947-09-01
+  offset: "+06:30"
+  zone_name: Bengal Time
+  default: true
+  confidence: medium
+  reason: >-
+    IANA returns India to IST on 15 Oct 1945, but contemporary sources show the Bengal
+    Government kept +06:30 until 1 Sep 1947 while railways and posts went back to IST. A
+    civil/home record would follow the local (Government) clock, so Bengal Time is the default.
+  sources:
+    - cite: "The Railway Gazette, 1945 (Google Books GAcnlktf4FcC)"
+      type: trade journal (contemporary)
+      quote: "In Bengal, Government officials keeping Bengal Time (6 1/2 hours ahead of GMT), but railways and Posts & Telegraphs have reverted to the old I.S.T."
+    - cite: "The Indian Listener (All India Radio), 7 Sep 1946 and 7 Jun 1947"
+      type: government broadcaster programme guide (contemporary)
+      quote: "For Bengal Time Add One Hour"
+    - cite: "Lahiri NC. Indian Ephemeris, 2005 ed, West Bengal table (snippet)"
+      type: astrological reference ephemeris
+      paraphrase: "Bengal Time 1.9.42-31.8.47; IST since 1.9.1947"
+  warning: >-
+    Bengal Oct 1945 - Aug 1947: the Bengal Government kept Bengal Time (+06:30) while railways and
+    posts returned to IST (+05:30). Using Bengal Time; confirm which clock the record used. Some
+    references say Calcutta changed in 1948; no primary source supports that date.
+
+# ---------------------------------------------------------------- neighbours
+- id: ceylon_madras_time_1898_1906
+  region: {countries: [LK]}
+  from: 1898-05-01
+  to: 1906-01-01
+  offset: "+05:21:10"
+  zone_name: Madras Time (Ceylon)
+  default: false
+  confidence: low
+  reason: IANA keeps Colombo mean time (+05:19:32) and notes Milne's conflicting claim; 1 min 38 s difference.
+  sources:
+    - cite: "IANA tzdata 2026f `asia`, Sri Lanka comments (Eggert 2013), quoting Milne"
+      type: reference (public domain comment)
+      quote: "Milne says \"Madras mean time use from May 1, 1898. Prior to this Colombo mean time ... was used.\" ... for now ignore Milne and stick with Shanks and Pottenger."
+  warning: Ceylon 1898-1905 may have used Madras time (+05:21:10) rather than Colombo time (IANA); difference under 2 minutes.

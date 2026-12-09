@@ -1,0 +1,533 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: sakata_chandra
+  name: Sakata Yoga (Moon and Jupiter)
+  name_hi: शकट योग (चन्द्र और गुरु)
+  category: chandra
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: jupiter
+        in: [6, 8, 12]
+    - not:
+        house_of: {planet: moon, from: lagna, in: kendra}
+  source:
+  - {book: Phaladeepika, ref: '6.14'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 202}
+  - {book: Phaladeepika, ref: 6.14 (effects 6.17)}
+  text: Formed when the Moon falls in the 6th, 8th or 12th sign counted from Jupiter; cancelled if the Moon occupies a kendra
+    from the ascendant.
+  text_hi: जब चन्द्र गुरु से गिनकर छठी, आठवीं या बारहवीं राशि में हो, तब यह योग बनता है; यदि चन्द्र लग्न से केंद्र में हो
+    तो यह भंग हो जाता है।
+  hi_status: draft
+- id: mahabhagya_male
+  name: Mahabhagya Yoga (male)
+  name_hi: महाभाग्य योग (पुरुष)
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - {native_sex: male}
+    - {day_birth: true}
+    - sign_count:
+        planets: [lagna, sun, moon]
+        signs: [aries, gemini, leo, libra, sagittarius, aquarius]
+        min: 3
+  source:
+  - {book: Phaladeepika, ref: '6.14'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 157}
+  - {book: Phaladeepika, ref: 6.14 (effects 6.15)}
+  text: Applies to a male nativity with daytime birth, where the ascendant, Sun and Moon all fall in odd (masculine) signs.
+  text_hi: पुरुष जातक पर, दिन के जन्म में, लागू होता है, जब लग्न, सूर्य और चन्द्र तीनों विषम (पुरुष) राशियों में हों।
+  hi_status: draft
+- id: mahabhagya_female
+  name: Mahabhagya Yoga (female)
+  name_hi: महाभाग्य योग (स्त्री)
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - {native_sex: female}
+    - {day_birth: false}
+    - sign_count:
+        planets: [lagna, sun, moon]
+        signs: [taurus, cancer, virgo, scorpio, capricorn, pisces]
+        min: 3
+  source:
+  - {book: Phaladeepika, ref: '6.14'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 157}
+  - {book: Phaladeepika, ref: 6.14 (effects 6.15)}
+  text: Applies to a female nativity with night birth, where the ascendant, Sun and Moon all fall in even (feminine) signs.
+  text_hi: स्त्री जातक पर, रात्रि के जन्म में, लागू होता है, जब लग्न, सूर्य और चन्द्र तीनों सम (स्त्री) राशियों में हों।
+  hi_status: draft
+- id: vasumat
+  name: Vasumat / Vasumati Yoga
+  name_hi: वसुमत् / वसुमती योग
+  category: dhana
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - count:
+        planets: [jupiter, venus, mercury]
+        from: lagna
+        in: upachaya
+        min: 3
+    - count:
+        planets: [jupiter, venus, mercury]
+        from: moon
+        in: upachaya
+        min: 3
+  source:
+  - {book: Phaladeepika, ref: '6.19'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 183}
+  - {book: Phaladeepika, ref: 6.19 (effects 6.20)}
+  text: Formed when Jupiter, Venus and Mercury all occupy upachaya places (3rd, 6th, 10th, 11th), counted either from the
+    ascendant or from the Moon.
+  text_hi: जब गुरु, शुक्र और बुध तीनों उपचय स्थानों (तीसरा, छठा, दसवाँ, ग्यारहवाँ) में हों, लग्न से या चन्द्र से गिनकर, तब
+    यह योग बनता है।
+  hi_status: draft
+- id: pushkala
+  name: Pushkala Yoga
+  name_hi: पुष्कल योग
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - same_sign:
+        planets: [lord_1_from_moon, lord_1]
+    - house_of: {planet: lord_1_from_moon, from: lagna, in: kendra}
+    - compound_relation:
+        from: lord_1_from_moon
+        to: {dispositor: lord_1_from_moon}
+        in: [adhimitra]
+    - any_planet:
+        planets: seven
+        where:
+          all:
+          - strong: {point: $p}
+          - aspect_count:
+              planets: [$p]
+              target: lagna
+              min: 1
+  source:
+  - {book: Phaladeepika, ref: '6.19'}
+  - {book: Saravali, ref: '35.145'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 202}
+  - {book: Phaladeepika, ref: '6.19 (Sastri''s reading differs: variant 2)'}
+  text: The Moon's dispositor conjoins the ascendant lord in a kendra, placed in a sign whose ruler is its great friend (adhimitra),
+    while a planet of adequate shadbala aspects the ascendant.
+  text_hi: चन्द्र राशि का स्वामी लग्न के स्वामी के साथ केंद्र में युत हो, ऐसी राशि में स्थित हो जिसका स्वामी उसका अधिमित्र
+    हो, और पर्याप्त षड्बल वाला कोई ग्रह लग्न पर दृष्टि डाले।
+  hi_status: draft
+  note: to confirm
+- id: shubha_kartari_lagna
+  name: Shubha Kartari Yoga (lagna)
+  name_hi: शुभ कर्तरी योग (लग्न)
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [2]
+        min: 1
+    - count:
+        planets: natural_benefics
+        from: lagna
+        in: [12]
+        min: 1
+  source:
+  - {book: Phaladeepika, ref: '6.8'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 357-358}
+  - {book: Phaladeepika, ref: 6.8 (effects 6.11)}
+  text: Formed when at least one natural benefic occupies the 2nd and at least one occupies the 12th, so the ascendant is
+    flanked by benefics.
+  text_hi: जब कम से कम एक नैसर्गिक शुभ ग्रह दूसरे भाव में और कम से कम एक बारहवें भाव में हो, जिससे लग्न शुभ ग्रहों से घिरा
+    हो, तब यह योग बनता है।
+  hi_status: draft
+- id: papa_kartari_lagna
+  name: Papa Kartari Yoga (lagna)
+  name_hi: पाप कर्तरी योग (लग्न)
+  category: inauspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [2]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [12]
+        min: 1
+  source:
+  - {book: Phaladeepika, ref: '6.8'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 357-358}
+  - {book: Phaladeepika, ref: 6.8 (effects 6.11)}
+  text: Formed when at least one natural malefic occupies the 2nd and at least one occupies the 12th, so the ascendant is
+    flanked by malefics.
+  text_hi: जब कम से कम एक नैसर्गिक पाप ग्रह दूसरे भाव में और कम से कम एक बारहवें भाव में हो, जिससे लग्न पाप ग्रहों से घिरा
+    हो, तब यह योग बनता है।
+  hi_status: draft
+- id: neecha_bhanga_sun
+  name: Neecha Bhanga Raja Yoga (Sun)
+  name_hi: नीचभंग राजयोग (सूर्य)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: sun
+        in: [debilitated]
+    - any:
+      - house_of: {planet: venus, from: lagna, in: kendra}
+      - house_of: {planet: venus, from: moon, in: kendra}
+      - house_of: {planet: mars, from: lagna, in: kendra}
+      - house_of: {planet: mars, from: moon, in: kendra}
+  source:
+  - {book: Phaladeepika, ref: '7.26, 7.29'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 110-111}
+  text: The Sun is debilitated in Libra, and either Venus (its dispositor) or Mars (ruler of Aries, its exaltation sign) stands
+    in a kendra from the ascendant or from the Moon.
+  text_hi: सूर्य तुला में नीच हो, और शुक्र (उसकी राशि का स्वामी) या मंगल (उसकी उच्च राशि मेष का स्वामी) लग्न से या चन्द्र
+    से केंद्र में स्थित हो।
+  hi_status: draft
+- id: neecha_bhanga_moon
+  name: Neecha Bhanga Raja Yoga (Moon)
+  name_hi: नीचभंग राजयोग (चन्द्र)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: moon
+        in: [debilitated]
+    - any:
+      - house_of: {planet: mars, from: lagna, in: kendra}
+      - house_of: {planet: mars, from: moon, in: kendra}
+      - house_of: {planet: venus, from: lagna, in: kendra}
+      - house_of: {planet: venus, from: moon, in: kendra}
+  source:
+  - {book: Phaladeepika, ref: '7.26, 7.29'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 110-111}
+  text: The Moon is debilitated in Scorpio, and either Mars (its dispositor) or Venus (ruler of Taurus, its exaltation sign)
+    stands in a kendra from the ascendant or from the Moon.
+  text_hi: चन्द्र वृश्चिक में नीच हो, और मंगल (उसकी राशि का स्वामी) या शुक्र (उसकी उच्च राशि वृषभ का स्वामी) लग्न से या चन्द्र
+    से केंद्र में स्थित हो।
+  hi_status: draft
+- id: neecha_bhanga_mars
+  name: Neecha Bhanga Raja Yoga (Mars)
+  name_hi: नीचभंग राजयोग (मंगल)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: mars
+        in: [debilitated]
+    - any:
+      - house_of: {planet: moon, from: lagna, in: kendra}
+      - house_of: {planet: saturn, from: lagna, in: kendra}
+      - house_of: {planet: saturn, from: moon, in: kendra}
+  source:
+  - {book: Phaladeepika, ref: '7.26, 7.29'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 110-111}
+  text: Mars is debilitated in Cancer, and either the Moon (its dispositor) is angular from the ascendant, or Saturn (ruler
+    of Capricorn) is angular from the ascendant or the Moon; the Moon is tested from the ascendant only, since it is always
+    angular to itself.
+  text_hi: मंगल कर्क में नीच हो, और या तो चन्द्र (उसकी राशि का स्वामी) लग्न से केंद्र में हो, या शनि (मकर का स्वामी) लग्न
+    से या चन्द्र से केंद्र में हो; चन्द्र को केवल लग्न से परखा जाता है, क्योंकि वह स्वयं से सदा केंद्र में होता है।
+  hi_status: draft
+- id: neecha_bhanga_mercury
+  name: Neecha Bhanga Raja Yoga (Mercury)
+  name_hi: नीचभंग राजयोग (बुध)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: mercury
+        in: [debilitated]
+    - any:
+      - house_of: {planet: jupiter, from: lagna, in: kendra}
+      - house_of: {planet: jupiter, from: moon, in: kendra}
+      - house_of: {planet: mercury, from: lagna, in: kendra}
+      - house_of: {planet: mercury, from: moon, in: kendra}
+  source:
+  - {book: Phaladeepika, ref: '7.26, 7.29'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 110-111}
+  text: Mercury is debilitated in Pisces, and either Jupiter (its dispositor) or Mercury itself, as ruler of its exaltation
+    sign Virgo, stands in a kendra from the ascendant or from the Moon.
+  text_hi: बुध मीन में नीच हो, और गुरु (उसकी राशि का स्वामी) या स्वयं बुध, अपनी उच्च राशि कन्या के स्वामी के रूप में, लग्न
+    से या चन्द्र से केंद्र में स्थित हो।
+  hi_status: draft
+- id: neecha_bhanga_jupiter
+  name: Neecha Bhanga Raja Yoga (Jupiter)
+  name_hi: नीचभंग राजयोग (गुरु)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: jupiter
+        in: [debilitated]
+    - any:
+      - house_of: {planet: saturn, from: lagna, in: kendra}
+      - house_of: {planet: saturn, from: moon, in: kendra}
+      - house_of: {planet: moon, from: lagna, in: kendra}
+  source:
+  - {book: Phaladeepika, ref: '7.26, 7.29'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 110-111}
+  text: Jupiter is debilitated in Capricorn, and either Saturn (its dispositor) is angular from the ascendant or the Moon,
+    or the Moon (ruler of Cancer) is angular from the ascendant.
+  text_hi: गुरु मकर में नीच हो, और या तो शनि (उसकी राशि का स्वामी) लग्न से या चन्द्र से केंद्र में हो, या चन्द्र (कर्क का
+    स्वामी) लग्न से केंद्र में हो।
+  hi_status: draft
+- id: neecha_bhanga_venus
+  name: Neecha Bhanga Raja Yoga (Venus)
+  name_hi: नीचभंग राजयोग (शुक्र)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: venus
+        in: [debilitated]
+    - any:
+      - house_of: {planet: mercury, from: lagna, in: kendra}
+      - house_of: {planet: mercury, from: moon, in: kendra}
+      - house_of: {planet: jupiter, from: lagna, in: kendra}
+      - house_of: {planet: jupiter, from: moon, in: kendra}
+  source:
+  - {book: Phaladeepika, ref: '7.26, 7.29'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 110-111}
+  text: Venus is debilitated in Virgo, and either Mercury (its dispositor) or Jupiter (ruler of Pisces, its exaltation sign)
+    stands in a kendra from the ascendant or from the Moon.
+  text_hi: शुक्र कन्या में नीच हो, और बुध (उसकी राशि का स्वामी) या गुरु (उसकी उच्च राशि मीन का स्वामी) लग्न से या चन्द्र से
+    केंद्र में स्थित हो।
+  hi_status: draft
+- id: neecha_bhanga_saturn
+  name: Neecha Bhanga Raja Yoga (Saturn)
+  name_hi: नीचभंग राजयोग (शनि)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - dignity:
+        planet: saturn
+        in: [debilitated]
+    - any:
+      - house_of: {planet: mars, from: lagna, in: kendra}
+      - house_of: {planet: mars, from: moon, in: kendra}
+      - house_of: {planet: venus, from: lagna, in: kendra}
+      - house_of: {planet: venus, from: moon, in: kendra}
+  source:
+  - {book: Phaladeepika, ref: '7.26, 7.29'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 110-111}
+  text: Saturn is debilitated in Aries, and either Mars (its dispositor) or Venus (ruler of Libra, its exaltation sign) stands
+    in a kendra from the ascendant or from the Moon.
+  text_hi: शनि मेष में नीच हो, और मंगल (उसकी राशि का स्वामी) या शुक्र (उसकी उच्च राशि तुला का स्वामी) लग्न से या चन्द्र से
+    केंद्र में स्थित हो।
+  hi_status: draft
+- id: akhanda_samrajya
+  name: Akhanda Samrajya Yoga
+  name_hi: अखण्ड साम्राज्य योग
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - any:
+      - house_of: {planet: lord_11, from: moon, in: kendra}
+      - house_of: {planet: lord_9, from: moon, in: kendra}
+      - house_of: {planet: lord_2, from: moon, in: kendra}
+    - owns:
+        planet: jupiter
+        houses: [2, 5, 11]
+  source:
+  - {book: Phaladeepika, ref: '7.25'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 174}
+  - {book: Phaladeepika, ref: '7.25 (lords of 11, 9, 2; Jupiter ruling 2, 5 or 11)'}
+  text: Requires the 2nd, 9th or 11th lord to occupy an angle from the Moon, while Jupiter holds lordship of the 2nd, 5th
+    or 11th house.
+  text_hi: दूसरे, नौवें या ग्यारहवें भाव का स्वामी चन्द्र से केंद्र में हो, और गुरु दूसरे, पाँचवें या ग्यारहवें भाव का स्वामी
+    हो।
+  hi_status: draft
+- id: shrikantha
+  name: Shrikantha Yoga
+  name_hi: श्रीकण्ठ योग
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - lord_in:
+        lord_of: 1
+        in: [1, 4, 5, 7, 9, 10]
+    - dignity:
+        planet: lord_1
+        in: [own, exalted, friend]
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [1, 4, 5, 7, 9, 10]
+    - dignity:
+        planet: sun
+        in: [own, exalted, friend]
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1, 4, 5, 7, 9, 10]
+    - dignity:
+        planet: moon
+        in: [own, exalted, friend]
+  source:
+  - {book: Phaladeepika, ref: '6.28'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 209}
+  - {book: Phaladeepika, ref: '6.28 (effects 6.29, 6.31)'}
+  text: Formed when the ascendant lord, the Sun and the Moon all occupy angles or trines, each of them dignified by own sign,
+    exaltation or a friendly sign.
+  text_hi: जब लग्न का स्वामी, सूर्य और चन्द्र तीनों केंद्र या त्रिकोण में हों, और प्रत्येक स्वराशि, उच्च या मित्र राशि में
+    हो, तब यह योग बनता है।
+  hi_status: draft
+- id: virinchi_pd
+  name: Virinchi Yoga (Phaladeepika form)
+  name_hi: विरिंचि योग (फलदीपिका रूप)
+  category: auspicious
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [1, 4, 5, 7, 9, 10]
+    - dignity:
+        planet: jupiter
+        in: [own, exalted, friend]
+    - lord_in:
+        lord_of: 5
+        in: [1, 4, 5, 7, 9, 10]
+    - dignity:
+        planet: lord_5
+        in: [own, exalted, friend]
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [1, 4, 5, 7, 9, 10]
+    - dignity:
+        planet: saturn
+        in: [own, exalted, friend]
+  source:
+  - {book: Phaladeepika, ref: '6.28'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 218}
+  - {book: Phaladeepika, ref: '6.28 (effects 6.29, 6.31)'}
+  text: Formed when Jupiter, the 5th lord and Saturn all occupy angles or trines, each of them dignified by own sign, exaltation
+    or a friendly sign.
+  text_hi: जब गुरु, पाँचवें भाव का स्वामी और शनि तीनों केंद्र या त्रिकोण में हों, और प्रत्येक स्वराशि, उच्च या मित्र राशि
+    में हो, तब यह योग बनता है।
+  hi_status: draft
+- id: shankha_pd
+  name: Shankha Yoga (Phaladeepika form)
+  name_hi: शंख योग (फलदीपिका रूप)
+  category: raja
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - same_sign:
+        planets: [lord_9, lord_10]
+    - lord_in:
+        lord_of: 9
+        in: [1, 4, 5, 7, 9, 10]
+  source:
+  - {book: Phaladeepika, ref: '6.37'}
+  - {book: Phaladeepika, ref: '6.37 (Sastri''s reading differs: variant 2)'}
+  text: Formed when the lords of the 9th and 10th are conjunct in the same sign, and that sign is an angle or a trine from
+    the ascendant.
+  text_hi: जब नौवें और दसवें भाव के स्वामी एक ही राशि में युत हों, और वह राशि लग्न से केंद्र या त्रिकोण हो, तब यह योग बनता
+    है।
+  hi_status: draft

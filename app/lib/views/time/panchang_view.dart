@@ -1,0 +1,211 @@
+/// Panchang (design 3.12) for the civil date of the time cursor at a place: the five limbs with end times, sunrise
+/// and sunset, moonrise and moonset, Rahu kalam, Yamagandam, Gulika kalam, the planetary eighths of day and night, the
+/// 24 horas, month and year; with a natal chart, tara bala and chandra bala at the cursor.
+library;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/app_localizations.dart';
+import '../../src/rust/api/time.dart' as rs;
+import '../../ui/ui.dart';
+import 'time_common.dart';
+
+class PanchangView extends StatefulWidget {
+  const PanchangView({
+    super.key,
+    required this.lat,
+    required this.lon,
+    required this.cursor,
+    this.tz,
+    this.sunrise = 'crc',
+    this.month = 'amanta',
+    this.karana = 'brihat_samhita',
+    this.abhijit = false,
+    this.natalJd,
+    this.ayanamsa = 'lahiri',
+    this.country,
+    this.admin1,
+  });
+
+  final double lat, lon;
+
+  /// IANA zone of the place; null shows UT.
+  final String? tz;
+  final DateTime cursor;
+
+  /// Initial options (sunrise from the profile); the options strip overrides them here.
+  final String sunrise, month, karana;
+  final bool abhijit;
+
+  /// The natal chart's birth (UT Julian day) for tara and chandra bala; null (the Now chart) leaves them out.
+  final double? natalJd;
+
+  /// The chart's ayanamsa (nakshatra, yoga, month, tara bala).
+  final String ayanamsa;
+
+  /// The place's country code and state: the regional time rules (old Indian dates).
+  final String? country, admin1;
+
+  @override
+  State<PanchangView> createState() => _PanchangViewState();
+}
+
+class _PanchangViewState extends State<PanchangView> {
+  late String _sunrise = widget.sunrise, _month = widget.month;
+  rs.PanchangView? _p;
+  Object? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _compute();
+  }
+
+  @override
+  void didUpdateWidget(PanchangView old) {
+    super.didUpdateWidget(old);
+    _compute();
+  }
+
+  void _compute() {
+    try {
+      _p = rs.panchang(lat: widget.lat, lon: widget.lon, tz: widget.tz, atJd: jdOf(widget.cursor), sunrise: _sunrise,
+          month: _month, karana: widget.karana, abhijit: widget.abhijit, natalJd: widget.natalJd,
+          ayanamsa: widget.ayanamsa, country: widget.country, admin1: widget.admin1);
+      _error = null;
+    } catch (e) {
+      _error = e;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final t = Terms.of(context);
+    final options = Wrap(spacing: Space.m, runSpacing: Space.s, children: [
+      OptionChip(label: l.sunrise, value: _sunrise,
+          items: {'crc': l.timeSunriseCrc, 'hindu': l.timeSunriseHindu, 'astronomical': l.timeSunriseAstronomical},
+          onChanged: (v) => setState(() { _sunrise = v; _compute(); })),
+      OptionChip(label: l.timeMonth, value: _month, items: {'amanta': l.timeAmanta, 'purnimanta': l.timePurnimanta},
+          onChanged: (v) => setState(() { _month = v; _compute(); })),
+    ]);
+    final p = _p;
+    if (_error != null || p == null) {
+      return ListView(padding: const EdgeInsets.all(Space.m), children: [options, ErrorState(_error ?? '')]);
+    }
+    // "06:30", or the full date and time when it falls on another civil day
+    String at(rs.Moment m) => ymd(m) == dmy(DateTime.parse(p.date)) ? hm(m) : ymdhm(m);
+    final day = PanelFrame(
+      title: '${dmy(DateTime.parse(p.date))}, ${fromEn(t, G.vara, p.vara)}',
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        options,
+        const SizedBox(height: Space.m),
+        KeyValueList([
+          (l.sunrise, at(p.sunrise)),
+          (l.sunset, at(p.sunset)),
+          (l.timeNextSunrise, at(p.nextSunrise)),
+          (l.timeMoonrise, p.moonrise == null ? l.timeNoneThatDay : at(p.moonrise!)),
+          (l.timeMoonset, p.moonset == null ? l.timeNoneThatDay : at(p.moonset!)),
+          (l.timeVara, l.timeVaraValue(fromEn(t, G.vara, p.vara), t.planet(p.varaLord))),
+          (l.timeMonth, '${t.name(G.masa, p.month)}${p.adhika ? ' (${l.timeAdhika})' : ''}, '
+              '${_month == 'amanta' ? l.timeAmanta : l.timePurnimanta}'),
+          (l.timeSamvatsara, l.timeSamvatsaraValue(t.name(G.samvatsara, p.samvatsara), '${p.saka}')),
+          (l.timeZone, zoneAbbr(p.zone)),
+          if (p.tara case final b?)
+            (l.timeTaraBala, l.timeTaraValue(l.timeTaraName(b.name), '${b.tara}', '${b.round}', l.timeBalaVerdict(b.verdict))),
+          if (p.chandra case final b?)
+            (l.timeChandraBala, l.timeChandraValue('${b.house}', l.timeBalaVerdict(b.good ? 'good' : 'bad'))),
+        ]),
+        if (p.tara != null) ...[
+          const SizedBox(height: Space.s),
+          Text(l.timeBalaNote, style: Theme.of(context).textTheme.labelSmall),
+        ],
+        const SizedBox(height: Space.s),
+        Text(l.timeDayNote, style: Theme.of(context).textTheme.labelSmall),
+      ]),
+    );
+    List<DenseRow> limb(String label, List<rs.Limb> v, String Function(int i) name) => [
+          for (var i = 0; i < v.length; i++)
+            DenseRow([i == 0 ? label : '', name(i), at(v[i].end)],
+                semanticLabel: '$label: ${name(i)} – ${at(v[i].end)}'),
+        ];
+    final limbs = PanelFrame(
+      title: l.timeLimbs,
+      padding: EdgeInsets.zero,
+      child: DenseTable(
+        columns: [Col(l.timeLimb), Col(l.name), Col(l.timeUntil, numeric: true)],
+        rows: [
+          ...limb(l.timeTithi, p.tithi, (i) => '${t.tithi(p.tithi[i].number)}, ${fromEn(t, G.paksha, p.paksha[i])}'),
+          ...limb(l.nakshatra, p.nakshatra, (i) => fromEn(t, G.nakshatra, p.nakshatra[i].name)),
+          ...limb(l.yoga, p.yoga, (i) => fromEn(t, G.yoga, p.yoga[i].name)),
+          ...limb(l.karana, p.karana, (i) => fromEn(t, G.karana, p.karana[i].name)),
+        ],
+      ),
+    );
+    String kala(String id) => switch (id) {
+          'rahu_kalam' => l.timeRahuKalam, 'yamagandam' => l.timeYamagandam, 'gulika_kalam' => l.timeGulikaKalam,
+          'abhijit' => l.timeAbhijit, _ => id,
+        };
+    final kalas = PanelFrame(
+      title: l.timeKalas,
+      padding: EdgeInsets.zero,
+      child: DenseTable(
+        columns: [Col(l.name), Col(l.timeStart, numeric: true), Col(l.timeEnd, numeric: true)],
+        rows: [
+          for (final k in p.kalas)
+            DenseRow([kala(k.id), at(k.start), at(k.end)], semanticLabel: '${kala(k.id)}: ${at(k.start)} – ${at(k.end)}'),
+        ],
+      ),
+    );
+    // the lords in their colours; widget cells need a fixed width
+    double names(String header) => cellWidth(context,
+        [for (final e in [...p.dayEighths, ...p.nightEighths, ...p.horas]) t.planet(e.id)], header);
+    final eighths = PanelFrame(
+      title: l.timeEighths,
+      padding: EdgeInsets.zero,
+      child: DenseTable(
+        columns: [
+          const Col('#', numeric: true), Col(l.timeDay, width: names(l.timeDay)), Col(l.timeStart, numeric: true),
+          Col(l.timeEnd, numeric: true), Col(l.timeNight, width: names(l.timeNight)), Col(l.timeStart, numeric: true),
+          Col(l.timeEnd, numeric: true),
+        ],
+        rows: [
+          for (var i = 0; i < p.dayEighths.length; i++)
+            DenseRow([
+              '${i + 1}',
+              PlanetCell(p.dayEighths[i].id, full: true), at(p.dayEighths[i].start), at(p.dayEighths[i].end),
+              if (i < p.nightEighths.length) ...[
+                PlanetCell(p.nightEighths[i].id, full: true), at(p.nightEighths[i].start), at(p.nightEighths[i].end),
+              ],
+            ]),
+        ],
+      ),
+    );
+    final cursorJd = jdOf(widget.cursor);
+    final horas = PanelFrame(
+      title: l.timeHoras,
+      padding: EdgeInsets.zero,
+      child: DenseTable(
+        columns: [const Col('#', numeric: true), Col(l.timeHoraLord, width: names(l.timeHoraLord)), Col(l.timeStart, numeric: true), Col(l.timeEnd, numeric: true)],
+        rows: [
+          for (final (i, h) in p.horas.indexed)
+            DenseRow(['${i + 1}', PlanetCell(h.id, full: true), at(h.start), at(h.end)],
+                now: h.start.jd <= cursorJd && cursorJd < h.end.jd,
+                semanticLabel: '${i + 1}: ${t.planet(h.id)}, ${at(h.start)} – ${at(h.end)}'),
+        ],
+      ),
+    );
+    const gap = SizedBox(width: Space.m, height: Space.m);
+    return LayoutBuilder(
+      builder: (context, box) => ListView(padding: const EdgeInsets.all(Space.m), children: [
+        if (box.maxWidth >= 900)
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: Column(children: [day, gap, limbs])),
+            gap,
+            Expanded(child: Column(children: [kalas, gap, eighths, gap, horas])),
+          ])
+        else ...[day, gap, limbs, gap, kalas, gap, eighths, gap, horas],
+      ]),
+    );
+  }
+}

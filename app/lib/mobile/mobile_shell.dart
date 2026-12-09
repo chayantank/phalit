@@ -1,0 +1,1102 @@
+/// Phone and tablet navigation: charts list → chart (Chart / Dasha / Transit /
+/// More on a bottom bar, or a rail in landscape) → a view as its own page. The pages are a nested Navigator built
+/// from state, so every page rebuilds with the workspace: a time cursor moved inside a view's own page moves that
+/// page too. The phone's Chart tab stacks cards; a tablet's shows D1 and D9 side by side over tabbed tables.
+library;
+
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../charts/kundli_chart.dart' show ChartStyle;
+import '../settings/practice.dart';
+import '../shell/inspector.dart';
+import '../data/db.dart' show ChartRecord, placeTextOf;
+import '../import/import_screen.dart';
+import '../l10n/app_localizations.dart';
+import '../reports/report_builder.dart';
+import '../shell/chart_database.dart' show exportCharts;
+import '../shell/hosted.dart';
+import '../shell/panels.dart';
+import '../shell/shortcuts.dart' show Act;
+import '../shell/time_bar.dart' show stepName, stepOrder, timeSteps;
+import '../shell/workspace.dart';
+import '../ui/ui.dart';
+
+bool get _touch => defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS;
+
+/// The mobile shell (one view at a time, this file): a narrow window, or a touch device under 1400 dp wide (phones
+/// and tablets; a larger touch screen gets the desktop frame). See [isTablet] for the tablet layout.
+bool isPhone(BuildContext context) => _narrow(context) || (_touch && MediaQuery.sizeOf(context).width < 1400);
+
+/// The mobile shell's tablet layout: a touch screen at least 600 dp on its short side. On touch the size
+/// counts in text units: a tablet at large text (800 dp at 200 % is 400) gets the phone layout.
+bool isTablet(BuildContext context) => isPhone(context) && !_narrow(context);
+
+bool _narrow(BuildContext context) {
+  final s = MediaQuery.sizeOf(context) / (_touch ? math.max(1.0, MediaQuery.textScalerOf(context).scale(1)) : 1.0);
+  return s.width < phoneWidth || (_touch && s.shortestSide < phoneWidth);
+}
+
+/// Large text (above 130 %): the page scrolls as a whole so the chrome never squeezes the view.
+bool _bigText(BuildContext context) => MediaQuery.textScalerOf(context).scale(10) > 13;
+
+/// Status and navigation bar icons that match the app's theme (not the system's) when drawing edge to edge.
+Widget systemBars(BuildContext context, Widget child) {
+  final dark = Theme.of(context).brightness == Brightness.dark ? Brightness.light : Brightness.dark;
+  return AnnotatedRegion(
+    value: SystemUiOverlayStyle(
+      statusBarIconBrightness: dark,
+      systemNavigationBarIconBrightness: dark,
+      statusBarBrightness: dark == Brightness.dark ? Brightness.light : Brightness.dark,
+    ),
+    child: child,
+  );
+}
+
+/// Views that move with the time cursor on their own page (besides every view of a derived chart).
+final _cursorViews = {ViewId.dasha.index, ViewId.transit.index, ViewId.kp.index, ViewId.panchang.index};
+
+/// Views that are one panel with their own title (the rest get a frame); as in shell/layout.dart.
+const _framedViews = {
+  ViewId.chart,
+  ViewId.positions,
+  ViewId.facts,
+  ViewId.varga,
+  ViewId.running,
+  ViewId.transitPositions,
+};
+
+/// What a card's ▾ offers (Compare needs the desktop's other charts).
+final _cardViews = [
+  for (final v in ViewId.values)
+    if (v != ViewId.compare) v,
+];
+
+class MobileShell extends StatefulWidget {
+  const MobileShell({super.key, required this.ws});
+  final WorkspaceState ws;
+
+  @override
+  State<MobileShell> createState() => MobileShellState();
+}
+
+class MobileShellState extends State<MobileShell> {
+  final _nav = GlobalKey<NavigatorState>();
+  int tab = 0; // bottom bar: Chart, Dasha, Transit, More
+  int? view; // a view open as its own page
+  bool home = true; // the charts list is on top (open charts stay open)
+  OpenChart? _shown;
+  bool _inspecting = false; // the Inspector sheet is up
+  final _scaffold = GlobalKey<ScaffoldState>();
+
+  /// The phone's Chart tab, top to bottom: each card's ▾ swaps it, its ⋮ adds one below or removes it.
+  // shortcut: kept for the session only; save it with the layouts if users ask for their own phone cards.
+  static final cards = [ViewId.chart, ViewId.running, ViewId.positions, ViewId.varga, ViewId.facts];
+
+  WorkspaceState get ws => widget.ws;
+
+  /// A view as its own page over the focused chart (palette, More, Alt+letter).
+  void openView(int i) {
+    if (ws.current != null) {
+      setState(() {
+        home = false;
+        view = i;
+      });
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _shown = ws.current;
+    home = _shown == null;
+  }
+
+  @override
+  void didUpdateWidget(MobileShell oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // a chart opened or switched anywhere (list, palette, switcher, new chart) comes to the front
+    if (ws.current != _shown) {
+      _shown = ws.current;
+      home = _shown == null;
+      if (home) view = null;
+    }
+    // a planet, house or period selected (chart tap, table row, dasha hero): the Inspector as a sheet
+    if (ws.inspector && ws.selected != null && !_inspecting && !home) {
+      _inspecting = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _inspect());
+    }
+  }
+
+  /// Tablet: a 360 dp sheet from the right; phone: a draggable bottom sheet, half the height to start.
+  void _inspect() {
+    final c = ws.current;
+    if (!mounted || c == null) return _closed();
+    if (isTablet(context) && view == null && _scaffold.currentState != null) {
+      return _scaffold.currentState!.openEndDrawer();
+    }
+    // half the height, more where that is short (landscape, large text); the facts scroll if the sheet is dragged lower
+    final room = 360 * MediaQuery.textScalerOf(context).scale(1);
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (ctx) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: (room / MediaQuery.sizeOf(context).height).clamp(0.5, 0.95),
+        minChildSize: 0.25,
+        maxChildSize: 0.95,
+        // the scroll view only carries the drag to the sheet; the Inspector scrolls its own lists
+        builder: (ctx, sc) => LayoutBuilder(
+          builder: (ctx, box) => SingleChildScrollView(
+            controller: sc,
+            child: SizedBox(
+              height: math.max(box.maxHeight, room),
+              child: Inspector(ws.focused(c), onClose: () => Navigator.pop(ctx)),
+            ),
+          ),
+        ),
+      ),
+    ).whenComplete(_closed);
+  }
+
+  void _closed() {
+    _inspecting = false;
+    if (ws.inspector) ws.update(() => ws.inspector = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = ws.current;
+    final f = c == null || home ? null : ws.focused(c);
+    return NavigatorPopHandler(
+      onPopWithResult: (_) => _nav.currentState!.maybePop(),
+      child: Navigator(
+        key: _nav,
+        pages: [
+          MaterialPage(key: const ValueKey('charts'), child: _charts(context)),
+          if (f != null) MaterialPage(key: const ValueKey('chart'), child: _chart(context, f)),
+          if (f != null && view != null) MaterialPage(key: ValueKey('view $view'), child: _view(context, f, view!)),
+        ],
+        onDidRemovePage: (p) => setState(() {
+          if (p.key == ValueKey('view $view')) view = null;
+          if (p.key == const ValueKey('chart')) {
+            home = true;
+            view = null;
+          }
+        }),
+      ),
+    );
+  }
+
+  // ------------------------------------------------------------------ pages
+
+  /// Home: the open charts, then the recently opened ones; the full database and import behind the menu.
+  Widget _charts(BuildContext context) {
+    final l = L.of(context);
+    final opened = ws.db.list(recent: true);
+    final recent = opened.isNotEmpty ? opened : ws.db.list().take(20).toList(); // none opened yet: the newest
+    final tt = Theme.of(context).textTheme;
+    Widget head(String t) => Padding(
+      padding: const EdgeInsets.fromLTRB(Space.xl, Space.l, Space.xl, Space.s),
+      child: Semantics(header: true, child: Text(t, style: tt.labelMedium)),
+    );
+    return Scaffold(
+      appBar: AppBar(
+        title: PracticeMark(ws.widget.settings, size: 32),
+        actions: [
+          IconButton(tooltip: l.commandPalette, onPressed: () => ws.act(Act.palette), icon: const Icon(Icons.search)),
+          _menu([
+            (l.nowChart, ws.openNow),
+            (l.chartDatabase, ws.openDatabase),
+            (l.flowImportCharts, () => openImport(ws.context, ws.db, ws.engine, ws.widget.settings.profileId)),
+            ..._display(l),
+          ]),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        // flat like the rest
+        elevation: 0,
+        highlightElevation: 0,
+        onPressed: ws.newChart,
+        icon: const Icon(Icons.add),
+        label: Text(l.newChart),
+      ),
+      body: recent.isEmpty && ws.open.isEmpty
+          ? EmptyState(
+              l.noCharts,
+              action: OutlinedButton(onPressed: ws.openNow, child: Text(l.nowChart)),
+            )
+          : ListView(
+              padding: const EdgeInsets.only(bottom: 88),
+              children: [
+                // clear of the FAB
+                if (ws.open.isNotEmpty) ...[
+                  head(l.openCharts),
+                  for (final (i, o) in ws.open.indexed)
+                    ListTile(
+                      leading: Icon(
+                        o.parent == null ? Icons.description_outlined : Icons.subdirectory_arrow_right,
+                        semanticLabel: o.parent == null ? null : l.derivedChart,
+                      ),
+                      title: Text(chartName(l, o.rec), overflow: TextOverflow.ellipsis),
+                      subtitle: Text(o.parent == null ? _born(o.rec) : l.followsCursor),
+                      selected: i == ws.focus,
+                      onTap: () => _focus(i),
+                      trailing: IconButton(
+                        tooltip: l.closeChart,
+                        icon: const Icon(Icons.close),
+                        onPressed: () {
+                          ws.update(() => ws.focus = i);
+                          ws.closeChart();
+                        },
+                      ),
+                    ),
+                ],
+                if (recent.isNotEmpty) head(l.flowRecent),
+                for (final r in recent)
+                  ListTile(
+                    title: Text(r.name, overflow: TextOverflow.ellipsis),
+                    subtitle: Text(_born(r)),
+                    onTap: () {
+                      ws.openChart(r);
+                      setState(() => home = false);
+                    },
+                  ),
+                ListTile(leading: const Icon(Icons.folder_open), title: Text(l.allCharts), onTap: ws.openDatabase),
+              ],
+            ),
+    );
+  }
+
+  String _born(ChartRecord r) => '${dateTime(naive(r.birthLocal))} · ${placeTextOf(Terms.of(context), r)}';
+
+  void _focus(int i) {
+    ws.update(() => ws.focus = i);
+    setState(() => home = false);
+  }
+
+  /// The focused chart: settings line, then the tab's content; the time cursor where results follow it. In
+  /// landscape the tabs move to a rail on the left and the chart sits beside its tables, sized to the height.
+  Widget _chart(BuildContext context, Focused f) {
+    final l = L.of(context);
+    final derived = f.chart.parent != null;
+    final land = MediaQuery.orientationOf(context) == Orientation.landscape;
+    final tablet = isTablet(context);
+    final body = switch (tab) {
+      0 when tablet => _tabletChart(context, f),
+      0 when land => LayoutBuilder(
+        builder: (context, c) => Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(width: math.min(c.maxHeight, c.maxWidth / 2), child: _swipe(f, ChartPanel(f))),
+            Expanded(
+              child: ListView(
+                children: [
+                  _strip(l, f),
+                  _summary(context, f),
+                  for (final (i, v) in cards.indexed)
+                    if (v != ViewId.chart) _card(l, f, i),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      0 => ListView(
+        padding: const EdgeInsets.only(bottom: Space.m),
+        children: [_summary(context, f), for (var i = 0; i < cards.length; i++) _card(l, f, i)],
+      ),
+      // the running MD / AD / PD first; every dasha system is under More
+      1 => _DashaTab(f, band: _pillBand(context), page: _bigText(context) || (land && !tablet)),
+      2 => transitView(f),
+      _ => _more(l),
+    };
+    final style = f.chart.style;
+    final dests = [
+      (Icons.grid_view, l.chart),
+      (Icons.timeline, l.dasha),
+      (Icons.public, l.transit),
+      (Icons.more_horiz, l.more),
+    ];
+    final framed = _framed(
+      l,
+      f,
+      body,
+      tab == 1 || tab == 2 || (derived && tab == 0),
+      // the settings line where it acts on what is shown: the chart (beside it in landscape) and transits; the Dasha
+      // tab gives its height to the hero and periods (its year option is in More › Dasha), More has nothing to set.
+      // A tablet has it in the app bar.
+      strip: !tablet && ((tab == 0 && !land) || tab == 2),
+      tall: !tablet && land && tab == 2,
+      list: tab == 1 || tab == 3 || (tab == 0 && (tablet || !land)),
+    );
+    return Scaffold(
+      key: _scaffold,
+      endDrawer: tablet
+          ? Drawer(
+              width: 360,
+              child: SafeArea(child: Inspector(f, onClose: () => _scaffold.currentState?.closeEndDrawer())),
+            )
+          : null,
+      onEndDrawerChanged: (open) => open ? null : _closed(),
+      appBar: AppBar(
+        title: tablet
+            ? Row(
+                children: [
+                  Flexible(child: _switcher(l, f)),
+                  const SizedBox(width: Space.l),
+                  Expanded(flex: 3, child: _MoreRight(ws.settingsChips(f, phone: true), bg: context.tokens.panel)),
+                ],
+              )
+            : _switcher(l, f),
+        actions: [
+          _menu([
+            (l.editChart, ws.editChart),
+            (l.openTransitChart, ws.openTransit),
+            (l.changeProfile, ws.pickProfile),
+            (
+              '${l.chartStyle}: ${_styleName(l, style)}',
+              () => ws.update(() => f.chart.style = ChartStyle.values[(style.index + 1) % ChartStyle.values.length]),
+            ),
+            (l.flowReport, () => _report(f)),
+            (l.export, () => exportCharts(ws.context, [f.natal.rec], ws.db)),
+            (l.closeChart, ws.closeChart),
+            ..._display(l),
+          ]),
+        ],
+      ),
+      body: land
+          ? Row(
+              children: [
+                SafeArea(
+                  right: false,
+                  child: NavigationRail(
+                    selectedIndex: tab,
+                    onDestinationSelected: (i) => setState(() => tab = i),
+                    // at large text four labelled destinations would not fit the height: icons, labels as tooltips
+                    labelType: _bigText(context) ? NavigationRailLabelType.none : NavigationRailLabelType.all,
+                    destinations: [
+                      for (final (i, t) in dests)
+                        NavigationRailDestination(
+                          icon: Tooltip(message: t, child: Icon(i)),
+                          label: Text(t),
+                        ),
+                    ],
+                  ),
+                ),
+                const VerticalDivider(width: 1),
+                Expanded(child: SafeArea(left: false, child: framed)),
+              ],
+            )
+          : framed,
+      bottomNavigationBar: land
+          ? null
+          : NavigationBar(
+              height: _bigText(context) ? null : 64, // not 80: the Dasha tab keeps room for its periods
+              selectedIndex: tab,
+              onDestinationSelected: (i) => setState(() => tab = i),
+              destinations: [for (final (i, t) in dests) NavigationDestination(icon: Icon(i), label: t)],
+            ),
+    );
+  }
+
+  /// The chart page's summary: when and where (a Now or transit chart: its moment), lagna, Moon sign and
+  /// nakshatra, the running dasha. Parts wrap whole, never mid-date.
+  Widget _summary(BuildContext context, Focused f) {
+    final l = L.of(context);
+    final t = Terms.of(context);
+    final tt = Theme.of(context).textTheme;
+    final v = f.view;
+    final moon = v?.planets.where((p) => p.name == 'moon').firstOrNull;
+    final natal = f.chart.parent ?? f.chart;
+    final pills = natal.rec.kind == 'now' ? null : _pills(l, natal, f.chart.parent != null);
+    final parts = [
+      if (f.chart.parent != null)
+        '${l.followsCursor} ${zoned(atHome(f.cursor))}'
+      else if (pills == null)
+        '${f.rec.kind == 'now' ? '${l.now} ' : ''}${birthText(f.rec, weekday: t)}',
+      placeTextOf(t, f.rec),
+      if (v != null) '${t.planet('lagna')} ${signDms(t, v.asc.lon, seconds: false)}',
+      if (moon != null) '${t.planet('moon')} ${t.sign(moon.sign)} (${t.nakshatra(moon.nakshatra)} ${moon.pada})',
+    ];
+    return Container(
+      key: const ValueKey('summary'),
+      color: context.tokens.panel,
+      padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.s),
+      child: Wrap(
+        spacing: Space.l,
+        runSpacing: Space.xs,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          ?pills,
+          for (final p in parts) Text(p, style: tt.bodySmall),
+          RunningDashaLine(f.natal),
+        ],
+      ),
+    );
+  }
+
+  /// The native ⇄ transit pills: the birth moment, a swap, the transit chart at the time cursor.
+  Widget _pills(L l, OpenChart natal, bool transit) {
+    void toNatal() => _focus(ws.open.indexOf(natal));
+    return Row(
+      key: const ValueKey('pills'),
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(
+          child: ChoiceChip(
+            label: FittedBox(fit: BoxFit.scaleDown, child: Text(dateTime(naive(natal.rec.birthLocal)))),
+            selected: !transit,
+            showCheckmark: false,
+            onSelected: (_) => toNatal(),
+          ),
+        ),
+        IconButton(
+          tooltip: l.mobileSwapCharts,
+          onPressed: transit ? toNatal : ws.openTransit,
+          icon: const Icon(Icons.swap_horiz),
+        ),
+        ChoiceChip(
+          // large text: the globe alone, so the birth moment keeps its room
+          label: _bigText(context) ? const Icon(Icons.public, size: 18) : Text(l.transit),
+          avatar: _bigText(context) ? null : const Icon(Icons.public, size: 16),
+          tooltip: l.transit,
+          selected: transit,
+          showCheckmark: false,
+          onSelected: (_) => ws.openTransit(),
+        ),
+      ],
+    );
+  }
+
+  /// Card [i] of the Chart tab under its ▾ / ⋮ (a [PanelHost], as a desktop pane).
+  Widget _card(L l, Focused f, int i) {
+    final v = cards[i];
+    void edit(VoidCallback fn) => setState(fn);
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.s),
+      child: PanelHost(
+        choices: [for (final x in _cardViews) PanelChoice(viewTitle(l, x))],
+        onPick: (k) => edit(() => cards[i] = _cardViews[k]),
+        onAdd: (k) => edit(() => cards.insert(i + 1, _cardViews[k])),
+        onRemove: cards.length > 1 ? () => edit(() => cards.removeAt(i)) : null,
+        child: switch (v) {
+          ViewId.chart => _swipe(f, ChartPanel(f)),
+          ViewId.running => _runningCard(l, f),
+          _ => _framedPane(l, v, f, height: 520),
+        },
+      ),
+    );
+  }
+
+  /// The Chart tab's dasha card (F-3): the running maha, antar and pratyantar in full names, no period list scrolling
+  /// inside the page; "All periods" opens the Dasha tab. Each line wraps whole at large text.
+  Widget _runningCard(L l, Focused f) {
+    final d = f.natal.view?.dasha ?? const [];
+    if (d.isEmpty) return DashaPanel(f); // its error or out-of-cycle state
+    final t = Terms.of(context);
+    final tt = Theme.of(context).textTheme;
+    final tok = context.tokens;
+    const levels = ['maha', 'antar', 'pratyantar'];
+    final styles = [tt.titleMedium!, tt.titleSmall!, tt.bodyMedium!];
+    return PanelFrame(
+      key: const ValueKey('runningCard'),
+      title: t.dasha('vimshottari'),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(Space.m, Space.s, Space.m, 0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, p) in d.take(3).indexed)
+              InkWell(
+                onTap: f.onSelect == null ? null : () => f.onSelect!((planet: null, house: null, dasha: i)),
+                child: Container(
+                  constraints: BoxConstraints(minHeight: tok.control),
+                  alignment: Alignment.centerLeft,
+                  child: Wrap(
+                    spacing: Space.s,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        t.planet(p.lord),
+                        style: styles[i].copyWith(color: planetColor(context, p.lord), fontWeight: FontWeight.w600),
+                      ),
+                      Text(t.dashaLevel(levels[i]), style: tt.labelSmall),
+                      Text(
+                        l.shellUntil(dmy(atChart(f.engine, f.natal.rec, p.endJd).local)),
+                        style: tt.bodySmall!.copyWith(color: tok.muted),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(onPressed: () => setState(() => tab = 1), child: Text('${l.uxDAllPeriods} ›')),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// A view as one panel: its own, or framed with its title; a view that is not a panel gets [height] in a list.
+  Widget _framedPane(L l, ViewId v, Focused f, {double? height}) {
+    final p = pane(l, v, f, ws.db);
+    if (_framedViews.contains(v)) return p;
+    return PanelFrame(
+      title: viewTitle(l, v),
+      padding: EdgeInsets.zero,
+      child: height == null ? p : SizedBox(height: height, child: p),
+    );
+  }
+
+  /// A swipe on a chart cycles the vargas.
+  Widget _swipe(Focused f, Widget chart) => GestureDetector(
+    onHorizontalDragEnd: (d) {
+      final v = d.primaryVelocity ?? 0;
+      if (v.abs() > 300) vargaCycle(f, f.chart.focusVarga, (n) => f.chart.focusVarga = n)(v < 0 ? 1 : -1);
+    },
+    child: chart,
+  );
+
+  /// Tablet Chart tab: the summary, D1 and D9 side by side, the tables in tabs below.
+  /// In landscape the tables stand beside the charts instead: below them they would get two rows (spec §9.2 draws
+  /// a 56 px header; ours is the app bar plus the summary line). The charts take their own height (a square of the
+  /// width, the caption under it), centred in landscape, so no blank opens under them (F-16). KP is not a tab: its
+  /// own sub-tabs would make a third tab level (F-2); it is under More.
+  Widget _tabletChart(BuildContext context, Focused f) {
+    final l = L.of(context);
+    const tabs = [ViewId.positions, ViewId.running, ViewId.facts, ViewId.transitPositions];
+    final land = MediaQuery.orientationOf(context) == Orientation.landscape;
+    final charts = Padding(
+      padding: EdgeInsets.fromLTRB(Space.m, Space.m, land ? 0 : Space.m, land ? Space.m : 0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: _swipe(f, ChartPanel(f))),
+          const SizedBox(width: Space.m),
+          Expanded(child: VargaPanel(f)),
+        ],
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _summary(context, f),
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, c) => Flex(
+              direction: land ? Axis.horizontal : Axis.vertical,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (land)
+                  SizedBox(
+                    width: c.maxWidth * 0.58,
+                    child: Center(child: SingleChildScrollView(child: charts)),
+                  )
+                else // the tables keep at least 38 % of the height
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxHeight: c.maxHeight * 0.62),
+                    child: SingleChildScrollView(child: charts),
+                  ),
+                Expanded(
+                  child: DefaultTabController(
+                    length: tabs.length,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        TabBar(
+                          isScrollable: true,
+                          tabAlignment: TabAlignment.start,
+                          tabs: [for (final v in tabs) Tab(text: viewTitle(l, v))],
+                        ),
+                        Expanded(
+                          child: TabBarView(
+                            physics: const NeverScrollableScrollPhysics(), // a sideways drag scrolls the table
+                            children: [
+                              for (final v in tabs)
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(Space.m, Space.s, Space.m, Space.m),
+                                  child: _framedPane(l, v, f),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// A view on its own page; it rebuilds with the workspace, so it follows the time cursor.
+  Widget _view(BuildContext context, Focused f, int i) {
+    final l = L.of(context);
+    final (title, build) = views(l, ws.db)[i];
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: SafeArea(
+        top: false,
+        child: _framed(
+          l,
+          f,
+          build(f),
+          f.chart.parent != null || _cursorViews.contains(i),
+          // KP shows its own fixed ayanamsa, houses and node: the chart's chips above it would contradict them (F-2)
+          strip: i != ViewId.kp.index,
+          tall: MediaQuery.orientationOf(context) == Orientation.landscape,
+        ),
+      ),
+    );
+  }
+
+  /// The settings line, the view, the time pill floating over it if [cursor]. With large text, or on a short
+  /// landscape page ([tall]), that chrome would leave the view too little room: then the page scrolls and the view
+  /// keeps a usable height (in landscape the dasha hero and all nine periods).
+  Widget _framed(L l, Focused f, Widget view, bool cursor, {bool strip = true, bool tall = false, bool list = false}) =>
+      LayoutBuilder(
+        builder: (context, c) {
+          final top = strip ? _strip(l, f) : null;
+          // [list]: the view scrolls by itself; a box would cut it short
+          final page = list || !_bigText(context) && !tall
+              ? Column(
+                  children: [
+                    ?top,
+                    Expanded(child: view),
+                  ],
+                )
+              : ListView(
+                  children: [
+                    ?top,
+                    SizedBox(height: math.max(c.maxHeight * 0.8, tall ? 680 : 360), child: view),
+                  ],
+                );
+          if (!cursor) return page;
+          final mq = MediaQuery.of(context);
+          return Stack(
+            children: [
+              // lists scroll their last rows clear of the pill
+              MediaQuery(
+                data: mq.copyWith(padding: mq.padding.copyWith(bottom: mq.padding.bottom + 72)),
+                child: page,
+              ),
+              Positioned(
+                right: Space.l,
+                bottom: Space.l,
+                left: Space.l,
+                child: Align(alignment: Alignment.centerRight, child: _timePill(context, c.maxWidth - 2 * Space.l)),
+              ),
+            ],
+          );
+        },
+      );
+
+  /// Every view not on the bottom bar, then the chart's tools.
+  Widget _more(L l) {
+    final vs = views(l, ws.db);
+    Widget tile(String t, VoidCallback onTap, [IconData icon = Icons.chevron_right]) =>
+        ListTile(title: Text(t), trailing: Icon(icon), onTap: onTap);
+    final practice = ws.widget.settings;
+    return ListView(
+      children: [
+        // the practice at the top (the More page is where the app's own things live)
+        if (practice.nameIn(context).isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.xl, vertical: Space.l),
+            child: PracticeMark(practice, size: 40),
+          ),
+          const Divider(height: 1),
+        ],
+        for (var i = ViewId.facts.index; i < vs.length; i++) tile(vs[i].$1, () => openView(i)),
+        tile(vs[ViewId.positions.index].$1, () => openView(ViewId.positions.index)),
+        // the Dasha tab shows the running Vimshottari; every system, level and option is the full view
+        tile('${vs[ViewId.dasha.index].$1} · ${l.shellPeriods}', () => openView(ViewId.dasha.index)),
+        const Divider(height: 1),
+        tile(l.openTransitChart, ws.openTransit, Icons.public),
+        if (ws.current case final c?) tile(l.flowReport, () => _report(ws.focused(c)), Icons.picture_as_pdf_outlined),
+        tile(l.chartDatabase, ws.openDatabase, Icons.folder_open),
+        tile(l.settings, ws.openSettings, Icons.settings_outlined),
+      ],
+    );
+  }
+
+  // ------------------------------------------------------------------ parts
+
+  void _report(Focused f) => Navigator.of(ws.context).push(
+    MaterialPageRoute(
+      builder: (_) => ReportBuilder(chart: f.natal.rec, engine: ws.engine, settings: ws.widget.settings),
+    ),
+  );
+
+  static String _styleName(L l, ChartStyle s) => switch (s) {
+    ChartStyle.north => l.styleNorth,
+    ChartStyle.south => l.styleSouth,
+    ChartStyle.east => l.styleEast,
+  };
+
+  /// Language, names and theme in the ⋮ menu.
+  List<(String, VoidCallback)> _display(L l) => [
+    (
+      Localizations.localeOf(context).languageCode == 'hi' ? 'Language: English' : 'भाषा: हिन्दी',
+      () => ws.act(Act.toggleLanguage),
+    ),
+    if (Localizations.localeOf(context).languageCode != 'hi') (l.toggleNames, () => ws.act(Act.toggleNames)),
+    (l.theme, () => ws.act(Act.theme)),
+    (l.frameSetHome, ws.pickHome),
+    (l.settings, ws.openSettings),
+  ];
+
+  Widget _menu(List<(String, VoidCallback)> items) => PopupMenuButton<VoidCallback>(
+    onSelected: (a) => a(),
+    itemBuilder: (_) => [for (final (t, a) in items) PopupMenuItem(value: a, child: Text(t))],
+  );
+
+  /// App bar title: the chart's name; tap to switch between open charts or go to all charts.
+  Widget _switcher(L l, Focused f) => PopupMenuButton<int>(
+    tooltip: l.switchChart,
+    onSelected: (i) => i < 0 ? ws.openDatabase() : _focus(i),
+    itemBuilder: (_) => [
+      for (final (i, o) in ws.open.indexed)
+        PopupMenuItem(value: i, child: Text(o.parent == null ? chartName(l, o.rec) : '↳ ${chartName(l, o.rec)}')),
+      PopupMenuItem(value: -1, child: Text(l.allCharts)),
+    ],
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(child: Text(chartName(l, f.rec), overflow: TextOverflow.ellipsis)),
+          const Icon(Icons.arrow_drop_down),
+        ],
+      ),
+    ),
+  );
+
+  /// Decision 6 on the phone: the settings chips in one line that scrolls sideways; a tap opens a sheet.
+  /// A fade and › at the right edge while more chips are off screen (F-26).
+  Widget _strip(L l, Focused f) =>
+      Material(color: context.tokens.sunken, child: _MoreRight(ws.settingsChips(f, phone: true)));
+
+  /// The time cursor as a floating pill: ‹ the moment and its step › ; a tap on the moment
+  /// opens [_timeSheet]. The moment shrinks rather than break inside the date.
+  Widget _timePill(BuildContext context, double maxWidth) {
+    final l = L.of(context);
+    final t = context.tokens;
+    final tt = Theme.of(context).textTheme;
+    return Material(
+      color: t.panel,
+      shape: StadiumBorder(side: BorderSide(color: t.lineStrong)),
+      clipBehavior: Clip.antiAlias,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(tooltip: l.stepBack, onPressed: () => ws.moveCursor(-1), icon: const Icon(Icons.chevron_left)),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: math.max(0, maxWidth - 3 * t.control - 2)),
+            child: Semantics(
+              button: true,
+              label: l.timeCursor,
+              child: InkWell(
+                key: const ValueKey('timePill'),
+                onTap: () => _timeSheet(context),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: t.control),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(zoned(atHome(ws.cursor)), maxLines: 1, style: tabular.copyWith(color: t.text)),
+                      ),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '${l.step} ${stepName(l, Terms.of(context), ws.step)} ▾',
+                          style: tt.labelSmall!.copyWith(color: t.accent),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          IconButton(tooltip: l.stepForward, onPressed: () => ws.moveCursor(1), icon: const Icon(Icons.chevron_right)),
+          IconButton(
+            tooltip: ws.playing ? l.timePause : l.timePlay,
+            onPressed: ws.togglePlay,
+            icon: Icon(ws.playing ? Icons.pause : Icons.play_arrow),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// The pill's sheet (Time Nomad): the moment, the step (clock spans, then events as on the desktop time bar), a scrub
+  /// slider in steps, big steps and Now, then Live and Go to date.
+  void _timeSheet(BuildContext context) {
+    var k = 0; // steps scrubbed since the sheet opened
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, again) {
+          final l = L.of(ctx);
+          final tt = Theme.of(ctx).textTheme;
+          void run(VoidCallback a) {
+            a();
+            again(() {});
+          }
+
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.l),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(l.timeCursor, style: tt.labelMedium),
+                  Text(zoned(atHome(ws.cursor)), style: tt.titleMedium!.merge(tabular)),
+                  const SizedBox(height: Space.m),
+                  Wrap(
+                    spacing: Space.s,
+                    runSpacing: Space.s,
+                    children: [
+                      for (final i in stepOrder)
+                        if (ws.rectifying == null || timeSteps[i] != 'dasha')
+                          ChoiceChip(
+                            label: Text(stepName(l, Terms.of(ctx), i)),
+                            selected: ws.step == i,
+                            onSelected: (_) => run(() => ws.update(() => ws.step = i)),
+                          ),
+                    ],
+                  ),
+                  Slider(
+                    value: k.toDouble(),
+                    min: -60,
+                    max: 60,
+                    divisions: 120,
+                    semanticFormatterCallback: (_) => zoned(atHome(ws.cursor)),
+                    onChanged: (v) => run(() {
+                      final d = v.round() - k;
+                      for (var i = 0; i < d.abs(); i++) {
+                        ws.moveCursor(d.sign);
+                      }
+                      k = v.round();
+                    }),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      IconButton(
+                        tooltip: l.bigStepBack,
+                        onPressed: () => run(() => ws.moveCursor(-1, big: true)),
+                        icon: const Icon(Icons.keyboard_double_arrow_left),
+                      ),
+                      IconButton(
+                        tooltip: l.stepBack,
+                        onPressed: () => run(() => ws.moveCursor(-1)),
+                        icon: const Icon(Icons.chevron_left),
+                      ),
+                      OutlinedButton(onPressed: () => run(() => ws.act(Act.cursorNow)), child: Text(l.now)),
+                      IconButton(
+                        tooltip: l.stepForward,
+                        onPressed: () => run(() => ws.moveCursor(1)),
+                        icon: const Icon(Icons.chevron_right),
+                      ),
+                      IconButton(
+                        tooltip: l.bigStepForward,
+                        onPressed: () => run(() => ws.moveCursor(1, big: true)),
+                        icon: const Icon(Icons.keyboard_double_arrow_right),
+                      ),
+                    ],
+                  ),
+                  Wrap(
+                    spacing: Space.s,
+                    runSpacing: Space.s,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      if (ws.rectifying == null)
+                        FilterChip(label: Text(l.timeLive), selected: ws.live, onSelected: (_) => run(ws.toggleLive)),
+                      TextButton.icon(
+                        onPressed: () async {
+                          await ws.goToDate();
+                          if (ctx.mounted) again(() {});
+                        },
+                        icon: const Icon(Icons.event),
+                        label: Text(l.timeGoToDate),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Kept clear under a page for the floating time pill: the pill (taller at large text), its margin and a gap.
+double _pillBand(BuildContext context) =>
+    2 * Space.l + math.max(context.tokens.control, MediaQuery.textScalerOf(context).scale(38));
+
+/// The Dasha tab (F-3): it opens with the running period as the second visible row, and that row is never under the
+/// time pill ([band] stays clear for it). As a [page] (large text, landscape) it scrolls as one: the panel grows by
+/// whatever its own lists would scroll, so nothing scrolls inside the page.
+class _DashaTab extends StatefulWidget {
+  const _DashaTab(this.f, {required this.band, required this.page});
+  final Focused f;
+  final double band;
+  final bool page;
+
+  @override
+  State<_DashaTab> createState() => _DashaTabState();
+}
+
+class _DashaTabState extends State<_DashaTab> {
+  final _panel = GlobalKey();
+  double _extra = 0;
+  int _passes = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _fit());
+  }
+
+  void _fit() {
+    final root = _panel.currentContext;
+    if (!mounted || root == null) return;
+    if (widget.page && _passes++ < 3) {
+      var more = 0.0;
+      void scrolls(Element e) {
+        if (e is StatefulElement && e.state is ScrollableState) {
+          final p = (e.state as ScrollableState).position;
+          if (p.axis == Axis.vertical && p.hasContentDimensions) more += p.maxScrollExtent;
+        }
+        e.visitChildren(scrolls);
+      }
+
+      root.visitChildElements(scrolls);
+      if (more > 0.5) {
+        setState(() => _extra += more);
+        WidgetsBinding.instance.addPostFrameCallback((_) => _fit());
+        return;
+      }
+    }
+    // the running row: its ▸ or "now" in the period table (narrow, the "now" column is hidden)
+    final now = {L.of(context).now, '▸'};
+    Element? row;
+    void find(Element e) {
+      if (row != null) return;
+      final w = e.widget;
+      if (w is NowMark || w is Text && now.contains(w.data)) {
+        row = e;
+      } else {
+        e.visitChildren(find);
+      }
+    }
+
+    void table(Element e) => e.widget is DenseTable ? find(e) : e.visitChildren(table);
+    // a frame later: DenseTable's own reveal jump and the panel's growth must settle first, or the row moves after
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _panel.currentContext == null) return;
+      row = null;
+      _panel.currentContext!.visitChildElements(table);
+      if (row != null) Scrollable.ensureVisible(row!, alignment: 0.25);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // the band, not the inherited padding, keeps the pill clear: an inner scroll view would take that padding
+    final panel = MediaQuery.removePadding(
+      context: context,
+      removeBottom: true,
+      child: DashaPanel(widget.f, key: _panel),
+    );
+    return LayoutBuilder(
+      builder: (context, c) => widget.page
+          ? ListView(
+              padding: EdgeInsets.only(bottom: widget.band),
+              children: [SizedBox(height: c.maxHeight - widget.band + _extra, child: panel)],
+            )
+          : Column(
+              children: [
+                Expanded(child: panel),
+                SizedBox(height: widget.band),
+              ],
+            ),
+    );
+  }
+}
+
+/// [child] (one sideways scroller, on [bg], default `sunken`) with a fade and › at its right edge while more of it is
+/// off screen.
+class _MoreRight extends StatefulWidget {
+  const _MoreRight(this.child, {this.bg});
+  final Widget child;
+  final Color? bg;
+
+  @override
+  State<_MoreRight> createState() => _MoreRightState();
+}
+
+class _MoreRightState extends State<_MoreRight> {
+  bool _more = false;
+
+  bool _on(ScrollMetrics m) {
+    final more = m.axis == Axis.horizontal && m.extentAfter > 1;
+    if (more != _more) setState(() => _more = more);
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tok = context.tokens;
+    final bg = widget.bg ?? tok.sunken;
+    return NotificationListener<ScrollMetricsNotification>(
+      onNotification: (n) => _on(n.metrics),
+      child: NotificationListener<ScrollUpdateNotification>(
+        onNotification: (n) => _on(n.metrics),
+        child: Stack(
+          children: [
+            widget.child,
+            if (_more)
+              Positioned(
+                right: 0,
+                top: 0,
+                bottom: 0,
+                child: IgnorePointer(
+                  child: Container(
+                    key: const ValueKey('moreRight'),
+                    width: 32,
+                    alignment: Alignment.centerRight,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(colors: [bg.withValues(alpha: 0), bg]),
+                    ),
+                    child: Icon(Icons.chevron_right, size: 20, color: tok.accent),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

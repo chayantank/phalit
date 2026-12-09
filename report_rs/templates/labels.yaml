@@ -1,0 +1,282 @@
+# Report-only labels (astrological terms come from content/i18n/glossary.yaml). Per key: en, hi; a missing
+# language falls back to en (add `ta:` for Tamil). Hindi here is ours, not yet reviewed by an astrologer.
+title_brief: {en: Birth Chart Brief, hi: जन्म कुंडली सारांश}
+title_technical: {en: 'Birth Chart, Technical Report', hi: 'जन्म कुंडली, तकनीकी विवरण'}
+birth_details: {en: Birth details, hi: जन्म विवरण}
+name: {en: Name, hi: नाम}
+born: {en: Born, hi: जन्म}
+place: {en: Place, hi: स्थान}
+coordinates: {en: Coordinates, hi: अक्षांश / देशांतर}
+ayanamsa: {en: Ayanamsa, hi: अयनांश}
+aya_lahiri: {en: Lahiri, hi: लाहिड़ी}
+aya_raman: {en: Raman, hi: रमन}
+aya_kp_new: {en: KP New, hi: के.पी. नवीन}
+aya_kp_old: {en: KP Old, hi: के.पी. पुरातन}
+moon_sign: {en: Moon sign, hi: चंद्र राशि}
+birth_star: {en: Birth nakshatra, hi: जन्म नक्षत्र}
+planet: {en: Planet, hi: ग्रह}
+sign: {en: Sign, hi: राशि}
+degree: {en: Degree, hi: अंश}
+nakshatra: {en: Nakshatra, hi: नक्षत्र}
+pada: {en: Pada, hi: चरण}
+house: {en: House, hi: भाव}
+dignity: {en: Dignity, hi: स्थिति}
+lords: {en: Sign / star / sub lord, hi: राशि / नक्षत्र / उप स्वामी}
+kp_lords: {en: Sign / star / sub / sub-sub lord, hi: राशि / नक्षत्र / उप / उप-उप स्वामी}
+kp_rp: {en: 'Ruling planets at {date}', hi: '{date} पर शासक ग्रह'}
+kp_rejected: {en: "Rejected (retrograde, or in a retrograde planet's star)", hi: 'अस्वीकृत (वक्री, या वक्री ग्रह के नक्षत्र में)'}
+kp_rp_note: {en: "Strongest first, in KSK's order: lagna sign lord, lagna star lord, Moon star lord, Moon sign lord, day lord (sunrise to sunrise, CRC sunrise); a node in a ruling planet's sign joins it. KP New, Placidus.", hi: 'सबसे बलवान पहले, केएसके क्रम में: लग्न राशि स्वामी, लग्न नक्षत्र स्वामी, चंद्र नक्षत्र स्वामी, चंद्र राशि स्वामी, वार स्वामी (सूर्योदय से सूर्योदय, CRC सूर्योदय); शासक ग्रह की राशि में स्थित राहु/केतु भी। केपी न्यू, प्लेसिडस।'}
+positions: {en: Planetary positions, hi: ग्रह स्थिति}
+charts: {en: Charts, hi: कुंडली चक्र}
+current_dasha: {en: Current periods, hi: वर्तमान दशा}
+period: {en: 'from {a} to {b}', hi: '{a} से {b} तक'}
+dasha_table: {en: Vimshottari dasha (two levels), hi: विंशोत्तरी दशा (दो स्तर)}
+balance: {en: Balance at birth, hi: जन्म समय शेष}
+years: {en: years, hi: वर्ष}
+key_yogas: {en: Key yogas, hi: प्रमुख योग}
+yogas: {en: Yogas, hi: योग}
+no_yogas: {en: No yoga from our rule set applies to this chart., hi: हमारे नियम-संग्रह का कोई योग इस कुंडली में नहीं बनता।}
+omitted: {en: "further yogas are not shown in this report.", hi: "अन्य योग इस रिपोर्ट में नहीं दिखाए गए हैं।"}
+sensitive: {en: sensitive, hi: संवेदनशील}
+broad: {en: broad, hi: व्यापक}
+secondary: {en: secondary source, hi: द्वितीयक स्रोत}
+non_classical: {en: non-classical, hi: अशास्त्रीय}
+varga: {en: Varga, hi: वर्ग}
+vargas: {en: Divisional charts (signs), hi: वर्ग कुंडलियाँ (राशि)}
+shadbala: {en: Shadbala (virupas), hi: षड्बल (विरूप)}
+sthana: {en: Sthana, hi: स्थान}
+dig: {en: Dig, hi: दिक्}
+kala: {en: Kala, hi: काल}
+cheshta: {en: Cheshta, hi: चेष्टा}
+naisargika: {en: Naisargika, hi: नैसर्गिक}
+drik: {en: Drik, hi: दृक्}
+total: {en: Total, hi: कुल}
+rupas: {en: Rupas, hi: रूप}
+required: {en: Required, hi: आवश्यक}
+strong: {en: Strong, hi: बली}
+strong_yes: {en: "yes", hi: हाँ}
+strong_no: {en: "no", hi: नहीं}
+ashtakavarga: {en: Ashtakavarga (bindus by sign), hi: अष्टकवर्ग (राशि अनुसार बिंदु)}
+sav: {en: SAV, hi: सर्वाष्टक}
+kp: {en: KP (Krishnamurti Paddhati), hi: केपी (कृष्णमूर्ति पद्धति)}
+kp_cusps: {en: 'Cusps (Placidus, KP New)', hi: 'भाव संधि (प्लेसिडस, केपी न्यू)'}
+cusp: {en: Cusp, hi: भाव}
+significators: {en: Significators (levels 1-4), hi: कारक ग्रह (स्तर 1-4)}
+provenance: {en: How this report was computed, hi: गणना का विवरण}
+generated: {en: Report date, hi: रिपोर्ट तिथि}
+page_of: {en: 'Page {n} of {N}', hi: 'पृष्ठ {n} / {N}'}
+# the closing block (Settings › Your practice › Prepared by)
+prepared_by: {en: 'Prepared by {name}', hi: 'तैयारकर्ता: {name}'}
+# CC BY 4.0 attribution (data/geo/SOURCES.md) and the ephemeris, on every page footer
+attribution: {en: 'Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441', hi: 'स्थान डेटा © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, डेटा फ़ाइलें DE441'}
+of: {en: of, hi: का}
+d1: {en: Rasi (D1), hi: राशि (D1)}
+d9: {en: Navamsa (D9), hi: नवांश (D9)}
+great_friend: {en: Great friend, hi: अधिमित्र}
+great_enemy: {en: Great enemy, hi: अधिशत्रु}
+dates_in: {en: 'dates in {zone}', hi: 'दिनांक {zone} में'}
+span: {en: '{y} y {m} m {d} d', hi: '{y} वर्ष {m} मास {d} दिन'}
+draft_note: {en: 'Hindi yoga texts are draft translations, not yet reviewed by an astrologer.', hi: 'योगों का हिन्दी अनुवाद प्रारूप है; ज्योतिषी द्वारा समीक्षा शेष है।'}
+draft_mark: {en: draft translation, hi: प्रारूप अनुवाद}
+english_mark: {en: English original, hi: 'अंग्रेज़ी मूल; हिन्दी अनुवाद अभी उपलब्ध नहीं'}
+calc: {en: Calculation, hi: गणना}
+node_mean: {en: mean node, hi: मध्यम राहु}
+node_true: {en: true node, hi: स्पष्ट राहु}
+year_saura: {en: Saura year (365.2422 days), hi: सौर वर्ष (365.2422 दिन)}
+year_savana: {en: Savana year (360 days), hi: सावन वर्ष (360 दिन)}
+year_sidereal: {en: sidereal year (365.25636 days), hi: नाक्षत्र वर्ष (365.25636 दिन)}
+year_sidereal_year: {en: sidereal year (365.256364 days), hi: नाक्षत्र वर्ष (365.256364 दिन)}
+year_tropical_year: {en: tropical year (365.24219 days), hi: सायन वर्ष (365.24219 दिन)}
+year_solar_return: {en: solar return year, hi: सूर्य पुनरागमन वर्ष}
+year_tithi: {en: tithi year, hi: तिथि वर्ष}
+houses_v: {en: 'whole sign; KP: Placidus, KP New', hi: 'राशि-भाव (पूर्ण राशि); केपी: प्लेसिडस, के.पी. नवीन'}
+dasha_v: {en: 'Vimshottari, {year}, balance by the Moon''s longitude', hi: 'विंशोत्तरी, {year}, शेष चंद्र भोगांश से'}
+shadbala_v: {en: 'BPHS 27; {aya}; cheshta by Surya Siddhanta', hi: 'BPHS 27; {aya}; चेष्टा सूर्य सिद्धांत से'}
+kp_v: {en: 'KSK significators, levels 1-4; node rule KSK; sign aspects', hi: 'केएसके कारक, स्तर 1-4; राहु-केतु नियम केएसके; राशि दृष्टि'}
+yogas_v: {en: '{n} rules checked on the Lahiri chart, {f} present, {s} not computable', hi: 'लाहिड़ी कुंडली पर {n} नियम जाँचे, {f} उपस्थित, {s} की गणना संभव नहीं'}
+prov_ayanamsa: {en: Ayanamsa, hi: अयनांश}
+prov_node: {en: Rahu-Ketu, hi: राहु-केतु}
+prov_houses: {en: Houses, hi: भाव}
+prov_dasha: {en: Dasha, hi: दशा}
+prov_vargas: {en: Divisional charts, hi: वर्ग कुंडलियाँ}
+prov_shadbala: {en: Shadbala, hi: षड्बल}
+prov_ashtakavarga: {en: Ashtakavarga, hi: अष्टकवर्ग}
+prov_kp: {en: KP, hi: केपी}
+prov_yogas: {en: Yogas, hi: योग}
+prov_birth: {en: Birth moment (UT) and place, hi: जन्म क्षण (UT) और स्थान}
+prov_software: {en: Software version, hi: सॉफ़्टवेयर संस्करण}
+# yoga categories, as the app's rulesGroup
+cat_arishta: {en: Arishta, hi: अरिष्ट}
+cat_arishta_bhanga: {en: Arishta bhanga, hi: अरिष्ट भंग}
+cat_auspicious: {en: Auspicious, hi: शुभ}
+cat_chandra: {en: Chandra, hi: चंद्र}
+cat_chaturgraha: {en: Four-planet, hi: चतुर्ग्रह}
+cat_daridra: {en: Daridra, hi: दरिद्र}
+cat_dhana: {en: Dhana, hi: धन}
+cat_dvigraha: {en: Two-planet, hi: द्विग्रह}
+cat_inauspicious: {en: Inauspicious, hi: अशुभ}
+cat_intellect: {en: Intellect, hi: बुद्धि}
+cat_mahapurusha: {en: Mahapurusha, hi: महापुरुष}
+cat_nabhasa: {en: Nabhasa, hi: नाभस}
+cat_panchagraha: {en: Five-planet, hi: पंचग्रह}
+cat_parivartana: {en: Parivartana, hi: परिवर्तन}
+cat_pravrajya: {en: Pravrajya, hi: प्रव्रज्या}
+cat_raja: {en: Raja, hi: राज}
+cat_royal_association: {en: Royal association, hi: राज संपर्क}
+cat_shadgraha: {en: Six-planet, hi: षड्ग्रह}
+cat_surya: {en: Surya, hi: सूर्य}
+cat_trigraha: {en: Three-planet, hi: त्रिग्रह}
+cat_viparita_raja: {en: Viparita raja, hi: विपरीत राज}
+# Models, pages, themes
+title_kp: {en: KP Report, hi: केपी रिपोर्ट}
+title_match: {en: Kundli Milan (Match), hi: कुंडली मिलान}
+title_traditional: {en: Janma Kundli, hi: जन्म कुंडली}
+father: {en: Father, hi: पिता}
+mother: {en: Mother, hi: माता}
+gotra: {en: Gotra, hi: गोत्र}
+chandra: {en: Chandra kundli (Moon as lagna), hi: चंद्र कुंडली}
+bhava_chalit: {en: Bhava chalit (Sripati bhavas), hi: भाव चलित (श्रीपति भाव)}
+bhava_chalit_short: {en: Bhava chalit, hi: भाव चलित}
+bhava: {en: Bhava, hi: भाव}
+sandhi_start: {en: Begins (sandhi), hi: आरंभ (संधि)}
+madhya: {en: Middle (madhya), hi: मध्य}
+planets: {en: Planets, hi: ग्रह}
+bhava_chalit_note: {en: 'Sripati houses (B.V. Raman, A Manual of Hindu Astrology, ch. X): each of the four quadrants between the lagna, the IC, the descendant and the MC is cut in three; a planet is in the bhava between its sandhis, which can differ from its house by sign.', hi: 'श्रीपति भाव (बी.वी. रमन, ए मैनुअल ऑफ हिंदू एस्ट्रोलॉजी, अध्याय 10): लग्न, चतुर्थ, सप्तम और दशम के बीच हर चतुर्थांश तीन भागों में; ग्रह उस भाव में है जिसकी संधियों के बीच वह है, जो राशि से गिने भाव से भिन्न हो सकता है।'}
+now: {en: now, hi: अभी}
+notes: {en: Notes, hi: टिप्पणी}
+book_pd: {en: Phaladeepika, hi: फलदीपिका}
+avakhada: {en: Avakhada chakra, hi: अवकहड़ा चक्र}
+av_varna: {en: Varna, hi: वर्ण}
+av_yoni: {en: Yoni, hi: योनि}
+av_gana: {en: Gana, hi: गण}
+av_nadi: {en: Nadi, hi: नाड़ी}
+av_tatva: {en: Tatva, hi: तत्व}
+av_yunja: {en: Yunja, hi: युंजा}
+av_syllable: {en: Name letter, hi: नामाक्षर}
+av_sign_lord: {en: Sign lord, hi: राशि स्वामी}
+av_star_lord: {en: Nakshatra lord, hi: नक्षत्र स्वामी}
+av_sign: {en: Moon sign, hi: चंद्र राशि}
+av_sources: {en: 'Sources: Muhurta Chintamani 6.22-40 with its commentary; BPHS 4, 46; P.V.R. Narasimha Rao 2.2.5; Mahidhara tika p.42.', hi: 'स्रोत: मुहूर्त चिंतामणि 6.22-40 व टीका; BPHS 4, 46; पी.वी.आर. नरसिम्हा राव 2.2.5; महीधर टीका पृ. 42।'}
+panchang: {en: Panchang at birth, hi: जन्म समय पंचांग}
+vara: {en: Weekday, hi: वार}
+tithi: {en: Tithi, hi: तिथि}
+yoga: {en: Yoga, hi: योग}
+karana: {en: Karana, hi: करण}
+sunrise: {en: Sunrise, hi: सूर्योदय}
+sunset: {en: Sunset, hi: सूर्यास्त}
+transit: {en: 'Transits on {date}', hi: '{date} का गोचर'}
+from_lagna: {en: From lagna, hi: लग्न से}
+from_moon: {en: From Moon, hi: चंद्र से}
+result: {en: Result, hi: फल}
+gochara_favourable: {en: Favourable, hi: शुभ}
+gochara_unfavourable: {en: Unfavourable, hi: अशुभ}
+gochara_obstructed: {en: 'Favourable, blocked by vedha', hi: 'शुभ, वेध से बाधित'}
+gochara_relieved: {en: 'Unfavourable, eased by vedha', hi: 'अशुभ, वेध से शमित'}
+transit_note: {en: 'Gochara from the natal Moon with vedha: Phaladeepika 26.3-8.', hi: 'जन्म चंद्र से गोचर, वेध सहित: फलदीपिका 26.3-8।'}
+match: {en: Ashtakoota match, hi: अष्टकूट मिलान}
+groom: {en: Groom, hi: वर}
+bride: {en: Bride, hi: कन्या}
+koota: {en: Koota, hi: कूट}
+points: {en: Points, hi: अंक}
+max: {en: Max, hi: अधिकतम}
+dosha: {en: Dosha, hi: दोष}
+dosha_cancelled: {en: 'Dosha, cancelled', hi: 'दोष, निरस्त'}
+cancelled: {en: Cancelled, hi: निरस्त}
+not_cancelled: {en: Not cancelled, hi: निरस्त नहीं}
+auspicious: {en: Auspicious (above 18), hi: शुभ (18 से अधिक)}
+not_auspicious: {en: Not auspicious (18 or less), hi: अशुभ (18 या कम)}
+k_varna: {en: Varna, hi: वर्ण}
+k_vashya: {en: Vashya, hi: वश्य}
+k_tara: {en: Tara, hi: तारा}
+k_yoni: {en: Yoni, hi: योनि}
+k_graha_maitri: {en: Graha maitri, hi: ग्रह मैत्री}
+k_gana: {en: Gana, hi: गण}
+k_bhakoot: {en: Bhakoot, hi: भकूट}
+k_nadi: {en: Nadi, hi: नाड़ी}
+kv_shudra: {en: Shudra, hi: शूद्र}
+kv_vaishya: {en: Vaishya, hi: वैश्य}
+kv_kshatriya: {en: Kshatriya, hi: क्षत्रिय}
+kv_brahmin: {en: Brahmin, hi: ब्राह्मण}
+kv_horse: {en: Horse, hi: अश्व}
+kv_buffalo: {en: Buffalo, hi: महिष}
+kv_lion: {en: Lion, hi: सिंह}
+kv_elephant: {en: Elephant, hi: गज}
+kv_sheep: {en: Sheep, hi: मेष}
+kv_monkey: {en: Monkey, hi: वानर}
+kv_mongoose: {en: Mongoose, hi: नकुल}
+kv_serpent: {en: Serpent, hi: सर्प}
+kv_deer: {en: Deer, hi: मृग}
+kv_dog: {en: Dog, hi: श्वान}
+kv_cat: {en: Cat, hi: मार्जार}
+kv_rat: {en: Rat, hi: मूषक}
+kv_tiger: {en: Tiger, hi: व्याघ्र}
+kv_cow: {en: Cow, hi: गौ}
+kv_deva: {en: Deva, hi: देव}
+kv_manushya: {en: Manushya, hi: मनुष्य}
+kv_rakshasa: {en: Rakshasa, hi: राक्षस}
+kv_adi: {en: Adi, hi: आदि}
+kv_madhya: {en: Madhya, hi: मध्य}
+kv_antya: {en: Antya, hi: अन्त्य}
+why_same_sign: {en: 'same sign, different star', hi: 'एक राशि, भिन्न नक्षत्र'}
+why_same_star: {en: 'same star, different sign', hi: 'एक नक्षत्र, भिन्न राशि'}
+why_one_lord: {en: one lord, hi: एक ही स्वामी}
+why_sign_lords: {en: sign lords friends, hi: राशि स्वामी मित्र}
+why_navamsa: {en: navamsa lords friends, hi: नवांश स्वामी मित्र}
+why_navamsa_unchecked: {en: navamsa lords friends (their strength not checked), hi: नवांश स्वामी मित्र (उनका बल जाँचा नहीं गया)}
+why_tara: {en: tara good both ways, hi: तारा दोनों ओर शुभ}
+why_vashya: {en: "bride's sign vashya to groom's", hi: कन्या की राशि वर की राशि के वश्य}
+why_good_bhakoot: {en: good bhakoot, hi: शुभ भकूट}
+note_auspicious_pada: {en: 'Same star and sign, different pada: auspicious (MC 6.36)', hi: 'एक ही नक्षत्र और राशि, भिन्न चरण: शुभ (MC 6.36)'}
+note_condemned_pada: {en: 'Same star, sign and pada: condemned (MM vivaha 6)', hi: 'एक ही नक्षत्र, राशि और चरण: वर्जित (MM विवाह 6)'}
+note_bhakoot_same_nadi: {en: 'Bhakoot dosha cannot be cancelled: same nadi (MC 6.32)', hi: 'भकूट दोष निरस्त नहीं हो सकता: एक ही नाड़ी (MC 6.32)'}
+note_tara_10_19_bad_bhakoot: {en: '10th/19th star with a bad bhakoot is forbidden (commentary on MC 6.24)', hi: 'अशुभ भकूट के साथ 10वाँ/19वाँ नक्षत्र वर्जित (MC 6.24 की टीका)'}
+manglik: {en: Manglik, hi: मांगलिक}
+manglik_no: {en: 'no (Mars in house {h})', hi: 'नहीं (मंगल भाव {h} में)'}
+manglik_yes: {en: 'yes (Mars in house {h}, no benefic relief)', hi: 'हाँ (मंगल भाव {h} में, शुभ ग्रह से शमन नहीं)'}
+manglik_relieved: {en: 'relieved (Mars in house {h}; {p} aspect or join it)', hi: 'शमित (मंगल भाव {h} में; {p} की दृष्टि या युति)'}
+manglik_both: {en: 'Both have it: cancelled (BPHS 80.49).', hi: 'दोनों में है: निरस्त (BPHS 80.49)।'}
+manglik_one: {en: 'Only one has it: Manglik dosha.', hi: 'केवल एक में है: मांगलिक दोष।'}
+manglik_neither: {en: Neither has it., hi: किसी में नहीं।}
+dashakoota: {en: Dashakoota (Kalaprakasika ch. XIII), hi: दशकूट (कालप्रकाशिका अ. XIII)}
+dashakoota_result: {en: '{n} of 10 agree (5 needed):', hi: '10 में से {n} अनुकूल (5 आवश्यक):'}
+pass: {en: pass, hi: सफल}
+fail: {en: fail, hi: असफल}
+# KP levels as the app's KP table, abbreviations spelt out, the brief's dasha table
+kp_l1: {en: "1 · In occupant's star", hi: 1 · स्थित ग्रहों के नक्षत्र में}
+kp_l2: {en: 2 · Occupant, hi: 2 · स्थित ग्रह}
+kp_l3: {en: "3 · In lord's star", hi: 3 · भावेश के नक्षत्र में}
+kp_l4: {en: 4 · Lord, hi: 4 · भावेश}
+kp_strong: {en: 'Underlined: strong, no planet in its star.', hi: 'रेखांकित: बलवान, इसके नक्षत्र में कोई ग्रह नहीं।'}
+# Readings (phal, content/phal): the client's readings page
+phal: {en: Readings, hi: फलादेश}
+phal_intro: {en: 'What the classical texts say about the placements in this chart (houses counted by whole sign). Each reading names its source in small print. No single placement decides a life; read them together.', hi: 'इस कुंडली की ग्रह स्थितियों पर शास्त्रीय ग्रंथों का कथन (भाव राशि अनुसार गिने गए)। हर फल के नीचे छोटे अक्षरों में उसका स्रोत है। कोई एक स्थिति पूरे जीवन का निर्णय नहीं करती; सबको साथ पढ़ें।'}
+phal_draft_note: {en: 'Hindi readings are draft translations, not yet reviewed by an astrologer.', hi: 'फलादेश का हिन्दी अनुवाद प्रारूप है; ज्योतिषी द्वारा समीक्षा शेष है।'}
+phal_lagna_sec: {en: The ascendant, hi: लग्न}
+phal_lagna: {en: '{sign} ascendant', hi: '{sign} लग्न'}
+phal_planets_sec: {en: The planets, hi: ग्रह फल}
+phal_planet: {en: '{planet} in the {house}, in {sign}', hi: '{planet}: {house} में, {sign} राशि में'}
+phal_houses_sec: {en: The houses and their lords, hi: भाव और भावेश}
+phal_house: {en: '{house} ({sign}): its lord {planet} in the {lhouse}', hi: '{house} ({sign}): भावेश {planet} {lhouse} में'}
+phal_dasha_sec: {en: The running periods, hi: वर्तमान दशा फल}
+phal_maha: {en: '{planet} mahadasha · {a} – {b}', hi: '{planet} महादशा · {a} – {b}'}
+phal_antar: {en: '{planet} antardasha in the {maha} mahadasha · {a} – {b}', hi: '{maha} महादशा में {planet} अन्तर्दशा · {a} – {b}'}
+phal_next: {en: Coming antardashas, hi: आगामी अन्तर्दशाएँ}
+# the Moon's birth nakshatra after the lagna; the transits from the Moon after the dashas (hi: draft wording)
+phal_nak_sec: {en: Janma nakshatra, hi: जन्म नक्षत्र}
+phal_nak: {en: 'Moon in {nak}, pada {pada}', hi: 'चंद्र {nak} नक्षत्र में, चरण {pada}'}
+phal_gochar_sec: {en: 'Current transits on {date}', hi: '{date} को वर्तमान गोचर'}
+phal_gochar: {en: '{planet} · until {b}', hi: '{planet} · {b} तक'}
+phal_none: {en: No reading from our texts applies here., hi: हमारे ग्रंथों का कोई फल यहाँ लागू नहीं होता।}
+# the chart facts before a conditional reading; the groups under a heading (content/phal `tone`); hi: draft wording
+phal_why: {en: 'In this chart:', hi: 'इस कुंडली में:'}
+phal_supports: {en: What supports, hi: अनुकूल पक्ष}
+phal_watch: {en: What to watch, hi: सावधानी के पक्ष}
+phal_timing: {en: Timing, hi: समय}
+phal_both: {en: 'The texts give both pictures here. Which one prevails depends on the whole chart and on your astrologer''s judgement.', hi: 'यहाँ ग्रंथ दोनों पक्ष बताते हैं। कौन-सा पक्ष प्रबल होगा, यह पूरी कुंडली और आपके ज्योतिषी के विवेक पर निर्भर है।'}
+phal_more: {en: '+{n} more in the full report', hi: '+{n} और फल पूर्ण रिपोर्ट में'}
+bhava_ord: {en: [1st house, 2nd house, 3rd house, 4th house, 5th house, 6th house, 7th house, 8th house, 9th house, 10th house, 11th house, 12th house], hi: [प्रथम भाव, द्वितीय भाव, तृतीय भाव, चतुर्थ भाव, पंचम भाव, षष्ठ भाव, सप्तम भाव, अष्टम भाव, नवम भाव, दशम भाव, एकादश भाव, द्वादश भाव]}
+naisargika_ab: {en: Nais., hi: नैस.}
+required_ab: {en: Req., hi: आव.}
+from_to: {en: From – to, hi: से – तक}
+varga_lord_note: {en: '(…) = the lord of the part; {ids} give no sign.', hi: '(…) = भाग का स्वामी; {ids} में राशि नहीं।'}
+match_sources: {en: 'Sources: Ashtakoota, doshas and cancellations, Muhurta Chintamani 6.21-36; Manglik, BPHS 80.47-49. Vashya and yoni use the classical tables (MC 6.23, 6.25-26); the modern five-group vashya and yoni tables are not used, so totals can differ from popular apps. A cancellation removes the fault, not the points.', hi: 'स्रोत: अष्टकूट, दोष और निरसन, मुहूर्त चिंतामणि 6.21-36; मांगलिक, BPHS 80.47-49। वश्य और योनि शास्त्रीय तालिका से (MC 6.23, 6.25-26); आधुनिक पाँच-वर्गीय वश्य और योनि तालिकाएँ प्रयुक्त नहीं, अतः कुल अंक लोकप्रिय ऐप्स से भिन्न हो सकते हैं। निरसन दोष हटाता है, अंक नहीं।'}

@@ -1,0 +1,166 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/app_localizations.dart';
+import '../../src/rust/api/kp.dart';
+import '../../ui/ui.dart';
+import 'kp_panels.dart';
+
+/// Validation (our test set) found only marriage reliable: promise 88%, timing 69%.
+const reliableEvents = {'marriage'};
+
+/// Short picker labels (book titles stay as published); the full book is cited under the verdict.
+const authorLabels = {
+  'ksk': 'KSK (Reader III)', 'as2': 'Astro Secrets 2', 'as3': 'Astro Secrets 3', 'as4': 'Astro Secrets 4',
+  'as5': 'Astro Secrets 5', 'progeny_romance': 'Progeny & Romance',
+};
+
+/// Event promise (cuspal sub lord) with its reason trail and citations, and ranked dasha periods.
+class KpPromisePanel extends StatefulWidget {
+  const KpPromisePanel({super.key, required this.input, required this.cursorJd, required this.rpOrder,
+      required this.sunrise, this.onCursor, this.event, this.author, this.onVerdict});
+  final KpInput input;
+
+  /// The event and author to open on (a reopened horary question); null: marriage, its first author.
+  final String? event, author;
+
+  /// Told the event, author and verdict shown (the horary log saves them).
+  final void Function(String event, String author, String verdict)? onVerdict;
+
+  /// Moment of judgment: ruling planets and the start of the timing range.
+  final double cursorJd;
+  final String rpOrder, sunrise;
+
+  /// Called with a period's start when the user picks it.
+  final ValueChanged<double>? onCursor;
+
+  @override
+  State<KpPromisePanel> createState() => _KpPromisePanelState();
+}
+
+class _KpPromisePanelState extends State<KpPromisePanel> {
+  static final events = {for (final e in kpEvents().where((e) => e.authors.isNotEmpty)) e.id: e};
+  late String event = events.containsKey(widget.event) ? widget.event! : 'marriage';
+  late String author = events[event]!.authors.contains(widget.author) ? widget.author! : events[event]!.authors.first;
+  String? need; // null: the rule's own
+  int years = 5;
+  bool useRps = true;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final t = Terms.of(context);
+    final e = events[event]!;
+    final input = widget.input;
+    final options = Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
+      OptionChip(
+        label: l.kpEvent,
+        value: event,
+        items: {for (final x in events.values) x.id: x.secondary ? '${l.kpEventName(x.id)} (${l.kpSecondary})' : l.kpEventName(x.id)},
+        onChanged: (v) => setState(() {
+          event = v;
+          author = events[v]!.authors.first;
+        }),
+      ),
+      OptionChip(label: l.kpAuthor, value: author, items: {for (final a in e.authors) a: authorLabels[a] ?? a},
+          onChanged: (v) => setState(() => author = v)),
+      OptionChip<String?>(label: l.kpNeedLabel, value: need, items: {null: l.kpNeedRule, 'any': l.kpNeedAny, 'all': l.kpNeedAll},
+          onChanged: (v) => setState(() => need = v)),
+      if (!reliableEvents.contains(e.id))
+        Tooltip(message: l.kpExperimentalTip, child: StatusTag(l.kpExperimental, tone: Tone.warn)),
+      if (e.secondary) StatusTag(l.kpToConfirm, tone: Tone.warn),
+    ]);
+
+    Widget body;
+    try {
+      final p = kpPromise(input: input, event: e.id, author: author, need: need);
+      widget.onVerdict?.call(e.id, author, p.verdict);
+      final tm = kpTiming(input: input, event: e.id, author: author, fromJd: widget.cursorJd,
+          toJd: widget.cursorJd + years * 365.2422, rpJd: useRps ? widget.cursorJd : null,
+          rpOrder: widget.rpOrder, sunrise: widget.sunrise);
+      String hs(List<int> h) => h.isEmpty ? l.kpNone : h.join(', ');
+      String hits(List<int> h, List<int> hit) => '${hs(h)} → ${l.kpSignified}: ${hs(hit)}';
+      final (verdict, tone) = switch (p.verdict) {
+        'yes' => (l.kpVerdictYes, Tone.good),
+        'qualified' => (l.kpVerdictQualified, Tone.warn),
+        'no' => (l.kpVerdictNo, Tone.bad),
+        _ => (l.kpVerdictUnknown, Tone.neutral),
+      };
+      final note = input.horary > 0;
+      final promise = PanelFrame(
+        title: l.kpPromiseOf(l.kpEventName(e.id)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          KeyValueList([
+            (l.kpVerdict, Semantics(liveRegion: true, label: '${l.kpVerdict}: $verdict', child: StatusTag(verdict, tone: tone))),
+            if (p.subLord != null) ...[
+              (l.kpCuspSubLord, l.kpCuspSubLordValue(p.cusp!, t.planetAbbr(p.subLord!), t.planetAbbr(p.subLordStar!))),
+              (l.kpSignifiesHouses, hs(p.signifies)),
+              ('${l.kpSupportingHouses} (${l.kpNeedIs(p.need)})', hits(p.support, p.supportHits)),
+              (l.kpNegatingHouses, hits(p.negate, p.negateHits)),
+              if (p.subLordRetro)
+                ('${t.term('retrograde')}: ${t.planetAbbr(p.subLord!)}', note ? l.kpRetroDeniesHorary : l.kpRetroNatal),
+              if (p.starLordRetro)
+                ('${t.term('retrograde')}: ${t.planetAbbr(p.subLordStar!)}', note ? l.kpStarRetroHorary : l.kpRetroNatal),
+            ],
+          ]),
+          if (p.subLord == null) ...[const SizedBox(height: Space.s), Notice(l.kpNoRule, tone: Tone.neutral)],
+          if (p.needsPlanet != null) ...[const SizedBox(height: Space.s), Notice(l.kpNeedsPlanet(t.planet(p.needsPlanet!)), tone: Tone.neutral)],
+          SectionHeader(l.kpSources),
+          KeyValueList([
+            for (final c in p.citations)
+              (switch (c.role) { 'support' => l.kpSupportingHouses, 'negate' => l.kpNegatingHouses, _ => l.kpRule },
+                  '${c.book}, ${c.refs}${c.secondary ? ' · ${l.kpSecondary}' : ''}'),
+          ]),
+        ]),
+      );
+      final span = [
+        OptionChip(label: l.kpSpan, value: years, items: {for (final y in [1, 3, 5, 10, 20]) y: l.kpYears(y)},
+            onChanged: (v) => setState(() => years = v)),
+        FilterChip(label: Text(l.kpRankByRp), selected: useRps, onSelected: (v) => setState(() => useRps = v)),
+      ];
+      // on a phone at large text the two controls are wider than the title bar: they go above the table instead
+      final narrow = MediaQuery.sizeOf(context).width / MediaQuery.textScalerOf(context).scale(1) < 600;
+      final timing = PanelFrame(
+        title: l.kpTimingFrom(utDate(widget.cursorJd).substring(0, 10)),
+        padding: EdgeInsets.zero,
+        actions: narrow ? const [] : span,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (narrow)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.m, Space.m, Space.m, 0),
+              child: Wrap(spacing: Space.m, runSpacing: Space.s, children: span),
+            ),
+          Padding(
+            padding: const EdgeInsets.all(Space.m),
+            child: KeyValueList([
+              (l.kpEventSignificators,
+                  Semantics(label: said(context, tm.significators), child: tokens(context, tm.significators))),
+              if (useRps) (l.kpRpAtCursor, Semantics(label: said(context, tm.ruling), child: tokens(context, tm.ruling))),
+            ]),
+          ),
+          if (tm.periods.isEmpty)
+            EmptyState(l.kpNoPeriods)
+          else
+            DenseTable(
+              columns: [
+                for (final d in ['maha', 'antar', 'pratyantar']) lordCol(context, t.dashaLevel(d)),
+                Col(l.kpFrom, numeric: true), Col(l.kpTo, numeric: true), if (useRps) Col(l.kpRpHits, numeric: true),
+              ],
+              rows: [
+                for (final w in tm.periods)
+                  DenseRow(
+                    [for (final x in w.lords) PlanetToken(x), dmy(DateTime.parse(w.start)), dmy(DateTime.parse(w.end)), if (useRps) '${w.rpHits}'],
+                    semanticLabel: [said(context, w.lords), dmy(DateTime.parse(w.start)), dmy(DateTime.parse(w.end)),
+                        if (useRps) '${l.kpRpHits} ${w.rpHits}'].join(', '),
+                    onTap: widget.onCursor == null ? null : () => widget.onCursor!(w.startJd),
+                  ),
+              ],
+            ),
+        ]),
+      );
+      body = panels([(2, promise), (3, timing)]);
+    } catch (e) {
+      body = ErrorState(e);
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [options, const SizedBox(height: Space.m), body]);
+  }
+}

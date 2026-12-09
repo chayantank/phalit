@@ -1,0 +1,165 @@
+{
+  "agreements": 7,
+  "auspicious": true,
+  "dashakoota": [
+    [
+      "dina",
+      true,
+      false
+    ],
+    [
+      "gana",
+      true,
+      false
+    ],
+    [
+      "mahendra",
+      false,
+      false
+    ],
+    [
+      "stri_dirgha",
+      false,
+      false
+    ],
+    [
+      "yoni",
+      null,
+      false
+    ],
+    [
+      "rasi",
+      false,
+      true
+    ],
+    [
+      "rasyadhipati",
+      true,
+      false
+    ],
+    [
+      "vasya",
+      true,
+      false
+    ],
+    [
+      "rajju",
+      false,
+      true
+    ],
+    [
+      "vedha",
+      false,
+      true
+    ]
+  ],
+  "doshas": [
+    [
+      "bhakoot",
+      "tara good both ways (MC 6.32)"
+    ]
+  ],
+  "kootas": [
+    [
+      "varna",
+      "Kshatriya",
+      "Brahmin",
+      0.0,
+      1.0,
+      "MC 6.22"
+    ],
+    [
+      "vashya",
+      "Sagittarius",
+      "Cancer",
+      0.0,
+      2.0,
+      "MC 6.23"
+    ],
+    [
+      "tara",
+      "Mula",
+      "Ashlesha",
+      3.0,
+      3.0,
+      "MC 6.24"
+    ],
+    [
+      "yoni",
+      "Dog",
+      "Cat",
+      2.0,
+      4.0,
+      "MC 6.25-26"
+    ],
+    [
+      "graha_maitri",
+      "Jupiter",
+      "Moon",
+      4.0,
+      5.0,
+      "MC 6.27-28"
+    ],
+    [
+      "gana",
+      "Rakshasa",
+      "Rakshasa",
+      6.0,
+      6.0,
+      "MC 6.29-30"
+    ],
+    [
+      "bhakoot",
+      "Sagittarius",
+      "Cancer",
+      0.0,
+      7.0,
+      "MC 6.31"
+    ],
+    [
+      "nadi",
+      "Adi",
+      "Antya",
+      8.0,
+      8.0,
+      "MC 6.34"
+    ]
+  ],
+  "manglik": [
+    [
+      12,
+      true,
+      [],
+      true,
+      true
+    ],
+    [
+      12,
+      true,
+      [
+        "Venus"
+      ],
+      false,
+      false
+    ]
+  ],
+  "manglik_flags": [
+    false,
+    true
+  ],
+  "moons": [
+    [
+      "Sagittarius",
+      "Mula",
+      2
+    ],
+    [
+      "Cancer",
+      "Ashlesha",
+      4
+    ]
+  ],
+  "notes": [],
+  "pass": true,
+  "total": 23.0
+}

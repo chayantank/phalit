@@ -1,0 +1,2221 @@
+{
+  "@@locale": "en",
+  "appTitle": "Phalit",
+  "about": "About",
+  "aboutText": "Phalit. Copyright © 2026 Chayan Tank. Licensed under AGPL-3.0-or-later. Place data © GeoNames (geonames.org), CC BY 4.0; Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441; tzdata 2026.6 (public domain); fonts: Noto (SIL OFL 1.1).",
+  "accuracy": "Accuracy",
+  "@accuracy": {
+    "description": "birth-time rating (AA..DD)"
+  },
+  "allCharts": "All charts",
+  "maha": "Maha",
+  "antar": "Antar",
+  "pratyantar": "Pratyantar",
+  "ashtakavarga": "Ashtakavarga",
+  "at": "at",
+  "@at": {
+    "description": "as in \"at <date>\""
+  },
+  "ayanamsa": "Ayanamsa",
+  "badDateTime": "Date: DD-MM-YYYY (or 12 Mar 1984); time: HH:MM (24 h) or with am/pm.",
+  "bigStepBack": "Big step back",
+  "bigStepForward": "Big step forward",
+  "birthFacts": "Birth facts",
+  "body": "Body",
+  "cancel": "Cancel",
+  "changeProfile": "Change profile of this chart",
+  "chart": "Chart",
+  "chartDatabase": "Chart database",
+  "chartPlaceholder": "chart (text placeholder: houses from the lagna, whole sign)",
+  "@chartPlaceholder": {
+    "description": "REVIEW"
+  },
+  "chooseReading": "This clock time is ambiguous here: choose one reading.",
+  "close": "Close",
+  "closeChart": "Close chart",
+  "commandPalette": "Command palette",
+  "@commandPalette": {
+    "description": "REVIEW: no standard Hindi term"
+  },
+  "cursorNow": "Time cursor to now",
+  "@cursorNow": {
+    "description": "REVIEW"
+  },
+  "dasha": "Dasha",
+  "dashaYear": "Dasha year",
+  "data": "Data",
+  "databaseFile": "Database file",
+  "date": "Date",
+  "@date": {
+    "description": "civil date; दिनांक also used"
+  },
+  "dateTime": "date and time",
+  "defaultLabel": "default",
+  "defaultProfile": "Default profile",
+  "degree": "Degree",
+  "derivedChart": "derived chart",
+  "@derivedChart": {
+    "description": "REVIEW"
+  },
+  "display": "Display",
+  "edit": "Edit",
+  "editChart": "Edit birth data",
+  "export": "Export",
+  "exportAll": "Export all charts (.kundli.json)",
+  "exportShown": "Export shown charts",
+  "exported": "Exported {n} charts",
+  "@exported": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "exportFailed": "Export failed",
+  "female": "Female",
+  "folder": "Folder",
+  "followsCursor": "follows the time cursor",
+  "@followsCursor": {
+    "description": "REVIEW"
+  },
+  "houses": "Houses",
+  "houseWholeSign": "House (whole sign)",
+  "import": "Import .kundli.json",
+  "imported": "Imported {n} charts",
+  "@imported": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "importFailed": "Import failed",
+  "jaimini": "Jaimini",
+  "karana": "Karana",
+  "keyboard": "Keyboard shortcuts",
+  "kp": "KP",
+  "lagna": "Lagna",
+  "language": "Language",
+  "latitude": "Latitude",
+  "layout": "Layout",
+  "localTime": "Local time",
+  "longitude": "Longitude",
+  "male": "Male",
+  "matchmaking": "Matchmaking",
+  "missingFields": "Missing: {fields}",
+  "@missingFields": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "more": "More",
+  "moveToTrash": "Move to trash",
+  "nakshatra": "Nakshatra",
+  "name": "Name",
+  "newChart": "New chart",
+  "nextChart": "Next chart",
+  "prevChart": "Previous chart",
+  "noChartOpen": "No chart open",
+  "noCharts": "No charts",
+  "node": "Node",
+  "@node": {
+    "description": "REVIEW: \"node\" as Rahu-Ketu (mean/true)"
+  },
+  "noMatches": "No matches",
+  "notComputable": "Not computable",
+  "notes": "Notes",
+  "notGiven": "Not given",
+  "now": "Now",
+  "noWarnings": "No warnings",
+  "nowChart": "Chart for now (horary)",
+  "open": "Open",
+  "openCharts": "Open charts",
+  "openTransitChart": "Open transit chart (derived)",
+  "outsideCycle": "Outside the 120-year cycle",
+  "pada": "Pada",
+  "paletteHint": "Type a command, view, option or chart name",
+  "paletteTip": "{key} opens the command palette",
+  "@paletteTip": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "panchang": "Panchang",
+  "pendingBridge": "Coming in a later version.",
+  "@pendingBridge": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    },
+    "description": "REVIEW"
+  },
+  "place": "Place",
+  "placeHint": "Type a city (offline atlas)",
+  "placeName": "Place name",
+  "placeNotInList": "Place not in list: enter coordinates",
+  "planetAbbr": "As,Su,Mo,Ma,Me,Ju,Ve,Sa,Ra,Ke",
+  "@planetAbbr": {
+    "description": "comma-separated: lagna, Sun..Ketu; keep 10 items"
+  },
+  "population": "pop.",
+  "positions": "Positions",
+  "presetClassic": "Classic",
+  "@presetClassic": {
+    "description": "REVIEW"
+  },
+  "presetNatal": "Natal",
+  "@presetNatal": {
+    "description": "REVIEW: layout preset name"
+  },
+  "profile": "Profile",
+  "profiles": "Profiles",
+  "recommended": "recommended",
+  "rectification": "Rectification",
+  "rectificationPending": "the time looks rounded (whole, half or quarter hour); confirm it with the client if you can.",
+  "@rectificationPending": {
+    "description": "REVIEW"
+  },
+  "save": "Save",
+  "searchAtlas": "Search the atlas instead",
+  "searchCharts": "Search name, place, date or tag",
+  "settings": "Settings",
+  "settingsLine": "Active calculation settings",
+  "sex": "Sex",
+  "sign": "Sign",
+  "signAbbr": "Ar,Ta,Ge,Cn,Le,Vi,Li,Sc,Sg,Cp,Aq,Pi",
+  "@signAbbr": {
+    "description": "comma-separated, Aries first; keep 12 items"
+  },
+  "source": "source",
+  "starLord": "Star lord",
+  "subLord": "Sub lord",
+  "step": "Step",
+  "step1min": "1 min",
+  "step1h": "1 hour",
+  "step1d": "1 day",
+  "step1mo": "1 month",
+  "step1y": "1 year",
+  "stepBack": "Step back",
+  "stepForward": "Step forward",
+  "strength": "Strength (shadbala)",
+  "sunrise": "Sunrise",
+  "sunset": "Sunset",
+  "switchChart": "Switch chart",
+  "tags": "Tags",
+  "tagsHint": "comma separated",
+  "theme": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeContrast": "High contrast",
+  "themeSystem": "Follow system",
+  "timeCursor": "Time cursor",
+  "@timeCursor": {
+    "description": "REVIEW"
+  },
+  "timeZone": "Time zone",
+  "transit": "Transit",
+  "transitNote": "Positions at the time cursor; houses counted from the natal lagna (whole sign).",
+  "tzWaiting": "Enter date, time and place to resolve the time zone.",
+  "uncertaintyMin": "± minutes",
+  "utcOffset": "UTC offset",
+  "varga": "Varga",
+  "vargas": "Vargas",
+  "view": "View",
+  "warning": "Warning",
+  "yoga": "Yoga",
+  "yogas": "Yogas",
+  "zoom": "Zoom",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "zoomReset": "Reset zoom",
+  "chartStyle": "Chart style",
+  "styleNorth": "North",
+  "styleSouth": "South",
+  "styleEast": "East",
+  "flowAccA": "A · from memory (a parent)",
+  "flowAccAA": "AA · birth certificate",
+  "flowAccB": "B · rounded",
+  "flowAccC": "C · approximate",
+  "flowAccDD": "DD · conflicting sources",
+  "flowAction": "Action",
+  "flowAddTag": "Add tag…",
+  "flowAlreadyInDb": "Already in the database (same name and birth time); unticked",
+  "flowBack": "Back",
+  "flowBadDate": "Not a date",
+  "flowBadTime": "Not a time",
+  "flowBirthPlace": "Birth place",
+  "flowBirthTime": "Birth time",
+  "flowBorn": "Born (local time)",
+  "flowChartCount": "{n, plural, =1{1 chart} other{{n} charts}}",
+  "@flowChartCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "flowChooseLogo": "Choose logo…",
+  "flowClearSelection": "Clear selection",
+  "flowClient": "Client",
+  "flowClientName": "Client name on the report",
+  "flowContent": "Content",
+  "flowCoordinates": "Coordinates",
+  "flowCopyName": "{name} (copy)",
+  "@flowCopyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "flowCsvLine": "{file}, line {line}",
+  "@flowCsvLine": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "flowDatabaseError": "Database file not changed",
+  "flowDatabaseHelp": "All charts are kept in one file on this computer. Keep it in a folder you back up; you can move it later in Settings.",
+  "flowDatabaseLocation": "Database location",
+  "flowDatabaseMoved": "Now using {to}. The old file is still at {old}.",
+  "@flowDatabaseMoved": {
+    "placeholders": {
+      "to": {
+        "type": "String"
+      },
+      "old": {
+        "type": "String"
+      }
+    }
+  },
+  "flowDatabaseOpened": "Now using {path}",
+  "@flowDatabaseOpened": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "flowDateHint": "DD-MM-YYYY or 12 Mar 1984",
+  "flowDbMissing": "The chart database was not found at {path}. The drive may be unplugged, or the file moved or renamed.",
+  "@flowDbMissing": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "flowDbMissingHelp": "Locate the file to keep working with your charts, or start with the default database at {path} (it is empty unless you used it before). Nothing is deleted either way.",
+  "@flowDbMissingHelp": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "flowDbMissingTitle": "Database file not found",
+  "flowDuplicate": "Duplicate",
+  "flowEmptyDb": "No charts yet. Enter a birth chart, or import your client list from .jhd, CSV or .kundli.json files.",
+  "flowError": "Error",
+  "flowFiling": "Filing",
+  "flowFilters": "Filters",
+  "flowFolders": "Folders",
+  "flowImport": "Import",
+  "flowImportCharts": "Import charts (.jhd, CSV, .kundli.json)",
+  "flowImportExport": "Import and export",
+  "flowImportN": "{n, plural, =1{Import 1 chart} other{Import {n} charts}}",
+  "@flowImportN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "flowImportSummary": "{take} of {total} ticked · {errors} could not be read",
+  "@flowImportSummary": {
+    "placeholders": {
+      "take": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "errors": {
+        "type": "int"
+      }
+    }
+  },
+  "flowImportTitle": "Import preview",
+  "flowInDatabase": "In database",
+  "flowIncludeBroad": "Include broad rules",
+  "flowIncludeSensitive": "Include sensitive rules",
+  "flowKarakas": "Karakas",
+  "flowLocateFile": "Locate file…",
+  "flowLogo": "Logo mark (square)",
+  "flowLogoSet": "Logo set ({kb} KB)",
+  "@flowLogoSet": {
+    "placeholders": {
+      "kb": {
+        "type": "int"
+      }
+    }
+  },
+  "flowLogoTooBig": "Logo too large (2 MB at most)",
+  "flowMoveDatabase": "Move database file…",
+  "flowMoveToFolder": "Move to folder…",
+  "flowNext": "Next",
+  "flowNoLogo": "No logo",
+  "flowNoProblems": "No warnings or errors in these files",
+  "flowNote": "Note",
+  "flowOpenDatabase": "Open another database file…",
+  "flowPdfInfo": "{pages, plural, =1{1 page} other{{pages} pages}} · {kb} KB",
+  "@flowPdfInfo": {
+    "placeholders": {
+      "pages": {
+        "type": "int"
+      },
+      "kb": {
+        "type": "int"
+      }
+    }
+  },
+  "flowPdfSaved": "PDF saved",
+  "flowPdfSize": "{kb} KB",
+  "@flowPdfSize": {
+    "placeholders": {
+      "kb": {
+        "type": "int"
+      }
+    }
+  },
+  "flowPdfTitle": "PDF",
+  "flowPerson": "Person",
+  "flowPin": "Pin",
+  "flowPinned": "Pinned",
+  "flowPreset": "Preset",
+  "flowPresetBrief": "Client brief",
+  "flowPresetTechnical": "Full technical",
+  "flowPreview": "Preview",
+  "flowPreviewHint": "Press Preview to render the report and see its pages and size.",
+  "flowProblems": "Warnings and errors",
+  "flowProfilesHelp": "Click a profile to make it the default for new charts. A chart keeps its own profile; change it from the chart.",
+  "flowQuickBad": "Could not find a date followed by a time in that line",
+  "flowQuickEntry": "Quick entry",
+  "flowQuickHelp": "Type or paste a line and press Enter: name, date, time, place",
+  "flowQuickHint": "Ramesh Kumar 12-03-1984 6:40 am Pune",
+  "flowReading": "Reading files…",
+  "flowReady": "Ready",
+  "flowRecent": "Recently opened",
+  "flowRemoveLogo": "Remove logo",
+  "flowRendering": "Rendering…",
+  "flowReport": "Report",
+  "flowReportLanguage": "Report language",
+  "flowReportOptions": "Report options",
+  "flowRequired": "Required",
+  "flowSavePdf": "Save PDF",
+  "flowSearchHint": "Search name, place, date, tag, folder or notes",
+  "flowSelectAll": "Select all",
+  "flowSelectChart": "Select {name}",
+  "@flowSelectChart": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "flowSelectNone": "Select none",
+  "flowSelected": "{n} selected",
+  "@flowSelected": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "flowSensitiveHint": "Off by default: client reports leave sensitive and broad rules out unless ticked here.",
+  "flowSerif": "Serif font",
+  "flowShortcut": "Shortcut",
+  "flowSkip": "Skip",
+  "flowSortAdded": "Recently added",
+  "flowSortBorn": "Birth date",
+  "flowSortBy": "Sort",
+  "flowSortName": "Name",
+  "flowSortOpened": "Last opened",
+  "flowSourceFile": "File",
+  "flowStart": "Start",
+  "flowStatus": "Status",
+  "flowTimeHint": "HH:MM or 6:40 pm",
+  "flowTrashed": "{n, plural, =1{1 chart moved to the trash} other{{n} charts moved to the trash}}",
+  "@flowTrashed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "flowTzAlternatives": "This clock time has other possible readings.",
+  "flowTzChoiceHelp": "Each reading below gives a different UT moment, and so a different chart. Pick the one the birth record's clock followed; if unsure, ask the client and note it in the chart.",
+  "flowUncertaintyInvalid": "Whole minutes, 0 to 1440",
+  "flowUndo": "Undo",
+  "flowUnpin": "Unpin",
+  "flowUnsupportedFile": "Not a .jhd, .csv or .kundli.json file",
+  "flowUseDefault": "Use the default database",
+  "flowWarnings": "{n, plural, =1{1 warning} other{{n} warnings}}",
+  "@flowWarnings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "flowWelcome": "Welcome to Phalit",
+  "flowWelcomeText": "A few choices to start with. Each can be changed later in Settings.",
+  "names": "Names",
+  "toggleLanguage": "Language: English / Hindi",
+  "toggleNames": "Names: English / Sanskrit",
+  "uiComputing": "Computing",
+  "kpActsFor": "{node} acts for",
+  "@kpActsFor": {
+    "placeholders": {
+      "node": {
+        "type": "String"
+      }
+    }
+  },
+  "kpAspectOrb": "orb 8°",
+  "kpAspectSign": "by sign",
+  "kpAspects": "Aspects",
+  "kpAuthor": "Author",
+  "kpChartTitle": "KP chart (Placidus cusps)",
+  "kpComponent": "Component",
+  "kpCusp": "Cusp",
+  "kpCuspN": "Cusp {n}",
+  "@kpCuspN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kpCuspSubLord": "Cuspal sub lord",
+  "kpCuspSubLordValue": "Cusp {cusp}: {sub}, in the star of {star}",
+  "@kpCuspSubLordValue": {
+    "placeholders": {
+      "cusp": {
+        "type": "int"
+      },
+      "sub": {
+        "type": "String"
+      },
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "kpCuspsPlacidus": "Cusps (Placidus)",
+  "kpDayLord": "Day lord (sunrise: {sunrise})",
+  "@kpDayLord": {
+    "placeholders": {
+      "sunrise": {
+        "type": "String"
+      }
+    }
+  },
+  "kpEvent": "Event",
+  "kpEventName": "{id, select, marriage{Marriage} service{Service} promotion{Promotion} business{Business} retirement{Retirement} transfer{Transfer} children{Children} education{Education} higher_studies_abroad{Higher studies abroad} property_purchase{Property purchase} vehicle{Vehicle} foreign_travel{Foreign travel} litigation_competition{Litigation, competition} money_gain{Money gain} borrowing{Borrowing} debt_repayment{Debt repayment} disease{Disease} recovery{Recovery} imprisonment{Imprisonment} politics{Politics} pension{Pension} danger_to_life{Danger to life} accident{Accident} suicide{Suicide} foreign_settlement{Foreign settlement} second_marriage{Second marriage} journey{Journey} love{Love} child_gender{Child gender} children_count{Number of children} abortion{Abortion} lottery_speculation{Lottery, speculation} divorce_separation{Divorce, separation} multiple_marriage{Multiple marriages} widow_marriage{Widow remarriage} inheritance{Inheritance} cheating{Cheating} raid{Raid} timing{Timing} horary{Horary} reunion{Reunion} tenant{Tenant} lost_property{Lost property} missing_person{Missing person} residence_change{Change of residence} marital_happiness{Marital happiness} surgery{Surgery} pilgrimage{Pilgrimage} vehicle_sale{Vehicle sale} adoption{Adoption} hospitalisation{Hospitalisation} child_health{Child health} delivery{Delivery (childbirth)} assault{Assault} meetings{Meetings} lost_document{Lost document} travel{Travel} sports{Sports} spiritual{Spiritual} status{Status} illicit_relation{Illicit relation} enemies{Enemies} residence{Residence} theft{Theft} misc{Miscellaneous} general_promise{General promise} significators{Significators} horary_general{Horary (general)} retrograde{Retrograde planets} marital_harmony{Marital harmony} extramarital{Extramarital relation} gain_through_spouse{Gain through spouse} popularity{Popularity} lost_article{Lost article} delay{Delay} suspension{Suspension} return_home{Return home} property_sale{Property sale} eyesight{Eyesight} publication{Publication} spirituality{Spirituality} news{News} other{{id}}}",
+  "@kpEventName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "kpEventSignificators": "Event significators",
+  "kpExperimental": "experimental",
+  "kpExperimentalTip": "Validation found only marriage reliable (promise 88%, timing 69%).",
+  "kpFrom": "From",
+  "kpHorary": "Horary",
+  "kpHoraryChart": "Horary chart, number {n}",
+  "@kpHoraryChart": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kpHoraryError": "Enter a whole number from 1 to 249",
+  "kpHoraryMoment": "Moment and place: {moment}, chart place",
+  "@kpHoraryMoment": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "kpHoraryNumber": "Horary number (1-249)",
+  "kpHouse": "House",
+  "kpHouseSignificators": "House significators, strongest first",
+  "kpInStarOfRetro": "in the star of {planet} ({retro})",
+  "@kpInStarOfRetro": {
+    "placeholders": {
+      "planet": {
+        "type": "String"
+      },
+      "retro": {
+        "type": "String"
+      }
+    }
+  },
+  "kpLevel1": "1 · In occupants' stars",
+  "kpLevel2": "2 · Occupants",
+  "kpLevel3": "3 · In lord's star",
+  "kpLevel4": "4 · Lord",
+  "kpLevel5": "5 · Conjoined / aspecting",
+  "kpLevel5Toggle": "Level 5",
+  "kpNeedAll": "all houses",
+  "kpNeedAny": "any house",
+  "kpNeedIs": "{need, select, any{need any} all{need all} other{need {need}}}",
+  "@kpNeedIs": {
+    "placeholders": {
+      "need": {
+        "type": "String"
+      }
+    }
+  },
+  "kpNeedLabel": "Need",
+  "kpNeedRule": "rule's own",
+  "kpNeedsPlanet": "KSK also asks for a link to {planet} (not checked here).",
+  "@kpNeedsPlanet": {
+    "placeholders": {
+      "planet": {
+        "type": "String"
+      }
+    }
+  },
+  "kpNegatingHouses": "Negating houses",
+  "kpNoPeriods": "No period in this span has all its lords among the significators.",
+  "kpNoRule": "This author gives no cusp and houses for this event.",
+  "kpNodeAll": "all",
+  "kpNodeRule": "Node rule",
+  "kpNodeSign": "sign",
+  "kpNone": "none",
+  "kpPlanetSignifies": "Houses signified by each planet",
+  "kpPlanets": "Planets",
+  "kpPopular": "popular",
+  "kpPromiseOf": "Promise: {event}",
+  "@kpPromiseOf": {
+    "placeholders": {
+      "event": {
+        "type": "String"
+      }
+    }
+  },
+  "kpRankByRp": "Rank by ruling planets",
+  "kpRejected": "Rejected",
+  "kpRetroDeniesHorary": "denies in horary",
+  "kpRetroNatal": "noted only in a natal chart",
+  "kpRpAtCursor": "Ruling planets at the cursor",
+  "kpRpHits": "RP hits",
+  "kpRpOrder": "RP order",
+  "kpRule": "Rule",
+  "kpRulingAt": "Ruling planets at {moment}",
+  "@kpRulingAt": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "kpRulingStrongestFirst": "Ruling, strongest first",
+  "kpSecondary": "secondary",
+  "kpSignLord": "Sign lord",
+  "kpSignLordOf": "{point} sign lord",
+  "@kpSignLordOf": {
+    "placeholders": {
+      "point": {
+        "type": "String"
+      }
+    }
+  },
+  "kpSignified": "signified",
+  "kpSignifiesHouses": "Sub lord signifies houses",
+  "kpSources": "Sources",
+  "kpSpan": "Span",
+  "kpStarLordOf": "{point} star lord",
+  "@kpStarLordOf": {
+    "placeholders": {
+      "point": {
+        "type": "String"
+      }
+    }
+  },
+  "kpStarRetroHorary": "a yes becomes qualified in horary",
+  "kpSubSubLord": "Sub-sub lord",
+  "kpSunriseAstronomical": "astronomical",
+  "kpSunriseHindu": "Hindu",
+  "kpSupportingHouses": "Supporting houses",
+  "kpTabCusps": "Cusps and planets",
+  "kpTabPromise": "Promise and timing",
+  "kpTabRuling": "Ruling planets",
+  "kpTabSignificators": "Significators",
+  "kpTimingFrom": "Timing from {date}",
+  "@kpTimingFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpTo": "To",
+  "kpToConfirm": "to confirm",
+  "kpUsesProfile": "KP New {ayanamsa} · Placidus · mean node",
+  "@kpUsesProfile": {
+    "placeholders": {
+      "ayanamsa": {
+        "type": "String"
+      }
+    }
+  },
+  "kpVerdict": "Verdict",
+  "kpVerdictNo": "no",
+  "kpVerdictQualified": "qualified",
+  "kpVerdictUnknown": "unknown",
+  "kpVerdictYes": "yes",
+  "kpYears": "{n} years",
+  "@kpYears": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rulesAgrees": "agrees",
+  "rulesAll": "all",
+  "rulesAshtakoota": "Ashtakoota",
+  "rulesAuspicious": "auspicious (above 18)",
+  "rulesBride": "Bride",
+  "rulesBroad": "Broad",
+  "rulesBroadNote": "Broad: fires in most charts.",
+  "rulesCancelNote": "A cancellation removes the fault, not the points: the total is unchanged.",
+  "rulesCancelled": "cancelled",
+  "rulesCatalogue": "Catalogue",
+  "rulesCategory": "Category",
+  "rulesChooseChart": "choose a chart",
+  "rulesClassical": "Classical",
+  "rulesCompleteNote": "Complete: hides rules whose condition encodes only part of the classical rule.",
+  "rulesCompleteOnly": "Complete only",
+  "rulesDashaItem": "{id, select, dina{Dina} gana{Gana} mahendra{Mahendra} stri_dirgha{Stri dirgha} yoni{Yoni} rasi{Rasi} rasyadhipati{Rasyadhipati} vasya{Vasya} rajju{Rajju} vedha{Vedha} other{{id}}}",
+  "@rulesDashaItem": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesDashakoota": "Dashakoota (Kalaprakasika ch. XIII)",
+  "rulesDashakootaResult": "{n} of 10 agree (5 needed).",
+  "@rulesDashakootaResult": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rulesDosha": "dosha",
+  "rulesDoshaCancelled": "dosha, cancelled",
+  "rulesDoshaCol": "Dosha",
+  "rulesDoshaOf": "{koota} dosha",
+  "@rulesDoshaOf": {
+    "placeholders": {
+      "koota": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesDoshas": "Doshas and cancellations",
+  "rulesEnglishOnly": "Hindi rule names and texts are draft translations of our English, not yet reviewed by an astrologer.",
+  "rulesFail": "fail",
+  "rulesFault": "fault",
+  "rulesFaultIgnored": "fault (ignored: sign lords friendly or signs 7th apart)",
+  "rulesGroom": "Groom",
+  "rulesGroup": "{id, select, arishta{Arishta} arishta_bhanga{Arishta bhanga} auspicious{Auspicious} chandra{Chandra} chaturgraha{Four-planet} daridra{Daridra} dhana{Dhana} dvigraha{Two-planet} inauspicious{Inauspicious} intellect{Intellect} mahapurusha{Mahapurusha} nabhasa{Nabhasa} panchagraha{Five-planet} parivartana{Parivartana} pravrajya{Pravrajya} raja{Raja} royal_association{Royal association} shadgraha{Six-planet} surya{Surya} trigraha{Three-planet} viparita_raja{Viparita raja} appearance{Appearance} birth{Birth} career{Career} children{Children} courage{Courage} dharma{Dharma} education{Education} expenditure{Expenditure} family{Family} father{Father} fortune{Fortune} gains{Gains} health{Health} home{Home} legal{Legal} longevity{Longevity} marriage{Marriage} personality{Personality} property{Property} relations{Relations} siblings{Siblings} status{Status} timing{Timing} travel{Travel} other{{id}}}",
+  "@rulesGroup": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesHouseN": "house {n}",
+  "@rulesHouseN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rulesHouses": "houses {list}",
+  "@rulesHouses": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesInvolves": "Involves",
+  "rulesInvolving": "Rules involving {what}",
+  "@rulesInvolving": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesKoota": "{id, select, varna{Varna} vashya{Vashya} tara{Tara} yoni{Yoni} graha_maitri{Graha maitri} gana{Gana} bhakoot{Bhakoot} nadi{Nadi} other{{id}}}",
+  "@rulesKoota": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesKootaCol": "Koota",
+  "rulesKootaValue": "{id, select, shudra{Shudra} vaishya{Vaishya} kshatriya{Kshatriya} brahmin{Brahmin} horse{Horse} buffalo{Buffalo} lion{Lion} elephant{Elephant} sheep{Sheep} monkey{Monkey} mongoose{Mongoose} serpent{Serpent} deer{Deer} dog{Dog} cat{Cat} rat{Rat} tiger{Tiger} cow{Cow} deva{Deva} manushya{Manushya} rakshasa{Rakshasa} adi{Adi} madhya{Madhya} antya{Antya} other{{id}}}",
+  "@rulesKootaValue": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesManglik": "Manglik (BPHS 80.47)",
+  "rulesManglikBoth": "both have it: cancelled (BPHS 80.49)",
+  "rulesManglikNeither": "neither has it",
+  "rulesManglikNo": "no (Mars in house {house})",
+  "@rulesManglikNo": {
+    "placeholders": {
+      "house": {
+        "type": "int"
+      }
+    }
+  },
+  "rulesManglikNoMars": "no Mars in chart",
+  "rulesManglikOne": "only one has it: Manglik dosha",
+  "rulesManglikRelieved": "relieved (Mars in house {house}; {planets} aspect or join it)",
+  "@rulesManglikRelieved": {
+    "placeholders": {
+      "house": {
+        "type": "int"
+      },
+      "planets": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesManglikVariant": "Variant (Mars in 4, 7, 8, 12 only)",
+  "rulesManglikYes": "yes (Mars in house {house}, no benefic relief)",
+  "@rulesManglikYes": {
+    "placeholders": {
+      "house": {
+        "type": "int"
+      }
+    }
+  },
+  "rulesMatchWith": "Match with",
+  "rulesMax": "Max",
+  "rulesNeeds": "needs {what} (not available yet)",
+  "@rulesNeeds": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesNo": "no",
+  "rulesNoMatch": "No rules match these filters.",
+  "rulesNoRuling": "no ruling",
+  "rulesNonClassical": "Non-classical",
+  "rulesNone": "None.",
+  "rulesNoneInvolve": "No rule present in this chart involves it.",
+  "rulesNotAuspicious": "not auspicious (18 or less)",
+  "rulesNotCancelled": "not cancelled",
+  "rulesNotPresent": "not present",
+  "rulesNoteAuspiciousPada": "Same star and sign, different pada: auspicious (MC 6.36)",
+  "rulesNoteBhakootNadi": "Bhakoot dosha cannot be cancelled: same nadi (MC 6.32)",
+  "rulesNoteCondemnedPada": "Same star, sign and pada: condemned (MM vivaha 6)",
+  "rulesNoteTara1019": "10th/19th star with a bad bhakoot is forbidden (PD on MC 6.24)",
+  "rulesPartial": "partly checked",
+  "rulesPass": "pass",
+  "rulesPoints": "Points",
+  "rulesPresent": "present",
+  "rulesPresentCounts": "{yogas} yogas, {readings} readings present",
+  "@rulesPresentCounts": {
+    "placeholders": {
+      "yogas": {
+        "type": "int"
+      },
+      "readings": {
+        "type": "int"
+      }
+    }
+  },
+  "rulesPrimary": "Primary",
+  "rulesReadings": "Readings",
+  "rulesResult": "Result",
+  "rulesSearch": "Search name, text or source",
+  "rulesSecondary": "Secondary",
+  "rulesSensitive": "Sensitive",
+  "rulesSensitiveNote": "Sensitive: death, longevity, widowhood, morality, family loss; left out of client reports unless ticked.",
+  "rulesShown": "{shown} of {total} shown",
+  "@rulesShown": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "rulesSourceBook": "Source",
+  "rulesSources": "Sources",
+  "rulesSwap": "Swap",
+  "rulesToConfirm": "to confirm",
+  "rulesTopic": "Topic",
+  "rulesTotal": "Total",
+  "rulesTotalMc": "Total gunas",
+  "rulesUnverified": "unverified",
+  "rulesVashyaNote": "Source: Muhurta Chintamani 6.21-34 (vashya 6.23, with Kalaprakasika p.75 where it leaves it to usage; yoni 6.25-26). Popular apps use modern vashya and yoni tables, so their totals can differ.",
+  "rulesVerdict": "Verdict",
+  "rulesVerifiedNote": "Verified: condition checked against a primary verse.",
+  "rulesVerifiedOnly": "Verified only",
+  "rulesWhyGoodBhakoot": "good bhakoot",
+  "rulesWhyNavamsaLords": "navamsa lords friends",
+  "rulesWhyNavamsaLordsUnchecked": "navamsa lords friends (their strength not checked)",
+  "rulesWhyOneLord": "one lord",
+  "rulesWhySameSign": "same sign, different star",
+  "rulesWhySameStar": "same star, different sign",
+  "rulesWhySignLords": "sign lords friends",
+  "rulesWhyTara": "tara good both ways",
+  "rulesWhyVashya": "bride's sign vashya to groom's",
+  "rulesYes": "yes",
+  "rulesDraftTranslation": "draft translation",
+  "strengthAfterReduction": "After reduction",
+  "strengthArudha": "Arudha of house {n}",
+  "@strengthArudha": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "strengthArudhaLagna": "Arudha lagna",
+  "strengthAspects": "Aspects",
+  "strengthAyana": "Ayana",
+  "strengthBavChart": "BAV of {planet}",
+  "@strengthBavChart": {
+    "placeholders": {
+      "planet": {
+        "type": "String"
+      }
+    }
+  },
+  "strengthBeforeReduction": "Before reduction",
+  "strengthBhavaBala": "Bhava bala",
+  "strengthBhavaLagna": "Bhava lagna",
+  "strengthBindus": "Bindus (BAV and SAV)",
+  "strengthBindusIn": "{n} bindus in {sign}",
+  "@strengthBindusIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "strengthBirthPeriod": "Birth period: {period}",
+  "@strengthBirthPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "strengthCharaCount": "Chara count",
+  "strengthCharaCycles": "Chara cycles",
+  "strengthCharaDasha": "Chara dasha (year of 365.2422 days)",
+  "strengthCharaKarakas": "Chara karakas",
+  "strengthCheshta": "Cheshta",
+  "strengthCheshtaRasmi": "Cheshta rasmi",
+  "strengthCoLords": "Co-lords used",
+  "strengthContributor": "Contributor",
+  "strengthDasavarga": "Dasavarga",
+  "strengthDay": "day",
+  "strengthDeclination": "Declination",
+  "strengthDig": "Dig",
+  "strengthDignity": "Dignity",
+  "strengthDoubleSunAyana": "Double Sun ayana",
+  "strengthDrekkana": "Drekkana",
+  "strengthDrik": "Drik",
+  "strengthFromAries": "From Aries",
+  "strengthGhatikaLagna": "Ghatika lagna",
+  "strengthGrade": "Grade",
+  "strengthGradeAdv": "adv",
+  "strengthGradeFav": "fav",
+  "strengthGradeMed": "med",
+  "strengthGrahaPinda": "Graha pinda",
+  "strengthHoraLagna": "Hora lagna",
+  "strengthHouse": "House",
+  "strengthInclusive": "Inclusive",
+  "strengthIshta": "Ishta",
+  "strengthIshtaKashta": "Ishta / kashta",
+  "strengthKala": "Kala",
+  "strengthKalaParts": "Kala parts",
+  "strengthKaraka": "Karaka",
+  "strengthKarakamsa": "Karakamsa (navamsa sign of the atmakaraka)",
+  "strengthKarakas": "Karakas",
+  "strengthKashta": "Kashta",
+  "strengthKendradi": "Kendradi",
+  "strengthLongitude": "Longitude",
+  "strengthLord": "Lord",
+  "strengthLordNotSign": "This scheme gives a lord, not a sign:",
+  "strengthMadhya": "Madhya",
+  "strengthMinusOne": "Minus one",
+  "strengthModeGrid": "Grid",
+  "strengthModeSingle": "Single",
+  "strengthModeTable": "Table",
+  "strengthModern": "Modern",
+  "strengthNaisargika": "Naisargika",
+  "strengthNathonnata": "Nathonnata",
+  "strengthNextVarga": "Next varga (Right arrow)",
+  "strengthNight": "night",
+  "strengthNoEffect": "No effect on this chart: {options}.",
+  "@strengthNoEffect": {
+    "placeholders": {
+      "options": {
+        "type": "String"
+      }
+    }
+  },
+  "strengthOjayugma": "Ojayugma",
+  "strengthPadaSigns": "Arudha padas",
+  "strengthPadas": "Arudha padas and upapada",
+  "strengthPaksha": "Paksha",
+  "strengthParivritti": "Parivritti",
+  "strengthPart": "Part",
+  "strengthPindas": "Pindas (after shodhana)",
+  "strengthPlanet": "Planet",
+  "strengthPrevVarga": "Previous varga (Left arrow)",
+  "strengthPurposeD1": "body",
+  "strengthPurposeD10": "career",
+  "strengthPurposeD12": "parents",
+  "strengthPurposeD16": "vehicles",
+  "strengthPurposeD2": "wealth",
+  "strengthPurposeD20": "worship",
+  "strengthPurposeD24": "learning",
+  "strengthPurposeD27": "strength",
+  "strengthPurposeD3": "siblings",
+  "strengthPurposeD30": "misfortune",
+  "strengthPurposeD4": "property",
+  "strengthPurposeD40": "maternal line",
+  "strengthPurposeD45": "paternal line",
+  "strengthPurposeD60": "past deeds",
+  "strengthPurposeD7": "children",
+  "strengthPurposeD9": "spouse",
+  "strengthRamanRule12": "Raman rule 12",
+  "strengthRank": "Rank",
+  "strengthRasiDrishti": "Rasi drishti",
+  "strengthRasiPinda": "Rasi pinda",
+  "strengthRatio": "Ratio",
+  "strengthRequired": "Required",
+  "strengthRupas": "Rupas",
+  "strengthSaptavargaja": "Saptavargaja",
+  "strengthSavChart": "SAV chart (bindus per sign)",
+  "strengthSavNote": "Grade: fav(ourable) > 30, med(ium) 25-30, adv(erse) < 25 (SAV, BPHS 72.3-5). SAV excludes the lagna row.",
+  "strengthSevenRahuOnTie": "7, Rahu on a tie",
+  "strengthShadbala": "Shadbala",
+  "strengthShadbalaNote": "Virupas; 60 virupas = 1 rupa. Required minimum from BPHS 27.32-33.",
+  "strengthShadvarga": "Shadvarga",
+  "strengthShodasavarga": "Shodasavarga",
+  "strengthShow": "Show",
+  "strengthSpecialLagnas": "Special lagnas",
+  "strengthSthana": "Sthana",
+  "strengthSthanaParts": "Sthana parts",
+  "strengthStrong": "strong",
+  "strengthSuryaSiddhanta": "Surya Siddhanta",
+  "strengthTable": "Table",
+  "strengthTotal": "Total",
+  "strengthTotalVirupas": "Total (virupas)",
+  "strengthTribhaga": "Tribhaga",
+  "strengthUchcha": "Uchcha",
+  "strengthUchchaRasmi": "Uchcha rasmi",
+  "strengthUnfilled": "unfilled (tie above)",
+  "strengthUnknown": "?",
+  "strengthUpagraha": "Upagraha",
+  "strengthUpagrahas": "Upagrahas",
+  "strengthUpapada": "Upapada",
+  "strengthUpapadaA12": "12th pada",
+  "strengthUpapadaOddEven": "Odd/even lagna",
+  "strengthVargaKeys": "Type a varga number, or use Left/Right arrow, to switch.",
+  "strengthVerdict": "Strong?",
+  "strengthVerse": "Verse",
+  "strengthVimshopaka": "Vimshopaka",
+  "strengthVimshopakaNote": "Vimshopaka bala out of 20.",
+  "strengthVmdh": "Varsha-masa-dina-hora",
+  "strengthWarNotApplied": "Planetary war: not applied.",
+  "strengthWeak": "weak",
+  "strengthYears": "Years",
+  "strengthYogaPinda": "Yoga pinda",
+  "timeAbhijit": "Abhijit",
+  "timeAdhika": "adhika",
+  "timeAmanta": "Amanta",
+  "timeAshtamaShani": "Ashtama Shani (8th)",
+  "timeAt": "Date and time",
+  "timeAvTable": "Table",
+  "timeBalance": "Balance",
+  "timeBalanceAtBirth": "Balance at birth",
+  "timeBalanceValue": "{lord} {years} ({method})",
+  "@timeBalanceValue": {
+    "placeholders": {
+      "lord": {
+        "type": "String"
+      },
+      "years": {
+        "type": "String"
+      },
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "timeBav": "BAV",
+  "timeBrihatJataka": "Brihat Jataka",
+  "timeByLongitude": "by longitude",
+  "timeByTime": "by time",
+  "timeChakraDetail": "Born in the {segment} part",
+  "@timeChakraDetail": {
+    "placeholders": {
+      "segment": {
+        "type": "String"
+      }
+    }
+  },
+  "timeCharaDetail": "Two cycles from birth; count rule: minus one",
+  "timeCollapsed": "collapsed",
+  "timeDashaTitle": "{system} dasha",
+  "@timeDashaTitle": {
+    "placeholders": {
+      "system": {
+        "type": "String"
+      }
+    }
+  },
+  "timeDay": "Day",
+  "timeDayNote": "The Hindu day runs from sunrise to the next sunrise.",
+  "timeDaysShort": "{n} d",
+  "@timeDaysShort": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "timeEighths": "Eighths of day and night",
+  "timeEnd": "End",
+  "timeEnds": "Ends",
+  "timeEnters": "Enters",
+  "timeEntersAt": "{body} enters {sign} {at}",
+  "@timeEntersAt": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "timeExpanded": "expanded",
+  "timeFavourable": "Favourable",
+  "timeFromLagna": "From lagna",
+  "timeFromMoon": "From Moon",
+  "timeFromTo": "{start} to {end}",
+  "@timeFromTo": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "timeGochara": "Gochara",
+  "timeGulikaKalam": "Gulika kalam",
+  "timeKalaDetail": "Born in the {segment} part, {ghatis} ghatis in; unit {unit} years",
+  "@timeKalaDetail": {
+    "placeholders": {
+      "segment": {
+        "type": "String"
+      },
+      "ghatis": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "timeKalachakraDetail": "{group} group, pada {pada}, full span {years} years",
+  "@timeKalachakraDetail": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "pada": {
+        "type": "String"
+      },
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "timeKalas": "Inauspicious periods",
+  "timeKantakaShani": "Kantaka Shani (4th, 7th, 10th)",
+  "timeLength": "Length",
+  "timeLimb": "Limb",
+  "timeLimbs": "Five limbs",
+  "timeLord": "Lord",
+  "timeMonth": "Month",
+  "timeNatalTransit": "Natal + transit",
+  "timeNextBegins": "Next begins",
+  "timeNextSignChanges": "Next sign changes",
+  "timeNextSunrise": "Next sunrise",
+  "timeNight": "Night",
+  "timeNo": "no",
+  "timeNowMark": "▲ now",
+  "timeObstructed": "Favourable, blocked by vedha",
+  "timeOutsideCycle": "outside this cycle",
+  "timePeriod": "Period",
+  "timePhaladeepika": "Phaladeepika",
+  "timePurnimanta": "Purnimanta",
+  "timeRahuKalam": "Rahu kalam",
+  "timeRelieved": "Unfavourable, eased by vedha",
+  "timeRunning": "Running",
+  "timeRunningNow": "running now",
+  "timeSadeSati": "Sade Sati",
+  "timeSadeSati1": "yes, 1st phase (12th from Moon)",
+  "timeSadeSati2": "yes, 2nd phase (over the Moon)",
+  "timeSadeSati3": "yes, 3rd phase (2nd from Moon)",
+  "timeSadeSatiNo": "no",
+  "timeSamvatsara": "Samvatsara",
+  "timeSamvatsaraValue": "{name}, Saka {saka} expired",
+  "@timeSamvatsaraValue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "saka": {
+        "type": "String"
+      }
+    }
+  },
+  "timeSaturnConvention": "A popular convention, not a classical rule.",
+  "timeSaturnFromMoon": "Saturn from the Moon",
+  "timeSav": "SAV",
+  "timeSegKhanda": "khanda",
+  "timeSegMugdha": "mugdha",
+  "timeSegPurna": "purna",
+  "timeSegSudha": "sudha",
+  "timeSetToEnd": "Set time to end",
+  "timeSetToStart": "Set time to start",
+  "timeStart": "Start",
+  "timeStartRule": "Start",
+  "timeSunriseAstronomical": "Astronomical (upper limb)",
+  "timeSunriseCrc": "CRC (disc centre, refraction)",
+  "timeSunriseHindu": "Hindu (disc centre)",
+  "timeSystem": "System",
+  "timeTithi": "Tithi",
+  "timeUnfavourable": "Unfavourable",
+  "timeUntil": "Until",
+  "timeVara": "Vara",
+  "timeVaraValue": "{vara} (lord {lord})",
+  "@timeVaraValue": {
+    "placeholders": {
+      "vara": {
+        "type": "String"
+      },
+      "lord": {
+        "type": "String"
+      }
+    }
+  },
+  "timeVedha": "Vedha",
+  "timeVedhaBy": "house {house} by {by}",
+  "@timeVedhaBy": {
+    "placeholders": {
+      "house": {
+        "type": "int"
+      },
+      "by": {
+        "type": "String"
+      }
+    }
+  },
+  "timeVedhaClear": "house {house}, clear",
+  "@timeVedhaClear": {
+    "placeholders": {
+      "house": {
+        "type": "int"
+      }
+    }
+  },
+  "timeVerdict": "Verdict",
+  "timeYamagandam": "Yamagandam",
+  "timeYearDays": "{days} days",
+  "@timeYearDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "timeYearSaura": "Saura 365.2422",
+  "timeYearSavana": "Savana 360",
+  "timeYearSidereal": "Sidereal 365.25636",
+  "timeYearSolarReturn": "Solar return",
+  "timeYearTithi": "Tithi year",
+  "timeYes": "yes",
+  "shellAction": "Action",
+  "shellAddBelow": "Add a pane below",
+  "shellAddPane": "Add pane",
+  "shellBalance": "balance at birth",
+  "shellChooseChart": "choose a chart",
+  "shellCompare": "Compare",
+  "shellCoordinates": "Coordinates",
+  "shellCycleStyle": "Chart style: next (North, South, East)",
+  "shellDelta": "B − A",
+  "shellDerivation": "Derived from",
+  "shellDifferences": "Positions and dasha",
+  "shellDifferencesOnly": "Differences only",
+  "shellDone": "Done",
+  "shellEditLayout": "Edit layout",
+  "shellEnd": "End",
+  "shellExitMode": "Leave Present mode, layout editing or the Inspector",
+  "shellExitPresent": "Exit",
+  "shellFixedLahiri": "Lahiri · mean node · whole-sign houses",
+  "shellGradeHint": "Birth-time rectification grade (AA, A, B, C, DD) and its uncertainty",
+  "shellHouse": "House",
+  "shellHousesWholeSign": "whole sign",
+  "shellInspector": "Inspector",
+  "shellInspectorEmpty": "Select a planet, house or dasha period to see its details and sources.",
+  "shellKey": "Key",
+  "shellKeyFacts": "Key facts",
+  "shellLevel": "Level",
+  "shellLongitude": "Longitude",
+  "shellLord": "Lord",
+  "shellMatchWith": "Match with",
+  "shellMinutes": "min",
+  "shellMoveLeft": "Move left",
+  "shellMoveRight": "Move right",
+  "shellNarrower": "Narrower",
+  "shellNextValue": "next value",
+  "shellNoRules": "No rule present in this chart involves it.",
+  "shellNodeMean": "mean",
+  "shellNodeTrue": "true",
+  "shellOccupants": "Occupants",
+  "shellOptionsUsed": "Options used",
+  "shellOverlay": "Overlay (bi-wheel)",
+  "shellPeriods": "periods",
+  "shellPresent": "Present",
+  "shellRemovePane": "Remove pane",
+  "shellReopenSession": "Reopen last session",
+  "shellResetLayout": "Reset layout",
+  "shellRulesPresent": "Rules present",
+  "shellRunningDasha": "Running dasha",
+  "shellSource": "Source",
+  "shellSourceEphemeris": "Swiss Ephemeris (sidereal, the profile's ayanamsa); star and sub lords: KP table",
+  "shellStart": "Start",
+  "shellStepLarger": "Larger time step",
+  "shellStepSmaller": "Smaller time step",
+  "shellTithi": "Tithi",
+  "shellTransitPositions": "Transit positions",
+  "shellUntil": "to {date}",
+  "@shellUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shellWeekday": "Weekday",
+  "shellWider": "Wider",
+  "shellYearSaura": "Saura 365.2422",
+  "shellYearSavana": "Savana 360",
+  "shellYearSidereal": "sidereal 365.25636",
+  "shellAyanamsaKpNew": "KP New",
+  "shellAyanamsaKpOld": "KP Old",
+  "shellAyanamsaLahiri": "Lahiri",
+  "shellAyanamsaRaman": "Raman",
+  "shellHousesPlacidus": "Placidus",
+  "shellHousesSripati": "Sripati",
+  "shellKind": "{kind, select, horary{Horary (chart for now)} transit{Transit} other{{kind}}}",
+  "@shellKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "shellProfileKp": "KP",
+  "shellProfileParashari": "Parashari-Lahiri",
+  "shellSunriseAstronomical": "astronomical",
+  "shellSunriseCrc": "CRC",
+  "shellSunriseHindu": "Hindu (disc centre)",
+  "shellZoneRule": "{rule, select, iana{time zone database} lmt{local mean time of the place} manual{entered by hand} other{historical local rule}}",
+  "@shellZoneRule": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "uiDetails": "Details",
+  "uiErrorCompute": "Couldn't compute this for the chart.",
+  "uiSpan": "{y} y {m} m {d} d",
+  "@uiSpan": {
+    "placeholders": {
+      "y": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      },
+      "d": {
+        "type": "int"
+      }
+    }
+  },
+  "shellTzFold": "{when} occurs twice on the clock here (clocks were set back): choose a reading below.",
+  "@shellTzFold": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "shellTzGap": "{when} never showed on the clock here (clocks were set forward): choose a reading below.",
+  "@shellTzGap": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "shellTzLmt": "Before standard time here: the place's local mean time is used; the other reading is the zone city's mean time.",
+  "shellTzNearChange": "Within 3 hours of a clock change whose exact hour is not well recorded: check the other readings.",
+  "shellPlanetColours": "Planet colours",
+  "frameBirthData": "Birth data",
+  "frameRecent": "Recent",
+  "frameSearch": "Search",
+  "frameNewLive": "New chart · live preview",
+  "frameEditLive": "Edit birth data · live",
+  "framePreview": "Preview · not saved",
+  "frameSaveOpen": "Save & open",
+  "frameQuick": "Quick",
+  "frameQuickHint": "e.g. name, date, time, place, then Enter",
+  "frameEg": "e.g. {value}",
+  "@frameEg": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "frameMore": "More: accuracy, profile, folder, notes",
+  "frameNowAt": "Now · {place}",
+  "@frameNowAt": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "frameUntitled": "Untitled",
+  "frameChanges": "Changes: {list}",
+  "@frameChanges": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "frameNoChanges": "No change to lagna, Moon or dasha",
+  "frameChangedHere": "changed for this chart",
+  "frameSetFor": "{setting}: {value}, for this chart",
+  "@frameSetFor": {
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "frameUndo": "Undo",
+  "frameSameAsLast": "Same as last: {place}",
+  "@frameSameAsLast": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "frameHomePlace": "Home place",
+  "frameHomeHelp": "The app opens on the chart for now at this place. Change it any time from ⚙.",
+  "frameSetHome": "Set home place…",
+  "frameHomeNotSet": "home place not set",
+  "frameDisplay": "Display and language",
+  "frameLayoutButton": "Layout",
+  "frameStyle": "Style",
+  "frameTime": "Time",
+  "frameYear": "Year",
+  "shellAvakhada": "Avakhada",
+  "shellBirth": "Birth",
+  "shellColC": "C",
+  "shellColH": "H",
+  "shellColNl": "NL",
+  "shellColPa": "Pa",
+  "shellColPl": "Pl",
+  "shellColR": "R",
+  "shellColSl": "SL",
+  "shellDaysLeft": "{n, plural, =1{1 day} other{{n} days}} left in {lord} {level}",
+  "@shellDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "lord": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "shellFewerLevels": "Fewer levels",
+  "shellGana": "Gana",
+  "shellJumpToNow": "Jump to now",
+  "shellMoreLevels": "More levels",
+  "shellNadi": "Nadi",
+  "shellNakshatraLord": "Nak. lord",
+  "shellNameSyllable": "Name letter",
+  "shellPaya": "Paya",
+  "shellPeriodsIn": "{sub} in {lord} {level}",
+  "@shellPeriodsIn": {
+    "placeholders": {
+      "sub": {
+        "type": "String"
+      },
+      "lord": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "shellPlanets": "Planets",
+  "shellRasiLord": "Rasi lord",
+  "shellTatva": "Tatva",
+  "shellVarna": "Varna",
+  "shellVashya": "Vashya",
+  "shellYoni": "Yoni",
+  "shellYunja": "Yunja",
+  "uiChangePanel": "change panel",
+  "uiFindPanel": "Find a panel: D9, नवांश, dasha…",
+  "uiNext": "Next",
+  "uiPanelMenu": "Panel menu",
+  "uiPrevious": "Previous",
+  "matchPickPartner": "Pick the partner's chart, or make a new one, to see the Ashtakoota score out of 36, the doshas and Manglik.",
+  "shellToggleRail": "Show or hide the sidebar",
+  "shellKpFixed": "KP uses Placidus houses and its own ayanamsa: KP New unless changed in the KP view's settings",
+  "flowRepeated": "Repeated",
+  "flowRepeatedInImport": "Also earlier in this import (same name and birth time); unticked",
+  "flowSharePdf": "Share PDF",
+  "reportModel": "{id, select, brief{Client brief} technical{Full technical} kp{KP} match{Match} traditional{Traditional kundli} other{{id}}}",
+  "@reportModel": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "reportModelLabel": "Model",
+  "reportPage": "{id, select, cover{Cover} birth{Birth particulars} charts{Lagna + Navamsa} chandra{Chandra kundli} bhava_chalit{Bhava Chalit} positions{Graha spasht} positions_lords{Positions with lords} avakhada{Avakhada chakra} panchang{Panchang at birth} vargas{Shodashvarga (16)} shadbala{Shadbala} ashtakavarga{Ashtakavarga} dasha_current{Running dasha} dasha_table{Vimshottari (2 levels)} kp{KP cusps and significators} transit{Transits today} yogas_key{Key yogas} yogas{All yogas with sources} phal{Readings (phal)} match{Match (Ashtakoota)} notes{Notes} provenance{How it was computed} other{{id}}}",
+  "@reportPage": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPages": "Pages",
+  "reportPaper": "Paper",
+  "reportPaperName": "{id, select, a4{A4} us_letter{Letter} a5{A5} other{{id}}}",
+  "@reportPaperName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTheme": "Theme",
+  "reportThemeName": "{id, select, plain{Plain} traditional{Traditional} saffron{Saffron} other{{id}}}",
+  "@reportThemeName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "reportColour": "Colour",
+  "reportBw": "Black and white",
+  "reportFamily": "Family details",
+  "reportFather": "Father",
+  "reportMother": "Mother",
+  "reportGotra": "Gotra",
+  "reportPartner": "Partner for the match page",
+  "reportPartnerNeeded": "Choose the partner's chart to print the match page.",
+  "reportPrint": "Print",
+  "reportShare": "Share",
+  "reportPrintOpened": "Opened in the system PDF viewer; print from there.",
+  "chartLabels": "Chart and table labels",
+  "chartLabelsUi": "As the UI",
+  "chartLabelsEn": "English",
+  "chartLabelsHi": "देवनागरी",
+  "matchComputing": "Computing the match…",
+  "shellAspectedBy": "Aspected by",
+  "shellAspectsGiven": "Aspects houses",
+  "shellHitAspect": "aspect",
+  "shellHitIn": "in the sign",
+  "shellHitsIntro": "Mars, Jupiter, Saturn, Rahu and Ketu in {sign} or aspecting it, next 12 months",
+  "@shellHitsIntro": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "shellNoHits": "None in the next 12 months.",
+  "shellTabFacts": "Facts",
+  "shellTabHits": "Hits",
+  "shellTabStrength": "Strength",
+  "shellYearSauraShort": "Saura",
+  "shellYearSavanaShort": "Savana",
+  "shellYearSiderealShort": "Sidereal",
+  "mobileSwapCharts": "Switch between the birth chart and its transits",
+  "kpRpNow": "Ruling planets for now",
+  "kpTabOverview": "Chart, significators and ruling planets",
+  "strengthLordCells": "BPHS gives this varga as lords, not signs: one cell per lord, holding the bodies in its part",
+  "timeDashaTimeline": "Dasha timeline",
+  "timeSecondSystem": "Second system",
+  "timeTimelineHint": "Click a date to move the time cursor there; the transit chart follows it.",
+  "step1s": "1 s",
+  "step10min": "10 min",
+  "step1w": "1 week",
+  "stepLagnaNavamsa": "Lagna navamsa",
+  "stepLagnaRashi": "Lagna rashi",
+  "stepMoonNakshatra": "Moon nakshatra",
+  "stepIngress": "{planet} ingress",
+  "@stepIngress": {
+    "placeholders": {
+      "planet": {
+        "type": "String"
+      }
+    }
+  },
+  "stepDasha": "Dasha boundary",
+  "stepNone": "No such change within 3 years",
+  "timePlay": "Play",
+  "timePause": "Pause",
+  "timeLive": "Live",
+  "timeGoToDate": "Go to date",
+  "timeGoToDateHint": "DD-MM-YYYY HH:MM",
+  "timeDateInvalid": "Type the date as DD-MM-YYYY HH:MM",
+  "timeGo": "Go",
+  "timeMoving": "Moving",
+  "timeMovingBirth": "Birth (rectify)",
+  "timeRectify": "Rectify birth time",
+  "rectifyBanner": "Rectifying: {time} ({delta}), not saved",
+  "@rectifyBanner": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "rectifySave": "Save time",
+  "rectifyDiscard": "Discard",
+  "rectifyHints": "Hints",
+  "rectifyHintsTitle": "Rectification hints",
+  "rectifyHintsNote": "When lagna, navamsa lagna, Moon pada and antardasha change near the birth time. Step to one, then check the chart; the birth time is kept only when you press Save time.",
+  "rectifyWindow": "Window",
+  "rectifyWindowValue": "±{n} min",
+  "@rectifyWindowValue": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rectifyNone": "No change within ±{n} min",
+  "@rectifyNone": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rectifyStepTo": "Step to it",
+  "rectifyKind": "{kind, select, lagna_sign{Lagna} d9_lagna{Navamsa lagna} moon_pada{Moon pada} antardasha{Antardasha} other{{kind}}}",
+  "@rectifyKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "rectifyFactor": "Factor",
+  "rectifyChange": "Change",
+  "rectifyAt": "At",
+  "timeHoras": "Horas",
+  "timeHoraLord": "Lord",
+  "timeMoonrise": "Moonrise",
+  "timeMoonset": "Moonset",
+  "timeNoneThatDay": "none this day",
+  "timeTaraBala": "Tara bala",
+  "timeChandraBala": "Chandra bala",
+  "timeTaraName": "{name, select, janma{Janma} sampat{Sampat} vipat{Vipat} kshema{Kshema} pratyari{Pratyari} sadhaka{Sadhaka} vadha{Vadha} maitra{Maitra} atimaitra{Atimaitra} other{{name}}}",
+  "@timeTaraName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timeBalaVerdict": "{v, select, good{good} bad{bad} mixed{mixed} other{{v}}}",
+  "@timeBalaVerdict": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "timeTaraValue": "{name} ({n} of 9, round {round}): {verdict}",
+  "@timeTaraValue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      },
+      "round": {
+        "type": "String"
+      },
+      "verdict": {
+        "type": "String"
+      }
+    }
+  },
+  "timeChandraValue": "house {house} from the natal Moon: {verdict}",
+  "@timeChandraValue": {
+    "placeholders": {
+      "house": {
+        "type": "String"
+      },
+      "verdict": {
+        "type": "String"
+      }
+    }
+  },
+  "timeBalaNote": "Tara and chandra bala at the time cursor, counted from the natal Moon on Lahiri (Muhurta Chintamani 4.1, 4.11-12; vedha not applied).",
+  "kpStrong": "strong",
+  "kpStrongLegend": "Bold with ● = strong: no planet in its star. – = none at this level.",
+  "kpByHouse": "By house",
+  "kpByPlanet": "By planet",
+  "kpKsk": "KSK",
+  "uxAColNl": "NL",
+  "@uxAColNl": {
+    "description": "Planet table header: nakshatra (star) lord"
+  },
+  "uxAColSl": "SL",
+  "@uxAColSl": {
+    "description": "Planet table header: sub lord (KP)"
+  },
+  "uxBAgoDays": "{n} d ago",
+  "@uxBAgoDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "uxBAgoHours": "{n} h ago",
+  "@uxBAgoHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "uxBAgoMinutes": "{n} min ago",
+  "@uxBAgoMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "uxBChartForNow": "Chart for now",
+  "uxBWholeSignViews": "Vargas, strength, ashtakavarga, Jaimini and yogas count houses by whole sign: their methods are defined on signs",
+  "uxBGroupCharts": "Charts",
+  "uxBGroupTime": "Time",
+  "uxBGroupViews": "Views",
+  "uxBJustNow": "just now",
+  "uxBLastUsed": "Last used",
+  "uxBMoreColumns": "Lagna, Moon and dasha columns",
+  "uxBStepMoves": "Step moves",
+  "uxBTransitTime": "Transit time",
+  "uxCWholeSignHouses": "Houses by whole sign (these methods count signs)",
+  "shellChalitCaption": "Planets by Sripati bhava, between its sandhis (Raman, Manual ch. X)",
+  "uxCMatchGood": "Favourable · {score} of 36 (above 18)",
+  "@uxCMatchGood": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "uxCMatchBad": "Not favourable · {score} of 36, needs more than 18",
+  "@uxCMatchBad": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "uxCFaultStands": "fault stands, not cancelled",
+  "uxCArudhas": "Arudhas",
+  "uxCKarakas": "Karakas",
+  "uxCYearSaura": "Saura (solar)",
+  "uxCDaysHours": "{d} d {h} h",
+  "@uxCDaysHours": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      },
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "uxCFilters": "Filters",
+  "uxCList": "List",
+  "uxDAllPeriods": "All periods",
+  "uxEPageGroup": "{group, select, report{In this report} basics{Basics} charts{Charts} timing{Timing} detailed{Detailed} other{{group}}}",
+  "@uxEPageGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "uxEFitWidth": "Fit width",
+  "uxEFitPage": "Fit page",
+  "dataAutoCopies": "Automatic copies",
+  "dataAutoCopiesHelp": "A copy of the chart database is made each day the app is opened; the last 5 are kept on this device.",
+  "dataBackup": "Back up chart database",
+  "dataBackupFailed": "Could not write the backup",
+  "dataBackupHelp": "One file with every chart, tag and setting. Keep it somewhere other than this device.",
+  "dataBackupSaved": "Backup saved",
+  "dataBackupTooNew": "This backup was made by a newer version of the app; update the app to restore it.",
+  "dataChooseFile": "Choose a file…",
+  "dataCopied": "Copied",
+  "dataCopy": "Copy",
+  "dataCopyBefore": "Before restore, {date}",
+  "@dataCopyBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dataCopyDaily": "Daily copy, {date}",
+  "@dataCopyDaily": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dataCopyDetails": "Copy details",
+  "dataErrorLog": "Error log",
+  "dataErrorLogEmpty": "No errors recorded.",
+  "dataErrorLogHelp": "Errors are written to a file on this device only; nothing is sent. Share it when reporting a problem.",
+  "dataExportCsv": "Export to CSV",
+  "dataMerge": "Merge",
+  "dataMerged": "Merged: {n} charts added or updated",
+  "@dataMerged": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dataNotBackup": "This file is not a readable chart database backup.",
+  "dataReplace": "Replace",
+  "dataRestore": "Restore from backup…",
+  "dataRestoreFailed": "Could not restore",
+  "dataRestoreHelp": "Replace: the chart database becomes the backup. Merge: charts not here are added; where both have a chart, the newer copy is kept. Either way a copy of the current database is saved first.",
+  "dataRestoreSummary": "{n} charts, last changed {date}",
+  "@dataRestoreSummary": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dataRestoreTitle": "Restore this backup?",
+  "dataRestored": "Restored: {n} charts",
+  "@dataRestored": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dataSaveShare": "Save or share",
+  "dataView": "View",
+  "dataYourData": "Your data",
+  "licences": "Licences",
+  "sourceCode": "Source code",
+  "timeYearSiderealYear": "Sidereal 365.256364",
+  "timeYearTropicalYear": "Tropical 365.24219",
+  "shellYearSiderealYear": "sidereal 365.256364",
+  "shellProfileSidereal": "Lahiri, sidereal year",
+  "shellYearSiderealYearShort": "Sidereal (J2000)",
+  "brandAddress": "Address or city",
+  "brandChooseSignature": "Choose signature…",
+  "brandEmail": "E-mail",
+  "brandHindiHelp": "Hindi reports and the Hindi screens use these when set, else the English ones.",
+  "brandLaterInSettings": "Printed on your reports and shown in the app. You can change this later in Settings.",
+  "brandMadeFor": "Made for {name}",
+  "@brandMadeFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brandMonogram": "Monogram",
+  "brandMonogramDisc": "C · Disc",
+  "brandMonogramHelp": "Drawn from your initials; used when no logo is chosen.",
+  "brandMonogramRing": "A · Ring",
+  "brandMonogramSeal": "B · Seal",
+  "brandName": "Name",
+  "brandNameHi": "Name in Hindi",
+  "brandNameNeeded": "Add a name to print a letterhead.",
+  "brandNoSignature": "None: reports leave a line to sign on",
+  "brandPhone": "Phone / WhatsApp",
+  "brandPreparedBy": "End reports with “Prepared by”, the date and the signature",
+  "brandPreview": "Letterhead preview",
+  "brandRemoveSignature": "Remove signature",
+  "brandSignature": "Signature",
+  "brandSignatureSet": "Signature set",
+  "brandTitle": "Title or qualification",
+  "brandTitleHi": "Title in Hindi",
+  "brandTitleHint": "e.g. Jyotish Acharya",
+  "brandLogoHelp": "The mark goes in small places (side bar, top bar, later report pages); the logo with your name goes at the top of the report's first page, in place of the printed name.",
+  "brandWordmark": "Logo with name (wide)",
+  "brandNoWordmark": "None: the mark and the name print side by side",
+  "brandWordmarkSet": "Logo with name set ({kb} KB)",
+  "@brandWordmarkSet": {
+    "placeholders": {
+      "kb": {
+        "type": "int"
+      }
+    }
+  },
+  "brandChooseWordmark": "Choose logo with name…",
+  "brandRemoveWordmark": "Remove logo with name",
+  "brandWebsite": "Website",
+  "brandWelcome": "Welcome, {name}",
+  "@brandWelcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brandWindowTitle": "Phalit — {name}",
+  "@brandWindowTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brandYourPractice": "Your practice",
+  "kpTabCuspSubLords": "Cusp sub lords",
+  "kpTabEphemeris": "KP ephemeris",
+  "kpCuspSubLordsTitle": "Cuspal sub lords and the houses they signify",
+  "kpSubLordSignifies": "Sub lord signifies",
+  "kpCuspTapHint": "Select a cusp to see its chain and sources.",
+  "kpOccupiesOwns": "in house {house}; owns {owns}",
+  "@kpOccupiesOwns": {
+    "placeholders": {
+      "house": {
+        "type": "int"
+      },
+      "owns": {
+        "type": "String"
+      }
+    }
+  },
+  "kpCuspChain": "Cusp {n}: the sub lord's chain",
+  "@kpCuspChain": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kpSubInStarOf": "{planet} is in the star of",
+  "@kpSubInStarOf": {
+    "placeholders": {
+      "planet": {
+        "type": "String"
+      }
+    }
+  },
+  "kpThroughStarLord": "Through its star lord {planet}",
+  "@kpThroughStarLord": {
+    "placeholders": {
+      "planet": {
+        "type": "String"
+      }
+    }
+  },
+  "kpItself": "{planet} itself",
+  "@kpItself": {
+    "placeholders": {
+      "planet": {
+        "type": "String"
+      }
+    }
+  },
+  "kpByLevel": "In the house significator table",
+  "kpCuspSubSources": "KSK, Reader III: a cusp's sub lord decides whether the matters of that house come to pass (pp. 136, 144-145); a planet signifies the houses that its star lord and it occupy and own (pp. 144-146); significator levels (p. 182).",
+  "kpPreviousDay": "Earlier",
+  "kpNextDay": "Later",
+  "kpDays": "Days",
+  "kpOtherPlanets": "Other planets",
+  "kpWithSubSub": "Sub-subs (lagna, Moon)",
+  "kpStar": "Star",
+  "kpSub": "Sub",
+  "kpSubSub": "Sub-sub",
+  "kpTime": "Time",
+  "kpEnters": "Enters",
+  "kpEphemerisTitle": "Sign, star and sub changes ({n})",
+  "@kpEphemerisTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kpEphemerisNote": "Times in {zone}, when the body enters the new division; lords are those of the division entered. Lagna for the chart's place. (R) = entered moving backwards.",
+  "@kpEphemerisNote": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "kpNodeFromProfile": "The node follows the chart's profile",
+  "kpHoraryQuestion": "Question",
+  "kpHoraryMomentAt": "Moment and place: {moment}, {place}",
+  "@kpHoraryMomentAt": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "kpHorarySave": "Save question",
+  "kpHorarySavedOn": "Saved question of {moment}",
+  "@kpHorarySavedOn": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "kpHoraryNew": "New question",
+  "kpHoraryLog": "Horary questions for this chart",
+  "kpHoraryLogEmpty": "No horary questions saved for this chart yet.",
+  "kpHoraryNo": "No.",
+  "kpHoraryOpen": "Select to open",
+  "rulesPhal": "Phal",
+  "rulesPhalAntar": "{planet} antardasha in the {maha} mahadasha · {from} – {to}",
+  "@rulesPhalAntar": {
+    "placeholders": {
+      "planet": {
+        "type": "String"
+      },
+      "maha": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesPhalDasha": "Running periods",
+  "rulesPhalDraft": "Hindi readings are draft translations of our English, not yet reviewed by an astrologer.",
+  "rulesPhalHouse": "{n, select, 1{1st house} 2{2nd house} 3{3rd house} 4{4th house} 5{5th house} 6{6th house} 7{7th house} 8{8th house} 9{9th house} 10{10th house} 11{11th house} 12{12th house} other{{n}}}",
+  "@rulesPhalHouse": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesPhalHouseLord": "{house} ({sign}): its lord {planet} in the {lordHouse}",
+  "@rulesPhalHouseLord": {
+    "placeholders": {
+      "house": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "planet": {
+        "type": "String"
+      },
+      "lordHouse": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesPhalHouses": "The houses and their lords",
+  "rulesPhalIntro": "The client readings of the PDF report for this chart: houses by whole sign, the running dasha at the time cursor. Each reading cites its source.",
+  "rulesPhalLagna": "{sign} ascendant",
+  "@rulesPhalLagna": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesPhalMaha": "{planet} mahadasha · {from} – {to}",
+  "@rulesPhalMaha": {
+    "placeholders": {
+      "planet": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesPhalNext": "Coming antardashas",
+  "rulesPhalNone": "No reading from our texts applies here.",
+  "rulesPhalPlanetIn": "{planet} in the {house}, in {sign}",
+  "@rulesPhalPlanetIn": {
+    "placeholders": {
+      "planet": {
+        "type": "String"
+      },
+      "house": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesPhalPlanets": "The planets",
+  "reportPhalDetail": "Readings detail",
+  "reportPhalSummary": "Summary",
+  "reportPhalFull": "Full",
+  "rulesPhalWhy": "In this chart:",
+  "rulesPhalSupports": "What supports",
+  "rulesPhalWatch": "What to watch",
+  "rulesPhalTiming": "Timing",
+  "rulesPhalBoth": "The texts give both pictures here. Which one prevails depends on the whole chart and on the astrologer's judgement.",
+  "rulesPhalNakshatraSec": "Janma nakshatra",
+  "rulesPhalNakshatra": "Moon in {nakshatra}, pada {pada}",
+  "@rulesPhalNakshatra": {
+    "placeholders": {
+      "nakshatra": {
+        "type": "String"
+      },
+      "pada": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesPhalGocharSec": "Current transits on {date}",
+  "@rulesPhalGocharSec": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesPhalGochar": "{planet} · until {date}",
+  "@rulesPhalGochar": {
+    "placeholders": {
+      "planet": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

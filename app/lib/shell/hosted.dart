@@ -1,0 +1,207 @@
+/// The finished views (lib/views) as the shell hosts them: fed from the focused chart, its profile and the time cursor.
+library;
+
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../charts/kundli_chart.dart' show ChartHit;
+import '../data/db.dart';
+import '../data/engine.dart';
+import '../entry/birth_entry_dialog.dart' show showBirthEntry;
+import '../l10n/app_localizations.dart';
+import '../settings/app_settings.dart' show AppSettings;
+import '../src/rust/api/rules.dart';
+import '../src/rust/api/time.dart' show TimeChart;
+import '../ui/ui.dart';
+import '../views/kp/kp_view.dart';
+import '../views/rules/matchmaking_view.dart';
+import '../views/rules/phal_view.dart';
+import '../views/rules/rules_browser.dart';
+import '../views/slow.dart';
+import '../views/strength/ashtakavarga_view.dart';
+import '../views/strength/common.dart' show ChartInput;
+import '../views/strength/jaimini_view.dart';
+import '../views/strength/strength_view.dart';
+import '../views/strength/vargas_view.dart';
+import '../views/time/dasha_view.dart';
+import '../views/time/panchang_view.dart';
+import '../views/time/time_common.dart' show timeChartOf, tzOf;
+import '../views/time/transit_view.dart';
+import 'inspector.dart';
+import 'panels.dart';
+
+TimeChart _timeChart(Focused n) => timeChartOf(n.rec, n.profile);
+
+ChartInput _input(Focused n) => ChartInput(jdUt: n.rec.jdUt, lat: n.rec.lat, lon: n.rec.lon, sunrise: n.profile.sunrise,
+    style: n.chart.style, ayanamsa: n.profile.ayanamsa, trueNode: n.profile.trueNode);
+
+/// State of a view's options belongs to the chart and profile it was opened for.
+Key _key(String view, Focused n) => ValueKey('$view ${n.rec.id} ${n.profile.options}');
+
+Widget dashaView(Focused f) {
+  final n = f.natal;
+  return DashaView(key: _key('dasha', n), chart: _timeChart(n), cursor: f.cursor, year: n.profile.year,
+      balance: '${n.profile.options['balance']}', onCursor: f.onCursor);
+}
+
+Widget transitView(Focused f) =>
+    TransitView(key: _key('transit', f.natal), chart: _timeChart(f.natal), cursor: f.cursor, style: f.chart.style);
+
+Widget panchangView(Focused f) => PanchangView(key: _key('panchang', f.natal), lat: f.rec.lat, lon: f.rec.lon,
+    tz: tzOf(f.rec), cursor: f.cursor, sunrise: f.natal.profile.sunrise,
+    natalJd: f.natal.rec.kind == 'now' ? null : f.natal.rec.jdUt, ayanamsa: f.natal.profile.ayanamsa,
+    country: f.rec.country, admin1: f.rec.admin1);
+
+// These views follow the chart's ayanamsa and node but count houses by whole sign whatever the profile: the houses
+// chip says so with a lock, not a banner over each.
+Widget vargasView(Focused f) => VargasView(key: _key('vargas', f.natal), input: _input(f.natal));
+Widget strengthView(Focused f) => StrengthView(key: _key('strength', f.natal), input: _input(f.natal));
+Widget ashtakavargaView(Focused f) => AshtakavargaView(key: _key('akv', f.natal), input: _input(f.natal));
+Widget jaiminiView(Focused f) => JaiminiView(key: _key('jaimini', f.natal), input: _input(f.natal));
+
+/// KP: Placidus always, its own ayanamsa choice (KP New by default), the node from the chart's profile. Horary
+/// questions are judged at the home place (KSK: the judging astrologer's latitude, KP_SOURCES §7), else the chart's,
+/// and logged per chart in [db].
+Widget kpView(Focused f, [ChartDb? db]) {
+  final r = f.natal.rec;
+  final home = db == null ? null : AppSettings.homePlaceIn(db);
+  // a horary chart at the judging place, its clock time read there as the Now chart does (workspace nowRecord)
+  ChartRecord horary(double jd) {
+    final p = home ?? Place(id: r.placeId ?? 0, name: r.placeName.split(',').first, admin1: r.admin1,
+        country: r.country, lat: r.lat, lon: r.lon, population: 0, tz: r.tzZone);
+    final utc = utcFromJd(jd);
+    var (off, zone) = (0, p.tz);
+    try {
+      final t = f.engine.toLocal(naiveSeconds(utc), p);
+      (off, zone) = (t.offset.toInt(), t.zoneName);
+    } catch (_) {} // no zone data: UT
+    return ChartRecord(
+      name: '', kind: 'horary', birthLocal: utc.add(Duration(seconds: off)).toIso8601String().substring(0, 19),
+      placeName: [p.name, ?p.admin1, ?p.country].join(', '), placeId: p.id == 0 ? null : p.id, lat: p.lat,
+      lon: p.lon, country: p.country, admin1: p.admin1, tzZone: p.tz,
+      tzChoice: {'label': zone, 'source_rule': 'iana:${p.tz}', 'offset': off}, utcOffsetS: off, jdUt: jd, profileId: 'kp');
+  }
+  return KpView(key: ValueKey('kp ${r.id}'), jdUt: r.jdUt, lat: r.lat, lon: r.lon, cursorJd: jdFromUtc(f.cursor),
+      style: f.chart.style, trueNode: f.natal.profile.trueNode, db: db, clientId: r.kind == 'now' ? null : r.id,
+      horaryRecord: db == null ? null : horary,
+      onCursor: f.onCursor == null ? null : (jd) => f.onCursor!(utcFromJd(jd)));
+}
+
+Birth birthOf(ChartRecord r) {
+  final t = utcFromJd(r.jdUt);
+  return Birth(year: t.year, month: t.month, day: t.day,
+      hourUt: t.hour + t.minute / 60 + (t.second + t.millisecond / 1000) / 3600, lat: r.lat, lon: r.lon);
+}
+
+/// The rule evaluation for a chart (async in the engine, cached here by its inputs).
+Widget withRules(Focused f, Widget Function(List<RuleItem>) build) {
+  final n = f.natal;
+  final b = birthOf(n.rec);
+  final o = RulesOptions(
+      sex: switch (n.rec.sex) { 'm' => 'male', 'f' => 'female', _ => null },
+      karakaScheme: '${n.profile.options['karakas']}', upapadaRule: 'a12', ayanamsa: n.profile.ayanamsa,
+      trueNode: n.profile.trueNode);
+  // keyed by chart: a switch never shows the previous chart's rules while the new ones compute (review P1-7)
+  return Slow<List<RuleItem>>(key: ValueKey('rules ${n.rec.id}'), args: ('rules', b, o), call: () => chartRules(birth: b, options: o), builder: build);
+}
+
+Widget yogasView(Focused f) => withRules(f, (r) => RulesBrowser(rules: r, phal: phalView(f)));
+
+/// The client readings (the PDF's Readings page) for the chart's ayanamsa and node, the dasha running at the cursor.
+Widget phalView(Focused f) {
+  final n = f.natal;
+  final b = birthOf(n.rec);
+  final o = RulesOptions(karakaScheme: '8', upapadaRule: 'a12', ayanamsa: n.profile.ayanamsa, trueNode: n.profile.trueNode);
+  final now = jdFromUtc(f.cursor);
+  return Slow<List<PhalGroup>>(
+    key: ValueKey('phal ${n.rec.id}'),
+    args: ('phal', b, o, now, n.profile.year),
+    call: () => chartPhal(birth: b, options: o, nowJd: now, year: n.profile.year),
+    builder: (g) => PhalView(groups: g, date: (jd) => zoned(atChart(f.engine, n.rec, jd), time: false)),
+  );
+}
+
+/// Phone: a tap on a chart opens the Inspector for the planet (else the house) as a bottom sheet of about half the
+/// height: its facts first, then the rules that involve it.
+void showRulesFor(BuildContext context, Focused f, ChartHit hit) {
+  final planet = planetOfAbbr(hit.body?.abbr);
+  final sel = (planet: planet, house: planet == null ? hit.house : null, dasha: null);
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    builder: (ctx) {
+      final h = MediaQuery.sizeOf(ctx).height;
+      return SizedBox(
+        height: math.min(h * 0.9, math.max(h * 0.5, 360)),
+        child: Inspector(Focused(f.chart, f.engine, f.cursor, selected: sel), onClose: () => Navigator.pop(ctx)),
+      );
+    },
+  );
+}
+
+/// Matchmaking of the focused chart with another chart from the database; groom and bride by the charts' sex.
+/// Never blank: without a partner it says what to do and offers a type-ahead, recent charts and "New chart".
+class MatchPane extends StatefulWidget {
+  const MatchPane(this.f, this.db, {super.key});
+  final Focused f;
+  final ChartDb db;
+
+  @override
+  State<MatchPane> createState() => _MatchPaneState();
+}
+
+class _MatchPaneState extends State<MatchPane> {
+  String? other;
+
+  Future<void> _newPartner() async {
+    final c = await showBirthEntry(context, widget.f.engine, profileId: widget.f.rec.profileId);
+    if (c == null) return;
+    widget.db.save(c);
+    setState(() => other = c.id);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final me = widget.f.natal.rec;
+    final others = widget.db.list().where((c) => c.id != me.id).toList();
+    final o = others.where((c) => c.id == other).firstOrNull;
+    final l = L.of(context);
+    void pick(String id) => setState(() => other = id);
+    final bar = Padding(
+      padding: const EdgeInsets.all(Space.m),
+      child: Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        MatchPartnerPicker(charts: {for (final c in others) c.id: c.name}, value: o?.id, onChanged: pick),
+        OutlinedButton.icon(onPressed: _newPartner, icon: const Icon(Icons.add, size: 18), label: Text(l.newChart)),
+      ]),
+    );
+    if (o == null) {
+      // the opposite sex first: the likely partners
+      final recent = [...others]..sort((a, b) => (a.sex != null && a.sex != me.sex ? 0 : 1).compareTo(b.sex != null && b.sex != me.sex ? 0 : 1));
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        bar,
+        Expanded(
+          child: EmptyState(
+            l.matchPickPartner,
+            action: Wrap(spacing: Space.s, runSpacing: Space.s, alignment: WrapAlignment.center, children: [
+              for (final c in recent.take(6)) ActionChip(label: Text(c.name), onPressed: () => pick(c.id)),
+            ]),
+          ),
+        ),
+      ]);
+    }
+    final (g, b) = me.sex == 'f' ? (o, me) : (me, o);
+    final f = widget.f;
+    // both D1 charts in the focused chart's style
+    Widget d1(ChartRecord r) => chartOf(context, Focused(OpenChart(r)..style = f.chart.style, f.engine, f.cursor));
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      bar,
+      Expanded(
+        child: MatchmakingScreen(key: ValueKey('${g.id} ${b.id}'), groom: birthOf(g), bride: birthOf(b),
+            groomName: g.name, brideName: b.name, groomChart: d1(g), brideChart: d1(b)),
+      ),
+    ]);
+  }
+}

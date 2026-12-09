@@ -1,0 +1,748 @@
+# Janma nakshatra phal: the Moon's birth nakshatra (content/phal/README.md, "Janma nakshatra phal").
+# Hindi fields (text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Condition = the Moon's sidereal longitude inside the nakshatra's 13 deg 20 min span, built from sign_count and
+# degree_in_sign (no nakshatra primitive exists); `nakshatra:` names the star as in content/reference/dashas.yaml.
+# Sources: Brihat Jataka 16 (BS 100 repeats the same verses), Jataka Parijata 9.85-91, Raman HPA ch. XXXVI pp. 276-277.
+# None of these sources gives pada-level character readings, so there are none here.
+
+- id: phal_nk_ashvini
+  topic: personality
+  nakshatra: ashvini
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [aries], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 13.333333333333334}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.1'}
+  - {book: 'Jataka Parijata', ref: '9.85'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 276'}
+  text: >-
+    The texts describe a bright, capable person: attractive, liked by others, quick to learn and skilled with the hands.
+    Ornament, style and presentation matter to them. Intelligence, modesty, a good name and a generally comfortable life
+    are promised. The gift here is practical cleverness, and it works best when it is given a clear goal.
+  text_hi: >-
+    शास्त्र इस नक्षत्र के जातक को तेजस्वी और कुशल बताते हैं: आकर्षक रूप, लोकप्रियता, शीघ्र सीखने की क्षमता और हाथ के काम
+    में निपुणता। सजने-सँवरने और प्रस्तुति में रुचि रहती है। बुद्धि, विनम्रता, यश और सामान्यतः सुखी जीवन का संकेत है। यह
+    व्यावहारिक चतुराई स्पष्ट लक्ष्य मिलने पर सबसे अच्छा फल देती है।
+  hi_status: draft
+
+- id: phal_nk_bharani
+  topic: personality
+  nakshatra: bharani
+  tier: primary
+  tone: mixed
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [aries], min: 1}}, {degree_in_sign: {point: moon, min: 13.333333333333334, max: 26.666666666666668}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.1'}
+  - {book: 'Jataka Parijata', ref: '9.85'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 276'}
+  text: >-
+    Determination is the keynote: once a decision is made, it is carried through, and Varahamihira adds truthfulness,
+    sound health, skill and contentment. Money tends to come. Later texts note a hard, stubborn streak and a habit of
+    forgetting favours, so warmth and gratitude are worth cultivating. Used well, the same firmness makes a reliable
+    finisher.
+  text_hi: >-
+    दृढ़ निश्चय इस नक्षत्र की पहचान है: एक बार निर्णय हो जाए तो काम पूरा किया जाता है, और वराहमिहिर सत्यनिष्ठा, अच्छा
+    स्वास्थ्य, कुशलता और संतोष भी जोड़ते हैं। धन आने की प्रवृत्ति रहती है। बाद के ग्रंथ कठोर, हठी स्वभाव और उपकार भूल
+    जाने की आदत की ओर संकेत करते हैं, इसलिए आत्मीयता और कृतज्ञता सजगता से विकसित करनी चाहिए। सही दिशा में यही दृढ़ता
+    भरोसेमंद कार्य-निष्पादक बनाती है।
+  hi_status: draft
+
+- id: phal_nk_bharani_sens
+  topic: personality
+  nakshatra: bharani
+  tier: primary
+  tone: challenging
+  sensitive: true
+  condition: {all: [{sign_count: {planets: [moon], signs: [aries], min: 1}}, {degree_in_sign: {point: moon, min: 13.333333333333334, max: 26.666666666666668}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.1'}
+  - {book: 'Jataka Parijata', ref: '9.85'}
+  text: >-
+    Jataka Parijata adds a frank moral caution for this star: a pull toward relationships outside marriage, and a harsh
+    or ungrateful manner when crossed. Varahamihira's verse does not say this. The two readings are weighed against the
+    Moon's strength, the seventh house and Venus before anything is said to a client.
+  text_hi: >-
+    जातक पारिजात इस नक्षत्र के लिए एक स्पष्ट नैतिक चेतावनी जोड़ता है: विवाहेतर संबंधों की ओर झुकाव, और विरोध होने पर
+    कठोर या कृतघ्न व्यवहार। वराहमिहिर के श्लोक में यह बात नहीं है। जातक से कुछ कहने से पहले दोनों पाठों को चंद्र के बल,
+    सप्तम भाव और शुक्र के साथ तौला जाता है।
+  hi_status: draft
+
+- id: phal_nk_krittika
+  topic: personality
+  nakshatra: krittika
+  tier: primary
+  tone: mixed
+  sensitive: false
+  condition: {any: [{all: [{sign_count: {planets: [moon], signs: [aries], min: 1}}, {degree_in_sign: {point: moon, min: 26.666666666666668, max: 30}}]}, {all: [{sign_count: {planets: [moon], signs: [taurus], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 10}}]}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.2'}
+  - {book: 'Jataka Parijata', ref: '9.85'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 276'}
+  text: >-
+    A strong, radiant presence with a wide reputation is the classical picture, and Jataka Parijata adds a commanding
+    manner and wealth earned through learning. Appetites are large, for food and for life, and moods can change quickly.
+    Moderation in habits and steadiness in relationships let this natural authority and fame work fully.
+  text_hi: >-
+    प्रबल, तेजस्वी व्यक्तित्व और दूर तक फैला यश इस नक्षत्र का शास्त्रीय चित्र है; जातक पारिजात प्रभावशाली व्यवहार और
+    विद्या से अर्जित धन भी जोड़ता है। भोजन और जीवन दोनों की भूख बड़ी होती है, और मनोदशा जल्दी बदल सकती है। आदतों में
+    संयम और संबंधों में स्थिरता से यह स्वाभाविक अधिकार और यश पूरी तरह फलता है।
+  hi_status: draft
+
+- id: phal_nk_krittika_sens
+  topic: personality
+  nakshatra: krittika
+  tier: primary
+  tone: challenging
+  sensitive: true
+  condition: {any: [{all: [{sign_count: {planets: [moon], signs: [aries], min: 1}}, {degree_in_sign: {point: moon, min: 26.666666666666668, max: 30}}]}, {all: [{sign_count: {planets: [moon], signs: [taurus], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 10}}]}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.2'}
+  - {book: 'Jataka Parijata', ref: '9.85'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 276'}
+  text: >-
+    Varahamihira and Jataka Parijata both state that this star inclines a person toward other people's partners, and
+    Raman repeats it. It is a classical tendency, not a verdict, and is read only together with the seventh house, Venus
+    and the Moon's strength.
+  text_hi: >-
+    वराहमिहिर और जातक पारिजात दोनों कहते हैं कि यह नक्षत्र व्यक्ति को पर-स्त्री/पर-पुरुष की ओर झुकाता है, और रमन भी यही
+    दोहराते हैं। यह शास्त्रीय प्रवृत्ति है, निर्णय नहीं, और इसे केवल सप्तम भाव, शुक्र और चंद्र के बल के साथ पढ़ा जाता
+    है।
+  hi_status: draft
+
+- id: phal_nk_rohini
+  topic: personality
+  nakshatra: rohini
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [taurus], min: 1}}, {degree_in_sign: {point: moon, min: 10, max: 23.333333333333332}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.2'}
+  - {book: 'Jataka Parijata', ref: '9.85'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 276'}
+  text: >-
+    One of the most favourably described stars: truthful, clean in habits, pleasant in speech, attractive and steady in
+    opinions, with no eye on what belongs to others. Jataka Parijata adds sharp insight into people and a slim build.
+    Reputation grows from reliability. The one caution is to use that insight into others' weak points kindly.
+  text_hi: >-
+    सबसे शुभ वर्णित नक्षत्रों में से एक: सत्यवादी, स्वच्छ आदतों वाला, मधुरभाषी, आकर्षक और विचारों में स्थिर, दूसरों की
+    वस्तु पर दृष्टि न रखने वाला। जातक पारिजात लोगों की गहरी परख और दुबली काया भी जोड़ता है। विश्वसनीयता से यश बढ़ता है।
+    एकमात्र सावधानी यह है कि दूसरों की कमज़ोरियों की इस परख का उपयोग दयालुता से हो।
+  hi_status: draft
+
+- id: phal_nk_rohini_sens
+  topic: personality
+  nakshatra: rohini
+  tier: primary
+  tone: challenging
+  sensitive: true
+  condition: {all: [{sign_count: {planets: [moon], signs: [taurus], min: 1}}, {degree_in_sign: {point: moon, min: 10, max: 23.333333333333332}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.2'}
+  - {book: 'Jataka Parijata', ref: '9.85'}
+  - {book: 'Brihat Jataka', ref: '16, translator''s closing note'}
+  text: >-
+    Jataka Parijata, unlike Varahamihira, lists an attraction to other people's partners for this star. It is read only
+    alongside the seventh house, Venus and the Moon's strength, and Varahamihira's wholly favourable verse is given
+    equal weight. The translator of Brihat Jataka notes that a star's results come in full only when the Moon is strong.
+  text_hi: >-
+    जातक पारिजात, वराहमिहिर के विपरीत, इस नक्षत्र के लिए पर-स्त्री/पर-पुरुष के प्रति आकर्षण बताता है। इसे केवल सप्तम
+    भाव, शुक्र और चंद्र के बल के साथ पढ़ा जाता है, और वराहमिहिर के पूर्णतः शुभ श्लोक को समान महत्व दिया जाता है।
+    बृहज्जातक के अनुवादक की टिप्पणी है कि नक्षत्र के फल पूर्ण रूप से तभी मिलते हैं जब चंद्र बलवान हो।
+  hi_status: draft
+
+- id: phal_nk_mrigashira
+  topic: personality
+  nakshatra: mrigashira
+  tier: primary
+  tone: mixed
+  sensitive: false
+  condition: {any: [{all: [{sign_count: {planets: [moon], signs: [taurus], min: 1}}, {degree_in_sign: {point: moon, min: 23.333333333333332, max: 30}}]}, {all: [{sign_count: {planets: [moon], signs: [gemini], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 6.666666666666667}}]}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.3'}
+  - {book: 'Jataka Parijata', ref: '9.86'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 276'}
+  text: >-
+    A quick, curious and articulate mind, energetic and able in many fields, with a liking for comfort and pleasure; the
+    texts expect wealth. The other side is restlessness: opinions shift, plans change, and nerve can fail at the
+    decisive moment. Jataka Parijata adds a gentle nature and love of travel. Health benefits from regular routines.
+  text_hi: >-
+    तेज़, जिज्ञासु और वाक्पटु बुद्धि, ऊर्जावान और कई क्षेत्रों में सक्षम, सुख-सुविधा का प्रेमी; शास्त्र धन की आशा करते
+    हैं। दूसरा पक्ष अस्थिरता है: राय बदलती है, योजनाएँ बदलती हैं, और निर्णायक क्षण में साहस डगमगा सकता है। जातक पारिजात
+    सौम्य स्वभाव और यात्रा-प्रेम जोड़ता है। नियमित दिनचर्या स्वास्थ्य के लिए लाभदायक है।
+  hi_status: draft
+
+- id: phal_nk_ardra
+  topic: personality
+  nakshatra: ardra
+  tier: primary
+  tone: challenging
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [gemini], min: 1}}, {degree_in_sign: {point: moon, min: 6.666666666666667, max: 20}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.3'}
+  - {book: 'Jataka Parijata', ref: '9.86'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 276'}
+  text: >-
+    The classical portrait is the most demanding of the twenty-seven: a sharp, proud and quick-tempered nature that can
+    be guarded or calculating with others, and money that comes unevenly. Jataka Parijata also credits great strength
+    and stamina, and Raman notes real skill. Honesty, patience and generosity of spirit turn this intensity into an
+    asset.
+  text_hi: >-
+    इस नक्षत्र का शास्त्रीय चित्र सत्ताईस में सबसे कठिन है: तीखा, अभिमानी और शीघ्र क्रोधी स्वभाव जो दूसरों के साथ संकोची
+    या हिसाबी हो सकता है, और धन का असमान आगमन। जातक पारिजात बड़ा बल और सहनशक्ति भी बताता है, और रमन वास्तविक कुशलता का
+    उल्लेख करते हैं। ईमानदारी, धैर्य और उदारता इस तीव्रता को गुण में बदल देते हैं।
+  hi_status: draft
+
+- id: phal_nk_ardra_sens
+  topic: personality
+  nakshatra: ardra
+  tier: primary
+  tone: challenging
+  sensitive: true
+  condition: {all: [{sign_count: {planets: [moon], signs: [gemini], min: 1}}, {degree_in_sign: {point: moon, min: 6.666666666666667, max: 20}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.3'}
+  - {book: 'Jataka Parijata', ref: '9.86'}
+  text: >-
+    Varahamihira's verse for this star is unusually harsh, listing cruelty, ingratitude and wrongdoing. Such statements
+    describe a tendency to be watched, not a judgement of the person, and the translator's note to Brihat Jataka 16 says
+    these results come fully only when the Moon is strong.
+  text_hi: >-
+    वराहमिहिर का इस नक्षत्र का श्लोक असामान्य रूप से कठोर है: क्रूरता, कृतघ्नता और दुष्कर्म। ऐसे कथन सावधान रहने योग्य
+    प्रवृत्ति बताते हैं, व्यक्ति पर निर्णय नहीं, और बृहज्जातक 16 पर अनुवादक की टिप्पणी कहती है कि ये फल पूर्णतः तभी आते
+    हैं जब चंद्र बलवान हो।
+  hi_status: draft
+
+- id: phal_nk_punarvasu
+  topic: personality
+  nakshatra: punarvasu
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {any: [{all: [{sign_count: {planets: [moon], signs: [gemini], min: 1}}, {degree_in_sign: {point: moon, min: 20, max: 30}}]}, {all: [{sign_count: {planets: [moon], signs: [cancer], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 3.3333333333333335}}]}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.4'}
+  - {book: 'Jataka Parijata', ref: '9.86'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 276'}
+  text: >-
+    A good-natured, patient and self-controlled person who is easily contented and does not chase excess. Jataka
+    Parijata adds a poetic gift and a name for wealth and strength. Varahamihira notes a slower grasp in some matters
+    and a constitution that needs care, including plenty of fluids. Contentment is the great strength of this star.
+  text_hi: >-
+    सुशील, धैर्यवान और संयमी व्यक्ति जो थोड़े में संतुष्ट रहता है और अति के पीछे नहीं भागता। जातक पारिजात काव्य-प्रतिभा
+    और धन तथा बल की ख्याति जोड़ता है। वराहमिहिर कुछ विषयों में धीमी समझ और देखभाल माँगने वाली प्रकृति बताते हैं, जिसमें
+    पर्याप्त जल लेना भी शामिल है। संतोष इस नक्षत्र की सबसे बड़ी शक्ति है।
+  hi_status: draft
+
+- id: phal_nk_pushya
+  topic: personality
+  nakshatra: pushya
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [cancer], min: 1}}, {degree_in_sign: {point: moon, min: 3.3333333333333335, max: 16.666666666666668}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.5'}
+  - {book: 'Jataka Parijata', ref: '9.86'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 276'}
+  text: >-
+    A calm and self-possessed nature, well liked, learned and drawn to duty and charity. The texts promise wealth, the
+    regard of those in authority and a supportive family circle, and Jataka Parijata stresses respect for teachers and
+    the sacred. Few stars are described so uniformly well; the main task is to stay generous as resources grow.
+  text_hi: >-
+    शांत और आत्मसंयमी स्वभाव, लोकप्रिय, विद्वान और कर्तव्य तथा दान की ओर झुका हुआ। शास्त्र धन, अधिकारियों का सम्मान और
+    सहयोगी परिवार का वचन देते हैं, और जातक पारिजात गुरुजनों और धर्म के प्रति आदर पर बल देता है। बहुत कम नक्षत्रों का
+    वर्णन इतना एकरूप शुभ है; मुख्य कार्य यह है कि साधन बढ़ने के साथ उदारता बनी रहे।
+  hi_status: draft
+
+- id: phal_nk_ashlesha
+  topic: personality
+  nakshatra: ashlesha
+  tier: primary
+  tone: challenging
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [cancer], min: 1}}, {degree_in_sign: {point: moon, min: 16.666666666666668, max: 30}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.5'}
+  - {book: 'Jataka Parijata', ref: '9.87'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 276'}
+  text: >-
+    The texts describe a shrewd, self-protective nature: watchful, private, quick to anger and inclined to keep
+    resources close. Gratitude and plain dealing do not come automatically and are worth deliberate effort. The same
+    shrewdness gives a keen sense of people's motives, which serves well in negotiation, research or any work that needs
+    discretion.
+  text_hi: >-
+    शास्त्र एक चतुर, आत्मरक्षक स्वभाव बताते हैं: सजग, निजी, शीघ्र क्रोधी और साधनों को अपने पास रखने वाला। कृतज्ञता और
+    सीधा व्यवहार अपने-आप नहीं आते, इनके लिए सचेत प्रयास करना चाहिए। यही चतुराई लोगों के उद्देश्यों की गहरी समझ देती है,
+    जो बातचीत, शोध या गोपनीयता माँगने वाले कार्यों में बहुत काम आती है।
+  hi_status: draft
+
+- id: phal_nk_ashlesha_sens
+  topic: personality
+  nakshatra: ashlesha
+  tier: primary
+  tone: challenging
+  sensitive: true
+  condition: {all: [{sign_count: {planets: [moon], signs: [cancer], min: 1}}, {degree_in_sign: {point: moon, min: 16.666666666666668, max: 30}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.5'}
+  - {book: 'Jataka Parijata', ref: '9.87'}
+  - {book: 'Brihat Jataka', ref: '16, translator''s closing note'}
+  text: >-
+    Varahamihira and Jataka Parijata both attach moral warnings to this star: deceit, ingratitude and improper conduct.
+    These describe a pull to be aware of, and the Moon's strength and benefic influences on it can soften them a great
+    deal. The translator of Brihat Jataka notes that a star's results come in full only when the Moon is strong.
+  text_hi: >-
+    वराहमिहिर और जातक पारिजात दोनों इस नक्षत्र के साथ नैतिक चेतावनियाँ जोड़ते हैं: छल, कृतघ्नता और अनुचित आचरण। ये एक
+    झुकाव बताते हैं जिसके प्रति सजग रहना है, और चंद्र का बल तथा उस पर शुभ प्रभाव इन्हें बहुत हद तक नरम कर सकते हैं।
+    बृहज्जातक के अनुवादक की टिप्पणी है कि नक्षत्र के फल पूर्ण रूप से तभी मिलते हैं जब चंद्र बलवान हो।
+  hi_status: draft
+
+- id: phal_nk_magha
+  topic: personality
+  nakshatra: magha
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [leo], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 13.333333333333334}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.6'}
+  - {book: 'Jataka Parijata', ref: '9.87'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    A person of means and standing, with people working under them, a liking for comfort and the drive to take on large
+    undertakings. Respect for ancestors, family tradition and religious duty is strong. Jataka Parijata adds pride, a
+    keen sense of honour and a spouse whose word carries weight at home.
+  text_hi: >-
+    साधन-संपन्न और प्रतिष्ठित व्यक्ति, जिसके अधीन लोग काम करते हैं, सुख-सुविधा का प्रेमी और बड़े कार्य उठाने का साहसी।
+    पितरों, कुल-परंपरा और धर्म-कर्तव्य के प्रति गहरा आदर रहता है। जातक पारिजात अभिमान, मान-सम्मान की तीव्र भावना और घर
+    में प्रभावी जीवनसाथी भी जोड़ता है।
+  hi_status: draft
+
+- id: phal_nk_purva_phalguni
+  topic: personality
+  nakshatra: purva_phalguni
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [leo], min: 1}}, {degree_in_sign: {point: moon, min: 13.333333333333334, max: 26.666666666666668}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.6'}
+  - {book: 'Jataka Parijata', ref: '9.87'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Charming and generous, with a pleasant way of speaking and an attractive presence. The texts link this star with
+    travel and with service to government or people in power. Jataka Parijata notes a restless, romantic streak and some
+    impulsive choices, so steadiness in commitments brings out the best of this warm nature.
+  text_hi: >-
+    आकर्षक और उदार, मधुर वाणी और सुंदर व्यक्तित्व वाला। शास्त्र इस नक्षत्र को यात्रा और शासन या प्रभावशाली लोगों की सेवा
+    से जोड़ते हैं। जातक पारिजात बेचैन, रोमानी स्वभाव और कुछ आवेगपूर्ण निर्णयों की ओर संकेत करता है, इसलिए प्रतिबद्धताओं
+    में स्थिरता इस स्नेही स्वभाव का सर्वोत्तम रूप सामने लाती है।
+  hi_status: draft
+
+- id: phal_nk_uttara_phalguni
+  topic: personality
+  nakshatra: uttara_phalguni
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {any: [{all: [{sign_count: {planets: [moon], signs: [leo], min: 1}}, {degree_in_sign: {point: moon, min: 26.666666666666668, max: 30}}]}, {all: [{sign_count: {planets: [moon], signs: [virgo], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 10}}]}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.7'}
+  - {book: 'Jataka Parijata', ref: '9.87'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Well liked and comfortable in life, with wealth that comes through knowledge or skill. The texts add self-respect,
+    good judgement and gratitude toward those who help. Raman stresses property built by one's own effort. A steady,
+    reliable star whose rewards grow with education.
+  text_hi: >-
+    लोकप्रिय और सुखी जीवन, जिसमें धन विद्या या कौशल से आता है। शास्त्र आत्मसम्मान, अच्छा विवेक और सहायकों के प्रति
+    कृतज्ञता भी जोड़ते हैं। रमन अपने परिश्रम से बनाई संपत्ति पर बल देते हैं। एक स्थिर, भरोसेमंद नक्षत्र जिसका फल शिक्षा
+    के साथ बढ़ता है।
+  hi_status: draft
+
+- id: phal_nk_hasta
+  topic: personality
+  nakshatra: hasta
+  tier: primary
+  tone: mixed
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [virgo], min: 1}}, {degree_in_sign: {point: moon, min: 10, max: 23.333333333333332}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.7'}
+  - {book: 'Jataka Parijata', ref: '9.88'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Energetic, resourceful and enterprising, with a bold manner that does not wait for permission. Jataka Parijata adds
+    wisdom, helpfulness and wealth. Varahamihira is blunter about a hard and reckless edge, so clear ethics and
+    moderation with drink are the classical advice. Channelled well, this is one of the most practical and productive
+    stars.
+  text_hi: >-
+    ऊर्जावान, साधन-संपन्न और उद्यमी, ऐसा साहसी व्यवहार जो अनुमति की प्रतीक्षा नहीं करता। जातक पारिजात बुद्धिमत्ता,
+    परोपकार और धन जोड़ता है। वराहमिहिर एक कठोर और लापरवाह पक्ष के बारे में अधिक स्पष्ट हैं, इसलिए स्पष्ट नैतिकता और
+    मद्यपान में संयम शास्त्रीय सलाह है। सही दिशा मिले तो यह सबसे व्यावहारिक और उत्पादक नक्षत्रों में से है।
+  hi_status: draft
+
+- id: phal_nk_hasta_sens
+  topic: personality
+  nakshatra: hasta
+  tier: primary
+  tone: challenging
+  sensitive: true
+  condition: {all: [{sign_count: {planets: [moon], signs: [virgo], min: 1}}, {degree_in_sign: {point: moon, min: 10, max: 23.333333333333332}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.7'}
+  - {book: 'Jataka Parijata', ref: '9.88'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Varahamihira's verse for this star lists drinking, a lack of compassion and theft, and Raman repeats part of it.
+    These are traditional warnings of a tendency, not statements about the person, and the rest of the chart decides how
+    far they apply.
+  text_hi: >-
+    वराहमिहिर का इस नक्षत्र का श्लोक मद्यपान, निर्दयता और चोरी गिनाता है, और रमन इसका कुछ अंश दोहराते हैं। ये प्रवृत्ति
+    की पारंपरिक चेतावनियाँ हैं, व्यक्ति के बारे में कथन नहीं, और शेष कुंडली तय करती है कि ये कितनी लागू होती हैं।
+  hi_status: draft
+
+- id: phal_nk_chitra
+  topic: personality
+  nakshatra: chitra
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {any: [{all: [{sign_count: {planets: [moon], signs: [virgo], min: 1}}, {degree_in_sign: {point: moon, min: 23.333333333333332, max: 30}}]}, {all: [{sign_count: {planets: [moon], signs: [libra], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 6.666666666666667}}]}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.8'}
+  - {book: 'Jataka Parijata', ref: '9.88'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Good looks and a love of colour, clothes and adornment are the classical marks of this star, with fine eyes and a
+    well-proportioned build. Jataka Parijata adds pride and a very private way of conducting affairs. Taste and visual
+    sense are strong and suit design, display or any work where appearance matters.
+  text_hi: >-
+    सुंदर रूप और रंग, वस्त्र तथा आभूषणों से प्रेम इस नक्षत्र के शास्त्रीय लक्षण हैं, साथ में सुंदर नेत्र और सुडौल शरीर।
+    जातक पारिजात अभिमान और अपने कार्यों को अत्यंत गोपनीय ढंग से करने की प्रवृत्ति जोड़ता है। रुचि और दृश्य-बोध प्रबल
+    होते हैं, जो डिज़ाइन, प्रदर्शन या रूप-प्रधान कार्यों के अनुकूल हैं।
+  hi_status: draft
+
+- id: phal_nk_chitra_sens
+  topic: personality
+  nakshatra: chitra
+  tier: primary
+  tone: challenging
+  sensitive: true
+  condition: {any: [{all: [{sign_count: {planets: [moon], signs: [virgo], min: 1}}, {degree_in_sign: {point: moon, min: 23.333333333333332, max: 30}}]}, {all: [{sign_count: {planets: [moon], signs: [libra], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 6.666666666666667}}]}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.8'}
+  - {book: 'Jataka Parijata', ref: '9.88'}
+  - {book: 'Brihat Jataka', ref: '16, translator''s closing note'}
+  text: >-
+    Jataka Parijata lists an attraction to other people's partners for this star; Varahamihira's verse does not. It is
+    read only alongside the seventh house, Venus and the Moon's strength. The translator of Brihat Jataka notes that a
+    star's results come in full only when the Moon is strong.
+  text_hi: >-
+    जातक पारिजात इस नक्षत्र के लिए पर-स्त्री/पर-पुरुष के प्रति आकर्षण बताता है; वराहमिहिर का श्लोक नहीं। इसे केवल सप्तम
+    भाव, शुक्र और चंद्र के बल के साथ पढ़ा जाता है। बृहज्जातक के अनुवादक की टिप्पणी है कि नक्षत्र के फल पूर्ण रूप से तभी
+    मिलते हैं जब चंद्र बलवान हो।
+  hi_status: draft
+
+- id: phal_nk_swati
+  topic: personality
+  nakshatra: swati
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [libra], min: 1}}, {degree_in_sign: {point: moon, min: 6.666666666666667, max: 20}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.8'}
+  - {book: 'Jataka Parijata', ref: '9.88'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Mild, self-controlled and kind, with pleasant speech and a sense of duty. The texts point to an aptitude for trade
+    and business, and Jataka Parijata adds wealth, comfort and respect for the learned and the sacred. Decisions may be
+    slow, but they are usually fair. A gentle star suited to commerce and service.
+  text_hi: >-
+    सौम्य, संयमी और दयालु, मधुर वाणी और कर्तव्य-बोध वाला। शास्त्र व्यापार और वाणिज्य की योग्यता बताते हैं, और जातक
+    पारिजात धन, सुख तथा विद्वानों और धर्म के प्रति आदर जोड़ता है। निर्णय धीमे हो सकते हैं, पर प्रायः न्यायपूर्ण होते
+    हैं। व्यापार और सेवा के अनुकूल एक कोमल नक्षत्र।
+  hi_status: draft
+  note: >-
+    BJ 16.8: Iyer's translation reads 'merciful', with 'unable to bear thirst' as a variant (the Sanskrit of BS 100.8 has
+    trsaluh, of BJ 16.8 krpaluh). The text uses neither.
+
+- id: phal_nk_vishakha
+  topic: personality
+  nakshatra: vishakha
+  tier: primary
+  tone: mixed
+  sensitive: false
+  condition: {any: [{all: [{sign_count: {planets: [moon], signs: [libra], min: 1}}, {degree_in_sign: {point: moon, min: 20, max: 30}}]}, {all: [{sign_count: {planets: [moon], signs: [scorpio], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 3.3333333333333335}}]}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.9'}
+  - {book: 'Jataka Parijata', ref: '9.88'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    A bright and articulate person, persuasive in speech and capable of making money. The texts warn of a competitive,
+    sometimes envious streak, a quick temper and a tendency to stir disputes, and Jataka Parijata credits victory over
+    rivals. Ambition is the engine here; generosity toward others' success keeps it healthy.
+  text_hi: >-
+    तेजस्वी और वाक्पटु व्यक्ति, बातों से प्रभावित करने वाला और धन कमाने में सक्षम। शास्त्र प्रतिस्पर्धी, कभी-कभी
+    ईर्ष्यालु स्वभाव, शीघ्र क्रोध और विवाद खड़े करने की प्रवृत्ति की चेतावनी देते हैं, और जातक पारिजात शत्रुओं पर विजय
+    बताता है। महत्वाकांक्षा यहाँ प्रेरक शक्ति है; दूसरों की सफलता के प्रति उदारता इसे स्वस्थ रखती है।
+  hi_status: draft
+
+- id: phal_nk_anuradha
+  topic: personality
+  nakshatra: anuradha
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [scorpio], min: 1}}, {degree_in_sign: {point: moon, min: 3.3333333333333335, max: 16.666666666666668}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.9'}
+  - {book: 'Jataka Parijata', ref: '9.89'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Wealth and recognition are promised, often earned away from the place of birth. Jataka Parijata adds pleasant
+    speech, respect and authority, and Raman mentions official positions. Travel and changes of residence are common.
+    Regular meals matter more than usual to this constitution, which does not handle hunger well.
+  text_hi: >-
+    धन और मान्यता का वचन है, जो प्रायः जन्मस्थान से दूर अर्जित होते हैं। जातक पारिजात मधुर वाणी, सम्मान और अधिकार जोड़ता
+    है, और रमन सरकारी पदों का उल्लेख करते हैं। यात्रा और निवास-परिवर्तन सामान्य हैं। इस प्रकृति के लिए नियमित भोजन
+    सामान्य से अधिक महत्वपूर्ण है, क्योंकि भूख सहन नहीं होती।
+  hi_status: draft
+
+- id: phal_nk_jyeshtha
+  topic: personality
+  nakshatra: jyeshtha
+  tier: primary
+  tone: mixed
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [scorpio], min: 1}}, {degree_in_sign: {point: moon, min: 16.666666666666668, max: 30}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.10'}
+  - {book: 'Jataka Parijata', ref: '9.89'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Contented and principled, with a real sense of religious duty, but with a small circle of close friends and a temper
+    that flares easily. Jataka Parijata adds authority and influence. Letting anger pass and investing in a few trusted
+    relationships are the classical keys to this star's success.
+  text_hi: >-
+    संतुष्ट और सिद्धांतवादी, धर्म-कर्तव्य की सच्ची भावना वाला, पर घनिष्ठ मित्र कम और क्रोध जल्दी भड़कने वाला। जातक
+    पारिजात अधिकार और प्रभाव जोड़ता है। क्रोध को जाने देना और कुछ विश्वसनीय संबंधों में निवेश करना इस नक्षत्र की सफलता
+    की शास्त्रीय कुंजी है।
+  hi_status: draft
+
+- id: phal_nk_jyeshtha_sens
+  topic: personality
+  nakshatra: jyeshtha
+  tier: primary
+  tone: challenging
+  sensitive: true
+  condition: {all: [{sign_count: {planets: [moon], signs: [scorpio], min: 1}}, {degree_in_sign: {point: moon, min: 16.666666666666668, max: 30}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.10'}
+  - {book: 'Jataka Parijata', ref: '9.89'}
+  - {book: 'Brihat Jataka', ref: '16, translator''s closing note'}
+  text: >-
+    Jataka Parijata lists an attraction to other people's partners for this star; Varahamihira's verse does not. It is
+    read only alongside the seventh house, Venus and the Moon's strength. The translator of Brihat Jataka notes that a
+    star's results come in full only when the Moon is strong.
+  text_hi: >-
+    जातक पारिजात इस नक्षत्र के लिए पर-स्त्री/पर-पुरुष के प्रति आकर्षण बताता है; वराहमिहिर का श्लोक नहीं। इसे केवल सप्तम
+    भाव, शुक्र और चंद्र के बल के साथ पढ़ा जाता है। बृहज्जातक के अनुवादक की टिप्पणी है कि नक्षत्र के फल पूर्ण रूप से तभी
+    मिलते हैं जब चंद्र बलवान हो।
+  hi_status: draft
+
+- id: phal_nk_mula
+  topic: personality
+  nakshatra: mula
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [sagittarius], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 13.333333333333334}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.10'}
+  - {book: 'Jataka Parijata', ref: '9.89'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Proud, wealthy and comfortable, with firm views and a peaceable nature that does not seek to hurt others. Jataka
+    Parijata adds a skilful tongue and a sharp, sometimes cunning mind, and warns against forgetting old favours. Steady
+    principles give this star staying power in whatever the native builds.
+  text_hi: >-
+    स्वाभिमानी, धनवान और सुखी, दृढ़ विचारों वाला और ऐसा शांत स्वभाव जो दूसरों को हानि नहीं पहुँचाना चाहता। जातक पारिजात
+    कुशल वाणी और तीक्ष्ण, कभी-कभी चालाक बुद्धि जोड़ता है, और पुराने उपकार न भूलने की चेतावनी देता है। स्थिर सिद्धांत इस
+    नक्षत्र को हर निर्माण में टिकाऊपन देते हैं।
+  hi_status: draft
+
+- id: phal_nk_purva_ashadha
+  topic: personality
+  nakshatra: purva_ashadha
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [sagittarius], min: 1}}, {degree_in_sign: {point: moon, min: 13.333333333333334, max: 26.666666666666668}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.11'}
+  - {book: 'Jataka Parijata', ref: '9.89'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    A loyal friend and a happy home life are the main promises, with a pleasing spouse. The texts describe self-respect
+    and a calm temperament, and the Brihat Samhita reading of the verse adds courage. Jataka Parijata notes some
+    changeability in conduct, but friendships, once made, are kept for life.
+  text_hi: >-
+    निष्ठावान मित्रता और सुखी गृहस्थ जीवन मुख्य वचन हैं, साथ में मनभावन जीवनसाथी। शास्त्र आत्मसम्मान और शांत स्वभाव
+    बताते हैं, और बृहत्संहिता का पाठ साहस भी जोड़ता है। जातक पारिजात आचरण में कुछ परिवर्तनशीलता बताता है, पर एक बार बनी
+    मित्रता जीवनभर निभती है।
+  hi_status: draft
+  note: >-
+    BJ 16.11 has 'mani' (proud); the same verse as BS 100.11 reads 'viro' (brave). Both are given.
+
+- id: phal_nk_uttara_ashadha
+  topic: personality
+  nakshatra: uttara_ashadha
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {any: [{all: [{sign_count: {planets: [moon], signs: [sagittarius], min: 1}}, {degree_in_sign: {point: moon, min: 26.666666666666668, max: 30}}]}, {all: [{sign_count: {planets: [moon], signs: [capricorn], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 10}}]}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.11'}
+  - {book: 'Jataka Parijata', ref: '9.90'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Courteous, principled and grateful, with many friends and broad goodwill. The texts add learning, calm, a
+    comfortable life and the respect of others. This is among the most uniformly praised stars; its strength is
+    character, and it rewards a life built on integrity.
+  text_hi: >-
+    विनम्र, सिद्धांतवादी और कृतज्ञ, अनेक मित्रों और व्यापक सद्भाव वाला। शास्त्र विद्या, शांति, सुखी जीवन और दूसरों का
+    सम्मान भी जोड़ते हैं। यह सबसे एकरूप प्रशंसित नक्षत्रों में से है; इसकी शक्ति चरित्र है, और यह ईमानदारी पर बने जीवन
+    को पुरस्कृत करता है।
+  hi_status: draft
+
+- id: phal_nk_shravana
+  topic: personality
+  nakshatra: shravana
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [capricorn], min: 1}}, {degree_in_sign: {point: moon, min: 10, max: 23.333333333333332}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.12'}
+  - {book: 'Jataka Parijata', ref: '9.90'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Prosperity, learning and a good name are the classical promises, with a generous-hearted spouse. Jataka Parijata
+    adds devotion, a sense of duty and a commanding position among peers. Knowledge is the key resource, and recognition
+    often follows it. Few stars are described so consistently well across the texts.
+  text_hi: >-
+    समृद्धि, विद्या और सुयश शास्त्रीय वचन हैं, साथ में उदार-हृदय जीवनसाथी। जातक पारिजात भक्ति, कर्तव्य-बोध और साथियों
+    में प्रमुख स्थान जोड़ता है। ज्ञान मुख्य पूँजी है, और मान्यता प्रायः उसके पीछे आती है। ग्रंथों में बहुत कम नक्षत्रों
+    का वर्णन इतना एकरूप शुभ है।
+  hi_status: draft
+
+- id: phal_nk_dhanishtha
+  topic: personality
+  nakshatra: dhanishtha
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {any: [{all: [{sign_count: {planets: [moon], signs: [capricorn], min: 1}}, {degree_in_sign: {point: moon, min: 23.333333333333332, max: 30}}]}, {all: [{sign_count: {planets: [moon], signs: [aquarius], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 6.666666666666667}}]}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.12'}
+  - {book: 'Jataka Parijata', ref: '9.90'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Wealthy, brave and fond of music, with a sturdy build and a hopeful, ambitious outlook. The texts note an
+    interesting pairing: open-handed in giving, yet keen on accumulating money. Balancing these two impulses is the main
+    lesson, and comfort and success generally follow.
+  text_hi: >-
+    धनवान, साहसी और संगीत-प्रेमी, मज़बूत काया और आशावादी, महत्वाकांक्षी दृष्टि वाला। शास्त्र एक रोचक मेल बताते हैं: दान
+    में खुला हाथ, फिर भी धन-संचय की तीव्र इच्छा। इन दोनों प्रवृत्तियों में संतुलन मुख्य सीख है, और सुख तथा सफलता प्रायः
+    साथ आते हैं।
+  hi_status: draft
+
+- id: phal_nk_shatabhisha
+  topic: personality
+  nakshatra: shatabhisha
+  tier: primary
+  tone: mixed
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [aquarius], min: 1}}, {degree_in_sign: {point: moon, min: 6.666666666666667, max: 20}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.13'}
+  - {book: 'Jataka Parijata', ref: '9.90'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Plain-spoken and independent, daring and hard to win over, with the ability to overcome opponents. Jataka Parijata
+    adds a sense of timing, frugal habits and a calm surface. Varahamihira warns of setbacks and indulgences that bring
+    sorrow, so measured risks and moderate habits serve this star well.
+  text_hi: >-
+    स्पष्टवक्ता और स्वतंत्र, साहसी और आसानी से न मानने वाला, विरोधियों पर विजय पाने में सक्षम। जातक पारिजात समय की समझ,
+    अल्प भोजन की आदत और शांत बाहरी स्वभाव जोड़ता है। वराहमिहिर ऐसी रुकावटों और व्यसनों की चेतावनी देते हैं जो दुःख लाते
+    हैं, इसलिए नपे-तुले जोखिम और संयमित आदतें इस नक्षत्र के लिए हितकर हैं।
+  hi_status: draft
+
+- id: phal_nk_purva_bhadrapada
+  topic: personality
+  nakshatra: purva_bhadrapada
+  tier: primary
+  tone: mixed
+  sensitive: false
+  condition: {any: [{all: [{sign_count: {planets: [moon], signs: [aquarius], min: 1}}, {degree_in_sign: {point: moon, min: 20, max: 30}}]}, {all: [{sign_count: {planets: [moon], signs: [pisces], min: 1}}, {degree_in_sign: {point: moon, min: 0, max: 3.3333333333333335}}]}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.13'}
+  - {book: 'Jataka Parijata', ref: '9.91'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Clever with money and with words, and often bold in speech, though inwardly prone to anxiety. The texts say the
+    spouse has a strong say in financial matters, and Varahamihira notes a careful, sparing hand. Practising generosity
+    and handling worry early are the classical remedies; the skills themselves are considerable.
+  text_hi: >-
+    धन और वाणी दोनों में चतुर, बोलने में प्रायः निर्भीक, पर भीतर से चिंता की प्रवृत्ति। शास्त्र कहते हैं कि आर्थिक
+    मामलों में जीवनसाथी की बात बहुत चलती है, और वराहमिहिर सावधान, मितव्ययी हाथ बताते हैं। उदारता का अभ्यास और चिंता को
+    समय रहते सँभालना शास्त्रीय उपाय हैं; कौशल स्वयं में बहुत बड़ा है।
+  hi_status: draft
+
+- id: phal_nk_uttara_bhadrapada
+  topic: personality
+  nakshatra: uttara_bhadrapada
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [pisces], min: 1}}, {degree_in_sign: {point: moon, min: 3.3333333333333335, max: 16.666666666666668}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.14'}
+  - {book: 'Jataka Parijata', ref: '9.91'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    An able speaker, contented and principled, with a growing family and the strength to see off opponents. Jataka
+    Parijata adds gentleness, generosity, learning and wealth. The overall picture is of a settled, respected life with
+    family at its centre. Generosity toward others is one of its most noted traits.
+  text_hi: >-
+    कुशल वक्ता, संतुष्ट और सिद्धांतवादी, बढ़ते परिवार और विरोधियों को परास्त करने की शक्ति वाला। जातक पारिजात सौम्यता,
+    उदारता, विद्या और धन जोड़ता है। समग्र चित्र एक स्थिर, सम्मानित जीवन का है जिसका केंद्र परिवार है। दूसरों के प्रति
+    उदारता इसकी सबसे उल्लेखनीय विशेषताओं में है।
+  hi_status: draft
+
+- id: phal_nk_revati
+  topic: personality
+  nakshatra: revati
+  tier: primary
+  tone: favourable
+  sensitive: false
+  condition: {all: [{sign_count: {planets: [moon], signs: [pisces], min: 1}}, {degree_in_sign: {point: moon, min: 16.666666666666668, max: 30}}]}
+  source:
+  - {book: 'Brihat Jataka', ref: '16.14'}
+  - {book: 'Jataka Parijata', ref: '9.91'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXVI p. 277'}
+  text: >-
+    Well-formed, popular and courageous, honest about money and comfortably off. Jataka Parijata adds attractiveness, a
+    role as adviser or counsellor, and a life surrounded by spouse, children and friends. A steady temperament and a
+    natural sense of fairness are this star's lasting assets.
+  text_hi: >-
+    सुडौल, लोकप्रिय और साहसी, धन के मामले में ईमानदार और सुखी। जातक पारिजात आकर्षण, सलाहकार या मंत्री की भूमिका, और
+    जीवनसाथी, संतान तथा मित्रों से घिरा जीवन जोड़ता है। स्थिर स्वभाव और स्वाभाविक न्यायबुद्धि इस नक्षत्र की स्थायी पूँजी
+    हैं।
+  hi_status: draft

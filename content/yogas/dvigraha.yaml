@@ -1,0 +1,382 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: dvigraha_sun_moon
+  name: Sun-Moon conjunction (dvigraha)
+  name_hi: सूर्य-चन्द्र युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [sun, moon]
+  source:
+  - {book: Brihat Jataka, ref: '14.1'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 203 (calls it Kuhu; Phaladeepika 6.57 uses Kuhu for another
+      yoga)}
+  text: 'Two-planet combination: Sun conjoined with Moon, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: सूर्य की चन्द्र से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_sun_mars
+  name: Sun-Mars conjunction (dvigraha)
+  name_hi: सूर्य-मंगल युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [sun, mars]
+  source:
+  - {book: Brihat Jataka, ref: '14.1'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Sun conjoined with Mars, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: सूर्य की मंगल से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_sun_mercury
+  name: Sun-Mercury conjunction (dvigraha)
+  name_hi: सूर्य-बुध युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [sun, mercury]
+  source:
+  - {book: Brihat Jataka, ref: '14.1'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Sun conjoined with Mercury, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: सूर्य की बुध से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_sun_jupiter
+  name: Sun-Jupiter conjunction (dvigraha)
+  name_hi: सूर्य-गुरु युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [sun, jupiter]
+  source:
+  - {book: Brihat Jataka, ref: '14.1'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Sun conjoined with Jupiter, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: सूर्य की गुरु से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_sun_venus
+  name: Sun-Venus conjunction (dvigraha)
+  name_hi: सूर्य-शुक्र युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [sun, venus]
+  source:
+  - {book: Brihat Jataka, ref: '14.1'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Sun conjoined with Venus, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: सूर्य की शुक्र से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_sun_saturn
+  name: Sun-Saturn conjunction (dvigraha)
+  name_hi: सूर्य-शनि युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [sun, saturn]
+  source:
+  - {book: Brihat Jataka, ref: '14.1'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Sun conjoined with Saturn, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: सूर्य की शनि से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_moon_mars
+  name: Moon-Mars conjunction (dvigraha)
+  name_hi: चन्द्र-मंगल युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [moon, mars]
+  source:
+  - {book: Brihat Jataka, ref: '14.2'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Moon conjoined with Mars, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: चन्द्र की मंगल से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_moon_mercury
+  name: Moon-Mercury conjunction (dvigraha)
+  name_hi: चन्द्र-बुध युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [moon, mercury]
+  source:
+  - {book: Brihat Jataka, ref: '14.2'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Moon conjoined with Mercury, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: चन्द्र की बुध से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_moon_jupiter
+  name: Moon-Jupiter conjunction (dvigraha)
+  name_hi: चन्द्र-गुरु युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [moon, jupiter]
+  source:
+  - {book: Brihat Jataka, ref: '14.2'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Moon conjoined with Jupiter, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: चन्द्र की गुरु से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_moon_venus
+  name: Moon-Venus conjunction (dvigraha)
+  name_hi: चन्द्र-शुक्र युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [moon, venus]
+  source:
+  - {book: Brihat Jataka, ref: '14.2'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Moon conjoined with Venus, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: चन्द्र की शुक्र से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_moon_saturn
+  name: Moon-Saturn conjunction (dvigraha)
+  name_hi: चन्द्र-शनि युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [moon, saturn]
+  source:
+  - {book: Brihat Jataka, ref: '14.2'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Moon conjoined with Saturn, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: चन्द्र की शनि से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_mars_mercury
+  name: Mars-Mercury conjunction (dvigraha)
+  name_hi: मंगल-बुध युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [mars, mercury]
+  source:
+  - {book: Brihat Jataka, ref: '14.3'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Mars conjoined with Mercury, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: मंगल की बुध से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_mars_jupiter
+  name: Mars-Jupiter conjunction (dvigraha)
+  name_hi: मंगल-गुरु युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [mars, jupiter]
+  source:
+  - {book: Brihat Jataka, ref: '14.3'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Mars conjoined with Jupiter, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: मंगल की गुरु से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_mars_venus
+  name: Mars-Venus conjunction (dvigraha)
+  name_hi: मंगल-शुक्र युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [mars, venus]
+  source:
+  - {book: Brihat Jataka, ref: '14.3'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Mars conjoined with Venus, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: मंगल की शुक्र से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_mars_saturn
+  name: Mars-Saturn conjunction (dvigraha)
+  name_hi: मंगल-शनि युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [mars, saturn]
+  source:
+  - {book: Brihat Jataka, ref: '14.3'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Mars conjoined with Saturn, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: मंगल की शनि से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_mercury_jupiter
+  name: Mercury-Jupiter conjunction (dvigraha)
+  name_hi: बुध-गुरु युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [mercury, jupiter]
+  source:
+  - {book: Brihat Jataka, ref: '14.4'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Mercury conjoined with Jupiter, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: बुध की गुरु से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_mercury_venus
+  name: Mercury-Venus conjunction (dvigraha)
+  name_hi: बुध-शुक्र युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [mercury, venus]
+  source:
+  - {book: Brihat Jataka, ref: '14.4'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Mercury conjoined with Venus, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: बुध की शुक्र से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_mercury_saturn
+  name: Mercury-Saturn conjunction (dvigraha)
+  name_hi: बुध-शनि युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [mercury, saturn]
+  source:
+  - {book: Brihat Jataka, ref: '14.4'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Mercury conjoined with Saturn, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: बुध की शनि से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_jupiter_venus
+  name: Jupiter-Venus conjunction (dvigraha)
+  name_hi: गुरु-शुक्र युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [jupiter, venus]
+  source:
+  - {book: Brihat Jataka, ref: '14.4'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Jupiter conjoined with Venus, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: गुरु की शुक्र से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_jupiter_saturn
+  name: Jupiter-Saturn conjunction (dvigraha)
+  name_hi: गुरु-शनि युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [jupiter, saturn]
+  source:
+  - {book: Brihat Jataka, ref: '14.4'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Jupiter conjoined with Saturn, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: गुरु की शनि से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft
+- id: dvigraha_venus_saturn
+  name: Venus-Saturn conjunction (dvigraha)
+  name_hi: शुक्र-शनि युति (द्विग्रह)
+  category: dvigraha
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    same_sign:
+      planets: [venus, saturn]
+  source:
+  - {book: Brihat Jataka, ref: '14.5'}
+  - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
+  text: 'Two-planet combination: Venus conjoined with Saturn, counted by whole sign.'
+  text_hi: 'दो ग्रहों का योग: शुक्र की शनि से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  hi_status: draft

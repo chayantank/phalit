@@ -1,0 +1,3085 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: pd_8_3_sun_h8
+  topic: longevity
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [8]
+  source:
+  - {book: Phaladeepika, ref: '8.3'}
+  text: Indicates loss of money and friends, reduced longevity and weak sight.
+  text_hi: धन और मित्रों की हानि, कम आयु और दुर्बल दृष्टि का संकेत देता है।
+  hi_status: draft
+- id: pd_8_4_sun_h9
+  topic: father
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [9]
+  source:
+  - {book: Phaladeepika, ref: '8.4'}
+  text: Points to loss of the father, alongside offspring, relatives and religious devotion.
+  text_hi: पिता की हानि की ओर संकेत करता है, साथ ही संतान, बंधु-बांधव और धार्मिक भक्ति की ओर भी।
+  hi_status: draft
+- id: pd_8_4_sun_h10
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [10]
+  source:
+  - {book: Phaladeepika, ref: '8.4'}
+  text: Indicates offspring, conveyances, acclaim, intelligence, riches, vigour, reputation and power.
+  text_hi: संतान, वाहन, ख्याति, बुद्धि, धन, ओज, यश और सत्ता का संकेत देता है।
+  hi_status: draft
+- id: pd_8_4_sun_h11
+  topic: gains
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [11]
+  source:
+  - {book: Phaladeepika, ref: '8.4'}
+  text: Points to great riches, longevity, positions of power and freedom from sorrow.
+  text_hi: प्रचुर धन, दीर्घायु, सत्ता के पद और शोक से मुक्ति की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_4_sun_h12
+  topic: father
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: sun
+      from: lagna
+      in: [12]
+  source:
+  - {book: Phaladeepika, ref: '8.4'}
+  text: Indicates enmity with the father, poor sight, and want of money and offspring.
+  text_hi: पिता से शत्रुता, कमज़ोर दृष्टि, और धन तथा संतान के अभाव का संकेत देता है।
+  hi_status: draft
+- id: pd_8_5_moon_h2
+  topic: wealth
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [2]
+  source:
+  - {book: Phaladeepika, ref: '8.5'}
+  text: Points to riches, learning or gentle speech, a sensual nature, and some physical flaw.
+  text_hi: धन, विद्या या मधुर वाणी, कामुक स्वभाव, और कोई शारीरिक दोष की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_5_moon_h3
+  topic: siblings
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [3]
+  source:
+  - {book: Phaladeepika, ref: '8.5'}
+  text: Indicates brothers and sisters, amorousness and strength, together with stinginess.
+  text_hi: भाई-बहन, कामुकता और बल का संकेत देता है, साथ में कृपणता भी।
+  hi_status: draft
+- id: pd_8_6_moon_h4
+  topic: home
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [4]
+  source:
+  - {book: Phaladeepika, ref: '8.6'}
+  text: Points to contentment, enjoyment, liberality, friendships, conveyances and reputation.
+  text_hi: संतोष, भोग, उदारता, मित्रता, वाहन और यश की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_6_moon_h5
+  topic: children
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [5]
+  source:
+  - {book: Phaladeepika, ref: '8.6'}
+  text: Indicates worthy offspring, a keen intellect, mild manners and a ministerial position.
+  text_hi: योग्य संतान, तीक्ष्ण बुद्धि, सौम्य व्यवहार और मंत्री पद का संकेत देता है।
+  hi_status: draft
+- id: pd_8_6_moon_h6
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [6]
+  source:
+  - {book: Phaladeepika, ref: '8.6'}
+  text: Points to reduced longevity, a slow intellect, digestive complaints and disgrace.
+  text_hi: कम आयु, मंद बुद्धि, पाचन रोग और अपमान की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_6_moon_h7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [7]
+  source:
+  - {book: Phaladeepika, ref: '8.6'}
+  text: Indicates personal charm and the affection of a good-looking partner.
+  text_hi: व्यक्तिगत आकर्षण और सुंदर जीवनसाथी के स्नेह का संकेत देता है।
+  hi_status: draft
+- id: pd_8_7_moon_h8
+  topic: longevity
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [8]
+  source:
+  - {book: Phaladeepika, ref: '8.7'}
+  text: Classical indicator of sickness and a short life span.
+  text_hi: रोग और अल्प आयु का शास्त्रीय संकेत।
+  hi_status: draft
+- id: pd_8_7_moon_h9
+  topic: fortune
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [9]
+  source:
+  - {book: Phaladeepika, ref: '8.7'}
+  text: Points to prosperity, virtue, offspring and early success in ventures.
+  text_hi: समृद्धि, सदाचार, संतान और कार्यों में शीघ्र सफलता की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_7_moon_h10
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [10]
+  source:
+  - {book: Phaladeepika, ref: '8.7'}
+  text: Indicates meritorious deeds and support given to the virtuous.
+  text_hi: पुण्य कर्मों और सज्जनों को दिए गए सहयोग का संकेत देता है।
+  hi_status: draft
+- id: pd_8_7_moon_h11
+  topic: gains
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [11]
+  source:
+  - {book: Phaladeepika, ref: '8.7'}
+  text: Points to a noble mind, longevity, riches, offspring and attendants.
+  text_hi: उदार मन, दीर्घायु, धन, संतान और सेवकों की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_7_moon_h12
+  topic: expenditure
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: moon
+      from: lagna
+      in: [12]
+  source:
+  - {book: Phaladeepika, ref: '8.7'}
+  text: Indicates unpopularity, suffering, insult and marked laziness.
+  text_hi: अलोकप्रियता, कष्ट, अपमान और अत्यधिक आलस्य का संकेत देता है।
+  hi_status: draft
+- id: pd_8_8_mars_h1
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [1]
+  source:
+  - {book: Phaladeepika, ref: '8.8'}
+  text: Points to an injured limb, a short life span, and a harsh, bold temperament.
+  text_hi: किसी अंग में चोट, अल्प आयु, और कठोर, साहसी स्वभाव की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_8_mars_h2
+  topic: wealth
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [2]
+  source:
+  - {book: Phaladeepika, ref: '8.8'}
+  text: Indicates an unattractive face, want of learning and money, and low company.
+  text_hi: असुंदर मुख, विद्या और धन का अभाव, और निम्न संगति का संकेत देता है।
+  hi_status: draft
+- id: pd_8_8_mars_h3
+  topic: siblings
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [3]
+  source:
+  - {book: Phaladeepika, ref: '8.8'}
+  text: Points to virtues, riches, valour and contentment, but no brothers.
+  text_hi: गुण, धन, पराक्रम और संतोष की ओर संकेत करता है, परंतु भाइयों का अभाव।
+  hi_status: draft
+- id: pd_8_8_mars_h4
+  topic: home
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [4]
+  source:
+  - {book: Phaladeepika, ref: '8.8'}
+  text: Indicates being without friends, mother, land, comforts, residence and conveyances.
+  text_hi: मित्र, माता, भूमि, सुख, निवास और वाहन से रहित होने का संकेत देता है।
+  hi_status: draft
+- id: pd_8_9_mars_h5
+  topic: children
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [5]
+  source:
+  - {book: Phaladeepika, ref: '8.9'}
+  text: Points to unhappiness, absence of children, reverses, slander and a weak intellect.
+  text_hi: दुःख, संतान का अभाव, विपत्तियाँ, निंदा और दुर्बल बुद्धि की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_9_mars_h6
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [6]
+  source:
+  - {book: Phaladeepika, ref: '8.9'}
+  text: Indicates strong passions, riches, reputation, power and victory over opponents.
+  text_hi: प्रबल कामनाएँ, धन, यश, सत्ता और विरोधियों पर विजय का संकेत देता है।
+  hi_status: draft
+- id: pd_8_9_mars_h7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [7]
+  source:
+  - {book: Phaladeepika, ref: '8.9'}
+  text: Points to improper conduct, sickness, roaming and loss of the spouse.
+  text_hi: अनुचित आचरण, रोग, भटकाव और जीवनसाथी की हानि की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_9_mars_h8
+  topic: longevity
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [8]
+  source:
+  - {book: Phaladeepika, ref: '8.9'}
+  text: Indicates a physical defect, poverty, a short life span and public blame.
+  text_hi: शारीरिक दोष, दरिद्रता, अल्प आयु और लोक-निंदा का संकेत देता है।
+  hi_status: draft
+- id: pd_8_10_mars_h9
+  topic: father
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [9]
+  source:
+  - {book: Phaladeepika, ref: '8.10'}
+  text: Points to closeness to the ruler while being disliked, loss of the father, and violent deeds.
+  text_hi: शासक से निकटता परंतु अप्रियता, पिता की हानि, और हिंसक कर्मों की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_10_mars_h10
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [10]
+  source:
+  - {book: Phaladeepika, ref: '8.10'}
+  text: Indicates power, a harsh but liberal nature, and esteem from eminent persons.
+  text_hi: सत्ता, कठोर परंतु उदार स्वभाव, और प्रतिष्ठित व्यक्तियों से सम्मान का संकेत देता है।
+  hi_status: draft
+- id: pd_8_10_mars_h11
+  topic: gains
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [11]
+  source:
+  - {book: Phaladeepika, ref: '8.10'}
+  text: Points to riches, contentment, valour, freedom from sorrow and good conduct.
+  text_hi: धन, संतोष, पराक्रम, शोक से मुक्ति और सदाचार की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_10_mars_h12
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mars
+      from: lagna
+      in: [12]
+  source:
+  - {book: Phaladeepika, ref: '8.10'}
+  text: Indicates an eye defect, harshness, absence of a spouse, slander and meanness.
+  text_hi: नेत्र दोष, कठोरता, जीवनसाथी का अभाव, निंदा और क्षुद्रता का संकेत देता है।
+  hi_status: draft
+- id: pd_8_11_mercury_h1
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [1]
+  source:
+  - {book: Phaladeepika, ref: '8.11'}
+  text: Points to longevity, pleasant and witty speech, a keen intellect and broad learning.
+  text_hi: दीर्घायु, मधुर और विनोदपूर्ण वाणी, तीक्ष्ण बुद्धि और व्यापक विद्या की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_11_mercury_h2
+  topic: wealth
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [2]
+  source:
+  - {book: Phaladeepika, ref: '8.11'}
+  text: Indicates earning through one's own abilities, poetic skill, agreeable speech and fine food.
+  text_hi: अपनी योग्यता से आय, काव्य-कौशल, प्रिय वाणी और उत्तम भोजन का संकेत देता है।
+  hi_status: draft
+- id: pd_8_11_mercury_h3
+  topic: siblings
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [3]
+  source:
+  - {book: Phaladeepika, ref: '8.11'}
+  text: Points to courage and good siblings, with weariness and low spirits.
+  text_hi: साहस और अच्छे भाई-बहनों की ओर संकेत करता है, साथ में थकान और उदासी भी।
+  hi_status: draft
+- id: pd_8_11_mercury_h4
+  topic: home
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [4]
+  source:
+  - {book: Phaladeepika, ref: '8.11'}
+  text: Indicates learning, wit, contentment, friends, land, grain and riches.
+  text_hi: विद्या, बुद्धि-चातुर्य, संतोष, मित्र, भूमि, अन्न और धन का संकेत देता है।
+  hi_status: draft
+- id: pd_8_12_mercury_h5
+  topic: children
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [5]
+  source:
+  - {book: Phaladeepika, ref: '8.12'}
+  text: Points to learning, contentment, valour, many offspring and mastery of mantras.
+  text_hi: विद्या, संतोष, पराक्रम, अनेक संतान और मंत्रों पर अधिकार की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_12_mercury_h6
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [6]
+  source:
+  - {book: Phaladeepika, ref: '8.12'}
+  text: Indicates a quarrelsome, harsh-spoken and lazy nature that nonetheless defeats enemies.
+  text_hi: झगड़ालू, कटुभाषी और आलसी स्वभाव का संकेत देता है, जो फिर भी शत्रुओं को पराजित करता है।
+  hi_status: draft
+- id: pd_8_12_mercury_h7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [7]
+  source:
+  - {book: Phaladeepika, ref: '8.12'}
+  text: Points to learning, fine dress, eminence and a wealthy spouse.
+  text_hi: विद्या, उत्तम वस्त्र, प्रतिष्ठा और धनी जीवनसाथी की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_12_mercury_h8
+  topic: longevity
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [8]
+  source:
+  - {book: Phaladeepika, ref: '8.12'}
+  text: Indicates fame, longevity, support of the family and leadership.
+  text_hi: ख्याति, दीर्घायु, परिवार का भरण-पोषण और नेतृत्व का संकेत देता है।
+  hi_status: draft
+- id: pd_8_13_mercury_h9
+  topic: dharma
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [9]
+  source:
+  - {book: Phaladeepika, ref: '8.13'}
+  text: Points to learning, riches, good conduct, piety and eloquence.
+  text_hi: विद्या, धन, सदाचार, धर्मनिष्ठा और वाक्पटुता की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_13_mercury_h10
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [10]
+  source:
+  - {book: Phaladeepika, ref: '8.13'}
+  text: Indicates success in ventures, learning, vigour, contentment and truthfulness.
+  text_hi: कार्यों में सफलता, विद्या, ओज, संतोष और सत्यनिष्ठा का संकेत देता है।
+  hi_status: draft
+- id: pd_8_13_mercury_h11
+  topic: gains
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [11]
+  source:
+  - {book: Phaladeepika, ref: '8.13'}
+  text: Points to longevity, truthfulness, riches, contentment and attendants.
+  text_hi: दीर्घायु, सत्यनिष्ठा, धन, संतोष और सेवकों की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_13_mercury_h12
+  topic: expenditure
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mercury
+      from: lagna
+      in: [12]
+  source:
+  - {book: Phaladeepika, ref: '8.13'}
+  text: Indicates misery, scant learning, humiliation, harshness and inactivity.
+  text_hi: दुःख, अल्प विद्या, अपमान, कठोरता और निष्क्रियता का संकेत देता है।
+  hi_status: draft
+- id: pd_8_14_jupiter_h1
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [1]
+  source:
+  - {book: Phaladeepika, ref: '8.14'}
+  text: Points to good looks, fortune, longevity, fearlessness and offspring.
+  text_hi: सुंदर रूप, सौभाग्य, दीर्घायु, निर्भयता और संतान की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_14_jupiter_h2
+  topic: wealth
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [2]
+  source:
+  - {book: Phaladeepika, ref: '8.14'}
+  text: Indicates eloquence, fondness for food, a pleasing face, riches and learning.
+  text_hi: वाक्पटुता, भोजन में रुचि, मनोहर मुख, धन और विद्या का संकेत देता है।
+  hi_status: draft
+- id: pd_8_14_jupiter_h3
+  topic: siblings
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [3]
+  source:
+  - {book: Phaladeepika, ref: '8.14'}
+  text: Points to being held in low regard, stinginess, a well-known sibling and misdeeds.
+  text_hi: हीन सम्मान, कृपणता, एक प्रसिद्ध भाई-बहन और दुष्कर्मों की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_14_jupiter_h4
+  topic: home
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [4]
+  source:
+  - {book: Phaladeepika, ref: '8.14'}
+  text: Indicates contentment with mother, friends, attendants, offspring, spouse and grain.
+  text_hi: माता, मित्र, सेवक, संतान, जीवनसाथी और अन्न से संतोष का संकेत देता है।
+  hi_status: draft
+- id: pd_8_15_jupiter_h5
+  topic: children
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [5]
+  source:
+  - {book: Phaladeepika, ref: '8.15'}
+  text: Points to sorrow through offspring, alongside intelligence and a role as counsellor to a ruler.
+  text_hi: संतान के कारण शोक की ओर संकेत करता है, साथ ही बुद्धिमत्ता और शासक के परामर्शदाता की भूमिका की ओर भी।
+  hi_status: draft
+- id: pd_8_15_jupiter_h6
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [6]
+  source:
+  - {book: Phaladeepika, ref: '8.15'}
+  text: Indicates inactivity and low regard, victory over enemies and skill with spells.
+  text_hi: निष्क्रियता और हीन सम्मान, शत्रुओं पर विजय और मंत्र-प्रयोग में कुशलता का संकेत देता है।
+  hi_status: draft
+- id: pd_8_15_jupiter_h7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [7]
+  source:
+  - {book: Phaladeepika, ref: '8.15'}
+  text: Points to a worthy spouse and offspring, an agreeable nature, and liberality exceeding the father's.
+  text_hi: योग्य जीवनसाथी और संतान, सुखद स्वभाव, और पिता से बढ़कर उदारता की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_15_jupiter_h8
+  topic: longevity
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [8]
+  source:
+  - {book: Phaladeepika, ref: '8.15'}
+  text: Indicates poverty, lowly occupation and misdeeds, though with longevity.
+  text_hi: दरिद्रता, निम्न व्यवसाय और दुष्कर्मों का संकेत देता है, यद्यपि दीर्घायु के साथ।
+  hi_status: draft
+- id: pd_8_16_jupiter_h9
+  topic: fortune
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [9]
+  source:
+  - {book: Phaladeepika, ref: '8.16'}
+  text: Points to a celebrated ministerial role, riches, offspring and devotion to virtue.
+  text_hi: प्रसिद्ध मंत्री पद, धन, संतान और सद्गुणों के प्रति निष्ठा की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_16_jupiter_h10
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [10]
+  source:
+  - {book: Phaladeepika, ref: '8.16'}
+  text: Indicates righteousness, reputation, great riches and friendship with the ruler.
+  text_hi: धार्मिकता, यश, प्रचुर धन और शासक से मित्रता का संकेत देता है।
+  hi_status: draft
+- id: pd_8_16_jupiter_h11
+  topic: gains
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [11]
+  source:
+  - {book: Phaladeepika, ref: '8.16'}
+  text: Points to riches, fearlessness, few offspring, longevity and conveyances.
+  text_hi: धन, निर्भयता, अल्प संतान, दीर्घायु और वाहनों की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_16_jupiter_h12
+  topic: expenditure
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: jupiter
+      from: lagna
+      in: [12]
+  source:
+  - {book: Phaladeepika, ref: '8.16'}
+  text: Indicates unpopularity, abusive speech, absence of children, misdeeds, idleness and servility.
+  text_hi: अलोकप्रियता, अपशब्द, संतान का अभाव, दुष्कर्म, आलस्य और दासवृत्ति का संकेत देता है।
+  hi_status: draft
+- id: pd_8_17_venus_h1
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [1]
+  source:
+  - {book: Phaladeepika, ref: '8.17'}
+  text: Points to a sound and attractive physique, contentment and longevity.
+  text_hi: स्वस्थ और आकर्षक शरीर, संतोष और दीर्घायु की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_17_venus_h2
+  topic: wealth
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [2]
+  source:
+  - {book: Phaladeepika, ref: '8.17'}
+  text: Indicates poetic talent and wealth of many kinds.
+  text_hi: काव्य-प्रतिभा और अनेक प्रकार के धन का संकेत देता है।
+  hi_status: draft
+- id: pd_8_17_venus_h3
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [3]
+  source:
+  - {book: Phaladeepika, ref: '8.17'}
+  text: Points to absence of a spouse, unhappiness, poverty, stinginess and unpopularity.
+  text_hi: जीवनसाथी का अभाव, दुःख, दरिद्रता, कृपणता और अलोकप्रियता की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_17_venus_h4
+  topic: home
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [4]
+  source:
+  - {book: Phaladeepika, ref: '8.17'}
+  text: Indicates fine conveyances, residence, jewellery, garments and fragrances.
+  text_hi: उत्तम वाहन, निवास, आभूषण, वस्त्र और सुगंधित द्रव्यों का संकेत देता है।
+  hi_status: draft
+- id: pd_8_18_venus_h5
+  topic: children
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [5]
+  source:
+  - {book: Phaladeepika, ref: '8.18'}
+  text: Points to great riches, wisdom, offspring and a protective role toward others.
+  text_hi: प्रचुर धन, ज्ञान, संतान और दूसरों के प्रति संरक्षक की भूमिका की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_18_venus_h6
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [6]
+  source:
+  - {book: Phaladeepika, ref: '8.18'}
+  text: Indicates no enemies but also no riches, being misled by young people, and sorrow.
+  text_hi: शत्रुओं का अभाव परंतु धन का भी अभाव, युवाओं द्वारा भ्रमित होना, और शोक का संकेत देता है।
+  hi_status: draft
+- id: pd_8_18_venus_h7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [7]
+  source:
+  - {book: Phaladeepika, ref: '8.18'}
+  text: Points to a worthy spouse alongside extramarital affairs, loss of a spouse, and riches.
+  text_hi: योग्य जीवनसाथी के साथ विवाहेतर संबंध, जीवनसाथी की हानि, और धन की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_18_venus_h8
+  topic: longevity
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [8]
+  source:
+  - {book: Phaladeepika, ref: '8.18'}
+  text: Indicates longevity, riches and power.
+  text_hi: दीर्घायु, धन और सत्ता का संकेत देता है।
+  hi_status: draft
+- id: pd_8_19_venus_h9
+  topic: fortune
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [9]
+  source:
+  - {book: Phaladeepika, ref: '8.19'}
+  text: Points to spouse, friends and offspring, with prosperity through favour of the ruler.
+  text_hi: जीवनसाथी, मित्र और संतान की ओर संकेत करता है, साथ ही शासक की कृपा से समृद्धि।
+  hi_status: draft
+- id: pd_8_19_venus_h10
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [10]
+  source:
+  - {book: Phaladeepika, ref: '8.19'}
+  text: Indicates broad reputation, friendships and a comfortable position of power.
+  text_hi: व्यापक यश, मित्रता और सत्ता के सुखद पद का संकेत देता है।
+  hi_status: draft
+- id: pd_8_19_venus_h11
+  topic: gains
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [11]
+  source:
+  - {book: Phaladeepika, ref: '8.19'}
+  text: Points to riches and many comforts, with attraction to partners outside marriage.
+  text_hi: धन और अनेक सुखों की ओर संकेत करता है, साथ ही विवाह से बाहर के साथियों के प्रति आकर्षण।
+  hi_status: draft
+- id: pd_8_19_venus_h12
+  topic: expenditure
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: venus
+      from: lagna
+      in: [12]
+  source:
+  - {book: Phaladeepika, ref: '8.19'}
+  text: Indicates sensual pleasures, riches and magnificence.
+  text_hi: इंद्रिय-सुख, धन और वैभव का संकेत देता है।
+  hi_status: draft
+- id: pd_8_21_saturn_h2
+  topic: wealth
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [2]
+  source:
+  - {book: Phaladeepika, ref: '8.21'}
+  text: Points to an unattractive face, poverty and wrong conduct, with later prosperity in a foreign land.
+  text_hi: असुंदर मुख, दरिद्रता और अनुचित आचरण की ओर संकेत करता है, बाद में विदेश में समृद्धि के साथ।
+  hi_status: draft
+- id: pd_8_21_saturn_h3
+  topic: siblings
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [3]
+  source:
+  - {book: Phaladeepika, ref: '8.21'}
+  text: Indicates intelligence, liberality and marital contentment, together with inactivity and sorrow.
+  text_hi: बुद्धिमत्ता, उदारता और वैवाहिक संतोष का संकेत देता है, साथ में निष्क्रियता और शोक भी।
+  hi_status: draft
+- id: pd_8_22_saturn_h4
+  topic: home
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [4]
+  source:
+  - {book: Phaladeepika, ref: '8.22'}
+  text: Points to unhappiness, no residence or conveyances, loss of the mother, and sickness in childhood.
+  text_hi: दुःख, निवास और वाहनों का अभाव, माता की हानि, और बचपन में रोग की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_22_saturn_h5
+  topic: children
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [5]
+  source:
+  - {book: Phaladeepika, ref: '8.22'}
+  text: Indicates roaming, confusion, deceit, and want of offspring, riches and contentment.
+  text_hi: भटकाव, भ्रम, छल, और संतान, धन तथा संतोष के अभाव का संकेत देता है।
+  hi_status: draft
+- id: pd_8_22_saturn_h6
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [6]
+  source:
+  - {book: Phaladeepika, ref: '8.22'}
+  text: Points to a large appetite, riches, pressure from enemies, obstinacy and self-respect.
+  text_hi: अधिक भूख, धन, शत्रुओं का दबाव, हठ और आत्मसम्मान की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_22_saturn_h7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [7]
+  source:
+  - {book: Phaladeepika, ref: '8.22'}
+  text: Indicates an ill-matched spouse, poverty, roaming and distress.
+  text_hi: बेमेल जीवनसाथी, दरिद्रता, भटकाव और कष्ट का संकेत देता है।
+  hi_status: draft
+- id: pd_8_23_saturn_h8
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [8]
+  source:
+  - {book: Phaladeepika, ref: '8.23'}
+  text: Points to uncleanliness, poverty, haemorrhoids, harshness, hunger and contempt from friends.
+  text_hi: अस्वच्छता, दरिद्रता, बवासीर, कठोरता, भूख और मित्रों से तिरस्कार की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_24_saturn_h9
+  topic: father
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [9]
+  source:
+  - {book: Phaladeepika, ref: '8.24'}
+  text: Indicates want of fortune, riches, offspring, father and merit, with a wicked disposition.
+  text_hi: भाग्य, धन, संतान, पिता और पुण्य के अभाव का संकेत देता है, साथ में दुष्ट स्वभाव।
+  hi_status: draft
+- id: pd_8_24_saturn_h10
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [10]
+  source:
+  - {book: Phaladeepika, ref: '8.24'}
+  text: Points to rulership or ministerial office, agriculture, valour, riches and reputation.
+  text_hi: शासन या मंत्री पद, कृषि, पराक्रम, धन और यश की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_24_saturn_h11
+  topic: gains
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [11]
+  source:
+  - {book: Phaladeepika, ref: '8.24'}
+  text: Indicates longevity, enduring riches, good earnings, valour and sound health.
+  text_hi: दीर्घायु, स्थायी धन, अच्छी आय, पराक्रम और उत्तम स्वास्थ्य का संकेत देता है।
+  hi_status: draft
+- id: pd_8_24_saturn_h12
+  topic: expenditure
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: saturn
+      from: lagna
+      in: [12]
+  source:
+  - {book: Phaladeepika, ref: '8.24'}
+  text: Points to shamelessness, poverty, absence of children, a limb defect, dullness and expulsion.
+  text_hi: निर्लज्जता, दरिद्रता, संतान का अभाव, अंग-दोष, मंदता और निष्कासन की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_25_rahu_h1
+  topic: longevity
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [1]
+  source:
+  - {book: Phaladeepika, ref: '8.25'}
+  text: Indicates a short life span together with riches and strength, and head complaints.
+  text_hi: धन और बल के साथ अल्प आयु, और सिर के रोगों का संकेत देता है।
+  hi_status: draft
+- id: pd_8_25_rahu_h2
+  topic: wealth
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [2]
+  source:
+  - {book: Phaladeepika, ref: '8.25'}
+  text: Points to insincere speech, ailments of the mouth or face, riches through the ruler, and irritability.
+  text_hi: कपटपूर्ण वाणी, मुख या चेहरे के रोग, शासक से धन, और चिड़चिड़ेपन की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_25_rahu_h3
+  topic: siblings
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [3]
+  source:
+  - {book: Phaladeepika, ref: '8.25'}
+  text: Indicates pride, enmity with siblings, determination, longevity and riches.
+  text_hi: अभिमान, भाई-बहनों से शत्रुता, दृढ़ निश्चय, दीर्घायु और धन का संकेत देता है।
+  hi_status: draft
+- id: pd_8_25_rahu_h4
+  topic: longevity
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [4]
+  source:
+  - {book: Phaladeepika, ref: '8.25'}
+  text: Points to foolishness, causing sorrow to others, friendships, a short life span and transient happiness.
+  text_hi: मूर्खता, दूसरों को दुःख देना, मित्रता, अल्प आयु और क्षणिक सुख की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_26_rahu_h5
+  topic: children
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [5]
+  source:
+  - {book: Phaladeepika, ref: '8.26'}
+  text: Indicates a nasal voice, absence of children, hard-heartedness and abdominal pain.
+  text_hi: नासिका-स्वर, संतान का अभाव, कठोर हृदय और उदर-पीड़ा का संकेत देता है।
+  hi_status: draft
+- id: pd_8_26_rahu_h6
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [6]
+  source:
+  - {book: Phaladeepika, ref: '8.26'}
+  text: Points to harassment by enemies and anal complaints, with riches and longevity.
+  text_hi: शत्रुओं द्वारा उत्पीड़न और गुदा रोगों की ओर संकेत करता है, साथ में धन और दीर्घायु।
+  hi_status: draft
+- id: pd_8_26_rahu_h7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [7]
+  source:
+  - {book: Phaladeepika, ref: '8.26'}
+  text: Indicates money lost through liaisons, separation from the spouse and loss of vitality.
+  text_hi: अनैतिक संबंधों में धन-हानि, जीवनसाथी से वियोग और जीवनी-शक्ति की हानि का संकेत देता है।
+  hi_status: draft
+- id: pd_8_26_rahu_h8
+  topic: longevity
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [8]
+  source:
+  - {book: Phaladeepika, ref: '8.26'}
+  text: Points to a short life span, impure deeds, a limb defect, vata disorders and few offspring.
+  text_hi: अल्प आयु, अपवित्र कर्म, अंग-दोष, वात विकार और अल्प संतान की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_27_rahu_h9
+  topic: dharma
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [9]
+  source:
+  - {book: Phaladeepika, ref: '8.27'}
+  text: Indicates contrary speech, headship of a clan or village, and unrighteous acts.
+  text_hi: विपरीत वाणी, कुल या गाँव का मुखियापन, और अधार्मिक कर्मों का संकेत देता है।
+  hi_status: draft
+- id: pd_8_27_rahu_h10
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [10]
+  source:
+  - {book: Phaladeepika, ref: '8.27'}
+  text: Points to fame, few offspring, service under others, fearlessness and scant meritorious deeds.
+  text_hi: ख्याति, अल्प संतान, दूसरों के अधीन सेवा, निर्भयता और अल्प पुण्य कर्मों की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_27_rahu_h11
+  topic: gains
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [11]
+  source:
+  - {book: Phaladeepika, ref: '8.27'}
+  text: Indicates prosperity, few offspring, longevity and ear complaints.
+  text_hi: समृद्धि, अल्प संतान, दीर्घायु और कान के रोगों का संकेत देता है।
+  hi_status: draft
+- id: pd_8_27_rahu_h12
+  topic: expenditure
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: rahu
+      from: lagna
+      in: [12]
+  source:
+  - {book: Phaladeepika, ref: '8.27'}
+  text: Points to hidden misdeeds, large expenditure and illness connected with water.
+  text_hi: छिपे हुए दुष्कर्म, भारी व्यय और जल से जुड़े रोग की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_28_ketu_h1
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [1]
+  source:
+  - {book: Phaladeepika, ref: '8.28'}
+  text: Indicates ingratitude, unhappiness, tale-telling, social exclusion, a physical defect and low company.
+  text_hi: कृतघ्नता, दुःख, चुगलखोरी, सामाजिक बहिष्कार, शारीरिक दोष और निम्न संगति का संकेत देता है।
+  hi_status: draft
+- id: pd_8_28_ketu_h2
+  topic: wealth
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [2]
+  source:
+  - {book: Phaladeepika, ref: '8.28'}
+  text: Points to want of learning and money, harsh speech and dependence on others for food.
+  text_hi: विद्या और धन का अभाव, कटु वाणी और भोजन के लिए दूसरों पर निर्भरता की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_29_ketu_h3
+  topic: siblings
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [3]
+  source:
+  - {book: Phaladeepika, ref: '8.29'}
+  text: Indicates longevity, strength, riches, reputation and a happy marriage, with loss of a brother.
+  text_hi: दीर्घायु, बल, धन, यश और सुखी वैवाहिक जीवन का संकेत देता है, साथ में एक भाई की हानि।
+  hi_status: draft
+- id: pd_8_29_ketu_h4
+  topic: home
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [4]
+  source:
+  - {book: Phaladeepika, ref: '8.29'}
+  text: Points to loss of land, conveyances, mother and comforts, residence abroad and dependence.
+  text_hi: भूमि, वाहन, माता और सुखों की हानि, विदेश में निवास और पराधीनता की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_30_ketu_h5
+  topic: children
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [5]
+  source:
+  - {book: Phaladeepika, ref: '8.30'}
+  text: Indicates loss of offspring, abdominal disease and an ill-intentioned mind.
+  text_hi: संतान की हानि, उदर रोग और दुर्भावनापूर्ण मन का संकेत देता है।
+  hi_status: draft
+- id: pd_8_30_ketu_h6
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [6]
+  source:
+  - {book: Phaladeepika, ref: '8.30'}
+  text: Points to magnanimity, lasting reputation, power, victory over enemies and fulfilled desires.
+  text_hi: उदारता, स्थायी यश, सत्ता, शत्रुओं पर विजय और इच्छाओं की पूर्ति की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_31_ketu_h7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [7]
+  source:
+  - {book: Phaladeepika, ref: '8.31'}
+  text: Indicates disrespect, low company, intestinal disease, and loss of spouse and vitality.
+  text_hi: अनादर, निम्न संगति, आँतों के रोग, और जीवनसाथी तथा जीवनी-शक्ति की हानि का संकेत देता है।
+  hi_status: draft
+- id: pd_8_31_ketu_h8
+  topic: longevity
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [8]
+  source:
+  - {book: Phaladeepika, ref: '8.31'}
+  text: Classical indicator of a short life span, with separation from friends, disputes and wounds from weapons.
+  text_hi: अल्प आयु का शास्त्रीय संकेत, साथ में मित्रों से वियोग, विवाद और शस्त्रों से घाव।
+  hi_status: draft
+- id: pd_8_32_ketu_h9
+  topic: father
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [9]
+  source:
+  - {book: Phaladeepika, ref: '8.32'}
+  text: Points to sinful conduct, loss of the father, misfortune and poverty.
+  text_hi: पापपूर्ण आचरण, पिता की हानि, दुर्भाग्य और दरिद्रता की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_32_ketu_h10
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [10]
+  source:
+  - {book: Phaladeepika, ref: '8.32'}
+  text: Indicates hindrances to meritorious deeds and low acts, with energy, boldness and reputation.
+  text_hi: पुण्य कर्मों में बाधाओं और निम्न कर्मों का संकेत देता है, साथ में ऊर्जा, साहस और यश।
+  hi_status: draft
+- id: pd_8_33_ketu_h11
+  topic: gains
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [11]
+  source:
+  - {book: Phaladeepika, ref: '8.33'}
+  text: Points to savings, virtues, enjoyments and obtaining whatever is required.
+  text_hi: संचय, सद्गुण, भोग और जो भी आवश्यक हो उसकी प्राप्ति की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_33_ketu_h12
+  topic: expenditure
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: ketu
+      from: lagna
+      in: [12]
+  source:
+  - {book: Phaladeepika, ref: '8.33'}
+  text: Indicates hidden misdeeds, wasteful expenditure and eye disease.
+  text_hi: छिपे हुए दुष्कर्म, अपव्यय और नेत्र रोग का संकेत देता है।
+  hi_status: draft
+- id: pd_8_5_moon_h1_waxing
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1]
+    - moon_phase:
+        in: [waxing]
+  source:
+  - {book: Phaladeepika, ref: '8.5'}
+  text: A waxing Moon in the lagna points to a robust body, longevity, fearlessness, power and riches.
+  text_hi: लग्न में बढ़ता चन्द्र सुदृढ़ शरीर, दीर्घायु, निर्भयता, सत्ता और धन की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_8_5_moon_h1_waning
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [1]
+    - moon_phase:
+        in: [waning]
+  source:
+  - {book: Phaladeepika, ref: '8.5'}
+  text: 'A waning Moon in the lagna indicates the opposite of the waxing case: a frail body, reduced longevity and poverty.'
+  text_hi: 'लग्न में घटता चन्द्र बढ़ते चन्द्र के विपरीत फल का संकेत देता है: दुर्बल शरीर, कम आयु और दरिद्रता।'
+  hi_status: draft
+  note: to confirm
+- id: pd_8_20_saturn_h1_dignified
+  topic: status
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [1]
+    - dignity:
+        planet: saturn
+        in: [own, exalted]
+  source:
+  - {book: Phaladeepika, ref: '8.20'}
+  text: Saturn in the lagna in own or exaltation sign points to rank comparable to a ruler, as head of a town or city.
+  text_hi: लग्न में स्वराशि या उच्च राशि का शनि शासक के समान पद की ओर संकेत करता है, जैसे किसी नगर या शहर का प्रमुख।
+  hi_status: draft
+- id: pd_8_20_saturn_h1_other
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [1]
+    - not:
+        dignity:
+          planet: saturn
+          in: [own, exalted]
+  source:
+  - {book: Phaladeepika, ref: '8.20'}
+  text: Saturn in the lagna without own or exaltation dignity indicates sorrow and want from early childhood, untidiness and
+    laziness.
+  text_hi: लग्न में स्वराशि या उच्च के बिना शनि बचपन से ही शोक और अभाव, अस्वच्छता और आलस्य का संकेत देता है।
+  hi_status: draft
+- id: pd_9_1_lagna_aries
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '9.1'}
+  text: Aries lagna points to round eyes, weak knees, a fiery temper, fear of water, small appetite, restlessness and untruthfulness.
+  text_hi: मेष लग्न गोल नेत्र, दुर्बल घुटने, उग्र स्वभाव, जल से भय, अल्प भूख, चंचलता और असत्यवादिता की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_9_13_moon_aries
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [aries]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: 9.1 with 9.13}
+  text: Moon in Aries points to round eyes, weak knees, a fiery temper, fear of water, small appetite, restlessness and untruthfulness.
+  text_hi: मेष राशि में चन्द्र गोल नेत्र, दुर्बल घुटने, उग्र स्वभाव, जल से भय, अल्प भूख, चंचलता और असत्यवादिता की ओर संकेत
+    करता है।
+  hi_status: draft
+- id: pd_9_2_lagna_taurus
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [taurus]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '9.2'}
+  text: Taurus lagna indicates heavy thighs, a broad face, agriculture, liberality, patience and greater happiness late in
+    life.
+  text_hi: वृषभ लग्न भारी जंघाएँ, चौड़ा मुख, कृषि, उदारता, धैर्य और जीवन के उत्तरार्ध में अधिक सुख का संकेत देता है।
+  hi_status: draft
+- id: pd_9_13_moon_taurus
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [taurus]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: 9.2 with 9.13}
+  text: Moon in Taurus indicates heavy thighs, a broad face, agriculture, liberality, patience and greater happiness late
+    in life.
+  text_hi: वृषभ राशि में चन्द्र भारी जंघाएँ, चौड़ा मुख, कृषि, उदारता, धैर्य और जीवन के उत्तरार्ध में अधिक सुख का संकेत देता
+    है।
+  hi_status: draft
+- id: pd_9_3_lagna_gemini
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [gemini]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '9.3'}
+  text: Gemini lagna points to dark eyes, curly hair, insight into others' thoughts, love of music and attachment to home.
+  text_hi: मिथुन लग्न काले नेत्र, घुँघराले बाल, दूसरों के विचारों की समझ, संगीत-प्रेम और घर से लगाव की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_9_13_moon_gemini
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [gemini]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: 9.3 with 9.13}
+  text: Moon in Gemini points to dark eyes, curly hair, insight into others' thoughts, love of music and attachment to home.
+  text_hi: मिथुन राशि में चन्द्र काले नेत्र, घुँघराले बाल, दूसरों के विचारों की समझ, संगीत-प्रेम और घर से लगाव की ओर संकेत
+    करता है।
+  hi_status: draft
+- id: pd_9_4_lagna_cancer
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '9.4'}
+  text: Cancer lagna indicates being guided by the spouse, many friends and dwellings, riches, short stature, quickness and
+    few sons.
+  text_hi: कर्क लग्न जीवनसाथी द्वारा मार्गदर्शित होना, अनेक मित्र और निवास, धन, छोटा कद, फुर्ती और अल्प पुत्रों का संकेत देता
+    है।
+  hi_status: draft
+- id: pd_9_13_moon_cancer
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [cancer]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: 9.4 with 9.13}
+  text: Moon in Cancer indicates being guided by the spouse, many friends and dwellings, riches, short stature, quickness
+    and few sons.
+  text_hi: कर्क राशि में चन्द्र जीवनसाथी द्वारा मार्गदर्शित होना, अनेक मित्र और निवास, धन, छोटा कद, फुर्ती और अल्प पुत्रों
+    का संकेत देता है।
+  hi_status: draft
+- id: pd_9_5_lagna_leo
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '9.5'}
+  text: Leo lagna points to reddish eyes, a broad face, pride, strength, a quick temper and a steady mind.
+  text_hi: सिंह लग्न लालिमा लिए नेत्र, चौड़ा मुख, अभिमान, बल, शीघ्र क्रोध और स्थिर मन की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_9_13_moon_leo
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [leo]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: 9.5 with 9.13}
+  text: Moon in Leo points to reddish eyes, a broad face, pride, strength, a quick temper and a steady mind.
+  text_hi: सिंह राशि में चन्द्र लालिमा लिए नेत्र, चौड़ा मुख, अभिमान, बल, शीघ्र क्रोध और स्थिर मन की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_9_6_lagna_virgo
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [virgo]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '9.6'}
+  text: Virgo lagna indicates sloping shoulders, gain from others' property, truthfulness, gentleness, modesty and few offspring.
+  text_hi: कन्या लग्न ढलवाँ कंधे, दूसरों की संपत्ति से लाभ, सत्यनिष्ठा, सौम्यता, विनम्रता और अल्प संतान का संकेत देता है।
+  hi_status: draft
+- id: pd_9_13_moon_virgo
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [virgo]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: 9.6 with 9.13}
+  text: Moon in Virgo indicates sloping shoulders, gain from others' property, truthfulness, gentleness, modesty and few offspring.
+  text_hi: कन्या राशि में चन्द्र ढलवाँ कंधे, दूसरों की संपत्ति से लाभ, सत्यनिष्ठा, सौम्यता, विनम्रता और अल्प संतान का संकेत
+    देता है।
+  hi_status: draft
+- id: pd_9_7_lagna_libra
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [libra]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '9.7'}
+  text: Libra lagna points to a thin, delicate body, few offspring, piety, travel, tall stature and commercial skill.
+  text_hi: तुला लग्न पतला, कोमल शरीर, अल्प संतान, धर्मनिष्ठा, यात्रा, लंबा कद और व्यापारिक कौशल की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_9_13_moon_libra
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [libra]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: 9.7 with 9.13}
+  text: Moon in Libra points to a thin, delicate body, few offspring, piety, travel, tall stature and commercial skill.
+  text_hi: तुला राशि में चन्द्र पतला, कोमल शरीर, अल्प संतान, धर्मनिष्ठा, यात्रा, लंबा कद और व्यापारिक कौशल की ओर संकेत करता
+    है।
+  hi_status: draft
+- id: pd_9_8_lagna_scorpio
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '9.8'}
+  text: Scorpio lagna indicates wide eyes and chest, childhood illness, separation from the parents and harsh deeds.
+  text_hi: वृश्चिक लग्न विशाल नेत्र और वक्ष, बचपन में रोग, माता-पिता से वियोग और कठोर कर्मों का संकेत देता है।
+  hi_status: draft
+- id: pd_9_13_moon_scorpio
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [scorpio]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: 9.8 with 9.13}
+  text: Moon in Scorpio indicates wide eyes and chest, childhood illness, separation from the parents and harsh deeds.
+  text_hi: वृश्चिक राशि में चन्द्र विशाल नेत्र और वक्ष, बचपन में रोग, माता-पिता से वियोग और कठोर कर्मों का संकेत देता है।
+  hi_status: draft
+- id: pd_9_9_lagna_sagittarius
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [sagittarius]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '9.9'}
+  text: Sagittarius lagna points to a long face and neck, short stature, royal favour, eloquence, liberality and strength.
+  text_hi: धनु लग्न लंबा मुख और गर्दन, छोटा कद, राजकृपा, वाक्पटुता, उदारता और बल की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_9_13_moon_sagittarius
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [sagittarius]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: 9.9 with 9.13}
+  text: Moon in Sagittarius points to a long face and neck, short stature, royal favour, eloquence, liberality and strength.
+  text_hi: धनु राशि में चन्द्र लंबा मुख और गर्दन, छोटा कद, राजकृपा, वाक्पटुता, उदारता और बल की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_9_10_lagna_capricorn
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [capricorn]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '9.10'}
+  text: Capricorn lagna indicates weak legs, courage, persistence mixed with laziness, fortune, vata ailments and feigned
+    piety.
+  text_hi: मकर लग्न दुर्बल पैर, साहस, आलस्य मिश्रित दृढ़ता, सौभाग्य, वात रोग और दिखावटी धर्मनिष्ठा का संकेत देता है।
+  hi_status: draft
+- id: pd_9_13_moon_capricorn
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [capricorn]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: 9.10 with 9.13}
+  text: Moon in Capricorn indicates weak legs, courage, persistence mixed with laziness, fortune, vata ailments and feigned
+    piety.
+  text_hi: मकर राशि में चन्द्र दुर्बल पैर, साहस, आलस्य मिश्रित दृढ़ता, सौभाग्य, वात रोग और दिखावटी धर्मनिष्ठा का संकेत देता
+    है।
+  hi_status: draft
+- id: pd_9_11_lagna_aquarius
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '9.11'}
+  text: Aquarius lagna points to a pot-shaped body, tireless travel, modest means, greed and hidden misdeeds.
+  text_hi: कुंभ लग्न घड़े जैसा शरीर, अथक यात्रा, सीमित साधन, लोभ और छिपे हुए दुष्कर्मों की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_9_13_moon_aquarius
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [aquarius]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: 9.11 with 9.13}
+  text: Moon in Aquarius points to a pot-shaped body, tireless travel, modest means, greed and hidden misdeeds.
+  text_hi: कुंभ राशि में चन्द्र घड़े जैसा शरीर, अथक यात्रा, सीमित साधन, लोभ और छिपे हुए दुष्कर्मों की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_9_12_lagna_pisces
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [lagna]
+      signs: [pisces]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '9.12'}
+  text: Pisces lagna indicates a shapely body, devotion to the spouse, maritime trade, learning, gratitude and fortune.
+  text_hi: मीन लग्न सुडौल शरीर, जीवनसाथी के प्रति निष्ठा, समुद्री व्यापार, विद्या, कृतज्ञता और सौभाग्य का संकेत देता है।
+  hi_status: draft
+- id: pd_9_13_moon_pisces
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    sign_count:
+      planets: [moon]
+      signs: [pisces]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: 9.12 with 9.13}
+  text: Moon in Pisces indicates a shapely body, devotion to the spouse, maritime trade, learning, gratitude and fortune.
+  text_hi: मीन राशि में चन्द्र सुडौल शरीर, जीवनसाथी के प्रति निष्ठा, समुद्री व्यापार, विद्या, कृतज्ञता और सौभाग्य का संकेत
+    देता है।
+  hi_status: draft
+- id: pd_9_14_planet_exalted
+  topic: status
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    dignity_count:
+      planets: seven
+      in: [exalted]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '9.14'}
+  text: Any exalted planet points to elevated status, royal esteem, riches and virtuous qualities.
+  text_hi: कोई भी उच्च ग्रह उन्नत पद, राजसम्मान, धन और सद्गुणों की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_9_15_dasa_lord_own
+  topic: timing
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  needs: [dasa]
+  condition:
+    dignity:
+      planet: dasa_lord
+      in: [own]
+  source:
+  - {book: Phaladeepika, ref: '9.15'}
+  text: 'Dasa lord in its own sign: its period brings power, property, a stable residence, and acquisition of a new house
+    and land.'
+  text_hi: 'दशा स्वामी स्वराशि में: उसकी दशा सत्ता, संपत्ति, स्थिर निवास, और नए घर तथा भूमि की प्राप्ति देती है।'
+  hi_status: draft
+- id: pd_9_16_dasa_lord_friend
+  topic: timing
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  needs: [dasa]
+  condition:
+    dignity:
+      planet: dasa_lord
+      in: [friend]
+  source:
+  - {book: Phaladeepika, ref: '9.16'}
+  text: 'Dasa lord in a friendly sign: its period brings success via friends, new associations, family and riches.'
+  text_hi: 'दशा स्वामी मित्र राशि में: उसकी दशा मित्रों के माध्यम से सफलता, नए संबंध, परिवार और धन देती है।'
+  hi_status: draft
+- id: pd_9_17_dasa_lord_enemy
+  topic: timing
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  needs: [dasa]
+  condition:
+    dignity:
+      planet: dasa_lord
+      in: [enemy]
+  source:
+  - {book: Phaladeepika, ref: '9.17'}
+  text: 'Dasa lord in an enemy sign: its period brings low-mindedness, reliance on others, want and hostility.'
+  text_hi: 'दशा स्वामी शत्रु राशि में: उसकी दशा हीन मानसिकता, दूसरों पर निर्भरता, अभाव और शत्रुता देती है।'
+  hi_status: draft
+- id: pd_9_18_dasa_lord_debilitated
+  topic: timing
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  needs: [dasa]
+  condition:
+    dignity:
+      planet: dasa_lord
+      in: [debilitated]
+  source:
+  - {book: Phaladeepika, ref: '9.18'}
+  text: 'Debilitated dasa lord: its period brings fall from position, disgrace, indebtedness and lowly work.'
+  text_hi: 'नीच दशा स्वामी: उसकी दशा पद से पतन, अपमान, ऋणग्रस्तता और निम्न कार्य देती है।'
+  hi_status: draft
+- id: pd_9_19_dasa_lord_combust
+  topic: timing
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  needs: [dasa]
+  condition:
+    combust: {point: dasa_lord}
+  source:
+  - {book: Phaladeepika, ref: '9.19'}
+  text: 'Combust dasa lord: its period brings loss of spouse, offspring and riches, disputes, and is a classical indicator
+    of early death.'
+  text_hi: 'अस्त दशा स्वामी: उसकी दशा जीवनसाथी, संतान और धन की हानि तथा विवाद देती है, और यह अकाल मृत्यु का शास्त्रीय संकेत
+    है।'
+  hi_status: draft
+- id: pd_10_1_venus_afflicted
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: true
+  condition:
+    any:
+    - count:
+        planets: natural_malefics
+        from: venus
+        in: [12, 4, 8]
+        min: 1
+    - all:
+      - count:
+          planets: natural_malefics
+          from: venus
+          in: [2]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: venus
+          in: [12]
+          min: 1
+    - joined: {point: venus, with: natural_malefics, min: 1}
+    - aspected_by: {target: venus, by: natural_malefics, min: 1}
+  source:
+  - {book: Phaladeepika, ref: '10.1'}
+  text: Venus under malefic affliction by position, conjunction or aspect is a classical indicator of losing the spouse.
+  text_hi: स्थिति, युति या दृष्टि से पाप ग्रहों द्वारा पीड़ित शुक्र जीवनसाथी की हानि का शास्त्रीय संकेत है।
+  hi_status: draft
+  note: to confirm
+- id: pd_10_2_lord7_in_5
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    lord_in:
+      lord_of: 7
+      from: lagna
+      in: [5]
+  source:
+  - {book: Phaladeepika, ref: '10.2'}
+  text: Indicates either loss of the spouse or absence of a son.
+  text_hi: जीवनसाथी की हानि या पुत्र के अभाव का संकेत देता है।
+  hi_status: draft
+- id: pd_10_2_lord5_or_8_in_7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    any:
+    - lord_in:
+        lord_of: 5
+        from: lagna
+        in: [7]
+    - lord_in:
+        lord_of: 8
+        from: lagna
+        in: [7]
+  source:
+  - {book: Phaladeepika, ref: '10.2'}
+  text: Classical indicator of losing the spouse.
+  text_hi: जीवनसाथी की हानि का शास्त्रीय संकेत।
+  hi_status: draft
+- id: pd_10_2_weak_moon_5_malefics
+  topic: family
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [5]
+    - weak: {point: moon}
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [12]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [7]
+        min: 1
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [1]
+        min: 1
+  source:
+  - {book: Phaladeepika, ref: '10.2'}
+  text: Points to being without both spouse and offspring.
+  text_hi: जीवनसाथी और संतान दोनों के अभाव की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_10_2_sun_rahu_7
+  topic: wealth
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: sun
+        from: lagna
+        in: [7]
+    - house_of:
+        planet: rahu
+        from: lagna
+        in: [7]
+  source:
+  - {book: Phaladeepika, ref: '10.2'}
+  text: Indicates financial loss through romantic or marital involvements.
+  text_hi: प्रेम या वैवाहिक संबंधों के कारण धन-हानि का संकेत देता है।
+  hi_status: draft
+- id: pd_10_3_venus_scorpio_7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [7]
+    - sign_count:
+        planets: [venus]
+        signs: [scorpio]
+        min: 1
+  source:
+  - {book: Phaladeepika, ref: '10.3'}
+  text: Classical indicator of the spouse predeceasing the native.
+  text_hi: जातक से पहले जीवनसाथी की मृत्यु का शास्त्रीय संकेत।
+  hi_status: draft
+- id: pd_10_3_mercury_taurus_7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: mercury
+        from: lagna
+        in: [7]
+    - sign_count:
+        planets: [mercury]
+        signs: [taurus]
+        min: 1
+  source:
+  - {book: Phaladeepika, ref: '10.3'}
+  text: Classical indicator of the spouse predeceasing the native.
+  text_hi: जातक से पहले जीवनसाथी की मृत्यु का शास्त्रीय संकेत।
+  hi_status: draft
+- id: pd_10_3_saturn_pisces_7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [7]
+    - sign_count:
+        planets: [saturn]
+        signs: [pisces]
+        min: 1
+  source:
+  - {book: Phaladeepika, ref: '10.3'}
+  text: Classical indicator of the spouse predeceasing the native.
+  text_hi: जातक से पहले जीवनसाथी की मृत्यु का शास्त्रीय संकेत।
+  hi_status: draft
+- id: pd_10_3_mars_pisces_7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [7]
+    - sign_count:
+        planets: [mars]
+        signs: [pisces]
+        min: 1
+  source:
+  - {book: Phaladeepika, ref: '10.3'}
+  text: Classical indicator of the spouse predeceasing the native.
+  text_hi: जातक से पहले जीवनसाथी की मृत्यु का शास्त्रीय संकेत।
+  hi_status: draft
+- id: pd_10_3_jupiter_debilitated_7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [7]
+    - dignity:
+        planet: jupiter
+        in: [debilitated]
+  source:
+  - {book: Phaladeepika, ref: '10.3'}
+  text: Classical indicator of the spouse predeceasing the native.
+  text_hi: जातक से पहले जीवनसाथी की मृत्यु का शास्त्रीय संकेत।
+  hi_status: draft
+- id: pd_10_3_saturn_mars_cancer_7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [7]
+    - house_of:
+        planet: mars
+        from: lagna
+        in: [7]
+    - sign_count:
+        planets: [saturn]
+        signs: [cancer]
+        min: 1
+  source:
+  - {book: Phaladeepika, ref: '10.3'}
+  text: Points to a loyal, fortunate and good-looking spouse.
+  text_hi: निष्ठावान, भाग्यशाली और सुंदर जीवनसाथी की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_10_4_seventh_afflicted
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: true
+  partial: true
+  condition:
+    any:
+    - count:
+        planets: natural_malefics
+        from: lagna
+        in: [7]
+        min: 1
+    - aspected_by: {target: house_7, by: natural_malefics, min: 1}
+    - all:
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [6]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [8]
+          min: 1
+    - joined: {point: lord_7, with: natural_malefics, min: 1}
+    - aspected_by: {target: lord_7, by: natural_malefics, min: 1}
+    - all:
+      - count:
+          planets: natural_malefics
+          from: lord_7
+          in: [2]
+          min: 1
+      - count:
+          planets: natural_malefics
+          from: lord_7
+          in: [12]
+          min: 1
+    - dignity:
+        planet: lord_7
+        in: [debilitated, enemy]
+  source:
+  - {book: Phaladeepika, ref: '10.4'}
+  text: Malefic affliction to the 7th house or its lord is a classical indicator of losing the spouse.
+  text_hi: सातवें भाव या उसके स्वामी पर पाप ग्रहों की पीड़ा जीवनसाथी की हानि का शास्त्रीय संकेत है।
+  hi_status: draft
+- id: pd_10_4_venus_malefic_7_8_9
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - joined: {point: venus, with: natural_malefics, min: 1}
+    - house_of:
+        planet: venus
+        from: lagna
+        in: [7, 8, 9]
+  source:
+  - {book: Phaladeepika, ref: '10.4'}
+  text: Indicates either no spouse or a spouse with a physical impairment.
+  text_hi: जीवनसाथी के अभाव या शारीरिक दोष वाले जीवनसाथी का संकेत देता है।
+  hi_status: draft
+- id: pd_10_4_venus_mars_saturn
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    any:
+    - navamsa_in:
+        point: venus
+        signs: [aries, scorpio, capricorn, aquarius]
+    - aspected_by:
+        target: venus
+        by: [mars, saturn]
+        min: 1
+  source:
+  - {book: Phaladeepika, ref: '10.4'}
+  text: Points to relationships outside marriage.
+  text_hi: विवाह से बाहर संबंधों की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_10_5_venus_moon_opposite_mars_saturn
+  topic: family
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - same_sign:
+        planets: [venus, moon]
+    - same_sign:
+        planets: [mars, saturn]
+    - house_of:
+        planet: mars
+        from: venus
+        in: [7]
+  source:
+  - {book: Phaladeepika, ref: '10.5'}
+  text: Indicates being without a spouse or without offspring.
+  text_hi: जीवनसाथी या संतान के अभाव का संकेत देता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_10_5_two_spouses_neuter_7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - count:
+        planets: [mercury, saturn]
+        from: lagna
+        in: [7]
+        min: 1
+    - count:
+        planets: seven
+        from: lagna
+        in: [11]
+        min: 2
+  source:
+  - {book: Phaladeepika, ref: '10.5'}
+  text: Points to marrying twice.
+  text_hi: दो विवाहों की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_10_5_two_spouses_dual
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - any:
+      - sign_count:
+          planets: [lord_7]
+          signs: dual
+          min: 1
+      - navamsa_in: {point: lord_7, signs: dual}
+    - any:
+      - sign_count:
+          planets: [venus]
+          signs: dual
+          min: 1
+      - navamsa_in: {point: venus, signs: dual}
+  source:
+  - {book: Phaladeepika, ref: '10.5'}
+  text: Indicates two marriages.
+  text_hi: दो विवाहों का संकेत देता है।
+  hi_status: draft
+- id: pd_10_8_moon_saturn_7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    all:
+    - house_of:
+        planet: moon
+        from: lagna
+        in: [7]
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [7]
+  source:
+  - {book: Phaladeepika, ref: '10.8'}
+  text: For a woman, points to remarriage; for a man, to being without spouse or offspring.
+  text_hi: स्त्री के लिए पुनर्विवाह की ओर संकेत करता है; पुरुष के लिए जीवनसाथी या संतान के अभाव की ओर।
+  hi_status: draft
+- id: pd_10_8_malefic_2_7_8
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: true
+  condition:
+    count:
+      planets: natural_malefics
+      from: lagna
+      in: [2, 7, 8]
+      min: 1
+  source:
+  - {book: Phaladeepika, ref: '10.8'}
+  text: Classical indicator of the spouse predeceasing the native.
+  text_hi: जातक से पहले जीवनसाथी की मृत्यु का शास्त्रीय संकेत।
+  hi_status: draft
+  note: to confirm
+- id: pd_10_9_even_signs_strong_lords
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - sign_count:
+        planets: [lagna, lord_7, venus]
+        signs: [taurus, cancer, virgo, scorpio, capricorn, pisces]
+        min: 3
+    - strong: {point: lord_5}
+    - strong: {point: lord_7}
+    - not:
+        combust: {point: lord_5}
+    - not:
+        combust: {point: lord_7}
+  source:
+  - {book: Phaladeepika, ref: '10.9'}
+  text: Points to the blessing of both a spouse and offspring.
+  text_hi: जीवनसाथी और संतान दोनों के सुख की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_10_15_lord7_and_7th_afflicted
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    all:
+    - any:
+      - dignity:
+          planet: lord_7
+          in: [enemy, debilitated]
+      - aspected_by: {target: lord_7, by: natural_malefics, min: 1}
+    - any:
+      - count:
+          planets: natural_malefics
+          from: lagna
+          in: [7]
+          min: 1
+      - aspected_by: {target: house_7, by: natural_malefics, min: 1}
+  source:
+  - {book: Phaladeepika, ref: '10.15'}
+  text: Classical indicator of losing the spouse.
+  text_hi: जीवनसाथी की हानि का शास्त्रीय संकेत।
+  hi_status: draft
+- id: pd_25_8_gulika_h1
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mandi_pd
+      from: lagna
+      in: [1]
+  source:
+  - {book: Phaladeepika, ref: '25.8'}
+  text: Gulika in the lagna points to thievish leanings, harshness, scant learning, an eye defect, few offspring and a short
+    life span.
+  text_hi: लग्न में गुलिक चोरी की प्रवृत्ति, कठोरता, अल्प विद्या, नेत्र-दोष, अल्प संतान और अल्प आयु की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_25_9_gulika_h2
+  topic: wealth
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mandi_pd
+      from: lagna
+      in: [2]
+  source:
+  - {book: Phaladeepika, ref: '25.9'}
+  text: Gulika in the 2nd indicates disagreeable speech, disputes, no riches, residence abroad and unreliability.
+  text_hi: दूसरे भाव में गुलिक अप्रिय वाणी, विवाद, धनहीनता, विदेश में निवास और अविश्वसनीयता का संकेत देता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_25_10_gulika_h3
+  topic: siblings
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mandi_pd
+      from: lagna
+      in: [3]
+  source:
+  - {book: Phaladeepika, ref: '25.10'}
+  text: Gulika in the 3rd points to pride, irritability, ostentation, fearlessness and absence of siblings.
+  text_hi: तीसरे भाव में गुलिक अभिमान, चिड़चिड़ापन, आडंबर, निर्भयता और भाई-बहनों के अभाव की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_25_11_gulika_h4
+  topic: home
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mandi_pd
+      from: lagna
+      in: [4]
+  source:
+  - {book: Phaladeepika, ref: '25.11'}
+  text: Gulika in the 4th indicates being without kin, conveyances or money.
+  text_hi: चौथे भाव में गुलिक बंधु-बांधव, वाहन या धन से रहित होने का संकेत देता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_25_11_gulika_h5
+  topic: children
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mandi_pd
+      from: lagna
+      in: [5]
+  source:
+  - {book: Phaladeepika, ref: '25.11'}
+  text: Gulika in the 5th points to fickleness, ill will and a short life span.
+  text_hi: पाँचवें भाव में गुलिक चंचलता, दुर्भावना और अल्प आयु की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_25_11_gulika_h6
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mandi_pd
+      from: lagna
+      in: [6]
+  source:
+  - {book: Phaladeepika, ref: '25.11'}
+  text: Gulika in the 6th indicates victory over enemies, interest in occult practice, a worthy son and valour.
+  text_hi: छठे भाव में गुलिक शत्रुओं पर विजय, गुप्त विद्याओं की साधना में रुचि, योग्य पुत्र और पराक्रम का संकेत देता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_25_12_gulika_h7
+  topic: marriage
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mandi_pd
+      from: lagna
+      in: [7]
+  source:
+  - {book: Phaladeepika, ref: '25.12'}
+  text: Gulika in the 7th points to quarrelsomeness, more than one spouse, unpopularity and ingratitude.
+  text_hi: सातवें भाव में गुलिक कलहप्रियता, एक से अधिक जीवनसाथी, अलोकप्रियता और कृतघ्नता की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_25_13_gulika_h8
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mandi_pd
+      from: lagna
+      in: [8]
+  source:
+  - {book: Phaladeepika, ref: '25.13'}
+  text: Gulika in the 8th indicates a facial defect, poor sight and short stature.
+  text_hi: आठवें भाव में गुलिक मुख-दोष, मंद दृष्टि और छोटे कद का संकेत देता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_25_13_gulika_h9
+  topic: family
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: mandi_pd
+      from: lagna
+      in: [9]
+  source:
+  - {book: Phaladeepika, ref: '25.13'}
+  text: Gulika in the 9th points to abandonment by elders and by offspring.
+  text_hi: नौवें भाव में गुलिक बड़ों और संतान द्वारा परित्याग की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_25_13_gulika_h10
+  topic: dharma
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mandi_pd
+      from: lagna
+      in: [10]
+  source:
+  - {book: Phaladeepika, ref: '25.13'}
+  text: Gulika in the 10th indicates neglect of religious obligations and lack of generosity.
+  text_hi: दसवें भाव में गुलिक धार्मिक कर्तव्यों की उपेक्षा और उदारता के अभाव का संकेत देता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_25_13_gulika_h11
+  topic: gains
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: mandi_pd
+      from: lagna
+      in: [11]
+  source:
+  - {book: Phaladeepika, ref: '25.13'}
+  text: Gulika in the 11th points to contentment, offspring, intelligence, power and good looks.
+  text_hi: ग्यारहवें भाव में गुलिक संतोष, संतान, बुद्धिमत्ता, शक्ति और सुंदर रूप की ओर संकेत करता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_25_14_gulika_h12
+  topic: expenditure
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    house_of:
+      planet: mandi_pd
+      from: lagna
+      in: [12]
+  source:
+  - {book: Phaladeepika, ref: '25.14'}
+  text: Gulika in the 12th indicates indifference to pleasures, poverty and large expenditure.
+  text_hi: बारहवें भाव में गुलिक भोगों के प्रति उदासीनता, दरिद्रता और अधिक व्यय का संकेत देता है।
+  hi_status: draft
+  note: to confirm
+- id: pd_25_26_upaketu_h1
+  topic: longevity
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: upaketu
+      from: lagna
+      in: [1]
+  source:
+  - {book: Phaladeepika, ref: '25.26'}
+  text: Upaketu in the lagna is a classical indicator of a short life span.
+  text_hi: लग्न में उपकेतु अल्प आयु का शास्त्रीय संकेत है।
+  hi_status: draft
+- id: pd_25_26_upaketu_h2
+  topic: appearance
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: upaketu
+      from: lagna
+      in: [2]
+  source:
+  - {book: Phaladeepika, ref: '25.26'}
+  text: Upaketu in the 2nd points to an unattractive face.
+  text_hi: दूसरे भाव में उपकेतु असुंदर मुख की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_25_26_upaketu_h3
+  topic: courage
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: upaketu
+      from: lagna
+      in: [3]
+  source:
+  - {book: Phaladeepika, ref: '25.26'}
+  text: Upaketu in the 3rd indicates bravery.
+  text_hi: तीसरे भाव में उपकेतु वीरता का संकेत देता है।
+  hi_status: draft
+- id: pd_25_26_upaketu_h4
+  topic: personality
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: upaketu
+      from: lagna
+      in: [4]
+  source:
+  - {book: Phaladeepika, ref: '25.26'}
+  text: Upaketu in the 4th points to misery.
+  text_hi: चौथे भाव में उपकेतु दुःख की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_25_26_upaketu_h5
+  topic: children
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: upaketu
+      from: lagna
+      in: [5]
+  source:
+  - {book: Phaladeepika, ref: '25.26'}
+  text: Upaketu in the 5th indicates loss of offspring.
+  text_hi: पाँचवें भाव में उपकेतु संतान-हानि का संकेत देता है।
+  hi_status: draft
+- id: pd_25_26_upaketu_h6
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: upaketu
+      from: lagna
+      in: [6]
+  source:
+  - {book: Phaladeepika, ref: '25.26'}
+  text: Upaketu in the 6th points to mental stress caused by enemies.
+  text_hi: छठे भाव में उपकेतु शत्रुओं के कारण मानसिक तनाव की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_25_26_upaketu_h7
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: upaketu
+      from: lagna
+      in: [7]
+  source:
+  - {book: Phaladeepika, ref: '25.26'}
+  text: Upaketu in the 7th indicates diminished vitality.
+  text_hi: सातवें भाव में उपकेतु क्षीण जीवनशक्ति का संकेत देता है।
+  hi_status: draft
+- id: pd_25_26_upaketu_h8
+  topic: longevity
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: upaketu
+      from: lagna
+      in: [8]
+  source:
+  - {book: Phaladeepika, ref: '25.26'}
+  text: Upaketu in the 8th points to death arising from wrong conduct.
+  text_hi: आठवें भाव में उपकेतु अनुचित आचरण से होने वाली मृत्यु की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_25_26_upaketu_h9
+  topic: dharma
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: upaketu
+      from: lagna
+      in: [9]
+  source:
+  - {book: Phaladeepika, ref: '25.26'}
+  text: Upaketu in the 9th indicates opinions contrary to righteous conduct.
+  text_hi: नौवें भाव में उपकेतु धर्मसम्मत आचरण के विरुद्ध विचारों का संकेत देता है।
+  hi_status: draft
+- id: pd_25_26_upaketu_h10
+  topic: travel
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: upaketu
+      from: lagna
+      in: [10]
+  source:
+  - {book: Phaladeepika, ref: '25.26'}
+  text: Upaketu in the 10th points to a tendency to roam.
+  text_hi: दसवें भाव में उपकेतु भ्रमण की प्रवृत्ति की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_25_26_upaketu_h11
+  topic: gains
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    house_of:
+      planet: upaketu
+      from: lagna
+      in: [11]
+  source:
+  - {book: Phaladeepika, ref: '25.26'}
+  text: Upaketu in the 11th indicates gains.
+  text_hi: ग्यारहवें भाव में उपकेतु लाभ का संकेत देता है।
+  hi_status: draft
+- id: pd_25_26_upaketu_h12
+  topic: expenditure
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    house_of:
+      planet: upaketu
+      from: lagna
+      in: [12]
+  source:
+  - {book: Phaladeepika, ref: '25.26'}
+  text: Upaketu in the 12th points to faults and lapses of conduct.
+  text_hi: बारहवें भाव में उपकेतु दोषों और आचरण की चूकों की ओर संकेत करता है।
+  hi_status: draft
+- id: pd_25_30_gulika_lord_dignified
+  topic: status
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - strong:
+        point: {dispositor: mandi_pd}
+    - any:
+      - house_of:
+          planet: {dispositor: mandi_pd}
+          from: lagna
+          in: [1, 4, 5, 7, 9, 10]
+      - dignity:
+          planet: {dispositor: mandi_pd}
+          in: [own, exalted, friend]
+  source:
+  - {book: Phaladeepika, ref: '25.30'}
+  text: A strong, well-placed or dignified dispositor of Gulika points to conveyances, good looks, high esteem, broad reputation
+    and great power.
+  text_hi: गुलिक का बलवान, सुस्थित या गरिमायुक्त राशि-स्वामी वाहन, सुंदर रूप, उच्च सम्मान, व्यापक यश और महान शक्ति की ओर संकेत
+    करता है।
+  hi_status: draft
+  note: to confirm

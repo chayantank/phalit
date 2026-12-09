@@ -1,0 +1,33 @@
+[package]
+name = "rust_lib_app"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+flutter_rust_bridge = "=2.13.0"
+engine_rs = { path = "../../engine_rs" }
+serde_json = "1"
+yaml-rust2 = { version = "0.13.2", default-features = false }
+report_rs = { path = "../../report_rs" }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+
+# Xcode 27's strip corrupts proc-macro dylibs built with MACOSX_DEPLOYMENT_TARGET >= 12 (the macOS pod build),
+# so rustc cannot load them ("can't find crate for futures_macro"). Host-only artifacts; nothing shipped changes.
+[profile.release.build-override]
+strip = false
+
+# Size: Typst (report_rs) is most of the library. engine_rs keeps opt-level 3 for speed.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+[profile.release.package."*"]
+opt-level = "z"
+[profile.release.package.engine_rs]
+opt-level = 3

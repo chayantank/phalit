@@ -1,0 +1,372 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: karakamsa_aries
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    navamsa_in:
+      point: atmakaraka
+      signs: [aries]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.2-8}
+  text: Atmakaraka in the Aries navamsa points to harm from rats and cats, aggravated when a malefic occupies the karakamsa.
+  text_hi: आत्मकारक का मेष नवांश में होना चूहों और बिल्लियों से हानि की ओर संकेत करता है; कारकांश में पाप ग्रह हो तो यह और
+    बढ़ जाती है।
+  hi_status: draft
+  note: to confirm
+- id: karakamsa_taurus
+  topic: wealth
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    navamsa_in:
+      point: atmakaraka
+      signs: [taurus]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.2-8}
+  text: Atmakaraka in the Taurus navamsa indicates comfort and benefit derived from quadrupeds.
+  text_hi: आत्मकारक का वृषभ नवांश में होना चौपायों से सुख और लाभ का संकेत देता है।
+  hi_status: draft
+- id: karakamsa_gemini
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    navamsa_in:
+      point: atmakaraka
+      signs: [gemini]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.2-8}
+  text: Atmakaraka in the Gemini navamsa points to skin complaints, itching among them.
+  text_hi: आत्मकारक का मिथुन नवांश में होना त्वचा रोगों की ओर संकेत करता है, जिनमें खुजली भी शामिल है।
+  hi_status: draft
+- id: karakamsa_cancer
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    navamsa_in:
+      point: atmakaraka
+      signs: [cancer]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.2-8}
+  text: Atmakaraka in the Cancer navamsa is a classical indicator of danger through water.
+  text_hi: आत्मकारक का कर्क नवांश में होना जल से संकट का शास्त्रीय संकेत है।
+  hi_status: draft
+- id: karakamsa_leo
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    navamsa_in:
+      point: atmakaraka
+      signs: [leo]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.2-8}
+  text: Atmakaraka in the Leo navamsa points to danger from wild animals, tigers being the classical example.
+  text_hi: आत्मकारक का सिंह नवांश में होना जंगली पशुओं से संकट की ओर संकेत करता है; शास्त्रीय उदाहरण बाघ है।
+  hi_status: draft
+- id: karakamsa_virgo
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    navamsa_in:
+      point: atmakaraka
+      signs: [virgo]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.2-8}
+  text: Atmakaraka in the Virgo navamsa indicates itching, a tendency to corpulence, and risk from fire.
+  text_hi: आत्मकारक का कन्या नवांश में होना खुजली, स्थूलता की प्रवृत्ति और अग्नि से जोखिम का संकेत देता है।
+  hi_status: draft
+- id: karakamsa_libra
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    navamsa_in:
+      point: atmakaraka
+      signs: [libra]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.2-8}
+  text: Atmakaraka in the Libra navamsa points to commerce and to skill in garment making.
+  text_hi: आत्मकारक का तुला नवांश में होना व्यापार और वस्त्र-निर्माण में कुशलता की ओर संकेत करता है।
+  hi_status: draft
+- id: karakamsa_scorpio
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    navamsa_in:
+      point: atmakaraka
+      signs: [scorpio]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.2-8}
+  text: Atmakaraka in the Scorpio navamsa indicates risk from snakes and affliction to the mother's breasts.
+  text_hi: आत्मकारक का वृश्चिक नवांश में होना सर्पों से जोखिम और माता के स्तनों में कष्ट का संकेत देता है।
+  hi_status: draft
+- id: karakamsa_sagittarius
+  topic: health
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    navamsa_in:
+      point: atmakaraka
+      signs: [sagittarius]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.2-8}
+  text: Atmakaraka in the Sagittarius navamsa points to falls, whether from a height or from a conveyance.
+  text_hi: आत्मकारक का धनु नवांश में होना गिरने की ओर संकेत करता है, चाहे ऊँचाई से हो या वाहन से।
+  hi_status: draft
+- id: karakamsa_capricorn
+  topic: wealth
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    navamsa_in:
+      point: atmakaraka
+      signs: [capricorn]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.2-8}
+  text: Atmakaraka in the Capricorn navamsa indicates profit through water creatures, conch shells, pearls and coral.
+  text_hi: आत्मकारक का मकर नवांश में होना जलचरों, शंख, मोती और मूँगे से लाभ का संकेत देता है।
+  hi_status: draft
+- id: karakamsa_aquarius
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    navamsa_in:
+      point: atmakaraka
+      signs: [aquarius]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.2-8}
+  text: Atmakaraka in the Aquarius navamsa points to constructing reservoirs, tanks and comparable public works.
+  text_hi: आत्मकारक का कुंभ नवांश में होना जलाशय, तालाब और इसी प्रकार के सार्वजनिक निर्माण-कार्य कराने की ओर संकेत करता है।
+  hi_status: draft
+- id: karakamsa_pisces
+  topic: dharma
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    navamsa_in:
+      point: atmakaraka
+      signs: [pisces]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.2-8}
+  text: Atmakaraka in the Pisces navamsa is read as an indicator of moksha.
+  text_hi: आत्मकारक का मीन नवांश में होना मोक्ष का संकेत माना जाता है।
+  hi_status: draft
+- id: karakamsa_sun_in
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    navamsa_count:
+      planets: [sun]
+      from: karakamsa
+      in: [1]
+      min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.13-18}
+  text: Sun in the karakamsa points to employment in the service of the state or a ruler.
+  text_hi: कारकांश में सूर्य राज्य या शासक की सेवा में नियुक्ति की ओर संकेत करता है।
+  hi_status: draft
+- id: karakamsa_moon_in
+  topic: education
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - navamsa_count:
+        planets: [moon]
+        from: karakamsa
+        in: [1]
+        min: 1
+    - moon_phase:
+        in: [full]
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.13-18}
+  text: A full Moon in the karakamsa indicates enjoyments and learning, strengthened when Venus aspects the karakamsa.
+  text_hi: कारकांश में पूर्ण चन्द्र भोग और विद्या का संकेत देता है; शुक्र की कारकांश पर दृष्टि हो तो यह फल और प्रबल होता है।
+  hi_status: draft
+  note: to confirm
+- id: karakamsa_mars_in
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - navamsa_count:
+        planets: [mars]
+        from: karakamsa
+        in: [1]
+        min: 1
+    - strong: {point: mars}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.13-18}
+  text: A strong Mars in the karakamsa points to bearing arms such as spears, a livelihood through fire, and alchemy.
+  text_hi: कारकांश में बलवान मंगल भाले जैसे शस्त्र धारण करने, अग्नि से आजीविका और रसायन-विद्या की ओर संकेत करता है।
+  hi_status: draft
+- id: karakamsa_mercury_in
+  topic: education
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    all:
+    - navamsa_count:
+        planets: [mercury]
+        from: karakamsa
+        in: [1]
+        min: 1
+    - strong: {point: mercury}
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.13-18}
+  text: A strong Mercury in the karakamsa indicates intelligence, learning, and proficiency in crafts and commerce.
+  text_hi: कारकांश में बलवान बुध बुद्धिमत्ता, विद्या, और शिल्प तथा व्यापार में निपुणता का संकेत देता है।
+  hi_status: draft
+- id: karakamsa_jupiter_in
+  topic: dharma
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    navamsa_count:
+      planets: [jupiter]
+      from: karakamsa
+      in: [1]
+      min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.13-18}
+  text: Jupiter in the karakamsa points to meritorious acts and knowledge of scripture and spiritual matters.
+  text_hi: कारकांश में गुरु पुण्य कर्मों और शास्त्र तथा आध्यात्मिक विषयों के ज्ञान की ओर संकेत करता है।
+  hi_status: draft
+- id: karakamsa_venus_in
+  topic: longevity
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    navamsa_count:
+      planets: [venus]
+      from: karakamsa
+      in: [1]
+      min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.13-18}
+  text: Venus in the karakamsa indicates a full span of about a century, sensual inclinations, and involvement in government.
+  text_hi: कारकांश में शुक्र लगभग सौ वर्ष की पूर्ण आयु, कामुक प्रवृत्ति और शासन में भागीदारी का संकेत देता है।
+  hi_status: draft
+- id: karakamsa_saturn_in
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    navamsa_count:
+      planets: [saturn]
+      from: karakamsa
+      in: [1]
+      min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.13-18}
+  text: Saturn in the karakamsa points to earning through the hereditary occupation of the family.
+  text_hi: कारकांश में शनि परिवार के पैतृक व्यवसाय से आय की ओर संकेत करता है।
+  hi_status: draft
+- id: karakamsa_rahu_in
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    navamsa_count:
+      planets: [rahu]
+      from: karakamsa
+      in: [1]
+      min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.13-18}
+  text: Rahu in the karakamsa indicates theft, archery, machine making, or treating poisons as a physician.
+  text_hi: कारकांश में राहु चोरी, धनुर्विद्या, यंत्र-निर्माण, या चिकित्सक के रूप में विष-चिकित्सा का संकेत देता है।
+  hi_status: draft
+- id: karakamsa_ketu_in
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  condition:
+    navamsa_count:
+      planets: [ketu]
+      from: karakamsa
+      in: [1]
+      min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.13-18}
+  text: Ketu in the karakamsa points to trade in elephants or to theft.
+  text_hi: कारकांश में केतु हाथियों के व्यापार या चोरी की ओर संकेत करता है।
+  hi_status: draft
+- id: karakamsa_ketu_12th
+  topic: career
+  tier: primary
+  verified: true
+  sensitive: true
+  broad: false
+  partial: true
+  condition:
+    all:
+    - navamsa_count:
+        planets: [ketu]
+        from: karakamsa
+        in: [12]
+        min: 1
+    - navamsa_count:
+        planets: natural_benefics
+        from: karakamsa
+        in: [12]
+        min: 1
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 33.63-74}
+  text: Ketu with a benefic in the 12th from the karakamsa points to a favourable condition after death; if that sign is Aries
+    or Sagittarius and benefics aspect it, final liberation is indicated.
+  text_hi: कारकांश से बारहवें भाव में किसी शुभ ग्रह के साथ केतु मृत्यु के बाद शुभ गति की ओर संकेत करता है; यदि वह राशि मेष
+    या धनु हो और उस पर शुभ ग्रहों की दृष्टि हो, तो मोक्ष का संकेत है।
+  hi_status: draft
+  note: to confirm

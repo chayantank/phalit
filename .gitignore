@@ -1,0 +1,20 @@
+# Build outputs
+/engine_rs/target/
+/report_rs/target/
+/app/rust/target/
+/app/build/
+/dist/
+
+# Atlas build inputs and full index (tools/atlas.py)
+/data/geo/raw/
+/data/geo/*.sqlite
+
+# Local environment and OS files
+/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+
+# Golden-test failure output
+app/test/**/failures/

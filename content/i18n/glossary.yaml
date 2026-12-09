@@ -1,0 +1,363 @@
+# UI glossary. Per entry: id (the engine's token where it has one), en (English UI label), iast (Sanskrit, IAST),
+# hi (Hindi, Devanagari), optional abbr {en, hi} as written on charts, optional alt (other common forms),
+# optional aka (the engine's other spellings of the id: ashvini, swati),
+# review: true = spelling or abbreviation not certain; check before release.
+# Hindi forms follow modern Hindi spelling (anusvara for nasals, no final virama) where it differs from the Sanskrit.
+
+books:  # every `source` names one of these
+- 'Monier-Williams, Sanskrit-English Dictionary'
+- Brihat Parashara Hora Shastra
+- 'Sewell and Dikshit, The Indian Calendar'
+- Surya Siddhanta
+- 'P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach'
+- Phaladeepika
+
+grahas:
+  source: [{book: Brihat Parashara Hora Shastra, ref: '3.10-12'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'headwords'}]
+  items:
+    - {id: sun, en: Sun, iast: Sūrya, hi: सूर्य, abbr: {en: Su, hi: सू}}
+    - {id: moon, en: Moon, iast: Candra, hi: चन्द्र, alt: [चंद्र, चन्द्रमा], abbr: {en: Mo, hi: चं}}
+    - {id: mars, en: Mars, iast: Maṅgala, hi: मंगल, abbr: {en: Ma, hi: मं}}
+    - {id: mercury, en: Mercury, iast: Budha, hi: बुध, abbr: {en: Me, hi: बु}}
+    - {id: jupiter, en: Jupiter, iast: Guru, hi: गुरु, alt: [Bṛhaspati, बृहस्पति], abbr: {en: Ju, hi: गु}}
+    - {id: venus, en: Venus, iast: Śukra, hi: शुक्र, abbr: {en: Ve, hi: शु}}
+    - {id: saturn, en: Saturn, iast: Śani, hi: शनि, abbr: {en: Sa, hi: श}}
+    - {id: rahu, en: Rahu, iast: Rāhu, hi: राहु, abbr: {en: Ra, hi: रा}}
+    - {id: ketu, en: Ketu, iast: Ketu, hi: केतु, abbr: {en: Ke, hi: के}}
+    - {id: uranus, en: Uranus, iast: Aruṇa, hi: अरुण, alt: [Harṣala, हर्षल, यूरेनस], abbr: {en: Ur, hi: अरु}, review: true}
+    - {id: neptune, en: Neptune, iast: Varuṇa, hi: वरुण, alt: [नेपच्यून], abbr: {en: Ne, hi: वरु}, review: true}
+    - {id: pluto, en: Pluto, iast: Yama, hi: यम, alt: [प्लूटो], abbr: {en: Pl, hi: यम}, review: true}
+
+rashis:
+  source: [{book: Brihat Parashara Hora Shastra, ref: '4.6-24'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'headwords'}]
+  note: abbr.hi for signs is not standardised (North Indian charts show sign numbers); all marked review
+  items:
+    - {id: aries, en: Aries, iast: Meṣa, hi: मेष, abbr: {en: Ar, hi: मे}, review: true}
+    - {id: taurus, en: Taurus, iast: Vṛṣabha, hi: वृषभ, alt: [वृष], abbr: {en: Ta, hi: वृष}, review: true}
+    - {id: gemini, en: Gemini, iast: Mithuna, hi: मिथुन, abbr: {en: Ge, hi: मिथु}, review: true}
+    - {id: cancer, en: Cancer, iast: Karka, hi: कर्क, alt: [Karkaṭa, कर्कट], abbr: {en: Cn, hi: कर्क}, review: true}
+    - {id: leo, en: Leo, iast: Siṃha, hi: सिंह, abbr: {en: Le, hi: सिं}, review: true}
+    - {id: virgo, en: Virgo, iast: Kanyā, hi: कन्या, abbr: {en: Vi, hi: कन्या}, review: true}
+    - {id: libra, en: Libra, iast: Tulā, hi: तुला, abbr: {en: Li, hi: तु}, review: true}
+    - {id: scorpio, en: Scorpio, iast: Vṛścika, hi: वृश्चिक, abbr: {en: Sc, hi: वृश्चि}, review: true}
+    - {id: sagittarius, en: Sagittarius, iast: Dhanus, hi: धनु, abbr: {en: Sg, hi: ध}, review: true}
+    - {id: capricorn, en: Capricorn, iast: Makara, hi: मकर, abbr: {en: Cp, hi: म}, review: true}
+    - {id: aquarius, en: Aquarius, iast: Kumbha, hi: कुंभ, alt: [कुम्भ], abbr: {en: Aq, hi: कुं}, review: true}
+    - {id: pisces, en: Pisces, iast: Mīna, hi: मीन, abbr: {en: Pi, hi: मी}, review: true}
+
+nakshatras:  # id = the engine's name, lower case
+  source: [{book: 'Sewell and Dikshit, The Indian Calendar', ref: 'Art. 8, Art. 38 (Abhijit), Table VIII'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'headwords'}]
+  items:
+    - {id: asvini, en: Ashwini, iast: Aśvinī, hi: अश्विनी, aka: [ashvini]}
+    - {id: bharani, en: Bharani, iast: Bharaṇī, hi: भरणी}
+    - {id: krittika, en: Krittika, iast: Kṛttikā, hi: कृत्तिका}
+    - {id: rohini, en: Rohini, iast: Rohiṇī, hi: रोहिणी}
+    - {id: mrigasiras, en: Mrigashira, iast: Mṛgaśirā, hi: मृगशिरा, alt: [Mṛgaśiras, Mṛgaśīrṣa, मृगशीर्ष], aka: [mrigashira]}
+    - {id: ardra, en: Ardra, iast: Ārdrā, hi: आर्द्रा}
+    - {id: punarvasu, en: Punarvasu, iast: Punarvasu, hi: पुनर्वसु}
+    - {id: pushya, en: Pushya, iast: Puṣya, hi: पुष्य}
+    - {id: aslesha, en: Ashlesha, iast: Āśleṣā, hi: आश्लेषा, aka: [ashlesha]}
+    - {id: magha, en: Magha, iast: Maghā, hi: मघा}
+    - {id: purva_phalguni, en: Purva Phalguni, iast: Pūrvaphalgunī, hi: पूर्वाफाल्गुनी, alt: [पूर्वफल्गुनी]}
+    - {id: uttara_phalguni, en: Uttara Phalguni, iast: Uttaraphalgunī, hi: उत्तराफाल्गुनी, alt: [उत्तरफल्गुनी]}
+    - {id: hasta, en: Hasta, iast: Hasta, hi: हस्त}
+    - {id: chitra, en: Chitra, iast: Citrā, hi: चित्रा}
+    - {id: svati, en: Swati, iast: Svātī, hi: स्वाति, alt: [स्वाती], aka: [swati]}
+    - {id: visakha, en: Vishakha, iast: Viśākhā, hi: विशाखा, aka: [vishakha]}
+    - {id: anuradha, en: Anuradha, iast: Anurādhā, hi: अनुराधा}
+    - {id: jyeshtha, en: Jyeshtha, iast: Jyeṣṭhā, hi: ज्येष्ठा}
+    - {id: mula, en: Mula, iast: Mūla, hi: मूल}
+    - {id: purva_ashadha, en: Purva Ashadha, iast: Pūrvāṣāḍhā, hi: पूर्वाषाढ़ा, alt: [पूर्वाषाढा]}
+    - {id: uttara_ashadha, en: Uttara Ashadha, iast: Uttarāṣāḍhā, hi: उत्तराषाढ़ा, alt: [उत्तराषाढा]}
+    - {id: sravana, en: Shravana, iast: Śravaṇa, hi: श्रवण, aka: [shravana]}
+    - {id: dhanishtha, en: Dhanishtha, iast: Dhaniṣṭhā, hi: धनिष्ठा}
+    - {id: satabhishaj, en: Shatabhisha, iast: Śatabhiṣaj, hi: शतभिषा, alt: [Śatabhiṣā], aka: [shatabhisha]}
+    - {id: purva_bhadrapada, en: Purva Bhadrapada, iast: Pūrvabhādrapadā, hi: पूर्वाभाद्रपद}
+    - {id: uttara_bhadrapada, en: Uttara Bhadrapada, iast: Uttarabhādrapadā, hi: उत्तराभाद्रपद}
+    - {id: revati, en: Revati, iast: Revatī, hi: रेवती}
+    - {id: abhijit, en: Abhijit, iast: Abhijit, hi: अभिजित, alt: [अभिजीत]}
+
+pakshas:
+  source: [{book: 'Sewell and Dikshit, The Indian Calendar', ref: 'Art. 11'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'pakṣa'}]
+  items:
+    - {id: sukla, en: Shukla paksha (waxing), iast: Śukla pakṣa, hi: शुक्ल पक्ष}
+    - {id: krishna, en: Krishna paksha (waning), iast: Kṛṣṇa pakṣa, hi: कृष्ण पक्ष}
+
+tithis:  # 1-15 sukla, 16-30 krishna; id = the engine's name, lower case
+  source: [{book: 'Sewell and Dikshit, The Indian Calendar', ref: 'Art. 7, Art. 29'}, {book: Surya Siddhanta, ref: '2.66'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'headwords'}]
+  items:
+    - {n: 1, paksha: sukla, id: pratipada, en: Pratipada, iast: Pratipadā, hi: प्रतिपदा, alt: [Pratipad]}
+    - {n: 2, paksha: sukla, id: dvitiya, en: Dwitiya, iast: Dvitīyā, hi: द्वितीया}
+    - {n: 3, paksha: sukla, id: tritiya, en: Tritiya, iast: Tṛtīyā, hi: तृतीया}
+    - {n: 4, paksha: sukla, id: chaturthi, en: Chaturthi, iast: Caturthī, hi: चतुर्थी}
+    - {n: 5, paksha: sukla, id: panchami, en: Panchami, iast: Pañcamī, hi: पंचमी}
+    - {n: 6, paksha: sukla, id: shashthi, en: Shashthi, iast: Ṣaṣṭhī, hi: षष्ठी}
+    - {n: 7, paksha: sukla, id: saptami, en: Saptami, iast: Saptamī, hi: सप्तमी}
+    - {n: 8, paksha: sukla, id: ashtami, en: Ashtami, iast: Aṣṭamī, hi: अष्टमी}
+    - {n: 9, paksha: sukla, id: navami, en: Navami, iast: Navamī, hi: नवमी}
+    - {n: 10, paksha: sukla, id: dasami, en: Dashami, iast: Daśamī, hi: दशमी}
+    - {n: 11, paksha: sukla, id: ekadasi, en: Ekadashi, iast: Ekādaśī, hi: एकादशी}
+    - {n: 12, paksha: sukla, id: dvadasi, en: Dwadashi, iast: Dvādaśī, hi: द्वादशी}
+    - {n: 13, paksha: sukla, id: trayodasi, en: Trayodashi, iast: Trayodaśī, hi: त्रयोदशी}
+    - {n: 14, paksha: sukla, id: chaturdasi, en: Chaturdashi, iast: Caturdaśī, hi: चतुर्दशी}
+    - {n: 15, paksha: sukla, id: purnima, en: Purnima, iast: Pūrṇimā, hi: पूर्णिमा}
+    - {n: 16, paksha: krishna, id: pratipada, en: Pratipada, iast: Pratipadā, hi: प्रतिपदा, alt: [Pratipad]}
+    - {n: 17, paksha: krishna, id: dvitiya, en: Dwitiya, iast: Dvitīyā, hi: द्वितीया}
+    - {n: 18, paksha: krishna, id: tritiya, en: Tritiya, iast: Tṛtīyā, hi: तृतीया}
+    - {n: 19, paksha: krishna, id: chaturthi, en: Chaturthi, iast: Caturthī, hi: चतुर्थी}
+    - {n: 20, paksha: krishna, id: panchami, en: Panchami, iast: Pañcamī, hi: पंचमी}
+    - {n: 21, paksha: krishna, id: shashthi, en: Shashthi, iast: Ṣaṣṭhī, hi: षष्ठी}
+    - {n: 22, paksha: krishna, id: saptami, en: Saptami, iast: Saptamī, hi: सप्तमी}
+    - {n: 23, paksha: krishna, id: ashtami, en: Ashtami, iast: Aṣṭamī, hi: अष्टमी}
+    - {n: 24, paksha: krishna, id: navami, en: Navami, iast: Navamī, hi: नवमी}
+    - {n: 25, paksha: krishna, id: dasami, en: Dashami, iast: Daśamī, hi: दशमी}
+    - {n: 26, paksha: krishna, id: ekadasi, en: Ekadashi, iast: Ekādaśī, hi: एकादशी}
+    - {n: 27, paksha: krishna, id: dvadasi, en: Dwadashi, iast: Dvādaśī, hi: द्वादशी}
+    - {n: 28, paksha: krishna, id: trayodasi, en: Trayodashi, iast: Trayodaśī, hi: त्रयोदशी}
+    - {n: 29, paksha: krishna, id: chaturdasi, en: Chaturdashi, iast: Caturdaśī, hi: चतुर्दशी}
+    - {n: 30, paksha: krishna, id: amavasya, en: Amavasya, iast: Amāvāsyā, hi: अमावस्या, alt: [अमावास्या]}
+
+yogas:  # nitya yogas of the panchang; id = the engine's name, lower case
+  source: [{book: 'Sewell and Dikshit, The Indian Calendar', ref: 'Art. 9, Table VIII'}, {book: Surya Siddhanta, ref: '2.65 (Burgess notes)'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'headwords'}]
+  items:
+    - {id: vishkambha, en: Vishkambha, iast: Viṣkambha, hi: विष्कम्भ, alt: [विष्कुंभ]}
+    - {id: priti, en: Priti, iast: Prīti, hi: प्रीति}
+    - {id: ayushmat, en: Ayushman, iast: Āyuṣmat, hi: आयुष्मान, alt: [Āyuṣmān]}
+    - {id: saubhagya, en: Saubhagya, iast: Saubhāgya, hi: सौभाग्य}
+    - {id: sobhana, en: Shobhana, iast: Śobhana, hi: शोभन}
+    - {id: atiganda, en: Atiganda, iast: Atigaṇḍa, hi: अतिगण्ड, alt: [अतिगंड]}
+    - {id: sukarman, en: Sukarma, iast: Sukarman, hi: सुकर्मा}
+    - {id: dhriti, en: Dhriti, iast: Dhṛti, hi: धृति}
+    - {id: sula, en: Shula, iast: Śūla, hi: शूल}
+    - {id: ganda, en: Ganda, iast: Gaṇḍa, hi: गण्ड, alt: [गंड]}
+    - {id: vriddhi, en: Vriddhi, iast: Vṛddhi, hi: वृद्धि}
+    - {id: dhruva, en: Dhruva, iast: Dhruva, hi: ध्रुव}
+    - {id: vyaghata, en: Vyaghata, iast: Vyāghāta, hi: व्याघात}
+    - {id: harshana, en: Harshana, iast: Harṣaṇa, hi: हर्षण}
+    - {id: vajra, en: Vajra, iast: Vajra, hi: वज्र}
+    - {id: siddhi, en: Siddhi, iast: Siddhi, hi: सिद्धि}
+    - {id: vyatipata, en: Vyatipata, iast: Vyatīpāta, hi: व्यतीपात}
+    - {id: variyas, en: Variyan, iast: Varīyas, hi: वरीयान, alt: [Varīyān]}
+    - {id: parigha, en: Parigha, iast: Parigha, hi: परिघ}
+    - {id: siva, en: Shiva, iast: Śiva, hi: शिव}
+    - {id: siddha, en: Siddha, iast: Siddha, hi: सिद्ध}
+    - {id: sadhya, en: Sadhya, iast: Sādhya, hi: साध्य}
+    - {id: subha, en: Shubha, iast: Śubha, hi: शुभ}
+    - {id: sukla, en: Shukla, iast: Śukla, hi: शुक्ल}
+    - {id: brahman, en: Brahma, iast: Brahman, hi: ब्रह्म}
+    - {id: indra, en: Indra, iast: Indra, hi: इन्द्र, alt: [ऐन्द्र, इंद्र]}
+    - {id: vaidhriti, en: Vaidhriti, iast: Vaidhṛti, hi: वैधृति}
+
+karanas:  # 7 movable then 4 fixed; id = the engine's name, lower case
+  source: [{book: 'Sewell and Dikshit, The Indian Calendar', ref: 'Art. 10, Table VIII'}, {book: Surya Siddhanta, ref: '2.67-69'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'headwords'}]
+  items:
+    - {id: bava, en: Bava, iast: Bava, hi: बव}
+    - {id: balava, en: Balava, iast: Bālava, hi: बालव}
+    - {id: kaulava, en: Kaulava, iast: Kaulava, hi: कौलव}
+    - {id: taitila, en: Taitila, iast: Taitila, hi: तैतिल}
+    - {id: gara, en: Garaja, iast: Gara, hi: गर, alt: [Garaja, गरज], review: true}
+    - {id: vanij, en: Vanija, iast: Vaṇij, hi: वणिज}
+    - {id: vishti, en: Vishti (Bhadra), iast: Viṣṭi, hi: विष्टि, alt: [Bhadrā, भद्रा]}
+    - {id: sakuni, en: Shakuni, iast: Śakuni, hi: शकुनि}
+    - {id: chatushpada, en: Chatushpada, iast: Catuṣpada, hi: चतुष्पद}
+    - {id: naga, en: Naga, iast: Nāga, hi: नाग}
+    - {id: kimstughna, en: Kimstughna, iast: Kiṃstughna, hi: किंस्तुघ्न}
+
+varas:  # Sunday first; id = the engine's name, lower case
+  source: [{book: 'Sewell and Dikshit, The Indian Calendar', ref: 'Art. 5'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'vāra'}]
+  items:
+    - {id: ravi, en: Sunday, iast: Ravivāra, hi: रविवार}
+    - {id: soma, en: Monday, iast: Somavāra, hi: सोमवार}
+    - {id: mangala, en: Tuesday, iast: Maṅgalavāra, hi: मंगलवार}
+    - {id: budha, en: Wednesday, iast: Budhavāra, hi: बुधवार}
+    - {id: guru, en: Thursday, iast: Guruvāra, hi: गुरुवार, alt: [बृहस्पतिवार]}
+    - {id: sukra, en: Friday, iast: Śukravāra, hi: शुक्रवार}
+    - {id: sani, en: Saturday, iast: Śanivāra, hi: शनिवार}
+
+vargas:  # the 16 of BPHS ch. 6
+  source: [{book: Brihat Parashara Hora Shastra, ref: '6.5-41'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'aṃśa and headwords'}]
+  items:
+    - {id: D1, en: Rasi, iast: Rāśi, hi: राशि, abbr: {en: D1, hi: D1}}
+    - {id: D2, en: Hora, iast: Horā, hi: होरा, abbr: {en: D2, hi: D2}}
+    - {id: D3, en: Drekkana, iast: Dreṣkāṇa, hi: द्रेष्काण, alt: [Drekkāṇa], abbr: {en: D3, hi: D3}}
+    - {id: D4, en: Chaturthamsa, iast: Caturthāṃśa, hi: चतुर्थांश, abbr: {en: D4, hi: D4}}
+    - {id: D7, en: Saptamsa, iast: Saptāṃśa, hi: सप्तांश, abbr: {en: D7, hi: D7}}
+    - {id: D9, en: Navamsa, iast: Navāṃśa, hi: नवांश, abbr: {en: D9, hi: D9}}
+    - {id: D10, en: Dasamsa, iast: Daśāṃśa, hi: दशांश, abbr: {en: D10, hi: D10}}
+    - {id: D12, en: Dwadasamsa, iast: Dvādaśāṃśa, hi: द्वादशांश, abbr: {en: D12, hi: D12}}
+    - {id: D16, en: Shodasamsa, iast: Ṣoḍaśāṃśa, hi: षोडशांश, alt: [Kalāṃśa], abbr: {en: D16, hi: D16}}
+    - {id: D20, en: Vimsamsa, iast: Viṃśāṃśa, hi: विंशांश, abbr: {en: D20, hi: D20}}
+    - {id: D24, en: Chaturvimsamsa, iast: Caturviṃśāṃśa, hi: चतुर्विंशांश, abbr: {en: D24, hi: D24}}
+    - {id: D27, en: Saptavimsamsa, iast: Saptaviṃśāṃśa, hi: सप्तविंशांश, alt: [Bhāṃśa, Nakṣatrāṃśa], abbr: {en: D27, hi: D27}}
+    - {id: D30, en: Trimsamsa, iast: Triṃśāṃśa, hi: त्रिंशांश, abbr: {en: D30, hi: D30}}
+    - {id: D40, en: Khavedamsa, iast: Khavedāṃśa, hi: खवेदांश, abbr: {en: D40, hi: D40}}
+    - {id: D45, en: Akshavedamsa, iast: Akṣavedāṃśa, hi: अक्षवेदांश, abbr: {en: D45, hi: D45}}
+    - {id: D60, en: Shashtiamsa, iast: Ṣaṣṭyaṃśa, hi: षष्ट्यंश, abbr: {en: D60, hi: D60}}
+
+dashas:  # id = content/reference/dashas.yaml system name; chara = the Jaimini chara dasha
+  source: [{book: Brihat Parashara Hora Shastra, ref: '46 (systems), 46.147-167 (chara)'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'daśā and headwords'}]
+  items:
+    - {id: vimshottari, en: Vimshottari, iast: Viṃśottarī, hi: विंशोत्तरी}
+    - {id: ashtottari, en: Ashtottari, iast: Aṣṭottarī, hi: अष्टोत्तरी}
+    - {id: shodashottari, en: Shodashottari, iast: Ṣoḍaśottarī, hi: षोडशोत्तरी}
+    - {id: dwadashottari, en: Dwadashottari, iast: Dvādaśottarī, hi: द्वादशोत्तरी}
+    - {id: panchottari, en: Panchottari, iast: Pañcottarī, hi: पंचोत्तरी}
+    - {id: shatabdika, en: Shatabdika, iast: Śatābdikā, hi: शताब्दिका}
+    - {id: chaturashiti_sama, en: Chaturashiti Sama, iast: Caturaśīti-samā, hi: चतुरशीतिसमा}
+    - {id: dwisaptati_sama, en: Dwisaptati Sama, iast: Dvisaptati-samā, hi: द्विसप्ततिसमा}
+    - {id: shat_trimsha_sama, en: Shattrimshat Sama, iast: Ṣaṭtriṃśat-samā, hi: षट्त्रिंशत्समा}
+    - {id: yogini, en: Yogini, iast: Yoginī, hi: योगिनी}
+    - {id: shashtihayani, en: Shashtihayani, iast: Ṣaṣṭihāyanī, hi: षष्टिहायनी}
+    - {id: kalachakra, en: Kalachakra, iast: Kālacakra, hi: कालचक्र}
+    - {id: kala, en: Kala, iast: Kāla, hi: काल}
+    - {id: chakra, en: Chakra, iast: Cakra, hi: चक्र}
+    - {id: chara, en: Chara, iast: Cara, hi: चर}
+  levels:
+    - {id: maha, en: Mahadasha, iast: Mahādaśā, hi: महादशा}
+    - {id: antar, en: Antardasha, iast: Antardaśā, hi: अन्तर्दशा, alt: [अंतर्दशा]}
+    - {id: pratyantar, en: Pratyantardasha, iast: Pratyantardaśā, hi: प्रत्यन्तर्दशा, alt: [प्रत्यंतर्दशा]}
+    - {id: sookshma, en: Sookshma, iast: Sūkṣma, hi: सूक्ष्म}
+    - {id: prana, en: Prana, iast: Prāṇa, hi: प्राण}
+
+bhavas:  # BPHS chapter titles 12-23 name the houses
+  source: [{book: Brihat Parashara Hora Shastra, ref: 'ch. 12-23 titles'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'headwords'}]
+  items:
+    - {id: 1, en: 1st house, iast: Tanu, hi: तनु}
+    - {id: 2, en: 2nd house, iast: Dhana, hi: धन}
+    - {id: 3, en: 3rd house, iast: Sahaja, hi: सहज}
+    - {id: 4, en: 4th house, iast: Bandhu, hi: बंधु, alt: [बन्धु, Sukha, सुख]}
+    - {id: 5, en: 5th house, iast: Putra, hi: पुत्र}
+    - {id: 6, en: 6th house, iast: Ari, hi: अरि, alt: [Ripu, रिपु]}
+    - {id: 7, en: 7th house, iast: Yuvati, hi: युवती, alt: [Jāyā, जाया, Kalatra, कलत्र]}
+    - {id: 8, en: 8th house, iast: Randhra, hi: रंध्र, alt: [रन्ध्र, Āyus, आयु]}
+    - {id: 9, en: 9th house, iast: Dharma, hi: धर्म, alt: [Bhāgya, भाग्य]}
+    - {id: 10, en: 10th house, iast: Karma, hi: कर्म}
+    - {id: 11, en: 11th house, iast: Lābha, hi: लाभ}
+    - {id: 12, en: 12th house, iast: Vyaya, hi: व्यय}
+
+karakas:  # chara karakas, 8 scheme; abbr as in Narasimha Rao
+  source: [{book: Brihat Parashara Hora Shastra, ref: '32.13-17'}, {book: 'P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach', ref: '8.2'}]
+  items:
+    - {id: atmakaraka, en: Atmakaraka, iast: Ātmakāraka, hi: आत्मकारक, abbr: {en: AK, hi: आ.का.}}
+    - {id: amatyakaraka, en: Amatyakaraka, iast: Amātyakāraka, hi: अमात्यकारक, abbr: {en: AmK, hi: अ.का.}}
+    - {id: bhratrikaraka, en: Bhratrikaraka, iast: Bhrātṛkāraka, hi: भ्रातृकारक, abbr: {en: BK, hi: भ्रा.का.}}
+    - {id: matrikaraka, en: Matrikaraka, iast: Mātṛkāraka, hi: मातृकारक, abbr: {en: MK, hi: मा.का.}}
+    - {id: pitrikaraka, en: Pitrikaraka, iast: Pitṛkāraka, hi: पितृकारक, abbr: {en: PiK, hi: पि.का.}}
+    - {id: putrakaraka, en: Putrakaraka, iast: Putrakāraka, hi: पुत्रकारक, abbr: {en: PK, hi: पु.का.}}
+    - {id: jnatikaraka, en: Jnatikaraka, iast: Jñātikāraka, hi: ज्ञातिकारक, abbr: {en: GK, hi: ज्ञा.का.}}
+    - {id: darakaraka, en: Darakaraka, iast: Dārakāraka, hi: दारकारक, abbr: {en: DK, hi: दा.का.}}
+
+upagrahas:  # Sun-based five (PD 25.5), then the time-based ones; engine token in `token` where it differs
+  source: [{book: Phaladeepika, ref: '25.2-5'}, {book: Brihat Parashara Hora Shastra, ref: '3.66-70 (Gulika)'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'headwords'}]
+  items:
+    - {id: dhuma, en: Dhuma, iast: Dhūma, hi: धूम}
+    - {id: vyatipata, en: Vyatipata, iast: Vyatīpāta, hi: व्यतीपात, alt: [Pāta, पात]}
+    - {id: parivesha, en: Parivesha, iast: Pariveṣa, hi: परिवेष}
+    - {id: indrachapa, en: Indrachapa, iast: Indracāpa, hi: इन्द्रचाप, alt: [Kodaṇḍa, कोदण्ड]}
+    - {id: upaketu, en: Upaketu, iast: Upaketu, hi: उपकेतु}
+    - {id: gulika, token: mandi, en: Gulika, iast: Gulika, hi: गुलिक}
+    - {id: mandi, token: mandi_pd, en: Mandi, iast: Māndi, hi: मान्दि, alt: [मांदि]}
+    - {id: yamakantaka, token: yamakantaka_pd, en: Yamakantaka, iast: Yamakaṇṭaka, hi: यमकंटक, alt: [यमकण्टक]}
+    - {id: ardhaprahara, token: ardhaprahara_pd, en: Ardhaprahara, iast: Ardhaprahara, hi: अर्धप्रहर}
+    - {id: kala, token: kala_pd, en: Kala, iast: Kāla, hi: काल}
+
+chart_terms:
+  # abbr of the dignities: the planet table's short word; mitra, sama, shatru, adhi- are the
+  # BPHS 3.55-56 compound-relationship words
+  source: [{book: Brihat Parashara Hora Shastra, ref: '3.49-55 (dignities)'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'headwords'}]
+  items:
+    - {id: lagna, en: Ascendant, iast: Lagna, hi: लग्न, abbr: {en: As, hi: ल}}
+    - {id: retrograde, en: Retrograde, iast: Vakra, hi: वक्री, alt: [Vakrī], abbr: {en: R, hi: व}}
+    - {id: combust, en: Combust, iast: Asta, hi: अस्त, alt: [Astaṃgata, अस्तंगत], abbr: {en: C, hi: अ}, review: true}
+    - {id: exalted, en: Exalted, iast: Ucca, hi: उच्च, abbr: {en: Exalt, hi: उच्च}, review: true}
+    - {id: debilitated, en: Debilitated, iast: Nīca, hi: नीच, abbr: {en: Debil, hi: नीच}, review: true}
+    - {id: own, en: Own sign, iast: Svakṣetra, hi: स्वक्षेत्र, alt: [Svarāśi, स्वराशि], abbr: {en: Own, hi: स्व}, review: true}
+    - {id: moolatrikona, en: Moolatrikona, iast: Mūlatrikoṇa, hi: मूलत्रिकोण, abbr: {en: MT, hi: मूलत्रिकोण}, review: true}
+    - {id: vargottama, en: Vargottama, iast: Vargottama, hi: वर्गोत्तम, abbr: {en: Vg, hi: वर्गो}, review: true}
+    - {id: friend, en: Friendly sign, iast: Mitrakṣetra, hi: मित्रक्षेत्र, alt: [मित्रराशि], abbr: {en: Friend, hi: मित्र}, review: true}
+    - {id: neutral, en: Neutral sign, iast: Samakṣetra, hi: समक्षेत्र, alt: [समराशि], abbr: {en: Neutral, hi: सम}, review: true}
+    - {id: great_friend, en: Great friend's sign, iast: Adhimitrakṣetra, hi: अधिमित्रक्षेत्र, abbr: {en: G.Friend, hi: अधिमित्र}, review: true}
+    - {id: enemy, en: Enemy sign, iast: Śatrukṣetra, hi: शत्रुक्षेत्र, alt: [शत्रुराशि], abbr: {en: Enemy, hi: शत्रु}, review: true}
+    - {id: great_enemy, en: Great enemy's sign, iast: Adhiśatrukṣetra, hi: अधिशत्रुक्षेत्र, abbr: {en: G.Enemy, hi: अधिशत्रु}, review: true}
+    # planets by Sripati bhava, not sign (Raman, Manual ch. X Art. 83-90); "chalit" is the common software name
+    - {id: bhava_chalit, en: Bhava Chalit, iast: Bhāva Calita, hi: भाव चलित, abbr: {en: Chalit, hi: चलित}, review: true}
+
+masas:  # lunar months; id = engine name (panchang.rs MONTHS), lower case
+  source: [{book: 'Sewell and Dikshit, The Indian Calendar', ref: 'Art. 41'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'headwords'}]
+  items:
+    - {id: chaitra, en: Chaitra, iast: Caitra, hi: चैत्र}
+    - {id: vaisakha, en: Vaisakha, iast: Vaiśākha, hi: वैशाख}
+    - {id: jyeshtha, en: Jyeshtha, iast: Jyeṣṭha, hi: ज्येष्ठ}
+    - {id: ashadha, en: Ashadha, iast: Āṣāḍha, hi: आषाढ़}
+    - {id: sravana, en: Sravana, iast: Śrāvaṇa, hi: श्रावण}
+    - {id: bhadrapada, en: Bhadrapada, iast: Bhādrapada, hi: भाद्रपद}
+    - {id: asvina, en: Asvina, iast: Āśvina, hi: आश्विन}
+    - {id: karttika, en: Karttika, iast: Kārttika, hi: कार्तिक}
+    - {id: margasirsha, en: Margasirsha, iast: Mārgaśīrṣa, hi: मार्गशीर्ष}
+    - {id: pausha, en: Pausha, iast: Pauṣa, hi: पौष}
+    - {id: magha, en: Magha, iast: Māgha, hi: माघ}
+    - {id: phalguna, en: Phalguna, iast: Phālguna, hi: फाल्गुन}
+
+samvatsaras:  # the 60 Jovian years; id = engine name (panchang.rs SAMVATSARA), lower case
+  source: [{book: 'Sewell and Dikshit, The Indian Calendar', ref: 'Table XII'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'headwords'}]
+  items:
+    - {id: prabhava, en: Prabhava, iast: Prabhava, hi: प्रभव, review: true}
+    - {id: vibhava, en: Vibhava, iast: Vibhava, hi: विभव, review: true}
+    - {id: sukla, en: Sukla, iast: Śukla, hi: शुक्ल, review: true}
+    - {id: pramoda, en: Pramoda, iast: Pramoda, hi: प्रमोद, review: true}
+    - {id: prajapati, en: Prajapati, iast: Prajāpati, hi: प्रजापति, review: true}
+    - {id: angiras, en: Angiras, iast: Aṅgiras, hi: आंगिरस, review: true}
+    - {id: srimukha, en: Srimukha, iast: Śrīmukha, hi: श्रीमुख, review: true}
+    - {id: bhava, en: Bhava, iast: Bhāva, hi: भाव, review: true}
+    - {id: yuvan, en: Yuvan, iast: Yuvan, hi: युवा, review: true}
+    - {id: dhatri, en: Dhatri, iast: Dhātṛ, hi: धाता, review: true}
+    - {id: isvara, en: Isvara, iast: Īśvara, hi: ईश्वर, review: true}
+    - {id: bahudhanya, en: Bahudhanya, iast: Bahudhānya, hi: बहुधान्य, review: true}
+    - {id: pramathin, en: Pramathin, iast: Pramāthin, hi: प्रमाथी, review: true}
+    - {id: vikrama, en: Vikrama, iast: Vikrama, hi: विक्रम, review: true}
+    - {id: vrisha, en: Vrisha, iast: Vṛṣa, hi: वृष, review: true}
+    - {id: chitrabhanu, en: Chitrabhanu, iast: Citrabhānu, hi: चित्रभानु, review: true}
+    - {id: subhanu, en: Subhanu, iast: Subhānu, hi: सुभानु, review: true}
+    - {id: tarana, en: Tarana, iast: Tāraṇa, hi: तारण, review: true}
+    - {id: parthiva, en: Parthiva, iast: Pārthiva, hi: पार्थिव, review: true}
+    - {id: vyaya, en: Vyaya, iast: Vyaya, hi: व्यय, review: true}
+    - {id: sarvajit, en: Sarvajit, iast: Sarvajit, hi: सर्वजित, review: true}
+    - {id: sarvadharin, en: Sarvadharin, iast: Sarvadhārin, hi: सर्वधारी, review: true}
+    - {id: virodhin, en: Virodhin, iast: Virodhin, hi: विरोधी, review: true}
+    - {id: vikrita, en: Vikrita, iast: Vikṛta, hi: विकृति, review: true}
+    - {id: khara, en: Khara, iast: Khara, hi: खर, review: true}
+    - {id: nandana, en: Nandana, iast: Nandana, hi: नंदन, review: true}
+    - {id: vijaya, en: Vijaya, iast: Vijaya, hi: विजय, review: true}
+    - {id: jaya, en: Jaya, iast: Jaya, hi: जय, review: true}
+    - {id: manmatha, en: Manmatha, iast: Manmatha, hi: मन्मथ, review: true}
+    - {id: durmukha, en: Durmukha, iast: Durmukha, hi: दुर्मुख, review: true}
+    - {id: hemalamba, en: Hemalamba, iast: Hemalamba, hi: हेमलंब, review: true}
+    - {id: vilamba, en: Vilamba, iast: Vilamba, hi: विलंब, review: true}
+    - {id: vikarin, en: Vikarin, iast: Vikārin, hi: विकारी, review: true}
+    - {id: sarvari, en: Sarvari, iast: Śārvarī, hi: शार्वरी, review: true}
+    - {id: plava, en: Plava, iast: Plava, hi: प्लव, review: true}
+    - {id: subhakrit, en: Subhakrit, iast: Śubhakṛt, hi: शुभकृत, review: true}
+    - {id: sobhana, en: Sobhana, iast: Śobhana, hi: शोभन, review: true}
+    - {id: krodhin, en: Krodhin, iast: Krodhin, hi: क्रोधी, review: true}
+    - {id: visvavasu, en: Visvavasu, iast: Viśvāvasu, hi: विश्वावसु, review: true}
+    - {id: parabhava, en: Parabhava, iast: Parābhava, hi: पराभव, review: true}
+    - {id: plavanga, en: Plavanga, iast: Plavaṅga, hi: प्लवंग, review: true}
+    - {id: kilaka, en: Kilaka, iast: Kīlaka, hi: कीलक, review: true}
+    - {id: saumya, en: Saumya, iast: Saumya, hi: सौम्य, review: true}
+    - {id: sadharana, en: Sadharana, iast: Sādhāraṇa, hi: साधारण, review: true}
+    - {id: virodhakrit, en: Virodhakrit, iast: Virodhakṛt, hi: विरोधकृत, review: true}
+    - {id: paridhavin, en: Paridhavin, iast: Paridhāvin, hi: परिधावी, review: true}
+    - {id: pramadin, en: Pramadin, iast: Pramādin, hi: प्रमादी, review: true}
+    - {id: ananda, en: Ananda, iast: Ānanda, hi: आनंद, review: true}
+    - {id: rakshasa, en: Rakshasa, iast: Rākṣasa, hi: राक्षस, review: true}
+    - {id: anala, en: Anala, iast: Anala, hi: अनल, review: true}
+    - {id: pingala, en: Pingala, iast: Piṅgala, hi: पिंगल, review: true}
+    - {id: kalayukta, en: Kalayukta, iast: Kālayukta, hi: कालयुक्त, review: true}
+    - {id: siddharthin, en: Siddharthin, iast: Siddhārthin, hi: सिद्धार्थी, review: true}
+    - {id: raudra, en: Raudra, iast: Raudra, hi: रौद्र, review: true}
+    - {id: durmati, en: Durmati, iast: Durmati, hi: दुर्मति, review: true}
+    - {id: dundubhi, en: Dundubhi, iast: Dundubhi, hi: दुंदुभि, review: true}
+    - {id: rudhirodgarin, en: Rudhirodgarin, iast: Rudhirodgārin, hi: रुधिरोद्गारी, review: true}
+    - {id: raktaksha, en: Raktaksha, iast: Raktākṣa, hi: रक्ताक्ष, review: true}
+    - {id: krodhana, en: Krodhana, iast: Krodhana, hi: क्रोधन, review: true}
+    - {id: kshaya, en: Kshaya, iast: Kṣaya, hi: क्षय, review: true}

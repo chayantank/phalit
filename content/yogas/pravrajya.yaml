@@ -1,0 +1,146 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: pravrajya_four_in_one_sign
+  name: Pravrajya Yoga (four or more in one sign)
+  name_hi: प्रव्रज्या योग (एक राशि में चार या अधिक)
+  category: pravrajya
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - any:
+      - count:
+          planets: seven
+          from: lagna
+          in: [1]
+          min: 4
+      - count:
+          planets: seven
+          from: lagna
+          in: [2]
+          min: 4
+      - count:
+          planets: seven
+          from: lagna
+          in: [3]
+          min: 4
+      - count:
+          planets: seven
+          from: lagna
+          in: [4]
+          min: 4
+      - count:
+          planets: seven
+          from: lagna
+          in: [5]
+          min: 4
+      - count:
+          planets: seven
+          from: lagna
+          in: [6]
+          min: 4
+      - count:
+          planets: seven
+          from: lagna
+          in: [7]
+          min: 4
+      - count:
+          planets: seven
+          from: lagna
+          in: [8]
+          min: 4
+      - count:
+          planets: seven
+          from: lagna
+          in: [9]
+          min: 4
+      - count:
+          planets: seven
+          from: lagna
+          in: [10]
+          min: 4
+      - count:
+          planets: seven
+          from: lagna
+          in: [11]
+          min: 4
+      - count:
+          planets: seven
+          from: lagna
+          in: [12]
+          min: 4
+  source:
+  - {book: Brihat Jataka, ref: '15.1'}
+  - {book: Brihat Parashara Hora Shastra, ref: 79.2-3}
+  text: Formed when at least four strong planets share a single sign; the strongest of them identifies the type of renunciate.
+  text_hi: जब कम से कम चार बलवान ग्रह एक ही राशि में हों, तब यह योग बनता है; उनमें सबसे बलवान ग्रह संन्यासी का प्रकार बताता
+    है।
+  hi_status: draft
+  note: to confirm
+- id: pravrajya_jupiter_ninth_saturn_aspect
+  name: Pravrajya with Raja Yoga (BJ 15.4, first)
+  name_hi: राजयोग सहित प्रव्रज्या (BJ 15.4, पहला)
+  category: pravrajya
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - house_of:
+        planet: jupiter
+        from: lagna
+        in: [9]
+    - aspect_count:
+        target: jupiter
+        planets: [saturn]
+        min: 1
+    - aspect_count:
+        target: moon
+        planets: [saturn]
+        min: 1
+    - aspect_count:
+        target: lagna
+        planets: [saturn]
+        min: 1
+  source:
+  - {book: Brihat Jataka, ref: '15.4'}
+  - {book: Brihat Parashara Hora Shastra, ref: '79.14'}
+  text: Formed when Jupiter is in the 9th and Saturn aspects Jupiter, the Moon and the ascendant, alongside a Raja yoga elsewhere
+    in the chart.
+  text_hi: जब गुरु नौवें भाव में हो और शनि गुरु, चन्द्र और लग्न पर दृष्टि डाले, साथ ही कुंडली में कहीं अन्य राजयोग भी हो,
+    तब यह योग बनता है।
+  hi_status: draft
+  note: to confirm
+- id: pravrajya_saturn_ninth_unaspected
+  name: Pravrajya with Raja Yoga (BJ 15.4, second)
+  name_hi: राजयोग सहित प्रव्रज्या (BJ 15.4, दूसरा)
+  category: pravrajya
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  partial: true
+  condition:
+    all:
+    - house_of:
+        planet: saturn
+        from: lagna
+        in: [9]
+    - aspect_count: {target: saturn, planets: seven, max: 0}
+  source:
+  - {book: Brihat Jataka, ref: '15.4'}
+  - {book: Brihat Parashara Hora Shastra, ref: '79.15'}
+  text: Formed when Saturn occupies the 9th free of any planetary aspect and a Raja yoga is also present; read as both ruler
+    and renunciate.
+  text_hi: जब शनि नौवें भाव में हो, किसी ग्रह की दृष्टि से मुक्त हो, और कोई राजयोग भी उपस्थित हो, तब यह योग बनता है; इसे राजा
+    और संन्यासी दोनों के रूप में पढ़ा जाता है।
+  hi_status: draft
+  note: to confirm

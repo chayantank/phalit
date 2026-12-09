@@ -1,0 +1,287 @@
+# Marriage matching tables read by engine_rs/src/matchmaking.rs. Keys as the code reads them.
+# ashtakoota (8 kootas, 36 gunas), dashakoota (10 poruthams), manglik (Kuja dosha). Each table carries its sources.
+# "groom" and "bride" as in the texts; star counts are inclusive.
+
+sources: {MC: 'Rama Daivajna, Muhurta Chintamani, ch. 6 (vivaha-prakarana), Nirnaya Sagar ed. with the Piyushadhara. Ref =
+    chapter.verse, page = printed page', PD: 'Govinda, Piyushadhara commentary on Muhurta Chintamani (same volume)', DM: 'Daivajna-Manohara,
+    as quoted in the Piyushadhara', MDH: 'Mahidhara Sharma, Hindi bhasha-tika on Muhurta Chintamani, Venkateshwar Press, Samvat
+    1964 (1907)', MM: 'Narayana, Muhurta Martanda with the Martanda-vallabha, Nirnaya Sagar 1904 (vivaha-prakarana)', KP: 'Kalaprakasika,
+    tr. N. P. Subramania Iyer (1917), ch. XIII', BPHS: Brihat Parashara Hora Shastra ch. 80 (Sanskrit text and English translation).
+    Ref = chapter.verse, status: verified = checked against the printed page; unverified = not yet checked against it}
+ashtakoota:
+  nakshatras: [ashvini, bharani, krittika, rohini, mrigashira, ardra, punarvasu, pushya, ashlesha, magha, purva_phalguni,
+    uttara_phalguni, hasta, chitra, swati, vishakha, anuradha, jyeshtha, mula, purva_ashadha, uttara_ashadha, shravana, dhanishtha,
+    shatabhisha, purva_bhadrapada, uttara_bhadrapada, revati]
+  max_points: {varna: 1, vashya: 2, tara: 3, yoni: 4, graha_maitri: 5, gana: 6, bhakoot: 7, nadi: 8}
+  max_points_sources:
+  - {text: Muhurta Chintamani, ref: '6.21', page: 245, status: verified}
+  - {text: Piyushadhara, ref: on 6.21, page: 245, status: verified}
+  - {text: 'Mahidhara, Hindi commentary on Muhurta Chintamani', ref: on 6.21, page: 78, status: verified}
+  - {text: Muhurta Martanda, ref: vivaha 1, page: 25, status: verified}
+  total:
+    auspicious_above: 18
+    sources:
+    - {text: Muhurta Martanda, ref: vivaha 1, page: 25, status: verified}
+  varna:
+    sign_varna: {pisces: brahmin, scorpio: brahmin, cancer: brahmin, aries: kshatriya, leo: kshatriya, sagittarius: kshatriya,
+      taurus: vaishya, virgo: vaishya, capricorn: vaishya, gemini: shudra, libra: shudra, aquarius: shudra}
+    rank: [shudra, vaishya, kshatriya, brahmin]
+    scoring: {groom_equal_or_higher: 1, groom_lower: 0}
+    variants:
+    - id: equal_half
+      scoring: {equal: 0.5}
+      source: Daivajna-Manohara, quoted in the Piyushadhara on 6.22
+    - {id: groom_higher_only}
+    sources:
+    - {text: Muhurta Chintamani, ref: '6.22', page: 245, status: verified}
+    - {text: 'Daivajna-Manohara, quoted in the Piyushadhara', ref: on 6.22, page: 245, status: verified}
+    - {text: Muhurta Martanda, ref: vivaha 1, page: 25, status: verified}
+  vashya:
+    human_signs: [gemini, virgo, libra]
+    water_signs: [cancer, capricorn, aquarius, pisces]
+    vashya_to: {gemini: all_except_leo, virgo: all_except_leo, libra: all_except_leo, leo: all_except_scorpio}
+    scoring: {bride_sign_vashya_to_groom_sign: 2, otherwise: 0}
+    variants:
+    - {id: daivajna_manohara_relations}
+    - {id: kalaprakasika_list}
+    sources:
+    - {text: Muhurta Chintamani, ref: '6.23', page: 245, status: verified}
+    - {text: Piyushadhara, ref: on 6.23 (quotes Vasishtha and DM), page: 246, status: verified}
+    - {text: 'Mahidhara, Hindi commentary on Muhurta Chintamani', ref: on 6.23, page: 78, status: unverified}
+    - {text: Muhurta Martanda, ref: vivaha 2, page: 26, status: unverified}
+  tara:
+    bad_remainders: [3, 5, 7]
+    scoring: {both_good: 3, one_good: 1.5, both_bad: 0}
+    sources:
+    - {text: Muhurta Chintamani, ref: '6.24', page: 246, status: verified}
+    - {text: 'Daivajna-Manohara, quoted in the Piyushadhara', ref: on 6.24, page: 246, status: verified}
+    - {text: Muhurta Martanda, ref: vivaha 2, page: 26, status: unverified}
+  yoni:
+    nakshatra_yoni: {ashvini: horse, shatabhisha: horse, swati: buffalo, hasta: buffalo, dhanishtha: lion, purva_bhadrapada: lion,
+      bharani: elephant, revati: elephant, pushya: sheep, krittika: sheep, shravana: monkey, purva_ashadha: monkey, uttara_ashadha: mongoose,
+      mrigashira: serpent, rohini: serpent, jyeshtha: deer, anuradha: deer, mula: dog, ardra: dog, punarvasu: cat, ashlesha: cat,
+      magha: rat, purva_phalguni: rat, vishakha: tiger, chitra: tiger, uttara_phalguni: cow, uttara_bhadrapada: cow}
+    mahavaira:
+    - [horse, buffalo]
+    - [lion, elephant]
+    - [sheep, monkey]
+    - [mongoose, serpent]
+    - [deer, dog]
+    - [cat, rat]
+    - [tiger, cow]
+    scoring: {same_yoni: 4, mahavaira: 0, other: 2}
+    score_scale: {mahavaira: 0, vaira: 1, svabhava: 2, maitra: 3, atimaitra: 4}
+    variants:
+    - id: kalaprakasika
+      nakshatra_yoni: {uttara_ashadha: cow}
+      hostile:
+      - [monkey, sheep]
+      - [deer, elephant]
+      - [horse, buffalo]
+      - [cow, tiger]
+      - [rat, cat]
+      - [serpent, rat]
+      - [serpent, mongoose]
+      - [dog, deer]
+    sources:
+    - {text: Muhurta Chintamani, ref: 6.25-26, page: 247, status: unverified}
+    - {text: 'Daivajna-Manohara, quoted in the Piyushadhara', ref: on 6.25-26, page: 248, status: verified}
+    - {text: Muhurta Martanda, ref: vivaha 2-3, page: 26-27, status: verified}
+    - {text: 'Mahidhara, Hindi commentary on Muhurta Chintamani', ref: on 6.25-26, page: 79, status: verified}
+  graha_maitri:
+    relationships: content/reference/core.yaml natural_relationship
+    scoring: {same_lord: 5, friend_friend: 5, friend_neutral: 4, neutral_neutral: 3, friend_enemy: 1, neutral_enemy: 0.5,
+      enemy_enemy: 0}
+    variants:
+    - id: mahidhara
+      source: Mahidhara, Hindi commentary on Muhurta Chintamani, p. 79
+      scoring: {friend_enemy: 2, neutral_enemy: 1}
+    sources:
+    - {text: Muhurta Chintamani, ref: 6.27-28, page: 248, status: verified}
+    - {text: 'Daivajna-Manohara, quoted in the Piyushadhara', ref: on 6.27-28, page: 249, status: verified}
+    - {text: 'Mahidhara, Hindi commentary on Muhurta Chintamani', ref: on 6.27-28 + friendship table, page: 79-80, status: verified}
+    - {text: Muhurta Martanda, ref: vivaha 4-5, page: 27, status: verified}
+  gana:
+    deva: [ashvini, mrigashira, punarvasu, pushya, hasta, swati, anuradha, shravana, revati]
+    manushya: [bharani, rohini, ardra, purva_phalguni, uttara_phalguni, purva_ashadha, uttara_ashadha, purva_bhadrapada, uttara_bhadrapada]
+    rakshasa: [krittika, ashlesha, magha, chitra, vishakha, jyeshtha, mula, dhanishtha, shatabhisha]
+    scoring:
+      deva: {deva: 6, manushya: 5, rakshasa: 0}
+      manushya: {deva: 4, manushya: 6, rakshasa: 0}
+      rakshasa: {deva: 2, manushya: 1, rakshasa: 6}
+    variants:
+    - id: dm_three
+      source: Daivajna-Manohara, quoted in the Piyushadhara, p. 250
+      scoring:
+        manushya: {deva: 3}
+    - id: mahidhara
+      source: Mahidhara, Hindi commentary on Muhurta Chintamani, p. 80
+      scoring:
+        deva: {rakshasa: 2}
+        rakshasa: {deva: 0, manushya: 0}
+    sources:
+    - {text: Muhurta Chintamani, ref: 6.29-30, page: 249, status: verified}
+    - {text: 'Daivajna-Manohara, quoted in the Piyushadhara', ref: on 6.29-30, page: 250, status: verified}
+    - {text: 'Mahidhara, Hindi commentary on Muhurta Chintamani', ref: on 6.29-30, page: 80, status: verified}
+    - {text: Muhurta Martanda, ref: vivaha 5, page: 27, status: verified}
+    - {text: Kalaprakasika, ref: ch. XIII Ganam, page: 72, status: verified}
+  bhakoot:
+    bad_pairs:
+    - [2, 12]
+    - [5, 9]
+    - [6, 8]
+    scoring: {good: 7, bad: 0}
+    variants:
+    - {id: mitra_shadashtaka, source: 'Mahidhara, Hindi commentary on Muhurta Chintamani, p. 80 (extra verse); Muhurta Martanda
+        vivaha 7 (unverified)'}
+    sources:
+    - {text: Muhurta Chintamani, ref: '6.31', page: 251, status: unverified}
+    - {text: 'Daivajna-Manohara, quoted in the Piyushadhara', ref: on 6.21, page: 245, status: verified}
+    - {text: 'Mahidhara, Hindi commentary on Muhurta Chintamani', ref: on 6.31, page: 81, status: verified}
+    - {text: Muhurta Martanda, ref: vivaha 6, page: 28, status: unverified}
+  nadi:
+    adi: [ashvini, ardra, punarvasu, uttara_phalguni, hasta, jyeshtha, mula, shatabhisha, purva_bhadrapada]
+    madhya: [bharani, mrigashira, pushya, purva_phalguni, chitra, anuradha, purva_ashadha, dhanishtha, uttara_bhadrapada]
+    antya: [krittika, rohini, ashlesha, magha, swati, vishakha, uttara_ashadha, shravana, revati]
+    scoring: {different: 8, same: 0}
+    variants:
+    - {id: four_and_five_parva}
+    - {id: parshva_nadi_south}
+    sources:
+    - {text: Muhurta Chintamani, ref: '6.34', page: 257, status: unverified}
+    - {text: Piyushadhara, ref: on 6.34, page: 257-260, status: unverified}
+    - {text: Muhurta Martanda, ref: vivaha 7, page: 28, status: unverified}
+  exceptions:
+  - id: same_sign_or_same_star
+    effect:
+      cancels: [nadi, gana, tara]
+    sources:
+    - {text: Muhurta Chintamani, ref: '6.36', page: 261, status: unverified}
+    - {text: Muhurta Martanda, ref: 'vivaha 6 + vallabha (quotes Brihaspati, Kalanirnaya)', page: 28, status: unverified}
+  - id: bhakoot_cancellation
+    effect:
+      cancels: [bhakoot]
+    sources:
+    - {text: Muhurta Chintamani, ref: '6.32', page: 251, status: unverified}
+    - {text: Piyushadhara, ref: 'on 6.32 (five pariharas, all need nadi shuddhi)', page: 255-256, status: unverified}
+    - {text: 'Mahidhara, Hindi commentary on Muhurta Chintamani', ref: on 6.32, page: 81, status: unverified}
+  - id: gana_cancellation
+    effect:
+      cancels: [gana]
+    sources:
+    - {text: Muhurta Chintamani, ref: 6.33a, page: 256, status: unverified}
+    - {text: 'Atri, quoted in the Piyushadhara', ref: on 6.29-30 and 6.33, page: 250, status: verified}
+  - id: graha_maitri_cancellation
+    effect:
+      cancels: [graha_maitri]
+    sources:
+    - {text: Muhurta Chintamani, ref: 6.33b, page: 256, status: unverified}
+    - {text: 'Saptarshi-mata, quoted in the Piyushadhara', ref: on 6.33, page: 256, status: unverified}
+dashakoota:
+  items: [dina, gana, mahendra, stri_dirgha, yoni, rasi, rasyadhipati, vasya, rajju, vedha]
+  min_agreements: 5
+  chief: [dina, gana, yoni, rasi, rajju]
+  dina:
+    good_positions: [2, 4, 6, 8]
+    second_cycle_bad_padas: {3: 1, 5: 4, 7: 3}
+    third_cycle_no_evil: true
+    avoid_counts: [27]
+    vainashika: 22
+    source: {text: Kalaprakasika, page: 69, status: verified}
+  gana:
+    rules: {same: pass, deva>manushya: pass, deva>rakshasa: fail, rakshasa>deva: fail, manushya>rakshasa: fail, rakshasa>manushya: fail}
+    source: {text: Kalaprakasika, page: 72, status: verified}
+  mahendra:
+    good_counts: [4, 7, 10, 13, 16, 19, 22, 25]
+    source: {text: Kalaprakasika, page: 72, status: verified}
+  stri_dirgha:
+    beyond: 13
+    variants:
+    - {beyond: 7}
+    source: {text: Kalaprakasika, page: 72, status: verified}
+  yoni:
+    source: {text: Kalaprakasika, page: 73, status: verified}
+  rasi:
+    bad: [2, 3, 4, 5, 6]
+    good: [7, 8, 9, 10, 11, 12]
+    same_sign: not_stated
+    exceptions:
+    - {position: 2, pass_if: groom_sign_even}
+    - position: 6
+      pass_if_pairs:
+      - [aries, virgo]
+      - [sagittarius, taurus]
+      - [libra, pisces]
+      - [aquarius, cancer]
+      - [leo, capricorn]
+      - [gemini, scorpio]
+    source: {text: Kalaprakasika, page: 73-74, status: verified}
+  rasyadhipati:
+    friends:
+      mars: [mercury, venus]
+      venus: [mars, mercury, jupiter, saturn]
+      mercury: [moon, mars, jupiter, venus, saturn]
+      moon: [mercury, jupiter]
+      sun: [jupiter]
+      jupiter: [sun, moon, mercury, venus, saturn]
+      saturn: [sun, moon, mars, mercury, venus]
+    source: {text: Kalaprakasika, page: 74-75, status: verified}
+  vasya:
+    list:
+      aries: [leo, scorpio]
+      taurus: [cancer, leo]
+      gemini: [virgo]
+      cancer: [scorpio, sagittarius]
+      leo: [libra]
+      virgo: [gemini, pisces]
+      libra: [capricorn]
+      scorpio: [virgo, cancer]
+      sagittarius: [pisces]
+      capricorn: [aquarius, aries]
+      aquarius: [aries]
+      pisces: [capricorn]
+    source: {text: Kalaprakasika, page: 75, status: verified}
+  rajju:
+    pada: [ashvini, ashlesha, magha, jyeshtha, mula, revati]
+    uru: [bharani, pushya, purva_phalguni, anuradha, purva_ashadha, uttara_bhadrapada]
+    nabhi: [krittika, punarvasu, uttara_phalguni, vishakha, uttara_ashadha, purva_bhadrapada]
+    kantha: [rohini, ardra, hasta, swati, shravana, shatabhisha]
+    shiro: [mrigashira, chitra, dhanishtha]
+    source: {text: Kalaprakasika, page: 75, status: verified}
+  vedha:
+    groups:
+    - [ashvini, jyeshtha]
+    - [bharani, anuradha]
+    - [krittika, vishakha]
+    - [rohini, swati]
+    - [ardra, shravana]
+    - [punarvasu, uttara_ashadha]
+    - [pushya, purva_ashadha]
+    - [ashlesha, mula]
+    - [magha, revati]
+    - [purva_phalguni, uttara_bhadrapada]
+    - [uttara_phalguni, purva_bhadrapada]
+    - [hasta, shatabhisha]
+    - [mrigashira, chitra, dhanishtha]
+    source: {text: Kalaprakasika, page: 76, status: verified}
+  exception:
+    ignores: [rajju, vedha, gana, rasi]
+    source: {text: Kalaprakasika, page: 76, status: verified}
+manglik:
+  houses_from: lagna
+  houses: [1, 4, 7, 8, 12]
+  condition: Mars in one of these houses from the lagna (whole sign) with no benefic aspect on it and no benefic with it
+  benefics: content/reference/core.yaml planet_sets.natural_benefics
+  aspects: content/reference/core.yaml aspects (full graha drishti only)
+  applies_to: [female, male]
+  cancellations:
+  - id: benefic_aspect_or_conjunction
+    source: {text: Brihat Parashara Hora Shastra, ref: '80.47', status: verified}
+  - id: both_partners
+    source: {text: Brihat Parashara Hora Shastra, ref: '80.49', status: verified}
+  variants:
+  - id: english_translation_no_lagna
+    houses: [4, 7, 8, 12]
+    source: {text: Brihat Parashara Hora Shastra, ref: '80.47', status: verified}
+  sources:
+  - {text: Brihat Parashara Hora Shastra, ref: 80.47-49, status: verified}

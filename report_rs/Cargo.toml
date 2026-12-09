@@ -1,0 +1,26 @@
+[package]
+name = "report_rs"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+description = "Report PDFs: Typst (Apache-2.0) embedded, bundled Noto fonts (OFL)"
+
+[dependencies]
+engine_rs = { path = "../engine_rs" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+typst = "=0.15.1"
+typst-layout = "=0.15.1"
+typst-pdf = "=0.15.1"
+typst-render = "=0.15.1"  # preview pages as PNG
+yaml-rust2 = { version = "0.13.2", default-features = false }  # content/yogas; engine_rs uses the same
+
+# Size (the same block is in app/rust/Cargo.toml, which is what ships): Typst dominates the library.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+[profile.release.package."*"]
+opt-level = "z"
+[profile.release.package.engine_rs]
+opt-level = 3  # astronomy stays fast; only the report stack is size-optimised

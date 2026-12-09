@@ -1,0 +1,297 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../charts/kundli_chart.dart';
+import '../../data/db.dart' show ChartDb, ChartRecord, HoraryEntry;
+import '../../l10n/app_localizations.dart';
+import '../../src/rust/api/kp.dart';
+import '../../ui/ui.dart';
+import 'kp_cusps.dart';
+import 'kp_ephemeris.dart';
+import 'kp_panels.dart';
+import '../time/time_common.dart' show jdOf;
+import 'kp_promise.dart';
+
+/// The KP workbench: Placidus always; ayanamsa KP New (default), KP Old or
+/// Lahiri, picked in the view; the node from the chart's profile ([trueNode]).
+/// Input: the chart's UT Julian day and place, and the time cursor (ruling planets, timing start, horary moment).
+/// First tab: ruling planets (live with the cursor), cusps, planets and house significators on one screen.
+class KpView extends StatefulWidget {
+  const KpView({super.key, required this.jdUt, required this.lat, required this.lon, required this.cursorJd,
+      this.style = ChartStyle.north, this.onCursor, this.initialTab = 0, this.trueNode = false, this.db, this.clientId,
+      this.horaryRecord});
+  final double jdUt, lat, lon, cursorJd;
+  final ChartStyle style;
+  final bool trueNode;
+
+  /// A timing period was picked, or ↻ (now) pressed: move the time cursor there.
+  final ValueChanged<double>? onCursor;
+  final int initialTab;
+
+  /// Where horary questions are saved and listed, for the chart [clientId]; null: no log.
+  final ChartDb? db;
+  final String? clientId;
+
+  /// The horary chart for a moment at the judging place (its lat/lon are used); null: the chart's place, not saved.
+  final ChartRecord Function(double jdUt)? horaryRecord;
+
+  @override
+  State<KpView> createState() => _KpViewState();
+}
+
+class _KpViewState extends State<KpView> {
+  String nodeRule = 'ksk', aspectMode = 'sign', rpOrder = 'ksk', sunrise = 'crc', ayanamsa = 'kp_new';
+  bool level5 = false;
+  final horaryText = TextEditingController(), questionText = TextEditingController();
+  int horary = 0;
+  HoraryEntry? opened; // a saved question reopened: its moment, place, event and author
+  (String, String, String)? verdict; // the horary promise shown: event, author, verdict
+
+  @override
+  void dispose() {
+    horaryText.dispose();
+    questionText.dispose();
+    super.dispose();
+  }
+
+  KpInput input({int horary = 0, double? jd, double? lat, double? lon}) => KpInput(jdUt: jd ?? widget.jdUt,
+      lat: lat ?? widget.lat, lon: lon ?? widget.lon, horary: horary, nodeRule: nodeRule, aspectMode: aspectMode,
+      level5: level5, ayanamsa: ayanamsa, trueNode: widget.trueNode);
+
+  Widget page(List<Widget> children) => ColoredBox(
+        color: context.tokens.canvas,
+        child: SingleChildScrollView(padding: const EdgeInsets.all(Space.m), child: stack(children)),
+      );
+
+  Map<String, String> ayanamsas(L l) =>
+      {'kp_new': l.shellAyanamsaKpNew, 'kp_old': l.shellAyanamsaKpOld, 'lahiri': l.shellAyanamsaLahiri};
+
+  String nodeName(L l) => widget.trueNode ? l.shellNodeTrue : l.shellNodeMean;
+
+  /// The KP settings: houses (locked), node (the chart profile's) and the seven the user picks.
+  List<Widget> settings(L l, String aya, void Function(VoidCallback) set) => [
+    // KP_SOURCES §1: KP New (Balachandran) and KP Old (Lang) are the KP formulas we have; Lahiri for those who use it
+    OptionChip(label: '${l.ayanamsa} $aya', value: ayanamsa, items: ayanamsas(l), onChanged: (v) => set(() => ayanamsa = v)),
+    LockedChip('${l.houses} ${l.shellHousesPlacidus}'),
+    LockedChip('${l.node} ${nodeName(l)}', tip: l.kpNodeFromProfile),
+    OptionChip(label: l.kpRpOrder, value: rpOrder, items: {'ksk': l.kpKsk, 'popular': l.kpPopular},
+        onChanged: (v) => set(() => rpOrder = v)),
+    OptionChip(label: l.kpNodeRule, value: nodeRule, items: {'ksk': l.kpKsk, 'all': l.kpNodeAll, 'sign': l.kpNodeSign},
+        onChanged: (v) => set(() => nodeRule = v)),
+    OptionChip(label: l.kpAspects, value: aspectMode, items: {'sign': l.kpAspectSign, 'orb': l.kpAspectOrb},
+        onChanged: (v) => set(() => aspectMode = v)),
+    FilterChip(label: Text(l.kpLevel5Toggle), selected: level5, onSelected: (v) => set(() => level5 = v)),
+    OptionChip(label: l.sunrise, value: sunrise,
+        items: {for (final s in ['crc', 'hindu', 'astronomical']) s: kpSunriseLabel(l, s)},
+        onChanged: (v) => set(() => sunrise = v)),
+  ];
+
+  Widget hero(L l, String aya, {double? jd, double? lat, double? lon}) {
+    final now = widget.onCursor;
+    // UX review 2 (F-2): the chips folded into one muted line; ⚙ opens them all
+    final line = [
+      '${ayanamsas(l)[ayanamsa]} $aya', l.shellHousesPlacidus, '${l.node} ${nodeName(l)}',
+      '${l.kpRpOrder} ${rpOrder == 'ksk' ? l.kpKsk : l.kpPopular}', if (level5) l.kpLevel5Toggle,
+    ].join(' · ');
+    return KpRulingHero(
+      jdUt: jd ?? widget.cursorJd, lat: lat ?? widget.lat, lon: lon ?? widget.lon, order: rpOrder,
+      aspectMode: aspectMode, sunrise: sunrise, ayanamsa: ayanamsa, trueNode: widget.trueNode,
+      onNow: now == null || jd != null ? null : () => now(jdOf(DateTime.now())),
+      below: [
+        Row(children: [
+          Flexible(child: Text(line, style: Theme.of(context).textTheme.labelSmall!.copyWith(color: context.tokens.muted))),
+          IconButton(
+            tooltip: l.settings,
+            icon: const Icon(Icons.settings_outlined, size: 18),
+            visualDensity: VisualDensity.compact,
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (_) => StatefulBuilder(
+                builder: (context, redraw) => AlertDialog(
+                  title: Text(l.settings),
+                  content: Wrap(spacing: Space.m, runSpacing: Space.m, children: settings(l, aya, (f) {
+                    setState(f);
+                    redraw(() {});
+                  })),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: Text(MaterialLocalizations.of(context).closeButtonLabel),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ]),
+      ],
+    );
+  }
+
+  Widget promise(KpInput i, {HoraryEntry? from, bool log = false}) => KpPromisePanel(
+      key: ValueKey(from?.chartId), input: i, cursorJd: widget.cursorJd, rpOrder: rpOrder, sunrise: sunrise,
+      onCursor: widget.onCursor, event: from?.event, author: from?.author,
+      onVerdict: log ? (e, a, v) => verdict = (e, a, v) : null);
+
+  /// Opens a saved question (or, with null, starts a new one at the cursor).
+  void reopen(HoraryEntry? h) => setState(() {
+    opened = h;
+    horary = h?.number ?? 0;
+    horaryText.text = h == null ? '' : '${h.number}';
+    questionText.text = h?.question ?? '';
+  });
+
+  void saveHorary(double jd) {
+    final v = verdict;
+    final q = questionText.text.trim();
+    // design 3.11: a horary chart in the folder Horary; name and folder are stored data (English), not UI text
+    final c = ChartRecord.fromJson(widget.horaryRecord!(jd).toJson()
+      ..['name'] = 'Horary $horary${q.isEmpty ? '' : ': $q'}'
+      ..['folder'] = 'Horary');
+    final h = HoraryEntry(clientId: widget.clientId!, number: horary, question: q, event: v?.$1, author: v?.$2,
+        verdict: v?.$3);
+    widget.db!.saveHorary(c, h);
+    final saved = widget.db!.horaryFor(widget.clientId!).firstWhere((x) => x.chartId == c.id);
+    setState(() => opened = saved); // the "saved question of ..." tag confirms it
+  }
+
+  Widget horaryTab(L l, String aya) {
+    final o = opened;
+    final jd = o?.jdUt ?? widget.cursorJd;
+    final rec = o == null ? widget.horaryRecord?.call(jd) : null;
+    final (lat, lon) = o != null ? (o.lat, o.lon) : rec != null ? (rec.lat, rec.lon) : (widget.lat, widget.lon);
+    final place = o?.placeName ?? rec?.placeName.split(',').first;
+    final i = input(horary: horary, jd: jd, lat: lat, lon: lon);
+    final canSave = widget.db != null && widget.clientId != null && widget.horaryRecord != null;
+    final log = canSave ? widget.db!.horaryFor(widget.clientId!) : const <HoraryEntry>[];
+    String verdictText(String? v) => switch (v) {
+      'yes' => l.kpVerdictYes,
+      'qualified' => l.kpVerdictQualified,
+      'no' => l.kpVerdictNo,
+      null => '–',
+      _ => l.kpVerdictUnknown,
+    };
+    return page([
+      hero(l, aya, jd: o?.jdUt, lat: lat, lon: lon), // ruling planets at the judgment's moment and place
+      Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        SizedBox(
+          width: 240,
+          child: TextField(
+            controller: horaryText,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(
+              labelText: l.kpHoraryNumber,
+              errorText: horaryText.text.isEmpty || horary > 0 ? null : l.kpHoraryError,
+            ),
+            onChanged: (s) => setState(() {
+              final n = int.tryParse(s.trim()) ?? 0;
+              horary = n >= 1 && n <= 249 ? n : 0;
+            }),
+          ),
+        ),
+        if (canSave)
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: TextField(
+              controller: questionText,
+              decoration: InputDecoration(labelText: l.kpHoraryQuestion),
+              onChanged: (_) => setState(() {}),
+            ),
+          ),
+      ]),
+      Text(place == null ? l.kpHoraryMoment(utDate(jd)) : l.kpHoraryMomentAt(utDate(jd), place),
+          style: Theme.of(context).textTheme.labelSmall),
+      if (canSave)
+        Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          if (o == null)
+            FilledButton.icon(
+              onPressed: horary > 0 ? () => saveHorary(jd) : null,
+              icon: const Icon(Icons.save_outlined, size: 18),
+              label: Text(l.kpHorarySave),
+            )
+          else ...[
+            StatusTag(l.kpHorarySavedOn(utDate(o.jdUt)), tone: Tone.neutral),
+            OutlinedButton.icon(
+              onPressed: () => reopen(null),
+              icon: const Icon(Icons.add, size: 18),
+              label: Text(l.kpHoraryNew),
+            ),
+          ],
+        ]),
+      // the chart's past questions under the entry, before the judgment: one tap reopens one
+      if (canSave)
+        PanelFrame(
+          title: l.kpHoraryLog,
+          padding: EdgeInsets.zero,
+          child: log.isEmpty
+              ? Padding(padding: const EdgeInsets.all(Space.m), child: Text(l.kpHoraryLogEmpty))
+              : DenseTable(
+                  columns: [
+                    Col(l.date),
+                    Col(l.kpHoraryNo, numeric: true),
+                    Col(l.kpHoraryQuestion, fill: true),
+                    Col(l.kpEvent, priority: 2),
+                    Col(l.kpVerdict, priority: 1),
+                  ],
+                  rows: [
+                    for (final h in log)
+                      DenseRow(
+                        [
+                          utDate(h.jdUt),
+                          '${h.number}',
+                          h.question.isEmpty ? '–' : h.question,
+                          h.event == null ? '–' : l.kpEventName(h.event!),
+                          verdictText(h.verdict),
+                        ],
+                        selected: h.chartId == o?.chartId,
+                        onTap: () => reopen(h),
+                        semanticLabel: '${utDate(h.jdUt)}, ${l.kpHorary} ${h.number}, ${h.question}, '
+                            '${h.event == null ? '' : l.kpEventName(h.event!)} ${verdictText(h.verdict)}. ${l.kpHoraryOpen}',
+                      ),
+                  ],
+                ),
+        ),
+      if (horary > 0) ...[KpBoard(input: i, style: widget.style), promise(i, from: o, log: canSave)],
+    ]);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final natal = input();
+    String aya;
+    try {
+      aya = dms(kpChart(input: natal).ayanamsa); // below 30°, so the in-sign format is the full value
+    } catch (_) {
+      aya = ''; // the panels show the error
+    }
+    return DefaultTabController(
+      length: 5,
+      initialIndex: widget.initialTab,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        TabBar(isScrollable: true, tabAlignment: TabAlignment.start, tabs: [
+          // a long Hindi label at 200 % text is wider than a 360 dp phone: cap it and ellipsize, full text in the tooltip
+          for (final s in [l.kpTabOverview, l.kpTabCuspSubLords, l.kpTabPromise, l.kpHorary, l.kpTabEphemeris])
+            Tab(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.8),
+                child: Tooltip(message: s, child: Text(s, maxLines: 1, overflow: TextOverflow.ellipsis)),
+              ),
+            ),
+        ]),
+        Expanded(
+          child: TabBarView(children: [
+            page([hero(l, aya), KpBoard(input: natal, style: widget.style)]),
+            page([KpCuspSubLords(input: natal)]),
+            page([hero(l, aya), promise(natal)]),
+            horaryTab(l, aya),
+            ColoredBox(
+              color: context.tokens.canvas,
+              child: KpEphemeris(cursorJd: widget.cursorJd, lat: widget.lat, lon: widget.lon, ayanamsa: ayanamsa,
+                  trueNode: widget.trueNode),
+            ),
+          ]),
+        ),
+      ]),
+    );
+  }
+}

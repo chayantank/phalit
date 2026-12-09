@@ -1,0 +1,48 @@
+# Jaimini tables read by the engine. Keys as the code reads them.
+# Signs are indexed 0 = aries ... 11 = pisces.
+
+sources:
+  BPHS: 'Brihat Parashara Hora Shastra (Santhanam numbering). Ref = chapter.verse'
+  BPHS_SA: 'Brihat Parashara Hora Shastra, Sanskrit text. Ref = chapter.verse'
+  BPHS_MI: 'Brihat Parashara Hora Shastra, ed. with Hindi commentary by Suresh Chandra Mishra (Ranjan, 1996), vol. 1'
+  tables:
+    chara_karakas: [{book: Brihat Parashara Hora Shastra, ref: '32.1-2, 32.13-17'}]
+    co_lords: [{book: Brihat Parashara Hora Shastra, ref: '46.157'}]
+    upapada: [{book: Brihat Parashara Hora Shastra, ref: '30.1-6'}, {book: 'Brihat Parashara Hora Shastra (Mishra numbering)', ref: '28.2-3'}]
+    special_lagnas: [{book: Brihat Parashara Hora Shastra, ref: '5.1-8'}]
+    chara_dasha: [{book: Brihat Parashara Hora Shastra, ref: '46.155-157'}, {book: 'Brihat Parashara Hora Shastra (Mishra numbering)', ref: '47.2, 47.12-15'}]
+  alternatives:
+    chara_karakas: "schemes '8' (default) and '7' shipped; '7_rahu_on_tie' (BPHS 32.1-2) is computed in code from those two"
+    upapada: 'odd_even (12th for an odd lagna, 2nd for an even one; translator note to BPHS 30.1-6)'
+    chara_dasha.count_rule: 'inclusive (BPHS_SA 46.155, 46.158)'
+
+chara_karakas:
+  default_scheme: '8'
+  schemes:
+    '8':
+      planets: [sun, moon, mars, mercury, jupiter, venus, saturn, rahu]
+      roles: [atmakaraka, amatyakaraka, bhratrikaraka, matrikaraka, pitrikaraka, putrakaraka, jnatikaraka, darakaraka]
+    '7':  # BPHS 32.1-2 (Sun to Saturn), 32.13-17 (putrakaraka taken as matrikaraka)
+      planets: [sun, moon, mars, mercury, jupiter, venus, saturn]
+      roles: [atmakaraka, amatyakaraka, bhratrikaraka, matrikaraka, pitrikaraka, jnatikaraka, darakaraka]
+      aliases: {putrakaraka: matrikaraka}
+
+co_lords:
+  scorpio: [mars, ketu]
+  aquarius: [saturn, rahu]
+
+upapada:
+  default: a12
+
+special_lagnas:
+  rates_deg_per_minute:
+    bhava_lagna: 0.25
+    hora_lagna: 0.5
+    ghatika_lagna: 1.25
+
+chara_dasha:
+  padas:
+    odd: [0, 1, 2, 6, 7, 8]
+    even: [3, 4, 5, 9, 10, 11]
+  count_rule:
+    default: minus_one

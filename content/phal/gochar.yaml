@@ -1,0 +1,2758 @@
+# Gochar (transit) phal, counted from the natal Moon's sign (content/phal/README.md, "Gochar phal").
+# Hindi fields (text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# NOT natal conditions: select an entry when `planet` is transiting `house_from_moon` (1 = the natal Moon's sign).
+# No `condition`: these are not natal conditions.
+# `vedha` = the house whose simultaneous occupation by another planet withholds this good result (PD 26.3-8);
+# the same table, with the Sun-Saturn and Moon-Mercury exemptions, is content/reference/transits.yaml.
+# Sources: Phaladeepika 26, Brihat Samhita ch. 103 in the Sanskrit numbering (the gochara chapter; some
+# editions number it 104), Raman HPA ch. XXXIV (printed pages). BPHS has no house-by-house gochara chapter.
+
+# ---------------- intro and rules
+- id: phal_go_intro
+  topic: intro
+  planet: null
+  house_from_moon: null
+  tier: primary
+  tone: neutral
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.1'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV pp. 254-255, 259'}
+  text: >-
+    Gochar is the present movement of the planets, read against the birth chart. Classically it is counted from the sign
+    the Moon occupied at birth (the janma rashi): each planet's current sign is numbered from there, and each position
+    has a traditional result. Saturn's results unfold over years and Jupiter's over a year, while the faster planets
+    colour weeks and the Moon a day or two. Transits time what the birth chart and running dasha promise.
+  text_hi: >-
+    गोचर ग्रहों की वर्तमान चाल है, जिसे जन्म कुंडली के संदर्भ में पढ़ा जाता है। शास्त्रीय रूप से इसकी गणना जन्म के समय
+    चंद्र जिस राशि में था (जन्म राशि), उससे होती है: हर ग्रह की वर्तमान राशि चंद्र से गिनी जाती है, और हर स्थिति का
+    पारंपरिक फल होता है। शनि के फल वर्षों में, गुरु के एक वर्ष में, तेज़ ग्रहों के सप्ताहों में और चंद्र के एक-दो दिन
+    में दिखते हैं। गोचर उसी को समय देता है जिसका वचन जन्म कुंडली और चल रही दशा देती है।
+  hi_status: draft
+
+- id: phal_go_vedha
+  topic: transit
+  planet: null
+  house_from_moon: null
+  tier: primary
+  tone: neutral
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.3-8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV pp. 256-258'}
+  text: >-
+    A favourable transit can be blocked. For each good position the texts name a partner house, the vedha point; if
+    another planet passes through it at the same time, the good result is withheld. The Sun and Saturn never block each
+    other, nor do the Moon and Mercury. Raman adds the reverse: a difficult transit is eased when another planet
+    occupies its partner house.
+  text_hi: >-
+    शुभ गोचर में बाधा आ सकती है। हर शुभ स्थिति के लिए ग्रंथ एक जोड़ीदार भाव बताते हैं, जिसे वेध स्थान कहते हैं; यदि उसी
+    समय कोई अन्य ग्रह वहाँ से गुज़र रहा हो, तो शुभ फल रुक जाता है। सूर्य और शनि एक-दूसरे को वेध नहीं करते, न ही चंद्र और
+    बुध। रमन इसका उलटा भी बताते हैं: अशुभ गोचर तब हल्का पड़ता है जब कोई अन्य ग्रह उसके जोड़ीदार भाव में हो।
+  hi_status: draft
+  note: >-
+    Reverse (vipareeta) vedha is Raman's only (secondary). Rahu and Ketu: no vedha given in PD or Raman.
+
+- id: phal_go_strength
+  topic: transit
+  planet: null
+  house_from_moon: null
+  tier: primary
+  tone: neutral
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.30-32'}
+  - {book: 'Brihat Samhita', ref: '103.52-53'}
+  text: >-
+    A transit's result also depends on the planet's own condition. In its own or exaltation sign it does no harm even
+    from a difficult house and gives its full good from a favourable one; debilitated, in an enemy's sign or combust, it
+    gives little good and its difficulties grow. A benefic's aspect softens a hard transit, while a malefic's aspect can
+    cancel a good one.
+  text_hi: >-
+    गोचर का फल ग्रह की अपनी स्थिति पर भी निर्भर करता है। अपनी या उच्च राशि में वह अशुभ भाव से भी हानि नहीं करता और शुभ
+    भाव से पूरा शुभ फल देता है; नीच, शत्रु राशि में या अस्त होने पर वह कम शुभ देता है और उसकी कठिनाइयाँ बढ़ती हैं। शुभ
+    ग्रह की दृष्टि कठिन गोचर को नरम करती है, जबकि पाप ग्रह की दृष्टि शुभ गोचर को निष्फल कर सकती है।
+  hi_status: draft
+
+- id: phal_go_ashtakavarga
+  topic: transit
+  planet: null
+  house_from_moon: null
+  tier: primary
+  tone: neutral
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.41'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 256'}
+  text: >-
+    The ashtakavarga refines every transit. A planet moving through a sign where it holds many benefic points gives good
+    results, even from the 6th, 8th or 12th, while few points weaken even a favourable position. This is why two people
+    under the same transit can have quite different experiences, and why the astrologer checks the points before
+    judging.
+  text_hi: >-
+    अष्टकवर्ग हर गोचर को परिष्कृत करता है। जिस राशि में ग्रह के अधिक शुभ बिंदु हों, वहाँ से गुज़रते हुए वह शुभ फल देता
+    है, चाहे वह छठा, आठवाँ या बारहवाँ भाव हो, जबकि कम बिंदु शुभ स्थिति को भी दुर्बल कर देते हैं। इसीलिए एक ही गोचर में
+    दो लोगों के अनुभव अलग हो सकते हैं, और ज्योतिषी निर्णय से पहले बिंदु देखते हैं।
+  hi_status: draft
+  note: >-
+    PD 26.41 gives no threshold; Raman p.256 uses 'above 4' (as content/reference/ashtakavarga.yaml).
+
+- id: phal_go_sign_part
+  topic: timing
+  planet: null
+  house_from_moon: null
+  tier: primary
+  tone: timing
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.25'}
+  - {book: 'Brihat Samhita', ref: '103.49'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
+  text: >-
+    The texts also say when, within a sign, a transit is felt most. The Sun and Mars act in the first part of the sign,
+    Jupiter and Venus in the middle, the Moon and Saturn toward the end, while Mercury and Rahu act throughout. This
+    helps the astrologer narrow down when a transit's result is likely to show.
+  text_hi: >-
+    ग्रंथ यह भी बताते हैं कि एक राशि के भीतर गोचर का प्रभाव कब सबसे अधिक होता है। सूर्य और मंगल राशि के आरंभिक भाग में,
+    गुरु और शुक्र मध्य में, चंद्र और शनि अंतिम भाग में फल देते हैं, जबकि बुध और राहु पूरी राशि में। इससे ज्योतिषी गोचर
+    के फल का समय और सटीक आँक सकते हैं।
+  hi_status: draft
+  note: >-
+    PD 26.25: thirds of the sign (Sastri: first decanate etc.). BS 103.49: Sun and Mars in the first half, Moon and
+    Saturn at the end. Raman p.255: Sun and Mars in the first 10 degrees.
+
+- id: phal_go_remedies
+  topic: transit
+  planet: null
+  house_from_moon: null
+  tier: primary
+  tone: neutral
+  sensitive: false
+  source:
+  - {book: 'Brihat Samhita', ref: '103.47-48'}
+  text: >-
+    Varahamihira recommends propitiation when a planet transits badly: red flowers and copper for the Sun and Mars,
+    white flowers, silver and sweets for the Moon, dark articles for Saturn, gems and silver for Mercury and yellow
+    offerings for Jupiter. He also names worship, prayer, mantra recitation, discipline, charity, self-restraint and the
+    company of good people as ways to ease a difficult period.
+  text_hi: >-
+    वराहमिहिर अशुभ गोचर में ग्रह-शांति की सलाह देते हैं: सूर्य और मंगल के लिए लाल पुष्प और ताँबा, चंद्र के लिए श्वेत
+    पुष्प, चाँदी और मिष्ठान्न, शनि के लिए काली वस्तुएँ, बुध के लिए रत्न और चाँदी, और गुरु के लिए पीली वस्तुएँ। वे पूजा,
+    प्रार्थना, जप, नियम, दान, संयम और सज्जनों की संगति को भी कठिन समय को हल्का करने के उपाय बताते हैं।
+  hi_status: draft
+  note: >-
+    BS 103.47 also names a cow gift for the Moon and pleasing articles for Venus; the text keeps the main items.
+
+# ---------------- sun
+- id: phal_go_sun_1
+  topic: transit
+  planet: sun
+  house_from_moon: 1
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.9'}
+  - {book: 'Brihat Samhita', ref: '103.5'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 254'}
+  text: >-
+    A tiring stretch: energy runs lower, irritability rises and money tends to slip away. Journeys taken now are often
+    wearisome and the digestion can be upset. It is a time to pace oneself, keep expenses tight and avoid needless
+    travel. The Sun stays about a month in each sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    थकान भरा समय: ऊर्जा कम, चिड़चिड़ापन अधिक और धन हाथ से निकलने की प्रवृत्ति। इस समय की यात्राएँ प्रायः थकाने वाली होती
+    हैं और पाचन बिगड़ सकता है। अपनी गति धीमी रखें, खर्च पर नियंत्रण रखें और अनावश्यक यात्रा से बचें। सूर्य हर राशि में
+    लगभग एक महीना रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_sun_2
+  topic: transit
+  planet: sun
+  house_from_moon: 2
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.9'}
+  - {book: 'Brihat Samhita', ref: '103.5'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
+  text: >-
+    Money matters need watching: losses, unhelpful dealings and the risk of being misled are indicated, and the mood can
+    turn low and stubborn. Varahamihira adds strain on the eyes. Double-check agreements, avoid lending, and keep
+    discussions flexible rather than fixed. The Sun stays about a month in each sign, and many ashtakavarga points in
+    the sign soften the result.
+  text_hi: >-
+    धन के मामलों में सावधानी चाहिए: हानि, अनुपयोगी लेन-देन और ठगे जाने की आशंका के संकेत हैं, और मन उदास तथा हठी हो सकता
+    है। वराहमिहिर आँखों पर तनाव भी बताते हैं। अनुबंध दोबारा जाँचें, उधार देने से बचें और बातचीत में लचीलापन रखें। सूर्य
+    हर राशि में लगभग एक महीना रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_sun_3
+  topic: transit
+  planet: sun
+  house_from_moon: 3
+  vedha: 9
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.9'}
+  - {book: 'Brihat Samhita', ref: '103.5'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
+  text: >-
+    A good month for advancement: a new role or position, fresh income, better health and the upper hand over rivals.
+    Confidence is high and efforts tend to pay off. This is a sensible time to ask for what is due or to begin a project
+    that needs drive. The Sun stays about a month in each sign; the good result holds only if no other planet blocks it
+    from the vedha house.
+  text_hi: >-
+    उन्नति के लिए अच्छा महीना: नया पद या भूमिका, नई आय, बेहतर स्वास्थ्य और प्रतिद्वंद्वियों पर बढ़त। आत्मविश्वास ऊँचा
+    रहता है और प्रयास फल देते हैं। अपना हक़ माँगने या उत्साह माँगने वाला काम शुरू करने का उपयुक्त समय है। सूर्य हर राशि
+    में लगभग एक महीना रहता है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_sun_4
+  topic: transit
+  planet: sun
+  house_from_moon: 4
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.9'}
+  - {book: 'Brihat Samhita', ref: '103.5'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
+  text: >-
+    Health needs some attention, and home and intimate life may feel disrupted for a while; Varahamihira speaks of
+    repeated interruptions to comfort and pleasure. Rest, a calm routine at home and patience with family members help
+    this phase pass smoothly. The Sun stays about a month in each sign, and many ashtakavarga points in the sign soften
+    the result.
+  text_hi: >-
+    स्वास्थ्य पर कुछ ध्यान देना होगा, और घर तथा दांपत्य सुख कुछ समय के लिए बाधित लग सकता है; वराहमिहिर सुख-भोग में
+    बार-बार रुकावट की बात करते हैं। विश्राम, घर में शांत दिनचर्या और परिवार के साथ धैर्य से यह समय सहजता से बीतता है।
+    सूर्य हर राशि में लगभग एक महीना रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_sun_5
+  topic: transit
+  planet: sun
+  house_from_moon: 5
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.10'}
+  - {book: 'Brihat Samhita', ref: '103.6'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
+  text: >-
+    A mentally unsettled phase: worry, low vitality and awkward or embarrassing situations are described, and
+    Varahamihira adds friction with opponents. Keep commitments modest, avoid speculation and give extra care to rest;
+    clarity returns as the period passes. The Sun stays about a month in each sign, and many ashtakavarga points in the
+    sign soften the result.
+  text_hi: >-
+    मानसिक बेचैनी का समय: चिंता, कम ऊर्जा और असहज या शर्मिंदगी भरी स्थितियाँ बताई गई हैं, और वराहमिहिर विरोधियों से
+    टकराव जोड़ते हैं। प्रतिबद्धताएँ सीमित रखें, सट्टे से बचें और विश्राम पर अधिक ध्यान दें; समय बीतने पर स्पष्टता लौटती
+    है। सूर्य हर राशि में लगभग एक महीना रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_sun_6
+  topic: transit
+  planet: sun
+  house_from_moon: 6
+  vedha: 12
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.10'}
+  - {book: 'Brihat Samhita', ref: '103.6'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
+  text: >-
+    One of the Sun's best placements: health improves, rivals and competitors give way, and long-standing worries lift.
+    It is a good time to settle disputes, clear pending problems and tackle work that needs stamina. Peace of mind
+    returns. The Sun stays about a month in each sign; the good result holds only if no other planet blocks it from the
+    vedha house.
+  text_hi: >-
+    सूर्य के सबसे शुभ गोचरों में से एक: स्वास्थ्य सुधरता है, शत्रु और प्रतिस्पर्धी पीछे हटते हैं, और पुरानी चिंताएँ दूर
+    होती हैं। विवाद सुलझाने, लंबित समस्याएँ निपटाने और परिश्रम वाले कार्य करने का अच्छा समय है। मन को शांति मिलती है।
+    सूर्य हर राशि में लगभग एक महीना रहता है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_sun_7
+  topic: transit
+  planet: sun
+  house_from_moon: 7
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.10'}
+  - {book: 'Brihat Samhita', ref: '103.6'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
+  text: >-
+    Wearisome travel, stomach and digestive complaints and a sense of being slighted are the classical results.
+    Partnerships may feel one-sided for a while. Plan journeys carefully, eat simply and avoid taking small humiliations
+    to heart. The Sun stays about a month in each sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    थकाने वाली यात्राएँ, पेट और पाचन की शिकायतें तथा अपमानित महसूस करना शास्त्रीय फल हैं। साझेदारी कुछ समय एकतरफ़ा लग
+    सकती है। यात्रा सोच-समझकर करें, सादा भोजन लें और छोटी-छोटी बातों को मन पर न लें। सूर्य हर राशि में लगभग एक महीना
+    रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_sun_8
+  topic: transit
+  planet: sun
+  house_from_moon: 8
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.10'}
+  - {book: 'Brihat Samhita', ref: '103.6'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
+  text: >-
+    A tense phase: anxiety, health complaints, quarrels and the displeasure of superiors or officials are described,
+    along with discomfort from heat. Avoid confrontations with authority, keep cool in every sense, and postpone risky
+    decisions until the month has passed. The Sun stays about a month in each sign, and many ashtakavarga points in the
+    sign soften the result.
+  text_hi: >-
+    तनावपूर्ण समय: चिंता, स्वास्थ्य की शिकायतें, झगड़े और अधिकारियों या बड़ों की नाराज़गी बताई गई है, साथ में गर्मी से
+    कष्ट। अधिकारियों से टकराव से बचें, हर अर्थ में शांत और ठंडे रहें, और जोखिम भरे निर्णय यह महीना बीतने तक टालें। सूर्य
+    हर राशि में लगभग एक महीना रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_sun_9
+  topic: transit
+  planet: sun
+  house_from_moon: 9
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.11'}
+  - {book: 'Brihat Samhita', ref: '103.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
+  text: >-
+    Setbacks, loss of face, distance from relatives and low spirits are indicated, and Varahamihira adds that efforts
+    meet resistance. It is wiser to keep a low profile, avoid arguments with elders or mentors and let big plans wait a
+    few weeks. The Sun stays about a month in each sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    रुकावटें, मान-हानि, संबंधियों से दूरी और उदासी के संकेत हैं, और वराहमिहिर जोड़ते हैं कि प्रयासों को विरोध मिलता है।
+    संयम से रहें, बड़ों या गुरुजनों से बहस न करें और बड़ी योजनाओं को कुछ सप्ताह रोके रखें। सूर्य हर राशि में लगभग एक
+    महीना रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_sun_10
+  topic: transit
+  planet: sun
+  house_from_moon: 10
+  vedha: 4
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.11'}
+  - {book: 'Brihat Samhita', ref: '103.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
+  text: >-
+    An excellent time for work: a major undertaking can be completed successfully and efforts earn recognition.
+    Varahamihira speaks of victory and step-by-step success. Push important projects, present results to superiors and
+    take on responsibility. The Sun stays about a month in each sign; the good result holds only if no other planet
+    blocks it from the vedha house.
+  text_hi: >-
+    कार्यक्षेत्र के लिए उत्तम समय: बड़ा कार्य सफलतापूर्वक पूरा हो सकता है और प्रयासों को मान्यता मिलती है। वराहमिहिर
+    विजय और क्रमशः सफलता की बात करते हैं। महत्वपूर्ण परियोजनाएँ आगे बढ़ाएँ, परिणाम वरिष्ठों के सामने रखें और ज़िम्मेदारी
+    लें। सूर्य हर राशि में लगभग एक महीना रहता है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_sun_11
+  topic: transit
+  planet: sun
+  house_from_moon: 11
+  vedha: 5
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.11'}
+  - {book: 'Brihat Samhita', ref: '103.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
+  text: >-
+    Gains on every front: a new position, honour, income and good health are promised. Recognition comes more easily and
+    plans move forward. A good month to collect dues, seek promotion or strengthen useful connections. The Sun stays
+    about a month in each sign; the good result holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    हर ओर से लाभ: नया पद, सम्मान, आय और अच्छा स्वास्थ्य मिलने का संकेत है। मान्यता सहज मिलती है और योजनाएँ आगे बढ़ती
+    हैं। बकाया वसूलने, पदोन्नति माँगने या उपयोगी संपर्क मज़बूत करने का अच्छा महीना। सूर्य हर राशि में लगभग एक महीना रहता
+    है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_sun_12
+  topic: transit
+  planet: sun
+  house_from_moon: 12
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.11'}
+  - {book: 'Brihat Samhita', ref: '103.7'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
+  text: >-
+    Expenses rise, friendships can sour and low fevers or fatigue are described. Varahamihira adds that honest, well-
+    conducted effort still bears fruit now, while shortcuts do not. Budget carefully and keep relationships smooth. The
+    Sun stays about a month in each sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    खर्च बढ़ते हैं, मित्रता में खटास आ सकती है और हल्का ज्वर या थकान बताई गई है। वराहमिहिर कहते हैं कि इस समय ईमानदार और
+    सदाचारी प्रयास फल देते हैं, छोटे रास्ते नहीं। बजट सावधानी से बनाएँ और संबंध सहज रखें। सूर्य हर राशि में लगभग एक
+    महीना रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+# ---------------- moon
+- id: phal_go_moon_1
+  topic: transit
+  planet: moon
+  house_from_moon: 1
+  vedha: 5
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.12'}
+  - {book: 'Brihat Samhita', ref: '103.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
+  text: >-
+    A pleasant time: good food, comfort and rest are at hand, and Phaladeepika speaks of luck beginning to rise.
+    Suitable for personal matters and small new starts. The Moon stays in a sign for only two days or so, so this
+    colours days rather than months.
+  text_hi: >-
+    सुखद समय: अच्छा भोजन, आराम और सुविधा मिलती है, और फलदीपिका भाग्य के उदय की बात करती है। निजी कार्यों और छोटी नई
+    शुरुआतों के लिए उपयुक्त। चंद्र एक राशि में लगभग दो दिन ही रहता है, इसलिए यह फल महीनों का नहीं, दिनों का रंग तय करता
+    है।
+  hi_status: draft
+
+- id: phal_go_moon_2
+  topic: transit
+  planet: moon
+  house_from_moon: 2
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.12'}
+  - {book: 'Brihat Samhita', ref: '103.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 256'}
+  text: >-
+    Money and respect can dip briefly, and small obstacles get in the way of plans. Better to avoid major purchases or
+    sensitive conversations for now. The Moon stays in a sign for only two days or so, so this colours days rather than
+    months.
+  text_hi: >-
+    धन और मान में थोड़ी कमी आ सकती है, और योजनाओं में छोटी बाधाएँ आती हैं। अभी बड़ी ख़रीदारी या नाज़ुक बातचीत टालना
+    बेहतर है। चंद्र एक राशि में लगभग दो दिन ही रहता है, इसलिए यह फल महीनों का नहीं, दिनों का रंग तय करता है।
+  hi_status: draft
+
+- id: phal_go_moon_3
+  topic: transit
+  planet: moon
+  house_from_moon: 3
+  vedha: 9
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.12'}
+  - {book: 'Brihat Samhita', ref: '103.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 256'}
+  text: >-
+    Success in small undertakings, with gains in money, clothes and domestic happiness, and the satisfaction of getting
+    on top of a problem. Good for errands, negotiations and short trips. The Moon stays in a sign for only two days or
+    so, so this colours days rather than months.
+  text_hi: >-
+    छोटे कार्यों में सफलता, धन, वस्त्र और गृहस्थ सुख में लाभ, और किसी समस्या पर पार पाने का संतोष। काम-काज, बातचीत और
+    छोटी यात्राओं के लिए अच्छा। चंद्र एक राशि में लगभग दो दिन ही रहता है, इसलिए यह फल महीनों का नहीं, दिनों का रंग तय
+    करता है।
+  hi_status: draft
+
+- id: phal_go_moon_4
+  topic: transit
+  planet: moon
+  house_from_moon: 4
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.12'}
+  - {book: 'Brihat Samhita', ref: '103.8'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 256'}
+  text: >-
+    A slightly uneasy mood: worry, mistrust or a vague sense of fear can colour these days. Avoid snap judgements about
+    people and keep routines at home calm. The Moon stays in a sign for only two days or so, so this colours days rather
+    than months.
+  text_hi: >-
+    मन थोड़ा बेचैन रहता है: चिंता, अविश्वास या अनजाना भय इन दिनों को प्रभावित कर सकता है। लोगों के बारे में जल्दबाज़ी
+    में राय न बनाएँ और घर की दिनचर्या शांत रखें। चंद्र एक राशि में लगभग दो दिन ही रहता है, इसलिए यह फल महीनों का नहीं,
+    दिनों का रंग तय करता है।
+  hi_status: draft
+
+- id: phal_go_moon_5
+  topic: transit
+  planet: moon
+  house_from_moon: 5
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.12'}
+  - {book: 'Brihat Samhita', ref: '103.9'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 256'}
+  text: >-
+    Low spirits, minor health complaints and delays on the road are described. Keep plans flexible, rest more and avoid
+    emotional decisions about children or creative work. The Moon stays in a sign for only two days or so, so this
+    colours days rather than months.
+  text_hi: >-
+    मन उदास, छोटी स्वास्थ्य शिकायतें और रास्ते में देरी बताई गई हैं। योजनाएँ लचीली रखें, अधिक विश्राम करें और संतान या
+    रचनात्मक कार्य से जुड़े भावुक निर्णय न लें। चंद्र एक राशि में लगभग दो दिन ही रहता है, इसलिए यह फल महीनों का नहीं,
+    दिनों का रंग तय करता है।
+  hi_status: draft
+
+- id: phal_go_moon_6
+  topic: transit
+  planet: moon
+  house_from_moon: 6
+  vedha: 12
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.12'}
+  - {book: 'Brihat Samhita', ref: '103.9'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 256'}
+  text: >-
+    Good health, comfort and some financial gain, with opponents and minor complaints receding. Favourable for dealing
+    with disputes, health check-ups or pending tasks. The Moon stays in a sign for only two days or so, so this colours
+    days rather than months.
+  text_hi: >-
+    अच्छा स्वास्थ्य, सुविधा और कुछ आर्थिक लाभ, साथ ही विरोधी और छोटी शिकायतें पीछे हटती हैं। विवाद निपटाने, स्वास्थ्य
+    जाँच या लंबित कार्यों के लिए अनुकूल। चंद्र एक राशि में लगभग दो दिन ही रहता है, इसलिए यह फल महीनों का नहीं, दिनों का
+    रंग तय करता है।
+  hi_status: draft
+
+- id: phal_go_moon_7
+  topic: transit
+  planet: moon
+  house_from_moon: 7
+  vedha: 2
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.12'}
+  - {book: 'Brihat Samhita', ref: '103.9'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 256'}
+  text: >-
+    Happiness, good company, good food and comfort, with respect and some financial gain; Varahamihira adds a
+    conveyance. Pleasant for social meetings and time with one's partner. The Moon stays in a sign for only two days or
+    so, so this colours days rather than months.
+  text_hi: >-
+    प्रसन्नता, अच्छी संगत, अच्छा भोजन और सुविधा, साथ में सम्मान और कुछ आर्थिक लाभ; वराहमिहिर वाहन-सुख भी जोड़ते हैं।
+    मेल-जोल और जीवनसाथी के साथ समय बिताने के लिए सुखद। चंद्र एक राशि में लगभग दो दिन ही रहता है, इसलिए यह फल महीनों का
+    नहीं, दिनों का रंग तय करता है।
+  hi_status: draft
+
+- id: phal_go_moon_8
+  topic: transit
+  planet: moon
+  house_from_moon: 8
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.12'}
+  - {book: 'Brihat Samhita', ref: '103.9'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 256'}
+  text: >-
+    Unexpected setbacks and a feeling of unease are indicated. These are days to avoid risks, drive carefully and
+    postpone important decisions. The Moon stays in a sign for only two days or so, so this colours days rather than
+    months.
+  text_hi: >-
+    अप्रत्याशित अड़चनें और बेचैनी के संकेत हैं। इन दिनों जोखिम से बचें, वाहन सावधानी से चलाएँ और महत्वपूर्ण निर्णय
+    टालें। चंद्र एक राशि में लगभग दो दिन ही रहता है, इसलिए यह फल महीनों का नहीं, दिनों का रंग तय करता है।
+  hi_status: draft
+
+- id: phal_go_moon_9
+  topic: transit
+  planet: moon
+  house_from_moon: 9
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.12'}
+  - {book: 'Brihat Samhita', ref: '103.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 256'}
+  text: >-
+    Fatigue, anxiety, a feeling of being tied down and stomach upsets are described. Keep the schedule light, eat simply
+    and avoid taking on new obligations. The Moon stays in a sign for only two days or so, so this colours days rather
+    than months.
+  text_hi: >-
+    थकान, चिंता, बँधे होने का अनुभव और पेट की गड़बड़ी बताई गई है। दिनचर्या हल्की रखें, सादा भोजन करें और नई
+    ज़िम्मेदारियाँ न लें। चंद्र एक राशि में लगभग दो दिन ही रहता है, इसलिए यह फल महीनों का नहीं, दिनों का रंग तय करता है।
+  hi_status: draft
+
+- id: phal_go_moon_10
+  topic: transit
+  planet: moon
+  house_from_moon: 10
+  vedha: 4
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.12'}
+  - {book: 'Brihat Samhita', ref: '103.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 256'}
+  text: >-
+    Wishes are fulfilled and work goes well: instructions are followed, tasks get done and efforts are noticed. Good for
+    meetings with superiors and official matters. The Moon stays in a sign for only two days or so, so this colours days
+    rather than months.
+  text_hi: >-
+    मनोकामनाएँ पूरी होती हैं और काम अच्छा चलता है: आदेश माने जाते हैं, कार्य पूरे होते हैं और प्रयासों पर ध्यान जाता है।
+    वरिष्ठों से मिलने और सरकारी कार्यों के लिए अच्छा। चंद्र एक राशि में लगभग दो दिन ही रहता है, इसलिए यह फल महीनों का
+    नहीं, दिनों का रंग तय करता है।
+  hi_status: draft
+
+- id: phal_go_moon_11
+  topic: transit
+  planet: moon
+  house_from_moon: 11
+  vedha: 8
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.12'}
+  - {book: 'Brihat Samhita', ref: '103.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 256'}
+  text: >-
+    Joy, gains, new friends and the company of well-wishers are promised. A cheerful time for social plans, collecting
+    money owed and making useful contacts. The Moon stays in a sign for only two days or so, so this colours days rather
+    than months.
+  text_hi: >-
+    आनंद, लाभ, नए मित्र और शुभचिंतकों का साथ मिलने का संकेत है। सामाजिक योजनाओं, बकाया वसूलने और उपयोगी संपर्क बनाने के
+    लिए प्रसन्न समय। चंद्र एक राशि में लगभग दो दिन ही रहता है, इसलिए यह फल महीनों का नहीं, दिनों का रंग तय करता है।
+  hi_status: draft
+
+- id: phal_go_moon_12
+  topic: transit
+  planet: moon
+  house_from_moon: 12
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.12'}
+  - {book: 'Brihat Samhita', ref: '103.10'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 256'}
+  text: >-
+    Expenses rise and small faults or slips can creep in. Keep spending in check, double-check work and avoid lending
+    money for now. The Moon stays in a sign for only two days or so, so this colours days rather than months.
+  text_hi: >-
+    खर्च बढ़ते हैं और छोटी चूक या ग़लतियाँ हो सकती हैं। खर्च पर नियंत्रण रखें, काम दोबारा जाँचें और उधार देने से बचें।
+    चंद्र एक राशि में लगभग दो दिन ही रहता है, इसलिए यह फल महीनों का नहीं, दिनों का रंग तय करता है।
+  hi_status: draft
+
+# ---------------- mars
+- id: phal_go_mars_1
+  topic: transit
+  planet: mars
+  house_from_moon: 1
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.13'}
+  - {book: 'Brihat Samhita', ref: '103.11'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 260'}
+  text: >-
+    A heated phase: low mood, distance from relatives and complaints linked to heat, blood or bile are described, and
+    Varahamihira warns of knocks and blows. Avoid hasty actions, keep the temper in check and take care with sharp
+    tools, fire and speed. Mars usually stays about six weeks in a sign, and many ashtakavarga points in the sign soften
+    the result.
+  text_hi: >-
+    गरम मिज़ाज वाला समय: मन उदास, संबंधियों से दूरी और गर्मी, रक्त या पित्त से जुड़ी शिकायतें बताई गई हैं, और वराहमिहिर
+    चोट-चपेट से सावधान करते हैं। जल्दबाज़ी से बचें, क्रोध पर नियंत्रण रखें और धारदार औज़ार, आग तथा तेज़ गति में सावधानी
+    रखें। मंगल सामान्यतः एक राशि में लगभग छह सप्ताह रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_mars_2
+  topic: transit
+  planet: mars
+  house_from_moon: 2
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.13'}
+  - {book: 'Brihat Samhita', ref: '103.11'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 260'}
+  text: >-
+    Harsh words, anxiety and money going out are the classical results; Varahamihira adds friction with authorities,
+    quarrels and loss through theft. Guard your speech, secure valuables and avoid disputes with officials. Mars usually
+    stays about six weeks in a sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    कठोर वाणी, चिंता और धन का बाहर जाना शास्त्रीय फल हैं; वराहमिहिर अधिकारियों से टकराव, झगड़े और चोरी से हानि भी जोड़ते
+    हैं। वाणी पर संयम रखें, क़ीमती वस्तुएँ सुरक्षित रखें और अधिकारियों से विवाद से बचें। मंगल सामान्यतः एक राशि में लगभग
+    छह सप्ताह रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_mars_3
+  topic: transit
+  planet: mars
+  house_from_moon: 3
+  vedha: 12
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.13'}
+  - {book: 'Brihat Samhita', ref: '103.12'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 260'}
+  text: >-
+    A confident, successful phase: undertakings go well, happiness and good health are indicated, and gains in gold,
+    metals or other valuables are mentioned. Courage and initiative are rewarded, so this is a good time to act on plans
+    that need drive. Mars usually stays about six weeks in a sign; the good result holds only if no other planet blocks
+    it from the vedha house.
+  text_hi: >-
+    आत्मविश्वास और सफलता का समय: कार्य अच्छे चलते हैं, प्रसन्नता और अच्छा स्वास्थ्य मिलता है, और सोना, धातु या अन्य
+    क़ीमती वस्तुओं के लाभ का उल्लेख है। साहस और पहल का फल मिलता है, इसलिए उत्साह माँगने वाली योजनाओं पर अमल का अच्छा समय
+    है। मंगल सामान्यतः एक राशि में लगभग छह सप्ताह रहता है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न
+    डाले।
+  hi_status: draft
+
+- id: phal_go_mars_4
+  topic: transit
+  planet: mars
+  house_from_moon: 4
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.13'}
+  - {book: 'Brihat Samhita', ref: '103.13'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 260'}
+  text: >-
+    Standing and comfort at home can feel shaken, with stomach upsets, fevers and sorrow through relatives, and
+    Varahamihira warns against bad company. Keep property dealings cautious, eat carefully and choose associates with
+    care. Mars usually stays about six weeks in a sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    पद और घरेलू सुख डगमगा सकते हैं, साथ में पेट की गड़बड़ी, ज्वर और संबंधियों के कारण दुःख, और वराहमिहिर बुरी संगत से
+    सावधान करते हैं। संपत्ति के लेन-देन में सतर्क रहें, खान-पान का ध्यान रखें और संगत सोच-समझकर चुनें। मंगल सामान्यतः एक
+    राशि में लगभग छह सप्ताह रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_mars_5
+  topic: transit
+  planet: mars
+  house_from_moon: 5
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.14'}
+  - {book: 'Brihat Samhita', ref: '103.14'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 260'}
+  text: >-
+    Worry over children, quarrels with relatives, restless desires and fevers are described, and opponents may stir
+    trouble. Patience with family, clear thinking before impulsive choices and steady health habits help. Mars usually
+    stays about six weeks in a sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    संतान की चिंता, संबंधियों से कलह, बेचैन इच्छाएँ और ज्वर बताए गए हैं, और विरोधी परेशानी खड़ी कर सकते हैं। परिवार के
+    साथ धैर्य, आवेग में निर्णय से पहले सोच-विचार और नियमित स्वास्थ्य-आदतें सहायक हैं। मंगल सामान्यतः एक राशि में लगभग छह
+    सप्ताह रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_mars_6
+  topic: transit
+  planet: mars
+  house_from_moon: 6
+  vedha: 9
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.14'}
+  - {book: 'Brihat Samhita', ref: '103.15'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 260'}
+  text: >-
+    One of Mars' best placements: disputes end, rivals withdraw, health improves, and financial gains and success in
+    undertakings follow. A good time to tackle competition, legal matters or physical goals with energy. Mars usually
+    stays about six weeks in a sign; the good result holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    मंगल के सबसे शुभ गोचरों में से एक: विवाद समाप्त होते हैं, शत्रु पीछे हटते हैं, स्वास्थ्य सुधरता है, और आर्थिक लाभ
+    तथा कार्यों में सफलता मिलती है। प्रतिस्पर्धा, क़ानूनी मामलों या शारीरिक लक्ष्यों पर ऊर्जा से काम करने का अच्छा समय।
+    मंगल सामान्यतः एक राशि में लगभग छह सप्ताह रहता है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_mars_7
+  topic: transit
+  planet: mars
+  house_from_moon: 7
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.15'}
+  - {book: 'Brihat Samhita', ref: '103.16'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 260'}
+  text: >-
+    Misunderstandings with the spouse or partner, strained eyes and stomach upsets are described. Do not let small
+    disagreements escalate, give digestion and eyes some rest, and handle business partnerships with patience. Mars
+    usually stays about six weeks in a sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    जीवनसाथी या साझेदार से ग़लतफ़हमियाँ, आँखों पर ज़ोर और पेट की गड़बड़ी बताई गई है। छोटे मतभेदों को बढ़ने न दें, पाचन
+    और आँखों को आराम दें, और व्यापारिक साझेदारी धैर्य से सँभालें। मंगल सामान्यतः एक राशि में लगभग छह सप्ताह रहता है, और
+    उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_mars_8
+  topic: transit
+  planet: mars
+  house_from_moon: 8
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.15'}
+  - {book: 'Brihat Samhita', ref: '103.16'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 260'}
+  text: >-
+    A draining phase: fevers, loss of money and a dent to reputation are indicated, and care is needed against cuts and
+    bleeding. Avoid risky physical activity and financial gambles, and keep a low profile for now. Mars usually stays
+    about six weeks in a sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    थका देने वाला समय: ज्वर, धन-हानि और प्रतिष्ठा पर आँच के संकेत हैं, और कटने तथा रक्तस्राव से सावधानी चाहिए। जोखिम भरी
+    शारीरिक गतिविधियों और आर्थिक दाँव से बचें, और अभी संयम से रहें। मंगल सामान्यतः एक राशि में लगभग छह सप्ताह रहता है,
+    और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_mars_9
+  topic: transit
+  planet: mars
+  house_from_moon: 9
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.15'}
+  - {book: 'Brihat Samhita', ref: '103.16'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 260'}
+  text: >-
+    Loss of face, money going out and a physical weariness that slows one down are described. Rest, good nutrition and
+    avoiding conflict with elders or teachers make this phase easier. Mars usually stays about six weeks in a sign, and
+    many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    मान-हानि, धन का बाहर जाना और शारीरिक थकान जो गति धीमी कर देती है, बताई गई है। विश्राम, अच्छा पोषण और बड़ों या
+    गुरुजनों से टकराव न करना इस समय को आसान बनाते हैं। मंगल सामान्यतः एक राशि में लगभग छह सप्ताह रहता है, और उस राशि में
+    अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_mars_10
+  topic: transit
+  planet: mars
+  house_from_moon: 10
+  tier: primary
+  tone: mixed
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.16'}
+  - {book: 'Brihat Samhita', ref: '103.17'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 260'}
+  text: >-
+    The texts differ here. Phaladeepika warns of exhaustion, failed attempts or conduct that is not above board, while
+    Varahamihira calls the result middling and Raman counts it as good. Hard work can be productive, provided methods
+    stay transparent and rest is not neglected. Mars usually stays about six weeks in a sign, and many ashtakavarga
+    points in the sign soften the result.
+  text_hi: >-
+    यहाँ ग्रंथों में मतभेद है। फलदीपिका थकान, असफल प्रयासों या अनुचित आचरण की चेतावनी देती है, जबकि वराहमिहिर फल को
+    मध्यम और रमन शुभ मानते हैं। परिश्रम फलदायी हो सकता है, बशर्ते तरीके पारदर्शी रहें और विश्राम की उपेक्षा न हो। मंगल
+    सामान्यतः एक राशि में लगभग छह सप्ताह रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+  note: >-
+    PD 26.16 adverse; BS 103.17 'samam' (even, middling); Raman p.260 favourable. Not in PD 26.2's good houses.
+
+- id: phal_go_mars_11
+  topic: transit
+  planet: mars
+  house_from_moon: 11
+  vedha: 5
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.16'}
+  - {book: 'Brihat Samhita', ref: '103.17'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 260'}
+  text: >-
+    Financial gains, good health and additions to land or property are promised, with victory in contests. A good time
+    to buy, invest in property or push business growth. Mars usually stays about six weeks in a sign; the good result
+    holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    आर्थिक लाभ, अच्छा स्वास्थ्य और भूमि या संपत्ति में वृद्धि का वचन है, साथ में प्रतियोगिताओं में विजय। ख़रीदारी,
+    संपत्ति में निवेश या व्यापार बढ़ाने का अच्छा समय। मंगल सामान्यतः एक राशि में लगभग छह सप्ताह रहता है; शुभ फल तभी
+    मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_mars_12
+  topic: transit
+  planet: mars
+  house_from_moon: 12
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.16'}
+  - {book: 'Brihat Samhita', ref: '103.18'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 260'}
+  text: >-
+    Expenses multiply, heat-related complaints and eye strain are described, and Varahamihira adds friction with the
+    spouse. Control spending, keep cool and be patient at home. Mars usually stays about six weeks in a sign, and many
+    ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    खर्च कई गुना बढ़ते हैं, गर्मी से जुड़ी शिकायतें और आँखों पर ज़ोर बताया गया है, और वराहमिहिर जीवनसाथी से खटपट जोड़ते
+    हैं। खर्च पर नियंत्रण रखें, शांत रहें और घर में धैर्य रखें। मंगल सामान्यतः एक राशि में लगभग छह सप्ताह रहता है, और उस
+    राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+# ---------------- mercury
+- id: phal_go_mercury_1
+  topic: transit
+  planet: mercury
+  house_from_moon: 1
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.17'}
+  - {book: 'Brihat Samhita', ref: '103.19'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 260'}
+  text: >-
+    Money can be lost through bad advice or gossip, and quarrels and restrictions are indicated; Varahamihira adds that
+    news received while travelling may be unwelcome. Choose advisers carefully and keep conversations factual. Mercury
+    moves quickly, usually spending a few weeks in a sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    बुरी सलाह या चुगली से धन-हानि हो सकती है, और झगड़े तथा रुकावटों के संकेत हैं; वराहमिहिर जोड़ते हैं कि यात्रा में
+    अप्रिय समाचार मिल सकता है। सलाहकार सोच-समझकर चुनें और बातचीत तथ्यपरक रखें। बुध तेज़ चलता है और सामान्यतः एक राशि में
+    कुछ सप्ताह रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_mercury_2
+  topic: transit
+  planet: mercury
+  house_from_moon: 2
+  vedha: 5
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.17'}
+  - {book: 'Brihat Samhita', ref: '103.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    Financial gain is the main result. Varahamihira adds that some loss of face can come alongside the gains, so success
+    is best handled with modesty. A good time for trading, writing and money matters. Mercury moves quickly, usually
+    spending a few weeks in a sign; the good result holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    आर्थिक लाभ मुख्य फल है। वराहमिहिर जोड़ते हैं कि लाभ के साथ कुछ मान-हानि भी हो सकती है, इसलिए सफलता को विनम्रता से
+    सँभालें। व्यापार, लेखन और धन के मामलों के लिए अच्छा समय। बुध तेज़ चलता है और सामान्यतः एक राशि में कुछ सप्ताह रहता
+    है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_mercury_3
+  topic: transit
+  planet: mercury
+  house_from_moon: 3
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.17'}
+  - {book: 'Brihat Samhita', ref: '103.20'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    Fear of rivals or authority is indicated, even though new friendships can form, and Varahamihira warns that one's
+    own missteps may force a hurried move. Keep dealings clean and avoid provoking officials. Mercury moves quickly,
+    usually spending a few weeks in a sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    प्रतिद्वंद्वियों या अधिकारियों का भय बताया गया है, यद्यपि नई मित्रता बन सकती है, और वराहमिहिर चेताते हैं कि अपनी ही
+    ग़लतियों से जल्दबाज़ी में स्थान छोड़ना पड़ सकता है। व्यवहार साफ़ रखें और अधिकारियों को न उकसाएँ। बुध तेज़ चलता है और
+    सामान्यतः एक राशि में कुछ सप्ताह रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_mercury_4
+  topic: transit
+  planet: mercury
+  house_from_moon: 4
+  vedha: 3
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.17'}
+  - {book: 'Brihat Samhita', ref: '103.21'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    Money comes in and the family circle grows or draws closer. A good time for household plans, family gatherings and
+    financial arrangements at home, and for supporting relatives who need help. Mercury moves quickly, usually spending
+    a few weeks in a sign; the good result holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    धन आता है और परिवार का दायरा बढ़ता है या निकट आता है। घरेलू योजनाओं, पारिवारिक मेल-मिलाप और घर की आर्थिक व्यवस्था के
+    लिए, तथा ज़रूरतमंद संबंधियों की सहायता के लिए अच्छा समय। बुध तेज़ चलता है और सामान्यतः एक राशि में कुछ सप्ताह रहता
+    है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_mercury_5
+  topic: transit
+  planet: mercury
+  house_from_moon: 5
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.17'}
+  - {book: 'Brihat Samhita', ref: '103.21'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    Quarrels with the spouse and children are the classical result, with little pleasure in home life. Speak gently,
+    avoid arguing over small matters and keep discussions about children calm. Mercury moves quickly, usually spending a
+    few weeks in a sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    जीवनसाथी और संतान से झगड़े शास्त्रीय फल हैं, और गृहस्थ जीवन में आनंद कम रहता है। नरमी से बोलें, छोटी बातों पर बहस न
+    करें और संतान से जुड़ी चर्चाएँ शांत रखें। बुध तेज़ चलता है और सामान्यतः एक राशि में कुछ सप्ताह रहता है, और उस राशि
+    में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_mercury_6
+  topic: transit
+  planet: mercury
+  house_from_moon: 6
+  vedha: 9
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.17'}
+  - {book: 'Brihat Samhita', ref: '103.22'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    Success, good fortune and a rise in standing are promised, and Raman adds popularity and renown. A good time for
+    examinations, competitions, negotiations and paperwork. Mercury moves quickly, usually spending a few weeks in a
+    sign; the good result holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    सफलता, सौभाग्य और प्रतिष्ठा में वृद्धि का वचन है, और रमन लोकप्रियता तथा यश जोड़ते हैं। परीक्षाओं, प्रतियोगिताओं,
+    बातचीत और काग़ज़ी काम के लिए अच्छा समय। बुध तेज़ चलता है और सामान्यतः एक राशि में कुछ सप्ताह रहता है; शुभ फल तभी
+    मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_mercury_7
+  topic: transit
+  planet: mercury
+  house_from_moon: 7
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.17'}
+  - {book: 'Brihat Samhita', ref: '103.22'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    Misunderstandings and quarrels are indicated, and one may look or feel less bright than usual. Be careful with
+    contracts and partnerships, and choose words with care. Mercury moves quickly, usually spending a few weeks in a
+    sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    ग़लतफ़हमियाँ और झगड़े बताए गए हैं, और चेहरे या मन की चमक सामान्य से कम रह सकती है। अनुबंधों और साझेदारी में सावधानी
+    रखें, और शब्द सोच-समझकर चुनें। बुध तेज़ चलता है और सामान्यतः एक राशि में कुछ सप्ताह रहता है, और उस राशि में
+    अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_mercury_8
+  topic: transit
+  planet: mercury
+  house_from_moon: 8
+  vedha: 1
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.17'}
+  - {book: 'Brihat Samhita', ref: '103.22'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    An unexpectedly good placement: gains of money, clothes and success, joy through children and a sharpened skill and
+    intellect. A productive time for study, research and business. Mercury moves quickly, usually spending a few weeks
+    in a sign; the good result holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    अप्रत्याशित रूप से शुभ गोचर: धन, वस्त्र और सफलता का लाभ, संतान से सुख और कौशल तथा बुद्धि में निखार। अध्ययन, शोध और
+    व्यापार के लिए उपयोगी समय। बुध तेज़ चलता है और सामान्यतः एक राशि में कुछ सप्ताह रहता है; शुभ फल तभी मिलता है जब वेध
+    स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_mercury_9
+  topic: transit
+  planet: mercury
+  house_from_moon: 9
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.17'}
+  - {book: 'Brihat Samhita', ref: '103.23'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    Obstacles in work are the main result. Plans may stall or need rework, so build in extra time and avoid rushing
+    important documents or agreements. Mercury moves quickly, usually spending a few weeks in a sign, and many
+    ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    कार्य में बाधाएँ मुख्य फल हैं। योजनाएँ रुक सकती हैं या दोबारा करनी पड़ सकती हैं, इसलिए अतिरिक्त समय रखें और
+    महत्वपूर्ण दस्तावेज़ या अनुबंध जल्दबाज़ी में न करें। बुध तेज़ चलता है और सामान्यतः एक राशि में कुछ सप्ताह रहता है,
+    और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_mercury_10
+  topic: transit
+  planet: mercury
+  house_from_moon: 10
+  vedha: 8
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.17'}
+  - {book: 'Brihat Samhita', ref: '103.23'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    Happiness all round: rivals lose ground, money comes in and home comforts increase. A good time for career moves,
+    presentations and business decisions. Mercury moves quickly, usually spending a few weeks in a sign; the good result
+    holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    चारों ओर प्रसन्नता: प्रतिद्वंद्वी पीछे हटते हैं, धन आता है और घरेलू सुख बढ़ता है। करियर के क़दमों, प्रस्तुतियों और
+    व्यापारिक निर्णयों के लिए अच्छा समय। बुध तेज़ चलता है और सामान्यतः एक राशि में कुछ सप्ताह रहता है; शुभ फल तभी मिलता
+    है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_mercury_11
+  topic: transit
+  planet: mercury
+  house_from_moon: 11
+  vedha: 12
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.17'}
+  - {book: 'Brihat Samhita', ref: '103.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    Prosperity in many forms: money, comfort, children, friends and conveyances, with good news and pleasant speech. A
+    good time for networking, sales and collecting dues. Mercury moves quickly, usually spending a few weeks in a sign;
+    the good result holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    कई रूपों में समृद्धि: धन, सुख, संतान, मित्र और वाहन, साथ में शुभ समाचार और मधुर वाणी। संपर्क बढ़ाने, बिक्री और बकाया
+    वसूलने के लिए अच्छा समय। बुध तेज़ चलता है और सामान्यतः एक राशि में कुछ सप्ताह रहता है; शुभ फल तभी मिलता है जब वेध
+    स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_mercury_12
+  topic: transit
+  planet: mercury
+  house_from_moon: 12
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.17'}
+  - {book: 'Brihat Samhita', ref: '103.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    Fear of humiliation, trouble from rivals and minor health complaints are described, with little enjoyment of
+    comforts. Keep a low profile, check documents carefully and stay away from gossip. Mercury moves quickly, usually
+    spending a few weeks in a sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    अपमान का भय, प्रतिद्वंद्वियों से परेशानी और छोटी स्वास्थ्य शिकायतें बताई गई हैं, और सुख-सुविधाओं का आनंद कम रहता है।
+    संयम से रहें, दस्तावेज़ ध्यान से जाँचें और चुगली से दूर रहें। बुध तेज़ चलता है और सामान्यतः एक राशि में कुछ सप्ताह
+    रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+# ---------------- jupiter
+- id: phal_go_jupiter_1
+  topic: transit
+  planet: jupiter
+  house_from_moon: 1
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.18'}
+  - {book: 'Brihat Samhita', ref: '103.25'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    A year that can unsettle: a move away from familiar surroundings, heavy expenses and ill-will or quarrels are
+    indicated, and Varahamihira adds muddled judgement about money. Avoid big financial commitments made in haste, and
+    keep relationships cordial. Jupiter stays about a year in a sign, so this sets the tone of the year, and many
+    ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    अस्थिर करने वाला वर्ष: परिचित परिवेश से दूर जाना, भारी खर्च और वैमनस्य या झगड़े बताए गए हैं, और वराहमिहिर धन के बारे
+    में भ्रमित निर्णय जोड़ते हैं। जल्दबाज़ी में बड़ी आर्थिक प्रतिबद्धताएँ न करें, और संबंध मधुर रखें। गुरु एक राशि में
+    लगभग एक वर्ष रहता है, इसलिए यह पूरे वर्ष का स्वर तय करता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते
+    हैं।
+  hi_status: draft
+
+- id: phal_go_jupiter_2
+  topic: transit
+  planet: jupiter
+  house_from_moon: 2
+  vedha: 12
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.18'}
+  - {book: 'Brihat Samhita', ref: '103.25'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    A prosperous year: money comes in, family life is happy and one's word carries weight. Varahamihira adds freedom
+    from opponents. A good time for savings, family events and any work that depends on speech. Jupiter stays about a
+    year in a sign, so this sets the tone of the year; the good result holds only if no other planet blocks it from the
+    vedha house.
+  text_hi: >-
+    समृद्ध वर्ष: धन आता है, पारिवारिक जीवन सुखी रहता है और वाणी का वज़न बढ़ता है। वराहमिहिर विरोधियों से मुक्ति जोड़ते
+    हैं। बचत, पारिवारिक आयोजनों और वाणी पर आधारित कार्यों के लिए अच्छा समय। गुरु एक राशि में लगभग एक वर्ष रहता है, इसलिए
+    यह पूरे वर्ष का स्वर तय करता है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_jupiter_3
+  topic: transit
+  planet: jupiter
+  house_from_moon: 3
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.18'}
+  - {book: 'Brihat Samhita', ref: '103.26'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    A change or loss of position, distance from friends, obstacles in business and some health complaints are described.
+    Patience, careful career planning and staying in touch with friends help through this year. Jupiter stays about a
+    year in a sign, so this sets the tone of the year, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    पद में परिवर्तन या हानि, मित्रों से दूरी, व्यापार में बाधाएँ और कुछ स्वास्थ्य शिकायतें बताई गई हैं। धैर्य, करियर की
+    सावधान योजना और मित्रों से संपर्क बनाए रखना इस वर्ष में सहायक है। गुरु एक राशि में लगभग एक वर्ष रहता है, इसलिए यह
+    पूरे वर्ष का स्वर तय करता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_jupiter_4
+  topic: transit
+  planet: jupiter
+  house_from_moon: 4
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.18'}
+  - {book: 'Brihat Samhita', ref: '103.26'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 261'}
+  text: >-
+    Trouble through relatives, a feeling of being slighted and disquiet at home are indicated, and Phaladeepika adds
+    care around animals and livestock. Keep family matters calm and avoid property disputes. Jupiter stays about a year
+    in a sign, so this sets the tone of the year, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    संबंधियों से परेशानी, अपमानित महसूस करना और घर में अशांति बताई गई है, और फलदीपिका पशुओं से सावधानी भी जोड़ती है।
+    पारिवारिक मामले शांत रखें और संपत्ति विवादों से बचें। गुरु एक राशि में लगभग एक वर्ष रहता है, इसलिए यह पूरे वर्ष का
+    स्वर तय करता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_jupiter_5
+  topic: transit
+  planet: jupiter
+  house_from_moon: 5
+  vedha: 4
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.19'}
+  - {book: 'Brihat Samhita', ref: '103.27'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 262'}
+  text: >-
+    One of Jupiter's best years: children or good news about them, friendship with good people and favour from those in
+    authority. Varahamihira adds gains in property, vehicles and valuables. A good time for education, creative work and
+    family growth. Jupiter stays about a year in a sign, so this sets the tone of the year; the good result holds only
+    if no other planet blocks it from the vedha house.
+  text_hi: >-
+    गुरु के सबसे शुभ वर्षों में से एक: संतान या उनसे जुड़ा शुभ समाचार, सज्जनों से मित्रता और अधिकारियों की कृपा।
+    वराहमिहिर संपत्ति, वाहन और क़ीमती वस्तुओं का लाभ जोड़ते हैं। शिक्षा, रचनात्मक कार्य और परिवार-वृद्धि के लिए अच्छा
+    समय। गुरु एक राशि में लगभग एक वर्ष रहता है, इसलिए यह पूरे वर्ष का स्वर तय करता है; शुभ फल तभी मिलता है जब वेध स्थान
+    में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_jupiter_6
+  topic: transit
+  planet: jupiter
+  house_from_moon: 6
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.19'}
+  - {book: 'Brihat Samhita', ref: '103.28'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 262'}
+  text: >-
+    Trouble from opponents and cousins, minor health complaints and a heavy heart that finds little joy are described.
+    Avoid litigation where possible, keep up health routines and be patient with relatives. Jupiter stays about a year
+    in a sign, so this sets the tone of the year, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    विरोधियों और चचेरे-ममेरे भाइयों से परेशानी, छोटी स्वास्थ्य शिकायतें और भारी मन जिसे किसी बात में आनंद नहीं मिलता,
+    बताया गया है। जहाँ तक हो सके मुक़दमेबाज़ी से बचें, स्वास्थ्य की दिनचर्या बनाए रखें और संबंधियों के साथ धैर्य रखें।
+    गुरु एक राशि में लगभग एक वर्ष रहता है, इसलिए यह पूरे वर्ष का स्वर तय करता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु
+    फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_jupiter_7
+  topic: transit
+  planet: jupiter
+  house_from_moon: 7
+  vedha: 3
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.19'}
+  - {book: 'Brihat Samhita', ref: '103.29'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 262'}
+  text: >-
+    A happy year for partnership: an auspicious journey, harmony with the spouse, comforts, good food and the prospect
+    of children. Varahamihira adds graceful speech and good judgement. A good time for marriage and joint ventures.
+    Jupiter stays about a year in a sign, so this sets the tone of the year; the good result holds only if no other
+    planet blocks it from the vedha house.
+  text_hi: >-
+    साझेदारी के लिए सुखी वर्ष: शुभ यात्रा, जीवनसाथी से सामंजस्य, सुख-सुविधा, अच्छा भोजन और संतान की संभावना। वराहमिहिर
+    मधुर वाणी और अच्छा विवेक जोड़ते हैं। विवाह और संयुक्त उद्यमों के लिए अच्छा समय। गुरु एक राशि में लगभग एक वर्ष रहता
+    है, इसलिए यह पूरे वर्ष का स्वर तय करता है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_jupiter_8
+  topic: transit
+  planet: jupiter
+  house_from_moon: 8
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.19'}
+  - {book: 'Brihat Samhita', ref: '103.30'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 262'}
+  text: >-
+    A heavy year: tiring journeys, setbacks, money losses and low spirits are described, and health also needs careful
+    attention. Avoid speculation and unnecessary travel, and keep commitments light. Jupiter stays about a year in a
+    sign, so this sets the tone of the year, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    भारी वर्ष: थकाने वाली यात्राएँ, रुकावटें, धन-हानि और उदासी बताई गई हैं, और स्वास्थ्य पर भी सावधानी से ध्यान देना
+    होगा। सट्टे और अनावश्यक यात्रा से बचें, और प्रतिबद्धताएँ हल्की रखें। गुरु एक राशि में लगभग एक वर्ष रहता है, इसलिए यह
+    पूरे वर्ष का स्वर तय करता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_jupiter_8_sens
+  topic: health
+  planet: jupiter
+  house_from_moon: 8
+  tier: primary
+  tone: challenging
+  sensitive: true
+  source:
+  - {book: 'Brihat Samhita', ref: '103.30'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 262'}
+  text: >-
+    Varahamihira's verse for this transit is among the harshest for Jupiter: restraint or confinement, intense grief and
+    illness severe enough to feel like a threat to life; Raman repeats it. For professional use, weighed against
+    Jupiter's natal strength, the ashtakavarga and the running dasha.
+  text_hi: >-
+    इस गोचर के लिए वराहमिहिर का श्लोक गुरु के सबसे कठोर श्लोकों में है: बंधन या रोक, तीव्र शोक और मृत्यु-तुल्य रोग; रमन
+    भी यही दोहराते हैं। केवल व्यावसायिक उपयोग के लिए, गुरु के जन्मकालीन बल, अष्टकवर्ग और चल रही दशा के साथ तौलकर।
+  hi_status: draft
+
+- id: phal_go_jupiter_9
+  topic: transit
+  planet: jupiter
+  house_from_moon: 9
+  vedha: 10
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.20'}
+  - {book: 'Brihat Samhita', ref: '103.30'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 262'}
+  text: >-
+    A year of all-round prosperity: skill, authority, success in work, gains and good news about children. A good time
+    for higher learning, pilgrimage, long-term plans and charity. Jupiter stays about a year in a sign, so this sets the
+    tone of the year; the good result holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    चतुर्दिक समृद्धि का वर्ष: कौशल, अधिकार, कार्य में सफलता, लाभ और संतान से जुड़ा शुभ समाचार। उच्च शिक्षा, तीर्थयात्रा,
+    दीर्घकालिक योजनाओं और दान के लिए अच्छा समय। गुरु एक राशि में लगभग एक वर्ष रहता है, इसलिए यह पूरे वर्ष का स्वर तय
+    करता है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_jupiter_10
+  topic: transit
+  planet: jupiter
+  house_from_moon: 10
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.20'}
+  - {book: 'Brihat Samhita', ref: '103.31'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 262'}
+  text: >-
+    Position, property and family matters need protecting: the texts warn of setbacks to standing and money and of a
+    possible change of place. Keep career moves conservative and look after health. Jupiter stays about a year in a
+    sign, so this sets the tone of the year, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    पद, संपत्ति और पारिवारिक मामलों की रक्षा करनी होगी: ग्रंथ प्रतिष्ठा और धन में रुकावट तथा स्थान-परिवर्तन की संभावना
+    की चेतावनी देते हैं। करियर के क़दम सावधानी से उठाएँ और स्वास्थ्य का ध्यान रखें। गुरु एक राशि में लगभग एक वर्ष रहता
+    है, इसलिए यह पूरे वर्ष का स्वर तय करता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_jupiter_11
+  topic: transit
+  planet: jupiter
+  house_from_moon: 11
+  vedha: 8
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.20'}
+  - {book: 'Brihat Samhita', ref: '103.31'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 262'}
+  text: >-
+    Gains and recovery: a new position, honour, good news about children and the return of health and wealth. A good
+    year to expand, invest and build reputation. Jupiter stays about a year in a sign, so this sets the tone of the
+    year; the good result holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    लाभ और पुनःप्राप्ति: नया पद, सम्मान, संतान से जुड़ा शुभ समाचार और स्वास्थ्य तथा धन की वापसी। विस्तार, निवेश और
+    प्रतिष्ठा बनाने के लिए अच्छा वर्ष। गुरु एक राशि में लगभग एक वर्ष रहता है, इसलिए यह पूरे वर्ष का स्वर तय करता है; शुभ
+    फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_jupiter_12
+  topic: transit
+  planet: jupiter
+  house_from_moon: 12
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.20'}
+  - {book: 'Brihat Samhita', ref: '103.31'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 262'}
+  text: >-
+    Grief and worry connected with property and wealth are indicated, and Varahamihira speaks of trouble on a return
+    journey. Keep expenses planned, avoid lending and travel carefully. Jupiter stays about a year in a sign, so this
+    sets the tone of the year, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    संपत्ति और धन से जुड़ा दुःख और चिंता बताई गई है, और वराहमिहिर वापसी की यात्रा में कष्ट की बात करते हैं। खर्च
+    योजनाबद्ध रखें, उधार देने से बचें और सावधानी से यात्रा करें। गुरु एक राशि में लगभग एक वर्ष रहता है, इसलिए यह पूरे
+    वर्ष का स्वर तय करता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+# ---------------- venus
+- id: phal_go_venus_1
+  topic: transit
+  planet: venus
+  house_from_moon: 1
+  vedha: 8
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.21'}
+  - {book: 'Brihat Samhita', ref: '103.32'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 262'}
+  text: >-
+    All kinds of comfort and enjoyment: good food, clothes, fragrance, a pleasant home and romance. A good time for
+    social life, personal care and the arts, and for enjoying the company of loved ones. Venus usually stays about a
+    month in a sign; the good result holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    हर प्रकार का सुख और आनंद: अच्छा भोजन, वस्त्र, सुगंध, सुखद घर और प्रेम। सामाजिक जीवन, अपनी देखभाल और कलाओं के लिए,
+    तथा प्रियजनों के साथ समय बिताने के लिए अच्छा समय। शुक्र सामान्यतः एक राशि में लगभग एक महीना रहता है; शुभ फल तभी
+    मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_venus_2
+  topic: transit
+  planet: venus
+  house_from_moon: 2
+  vedha: 7
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.21'}
+  - {book: 'Brihat Samhita', ref: '103.33'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 262'}
+  text: >-
+    Financial gain, family well-being and favour from those in authority, and Varahamihira adds children, grain and fine
+    adornments. A good time for family events and money matters. Venus usually stays about a month in a sign; the good
+    result holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    आर्थिक लाभ, परिवार का कल्याण और अधिकारियों की कृपा, और वराहमिहिर संतान, अन्न और सुंदर आभूषण जोड़ते हैं। पारिवारिक
+    आयोजनों और धन के मामलों के लिए अच्छा समय। शुक्र सामान्यतः एक राशि में लगभग एक महीना रहता है; शुभ फल तभी मिलता है जब
+    वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_venus_3
+  topic: transit
+  planet: venus
+  house_from_moon: 3
+  vedha: 1
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.21'}
+  - {book: 'Brihat Samhita', ref: '103.34'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 262'}
+  text: >-
+    Prosperity, respect and authority grow, rivals lose ground, and new clothes or possessions come in. A good time to
+    assert oneself and complete pending tasks. Venus usually stays about a month in a sign; the good result holds only
+    if no other planet blocks it from the vedha house.
+  text_hi: >-
+    समृद्धि, सम्मान और अधिकार बढ़ते हैं, प्रतिद्वंद्वी पीछे हटते हैं, और नए वस्त्र या वस्तुएँ आती हैं। अपनी बात दृढ़ता
+    से रखने और लंबित कार्य पूरे करने का अच्छा समय। शुक्र सामान्यतः एक राशि में लगभग एक महीना रहता है; शुभ फल तभी मिलता
+    है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_venus_4
+  topic: transit
+  planet: venus
+  house_from_moon: 4
+  vedha: 10
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.21'}
+  - {book: 'Brihat Samhita', ref: '103.34'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 263'}
+  text: >-
+    Happiness at home and a growing circle of friends, and Varahamihira adds a marked increase in strength and
+    influence. A good time for home improvement, vehicles and social gatherings. Venus usually stays about a month in a
+    sign; the good result holds only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    घर में प्रसन्नता और मित्रों का बढ़ता दायरा, और वराहमिहिर शक्ति तथा प्रभाव में उल्लेखनीय वृद्धि जोड़ते हैं। घर
+    सँवारने, वाहन और सामाजिक मेल-मिलाप के लिए अच्छा समय। शुक्र सामान्यतः एक राशि में लगभग एक महीना रहता है; शुभ फल तभी
+    मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_venus_5
+  topic: transit
+  planet: venus
+  house_from_moon: 5
+  vedha: 9
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.21'}
+  - {book: 'Brihat Samhita', ref: '103.35'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 263'}
+  text: >-
+    Children, contentment among elders, support from kin and friends, money and resilience against opponents. A good
+    time for romance, creativity and family plans. Venus usually stays about a month in a sign; the good result holds
+    only if no other planet blocks it from the vedha house.
+  text_hi: >-
+    संतान, बड़ों का संतोष, संबंधियों और मित्रों का सहयोग, धन और विरोधियों के सामने दृढ़ता। प्रेम, रचनात्मकता और
+    पारिवारिक योजनाओं के लिए अच्छा समय। शुक्र सामान्यतः एक राशि में लगभग एक महीना रहता है; शुभ फल तभी मिलता है जब वेध
+    स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_venus_6
+  topic: transit
+  planet: venus
+  house_from_moon: 6
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.21'}
+  - {book: 'Brihat Samhita', ref: '103.36'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 263'}
+  text: >-
+    Mishaps, loss of face and health complaints are described. Avoid indulgence, keep finances and relationships simple
+    and give health some care. Venus usually stays about a month in a sign, and many ashtakavarga points in the sign
+    soften the result.
+  text_hi: >-
+    छोटी अनहोनी, मान-हानि और स्वास्थ्य शिकायतें बताई गई हैं। भोग-विलास में अति से बचें, धन और संबंध सरल रखें और
+    स्वास्थ्य की कुछ देखभाल करें। शुक्र सामान्यतः एक राशि में लगभग एक महीना रहता है, और उस राशि में अष्टकवर्ग के अधिक
+    बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_venus_7
+  topic: transit
+  planet: venus
+  house_from_moon: 7
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.21'}
+  - {book: 'Brihat Samhita', ref: '103.36'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 263'}
+  text: >-
+    Trouble for the spouse, or difficulties arising through relationships, is the classical result. Handle partnerships
+    with tact and avoid new romantic entanglements. Venus usually stays about a month in a sign, and many ashtakavarga
+    points in the sign soften the result.
+  text_hi: >-
+    जीवनसाथी को कष्ट, या संबंधों के कारण कठिनाइयाँ, शास्त्रीय फल है। साझेदारी समझदारी से सँभालें और नए प्रेम-प्रसंगों
+    में न उलझें। शुक्र सामान्यतः एक राशि में लगभग एक महीना रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम
+    करते हैं।
+  hi_status: draft
+
+- id: phal_go_venus_8
+  topic: transit
+  planet: venus
+  house_from_moon: 8
+  vedha: 5
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.21'}
+  - {book: 'Brihat Samhita', ref: '103.36'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 263'}
+  text: >-
+    Surprisingly good: gains of money, a home or household goods, and a prosperous partner are promised. A good time for
+    property, furnishings and joint finances. Venus usually stays about a month in a sign; the good result holds only if
+    no other planet blocks it from the vedha house.
+  text_hi: >-
+    आश्चर्यजनक रूप से शुभ: धन, घर या गृहस्थी की वस्तुओं का लाभ, और समृद्ध जीवनसाथी का वचन है। संपत्ति, साज-सज्जा और साझा
+    वित्त के लिए अच्छा समय। शुक्र सामान्यतः एक राशि में लगभग एक महीना रहता है; शुभ फल तभी मिलता है जब वेध स्थान में कोई
+    अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_venus_9
+  topic: transit
+  planet: venus
+  house_from_moon: 9
+  vedha: 11
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.21'}
+  - {book: 'Brihat Samhita', ref: '103.37'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 263'}
+  text: >-
+    Happiness, religious merit, marital comfort, money and clothes are promised. A good time for travel, ceremonies and
+    generosity. Venus usually stays about a month in a sign; the good result holds only if no other planet blocks it
+    from the vedha house.
+  text_hi: >-
+    प्रसन्नता, धर्म-पुण्य, दांपत्य सुख, धन और वस्त्र का वचन है। यात्रा, धार्मिक अनुष्ठानों और उदारता के लिए अच्छा समय।
+    शुक्र सामान्यतः एक राशि में लगभग एक महीना रहता है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_venus_10
+  topic: transit
+  planet: venus
+  house_from_moon: 10
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.21'}
+  - {book: 'Brihat Samhita', ref: '103.37'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 263'}
+  text: >-
+    Quarrels and loss of respect are indicated, especially at work. Keep professional conduct formal and avoid mixing
+    office and personal life. Venus usually stays about a month in a sign, and many ashtakavarga points in the sign
+    soften the result.
+  text_hi: >-
+    झगड़े और सम्मान में कमी बताई गई है, विशेषकर कार्यस्थल पर। व्यावसायिक आचरण औपचारिक रखें और दफ़्तर तथा निजी जीवन को न
+    मिलाएँ। शुक्र सामान्यतः एक राशि में लगभग एक महीना रहता है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते
+    हैं।
+  hi_status: draft
+
+- id: phal_go_venus_11
+  topic: transit
+  planet: venus
+  house_from_moon: 11
+  vedha: 3
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.21'}
+  - {book: 'Brihat Samhita', ref: '103.38'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 263'}
+  text: >-
+    Safety, gains through friends, good food and comforts. A good time for social plans, collecting dues and shared
+    enjoyments. Venus usually stays about a month in a sign; the good result holds only if no other planet blocks it
+    from the vedha house.
+  text_hi: >-
+    सुरक्षा, मित्रों से लाभ, अच्छा भोजन और सुख-सुविधा। सामाजिक योजनाओं, बकाया वसूलने और साझा आनंद के लिए अच्छा समय।
+    शुक्र सामान्यतः एक राशि में लगभग एक महीना रहता है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_venus_12
+  topic: transit
+  planet: venus
+  house_from_moon: 12
+  vedha: 6
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.21'}
+  - {book: 'Brihat Samhita', ref: '103.38'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 263'}
+  text: >-
+    Money comes in, along with comforts. A pleasant phase for rest, travel and private enjoyments, with spending kept in
+    proportion. Venus usually stays about a month in a sign; the good result holds only if no other planet blocks it
+    from the vedha house.
+  text_hi: >-
+    धन आता है, साथ में सुख-सुविधा। विश्राम, यात्रा और निजी आनंद के लिए सुखद समय, खर्च को संतुलित रखते हुए। शुक्र
+    सामान्यतः एक राशि में लगभग एक महीना रहता है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+  note: >-
+    BS 103.38: the gain of clothes does not come if Venus is stationary here; Raman p.263 reads 'very few clothes'. PD
+    26.21 and PD 26.2 give the 12th as good.
+
+# ---------------- saturn
+- id: phal_go_saturn_1
+  topic: transit
+  planet: saturn
+  house_from_moon: 1
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.22'}
+  - {book: 'Brihat Samhita', ref: '103.39'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 263'}
+  text: >-
+    A heavy, testing period: health needs steady care, and distance from relatives, travel away from home and pressure
+    on money and family are described. Discipline, patience and a simple routine carry one through; decisions are better
+    made slowly. Saturn stays about two and a half years in a sign, so this is a slow theme rather than a sudden event,
+    and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    भारी, परीक्षा लेने वाला समय: स्वास्थ्य को निरंतर देखभाल चाहिए, और संबंधियों से दूरी, घर से दूर यात्रा तथा धन और
+    परिवार पर दबाव बताया गया है। अनुशासन, धैर्य और सरल दिनचर्या से यह समय पार होता है; निर्णय धीरे-धीरे लेना बेहतर है।
+    शनि एक राशि में लगभग ढाई वर्ष रहता है, इसलिए यह अचानक घटना नहीं, धीमी चलने वाली प्रवृत्ति है, और उस राशि में
+    अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_saturn_1_sens
+  topic: longevity
+  planet: saturn
+  house_from_moon: 1
+  tier: primary
+  tone: challenging
+  sensitive: true
+  source:
+  - {book: 'Phaladeepika', ref: '26.22'}
+  - {book: 'Brihat Samhita', ref: '103.39'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 263'}
+  text: >-
+    Phaladeepika links this transit with illness and with performing funeral rites, that is, a bereavement in the
+    family; Varahamihira adds danger from poison or fire and the loss of relatives, and Raman mentions confinement. For
+    professional use, weighed against Saturn's strength, the ashtakavarga and the dasha.
+  text_hi: >-
+    फलदीपिका इस गोचर को रोग और अंत्येष्टि कर्म, अर्थात् परिवार में शोक, से जोड़ती है; वराहमिहिर विष या अग्नि से भय और
+    संबंधियों की हानि जोड़ते हैं, और रमन बंधन का उल्लेख करते हैं। केवल व्यावसायिक उपयोग के लिए, शनि के बल, अष्टकवर्ग और
+    दशा के साथ तौलकर।
+  hi_status: draft
+
+- id: phal_go_saturn_2
+  topic: transit
+  planet: saturn
+  house_from_moon: 2
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.22'}
+  - {book: 'Brihat Samhita', ref: '103.40'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 263'}
+  text: >-
+    Pressure on finances and on matters concerning children is indicated, and Varahamihira adds low energy and wealth
+    that comes from others but does not stay long. Budget carefully, protect savings and avoid relying on borrowed
+    money. Saturn stays about two and a half years in a sign, so this is a slow theme rather than a sudden event, and
+    many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    धन और संतान से जुड़े मामलों पर दबाव बताया गया है, और वराहमिहिर कम ऊर्जा तथा दूसरों से आया धन जो देर तक नहीं टिकता,
+    जोड़ते हैं। बजट सावधानी से बनाएँ, बचत सुरक्षित रखें और उधार के धन पर निर्भर न रहें। शनि एक राशि में लगभग ढाई वर्ष
+    रहता है, इसलिए यह अचानक घटना नहीं, धीमी चलने वाली प्रवृत्ति है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम
+    करते हैं।
+  hi_status: draft
+
+- id: phal_go_saturn_3
+  topic: transit
+  planet: saturn
+  house_from_moon: 3
+  vedha: 12
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.22'}
+  - {book: 'Brihat Samhita', ref: '103.41'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    A strong period: a new position or employment, staff or helpers, money, good health and victory over opponents.
+    Varahamihira adds property, vehicles and comfort. Efforts made now build lasting gains. Saturn stays about two and a
+    half years in a sign, so this is a slow theme rather than a sudden event; the good result holds only if no other
+    planet blocks it from the vedha house.
+  text_hi: >-
+    बलवान समय: नया पद या रोज़गार, सेवक या सहायक, धन, अच्छा स्वास्थ्य और विरोधियों पर विजय। वराहमिहिर संपत्ति, वाहन और
+    सुख जोड़ते हैं। अभी किए गए प्रयास स्थायी लाभ बनाते हैं। शनि एक राशि में लगभग ढाई वर्ष रहता है, इसलिए यह अचानक घटना
+    नहीं, धीमी चलने वाली प्रवृत्ति है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_saturn_4
+  topic: transit
+  planet: saturn
+  house_from_moon: 4
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.22'}
+  - {book: 'Brihat Samhita', ref: '103.42'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Distance from friends, spouse or relatives, strain on money and a suspicious, uneasy frame of mind are described.
+    Keep communication open at home, avoid hasty property deals and guard against pessimism. Saturn stays about two and
+    a half years in a sign, so this is a slow theme rather than a sudden event, and many ashtakavarga points in the sign
+    soften the result.
+  text_hi: >-
+    मित्रों, जीवनसाथी या संबंधियों से दूरी, धन पर दबाव और शंकालु, बेचैन मनःस्थिति बताई गई है। घर में संवाद खुला रखें,
+    संपत्ति के सौदे जल्दबाज़ी में न करें और निराशावाद से बचें। शनि एक राशि में लगभग ढाई वर्ष रहता है, इसलिए यह अचानक
+    घटना नहीं, धीमी चलने वाली प्रवृत्ति है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_saturn_4_sens
+  topic: marriage
+  planet: saturn
+  house_from_moon: 4
+  tier: primary
+  tone: challenging
+  sensitive: true
+  source:
+  - {book: 'Phaladeepika', ref: '26.22'}
+  - {book: 'Brihat Samhita', ref: '103.42'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Phaladeepika's verse speaks of losing the spouse, a relative and wealth, and Varahamihira of separation from
+    friends, wealth and wife. Whether 'loss' means separation or something graver is judged from the natal seventh
+    house, Saturn's strength and the dasha; for professional use only.
+  text_hi: >-
+    फलदीपिका का श्लोक जीवनसाथी, किसी संबंधी और धन की हानि की बात करता है, और वराहमिहिर मित्रों, धन और पत्नी से वियोग की।
+    'हानि' का अर्थ वियोग है या कुछ अधिक गंभीर, यह जन्म कुंडली के सप्तम भाव, शनि के बल और दशा से आँका जाता है; केवल
+    व्यावसायिक उपयोग के लिए।
+  hi_status: draft
+
+- id: phal_go_saturn_5
+  topic: transit
+  planet: saturn
+  house_from_moon: 5
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.22'}
+  - {book: 'Brihat Samhita', ref: '103.43'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Money declines, the mind can feel confused, and worries concerning children are indicated, along with quarrels.
+    Avoid speculation, think decisions through and give children patient attention. Saturn stays about two and a half
+    years in a sign, so this is a slow theme rather than a sudden event, and many ashtakavarga points in the sign soften
+    the result.
+  text_hi: >-
+    धन घटता है, मन भ्रमित रह सकता है, और संतान से जुड़ी चिंताएँ तथा झगड़े बताए गए हैं। सट्टे से बचें, निर्णय सोच-समझकर
+    लें और संतान पर धैर्य से ध्यान दें। शनि एक राशि में लगभग ढाई वर्ष रहता है, इसलिए यह अचानक घटना नहीं, धीमी चलने वाली
+    प्रवृत्ति है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_saturn_5_sens
+  topic: children
+  planet: saturn
+  house_from_moon: 5
+  tier: primary
+  tone: challenging
+  sensitive: true
+  source:
+  - {book: 'Phaladeepika', ref: '26.22'}
+  - {book: 'Brihat Samhita', ref: '103.43'}
+  - {book: 'Phaladeepika', ref: '26.31'}
+  text: >-
+    Phaladeepika speaks of loss of children with this transit, and Varahamihira of being without children and wealth.
+    Such statements are weighed against the natal fifth house, Jupiter and the dasha before anything is said; for
+    professional use only. Phaladeepika itself adds that a planet in its own or exaltation sign does no harm even from a
+    difficult house.
+  text_hi: >-
+    फलदीपिका इस गोचर में संतान-हानि की बात करती है, और वराहमिहिर संतान और धन से रहित होने की। ऐसे कथन कुछ कहने से पहले
+    जन्म कुंडली के पंचम भाव, गुरु और दशा के साथ तौले जाते हैं; केवल व्यावसायिक उपयोग के लिए। फलदीपिका स्वयं कहती है कि
+    अपनी या उच्च राशि में स्थित ग्रह कठिन भाव से भी हानि नहीं करता।
+  hi_status: draft
+
+- id: phal_go_saturn_6
+  topic: transit
+  planet: saturn
+  house_from_moon: 6
+  vedha: 9
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.22'}
+  - {book: 'Brihat Samhita', ref: '103.43'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    One of Saturn's best placements: happiness all round, freedom from opponents and from lingering health troubles, and
+    comfort at home. A good time to clear debts, win disputes and build routines that last. Saturn stays about two and a
+    half years in a sign, so this is a slow theme rather than a sudden event; the good result holds only if no other
+    planet blocks it from the vedha house.
+  text_hi: >-
+    शनि के सबसे शुभ गोचरों में से एक: चारों ओर प्रसन्नता, विरोधियों और पुरानी स्वास्थ्य परेशानियों से मुक्ति, और घर में
+    सुख। ऋण चुकाने, विवाद जीतने और टिकाऊ दिनचर्या बनाने का अच्छा समय। शनि एक राशि में लगभग ढाई वर्ष रहता है, इसलिए यह
+    अचानक घटना नहीं, धीमी चलने वाली प्रवृत्ति है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_saturn_7
+  topic: transit
+  planet: saturn
+  house_from_moon: 7
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.22'}
+  - {book: 'Brihat Samhita', ref: '103.44'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Strain for the spouse, travel and a fearful, low mood are described, and Varahamihira adds hard journeys and time
+    away from family. Patience in marriage and careful travel planning help. Saturn stays about two and a half years in
+    a sign, so this is a slow theme rather than a sudden event, and many ashtakavarga points in the sign soften the
+    result.
+  text_hi: >-
+    जीवनसाथी पर कष्ट, यात्रा और भयभीत, उदास मन बताया गया है, और वराहमिहिर कठिन यात्राएँ और परिवार से दूर समय जोड़ते हैं।
+    दांपत्य में धैर्य और यात्रा की सावधान योजना सहायक है। शनि एक राशि में लगभग ढाई वर्ष रहता है, इसलिए यह अचानक घटना
+    नहीं, धीमी चलने वाली प्रवृत्ति है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_saturn_8
+  topic: transit
+  planet: saturn
+  house_from_moon: 8
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.22'}
+  - {book: 'Brihat Samhita', ref: '103.44'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Losses involving money, friends and property, and health concerns are indicated, with a dejected mood. Keep routines
+    simple, look after health and avoid unnecessary risk. Saturn stays about two and a half years in a sign, so this is
+    a slow theme rather than a sudden event, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    धन, मित्र और संपत्ति से जुड़ी हानि, और स्वास्थ्य संबंधी चिंताएँ बताई गई हैं, साथ में मन उदास रहता है। दिनचर्या सरल
+    रखें, स्वास्थ्य का ध्यान रखें और अनावश्यक जोखिम से बचें। शनि एक राशि में लगभग ढाई वर्ष रहता है, इसलिए यह अचानक घटना
+    नहीं, धीमी चलने वाली प्रवृत्ति है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_saturn_8_sens
+  topic: longevity
+  planet: saturn
+  house_from_moon: 8
+  tier: primary
+  tone: challenging
+  sensitive: true
+  source:
+  - {book: 'Phaladeepika', ref: '26.22'}
+  - {book: 'Brihat Samhita', ref: '103.44'}
+  - {book: 'Phaladeepika', ref: '26.31'}
+  text: >-
+    Phaladeepika lists loss concerning children, friends, livestock and wealth, together with disease, for this transit,
+    and Varahamihira adds separation from spouse and children. For professional use, weighed against Saturn's strength,
+    the ashtakavarga and the dasha. Phaladeepika itself adds that a planet in its own or exaltation sign does no harm
+    even from a difficult house.
+  text_hi: >-
+    फलदीपिका इस गोचर के लिए संतान, मित्र, पशुधन और धन से जुड़ी हानि तथा रोग बताती है, और वराहमिहिर जीवनसाथी और संतान से
+    वियोग जोड़ते हैं। केवल व्यावसायिक उपयोग के लिए, शनि के बल, अष्टकवर्ग और दशा के साथ तौलकर। फलदीपिका स्वयं कहती है कि
+    अपनी या उच्च राशि में स्थित ग्रह कठिन भाव से भी हानि नहीं करता।
+  hi_status: draft
+
+- id: phal_go_saturn_9
+  topic: transit
+  planet: saturn
+  house_from_moon: 9
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.23'}
+  - {book: 'Brihat Samhita', ref: '103.44'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Financial losses, obstacles to good works and a lingering sadness are described, and Varahamihira adds enmity and
+    lapses in daily duties. Keep faith in routine practice and avoid disputes. Saturn stays about two and a half years
+    in a sign, so this is a slow theme rather than a sudden event, and many ashtakavarga points in the sign soften the
+    result.
+  text_hi: >-
+    आर्थिक हानि, शुभ कार्यों में बाधा और लंबी उदासी बताई गई है, और वराहमिहिर शत्रुता और दैनिक कर्तव्यों में चूक जोड़ते
+    हैं। नियमित साधना में विश्वास रखें और विवादों से बचें। शनि एक राशि में लगभग ढाई वर्ष रहता है, इसलिए यह अचानक घटना
+    नहीं, धीमी चलने वाली प्रवृत्ति है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_saturn_9_sens
+  topic: father
+  planet: saturn
+  house_from_moon: 9
+  tier: primary
+  tone: challenging
+  sensitive: true
+  source:
+  - {book: 'Phaladeepika', ref: '26.23'}
+  - {book: 'Brihat Samhita', ref: '103.44'}
+  - {book: 'Phaladeepika', ref: '26.31'}
+  text: >-
+    Phaladeepika states that a relative equal to the father may die during this transit, and Varahamihira adds
+    confinement and heart trouble. For professional use, weighed against the natal ninth house, Saturn's strength and
+    the dasha. Phaladeepika itself adds that a planet in its own or exaltation sign does no harm even from a difficult
+    house.
+  text_hi: >-
+    फलदीपिका कहती है कि इस गोचर में पिता-तुल्य किसी संबंधी की मृत्यु हो सकती है, और वराहमिहिर बंधन और हृदय का कष्ट
+    जोड़ते हैं। केवल व्यावसायिक उपयोग के लिए, जन्म कुंडली के नवम भाव, शनि के बल और दशा के साथ तौलकर। फलदीपिका स्वयं कहती
+    है कि अपनी या उच्च राशि में स्थित ग्रह कठिन भाव से भी हानि नहीं करता।
+  hi_status: draft
+
+- id: phal_go_saturn_10
+  topic: transit
+  planet: saturn
+  house_from_moon: 10
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.23'}
+  - {book: 'Brihat Samhita', ref: '103.45'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Work comes, but so does pressure on honour, money and learning, along with health complaints, and Phaladeepika warns
+    against being drawn into wrong actions. Keep conduct clean and expectations modest. Saturn stays about two and a
+    half years in a sign, so this is a slow theme rather than a sudden event, and many ashtakavarga points in the sign
+    soften the result.
+  text_hi: >-
+    काम मिलता है, पर साथ में मान, धन और विद्या पर दबाव तथा स्वास्थ्य शिकायतें भी आती हैं, और फलदीपिका ग़लत कार्यों में
+    फँसने से सावधान करती है। आचरण स्वच्छ रखें और अपेक्षाएँ सीमित रखें। शनि एक राशि में लगभग ढाई वर्ष रहता है, इसलिए यह
+    अचानक घटना नहीं, धीमी चलने वाली प्रवृत्ति है, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_saturn_11
+  topic: transit
+  planet: saturn
+  house_from_moon: 11
+  vedha: 5
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.23'}
+  - {book: 'Brihat Samhita', ref: '103.45'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    All kinds of happiness and wealth, and unusual honour, are promised, and Varahamihira adds sharpness and gains
+    through others. A good period to consolidate, invest and build standing. Saturn stays about two and a half years in
+    a sign, so this is a slow theme rather than a sudden event; the good result holds only if no other planet blocks it
+    from the vedha house.
+  text_hi: >-
+    हर प्रकार का सुख और धन, और असाधारण सम्मान का वचन है, और वराहमिहिर तीक्ष्णता तथा दूसरों से लाभ जोड़ते हैं। स्थिरता
+    लाने, निवेश करने और प्रतिष्ठा बनाने का अच्छा समय। शनि एक राशि में लगभग ढाई वर्ष रहता है, इसलिए यह अचानक घटना नहीं,
+    धीमी चलने वाली प्रवृत्ति है; शुभ फल तभी मिलता है जब वेध स्थान में कोई अन्य ग्रह बाधा न डाले।
+  hi_status: draft
+
+- id: phal_go_saturn_12
+  topic: transit
+  planet: saturn
+  house_from_moon: 12
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.23'}
+  - {book: 'Brihat Samhita', ref: '103.45'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Effort may go into fruitless work, money can be lost to rivals, and the health of spouse and children needs care;
+    Varahamihira speaks of waves of sorrow. Choose projects carefully, protect assets and support family members. Saturn
+    stays about two and a half years in a sign, so this is a slow theme rather than a sudden event, and many
+    ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    परिश्रम निष्फल कार्यों में जा सकता है, विरोधियों के कारण धन-हानि हो सकती है, और जीवनसाथी तथा संतान के स्वास्थ्य को
+    देखभाल चाहिए; वराहमिहिर दुःख की लहरों की बात करते हैं। कार्य सोच-समझकर चुनें, संपत्ति सुरक्षित रखें और परिवार का साथ
+    दें। शनि एक राशि में लगभग ढाई वर्ष रहता है, इसलिए यह अचानक घटना नहीं, धीमी चलने वाली प्रवृत्ति है, और उस राशि में
+    अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+# ---------------- rahu
+- id: phal_go_rahu_1
+  topic: transit
+  planet: rahu
+  house_from_moon: 1
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Health needs careful attention, and the period can feel heavy and testing. Phaladeepika gives a single word for each
+    of Rahu's houses, and Raman reads Rahu like Saturn, so the astrologer weighs it against Rahu's natal position and
+    the running dasha. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign soften
+    the result.
+  text_hi: >-
+    स्वास्थ्य पर सावधानी से ध्यान देना होगा, और यह समय भारी तथा परीक्षा लेने वाला लग सकता है। फलदीपिका राहु के हर भाव के
+    लिए एक ही शब्द देती है, और रमन राहु को शनि की तरह पढ़ते हैं, इसलिए ज्योतिषी इसे राहु की जन्म-स्थिति और चल रही दशा के
+    साथ तौलते हैं। राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम
+    करते हैं।
+  hi_status: draft
+
+- id: phal_go_rahu_1_sens
+  topic: longevity
+  planet: rahu
+  house_from_moon: 1
+  tier: primary
+  tone: challenging
+  sensitive: true
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'Phaladeepika', ref: '26.31'}
+  text: >-
+    Phaladeepika's single word for this transit is 'sickness or death'. For professional use only; it is weighed against
+    Rahu's natal position, the ashtakavarga and the running dasha. Phaladeepika itself adds that a planet in its own or
+    exaltation sign does no harm even from a difficult house.
+  text_hi: >-
+    फलदीपिका इस गोचर के लिए एक ही बात कहती है: 'रोग या मृत्यु'। केवल व्यावसायिक उपयोग के लिए; इसे राहु की जन्म-स्थिति,
+    अष्टकवर्ग और चल रही दशा के साथ तौला जाता है। फलदीपिका स्वयं कहती है कि अपनी या उच्च राशि में स्थित ग्रह कठिन भाव से
+    भी हानि नहीं करता।
+  hi_status: draft
+
+- id: phal_go_rahu_2
+  topic: transit
+  planet: rahu
+  house_from_moon: 2
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Loss of wealth is the classical result, so savings and lending need care. Phaladeepika gives a single word for each
+    of Rahu's houses, and Raman reads Rahu like Saturn, so the astrologer weighs it against Rahu's natal position and
+    the running dasha. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign soften
+    the result.
+  text_hi: >-
+    धन-हानि शास्त्रीय फल है, इसलिए बचत और उधार में सावधानी चाहिए। फलदीपिका राहु के हर भाव के लिए एक ही शब्द देती है, और
+    रमन राहु को शनि की तरह पढ़ते हैं, इसलिए ज्योतिषी इसे राहु की जन्म-स्थिति और चल रही दशा के साथ तौलते हैं। राहु-केतु
+    एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_rahu_3
+  topic: transit
+  planet: rahu
+  house_from_moon: 3
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Happiness is promised, and this is one of the nodes' good houses. Phaladeepika gives a single word for each of
+    Rahu's houses, and Raman reads Rahu like Saturn, so the astrologer weighs it against Rahu's natal position and the
+    running dasha. The nodes stay about eighteen months in a sign.
+  text_hi: >-
+    प्रसन्नता का वचन है, और यह छाया ग्रहों के शुभ भावों में से एक है। फलदीपिका राहु के हर भाव के लिए एक ही शब्द देती है,
+    और रमन राहु को शनि की तरह पढ़ते हैं, इसलिए ज्योतिषी इसे राहु की जन्म-स्थिति और चल रही दशा के साथ तौलते हैं।
+    राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं।
+  hi_status: draft
+
+- id: phal_go_rahu_4
+  topic: transit
+  planet: rahu
+  house_from_moon: 4
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Sorrow and unease at home are indicated, so domestic matters are best kept calm. Phaladeepika gives a single word
+    for each of Rahu's houses, and Raman reads Rahu like Saturn, so the astrologer weighs it against Rahu's natal
+    position and the running dasha. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the
+    sign soften the result.
+  text_hi: >-
+    घर में दुःख और बेचैनी बताई गई है, इसलिए घरेलू मामले शांत रखना अच्छा है। फलदीपिका राहु के हर भाव के लिए एक ही शब्द
+    देती है, और रमन राहु को शनि की तरह पढ़ते हैं, इसलिए ज्योतिषी इसे राहु की जन्म-स्थिति और चल रही दशा के साथ तौलते हैं।
+    राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_rahu_5
+  topic: transit
+  planet: rahu
+  house_from_moon: 5
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Financial loss is indicated, so speculation is best avoided. Phaladeepika gives a single word for each of Rahu's
+    houses, and Raman reads Rahu like Saturn, so the astrologer weighs it against Rahu's natal position and the running
+    dasha. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    आर्थिक हानि बताई गई है, इसलिए सट्टे से बचना अच्छा है। फलदीपिका राहु के हर भाव के लिए एक ही शब्द देती है, और रमन राहु
+    को शनि की तरह पढ़ते हैं, इसलिए ज्योतिषी इसे राहु की जन्म-स्थिति और चल रही दशा के साथ तौलते हैं। राहु-केतु एक राशि
+    में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_rahu_6
+  topic: transit
+  planet: rahu
+  house_from_moon: 6
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Happiness and the upper hand over difficulties are promised. Phaladeepika gives a single word for each of Rahu's
+    houses, and Raman reads Rahu like Saturn, so the astrologer weighs it against Rahu's natal position and the running
+    dasha. The nodes stay about eighteen months in a sign.
+  text_hi: >-
+    प्रसन्नता और कठिनाइयों पर बढ़त का वचन है। फलदीपिका राहु के हर भाव के लिए एक ही शब्द देती है, और रमन राहु को शनि की
+    तरह पढ़ते हैं, इसलिए ज्योतिषी इसे राहु की जन्म-स्थिति और चल रही दशा के साथ तौलते हैं। राहु-केतु एक राशि में लगभग
+    अठारह महीने रहते हैं।
+  hi_status: draft
+
+- id: phal_go_rahu_7
+  topic: transit
+  planet: rahu
+  house_from_moon: 7
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Losses are indicated, so partnerships and contracts need care. Phaladeepika gives a single word for each of Rahu's
+    houses, and Raman reads Rahu like Saturn, so the astrologer weighs it against Rahu's natal position and the running
+    dasha. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    हानि बताई गई है, इसलिए साझेदारी और अनुबंधों में सावधानी चाहिए। फलदीपिका राहु के हर भाव के लिए एक ही शब्द देती है, और
+    रमन राहु को शनि की तरह पढ़ते हैं, इसलिए ज्योतिषी इसे राहु की जन्म-स्थिति और चल रही दशा के साथ तौलते हैं। राहु-केतु
+    एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_rahu_8
+  topic: transit
+  planet: rahu
+  house_from_moon: 8
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    One of Rahu's most difficult positions: a time for caution, care of health and no unnecessary risk. Phaladeepika
+    gives a single word for each of Rahu's houses, and Raman reads Rahu like Saturn, so the astrologer weighs it against
+    Rahu's natal position and the running dasha. The nodes stay about eighteen months in a sign, and many ashtakavarga
+    points in the sign soften the result.
+  text_hi: >-
+    राहु की सबसे कठिन स्थितियों में से एक: सावधानी, स्वास्थ्य की देखभाल और अनावश्यक जोखिम से बचने का समय। फलदीपिका राहु
+    के हर भाव के लिए एक ही शब्द देती है, और रमन राहु को शनि की तरह पढ़ते हैं, इसलिए ज्योतिषी इसे राहु की जन्म-स्थिति और
+    चल रही दशा के साथ तौलते हैं। राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु
+    फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_rahu_8_sens
+  topic: longevity
+  planet: rahu
+  house_from_moon: 8
+  tier: primary
+  tone: challenging
+  sensitive: true
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'Phaladeepika', ref: '26.31'}
+  text: >-
+    Phaladeepika gives 'danger to life' for this transit. For professional use only; it is weighed against Rahu's natal
+    position, the ashtakavarga and the running dasha. Phaladeepika itself adds that a planet in its own or exaltation
+    sign does no harm even from a difficult house.
+  text_hi: >-
+    फलदीपिका इस गोचर के लिए 'प्राण-भय' बताती है। केवल व्यावसायिक उपयोग के लिए; इसे राहु की जन्म-स्थिति, अष्टकवर्ग और चल
+    रही दशा के साथ तौला जाता है। फलदीपिका स्वयं कहती है कि अपनी या उच्च राशि में स्थित ग्रह कठिन भाव से भी हानि नहीं
+    करता।
+  hi_status: draft
+
+- id: phal_go_rahu_9
+  topic: transit
+  planet: rahu
+  house_from_moon: 9
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Losses are indicated, so long-distance plans and spending are best kept modest. Phaladeepika gives a single word for
+    each of Rahu's houses, and Raman reads Rahu like Saturn, so the astrologer weighs it against Rahu's natal position
+    and the running dasha. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign
+    soften the result.
+  text_hi: >-
+    हानि बताई गई है, इसलिए लंबी दूरी की योजनाएँ और खर्च सीमित रखना अच्छा है। फलदीपिका राहु के हर भाव के लिए एक ही शब्द
+    देती है, और रमन राहु को शनि की तरह पढ़ते हैं, इसलिए ज्योतिषी इसे राहु की जन्म-स्थिति और चल रही दशा के साथ तौलते हैं।
+    राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_rahu_10
+  topic: transit
+  planet: rahu
+  house_from_moon: 10
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Gains are promised, especially through work and initiative. Phaladeepika gives a single word for each of Rahu's
+    houses, and Raman reads Rahu like Saturn, so the astrologer weighs it against Rahu's natal position and the running
+    dasha. The nodes stay about eighteen months in a sign.
+  text_hi: >-
+    लाभ का वचन है, विशेषकर कार्य और पहल के माध्यम से। फलदीपिका राहु के हर भाव के लिए एक ही शब्द देती है, और रमन राहु को
+    शनि की तरह पढ़ते हैं, इसलिए ज्योतिषी इसे राहु की जन्म-स्थिति और चल रही दशा के साथ तौलते हैं। राहु-केतु एक राशि में
+    लगभग अठारह महीने रहते हैं।
+  hi_status: draft
+
+- id: phal_go_rahu_11
+  topic: transit
+  planet: rahu
+  house_from_moon: 11
+  tier: primary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Happiness and gains are promised, a good time for income and connections. Phaladeepika gives a single word for each
+    of Rahu's houses, and Raman reads Rahu like Saturn, so the astrologer weighs it against Rahu's natal position and
+    the running dasha. The nodes stay about eighteen months in a sign.
+  text_hi: >-
+    प्रसन्नता और लाभ का वचन है, आय और संपर्कों के लिए अच्छा समय। फलदीपिका राहु के हर भाव के लिए एक ही शब्द देती है, और
+    रमन राहु को शनि की तरह पढ़ते हैं, इसलिए ज्योतिषी इसे राहु की जन्म-स्थिति और चल रही दशा के साथ तौलते हैं। राहु-केतु
+    एक राशि में लगभग अठारह महीने रहते हैं।
+  hi_status: draft
+
+- id: phal_go_rahu_12
+  topic: transit
+  planet: rahu
+  house_from_moon: 12
+  tier: primary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.24'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Expenditure rises, so budgets need watching. Phaladeepika gives a single word for each of Rahu's houses, and Raman
+    reads Rahu like Saturn, so the astrologer weighs it against Rahu's natal position and the running dasha. The nodes
+    stay about eighteen months in a sign, and many ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    खर्च बढ़ता है, इसलिए बजट पर नज़र रखनी चाहिए। फलदीपिका राहु के हर भाव के लिए एक ही शब्द देती है, और रमन राहु को शनि
+    की तरह पढ़ते हैं, इसलिए ज्योतिषी इसे राहु की जन्म-स्थिति और चल रही दशा के साथ तौलते हैं। राहु-केतु एक राशि में लगभग
+    अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+# ---------------- ketu
+- id: phal_go_ketu_1
+  topic: transit
+  planet: ketu
+  house_from_moon: 1
+  tier: secondary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
+  - {book: 'Phaladeepika', ref: '26.13 (Mars, as Raman directs)'}
+  text: >-
+    A heated, restless phase with low mood and distance from relatives; impulsive actions are best avoided. Ketu's
+    house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
+    Phaladeepika counts the nodes' good houses like the Sun's. The nodes stay about eighteen months in a sign, and many
+    ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    गरम, बेचैन समय, मन उदास और संबंधियों से दूरी; आवेग में कार्य करने से बचें। केतु के भाववार फल फलदीपिका या बृहत्संहिता
+    में नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है।
+    राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_ketu_2
+  topic: transit
+  planet: ketu
+  house_from_moon: 2
+  tier: secondary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
+  - {book: 'Phaladeepika', ref: '26.13 (Mars, as Raman directs)'}
+  text: >-
+    Harsh words, worry and money going out; speech and valuables need guarding. Ketu's house-by-house results are not
+    given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good
+    houses like the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign
+    soften the result.
+  text_hi: >-
+    कठोर वाणी, चिंता और धन का बाहर जाना; वाणी और क़ीमती वस्तुओं की रक्षा करें। केतु के भाववार फल फलदीपिका या बृहत्संहिता
+    में नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है।
+    राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_ketu_3
+  topic: transit
+  planet: ketu
+  house_from_moon: 3
+  tier: secondary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
+  - {book: 'Phaladeepika', ref: '26.13 (Mars, as Raman directs)'}
+  text: >-
+    Courage, success in undertakings and gains are indicated. Ketu's house-by-house results are not given in
+    Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good houses like
+    the Sun's. The nodes stay about eighteen months in a sign.
+  text_hi: >-
+    साहस, कार्यों में सफलता और लाभ के संकेत हैं। केतु के भाववार फल फलदीपिका या बृहत्संहिता में नहीं दिए गए; रमन केतु को
+    मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है। राहु-केतु एक राशि में लगभग अठारह
+    महीने रहते हैं।
+  hi_status: draft
+
+- id: phal_go_ketu_4
+  topic: transit
+  planet: ketu
+  house_from_moon: 4
+  tier: secondary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
+  - {book: 'Phaladeepika', ref: '26.13 (Mars, as Raman directs)'}
+  text: >-
+    Unsettled comfort at home and digestive upsets; family matters need patience. Ketu's house-by-house results are not
+    given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good
+    houses like the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign
+    soften the result.
+  text_hi: >-
+    घरेलू सुख में अस्थिरता और पाचन की गड़बड़ी; पारिवारिक मामलों में धैर्य चाहिए। केतु के भाववार फल फलदीपिका या
+    बृहत्संहिता में नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह
+    गिनती है। राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते
+    हैं।
+  hi_status: draft
+
+- id: phal_go_ketu_5
+  topic: transit
+  planet: ketu
+  house_from_moon: 5
+  tier: secondary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
+  - {book: 'Phaladeepika', ref: '26.14 (Mars, as Raman directs)'}
+  text: >-
+    Worry over children and quarrels with relatives; decisions should not be rushed. Ketu's house-by-house results are
+    not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good
+    houses like the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign
+    soften the result.
+  text_hi: >-
+    संतान की चिंता और संबंधियों से कलह; निर्णय जल्दबाज़ी में न लें। केतु के भाववार फल फलदीपिका या बृहत्संहिता में नहीं
+    दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है। राहु-केतु एक
+    राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_ketu_6
+  topic: transit
+  planet: ketu
+  house_from_moon: 6
+  tier: secondary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
+  - {book: 'Phaladeepika', ref: '26.14 (Mars, as Raman directs)'}
+  text: >-
+    Disputes end, rivals withdraw and health improves. Ketu's house-by-house results are not given in Phaladeepika or
+    Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good houses like the Sun's. The
+    nodes stay about eighteen months in a sign.
+  text_hi: >-
+    विवाद समाप्त होते हैं, शत्रु पीछे हटते हैं और स्वास्थ्य सुधरता है। केतु के भाववार फल फलदीपिका या बृहत्संहिता में
+    नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है।
+    राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं।
+  hi_status: draft
+
+- id: phal_go_ketu_7
+  topic: transit
+  planet: ketu
+  house_from_moon: 7
+  tier: secondary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
+  - {book: 'Phaladeepika', ref: '26.15 (Mars, as Raman directs)'}
+  text: >-
+    Misunderstandings with the partner and digestive upsets; small disagreements should not be allowed to grow. Ketu's
+    house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
+    Phaladeepika counts the nodes' good houses like the Sun's. The nodes stay about eighteen months in a sign, and many
+    ashtakavarga points in the sign soften the result.
+  text_hi: >-
+    साझेदार से ग़लतफ़हमियाँ और पाचन की गड़बड़ी; छोटे मतभेदों को बढ़ने न दें। केतु के भाववार फल फलदीपिका या बृहत्संहिता
+    में नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है।
+    राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_ketu_8
+  topic: transit
+  planet: ketu
+  house_from_moon: 8
+  tier: secondary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
+  - {book: 'Phaladeepika', ref: '26.15 (Mars, as Raman directs)'}
+  text: >-
+    A draining phase with money going out; physical and financial risks are best avoided. Ketu's house-by-house results
+    are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes'
+    good houses like the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign
+    soften the result.
+  text_hi: >-
+    थका देने वाला समय, धन का बाहर जाना; शारीरिक और आर्थिक जोखिम से बचें। केतु के भाववार फल फलदीपिका या बृहत्संहिता में
+    नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है।
+    राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_ketu_9
+  topic: transit
+  planet: ketu
+  house_from_moon: 9
+  tier: secondary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
+  - {book: 'Phaladeepika', ref: '26.15 (Mars, as Raman directs)'}
+  text: >-
+    Loss of face and weariness; rest and avoiding conflict with elders help. Ketu's house-by-house results are not given
+    in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good houses like
+    the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign soften the
+    result.
+  text_hi: >-
+    मान-हानि और थकान; विश्राम और बड़ों से टकराव न करना सहायक है। केतु के भाववार फल फलदीपिका या बृहत्संहिता में नहीं दिए
+    गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है। राहु-केतु एक राशि
+    में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+- id: phal_go_ketu_10
+  topic: transit
+  planet: ketu
+  house_from_moon: 10
+  tier: secondary
+  tone: mixed
+  sensitive: false
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
+  - {book: 'Phaladeepika', ref: '26.16 (Mars, as Raman directs)'}
+  text: >-
+    The readings differ: good by Phaladeepika's count of the nodes' houses, but Mars here is not. Ketu's house-by-house
+    results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the
+    nodes' good houses like the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in
+    the sign soften the result.
+  text_hi: >-
+    फल अलग-अलग हैं: फलदीपिका की छाया ग्रहों की गणना से शुभ, पर यहाँ मंगल शुभ नहीं। केतु के भाववार फल फलदीपिका या
+    बृहत्संहिता में नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह
+    गिनती है। राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते
+    हैं।
+  hi_status: draft
+  note: >-
+    PD 26.2 counts the 10th good for the nodes (like the Sun); PD 26.16 gives Mars in the 10th as adverse (Raman: good).
+
+- id: phal_go_ketu_11
+  topic: transit
+  planet: ketu
+  house_from_moon: 11
+  tier: secondary
+  tone: favourable
+  sensitive: false
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
+  - {book: 'Phaladeepika', ref: '26.16 (Mars, as Raman directs)'}
+  text: >-
+    Financial gains, health and success in contests are indicated. Ketu's house-by-house results are not given in
+    Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good houses like
+    the Sun's. The nodes stay about eighteen months in a sign.
+  text_hi: >-
+    आर्थिक लाभ, स्वास्थ्य और प्रतियोगिताओं में सफलता के संकेत हैं। केतु के भाववार फल फलदीपिका या बृहत्संहिता में नहीं
+    दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है। राहु-केतु एक
+    राशि में लगभग अठारह महीने रहते हैं।
+  hi_status: draft
+
+- id: phal_go_ketu_12
+  topic: transit
+  planet: ketu
+  house_from_moon: 12
+  tier: secondary
+  tone: challenging
+  sensitive: false
+  source:
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
+  - {book: 'Phaladeepika', ref: '26.16 (Mars, as Raman directs)'}
+  text: >-
+    Rising expenses and heat-related complaints; spending needs control. Ketu's house-by-house results are not given in
+    Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good houses like
+    the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign soften the
+    result.
+  text_hi: >-
+    बढ़ते खर्च और गर्मी से जुड़ी शिकायतें; खर्च पर नियंत्रण चाहिए। केतु के भाववार फल फलदीपिका या बृहत्संहिता में नहीं
+    दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है। राहु-केतु एक
+    राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  hi_status: draft
+
+# ---------------- Saturn: Sade Sati and dhaiya
+- id: phal_go_saturn_sadesati
+  topic: transit
+  planet: saturn
+  house_from_moon: [12, 1, 2]
+  tier: primary
+  tone: neutral
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.22-23'}
+  - {book: 'Brihat Samhita', ref: '103.39-40, 103.45'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV pp. 255, 263-264'}
+  text: >-
+    Many clients ask about Sade Sati, the roughly seven and a half years in which Saturn passes through the 12th, 1st
+    and 2nd signs from the natal Moon. The classical texts used here do not treat it as one fixed period; they read each
+    of the three signs on its own, as in the readings for those houses. How it is actually felt depends on Saturn's
+    strength, the ashtakavarga and the running dasha.
+  text_hi: >-
+    बहुत से जातक साढ़ेसाती के बारे में पूछते हैं, यानी लगभग साढ़े सात वर्ष का वह समय जब शनि जन्म राशि से बारहवीं, पहली
+    और दूसरी राशि से गुज़रता है। यहाँ प्रयुक्त शास्त्रीय ग्रंथ इसे एक निश्चित काल के रूप में नहीं देखते; वे तीनों
+    राशियों को अलग-अलग पढ़ते हैं, जैसा उन भावों के फलों में दिया गया है। इसका वास्तविक अनुभव शनि के बल, अष्टकवर्ग और चल
+    रही दशा पर निर्भर करता है।
+  hi_status: draft
+  note: >-
+    GAP: the name Sade Sati and the 7.5-year grouping are not in BPHS, BJ, BS 103, PD 26 or Raman HPA ch. XXXIV
+    (content/reference/transits.yaml not_sourced). The entry only
+    explains the popular term and points to the per-house readings; the duration is Saturn's ~2.5 years per sign.
+
+- id: phal_go_saturn_dhaiya
+  topic: transit
+  planet: saturn
+  house_from_moon: [4, 8]
+  tier: primary
+  tone: neutral
+  sensitive: false
+  source:
+  - {book: 'Phaladeepika', ref: '26.22'}
+  - {book: 'Brihat Samhita', ref: '103.42, 103.44'}
+  - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 264'}
+  text: >-
+    Saturn's passage through the 4th and the 8th signs from the natal Moon, about two and a half years each, is
+    popularly called dhaiya. The classical texts count both among Saturn's harder transits: the 4th touches home, close
+    relationships and peace of mind, the 8th money, health and close ties. Like every transit, they are read with the
+    ashtakavarga and the dasha rather than on their own.
+  text_hi: >-
+    जन्म राशि से चौथी और आठवीं राशि में शनि का गोचर, प्रत्येक लगभग ढाई वर्ष, लोक में ढैय्या कहलाता है। शास्त्रीय ग्रंथ
+    दोनों को शनि के कठिन गोचरों में गिनते हैं: चौथा घर, निकट संबंधों और मन की शांति को छूता है, आठवाँ धन, स्वास्थ्य और
+    घनिष्ठ संबंधों को। हर गोचर की तरह इन्हें भी अकेले नहीं, अष्टकवर्ग और दशा के साथ पढ़ा जाता है।
+  hi_status: draft
+  note: >-
+    GAP: the name dhaiya (kantaka / ashtama Shani) is not in the classical texts cited here; the results are PD 26.22 and
+    BS 103.42/103.44 for the 4th and 8th.
+
+# ---------------- combinations (sensitive)
+- id: phal_go_danger_26_33_sens
+  topic: longevity
+  planet: [saturn, sun, mars, jupiter]
+  house_from_moon: [12, 8, 1]
+  tier: primary
+  tone: challenging
+  sensitive: true
+  source:
+  - {book: 'Phaladeepika', ref: '26.33'}
+  text: >-
+    Phaladeepika treats this as a period of risk to position, wealth and, at worst, life itself. For professional use
+    only: it is weighed against the ashtakavarga, the planet's dignity, vedha and the running dasha before anything is
+    said to a client.
+  text_hi: >-
+    फलदीपिका इसे पद, धन और सबसे बुरी स्थिति में प्राण के लिए जोखिम का समय मानती है। केवल व्यावसायिक उपयोग के लिए: जातक
+    से कुछ कहने से पहले इसे अष्टकवर्ग, ग्रह की गरिमा, वेध और चल रही दशा के साथ तौला जाता है।
+  hi_status: draft
+  note: >-
+    Fires when any of the four planets transits any of the three houses (PD 26.33; transits.yaml danger_houses).
+
+- id: phal_go_danger_26_34_sens
+  topic: longevity
+  planet: null
+  house_from_moon: null
+  placements: {moon: 8, mars: 7, rahu: 9, venus: 6, jupiter: 3, sun: 5, saturn: 1, mercury: 4}
+  tier: primary
+  tone: challenging
+  sensitive: true
+  source:
+  - {book: 'Phaladeepika', ref: '26.34'}
+  - {book: 'Phaladeepika', ref: '26.31'}
+  text: >-
+    Phaladeepika groups these transit positions as a threat to reputation, to money and, at worst, to life. For
+    professional use only, and weighed against the ashtakavarga, vedha and the dasha. Phaladeepika itself adds that a
+    planet in its own or exaltation sign does no harm even from a difficult house.
+  text_hi: >-
+    फलदीपिका इन गोचर स्थितियों को एक साथ मान और धन की हानि तथा प्राण-भय देने वाली बताती है। केवल व्यावसायिक उपयोग के
+    लिए, और अष्टकवर्ग, वेध तथा दशा के साथ तौलकर। फलदीपिका स्वयं कहती है कि अपनी या उच्च राशि में स्थित ग्रह कठिन भाव से
+    भी हानि नहीं करता।
+  hi_status: draft
+  note: >-
+    Sastri: 'if all the conditions exist'; the Sanskrit reads as separate placements. transits.yaml danger_houses_26_34
+    reports both readings (ASSUMPTION there). The integrator picks the same reading.

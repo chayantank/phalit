@@ -1,0 +1,28 @@
+[package]
+name = "engine_rs"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Phalit core: Swiss Ephemeris (vendored C, AGPL) + KP lords + Vimshottari"
+
+[dependencies]
+caseless = "0.2.2"
+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }  # rule conditions (rules.rs) and the CLI
+unicode-normalization = "0.1.26"
+unicode-properties = { version = "0.1.5", default-features = false, features = ["general-category"] }
+yaml-rust2 = { version = "0.13.2", default-features = false }
+
+[build-dependencies]
+cc = "1"
+
+[features]
+cli = []
+
+[[bin]]
+name = "kundli_cli"
+required-features = ["cli"]
+
+[[bin]]
+name = "atlas_cli"
+required-features = ["cli"]

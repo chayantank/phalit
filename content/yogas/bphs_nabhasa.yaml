@@ -1,0 +1,58 @@
+# Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
+# Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
+- id: bphs_vajra
+  name: Vajra Yoga (BPHS reading)
+  name_hi: वज्र योग (BPHS पाठ)
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - count:
+        planets: &id001 [mercury, jupiter, venus]
+        from: lagna
+        in: [1, 7]
+        min: 3
+    - count:
+        planets: &id002 [sun, mars, saturn]
+        from: lagna
+        in: [4, 10]
+        min: 3
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 35.9-11}
+  text: 'Parasara''s looser version: satisfied either by Mercury, Jupiter and Venus all in the lagna and 7th, or by Sun, Mars
+    and Saturn all in the 4th and 10th.'
+  text_hi: 'पराशर का अपेक्षाकृत शिथिल रूप: या तो बुध, गुरु और शुक्र तीनों लग्न और सातवें भाव में हों, या सूर्य, मंगल और शनि
+    तीनों चौथे और दसवें भाव में हों।'
+  hi_status: draft
+- id: bphs_yava
+  name: Yava Yoga (BPHS reading)
+  name_hi: यव योग (BPHS पाठ)
+  category: nabhasa
+  classical: true
+  tier: primary
+  verified: true
+  sensitive: false
+  broad: false
+  condition:
+    any:
+    - count:
+        planets: *id001
+        from: lagna
+        in: [4, 10]
+        min: 3
+    - count:
+        planets: *id002
+        from: lagna
+        in: [1, 7]
+        min: 3
+  source:
+  - {book: Brihat Parashara Hora Shastra, ref: 35.9-11}
+  text: 'Parasara''s looser version: satisfied either by Mercury, Jupiter and Venus all in the 4th and 10th, or by Sun, Mars
+    and Saturn all in the lagna and 7th.'
+  text_hi: 'पराशर का अपेक्षाकृत शिथिल रूप: या तो बुध, गुरु और शुक्र तीनों चौथे और दसवें भाव में हों, या सूर्य, मंगल और शनि
+    तीनों लग्न और सातवें भाव में हों।'
+  hi_status: draft
