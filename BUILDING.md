@@ -25,6 +25,9 @@ flutter analyze
 The atlas tests in `engine_rs` run only when they can find the atlas. To include them, set
 `ATLAS_DB=$PWD/app/assets/atlas/places_ship.sqlite` (run from the repository root).
 
+To remake the README screenshots (macOS), run `cargo build --release --manifest-path rust/Cargo.toml`, then
+`SHOTS=1 flutter test test/screenshots/readme_shots_test.dart`, both in `app/`. The raw images go to `app/build/readme_shots`.
+
 ## Build the app
 
 All commands run in `app/`. The Rust core is built automatically as part of the Flutter build.
