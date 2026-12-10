@@ -119,7 +119,7 @@ class _ClientPageState extends State<ClientPage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(Space.l, Space.l, Space.l, 0),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              ClientAvatar(c.name, size: 56),
+              ClientAvatar(chartName(l, c), size: 56),
               const SizedBox(width: Space.l),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

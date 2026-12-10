@@ -11,12 +11,14 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../charts/kundli_chart.dart' show ChartStyle;
-import '../clients/client_actions.dart' show showClientActions;
+import '../clients/client_actions.dart' show ClientAvatar, showClientActions;
 import '../settings/data_safety.dart' show backupDatabase, restoreDatabase;
 import '../settings/practice.dart';
+import '../settings/settings_screen.dart' show TextSizeChoice;
 import '../settings/profiles.dart' show optionLabel, profileById, profileName;
 import '../shell/inspector.dart';
 import '../data/db.dart' show ChartDb, ChartRecord, placeTextOf;
+import '../data/engine.dart' show Place;
 import '../entry/birth_entry_dialog.dart' show closeOpenNewChart;
 import '../import/import_screen.dart';
 import '../l10n/app_localizations.dart';
@@ -198,7 +200,8 @@ class MobileShellState extends State<MobileShell> {
         minChildSize: 0.25,
         maxChildSize: 0.95,
         // the scroll view only carries the drag to the sheet; the Inspector scrolls its own lists
-        builder: (ctx, sc) => LayoutBuilder(
+        // its footer clear of the 3-button navigation bar (useSafeArea keeps only the top clear)
+        builder: (ctx, sc) => SafeArea(top: false, child: LayoutBuilder(
           builder: (ctx, box) => SingleChildScrollView(
             controller: sc,
             child: SizedBox(
@@ -206,7 +209,7 @@ class MobileShellState extends State<MobileShell> {
               child: Inspector(ws.focused(c), onClose: () => Navigator.pop(ctx)),
             ),
           ),
-        ),
+        )),
       ),
     ).whenComplete(_closed);
   }
@@ -288,8 +291,8 @@ class MobileShellState extends State<MobileShell> {
       ),
     );
     final tiles = [
-      ('clients', Icons.people_alt_outlined, l.home2Clients, ws.openDatabase),
-      ('now', Icons.schedule, l.home2NowChart, _nowChart),
+      ('clients', Icons.people_alt_outlined, l.pol1AllClients, ws.openDatabase),
+      ('now', Icons.schedule, l.pol1Now, _nowChart),
       ('horary', Icons.help_outline, l.homeHorary, _horaryNow),
       ('match', Icons.favorite_border, l.homeMatch, _matchHome),
       ('panchang', Icons.wb_sunny_outlined, l.panchang, () => _nowView(ViewId.panchang)),
@@ -355,17 +358,21 @@ class MobileShellState extends State<MobileShell> {
         ),
       ),
     );
+    // no city chosen yet: no panchang for a guessed one, the city asked for instead
+    final homePlace = ws.widget.settings.homePlace;
     final top = [
-      TodayStrip(
-        place: ws.home,
-        profile: profileById(ws.widget.settings.profileId),
-        onTap: () => _nowView(ViewId.panchang),
-        onPickPlace: ws.widget.settings.homePlace == null ? ws.pickHome : null,
-      ),
+      if (homePlace == null)
+        TodayPrompt(onPick: ws.pickHome)
+      else
+        TodayStrip(
+          place: homePlace,
+          profile: profileById(ws.widget.settings.profileId),
+          onTap: () => _nowView(ViewId.panchang),
+        ),
       empty ? welcome : newChart,
-      head(l.home2Tools),
-      FeatureGrid(tiles),
     ];
+    // the tools come after the clients he opens most
+    final tools = [head(l.home2Tools), FeatureGrid(tiles, compact: true)];
     final tablet = isTablet(context) && MediaQuery.sizeOf(context).width >= 720;
     // the clients are built as they scroll in: each computes its running dasha once
     final shown = _searching ? searchClients(ws.db, q) : recent.take(tablet ? 20 : 5).toList();
@@ -381,10 +388,10 @@ class MobileShellState extends State<MobileShell> {
               const SizedBox(height: Space.l),
               FilledButton.tonalIcon(
                 key: const ValueKey('searchNewChart'),
-                // shortcut: the form opens empty (it cannot take a name alone yet); prefill the name once it can.
+                // the name typed fills the form
                 onPressed: () {
                   _closeSearch();
-                  ws.newChart();
+                  ws.newChart(name: RegExp(r'\d').hasMatch(q) ? null : q); // not a phone number as the name
                 },
                 icon: const Icon(Icons.add),
                 label: Text(l.newChart),
@@ -399,10 +406,14 @@ class MobileShellState extends State<MobileShell> {
           action: TextButton(key: const ValueKey('homeSeeAll'), onPressed: ws.openDatabase, child: Text(l.home2SeeAll)),
         ),
     ];
-    Widget list(List<Widget> before) => ListView.builder(
+    Widget list(List<Widget> before, [List<Widget> after = const []]) => ListView.builder(
       padding: const EdgeInsets.only(bottom: Space.xxl),
-      itemCount: before.length + shown.length,
-      itemBuilder: (_, i) => i < before.length ? before[i] : _client(shown[i - before.length], removable: !_searching),
+      itemCount: before.length + shown.length + after.length,
+      itemBuilder: (_, i) => i < before.length
+          ? before[i]
+          : i < before.length + shown.length
+          ? _client(shown[i - before.length], removable: !_searching)
+          : after[i - before.length - shown.length],
     );
     final search = TextField(
       key: const ValueKey('homeSearch'),
@@ -446,12 +457,12 @@ class MobileShellState extends State<MobileShell> {
                     onPressed: () => setState(() => _searching = true),
                     icon: const Icon(Icons.search),
                   ),
+                  // only what no tile offers: clients, import, backup and Settings are tiles
                   _menu([
-                    (l.chartDatabase, ws.openDatabase),
-                    (l.flowImportCharts, () => openImport(ws.context, ws.db, ws.engine, ws.widget.settings.profileId)),
-                    (l.dataBackup, () => backupDatabase(ws.context, ws.db)),
+                    (homePlace == null ? l.pol1PickCity : l.pol1ChangeCity, ws.pickHome),
+                    ('${l.pol1Display}…', () => _displaySheet(l)),
+                    null,
                     (l.dataRestore, _restore),
-                    ..._display(l),
                   ]),
                 ],
               ),
@@ -465,12 +476,12 @@ class MobileShellState extends State<MobileShell> {
               ? Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SizedBox(width: 420, child: ListView(children: top)),
+                    SizedBox(width: 420, child: ListView(children: [...top, ...tools])),
                     VerticalDivider(width: 1, color: tok.line),
                     Expanded(child: list(rows)),
                   ],
                 )
-              : list([...top, ...rows]),
+              : list([...top, ...rows], tools),
         ),
       ),
     );
@@ -482,11 +493,7 @@ class MobileShellState extends State<MobileShell> {
     final tag = dashaTag(context, ws.engine, r);
     final name = chartName(l, r);
     return ListTile(
-      leading: CircleAvatar(
-        backgroundColor: tok.selection,
-        foregroundColor: tok.accent,
-        child: ExcludeSemantics(child: Text(name.characters.firstOrNull ?? '', style: tt.titleMedium)),
-      ),
+      leading: ClientAvatar(r.name), // the same initials as the client sheet and page
       title: Text(name, overflow: TextOverflow.ellipsis, style: tt.titleMedium),
       // the name leads; birth details and the running dasha (a quiet tonal chip) under it
       subtitle: Column(
@@ -572,9 +579,21 @@ class MobileShellState extends State<MobileShell> {
     _query.clear();
   });
 
+  /// Where a Now chart is cast: the home place; with none chosen yet, a horary over a client's chart takes the
+  /// client's place, anything else asks for the city now (null: not chosen).
+  Future<Place?> _nowPlace({bool clientOk = false}) async {
+    if (ws.widget.settings.homePlace case final p?) return p;
+    final c = home ? null : ws.current?.parent ?? ws.current;
+    if (clientOk && c != null && c.rec.kind == 'natal') return WorkspaceState.placeOf(c.rec);
+    await ws.pickHome();
+    return ws.widget.settings.homePlace;
+  }
+
   /// The Now chart at the home place, from home.
-  void _nowChart() {
-    ws.openNow();
+  Future<void> _nowChart() async {
+    final p = await _nowPlace();
+    if (p == null || !mounted) return;
+    ws.openNow(at: p);
     setState(() {
       home = false;
       tab = 0;
@@ -626,9 +645,11 @@ class MobileShellState extends State<MobileShell> {
 
   /// A view of the Now chart at the home place (horary, panchang) as its own page; Back returns to where it was
   /// opened (home or the client's chart), not to the Now chart.
-  void _nowView(ViewId v) {
+  Future<void> _nowView(ViewId v) async {
+    final p = await _nowPlace(clientOk: v == ViewId.kp);
+    if (p == null || !mounted) return;
     _back = (home: home, chart: home ? null : ws.current);
-    ws.openNow();
+    ws.openNow(at: p);
     setState(() {
       home = false;
       view = v.index;
@@ -777,29 +798,24 @@ class MobileShellState extends State<MobileShell> {
                 icon: const Icon(Icons.picture_as_pdf_outlined),
                 label: Text(l.flowReport),
               ),
+            // only what is nowhere else on the page: the report is in the app bar, Transit and the profile on the
+            // header's chips, the client's details and Settings in More
             _menu([
               (l.editChart, ws.editChart),
-              (l.openTransitChart, ws.openTransit),
-              (l.changeProfile, ws.pickProfile),
+              if (f.natal.rec.kind == 'natal') ...[
+                if (ws.db.reportsFor(f.natal.rec.id).firstOrNull case final r?)
+                  (l.sendResendOn(sentDay(r)), () => _report(f, resend: true)),
+                (l.export, () => exportCharts(ws.context, [f.natal.rec], ws.db)),
+              ],
+              null,
               (
                 '${l.chartStyle}: ${_styleName(l, style)}',
                 () => ws.update(() => f.chart.style = ChartStyle.values[(style.index + 1) % ChartStyle.values.length]),
               ),
-              (l.flowReport, () => _report(f)),
-              if (f.natal.rec.kind == 'natal') ...[
-                (
-                  l.sendClient,
-                  () => showClientDetails(context, f.natal.rec, ws.db, onResend: () => _report(f, resend: true)),
-                ),
-                if (ws.db.reportsFor(f.natal.rec.id).firstOrNull case final r?)
-                  (l.sendResendOn(sentDay(r)), () => _report(f, resend: true)),
-              ],
-              (l.export, () => exportCharts(ws.context, [f.natal.rec], ws.db)),
-              (l.closeChart, ws.closeChart),
               (l.chart11ThirdTab(kp ? l.kp : l.transit), _swapThird),
-              // text size, theme and language in one sheet: the menu stays short enough to show Settings
-              (l.v111Display, () => _displaySheet(l)),
-              (l.settings, ws.openSettings),
+              ('${l.pol1Display}…', () => _displaySheet(l)),
+              null,
+              (l.closeChart, ws.closeChart),
             ]),
           ],
         ),
@@ -1118,9 +1134,17 @@ class MobileShellState extends State<MobileShell> {
         : views(l, ws.db)[i];
     // KP over the Now chart is the standalone horary: "Horary (now, Bhopal)", not the Now chart's KP
     final standalone = i == ViewId.kp.index && f.rec.kind == 'now';
+    final city = placeTextOf(Terms.of(context), f.natal.rec).split(',').first;
     return Scaffold(
       appBar: AppBar(
-        title: Text(standalone ? l.chart11HoraryTitle(placeTextOf(Terms.of(context), f.rec).split(',').first) : title),
+        // a client's view names the client ("के.पी. · Suresh Patidar"), as the chart page does; a Now-chart view its
+        // city ("पंचांग · भोपाल")
+        title: Text(
+          standalone
+              ? l.chart11HoraryTitle(city)
+              : '$title · ${f.natal.rec.kind == 'now' ? city : chartName(l, f.natal.rec)}',
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
       body: SafeArea(
         top: false,
@@ -1229,7 +1253,7 @@ class MobileShellState extends State<MobileShell> {
               l.sendClient,
               () => showClientDetails(context, natal!, ws.db, onResend: () => _report(ws.focused(c!), resend: true)),
             ),
-          ('clients', Icons.people_alt_outlined, l.home2Clients, ws.openDatabase),
+          ('clients', Icons.people_alt_outlined, l.pol1AllClients, ws.openDatabase),
           ('settings', Icons.settings_outlined, l.settings, ws.openSettings),
         ],
       ),
@@ -1268,54 +1292,79 @@ class MobileShellState extends State<MobileShell> {
     ChartStyle.east => l.styleEast,
   };
 
-  /// Language, names and theme in the ⋮ menu; [quick] (the chart's): text size and dark mode at a tap.
-  List<(String, VoidCallback)> _display(L l, {bool quick = false}) => [
-    if (quick) ...[
-      (l.chart11TextBigger, () => ws.act(Act.zoomIn)),
-      (l.chart11TextSmaller, () => ws.act(Act.zoomOut)),
-      (
-        Theme.of(context).brightness == Brightness.dark ? l.chart11LightMode : l.chart11DarkMode,
-        () {
-          final s = ws.widget.settings;
-          s.theme = Theme.of(context).brightness == Brightness.dark ? AppTheme.light : AppTheme.dark;
+  /// Display (home and chart ⋮): text size, theme and language, each one row of choices that act at once; the sheet
+  /// stays open to compare. The rest of the look (contrast theme, chart labels) is in Settings.
+  void _displaySheet(L _) {
+    final s = ws.widget.settings;
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (c) => ListenableBuilder(
+        listenable: s,
+        builder: (c, _) {
+          final l = L.of(c), tt = Theme.of(c).textTheme;
+          Widget row<T>(String label, Map<T, String> options, T? value, ValueChanged<T> pick) => Padding(
+            padding: const EdgeInsets.only(top: Space.l),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(label, style: tt.labelLarge),
+                const SizedBox(height: Space.s),
+                SegmentedButton<T>(
+                  showSelectedIcon: false,
+                  emptySelectionAllowed: true,
+                  segments: [
+                    for (final MapEntry(:key, :value) in options.entries)
+                      ButtonSegment(value: key, label: Text(value, maxLines: 1, softWrap: false)),
+                  ],
+                  selected: {?value},
+                  onSelectionChanged: (v) => v.isEmpty ? null : pick(v.first),
+                ),
+              ],
+            ),
+          );
+          final hindi = Localizations.localeOf(c).languageCode == 'hi';
+          return SafeArea(
+            child: SingleChildScrollView(
+              key: const ValueKey('displaySheet'),
+              padding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.xl),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Semantics(header: true, child: Text(l.pol1Display, style: tt.titleLarge)),
+                  Padding(
+                    padding: const EdgeInsets.only(top: Space.l),
+                    child: Text(l.chart11TextSize, style: tt.labelLarge),
+                  ),
+                  const SizedBox(height: Space.s),
+                  TextSizeChoice(settings: s),
+                  row(l.theme, {
+                    AppTheme.system: l.themeSystem,
+                    AppTheme.light: l.themeLight,
+                    AppTheme.dark: l.themeDark,
+                  }, s.theme == AppTheme.contrast ? null : s.theme, (v) => s.theme = v),
+                  // each language in its own script: findable by someone who cannot read the other
+                  row(l.language, {'hi': 'हिन्दी', 'en': 'English'}, hindi ? 'hi' : 'en', (v) => s.language = v),
+                  if (!hindi)
+                    row(l.names, {for (final n in Names.values) n: Terms(names: n).planet('jupiter')}, s.names, (v) => s.names = v),
+                ],
+              ),
+            ),
+          );
         },
       ),
-    ],
-    (
-      Localizations.localeOf(context).languageCode == 'hi' ? 'Language: English' : 'भाषा: हिन्दी',
-      () => ws.act(Act.toggleLanguage),
-    ),
-    if (Localizations.localeOf(context).languageCode != 'hi') (l.toggleNames, () => ws.act(Act.toggleNames)),
-    (l.theme, () => ws.act(Act.theme)),
-    (l.frameSetHome, ws.pickHome),
-    (l.settings, ws.openSettings),
-  ];
+    );
+  }
 
-  /// The chart menu's display items as a sheet; the text size stays open for another tap.
-  void _displaySheet(L l) => showModalBottomSheet<void>(
-    context: context,
-    showDragHandle: true,
-    builder: (c) => SafeArea(
-      child: ListView(
-        shrinkWrap: true,
-        children: [
-          for (final (t, a) in _display(l, quick: true))
-            if (t != l.settings)
-              ListTile(
-                title: Text(t),
-                onTap: () {
-                  if (t != l.chart11TextBigger && t != l.chart11TextSmaller) Navigator.pop(c);
-                  a();
-                },
-              ),
-        ],
-      ),
-    ),
-  );
-
-  Widget _menu(List<(String, VoidCallback)> items) => PopupMenuButton<VoidCallback>(
+  /// A ⋮ menu; null between items draws a divider between groups.
+  Widget _menu(List<(String, VoidCallback)?> items) => PopupMenuButton<VoidCallback>(
+    key: const ValueKey('overflowMenu'),
     onSelected: (a) => a(),
-    itemBuilder: (_) => [for (final (t, a) in items) PopupMenuItem(value: a, child: Text(t))],
+    itemBuilder: (_) => [
+      for (final i in items)
+        if (i case (final t, final a)) PopupMenuItem(value: a, child: Text(t)) else const PopupMenuDivider(),
+    ],
   );
 
   /// App bar title: the chart's name; tap to switch between open charts or go to all charts.
@@ -1339,64 +1388,48 @@ class MobileShellState extends State<MobileShell> {
     ),
   );
 
-  /// On the phone, the settings in one chip ("Lahiri · Mean · Whole sign ▾", ● when changed for this chart); a tap
-  /// opens them all in a sheet.
+  /// A view page's line over the view: whose chart (birth, place) and the settings as the chart header's compact chip
+  /// ("⚙ Lahiri ▾", ● when changed for this chart); a tap opens them all in a sheet.
   Widget _strip(L l, Focused f) {
     final tok = context.tokens;
     final tt = Theme.of(context).textTheme;
     final o = f.profile.options;
     final base = profileById(f.profile.id).options;
     final changed = const ['ayanamsa', 'node', 'houses', 'year'].any((k) => base[k] != o[k]);
-    final text = [
-      for (final k in const ['ayanamsa', 'node', 'houses']) _cap(optionLabel(l, o[k]!)),
-    ].join(' · ');
-    final shape = RoundedRectangleBorder(
-      side: BorderSide(color: tok.lineStrong),
-      borderRadius: BorderRadius.circular(Radii.control),
-    );
+    final text = [for (final k in const ['ayanamsa', 'node', 'houses']) _cap(optionLabel(l, o[k]!))].join(' · ');
+    final aya = _cap(optionLabel(l, o['ayanamsa']!));
+    final natal = f.natal.rec;
     return Material(
       color: tok.sunken,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.xs),
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: Semantics(
-            button: true,
-            label: '${l.settingsLine}: $text',
-            excludeSemantics: true,
-            child: Material(
-              key: const ValueKey('settingsChip'),
-              color: tok.panel,
-              shape: shape,
-              child: InkWell(
-                customBorder: shape,
-                onTap: () => _settingsSheet(l, f),
-                child: Container(
-                  constraints: BoxConstraints(minHeight: tok.control),
-                  padding: const EdgeInsets.symmetric(horizontal: Space.m),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (changed)
-                        Padding(
-                          padding: const EdgeInsets.only(right: Space.s),
-                          child: Text('●', style: tt.labelSmall!.copyWith(color: tok.fg(Tone.warn))),
-                        ),
-                      Flexible(
-                        child: Text(
-                          text,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: tt.bodySmall!.copyWith(color: tok.text, fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                      Text(' ▾', style: tt.labelSmall),
-                    ],
-                  ),
+        padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.s, 0),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                natal.kind == 'now' ? placeTextOf(Terms.of(context), natal) : _born(natal),
+                key: const ValueKey('stripWho'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: tt.bodySmall,
+              ),
+            ),
+            Semantics(
+              button: true,
+              label: '${l.settingsLine}: $text',
+              excludeSemantics: true,
+              child: Tooltip(
+                message: text,
+                child: ActionChip(
+                  key: const ValueKey('settingsChip'),
+                  avatar: Icon(Icons.tune, size: 16, color: tok.muted),
+                  label: Text('${changed ? '● ' : ''}$aya ▾'),
+                  labelStyle: tt.labelMedium!.copyWith(color: changed ? tok.fg(Tone.warn) : tok.text),
+                  onPressed: () => _settingsSheet(l, f),
                 ),
               ),
             ),
-          ),
+          ],
         ),
       ),
     );
@@ -1538,10 +1571,13 @@ class MobileShellState extends State<MobileShell> {
     );
   }
 
-  /// The pill's sheet (Time Nomad): the moment, the step (clock spans, then events as on the desktop time bar), a scrub
-  /// slider in steps, big steps and Now, then Live and Go to date.
+  /// The pill's sheet (Time Nomad): the moment, the step (1 min, 1 hour, 1 day, 1 month, 1 year; "More…" for the
+  /// rest as on the desktop time bar), a scrub slider in steps, big steps and Now, then Live and Go to date.
   void _timeSheet(BuildContext context) {
     var k = 0; // steps scrubbed since the sheet opened
+    const mainSteps = [0, 1, 2, 3, 4]; // 1min, 1h, 1d, 1mo, 1y in [timeSteps]
+    final otherSteps = stepOrder.where((i) => !mainSteps.contains(i)).toList();
+    var more = false;
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -1563,19 +1599,31 @@ class MobileShellState extends State<MobileShell> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(l.timeCursor, style: tt.labelMedium),
-                  Text(zoned(atHome(ws.cursor)), style: tt.titleMedium!.merge(tabular)),
-                  const SizedBox(height: Space.m),
+                  Text(zoned(atHome(ws.cursor)), style: tt.titleLarge!.merge(tabular)),
+                  const SizedBox(height: Space.l),
+                  Text(l.step, style: tt.labelMedium),
+                  const SizedBox(height: Space.s),
+                  // the five steps used daily; the rest (seconds, a week, the events) behind "More…"
                   Wrap(
+                    key: const ValueKey('timeSteps'),
                     spacing: Space.s,
                     runSpacing: Space.s,
                     children: [
-                      for (final i in stepOrder)
+                      for (final i in [...mainSteps, if (more) ...otherSteps])
                         if (ws.rectifying == null || timeSteps[i] != 'dasha')
                           ChoiceChip(
                             label: Text(stepName(l, Terms.of(ctx), i)),
                             selected: ws.step == i,
                             onSelected: (_) => run(() => ws.update(() => ws.step = i)),
                           ),
+                      if (!more)
+                        ActionChip(
+                          key: const ValueKey('timeStepsMore'),
+                          // a step from the rest stays visible as the chip's name
+                          label: Text(mainSteps.contains(ws.step) ? l.uxvEventMore : '${stepName(l, Terms.of(ctx), ws.step)} ▾'),
+                          side: mainSteps.contains(ws.step) ? null : BorderSide(color: ctx.tokens.accent),
+                          onPressed: () => again(() => more = true),
+                        ),
                     ],
                   ),
                   Slider(

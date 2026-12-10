@@ -37,7 +37,9 @@ Future<(AppSettings, WorkspaceState)> _app(WidgetTester t, Size size, {String la
   final db = ChartDb.memory()
     ..save(sampleChart())
     ..save(sampleChart(name: 'Priya Sharma')..sex = 'f');
-  final s = AppSettings(db)..language = lang;
+  final s = AppSettings(db)
+    ..language = lang
+    ..homePlace = pune;
   await t.pumpWidget(KundliApp(settings: s, engine: FakeEngine(), dbPath: ':memory:'));
   await t.pumpAndSettle();
   return (s, t.state<WorkspaceState>(find.byType(Workspace)));
@@ -107,7 +109,7 @@ void main() {
     ws.openViewPage(ViewId.yogas.index);
     await settle(t);
     await t.pumpAndSettle();
-    expect(find.text('Yogas'), findsWidgets);
+    expect(find.text('Yogas · Ramesh Kumar'), findsOneWidget); // a client's page names the client
     await _back(t);
     await _back(t);
     expect(find.byKey(const ValueKey('homeNewChart')), findsOneWidget);
@@ -191,9 +193,11 @@ void main() {
     final (s, _) = await _app(t, phone);
     expect(find.text('हि'), findsNothing);
     await _tap(t, find.descendant(of: find.byType(AppBar), matching: find.byIcon(Icons.more_vert)));
-    await _tap(t, find.text('भाषा: हिन्दी')); // home's ⋮
+    await _tap(t, find.text('Display…')); // home's ⋮: the display sheet
+    expect(find.text('Display'), findsOneWidget); // titled
+    await _tap(t, find.text('हिन्दी'));
     expect(s.language, 'hi');
-    expect(find.text('सुविधाएँ'), findsWidgets);
+    expect(find.text('दिखावट'), findsOneWidget); // the open sheet follows the language at once
     await _done(t);
 
     for (final lang in ['hi', 'en']) {

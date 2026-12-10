@@ -440,7 +440,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
 
     final listPanel = PanelFrame(
       // a phone shows the filter as the chosen chip above
-      title: phone ? l.flowChartCount(charts.length) : '${filterName(_filter)} · ${l.flowChartCount(charts.length)}',
+      title: phone ? l.pol1ChartCount(charts.length) : '${filterName(_filter)} · ${l.pol1ChartCount(charts.length)}',
       padding: EdgeInsets.zero,
       actions: [
         OptionChip<ChartSort>(
@@ -495,7 +495,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
           Expanded(
             child: emptyDb
                 ? EmptyState(
-                    l.flowEmptyDb,
+                    l.pol1EmptyDb,
                     action: Wrap(spacing: Space.m, children: [newBtn, importBtn]),
                   )
                 : charts.isEmpty
@@ -541,7 +541,8 @@ class _ChartDatabaseState extends State<ChartDatabase> {
           backgroundColor: tok.canvas,
           // a phone: New chart as the thumb's button, import an icon (the title keeps its room); with a selection,
           // the selection's own bar (count, its actions as icons)
-          floatingActionButton: phone && _picked.isEmpty && MediaQuery.viewInsetsOf(context).bottom == 0
+          // none yet: the empty state's own New chart, not a second one
+          floatingActionButton: phone && _picked.isEmpty && !emptyDb && MediaQuery.viewInsetsOf(context).bottom == 0
               ? FloatingActionButton.extended(
                   elevation: 0,
                   highlightElevation: 0,

@@ -76,6 +76,12 @@ String optionLabel(L l, Object v) => switch ('$v') {
 /// A profile's name in the UI language.
 String profileName(L l, Profile p) => optionLabel(l, p.id);
 
+/// A profile's options in one line for a card (ayanamsa · node · houses · year), without the year's day count.
+String profileSummary(L l, Profile p) =>
+    [for (final k in ['ayanamsa', 'node', 'houses', 'year']) optionLabel(l, p.options[k]!)]
+        .join(' · ')
+        .replaceAll(RegExp(r'\s*\(?\d{3}\.\d+(?: दिन)?\)?'), '');
+
 /// English display names of option values (reports and logs; screens use [optionLabel]).
 const optionLabels = {
   'lahiri': 'Lahiri', 'kp_new': 'KP New', 'kp_old': 'KP Old', 'raman': 'Raman',

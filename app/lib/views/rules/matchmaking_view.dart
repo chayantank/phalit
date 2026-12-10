@@ -63,7 +63,7 @@ class MatchmakingScreen extends StatefulWidget {
   /// The two D1 charts as drawn (the shell's chart widget), or none.
   final Widget? groomChart, brideChart;
 
-  /// Above the names, scrolling away with the result (the shell's partner search).
+  /// Above the result, scrolling away with it: the shell's वर / वधू slots, which then replace the names and swap.
   final Widget? top;
 
   @override
@@ -87,7 +87,7 @@ class _MatchmakingScreenState extends State<MatchmakingScreen> {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    final g0 = widget.groomName ?? l.rulesGroom, b0 = widget.brideName ?? l.rulesBride;
+    final g0 = widget.groomName ?? l.rulesGroom, b0 = widget.brideName ?? l.pol2Bride;
     final (gName, bName) = _swapped ? (b0, g0) : (g0, b0);
     final (gChart, bChart) = _swapped ? (widget.brideChart, widget.groomChart) : (widget.groomChart, widget.brideChart);
     // the names, swap and ayanamsa scroll away with the result: in a short pane (landscape phone, large text) they
@@ -95,12 +95,15 @@ class _MatchmakingScreenState extends State<MatchmakingScreen> {
     final names = Padding(
         padding: const EdgeInsets.all(Space.m),
         child: Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          Text('${l.rulesGroom}: $gName · ${l.rulesBride}: $bName', style: Theme.of(context).textTheme.labelLarge),
-          OutlinedButton.icon(
-            onPressed: () => _update(() => _swapped = !_swapped),
-            icon: const Icon(Icons.swap_horiz, size: 18),
-            label: Text(l.rulesSwap),
-          ),
+          // a [top] (the shell's वर / वधू slots) names both and swaps them itself
+          if (widget.top == null) ...[
+            Text('${l.rulesGroom}: $gName · ${l.pol2Bride}: $bName', style: Theme.of(context).textTheme.labelLarge),
+            OutlinedButton.icon(
+              onPressed: () => _update(() => _swapped = !_swapped),
+              icon: const Icon(Icons.swap_horiz, size: 18),
+              label: Text(l.rulesSwap),
+            ),
+          ],
           OptionChip(label: l.ayanamsa, value: _aya, items: {for (final a in ayanamsas) a: optionLabel(l, a)},
               onChanged: (v) => _update(() => _aya = v)),
         ]),
@@ -162,7 +165,7 @@ class MatchmakingView extends StatelessWidget {
     final m = match;
     final l = L.of(context);
     final t = Terms.of(context);
-    final g = groomName ?? l.rulesGroom, b = brideName ?? l.rulesBride;
+    final g = groomName ?? l.rulesGroom, b = brideName ?? l.pol2Bride;
 
     // Values arrive as the glossary's English names (signs, stars, planets) or as table words (varna, yoni ...).
     String value(String koota, String v) => switch (koota) {

@@ -24,7 +24,7 @@ Future<AppSettings> _app(WidgetTester t, Size size, {String? lang}) async {
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
   final db = ChartDb.memory()..save(sampleChart());
-  final s = AppSettings(db);
+  final s = AppSettings(db)..homePlace = WorkspaceState.placeOf(sampleChart()); // Pune, chosen as home
   if (lang != null) s.language = lang;
   await t.pumpWidget(KundliApp(settings: s, engine: FakeEngine(), dbPath: ':memory:'));
   await t.pumpAndSettle();

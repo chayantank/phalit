@@ -160,9 +160,14 @@ class ClientAvatar extends StatelessWidget {
   /// Ticked (a selection): a check mark in place of the letters.
   final bool selected;
 
+  /// The app's one rule: the first letters of the first and last words ("Ram Kumar Sharma" → "RS"), as the desktop
+  /// rail shows them; "?" for no name.
   static String initials(String name) {
-    final words = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
-    return words.take(2).map((w) => w.characters.first.toUpperCase()).join();
+    final w = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+    if (w.isEmpty) return '?';
+    // Devanagari: two syllables read as a word ("रामि"), so the first one alone
+    if (RegExp(r'[\u0900-\u097F]').hasMatch(w.first)) return w.first.characters.first;
+    return [w.first, if (w.length > 1) w.last].map((x) => x.characters.first.toUpperCase()).join();
   }
 
   @override
@@ -237,7 +242,7 @@ class ClientActionsSheet extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.m),
               child: Row(children: [
-                ClientAvatar(c.name, size: 48),
+                ClientAvatar(chartName(l, c), size: 48),
                 const SizedBox(width: Space.m),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

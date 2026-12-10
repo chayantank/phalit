@@ -188,7 +188,12 @@ void main() {
         ));
         await t.pumpAndSettle();
         final l = lookupL(Locale(lang));
-        for (final text in [l.dataYourData, l.dataRestore, l.dataExportCsv, l.dataAutoCopies, l.dataView, l.dataSaveShare]) {
+        if (touch) {
+          // a phone: Settings is a list of pages; Data and backup opens on its own, under its title
+          await t.tap(find.byKey(const ValueKey('settings_data')));
+          await t.pumpAndSettle();
+        }
+        for (final text in [l.pol3DataBackup, l.dataRestore, l.dataExportCsv, l.dataAutoCopies, l.dataView, l.dataSaveShare]) {
           await t.scrollUntilVisible(find.text(text), 200, scrollable: find.byType(Scrollable).first);
           expect(find.text(text), findsOneWidget, reason: text);
         }

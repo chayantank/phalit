@@ -316,7 +316,8 @@ class _KpViewState extends State<KpView> {
       ]),
       // what the question is about (the verdict is judged for this event only): the common events one tap away
       Wrap(spacing: Space.s, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
-        Text(event == null ? l.v102vEventChoose : l.kpEvent, style: Theme.of(context).textTheme.labelLarge),
+        // one label either way: a picked chip must not move the others
+        Text(l.v102vEventChoose, style: Theme.of(context).textTheme.labelLarge),
         for (final id in [...quickEvents, if (event != null && !quickEvents.contains(event)) event!])
           if (kpEventInfos.containsKey(id))
             ChoiceChip(
@@ -408,7 +409,7 @@ class _KpViewState extends State<KpView> {
                         selected: h.chartId == o?.chartId,
                         onTap: () => reopen(h),
                         semanticLabel: '${utDate(h.jdUt)}, ${l.kpHorary} ${h.number}, ${h.question}, '
-                            '${judgment(h)}. ${l.kpHoraryOpen}',
+                            '${judgment(h)}${Terms.of(context).hindi ? '।' : '.'} ${l.kpHoraryOpen}',
                       ),
                   ],
                 ),

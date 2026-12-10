@@ -17,13 +17,12 @@ final _today = <Object, rs.PanchangView?>{};
 final _todayRunning = <Object, Future<void>>{};
 
 /// Today's tithi, nakshatra, yoga, karana, vara, sunrise and sunset and Rahu kalam at [place]; off the UI thread,
-/// once a day. [onTap]: the full panchang. [onPickPlace]: a "choose place" link (no home place set yet).
+/// once a day. [onTap]: the full panchang. Only for a chosen home place: see [TodayPrompt].
 class TodayStrip extends StatelessWidget {
-  const TodayStrip({super.key, required this.place, required this.profile, required this.onTap, this.onPickPlace});
+  const TodayStrip({super.key, required this.place, required this.profile, required this.onTap});
   final Place place;
   final Profile profile;
   final VoidCallback onTap;
-  final VoidCallback? onPickPlace;
 
   @override
   Widget build(BuildContext context) {
@@ -112,17 +111,6 @@ class TodayStrip extends StatelessWidget {
                         )
                       : null,
                 ),
-              // no home place yet: the place to choose, under the times it decides
-              if (onPickPlace != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: Space.s),
-                  child: OutlinedButton.icon(
-                    key: const ValueKey('pickHomePlace'),
-                    onPressed: onPickPlace,
-                    icon: const Icon(Icons.place_outlined, size: 18),
-                    label: Text(l.onb2PickPlace),
-                  ),
-                ),
             ]),
           ),
         ),
@@ -131,11 +119,50 @@ class TodayStrip extends StatelessWidget {
   }
 }
 
-/// The home's feature tiles: an icon over a label, as many columns as fit at the text size (4 on a phone, 2-3 at
-/// large text, 6 in landscape); a row is as tall as its tallest label, so nothing clips.
+/// The today card before a home place is chosen: no panchang for a guessed city, the city to choose instead.
+class TodayPrompt extends StatelessWidget {
+  const TodayPrompt({super.key, required this.onPick});
+  final VoidCallback onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), tt = Theme.of(context).textTheme, tok = context.tokens;
+    return Padding(
+      key: const ValueKey('todayPrompt'),
+      padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.l, Space.s),
+      child: Material(
+        color: tok.selection,
+        borderRadius: BorderRadius.circular(Radii.panel),
+        child: Padding(
+          padding: const EdgeInsets.all(Space.xl),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              Icon(Icons.wb_sunny_outlined, color: tok.accent),
+              const SizedBox(width: Space.m),
+              Expanded(child: Text(l.pol1PickCityPrompt, style: tt.titleSmall!.copyWith(color: tok.accent))),
+            ]),
+            const SizedBox(height: Space.l),
+            OutlinedButton.icon(
+              key: const ValueKey('pickHomePlace'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52), backgroundColor: tok.panel),
+              onPressed: onPick,
+              icon: const Icon(Icons.place_outlined),
+              label: Text(l.pol1PickCity, style: tt.titleSmall),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// The feature tiles: an icon over a label, as many columns as fit at the text size (4 on a phone, 2-3 at
+/// large text, 6 in landscape); a row is as tall as its tallest label, so nothing clips. [compact] (home, under the
+/// clients): a smaller icon with no disc around it.
 class FeatureGrid extends StatelessWidget {
-  const FeatureGrid(this.tiles, {super.key});
+  const FeatureGrid(this.tiles, {super.key, this.compact = false});
   final List<(String id, IconData icon, String label, VoidCallback onTap)> tiles;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -148,7 +175,7 @@ class FeatureGrid extends StatelessWidget {
         final fit = box.maxWidth / (76 * scale);
         final cols = [6, 4, 3].firstWhere((n) => n <= fit, orElse: () => 2);
         Widget tile((String, IconData, String, VoidCallback) x) => Padding(
-          padding: const EdgeInsets.all(Space.s),
+          padding: EdgeInsets.all(compact ? Space.xs : Space.s),
           child: Material(
             color: tok.panel,
             shape: RoundedRectangleBorder(
@@ -160,16 +187,21 @@ class FeatureGrid extends StatelessWidget {
               customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.panel)),
               onTap: x.$4,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(Space.xs, Space.l, Space.xs, Space.m),
+                padding: compact
+                    ? const EdgeInsets.fromLTRB(Space.xs, Space.m, Space.xs, Space.s)
+                    : const EdgeInsets.fromLTRB(Space.xs, Space.l, Space.xs, Space.m),
                 child: Column(children: [
-                  DecoratedBox(
-                    decoration: BoxDecoration(color: tok.selection, shape: BoxShape.circle),
-                    child: Padding(
-                      padding: const EdgeInsets.all(Space.m + Space.xs),
-                      child: Icon(x.$2, size: 24, color: tok.accent),
+                  if (compact)
+                    Icon(x.$2, size: 22, color: tok.accent)
+                  else
+                    DecoratedBox(
+                      decoration: BoxDecoration(color: tok.selection, shape: BoxShape.circle),
+                      child: Padding(
+                        padding: const EdgeInsets.all(Space.m + Space.xs),
+                        child: Icon(x.$2, size: 24, color: tok.accent),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: Space.m),
+                  SizedBox(height: compact ? Space.xs : Space.m),
                   // one long word ("Ashtakavarga") shrinks to fit rather than breaking mid-word
                   x.$3.contains(' ')
                       ? Text(x.$3, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,

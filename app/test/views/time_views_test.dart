@@ -37,6 +37,9 @@ Future<void> show(WidgetTester t, Widget view, {Size size = const Size(1280, 900
 
 Finder text(String s) => find.textContaining(s, findRichText: true);
 
+/// A panchang limb's row by its label; the running one also says "now".
+Finder limb(String s) => find.bySemanticsLabel(RegExp('^${RegExp.escape(s)}(, now)?\$'));
+
 /// Latin words left on screen in the Hindi UI, beyond technical names that stay as they are.
 Set<String> latinWords(WidgetTester t) => {
       for (final e in find.byWidgetPredicate((w) => w is Text || w is SelectableText).evaluate())
@@ -180,18 +183,18 @@ void main() {
 
   testWidgets('panchang: limbs, sunrise and kalas in local time', (t) async {
     await show(t, PanchangView(lat: 13.0, lon: 77.58, tz: 'Asia/Kolkata', cursor: cursor));
-    expect(text('07-12-2026, Monday'), findsOneWidget);
+    expect(text('07-12-2026, Monday'), findsWidgets);
     expect(find.text('06:30'), findsWidgets); // sunrise
     expect(find.text('17:51'), findsWidgets); // sunset
-    expect(find.bySemanticsLabel('Tithi: Chaturdashi, Krishna paksha (waning) – 08-12-2026 04:13'), findsOneWidget);
-    expect(find.bySemanticsLabel('Tithi: Amavasya, Krishna paksha (waning) – 09-12-2026 06:21'), findsOneWidget);
-    expect(find.bySemanticsLabel('Nakshatra: Vishakha – 15:48'), findsOneWidget);
-    expect(find.bySemanticsLabel('Nakshatra: Anuradha – 08-12-2026 18:16'), findsOneWidget);
-    expect(find.bySemanticsLabel('Yoga: Atiganda – 07:46'), findsOneWidget);
-    expect(find.bySemanticsLabel('Yoga: Sukarma – 08-12-2026 08:06'), findsOneWidget);
-    expect(find.bySemanticsLabel('Karana: Vishti (Bhadra) – 15:15'), findsOneWidget);
-    expect(find.bySemanticsLabel('Karana: Shakuni – 08-12-2026 04:13'), findsOneWidget);
-    expect(find.bySemanticsLabel('Karana: Chatushpada – 08-12-2026 17:15'), findsOneWidget);
+    expect(limb('Tithi: Chaturdashi, Krishna paksha (waning) – 08-12-2026 04:13'), findsOneWidget);
+    expect(limb('Tithi: Amavasya, Krishna paksha (waning) – 09-12-2026 06:21'), findsOneWidget);
+    expect(limb('Nakshatra: Vishakha – 15:48'), findsOneWidget);
+    expect(limb('Nakshatra: Anuradha – 08-12-2026 18:16'), findsOneWidget);
+    expect(limb('Yoga: Atiganda – 07:46'), findsOneWidget);
+    expect(limb('Yoga: Sukarma – 08-12-2026 08:06'), findsOneWidget);
+    expect(limb('Karana: Vishti (Bhadra) – 15:15'), findsOneWidget);
+    expect(limb('Karana: Shakuni – 08-12-2026 04:13'), findsOneWidget);
+    expect(limb('Karana: Chatushpada – 08-12-2026 17:15'), findsOneWidget);
     expect(text('Karttika, Amanta'), findsOneWidget);
     expect(text('Parabhava, Saka 1948 expired'), findsOneWidget);
     expect(find.bySemanticsLabel('Rahu kalam: 07:55 – 09:20'), findsOneWidget);
@@ -204,7 +207,7 @@ void main() {
   testWidgets('Hindi: names from the glossary, no English left', (t) async {
     await show(t, PanchangView(lat: 13.0, lon: 77.58, tz: 'Asia/Kolkata', cursor: cursor), hindi: true);
     expect(text('सोमवार'), findsWidgets);
-    expect(find.bySemanticsLabel('तिथि: चतुर्दशी, कृष्ण पक्ष – 08-12-2026 04:13'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('^तिथि: चतुर्दशी, कृष्ण पक्ष – 08-12-2026 04:13')), findsOneWidget);
     expect(text('कार्तिक'), findsOneWidget);
     expect(latinWords(t), isEmpty);
     await expectLater(find.byType(PanchangView), matchesGoldenFile('../goldens/views_time_panchang_hi.png'));

@@ -3,8 +3,15 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <group android:translateX="40.239" android:translateY="75.224" android:scaleX="0.05970" android:scaleY="-0.05970">
-        <path android:pathData="M142 268Q142 318 160.0 352.5Q178 387 229 423Q265 448 283.0 466.0Q301 484 307.5 500.5Q314 517 314 537Q314 568 290.5 585.0Q267 602 226 602Q184 602 142.5 589.0Q101 576 58 554L5 663Q54 690 111.0 707.0Q168 724 236 724Q341 724 398.5 676.0Q456 628 456 547Q456 486 427.0 444.0Q398 402 339 360Q308 338 291.0 321.5Q274 305 267.5 290.0Q261 275 261 254V232H142ZM121 70Q121 116 146.0 135.0Q171 154 208 154Q242 154 267.5 135.0Q293 116 293 70Q293 26 267.5 6.5Q242 -13 208 -13Q171 -13 146.0 6.5Q121 26 121 70Z"
-        android:fillColor="#9C4A00"/>
+    <path android:pathData="M38.55,31.09 A27.63,27.63 0 0 1 69.45,31.09"
+        android:strokeColor="#FFC27A"
+        android:strokeWidth="2.54"
+        android:strokeLineCap="round"
+        android:strokeAlpha="1.0"/>
+    <path android:pathData="M66,31.09a3.45,3.45 0 1,0 6.9,0a3.45,3.45 0 1,0 -6.9,0z"
+        android:fillColor="#FFC27A"/>
+    <group android:translateX="39.375" android:translateY="79.988" android:scaleX="0.06780" android:scaleY="-0.06780">
+        <path android:pathData="M203 570Q333 570 392 510Q425 475 421.0 428.5Q417 382 391.0 353.5Q365 325 331.5 311.5Q298 298 266 286Q193 257 207 195H190Q127 231 134 288Q137 313 157.0 334.5Q177 356 199.0 369.0Q221 382 241.5 401.5Q262 421 267 442Q279 494 252.0 518.5Q225 543 188.0 543.0Q151 543 117.0 529.0Q83 515 83.0 502.5Q83 490 93.0 481.5Q103 473 115.0 468.0Q127 463 137.0 449.0Q147 435 147.0 412.5Q147 390 128.0 372.0Q109 354 81.0 354.0Q53 354 31.5 377.0Q10 400 10 434Q10 491 63.5 530.5Q117 570 203 570ZM202.5 -21.0Q164 -21 137.0 6.0Q110 33 110.0 71.5Q110 110 137.0 137.0Q164 164 202.5 164.0Q241 164 268.0 137.0Q295 110 295.0 71.5Q295 33 268.0 6.0Q241 -21 202.5 -21.0Z"
+        android:fillColor="#FFF6E8"/>
     </group>
 </vector>

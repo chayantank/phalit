@@ -27,6 +27,7 @@ Set<String> latinWords(WidgetTester t) => {
           m[0]!,
     }.difference(const {
       'Ramesh', 'Kumar', 'Pune', 'Maharashtra', 'New', 'Delhi', // the chart's own data; New Delhi is the default Now place
+      'RK', // the chart's initials on its avatar (the matching slot)
       'IST', 'UT', 'UTC', 'JD', 'KP', 'KSK', 'AK', 'BPHS', 'PD', 'MC', 'SD', 'PVR', 'Swiss', 'Ephemeris', 'Ctrl', 'Shift',
       'Alt', 'Esc', 'Tab', 'Enter', 'Space', 'EN', 'English', 'Hindi', // keys and the language switch
       'AL', 'UL', // Jaimini pada codes (A1 = AL), shown beside their Hindi names
@@ -44,7 +45,9 @@ Future<void> _app(WidgetTester t, {String lang = 'hi'}) async {
   t.view.physicalSize = const Size(1600, 1000);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
-  final s = AppSettings(ChartDb.memory()..save(sampleChart()))..language = lang;
+  final s = AppSettings(ChartDb.memory()..save(sampleChart()))
+    ..language = lang
+    ..homePlace = pune; // chosen: the Now chart is never at a guessed place
   await t.pumpWidget(KundliApp(settings: s, engine: FakeEngine(), dbPath: ':memory:'));
   await t.pumpAndSettle();
 }

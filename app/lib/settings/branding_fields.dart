@@ -10,16 +10,22 @@ import 'app_settings.dart';
 import 'monogram.dart';
 import 'practice.dart';
 
+enum BrandingPart { practice, report }
+
 const _maxImageBytes = 2 * 1024 * 1024;
 
 /// Your practice (the report letterhead and the app's practice mark): name, title, both in Hindi, contact, logo or
 /// monogram, signature, "Prepared by"; saved in settings as it is typed. With [preview], the letterhead beside the
 /// fields (wide) or below them (narrow).
 class BrandingFields extends StatefulWidget {
-  const BrandingFields({super.key, required this.settings, this.onChanged, this.preview = true});
+  const BrandingFields({super.key, required this.settings, this.onChanged, this.preview = true, this.part});
   final AppSettings settings;
   final VoidCallback? onChanged;
   final bool preview;
+
+  /// Only the who (name, title, contact: [BrandingPart.practice]) or only the report's look (logo, signature,
+  /// notices: [BrandingPart.report]), as Settings' pages on a phone split them; null: all. Both show the preview.
+  final BrandingPart? part;
 
   @override
   State<BrandingFields> createState() => _BrandingFieldsState();
@@ -99,7 +105,9 @@ class _BrandingFieldsState extends State<BrandingFields> {
     final tt = Theme.of(context).textTheme;
     final (logo, wordmark) = (s.practiceLogo, s.practiceWordmark);
     final initials = (latinInitials(s.practiceName), '');
+    final who = widget.part != BrandingPart.report, look = widget.part != BrandingPart.practice;
     final fields = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (who) ...[
       _text(l.brandName, s.practiceName, (v) => s.practiceName = v, type: TextInputType.name, fill: AutofillHints.name),
       _text(l.brandTitle, s.practiceTitle, (v) => s.practiceTitle = v, hint: l.brandTitleHint),
       _text(l.brandNameHi, s.practiceNameHi, (v) => s.practiceNameHi = v),
@@ -115,6 +123,8 @@ class _BrandingFieldsState extends State<BrandingFields> {
       _text(l.brandWebsite, s.practiceWebsite, (v) => s.practiceWebsite = v, type: TextInputType.url, fill: AutofillHints.url),
       _text(l.brandAddress, s.practiceAddress, (v) => s.practiceAddress = v,
           type: TextInputType.streetAddress, fill: AutofillHints.fullStreetAddress, last: true),
+      ],
+      if (look) ...[
       _image(l.flowLogo, logo, l.flowNoLogo, l.flowLogoSet((logo.length / 1024).ceil()), l.flowChooseLogo,
           l.flowRemoveLogo, (b) => s.practiceLogo = b,
           preview: logo.isEmpty ? null : PracticeLogo(s, size: 32)),
@@ -177,6 +187,7 @@ class _BrandingFieldsState extends State<BrandingFields> {
           _changed();
         },
       )),
+      ],
       if (_error != null) Notice(_error!, tone: Tone.bad),
     ]);
     if (!widget.preview) return fields;

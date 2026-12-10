@@ -192,7 +192,7 @@ void main() {
     await _open(t, const Size(1280, 800));
     expect(find.descendant(of: find.byType(CircleAvatar), matching: find.text('RK')), findsOneWidget);
     expect(find.descendant(of: find.byType(CircleAvatar), matching: find.byIcon(Icons.schedule)), findsOneWidget);
-    expect(WorkspaceState.initials('आशा वर्मा'), 'आव');
+    expect(WorkspaceState.initials('आशा वर्मा'), 'आ'); // one Devanagari syllable
     expect(WorkspaceState.initials('Cher'), 'C');
   });
 

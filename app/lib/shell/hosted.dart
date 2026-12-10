@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../charts/kundli_chart.dart' show ChartHit;
+import '../clients/client_actions.dart' show ClientAvatar;
 import '../data/db.dart';
 import '../data/engine.dart';
 import '../entry/birth_entry_dialog.dart' show showBirthEntry;
@@ -49,10 +50,12 @@ Widget dashaView(Focused f) {
 Widget transitView(Focused f) =>
     TransitView(key: _key('transit', f.natal), chart: _timeChart(f.natal), cursor: f.cursor, style: f.chart.style);
 
-Widget panchangView(Focused f) => PanchangView(key: _key('panchang', f.natal), lat: f.rec.lat, lon: f.rec.lon,
-    tz: tzOf(f.rec), cursor: f.cursor, sunrise: f.natal.profile.sunrise,
-    natalJd: f.natal.rec.kind == 'now' ? null : f.natal.rec.jdUt, ayanamsa: f.natal.profile.ayanamsa,
-    country: f.rec.country, admin1: f.rec.admin1);
+Widget panchangView(Focused f) => Builder(
+  builder: (context) => PanchangView(key: _key('panchang', f.natal), lat: f.rec.lat, lon: f.rec.lon,
+      tz: tzOf(f.rec), cursor: f.cursor, sunrise: f.natal.profile.sunrise,
+      natalJd: f.natal.rec.kind == 'now' ? null : f.natal.rec.jdUt, ayanamsa: f.natal.profile.ayanamsa,
+      country: f.rec.country, admin1: f.rec.admin1, place: placeTextOf(Terms.of(context), f.rec).split(',').first),
+);
 
 // These views follow the chart's ayanamsa and node but count houses by whole sign whatever the profile: the houses
 // chip says so with a lock, not a banner over each.
@@ -165,8 +168,10 @@ void showRulesFor(BuildContext context, Focused f, ChartHit hit) {
   );
 }
 
-/// Matchmaking of the focused chart with another chart from the database; groom and bride by the charts' sex.
-/// Never blank: without a partner it says what to do and offers a type-ahead, recent charts and "New chart".
+/// Matchmaking of the focused chart with another chart from the database, in two slots: वर (groom) and वधू (bride).
+/// The open chart takes its slot by its sex; the other slot is the partner's, picked from a sheet that lists the
+/// opposite sex first (a same-sex chart stays pickable, after them) or made new. One tap swaps the slots.
+/// Never blank: without a partner it says what to do and suggests charts.
 class MatchPane extends StatefulWidget {
   const MatchPane(this.f, this.db, {super.key});
   final Focused f;
@@ -178,6 +183,7 @@ class MatchPane extends StatefulWidget {
 
 class _MatchPaneState extends State<MatchPane> {
   String? other;
+  bool? _meBride; // null: by the charts' sex; set by a swap
 
   Future<void> _newPartner() async {
     final c = await showBirthEntry(context, widget.f.engine, profileId: widget.f.rec.profileId, db: widget.db,
@@ -187,42 +193,210 @@ class _MatchPaneState extends State<MatchPane> {
     setState(() => other = c.id);
   }
 
+  /// The partner's slot: [others] in the order given (the wanted sex first), "New chart" on top.
+  Future<void> _choose(List<ChartRecord> others, String want, String slot) async {
+    final title = L.of(context).pol2MatchChoose(slot);
+    final id = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (_) => _PartnerSheet(others: others, want: want, title: title),
+    );
+    if (!mounted || id == null) return;
+    if (id == _PartnerSheet.newChart) return _newPartner();
+    setState(() => other = id);
+  }
+
   @override
   Widget build(BuildContext context) {
     final me = widget.f.natal.rec;
     final others = widget.db.list().where((c) => c.id != me.id).toList();
     final o = others.where((c) => c.id == other).firstOrNull;
     final l = L.of(context);
-    void pick(String id) => setState(() => other = id);
-    final bar = Padding(
+    final tok = context.tokens;
+    final tt = Theme.of(context).textTheme;
+    // the bride is whichever chart is female; with the open chart's sex unset, a male partner makes it the bride
+    final meBride = _meBride ?? (me.sex == 'f' || (me.sex != 'm' && o?.sex == 'm'));
+    final want = meBride ? 'm' : 'f';
+    final partnerSlot = meBride ? l.rulesGroom : l.pol2Bride;
+    final suggested = [...others]..sort((a, b) => (a.sex == want ? 0 : 1).compareTo(b.sex == want ? 0 : 1));
+    void choose() => _choose(suggested, want, partnerSlot);
+
+    Widget slot(String label, ChartRecord? c, {required bool partner}) {
+      final row = Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.s),
+        child: Row(children: [
+          SizedBox(width: 48, child: Text(label, style: tt.labelLarge!.copyWith(color: tok.muted))),
+          if (c != null) ...[
+            ClientAvatar(c.name, size: 32),
+            const SizedBox(width: Space.s),
+            Expanded(child: Text(c.name, style: tt.titleMedium, maxLines: 2, overflow: TextOverflow.ellipsis)),
+            if (partner) Icon(Icons.expand_more, color: tok.muted),
+          ] else
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                // a keyboard (tablet, desktop): type the name; a phone: the picker sheet
+                child: MediaQuery.sizeOf(context).width >= 600
+                    ? MatchPartnerPicker(
+                        charts: {for (final c in suggested) c.id: c.name},
+                        value: null,
+                        onChanged: (id) => setState(() => other = id),
+                      )
+                    : FilledButton.tonalIcon(
+                  key: const ValueKey('matchChoose'),
+                  onPressed: choose,
+                  icon: const Icon(Icons.person_search, size: 18),
+                  label: Text(l.pol2MatchChoose(label)),
+                ),
+              ),
+            ),
+        ]),
+      );
+      if (partner && c != null) {
+        return Semantics(
+          button: true,
+          label: '$label: ${c.name}',
+          excludeSemantics: true,
+          child: InkWell(key: const ValueKey('matchPartner'), onTap: choose, child: row),
+        );
+      }
+      return row;
+    }
+
+    final (g, b) = meBride ? (o, me) : (me, o);
+    final slots = Padding(
+      key: const ValueKey('matchSlots'),
       padding: const EdgeInsets.all(Space.m),
-      child: Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
-        MatchPartnerPicker(charts: {for (final c in others) c.id: c.name}, value: o?.id, onChanged: pick),
-        OutlinedButton.icon(onPressed: _newPartner, icon: const Icon(Icons.add, size: 18), label: Text(l.newChart)),
-      ]),
-    );
-    if (o == null) {
-      // the opposite sex first: the likely partners
-      final recent = [...others]..sort((a, b) => (a.sex != null && a.sex != me.sex ? 0 : 1).compareTo(b.sex != null && b.sex != me.sex ? 0 : 1));
-      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        bar,
-        Expanded(
-          child: EmptyState(
-            l.matchPickPartner,
-            action: Wrap(spacing: Space.s, runSpacing: Space.s, alignment: WrapAlignment.center, children: [
-              for (final c in recent.take(6)) ActionChip(label: Text(c.name), onPressed: () => pick(c.id)),
+      child: Material(
+        color: tok.panel,
+        shape: RoundedRectangleBorder(
+          side: BorderSide(color: tok.line),
+          borderRadius: BorderRadius.circular(Radii.panel),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              slot(l.rulesGroom, g, partner: g != me),
+              Divider(height: 1, color: tok.line),
+              slot(l.pol2Bride, b, partner: b != me),
             ]),
           ),
+          IconButton(
+            key: const ValueKey('matchSwap'),
+            tooltip: l.rulesSwap,
+            icon: const Icon(Icons.swap_vert),
+            onPressed: () => setState(() => _meBride = !meBride),
+          ),
+        ]),
+      ),
+    );
+    if (o == null) {
+      return ListView(children: [
+        slots,
+        Padding(
+          padding: const EdgeInsets.all(Space.l),
+          child: Column(children: [
+            Text(l.matchPickPartner, textAlign: TextAlign.center, style: tt.bodyMedium!.copyWith(color: tok.muted)),
+            const SizedBox(height: Space.m),
+            Wrap(spacing: Space.s, runSpacing: Space.s, alignment: WrapAlignment.center, children: [
+              for (final c in suggested.take(6))
+                ActionChip(
+                  key: ValueKey('suggest ${c.id}'),
+                  label: Text(c.name),
+                  onPressed: () => setState(() => other = c.id),
+                ),
+              ActionChip(avatar: const Icon(Icons.add, size: 18), label: Text(l.newChart), onPressed: _newPartner),
+            ]),
+          ]),
         ),
       ]);
     }
-    // the bride is whichever chart is female; with the open chart's gender unset, a male partner makes it the bride
-    final (g, b) = me.sex == 'f' || (me.sex != 'm' && o.sex == 'm') ? (o, me) : (me, o);
     final f = widget.f;
     // both D1 charts in the focused chart's style
     Widget d1(ChartRecord r) => chartOf(context, Focused(OpenChart(r)..style = f.chart.style, f.engine, f.cursor));
-    // the search scrolls away with the result: on a phone it would keep a band of the screen
-    return MatchmakingScreen(key: ValueKey('${g.id} ${b.id}'), groom: birthOf(g), bride: birthOf(b),
-        groomName: g.name, brideName: b.name, groomChart: d1(g), brideChart: d1(b), top: bar);
+    // the slots scroll away with the result: on a phone they would keep a band of the screen
+    return MatchmakingScreen(key: ValueKey('${g!.id} ${b!.id}'), groom: birthOf(g), bride: birthOf(b),
+        groomName: g.name, brideName: b.name, groomChart: d1(g), brideChart: d1(b), top: slots);
+  }
+}
+
+/// The partner's charts to pick from: a search, "New chart", then [others] as given (the wanted sex first), each
+/// with its sex, birth date and place; the other sex's rows muted. Pops the chart's id, or [newChart].
+class _PartnerSheet extends StatefulWidget {
+  const _PartnerSheet({required this.others, required this.want, required this.title});
+  final List<ChartRecord> others;
+  final String want, title;
+  static const newChart = '+';
+
+  @override
+  State<_PartnerSheet> createState() => _PartnerSheetState();
+}
+
+class _PartnerSheetState extends State<_PartnerSheet> {
+  String q = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final t = Terms.of(context);
+    final tok = context.tokens;
+    final shown = [
+      for (final c in widget.others)
+        if (q.isEmpty || c.name.toLowerCase().contains(q) || placeTextOf(t, c).toLowerCase().contains(q)) c,
+    ];
+    String sex(String? s) => switch (s) {
+      'm' => l.male,
+      'f' => l.female,
+      _ => '',
+    };
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom), // above the keyboard
+      child: SafeArea(
+        top: false,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .85),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.s),
+              child: Text(widget.title, style: Theme.of(context).textTheme.titleMedium),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.l),
+              child: TextField(
+                decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: l.rulesChooseChart),
+                onChanged: (s) => setState(() => q = s.trim().toLowerCase()),
+              ),
+            ),
+            Flexible(
+              child: ListView(shrinkWrap: true, children: [
+                ListTile(
+                  leading: const Icon(Icons.add),
+                  title: Text(l.newChart),
+                  onTap: () => Navigator.pop(context, _PartnerSheet.newChart),
+                ),
+                for (final c in shown)
+                  ListTile(
+                    key: ValueKey('partner ${c.id}'),
+                    leading: ClientAvatar(c.name),
+                    title: Text(c.name),
+                    subtitle: Text(
+                      [
+                        if (sex(c.sex).isNotEmpty) sex(c.sex),
+                        dmy(naive(c.birthLocal)),
+                        placeTextOf(t, c).split(',').first,
+                      ].join(' · '),
+                      style: c.sex == widget.want ? null : TextStyle(color: tok.muted),
+                    ),
+                    onTap: () => Navigator.pop(context, c.id),
+                  ),
+              ]),
+            ),
+          ]),
+        ),
+      ),
+    );
   }
 }

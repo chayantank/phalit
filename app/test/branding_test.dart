@@ -299,9 +299,21 @@ void main() {
         await settle(t);
         await t.pumpAndSettle();
         expect(find.byType(SettingsScreen), findsOneWidget);
-        expect(find.byType(LetterheadPreview), findsOneWidget);
+        final phone = size.width < 600; // a list of pages: About, then Your practice, each on its own
+        Future<void> open(String page) async {
+          if (!phone) return;
+          if (find.byKey(ValueKey('settings_$page')).evaluate().isEmpty) {
+            Navigator.of(t.element(find.byType(SettingsScreen).last)).pop();
+            await t.pumpAndSettle();
+          }
+          await t.tap(find.byKey(ValueKey('settings_$page')));
+          await t.pumpAndSettle();
+        }
+        await open('about');
         expect(find.text(lang == 'hi' ? '$_nameHi के लिए बनाया गया' : 'Made for $_name'), findsOneWidget);
         expect(find.textContaining('Chayan Tank'), findsWidgets, reason: 'the open-source copyright stays');
+        await open('practice');
+        expect(find.byType(LetterheadPreview), findsOneWidget);
         // the preview follows the fields
         await t.enterText(find.widgetWithText(TextFormField, '+91 00000 00000'), '+91 33333 33333');
         await t.pumpAndSettle();
@@ -314,6 +326,7 @@ void main() {
         expect(inPreview(find.byType(PracticeLogo)), marks ? findsNothing : findsOneWidget);
         expect(inPreview(find.text(hi ? _titleHi : _title)), findsOneWidget);
         if (marks) {
+          await open('report'); // a phone: the logos are on the Reports page
           await _decode(t);
           expect(find.text(hi ? 'नाम सहित लोगो (चौड़ा)' : 'Logo with name (wide)'), findsOneWidget);
           expect(_showing(_mark), findsWidgets, reason: 'the square mark beside its picker');

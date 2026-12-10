@@ -146,11 +146,7 @@ class _FirstRunWizardState extends State<FirstRunWizard> {
                           if (p.id == defaultProfileId) StatusTag(l.defaultLabel, tone: Tone.accent),
                         ]),
                         const SizedBox(height: Space.s),
-                        Text(
-                          [for (final k in ['ayanamsa', 'node', 'houses', 'year']) optionLabel(l, p.options[k]!)]
-                              .join(' · '),
-                          style: tt.bodySmall!.copyWith(color: tok.muted),
-                        ),
+                        Text(profileSummary(l, p), style: tt.bodySmall!.copyWith(color: tok.muted)),
                       ]),
                     ),
                 ], width: narrow ? double.infinity : 260),
@@ -592,7 +588,8 @@ class _HomePlacePickerState extends State<HomePlacePicker> {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final tt = Theme.of(context).textTheme;
-    String label(Place p) => [p.name, ?p.admin1, ?p.country].join(', ');
+    // in Hindi the atlas's Hindi names, as the new-chart place field shows them
+    String label(Place p) => placeLabel(p, hindi: Terms.of(context).hindi);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       TextField(
         autofocus: true,
@@ -601,7 +598,7 @@ class _HomePlacePickerState extends State<HomePlacePicker> {
         onSubmitted: (_) => _hits.isEmpty ? null : _pick(_hits.first),
       ),
       for (final p in _hits.take(6))
-        ListTile(dense: true, title: Text(label(p)), subtitle: Text(p.tz), onTap: () => _pick(p)),
+        ListTile(title: Text(label(p)), onTap: () => _pick(p)),
       if (_picked != null)
         Padding(
           padding: const EdgeInsets.only(top: Space.m),
@@ -621,11 +618,11 @@ class HomePlaceDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     return AlertDialog(
-      title: Text(l.frameHomePlace),
+      title: Text(l.pol1HomeTitle),
       content: SizedBox(
         width: 420,
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(l.frameHomeHelp, style: Theme.of(context).textTheme.bodySmall),
+          Text(l.pol1HomeHelp, style: Theme.of(context).textTheme.bodyMedium),
           const SizedBox(height: Space.m),
           HomePlacePicker(engine: engine, current: current, onPicked: (p) => Navigator.pop(context, p)),
         ]),

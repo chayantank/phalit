@@ -239,8 +239,10 @@ class _EventPickerState extends State<_EventPicker> {
       trailing: e.id == widget.current ? const Icon(Icons.check) : null,
       onTap: () => Navigator.pop(context, e.id),
     );
-    // a bottom sheet: up to 85 % of the height, clear of the system navigation bar
-    return SafeArea(
+    // a bottom sheet: up to 85 % of the height, clear of the system navigation bar and above the keyboard
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SafeArea(
       top: false,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .85),
@@ -294,6 +296,7 @@ class _EventPickerState extends State<_EventPicker> {
           ],
         ),
       ),
+    ),
     );
   }
 }
@@ -329,7 +332,7 @@ class HoraryAnswer extends StatelessWidget {
     return Semantics(
       liveRegion: true,
       container: true,
-      label: '${l.kpEventName(event)}: $word. $why',
+      label: '${l.kpEventName(event)}: $word${t.hindi ? '।' : '.'} $why', // Hindi ends a sentence with a danda
       excludeSemantics: true,
       child: Container(
         key: const ValueKey('horaryAnswer'),

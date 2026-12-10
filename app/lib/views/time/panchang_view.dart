@@ -3,6 +3,8 @@
 /// 24 horas, month and year; with a natal chart, tara bala and chandra bala at the cursor.
 library;
 
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -26,6 +28,7 @@ class PanchangView extends StatefulWidget {
     this.ayanamsa = 'lahiri',
     this.country,
     this.admin1,
+    this.place,
   });
 
   final double lat, lon;
@@ -46,6 +49,10 @@ class PanchangView extends StatefulWidget {
 
   /// The place's country code and state: the regional time rules (old Indian dates).
   final String? country, admin1;
+
+  /// The place's name as the header says it ("भोपाल"): with the date, the first line, so a reading never leaves
+  /// in doubt where and for which day it is.
+  final String? place;
 
   @override
   State<PanchangView> createState() => _PanchangViewState();
@@ -120,11 +127,18 @@ class _PanchangViewState extends State<PanchangView> {
         options,
       ]),
     );
-    List<DenseRow> limb(String label, List<rs.Limb> v, String Function(int i) name) => [
-          for (var i = 0; i < v.length; i++)
-            DenseRow([i == 0 ? label : '', name(i), at(v[i].end)],
-                semanticLabel: '$label: ${name(i)} – ${at(v[i].end)}'),
-        ];
+    final cursorJd = jdOf(widget.cursor);
+    // the running limb (the first not ended at the cursor): on the "now" background, in bold, and "now" in words
+    // where the limb's column is free (a word in the name column would widen the table past a phone's width)
+    List<DenseRow> limb(String label, List<rs.Limb> v, String Function(int i) name) {
+      final cur = v.indexWhere((x) => cursorJd < x.end.jd);
+      return [
+        for (var i = 0; i < v.length; i++)
+          DenseRow([i == 0 ? label : (i == cur ? const NowMark() : ''), name(i), at(v[i].end)],
+              now: i == cur, strong: i == cur,
+              semanticLabel: '$label: ${name(i)} – ${at(v[i].end)}${i == cur ? ', ${l.now.toLowerCase()}' : ''}'),
+      ];
+    }
     final limbs = PanelFrame(
       title: l.timeLimbs,
       padding: EdgeInsets.zero,
@@ -142,7 +156,6 @@ class _PanchangViewState extends State<PanchangView> {
           'rahu_kalam' => l.timeRahuKalam, 'yamagandam' => l.timeYamagandam, 'gulika_kalam' => l.timeGulikaKalam,
           'abhijit' => l.timeAbhijit, _ => id,
         };
-    final cursorJd = jdOf(widget.cursor);
     bool running(rs.Moment a, rs.Moment b) => a.jd <= cursorJd && cursorJd < b.jd;
     // start–end in one column (a phone shows every column, nothing scrolls sideways); the running one marked "now"
     String span(rs.Moment a, rs.Moment b) => '${at(a)}–${at(b)}';
@@ -170,16 +183,21 @@ class _PanchangViewState extends State<PanchangView> {
                 now: running(e.start, e.end), strong: running(e.start, e.end),
                 semanticLabel: '${t.planet(e.id)}, ${at(e.start)} – ${at(e.end)}${running(e.start, e.end) ? ', ${l.now.toLowerCase()}' : ''}'),
         ];
-    Widget eighthsNarrow() => PanelFrame(
-      title: l.timeEighths,
-      padding: EdgeInsets.zero,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        DenseTable(columns: [Col(l.timeDay, width: names(l.timeDay)), Col(spanHead, numeric: true)],
-            rows: eighthRows(p.dayEighths)),
-        DenseTable(columns: [Col(l.timeNight, width: names(l.timeNight)), Col(spanHead, numeric: true)],
-            rows: eighthRows(p.nightEighths)),
-      ]),
-    );
+    // the day's and the night's tables share their column widths, so both halves line up
+    Widget eighthsNarrow() {
+      final lord = math.max(names(l.timeDay), names(l.timeNight));
+      final when = cellWidth(context, [for (final e in [...p.dayEighths, ...p.nightEighths]) span(e.start, e.end)], spanHead);
+      return PanelFrame(
+        title: l.timeEighths,
+        padding: EdgeInsets.zero,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          DenseTable(columns: [Col(l.timeDay, width: lord), Col(spanHead, numeric: true, width: when)],
+              rows: eighthRows(p.dayEighths)),
+          DenseTable(columns: [Col(l.timeNight, width: lord), Col(spanHead, numeric: true, width: when)],
+              rows: eighthRows(p.nightEighths)),
+        ]),
+      );
+    }
     final eighths = PanelFrame(
       title: l.timeEighths,
       padding: EdgeInsets.zero,
@@ -229,8 +247,25 @@ class _PanchangViewState extends State<PanchangView> {
       ]),
     );
     const gap = SizedBox(width: Space.m, height: Space.m);
+    final tt = Theme.of(context).textTheme;
+    // where and when, first: "📍 भोपाल · 10-12-2026, बुधवार"
+    final where = Semantics(
+      header: true,
+      child: Row(key: const ValueKey('panchangFor'), children: [
+        Icon(Icons.place_outlined, size: 20, color: context.tokens.accent),
+        const SizedBox(width: Space.s),
+        Expanded(
+          child: Text(
+            [?widget.place, '${dmy(DateTime.parse(p.date))}, ${fromEn(t, G.vara, p.vara)}'].join(' · '),
+            style: tt.titleMedium!.copyWith(fontWeight: FontWeight.w600),
+          ),
+        ),
+      ]),
+    );
     return LayoutBuilder(
       builder: (context, box) => ListView(padding: pad, children: [
+        where,
+        gap,
         if (box.maxWidth >= 900)
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(child: Column(children: [day, gap, limbs])),

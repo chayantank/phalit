@@ -327,8 +327,40 @@ class _ReportBuilderState extends State<ReportBuilder> {
     Navigator.of(context).push(MaterialPageRoute<void>(
       fullscreenDialog: true,
       builder: (_) => ReportPageViewer(
-        pages: pv.pages, initial: i, fine: _finePage, title: widget.chart.name, onPage: _go),
+        pages: pv.pages, initial: i, fine: _finePage, title: widget.chart.name, onPage: _go, onShare: _sendSheet),
     ));
+  }
+
+  /// The report types as a sheet, each with a line on what it holds (a bare list of names said too little).
+  Future<void> _pickType(Map<String, String> models) async {
+    final l = L.of(context);
+    final id = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.s),
+              child: Text(l.pol2ReportType, style: Theme.of(ctx).textTheme.titleMedium),
+            ),
+            for (final MapEntry(key: id, value: name) in models.entries)
+              ListTile(
+                key: ValueKey('type $id'),
+                title: Text(name),
+                subtitle: Text(l.pol2ReportTypeInfo(id)),
+                selected: id == _model,
+                trailing: id == _model ? const Icon(Icons.check) : null,
+                onTap: () => Navigator.pop(ctx, id),
+              ),
+          ]),
+        ),
+      ),
+    );
+    if (id != null && id != _model && mounted) _changed(() => _pick(id));
   }
 
   String get _clientName => _client.text.trim().isEmpty ? widget.chart.name : _client.text.trim();
@@ -466,7 +498,14 @@ class _ReportBuilderState extends State<ReportBuilder> {
 
     // model, language, paper and theme: the top bar on desktop, else above the options
     final chips = [
-      OptionChip(label: l.reportModelLabel, value: _model, items: models, onChanged: (v) => _changed(() => _pick(v))),
+      if (phone)
+        ActionChip(
+          key: const ValueKey('reportType'),
+          label: Text('${l.pol2ReportType}: ${models[_model]} ▾'),
+          onPressed: () => _pickType(models),
+        )
+      else
+        OptionChip(label: l.reportModelLabel, value: _model, items: models, onChanged: (v) => _changed(() => _pick(v))),
       OptionChip(label: l.flowReportLanguage, value: _lang!, items: reportLanguages, onChanged: (v) => _changed(() => _lang = v)),
       OptionChip(label: l.reportPaper, value: _paper, items: papers, onChanged: (v) => _changed(() => _paper = v)),
       if (!phone)
@@ -623,8 +662,13 @@ class _ReportBuilderState extends State<ReportBuilder> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Semantics(liveRegion: true, child: Text(l.flowPdfInfo(pv.pages.length, kb), style: tt.titleMedium)),
-                Text(l.reportTapToRead, style: tt.labelSmall?.copyWith(color: tok.muted)),
+                // who and what the report is first; its size is a detail
+                Text('$_clientName · ${models[_model]}', key: const ValueKey('reportHeadline'), style: tt.titleMedium),
+                Semantics(
+                  liveRegion: true,
+                  child: Text('${l.flowPdfInfo(pv.pages.length, kb)} · ${l.reportTapToRead}',
+                      style: tt.labelSmall?.copyWith(color: tok.muted)),
+                ),
                 const SizedBox(height: Space.m),
                 Expanded(
                   child: phone
@@ -692,8 +736,8 @@ class _ReportBuilderState extends State<ReportBuilder> {
         child: Scaffold(
           backgroundColor: tok.canvas,
           appBar: AppBar(
-            // phone: the name alone fits; the preview renders by itself and Share is the bar at the bottom
-            title: Text(phone ? c.name : '${l.flowReport} · ${c.name}', overflow: TextOverflow.ellipsis),
+            // phone: the preview's headline names the client and the type; Share is the bar at the bottom
+            title: Text(phone ? l.flowReport : '${l.flowReport} · ${c.name}', overflow: TextOverflow.ellipsis),
             actions: phone
                 ? [if (_busy) Text(l.flowRendering, style: tt.labelSmall), const SizedBox(width: Space.l)]
                 : [
@@ -831,6 +875,7 @@ class ReportPageViewer extends StatefulWidget {
     required this.fine,
     required this.title,
     this.onPage,
+    this.onShare,
   });
   final List<Uint8List> pages;
   final int initial;
@@ -839,6 +884,9 @@ class ReportPageViewer extends StatefulWidget {
 
   /// The page shown, as it changes.
   final ValueChanged<int>? onPage;
+
+  /// Sends the report (the send sheet), from the page being read.
+  final VoidCallback? onShare;
 
   @override
   State<ReportPageViewer> createState() => _ReportPageViewerState();
@@ -875,7 +923,18 @@ class _ReportPageViewerState extends State<ReportPageViewer> {
     final n = widget.pages.length;
     return Scaffold(
       backgroundColor: context.tokens.sunken,
-      appBar: AppBar(title: Text('${widget.title} · ${_page + 1} / $n', overflow: TextOverflow.ellipsis)),
+      appBar: AppBar(
+        title: Text('${widget.title} · ${_page + 1} / $n', overflow: TextOverflow.ellipsis),
+        actions: [
+          if (widget.onShare != null)
+            IconButton(
+              key: const ValueKey('viewerShare'),
+              tooltip: l.reportShare,
+              icon: const Icon(Icons.share),
+              onPressed: widget.onShare,
+            ),
+        ],
+      ),
       body: PageView.builder(
         controller: _pages,
         physics: _zoomed ? const NeverScrollableScrollPhysics() : null,

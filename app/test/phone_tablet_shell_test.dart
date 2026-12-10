@@ -132,6 +132,14 @@ void main() {
     expect(ws.playing, isFalse);
     expect(t.getSize(find.byTooltip('Play')).height, greaterThanOrEqualTo(48));
     await _tap(t, find.byKey(const ValueKey('timePill')));
+    // five daily steps; the rest behind More… (the chosen one named on it)
+    expect(find.byType(ChoiceChip), findsNWidgets(5));
+    for (final s in ['1 min', '1 hour', '1 day', '1 month', '1 year']) {
+      expect(find.widgetWithText(ChoiceChip, s), findsOneWidget, reason: s);
+    }
+    expect(find.widgetWithText(ChoiceChip, '1 s'), findsNothing);
+    expect(find.text('Tithi ▾'), findsOneWidget);
+    await _tap(t, find.byKey(const ValueKey('timeStepsMore')));
     expect(find.widgetWithText(ChoiceChip, '1 s'), findsOneWidget);
     expect(find.widgetWithText(ChoiceChip, 'Tithi'), findsOneWidget);
     await t.ensureVisible(find.widgetWithText(ChoiceChip, '1 week'));

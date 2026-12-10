@@ -7353,7 +7353,7 @@ abstract class L {
   /// Home matching chip: title of the chart list picking the first person
   ///
   /// In en, this message translates to:
-  /// **'Matching: pick the first chart'**
+  /// **'Matching: pick the groom or the bride'**
   String get v111MatchPickFirst;
 
   /// Phone chart menu: opens the display options sheet
@@ -7702,6 +7702,168 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Sub-sub'**
   String get uxvKpSubSubShort;
+
+  /// No description provided for @pol1PickCityPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your city to see today\'s panchang'**
+  String get pol1PickCityPrompt;
+
+  /// No description provided for @pol1PickCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose city'**
+  String get pol1PickCity;
+
+  /// No description provided for @pol1ChangeCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Change city…'**
+  String get pol1ChangeCity;
+
+  /// No description provided for @pol1HomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your city'**
+  String get pol1HomeTitle;
+
+  /// No description provided for @pol1HomeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s panchang, Rahu kalam, hora and the Now chart are worked out for this city. You can change it at any time.'**
+  String get pol1HomeHelp;
+
+  /// No description provided for @pol1Now.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get pol1Now;
+
+  /// No description provided for @pol1AllClients.
+  ///
+  /// In en, this message translates to:
+  /// **'All clients'**
+  String get pol1AllClients;
+
+  /// No description provided for @pol1Display.
+  ///
+  /// In en, this message translates to:
+  /// **'Display'**
+  String get pol1Display;
+
+  /// How many charts a list shows; zero says none
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No charts} =1{1 chart} other{{n} charts}}'**
+  String pol1ChartCount(int n);
+
+  /// No description provided for @pol1EmptyDb.
+  ///
+  /// In en, this message translates to:
+  /// **'No charts yet. Enter a birth chart, or import your client list from .jhd, CSV or .kundli.json files.'**
+  String get pol1EmptyDb;
+
+  /// Settings page: theme, text size, chart style, language
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get pol3Appearance;
+
+  /// No description provided for @pol3AppearanceSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, text size, chart style, language'**
+  String get pol3AppearanceSub;
+
+  /// Settings page: the default calculation profile for new charts
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation'**
+  String get pol3Calculation;
+
+  /// No description provided for @pol3CalculationSub.
+  ///
+  /// In en, this message translates to:
+  /// **'New charts: {profile}'**
+  String pol3CalculationSub(String profile);
+
+  /// Settings page: the report's logo, signature and notices
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get pol3Reports;
+
+  /// No description provided for @pol3ReportsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo, signature, letterhead'**
+  String get pol3ReportsSub;
+
+  /// Settings page: backup, restore, import, export
+  ///
+  /// In en, this message translates to:
+  /// **'Data and backup'**
+  String get pol3DataBackup;
+
+  /// No description provided for @pol3DataSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup, restore, import, export'**
+  String get pol3DataSub;
+
+  /// Settings page: version, licences, source code
+  ///
+  /// In en, this message translates to:
+  /// **'About the app'**
+  String get pol3AboutApp;
+
+  /// No description provided for @pol3AboutSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} · licences · source code'**
+  String pol3AboutSub(String version);
+
+  /// Settings list: Your practice, before a name is entered
+  ///
+  /// In en, this message translates to:
+  /// **'Your name and contact on reports'**
+  String get pol3PracticeSub;
+
+  /// Home place dialog: what the place is used for
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s panchang on home is worked out for this place. Change it any time.'**
+  String get pol3HomeHelp;
+
+  /// Settings › About: the app's version number
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get pol3Version;
+
+  /// Matching: the bride's slot (Hindi वधू; not कन्या, which is also a sign)
+  ///
+  /// In en, this message translates to:
+  /// **'Bride'**
+  String get pol2Bride;
+
+  /// Matching: the empty slot's button and the picker's title; slot is Groom or Bride
+  ///
+  /// In en, this message translates to:
+  /// **'Choose {slot}'**
+  String pol2MatchChoose(String slot);
+
+  /// Report screen on a phone: the report type picker
+  ///
+  /// In en, this message translates to:
+  /// **'Report type'**
+  String get pol2ReportType;
+
+  /// One line on what each report type holds, under its name in the picker
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, brief{Birth details, D1 and D9, planet positions, the running dasha, key yogas and a short reading} technical{Every table: divisional charts, shadbala, ashtakavarga, Vimshottari to two levels, KP, transits and all yogas with sources} kp{Birth details, charts, KP cusps and significators, and the Vimshottari periods} match{The couple\'s Ashtakoota score, doshas and Manglik, with both births} traditional{A cover page, birth panchang, avakhada chakra, lagna and Moon charts, positions, dashas and the reading} other{}}'**
+  String pol2ReportTypeInfo(String id);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

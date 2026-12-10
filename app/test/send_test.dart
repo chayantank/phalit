@@ -193,7 +193,7 @@ void main() {
     await t.pumpWidget(MaterialApp(
       localizationsDelegates: [L.delegate, ...GlobalMaterialLocalizations.delegates],
       supportedLocales: L.supportedLocales,
-      home: SettingsScreen(settings: s, dbPath: ':memory:'),
+      home: SettingsScreen(settings: s, dbPath: ':memory:', page: SettingsPage.display), // a phone: its own page
     ));
     await t.pumpAndSettle();
     expect(find.text('Phone: third tab'), findsOneWidget);

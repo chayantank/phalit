@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../charts/kundli_chart.dart' show ChartHit, ChartStyle;
+import '../clients/client_actions.dart' show ClientAvatar;
 import '../data/db.dart';
 import '../data/engine.dart';
 import '../entry/birth_entry_dialog.dart';
@@ -112,7 +113,7 @@ const _options = {
   Act.dashaYear: ('year', ['saura', 'sidereal_year', 'sidereal', 'savana']),
 };
 
-/// Where the Now chart opens until a home place is chosen (home page or ⚙) and no chart was saved yet: Ujjain, the
+/// Where the desktop Now chart opens until a home place is chosen (⚙; it says so with "set home"): Ujjain, the
 /// traditional prime meridian.
 const defaultHome = Place(
   id: 1253914,
@@ -194,15 +195,15 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
   Engine get engine => widget.engine;
   @override
   OpenChart? get current => open.isEmpty ? null : open[focus];
-  /// The home place; until one is set, the place of the chart opened or saved last, else [defaultHome].
-  Place get home {
-    if (widget.settings.homePlace case final p?) return p;
-    final r = db.latest();
-    if (r == null) return defaultHome;
-    return (r.placeId == null ? null : ChartDb.resolvePlace?.call(r.placeId!)) ??
-        Place(id: r.placeId ?? 0, name: r.placeName.split(',').first, admin1: r.admin1, country: r.country,
-            lat: r.lat, lon: r.lon, population: 0, tz: r.tzZone);
-  }
+  /// The home place; until one is chosen, [defaultHome] (the desktop Now chart shows it with "set home"; the phone
+  /// asks at the moment of need). Never a saved chart's place: today's times would follow the last client typed.
+  Place get home => widget.settings.homePlace ?? defaultHome;
+
+  /// A chart's birthplace as an atlas place (the atlas entry when it has one, with its Hindi name).
+  static Place placeOf(ChartRecord r) =>
+      (r.placeId == null ? null : ChartDb.resolvePlace?.call(r.placeId!)) ??
+      Place(id: r.placeId ?? 0, name: r.placeName.split(',').first, admin1: r.admin1, country: r.country,
+          lat: r.lat, lon: r.lon, population: 0, tz: r.tzZone);
 
   /// The panes of a layout preset as the user left them.
   List<PaneCol> layout(Preset p) => _layouts[p] ??= loadLayout(db, p);
@@ -289,15 +290,17 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     tz: r.tzZone,
   );
 
-  /// The chart for now at the home place, at once; F2 turns it into a saved chart.
-  void openNow() {
+  /// The chart for now at the home place (or [at]: a horary over a client's chart), at once; F2 turns it into a saved
+  /// chart.
+  void openNow({Place? at}) {
     final i = open.indexWhere((o) => o.rec.kind == 'now');
     void go() {
       cursor = DateTime.now().toUtc();
       if (i >= 0) {
+        open[i].rec = nowRecord(at ?? home, overrides: open[i].rec.overrides); // not where a horary left it
         focus = i;
       } else {
-        open.insert(0, OpenChart(nowRecord(home))..style = widget.settings.chartStyle);
+        open.insert(0, OpenChart(nowRecord(at ?? home))..style = widget.settings.chartStyle);
         focus = 0;
       }
       selected = null;
@@ -400,7 +403,8 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
   /// ⌘N: a new "Untitled" chart, its form docked in the rail; the panels show the Now chart greyed until the form
   /// is complete, then follow every change. Phone: the full-screen form. [from]: a Now chart's moment and
   /// place as the starting values (F2 on the Now chart). [prefill]: shared text for the phone form's quick entry.
-  Future<void> newChart({bool now = false, ChartRecord? from, String? prefill}) async {
+  /// [name]: the phone form's name (a home search with no match).
+  Future<void> newChart({bool now = false, ChartRecord? from, String? prefill, String? name}) async {
     if (isPhone(context)) {
       final c = await showBirthEntry(
         context,
@@ -411,6 +415,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
         suggestPlace: widget.settings.homePlace,
         db: db,
         prefill: prefill,
+        name: name,
       );
       if (c == null) return;
       db.save(c);
@@ -536,11 +541,11 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     );
   }
 
-  /// The home place the Now chart opens for (also asked in the first-run wizard).
+  /// Choose the home place: today's panchang on the phone home and the Now chart use it.
   Future<void> pickHome() async {
     final p = await showDialog<Place>(
       context: context,
-      builder: (_) => HomePlaceDialog(engine: engine, current: home),
+      builder: (_) => HomePlaceDialog(engine: engine, current: widget.settings.homePlace),
     );
     if (p == null) return;
     widget.settings.homePlace = p;
@@ -1504,12 +1509,8 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     );
   }
 
-  /// "AV" for Asha Verma: the first letters of the first and last words.
-  static String initials(String name) {
-    final w = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
-    if (w.isEmpty) return '?';
-    return [w.first, if (w.length > 1) w.last].map((x) => x.characters.first.toUpperCase()).join();
-  }
+  /// "AV" for Asha Verma: the client avatar's initials (first and last word).
+  static String initials(String name) => ClientAvatar.initials(name); // one rule app-wide
 
   /// 21/07/1990 (the rail's short date; R4 owns the app-wide date format).
   static String _shortDate(String local) => dmy(naive(local));

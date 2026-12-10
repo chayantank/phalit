@@ -172,27 +172,38 @@ void main() {
     await _done(t);
   });
 
-  testWidgets('⋮: larger and smaller text, dark mode', (t) async {
+  testWidgets('⋮ › Display: a titled sheet; text size, one theme row, language; it stays open', (t) async {
     final ws = await _app(t);
     final s = ws.widget.settings;
-    Future<void> menu(String item) async {
-      await _tap(t, find.byType(PopupMenuButton<VoidCallback>).last);
-      await _tap(t, find.text('Display (text size, theme, language)')); // grouped in a sheet
-      await _tap(t, find.text(item));
-      if (find.byType(BottomSheet).evaluate().isNotEmpty) { // text size keeps the sheet open
-        await t.binding.handlePopRoute();
-        await t.pumpAndSettle();
-      }
-    }
-
-    await menu('Larger text');
-    expect(s.zoom, closeTo(1.1, 1e-9));
-    await menu('Smaller text');
+    await _tap(t, find.byType(PopupMenuButton<VoidCallback>).last);
+    await _tap(t, find.text('Display…'));
+    expect(find.text('Display'), findsOneWidget); // titled
+    expect(find.text('Dark mode'), findsNothing); // one theme row, not a toggle and a cycle
+    expect(find.text('Theme'), findsOneWidget);
+    expect(find.text('Set home place…'), findsNothing); // the city is on home, not a display setting
+    await _tap(t, find.text('Very large'));
+    expect(s.zoom, closeTo(1.5, 1e-9));
+    await _tap(t, find.text('Normal'));
     expect(s.zoom, closeTo(1.0, 1e-9));
-    await menu('Dark mode');
+    await _tap(t, find.text('Dark'));
     expect(s.theme, AppTheme.dark);
-    await menu('Light mode');
+    await _tap(t, find.text('Light'));
     expect(s.theme, AppTheme.light);
+    expect(find.byKey(const ValueKey('displaySheet')), findsOneWidget); // still open to compare
+    await _done(t);
+  });
+
+  testWidgets('chart ⋮: short, grouped, no item that is on the page already', (t) async {
+    await _app(t);
+    await _tap(t, find.byType(PopupMenuButton<VoidCallback>).last);
+    final items = [for (final e in find.byType(PopupMenuItem<VoidCallback>).evaluate()) e.widget];
+    expect(items.length, lessThanOrEqualTo(7));
+    expect(find.byType(PopupMenuDivider), findsWidgets);
+    for (final gone in ['Report', 'Open transit chart (derived)', 'Client details', 'Settings', 'Change profile of this chart']) {
+      expect(find.descendant(of: find.byType(PopupMenuItem<VoidCallback>), matching: find.text(gone)), findsNothing,
+          reason: gone);
+    }
+    expect(find.text('Display…'), findsOneWidget);
     await _done(t);
   });
 

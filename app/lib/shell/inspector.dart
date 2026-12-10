@@ -243,6 +243,9 @@ class _InspectorState extends State<Inspector> {
             Divider(height: Space.l, color: tok.line),
             Text([for (final (k, v) in source) '$k: $v'].join('\n'), style: tt.labelSmall),
           ],
+          // in a sheet drawn to the screen's edge, the footer clears the system navigation bar (3-button or gesture);
+          // a host that already keeps clear of it (SafeArea) leaves no padding here
+          SizedBox(height: MediaQuery.paddingOf(context).bottom),
         ],
       ),
     );

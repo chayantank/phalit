@@ -34,7 +34,9 @@ Future<WorkspaceState> _app(WidgetTester t, Size size, {String lang = 'en', doub
     t.view.reset();
     t.platformDispatcher.clearTextScaleFactorTestValue();
   });
-  final s = AppSettings(ChartDb.memory()..save(sampleChart()))..language = lang;
+  final s = AppSettings(ChartDb.memory()..save(sampleChart()))
+    ..language = lang
+    ..homePlace = pune;
   await t.pumpWidget(KundliApp(settings: s, engine: FakeEngine(), dbPath: ':memory:'));
   await t.pumpAndSettle();
   final ws = t.state<WorkspaceState>(find.byType(Workspace));
@@ -151,14 +153,19 @@ void main() {
     await _done(t);
   });
 
-  testWidgets('settings at 200 % on a 360 phone: no overflow, the profiles table bar under its rows', (t) async {
+  testWidgets('settings at 200 % on a 360 phone: no overflow on the list or any page; profiles as cards', (t) async {
     final ws = await _app(t, const Size(360, 800), lang: 'hi', text: 2);
     ws.openSettings();
     await _settle(t);
     expect(t.takeException(), isNull);
-    final bar = t.getRect(find.byType(RawScrollbar).first);
-    final rows = find.descendant(of: find.byType(RawScrollbar).first, matching: find.textContaining('रमन'));
-    expect(bar.bottom, greaterThan(t.getRect(rows.first).bottom + 3));
+    for (final page in ['practice', 'display', 'calculation', 'report', 'data', 'about']) {
+      await t.tap(find.byKey(ValueKey('settings_$page')));
+      await _settle(t);
+      expect(t.takeException(), isNull, reason: page);
+      if (page == 'calculation') expect(find.byKey(const ValueKey('profile_raman')), findsOneWidget);
+      await t.tap(find.byType(BackButton));
+      await _settle(t);
+    }
     await _done(t);
   });
 

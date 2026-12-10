@@ -73,18 +73,21 @@ String weekday(Terms t, DateTime d) => t.vara(const ['soma', 'mangala', 'budha',
 /// home place offered as a chip. [requireSex]: the gender must be given (a matchmaking partner).
 Future<ChartRecord?> showBirthEntry(BuildContext context, Engine engine,
         {ChartRecord? initial, required String profileId, bool now = false, Place? suggestPlace, ChartDb? db,
-        bool requireSex = false, String? prefill}) =>
+        bool requireSex = false, String? prefill, String? name}) =>
     Navigator.of(context).push<ChartRecord>(MaterialPageRoute(
       fullscreenDialog: true,
       builder: (_) => BirthEntry(engine: engine, initial: initial, profileId: profileId, now: now,
-          suggestPlace: suggestPlace, db: db, requireSex: requireSex, prefill: prefill),
+          suggestPlace: suggestPlace, db: db, requireSex: requireSex, prefill: prefill, name: name),
     ));
 
 class BirthEntry extends StatefulWidget {
   const BirthEntry({super.key, required this.engine, this.initial, required this.profileId, this.now = false,
       this.docked = false, this.onChanged, this.onSave, this.onCancel, this.suggestPlace, this.db,
-      this.requireSex = false, this.prefill});
+      this.requireSex = false, this.prefill, this.name});
   final Engine engine;
+
+  /// A new chart's name to start with (a client searched for and not found).
+  final String? name;
 
   /// Text shared to the app (a WhatsApp message): put through quick entry on opening, for review.
   final String? prefill;
@@ -235,6 +238,7 @@ class _BirthEntryState extends State<BirthEntry> {
       }
       _resolve();
     }
+    if (c == null && widget.name != null) _name.text = widget.name!.trim();
     if (widget.now) _setNow();
     if (c == null && !widget.docked) _openNew = this;
     if (widget.prefill case final s?) {
@@ -777,6 +781,7 @@ class _BirthEntryState extends State<BirthEntry> {
                         hint: 'hh:mm',
                         error: timeBad ? l.flowBadTime : req(_time.text.isEmpty),
                         keyboard: TextInputType.datetime,
+                        formatters: const [TimeColons()],
                         onChanged: (_) => _resolve()),
                   ),
                   OutlinedButton.icon(
@@ -786,6 +791,7 @@ class _BirthEntryState extends State<BirthEntry> {
                   hint: eg(l.flowTimeHint),
                   error: timeBad ? l.flowBadTime : req(_time.text.isEmpty),
                   keyboard: TextInputType.datetime,
+                  formatters: const [TimeColons()], // 0545 → 05:45, as the date dashes itself
                   suffix: Row(mainAxisSize: MainAxisSize.min, children: [
                     IconButton(tooltip: l.entryPickTime, icon: const Icon(Icons.access_time), onPressed: _pickTime),
                     TextButton(key: const ValueKey('timeNow'), onPressed: () => setState(_setNow), child: Text(l.now)),
@@ -1198,34 +1204,66 @@ class _BirthEntryState extends State<BirthEntry> {
 
 const _signedDecimal = TextInputType.numberWithOptions(signed: true, decimal: true);
 
-/// Digits typed one after another at the end (or eight pasted) become a day-first date: "12031984" shows as
-/// "12-03-1984". A separator typed or an edit in the middle is left as typed.
-// shortcut: a year typed first without separators ("19840312") is dashed as a day too; the hint asks day first.
+/// Digits typed one after another at the end (or eight pasted) become a date: "12031984" shows as "12-03-1984". A
+/// year typed first is dashed year-first ("19840312" → "1984-03-12"): seen at once when its last two digits are no
+/// month ("1984"), else at the eighth digit ("20120512": no day-first year before 1800). A separator typed or an edit
+/// in the middle is left as typed.
 class DateDashes extends TextInputFormatter {
   const DateDashes();
 
-  static String _dashed(String digits) => [
-        digits.substring(0, digits.length.clamp(0, 2)),
-        if (digits.length > 2) digits.substring(2, digits.length.clamp(2, 4)),
-        if (digits.length > 4) digits.substring(4),
-      ].join('-');
+  static String _dashed(String digits) {
+    String cut(int a, int b) => [
+          digits.substring(0, digits.length.clamp(0, a)),
+          if (digits.length > a) digits.substring(a, digits.length.clamp(a, b)),
+          if (digits.length > b) digits.substring(b),
+        ].join('-');
+    final yearFirst = digits.length >= 4 && int.parse(digits.substring(2, 4)) > 12 ||
+        digits.length == 8 && int.parse(digits.substring(4)) < 1800 && parseDate(cut(4, 6)) != null;
+    return yearFirst ? cut(4, 6) : cut(2, 4);
+  }
 
   @override
-  TextEditingValue formatEditUpdate(TextEditingValue old, TextEditingValue now) {
-    final t = now.text;
-    if (RegExp(r'^\d{8}$').hasMatch(t) && old.text.isEmpty) {
-      final out = _dashed(t);
-      return TextEditingValue(text: out, selection: TextSelection.collapsed(offset: out.length));
-    }
-    // one digit added at the end of what this formatter made (or of bare digits)
-    if (t.length != old.text.length + 1 || !t.startsWith(old.text) || !RegExp(r'\d$').hasMatch(t)) return now;
-    final digits = t.replaceAll('-', '');
-    if (!RegExp(r'^\d{3,8}$').hasMatch(digits) || _dashed(digits.substring(0, digits.length - 1)) != old.text) {
-      return now;
-    }
-    final out = _dashed(digits);
-    return TextEditingValue(text: out, selection: TextSelection.collapsed(offset: out.length));
+  TextEditingValue formatEditUpdate(TextEditingValue old, TextEditingValue now) =>
+      _relaid(old, now, 8, _dashed, whole: RegExp(r'^\d{8}$'));
+}
+
+/// The time as the date: digits typed one after another at the end get their colons ("0545" → "05:45", "1730" →
+/// "17:30"); a first pair that is no hour starts with a one-digit hour ("545" → "05:45"). Three or four digits
+/// pasted at once are h:mm or hh:mm. Anything else (am/pm, a colon of one's own, an edit in the middle) is left
+/// as typed.
+class TimeColons extends TextInputFormatter {
+  const TimeColons();
+
+  static String _coloned(String digits) {
+    final d = digits.length >= 2 && int.parse(digits.substring(0, 2)) > 23 ? '0$digits' : digits;
+    return [
+      d.substring(0, d.length.clamp(0, 2)),
+      if (d.length > 2) d.substring(2, d.length.clamp(2, 4)),
+      if (d.length > 4) d.substring(4),
+    ].join(':');
   }
+
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue old, TextEditingValue now) =>
+      _relaid(old, now, 6, (d) => _coloned(d.length == 3 && old.text.isEmpty ? '0$d' : d),
+          whole: RegExp(r'^\d{3,4}$'));
+}
+
+/// [whole] pasted into an empty field, or one digit added at the end of what [layout] made (or of bare digits, up to
+/// [max]): the digits laid out again. Anything else is left as typed.
+TextEditingValue _relaid(TextEditingValue old, TextEditingValue now, int max, String Function(String) layout,
+    {required RegExp whole}) {
+  final t = now.text;
+  String? out;
+  if (old.text.isEmpty && whole.hasMatch(t)) {
+    out = layout(t);
+  } else if (t.length == old.text.length + 1 && t.startsWith(old.text) && RegExp(r'\d$').hasMatch(t)) {
+    final digits = t.replaceAll(RegExp('[-:]'), '');
+    if (RegExp('^\\d{2,$max}\$').hasMatch(digits) && layout(digits.substring(0, digits.length - 1)) == old.text) {
+      out = layout(digits);
+    }
+  }
+  return out == null ? now : TextEditingValue(text: out, selection: TextSelection.collapsed(offset: out.length));
 }
 
 /// 21/07/1990: how dates are typed in India.

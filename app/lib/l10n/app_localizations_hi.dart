@@ -4348,7 +4348,7 @@ class LHi extends L {
   }
 
   @override
-  String get v111MatchPickFirst => 'मिलान: पहली कुंडली चुनें';
+  String get v111MatchPickFirst => 'मिलान: वर या वधू चुनें';
 
   @override
   String get v111Display => 'दिखावट (अक्षर, थीम, भाषा)';
@@ -4548,4 +4548,114 @@ class LHi extends L {
 
   @override
   String get uxvKpSubSubShort => 'उप-उप';
+
+  @override
+  String get pol1PickCityPrompt => 'आज का पंचांग देखने के लिए अपना शहर चुनें';
+
+  @override
+  String get pol1PickCity => 'शहर चुनें';
+
+  @override
+  String get pol1ChangeCity => 'शहर बदलें…';
+
+  @override
+  String get pol1HomeTitle => 'आपका शहर';
+
+  @override
+  String get pol1HomeHelp =>
+      'आज का पंचांग, राहु काल, होरा और अभी की कुंडली इसी शहर के लिए बनते हैं। इसे कभी भी बदल सकते हैं।';
+
+  @override
+  String get pol1Now => 'अभी';
+
+  @override
+  String get pol1AllClients => 'सभी ग्राहक';
+
+  @override
+  String get pol1Display => 'दिखावट';
+
+  @override
+  String pol1ChartCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n कुंडलियाँ',
+      one: '1 कुंडली',
+      zero: 'कोई कुंडली नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pol1EmptyDb =>
+      'अभी कोई कुंडली नहीं। नई कुंडली बनाएँ, या अपने ग्राहकों की .jhd, CSV या .kundli.json फ़ाइलों से आयात करें।';
+
+  @override
+  String get pol3Appearance => 'दिखावट';
+
+  @override
+  String get pol3AppearanceSub => 'थीम, अक्षर का आकार, कुंडली शैली, भाषा';
+
+  @override
+  String get pol3Calculation => 'गणना';
+
+  @override
+  String pol3CalculationSub(String profile) {
+    return 'नई कुंडलियाँ: $profile';
+  }
+
+  @override
+  String get pol3Reports => 'रिपोर्ट';
+
+  @override
+  String get pol3ReportsSub => 'लोगो, हस्ताक्षर, लेटरहेड';
+
+  @override
+  String get pol3DataBackup => 'डेटा और बैकअप';
+
+  @override
+  String get pol3DataSub => 'बैकअप, पुनर्स्थापना, आयात, निर्यात';
+
+  @override
+  String get pol3AboutApp => 'ऐप के बारे में';
+
+  @override
+  String pol3AboutSub(String version) {
+    return 'संस्करण $version · लाइसेंस · स्रोत कोड';
+  }
+
+  @override
+  String get pol3PracticeSub => 'रिपोर्ट पर आपका नाम और संपर्क';
+
+  @override
+  String get pol3HomeHelp =>
+      'होम पर आज का पंचांग इसी स्थान का दिखेगा। इसे कभी भी बदलें।';
+
+  @override
+  String get pol3Version => 'संस्करण';
+
+  @override
+  String get pol2Bride => 'वधू';
+
+  @override
+  String pol2MatchChoose(String slot) {
+    return '$slot चुनें';
+  }
+
+  @override
+  String get pol2ReportType => 'रिपोर्ट का प्रकार';
+
+  @override
+  String pol2ReportTypeInfo(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'brief': 'जन्म विवरण, लग्न व नवांश कुंडली, ग्रह स्पष्ट, चालू दशा, प्रमुख योग और संक्षिप्त फलादेश',
+      'technical': 'सभी तालिकाएँ: षोडशवर्ग, षड्बल, अष्टकवर्ग, विंशोत्तरी (2 स्तर), के.पी., गोचर और स्रोत सहित सभी योग',
+      'kp': 'जन्म विवरण, कुंडली, के.पी. भाव संधि और कारक, विंशोत्तरी दशा',
+      'match':
+          'वर-वधू का अष्टकूट गुण मिलान, दोष और मांगलिक, दोनों के जन्म विवरण',
+      'traditional': 'मुखपृष्ठ, जन्म समय पंचांग, अवकहड़ा चक्र, लग्न व चंद्र कुंडली, ग्रह स्पष्ट, दशा और फलादेश',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 }

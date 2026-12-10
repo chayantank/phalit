@@ -4379,7 +4379,7 @@ class LEn extends L {
   }
 
   @override
-  String get v111MatchPickFirst => 'Matching: pick the first chart';
+  String get v111MatchPickFirst => 'Matching: pick the groom or the bride';
 
   @override
   String get v111Display => 'Display (text size, theme, language)';
@@ -4579,4 +4579,113 @@ class LEn extends L {
 
   @override
   String get uxvKpSubSubShort => 'Sub-sub';
+
+  @override
+  String get pol1PickCityPrompt => 'Choose your city to see today\'s panchang';
+
+  @override
+  String get pol1PickCity => 'Choose city';
+
+  @override
+  String get pol1ChangeCity => 'Change city…';
+
+  @override
+  String get pol1HomeTitle => 'Your city';
+
+  @override
+  String get pol1HomeHelp =>
+      'Today\'s panchang, Rahu kalam, hora and the Now chart are worked out for this city. You can change it at any time.';
+
+  @override
+  String get pol1Now => 'Now';
+
+  @override
+  String get pol1AllClients => 'All clients';
+
+  @override
+  String get pol1Display => 'Display';
+
+  @override
+  String pol1ChartCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n charts',
+      one: '1 chart',
+      zero: 'No charts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pol1EmptyDb =>
+      'No charts yet. Enter a birth chart, or import your client list from .jhd, CSV or .kundli.json files.';
+
+  @override
+  String get pol3Appearance => 'Appearance';
+
+  @override
+  String get pol3AppearanceSub => 'Theme, text size, chart style, language';
+
+  @override
+  String get pol3Calculation => 'Calculation';
+
+  @override
+  String pol3CalculationSub(String profile) {
+    return 'New charts: $profile';
+  }
+
+  @override
+  String get pol3Reports => 'Reports';
+
+  @override
+  String get pol3ReportsSub => 'Logo, signature, letterhead';
+
+  @override
+  String get pol3DataBackup => 'Data and backup';
+
+  @override
+  String get pol3DataSub => 'Backup, restore, import, export';
+
+  @override
+  String get pol3AboutApp => 'About the app';
+
+  @override
+  String pol3AboutSub(String version) {
+    return 'Version $version · licences · source code';
+  }
+
+  @override
+  String get pol3PracticeSub => 'Your name and contact on reports';
+
+  @override
+  String get pol3HomeHelp =>
+      'Today\'s panchang on home is worked out for this place. Change it any time.';
+
+  @override
+  String get pol3Version => 'Version';
+
+  @override
+  String get pol2Bride => 'Bride';
+
+  @override
+  String pol2MatchChoose(String slot) {
+    return 'Choose $slot';
+  }
+
+  @override
+  String get pol2ReportType => 'Report type';
+
+  @override
+  String pol2ReportTypeInfo(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'brief': 'Birth details, D1 and D9, planet positions, the running dasha, key yogas and a short reading',
+      'technical': 'Every table: divisional charts, shadbala, ashtakavarga, Vimshottari to two levels, KP, transits and all yogas with sources',
+      'kp': 'Birth details, charts, KP cusps and significators, and the Vimshottari periods',
+      'match': 'The couple\'s Ashtakoota score, doshas and Manglik, with both births',
+      'traditional': 'A cover page, birth panchang, avakhada chakra, lagna and Moon charts, positions, dashas and the reading',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 }

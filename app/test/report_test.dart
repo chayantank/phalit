@@ -63,7 +63,7 @@ void main() {
     final settings = AppSettings(ChartDb.memory())..practiceName = 'Acharya Demo Jyotish';
     final chart = sampleChart();
     final e = await _open(t, settings, chart, size: const Size(1440, 2400)); // tall: every option is built
-    expect(find.text('2 pages · 1 KB'), findsOneWidget); // the preview renders on open, no button needed
+    expect(find.textContaining('2 pages · 1 KB'), findsOneWidget); // the preview renders on open, no button needed
     expect(find.byType(Image), findsNWidgets(3)); // two thumbnails and the page itself
     expect(t.widget<SwitchListTile>(find.widgetWithText(SwitchListTile, 'Include sensitive rules')).value, isFalse);
     expect(t.widget<SwitchListTile>(find.widgetWithText(SwitchListTile, 'Include broad rules')).value, isFalse);
@@ -84,7 +84,7 @@ void main() {
     await t.enterText(_field('Father'), 'Shri Mohan Kumar');
     await t.enterText(_field('Gotra'), 'Kashyap');
     await t.pumpAndSettle(const Duration(milliseconds: 400)); // the preview comes back by itself
-    expect(find.text('2 pages · 1 KB'), findsOneWidget);
+    expect(find.textContaining('2 pages · 1 KB'), findsOneWidget);
 
     final s = e.specs.last;
     expect((s.model, s.lang, s.paper, s.theme, s.bw, s.chartStyle), ('technical', 'hi', 'a5', 'traditional', true, 'south'));
@@ -200,7 +200,7 @@ void main() {
   testWidgets('a tapped page opens full screen: rendered fine, swipes to the next page, double-tap zooms', (t) async {
     final e = await _open(t, AppSettings(ChartDb.memory()), sampleChart(), size: const Size(400, 800));
     expect(e.pageRequests, [0]); // the page on screen, finer than the preview's
-    expect(find.text('Tap a page to read it full screen'), findsOneWidget);
+    expect(find.textContaining('Tap a page to read it full screen'), findsOneWidget);
     await t.tap(find.byType(PageView));
     await t.pumpAndSettle();
     expect(find.byType(ReportPageViewer), findsOneWidget);

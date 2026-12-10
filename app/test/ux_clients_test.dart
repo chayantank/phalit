@@ -136,7 +136,7 @@ void main() {
     expect(hi.uxcTrashed(1), '1 कुंडली कूड़ेदान में भेजी गई');
     expect(hi.uxcTrashed(3), '3 कुंडलियाँ कूड़ेदान में भेजी गईं');
     expect(hi.moveToTrash, contains('कूड़ेदान'));
-    expect(ClientAvatar.initials('सुनीता वर्मा'), 'सुव');
+    expect(ClientAvatar.initials('सुनीता वर्मा'), 'सु'); // one Devanagari syllable
     expect(ClientAvatar.initials('suresh patidar'), 'SP');
   });
 
@@ -325,7 +325,7 @@ void main() {
       '"follow the phone" first and the default', (t) async {
     final s = AppSettings(ChartDb.memory());
     expect(s.theme, AppTheme.system);
-    await _host(t, (_) => SettingsScreen(settings: s, dbPath: ':memory:'));
+    await _host(t, (_) => SettingsScreen(settings: s, dbPath: ':memory:', page: SettingsPage.display));
     expect(find.text('अक्षर का आकार'), findsOneWidget);
     expect(find.text('ज़ूम'), findsNothing);
     await t.ensureVisible(find.text('बड़ा'));

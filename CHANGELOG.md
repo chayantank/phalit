@@ -23,15 +23,20 @@ A redesigned phone experience for daily practice.
 - **KP on the phone:** KP can be the third bottom tab; ruling planets on one line; cusps as cards; horary events as
   one-tap chips with a clear yes / no / conditional answer.
 - **Setup:** a shorter first run with language side by side, chart style and theme as swipeable previews, and the
-  buttons always at the bottom. The home place is no longer asked; it can be set from the home screen.
+  buttons always at the bottom. The home city is no longer asked during setup; the home screen asks for it when
+  today's panchang first needs it.
+- **Settings (phone):** grouped into pages: your practice, display, calculation, reports, data and backup, and about.
 - A new app icon on every platform, with Android themed-icon support.
 
 ### Changed
 
-- Matching shows any standing dosha on the score card, next to the points.
+- Matching has groom and bride slots with a one-tap swap, and shows any standing dosha on the score card, next to
+  the points.
+- The report screen leads with the client and report type; each report type has a short description.
 - Tables on the phone (hora, kala, ashtakoot, KP cusps, transit results) fit the screen without sideways scrolling.
 - The dasha "set time" action is in the row menu, uses the period start and can be undone.
 - The new-chart form puts mobile under the name, uses the right keyboard for each field and keeps Save at the bottom.
+  Times and dates format themselves as they are typed (0545 becomes 05:45).
 - The app follows the phone's light or dark theme by default; system bars match the theme.
 
 ### Fixed
