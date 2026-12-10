@@ -32,7 +32,8 @@ class OpenChart {
 }
 
 /// What the Inspector shows: a body ('lagna', 'sun' ...), a house 1-12, or a running dasha level (0 maha ...).
-typedef Selection = ({String? planet, int? house, int? dasha});
+/// [varga]: the chart a house was tapped in (null or 1 the birth chart; [bhavaChalit] the Chalit chart).
+typedef Selection = ({String? planet, int? house, int? dasha, int? varga});
 
 /// Everything a panel needs about the focused chart, computed once per build.
 class Focused {
@@ -285,7 +286,8 @@ Widget _chartPage(BuildContext context, Focused f, int n, {bool legend = true, V
             _ => l.styleEast,
           },
         ];
-  final chart = _chart(context, f, n, onTap: f.onHit == null ? null : (h) => f.onHit!(f, h));
+  final chart = _chart(context, f, n, onTap: f.onHit == null ? null : (h) => f.onHit!(f,
+      ChartHit(house: h.house, sign: h.sign, body: h.body, isOverlay: h.isOverlay, varga: n)));
   return _chartOver(zoom == null ? chart : _Zoom(onZoom: zoom, child: chart), [
     if (lg != null)
       Padding(
@@ -540,7 +542,7 @@ class PlanetStrip extends StatelessWidget {
         children: [
           for (final r in rows)
             InkWell(
-              onTap: f.onSelect == null ? null : () => f.onSelect!((planet: r.name, house: null, dasha: null)),
+              onTap: f.onSelect == null ? null : () => f.onSelect!((planet: r.name, house: null, dasha: null, varga: null)),
               child: Container(
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: Space.s),
@@ -875,7 +877,7 @@ class PositionsPanel extends StatelessWidget {
                 '${nakshatraOf(t, r.lon)} ${r.pada}',
               ].join(', '),
               selected: f.selected?.planet == r.name,
-              onTap: f.onSelect == null ? null : () => f.onSelect!((planet: r.name, house: null, dasha: null)),
+              onTap: f.onSelect == null ? null : () => f.onSelect!((planet: r.name, house: null, dasha: null, varga: null)),
             ),
         ],
       ));

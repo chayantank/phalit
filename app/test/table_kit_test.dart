@@ -150,7 +150,7 @@ void main() {
   testWidgets('Inspector title is the name with markers, tabs in one row without Source, source as a footer', variant: _mac,
       (t) async {
     final ws = await _natal(t, const Size(1700, 1000));
-    ws.select((planet: 'saturn', house: null, dasha: null));
+    ws.select((planet: 'saturn', house: null, dasha: null, varga: null));
     await settle(t);
     final insp = find.byType(Inspector);
     expect(find.descendant(of: insp, matching: find.text('Saturn ℞')), findsOneWidget);

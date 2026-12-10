@@ -2,6 +2,24 @@
 
 All notable changes to Phalit are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.1.1
+
+### Added
+
+- A new app icon on every platform, with Android themed-icon support and icons for the launcher shortcuts.
+- Quick intake asks to confirm AM or PM when a message gives a time without morning or evening.
+
+### Fixed
+
+- Times written with romanised Hindi day parts (sham, subah, dopahar, raat and their common spellings) are read with the
+  correct AM or PM. Greetings and filler words no longer end up in the name or place.
+- The undo message after a settings change closes on its own and only applies to its own chart.
+- Panchang end times on the home screen show "tomorrow" or the date when they don't end today.
+- Sharing details again while a new-chart form is open replaces that form instead of opening another.
+- The report log no longer records a share that was cancelled, and marks sends it cannot confirm.
+- Tapping a house in a divisional chart shows that chart's house.
+- Display options (text size, theme, language) are grouped in one sheet; the chart menu is shorter.
+
 ## 1.1.0
 
 A faster phone experience for daily practice.

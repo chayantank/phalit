@@ -386,9 +386,14 @@ class _ReportBuilderState extends State<ReportBuilder> {
       final subject = '${l.reportModel(_model)} · $_clientName';
       final String via;
       switch (w) {
+        case SendWay.whatsapp when await sendToWhatsApp(b, name):
+          via = 'whatsapp';
         case SendWay.whatsapp:
-          via = await sendToWhatsApp(b, name);
-          if (via != 'whatsapp') m.showSnackBar(SnackBar(content: Text(l.sendNoWhatsApp)));
+          // said before the share sheet covers the screen, not after it
+          m.showSnackBar(SnackBar(content: Text(l.sendNoWhatsApp), duration: const Duration(seconds: 3)));
+          await Future<void>.delayed(const Duration(milliseconds: 1500));
+          if (!await shareFile(b, name, 'application/pdf')) return; // closed without picking an app: not logged
+          via = 'share';
         case SendWay.email when shareInsteadOfSave:
           await sendByEmail(b, name, email: c.email, subject: subject);
           via = 'email';

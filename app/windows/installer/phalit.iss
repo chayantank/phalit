@@ -24,6 +24,7 @@ OutputBaseFilename=phalit-{#AppVersion}-windows-x64-setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
+SetupIconFile=..\runner\resources\app_icon.ico
 UninstallDisplayIcon={app}\app.exe
 LicenseFile=..\..\..\LICENSE
 

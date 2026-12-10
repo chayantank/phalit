@@ -90,25 +90,41 @@ class _InspectorState extends State<Inspector> {
           (l.shellSource, l.shellSourceEphemeris),
         ];
       } else if (s.house != null) {
-        sign = (asc + s.house! - 1) % 12;
-        head = '${l.shellHouse} ${s.house} · ${t.bhava(s.house!)}';
-        value = t.sign(sign);
-        final here = [for (final r in f.rows.skip(1)) if (r.sign == sign) r];
+        // the house of the chart it was tapped in: a varga's own lagna and signs, or the Chalit chart's bhavas
+        final vn = s.varga ?? 1, h = s.house!;
+        List<int>? vs;
+        if (vn != 1 && vn != bhavaChalit) {
+          try {
+            vs = f.engine.vargaSigns([for (final r in f.rows) r.lon], vn);
+          } catch (_) {}
+        }
+        final chalit = vn == bhavaChalit;
+        final hs = chalit ? v.madhyas[h - 1] ~/ 30 % 12 : ((vs?.first ?? asc) + h - 1) % 12;
+        head = '${vn == 1 ? '' : '${vargaName(t, vn)} · '}${l.shellHouse} $h · ${t.bhava(h)}';
+        value = t.sign(hs);
+        final here = [
+          for (final (i, r) in f.rows.indexed.skip(1))
+            if (chalit ? r.bhava == h : (vs?[i] ?? r.sign) == hs) r,
+        ];
         facts = [
-          (l.sign, t.sign(sign)),
-          (l.shellLord, t.planet(signLords[sign])),
+          (l.sign, t.sign(hs)),
+          (l.shellLord, t.planet(signLords[hs])),
           // each occupant on its own line with its degree, sign and nakshatra (a crowded chart house may draw them
-          // without their degrees)
+          // without their degrees); in a varga, its sign there
           if (here.isEmpty) (l.shellOccupants, '–'),
           for (final r in here)
             (
               [t.planet(r.name), if (r.retro && r.name != 'rahu' && r.name != 'ketu') t.term('retrograde'),
                 if (r.combust) t.term('combust')].join(', '),
-              '${dms(r.lon % 30)} ${t.sign(r.sign)} · ${nakshatraOf(t, r.lon)} ${r.pada}',
+              vs != null
+                  ? 'D1 ${dms(r.lon % 30)} ${t.sign(r.sign)}'
+                  : '${dms(r.lon % 30)} ${t.sign(r.sign)} · ${nakshatraOf(t, r.lon)} ${r.pada}',
             ),
-          (l.houses, optionLabel(l, 'whole_sign')),
+          (l.houses, chalit ? t.term('bhava_chalit') : optionLabel(l, 'whole_sign')),
         ];
         source = [(l.shellSource, 'BPHS 3, 7')];
+        // the Aspects, Hits and Yogas tabs read the birth chart: only for its houses
+        if (vn == 1) sign = hs;
       } else if (n.view != null && s.dasha! < n.view!.dasha.length) {
         final d = n.view!.dasha[s.dasha!];
         planet = d.lord;
@@ -141,7 +157,7 @@ class _InspectorState extends State<Inspector> {
       _Tab.facts,
       if (graha) _Tab.strength,
       if (sign != null) ...[_Tab.aspects, _Tab.hits],
-      _Tab.yogas,
+      if (s?.house == null || (s?.varga ?? 1) == 1) _Tab.yogas,
     ];
     final shown = tabs.contains(tab) ? tab : _Tab.facts;
     String name(_Tab x) => switch (x) {

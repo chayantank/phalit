@@ -180,7 +180,7 @@ void main() {
     ));
     expect(find.text('+919876543210'), findsOneWidget);
     expect(find.text('ram@example.invalid'), findsOneWidget);
-    expect(find.text('08-12-2026 · Client brief · WhatsApp'), findsOneWidget);
+    expect(find.text('08-12-2026 · Client brief · Opened in WhatsApp (not confirmed)'), findsOneWidget);
     expect(find.text('Ram_brief.pdf'), findsOneWidget);
     expect(find.text('Resend last report'), findsOneWidget);
   });

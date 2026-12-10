@@ -6,6 +6,9 @@ import 'dart:ui' as ui;
 
 import 'package:app/data/db.dart';
 import 'package:app/data/engine.dart';
+import 'package:app/l10n/app_localizations.dart';
+import 'package:app/mobile/home_today.dart' show limbEnd;
+import 'package:app/src/rust/api/time.dart' as rs;
 import 'package:app/settings/app_settings.dart';
 import 'package:app/shell/app.dart';
 import 'package:app/shell/workspace.dart';
@@ -156,6 +159,16 @@ void main() {
     expect(find.textContaining('${shown.hour.toString().padLeft(2, '0')}:${shown.minute.toString().padLeft(2, '0')}'),
         findsWidgets);
     await _done(t);
+  });
+
+  test('the strip says when a limb ends after today', () {
+    final l = lookupL(const Locale('hi'));
+    rs.Moment at(int y, int m, int d, int h, int mi) =>
+        rs.Moment(jd: 0, local: DateTime.utc(y, m, d, h, mi).millisecondsSinceEpoch ~/ 1000);
+    expect(limbEnd(l, at(2026, 12, 10, 14, 22), '2026-12-10'), '14:22');
+    expect(limbEnd(l, at(2026, 12, 11, 11, 23), '2026-12-10'), 'कल 11:23');
+    expect(limbEnd(l, at(2026, 12, 12, 1, 5), '2026-12-10'), '12-12-2026 01:05');
+    expect(limbEnd(lookupL(const Locale('en')), at(2027, 1, 1, 6, 0), '2026-12-31'), 'tomorrow 06:00');
   });
 
   testWidgets('a message shared to the app opens a new chart filled from it', (t) async {

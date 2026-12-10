@@ -77,8 +77,11 @@ typedef _Filter = (String, String?);
 
 /// The chart database: a full-screen page over the workspace; returns the chart to open.
 class ChartDatabase extends StatefulWidget {
-  const ChartDatabase({super.key, required this.db, required this.engine, required this.profileId});
+  const ChartDatabase({super.key, required this.db, required this.engine, required this.profileId, this.title});
   final ChartDb db;
+
+  /// What the list is opened for, in place of its name ("Pick the first chart for matching").
+  final String? title;
   final Engine engine;
   final String profileId;
 
@@ -517,7 +520,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
         child: Scaffold(
           backgroundColor: tok.canvas,
           appBar: AppBar(
-            title: Text(l.chartDatabase),
+            title: Text(widget.title ?? l.chartDatabase),
             actions: [
               if (wide) SizedBox(width: 360, child: search),
               const SizedBox(width: Space.m),

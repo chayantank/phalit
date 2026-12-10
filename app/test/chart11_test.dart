@@ -177,7 +177,12 @@ void main() {
     final s = ws.widget.settings;
     Future<void> menu(String item) async {
       await _tap(t, find.byType(PopupMenuButton<VoidCallback>).last);
+      await _tap(t, find.text('Display (text size, theme, language)')); // grouped in a sheet
       await _tap(t, find.text(item));
+      if (find.byType(BottomSheet).evaluate().isNotEmpty) { // text size keeps the sheet open
+        await t.binding.handlePopRoute();
+        await t.pumpAndSettle();
+      }
     }
 
     await menu('Larger text');

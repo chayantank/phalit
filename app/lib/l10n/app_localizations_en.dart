@@ -4349,4 +4349,38 @@ class LEn extends L {
 
   @override
   String get sendThirdTab => 'Phone: third tab';
+
+  @override
+  String get v111AmPmCheck =>
+      'Morning or evening? The message does not say: check the time.';
+
+  @override
+  String v111Tomorrow(String time) {
+    return 'tomorrow $time';
+  }
+
+  @override
+  String get v111ReplaceForm =>
+      'Replace this form with the newly shared details? Your changes here will be lost.';
+
+  @override
+  String get v111Replace => 'Replace';
+
+  @override
+  String v111SentVia(String via) {
+    String _temp0 = intl.Intl.selectLogic(via, {
+      'whatsapp': 'Opened in WhatsApp (not confirmed)',
+      'email': 'Opened in e-mail (not confirmed)',
+      'share': 'Shared (not confirmed)',
+      'save': 'Saved',
+      'other': '$via',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get v111MatchPickFirst => 'Matching: pick the first chart';
+
+  @override
+  String get v111Display => 'Display (text size, theme, language)';
 }

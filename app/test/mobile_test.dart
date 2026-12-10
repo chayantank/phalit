@@ -7,6 +7,7 @@ import 'package:app/settings/app_settings.dart';
 import 'package:app/shell/inspector.dart';
 import 'package:app/shell/panels.dart';
 import 'package:app/shell/app.dart';
+import 'package:app/shell/shortcuts.dart' show Act;
 import 'package:app/shell/workspace.dart';
 import 'package:app/src/rust/frb_generated.dart';
 import 'package:app/reports/report_builder.dart';
@@ -192,6 +193,7 @@ void main() {
     final (s, _) = await _app(t, phone);
     expect(find.text('हि'), findsNothing);
     await _tap(t, find.descendant(of: find.byType(AppBar), matching: find.byIcon(Icons.more_vert)));
+    await _tap(t, find.text('Display (text size, theme, language)')); // the chart menu groups them in a sheet
     await _tap(t, find.text('भाषा: हिन्दी'));
     expect(s.language, 'hi');
     expect(find.text('कुंडली'), findsWidgets);
@@ -208,6 +210,44 @@ void main() {
       }
       await _done(t);
     }
+  });
+
+  testWidgets('phone: a setting\'s Undo goes after a few seconds and on leaving the screen; only for its chart',
+      (t) async {
+    final (_, ws) = await _app(t, phone);
+    ws.openChart(ws.db.list().first);
+    await settle(t);
+    await t.pumpAndSettle();
+    Future<void> change() async {
+      ws.pickOption(Act.ayanamsa);
+      await t.pumpAndSettle();
+      await t.tap(find.text('KP New').last);
+      await t.pumpAndSettle();
+      expect(find.text('Undo'), findsOneWidget);
+    }
+
+    await change();
+    await t.pump(const Duration(seconds: 7));
+    await t.pumpAndSettle();
+    expect(find.text('Undo'), findsNothing);
+    final chart = ws.current!;
+    ws.update(() => chart.rec.overrides = {});
+    await t.pumpAndSettle();
+    await change();
+    await _tap(t, find.byType(NavigationDestination).at(1)); // another tab
+    expect(find.text('Undo'), findsNothing);
+    // an Undo kept from another chart changes nothing
+    await _tap(t, find.byType(NavigationDestination).at(0));
+    ws.update(() => chart.rec.overrides = {});
+    await t.pumpAndSettle();
+    await change();
+    final undo = t.widget<SnackBarAction>(find.byType(SnackBarAction));
+    ws.openChart(ws.db.list().last);
+    undo.onPressed();
+    expect(chart.rec.overrides, {'ayanamsa': 'kp_new'});
+    await settle(t);
+    await t.pumpAndSettle();
+    await _done(t);
   });
 
   testWidgets('phone in landscape stays one view at a time; a desktop window that short does not', (t) async {
@@ -242,7 +282,7 @@ void main() {
         }
         await expectLater(t, meetsGuideline(androidTapTargetGuideline));
         // a selection opens the Inspector as a 360 dp sheet from the right
-        ws.select((planet: 'sun', house: null, dasha: null));
+        ws.select((planet: 'sun', house: null, dasha: null, varga: null));
         await settle(t);
         await t.pump(const Duration(milliseconds: 300)); // the sheet opens after the frame; then its rules load
         await settle(t);

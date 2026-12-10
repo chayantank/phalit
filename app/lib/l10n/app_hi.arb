@@ -1816,5 +1816,12 @@
   "@chart11HoraryTitle": {"placeholders": {"place": {"type": "String"}}},
   "chart11HoraryLogStandalone": "बिना कुंडली के प्रश्न",
   "chart11HoraryLogStandaloneEmpty": "अभी कोई प्रश्न नहीं सहेजा गया।",
-  "sendThirdTab": "फ़ोन: तीसरा टैब"
+  "sendThirdTab": "फ़ोन: तीसरा टैब",
+  "v111AmPmCheck": "सुबह या शाम? संदेश में नहीं लिखा है: समय जाँचें।",
+  "v111Tomorrow": "कल {time}",
+  "v111ReplaceForm": "यह फ़ॉर्म नए साझा विवरण से बदलें? यहाँ के आपके बदलाव मिट जाएंगे।",
+  "v111Replace": "बदलें",
+  "v111SentVia": "{via, select, whatsapp{WhatsApp में खोली (पुष्टि नहीं)} email{ई-मेल में खोली (पुष्टि नहीं)} share{साझा किया (पुष्टि नहीं)} save{सहेजी} other{{via}}}",
+  "v111MatchPickFirst": "मिलान: पहली कुंडली चुनें",
+  "v111Display": "दिखावट (अक्षर, थीम, भाषा)"
 }

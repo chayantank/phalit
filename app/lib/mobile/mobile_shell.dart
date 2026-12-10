@@ -15,6 +15,7 @@ import '../settings/practice.dart';
 import '../settings/profiles.dart' show optionLabel, profileById, profileName;
 import '../shell/inspector.dart';
 import '../data/db.dart' show ChartDb, ChartRecord, placeTextOf;
+import '../entry/birth_entry_dialog.dart' show closeOpenNewChart;
 import '../import/import_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../reports/report_builder.dart';
@@ -148,10 +149,11 @@ class MobileShellState extends State<MobileShell> {
     _shown = ws.current;
     home = _shown == null;
     // Android: a shared message opens a new chart filled from it; the launcher shortcuts
-    listenIntake((kind, value) {
+    listenIntake((kind, value) async {
       if (!mounted) return;
       if (kind == 'share') {
-        ws.newChart(prefill: value);
+        // one form: a new share replaces the open one's details instead of stacking another
+        if (await closeOpenNewChart() && mounted) ws.newChart(prefill: value);
       } else if (value == 'new') {
         ws.newChart();
       } else if (value == 'horary') {
@@ -220,10 +222,20 @@ class MobileShellState extends State<MobileShell> {
     if (ws.inspector) ws.update(() => ws.inspector = false);
   }
 
+  /// The screen last built (home, tab, page, chart, route on top): leaving it drops a setting's Undo.
+  (bool, int, int?, OpenChart?, bool)? _screen;
+
   @override
   Widget build(BuildContext context) {
     final c = ws.current;
     final f = c == null || home ? null : ws.focused(c);
+    // a page pushed on top counts, not the picker's own sheet closing again
+    final screen = (home, tab, view, c, ModalRoute.of(context)?.isCurrent ?? true);
+    if (_screen case (final h, final t, final v, final o, final top)
+        when (h, t, v, o) != (home, tab, view, c) || (top && !screen.$5)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => ws.dropUndo());
+    }
+    _screen = screen;
     return NavigatorPopHandler(
       onPopWithResult: (_) => _nav.currentState!.maybePop(),
       child: Navigator(
@@ -351,12 +363,15 @@ class MobileShellState extends State<MobileShell> {
     // the clients are built as they scroll in: each computes its running dasha once
     Widget client(ChartRecord r) {
       final tag = dashaTag(context, ws.engine, r);
+      // the dasha on a line of its own at the left: a trailing tag sat under the New chart button
       return ListTile(
         title: Text(chartName(l, r), overflow: TextOverflow.ellipsis),
-        subtitle: Text(_born(r), overflow: TextOverflow.ellipsis),
-        trailing: tag == null
-            ? null
-            : Text(tag, style: tt.labelMedium!.copyWith(color: context.tokens.accent)),
+        subtitle: tag == null
+            ? Text(_born(r), overflow: TextOverflow.ellipsis)
+            : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(_born(r), overflow: TextOverflow.ellipsis),
+                Text(tag, style: tt.labelMedium!.copyWith(color: context.tokens.accent)),
+              ]),
         onTap: () {
           ws.openChart(r);
           setState(() => home = false);
@@ -388,7 +403,8 @@ class MobileShellState extends State<MobileShell> {
           ]),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      // not over the search results while the keyboard is up
+      floatingActionButton: MediaQuery.viewInsetsOf(context).bottom > 0 ? null : FloatingActionButton.extended(
         // flat like the rest
         elevation: 0,
         highlightElevation: 0,
@@ -396,7 +412,8 @@ class MobileShellState extends State<MobileShell> {
         icon: const Icon(Icons.add),
         label: Text(l.newChart),
       ),
-      body: isTablet(context) && MediaQuery.sizeOf(context).width >= 720
+      // landscape: clear of the side navigation bar
+      body: SafeArea(top: false, bottom: false, child: isTablet(context) && MediaQuery.sizeOf(context).width >= 720
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -405,7 +422,7 @@ class MobileShellState extends State<MobileShell> {
                 Expanded(child: list(rows)),
               ],
             )
-          : list([...top, ...rows]),
+          : list([...top, ...rows])),
     );
   }
 
@@ -437,11 +454,13 @@ class MobileShellState extends State<MobileShell> {
     final c = await Navigator.of(ws.context).push<ChartRecord>(
       MaterialPageRoute(
         fullscreenDialog: true,
-        builder: (_) => ChartDatabase(db: ws.db, engine: ws.engine, profileId: ws.widget.settings.profileId),
+        builder: (_) => ChartDatabase(db: ws.db, engine: ws.engine, profileId: ws.widget.settings.profileId,
+            title: L.of(context).v111MatchPickFirst),
       ),
     );
     if (c == null || !mounted) return;
     ws.openChart(c);
+    _back = (home: true, chart: null); // Back from the match goes home, where it was started
     setState(() {
       home = false;
       view = ViewId.match.index;
@@ -581,7 +600,9 @@ class MobileShellState extends State<MobileShell> {
             (l.export, () => exportCharts(ws.context, [f.natal.rec], ws.db)),
             (l.closeChart, ws.closeChart),
             (l.chart11ThirdTab(kp ? l.kp : l.transit), _swapThird),
-            ..._display(l, quick: true),
+            // text size, theme and language in one sheet: the menu stays short enough to show Settings
+            (l.v111Display, () => _displaySheet(l)),
+            (l.settings, ws.openSettings),
           ]),
         ],
       ),
@@ -745,7 +766,7 @@ class MobileShellState extends State<MobileShell> {
           children: [
             for (final (i, p) in d.take(3).indexed)
               InkWell(
-                onTap: f.onSelect == null ? null : () => f.onSelect!((planet: null, house: null, dasha: i)),
+                onTap: f.onSelect == null ? null : () => f.onSelect!((planet: null, house: null, dasha: i, varga: null)),
                 child: Container(
                   constraints: BoxConstraints(minHeight: tok.control),
                   alignment: Alignment.centerLeft,
@@ -1035,6 +1056,25 @@ class MobileShellState extends State<MobileShell> {
     (l.frameSetHome, ws.pickHome),
     (l.settings, ws.openSettings),
   ];
+
+  /// The chart menu's display items as a sheet; the text size stays open for another tap.
+  void _displaySheet(L l) => showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    builder: (c) => SafeArea(
+      child: ListView(shrinkWrap: true, children: [
+        for (final (t, a) in _display(l, quick: true))
+          if (t != l.settings)
+            ListTile(
+              title: Text(t),
+              onTap: () {
+                if (t != l.chart11TextBigger && t != l.chart11TextSmaller) Navigator.pop(c);
+                a();
+              },
+            ),
+      ]),
+    ),
+  );
 
   Widget _menu(List<(String, VoidCallback)> items) => PopupMenuButton<VoidCallback>(
     onSelected: (a) => a(),

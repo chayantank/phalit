@@ -145,7 +145,7 @@ Widget phalView(Focused f) {
 /// height: its facts first, then the rules that involve it.
 void showRulesFor(BuildContext context, Focused f, ChartHit hit) {
   final planet = planetOfAbbr(hit.body?.abbr);
-  final sel = (planet: planet, house: planet == null ? hit.house : null, dasha: null);
+  final sel = (planet: planet, house: planet == null ? hit.house : null, dasha: null, varga: hit.varga);
   showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,

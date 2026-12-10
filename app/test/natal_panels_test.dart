@@ -128,7 +128,7 @@ void main() {
     expect(ws.layout(Preset.natal)[3].views, [ViewId.ashtakavarga]);
     expect(ws.db.setting('layout2_natal'), contains('"ashtakavarga"'));
 
-    ws.select((planet: 'mars', house: null, dasha: null));
+    ws.select((planet: 'mars', house: null, dasha: null, varga: null));
     await settle(t);
     await t.pumpAndSettle();
     expect(find.byType(TabBar), findsOneWidget); // the presets only: the grid is not split into tabs

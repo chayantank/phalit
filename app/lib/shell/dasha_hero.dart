@@ -122,7 +122,7 @@ class DashaPanelState extends State<DashaPanel> {
                   3 * Space.s >
               c.maxWidth;
           return InkWell(
-            onTap: f.onSelect == null ? null : () => f.onSelect!((planet: null, house: null, dasha: i)),
+            onTap: f.onSelect == null ? null : () => f.onSelect!((planet: null, house: null, dasha: i, varga: null)),
             child: Container(
               constraints: BoxConstraints(minHeight: tok.touch ? tok.control : 0), // a 48 dp target on touch
               alignment: Alignment.centerLeft,

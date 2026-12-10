@@ -13,8 +13,11 @@ export 'chart_legend.dart';
 
 /// What was tapped or activated: a house/sign, and the body under the pointer if any.
 class ChartHit {
-  const ChartHit({required this.house, required this.sign, this.body, this.isOverlay = false});
+  const ChartHit({required this.house, required this.sign, this.body, this.isOverlay = false, this.varga = 1});
   final int house;
+
+  /// The chart tapped: D[varga] (1 the birth chart; 0 the Bhava Chalit), set by the panel that draws it.
+  final int varga;
   final int sign;
   final ChartBody? body;
   final bool isOverlay;

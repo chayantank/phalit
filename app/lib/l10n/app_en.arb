@@ -2496,5 +2496,19 @@
   "chart11HoraryLogStandalone": "Questions without a chart",
   "chart11HoraryLogStandaloneEmpty": "No questions saved yet.",
   "sendThirdTab": "Phone: third tab",
-  "@sendThirdTab": {"description": "Settings: Transit or KP as the phone's third bottom tab"}
+  "@sendThirdTab": {"description": "Settings: Transit or KP as the phone's third bottom tab"},
+  "v111AmPmCheck": "Morning or evening? The message does not say: check the time.",
+  "@v111AmPmCheck": {"description": "New chart: quick entry filled a time of 1-12 o'clock with no am/pm or day part"},
+  "v111Tomorrow": "tomorrow {time}",
+  "@v111Tomorrow": {"description": "Home panchang strip: an end time on the next day", "placeholders": {"time": {"type": "String"}}},
+  "v111ReplaceForm": "Replace this form with the newly shared details? Your changes here will be lost.",
+  "@v111ReplaceForm": {"description": "New chart: a message was shared while the form had the user's own changes"},
+  "v111Replace": "Replace",
+  "@v111Replace": {"description": "New chart: replace the open form with the shared details"},
+  "v111SentVia": "{via, select, whatsapp{Opened in WhatsApp (not confirmed)} email{Opened in e-mail (not confirmed)} share{Shared (not confirmed)} save{Saved} other{{via}}}",
+  "@v111SentVia": {"description": "Reports sent log: how a report left the app; the phone cannot confirm a send", "placeholders": {"via": {"type": "String"}}},
+  "v111MatchPickFirst": "Matching: pick the first chart",
+  "@v111MatchPickFirst": {"description": "Home matching chip: title of the chart list picking the first person"},
+  "v111Display": "Display (text size, theme, language)",
+  "@v111Display": {"description": "Phone chart menu: opens the display options sheet"}
 }

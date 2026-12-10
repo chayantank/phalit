@@ -15,7 +15,7 @@ import '../ui/ui.dart';
 import 'form_row.dart';
 import 'quick_parse.dart';
 
-export 'quick_parse.dart' show parseQuickLine;
+export 'quick_parse.dart' show parseQuickLine, quickTimeUnsure;
 
 const _monthNames = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september',
   'october', 'november', 'december'];
@@ -118,7 +118,16 @@ class BirthEntry extends StatefulWidget {
   State<BirthEntry> createState() => _BirthEntryState();
 }
 
+/// A message shared while a new chart's form is open on the phone: that form closes for a fresh one, asking first
+/// when it holds the user's own changes. False: the user kept the open form (the message is dropped).
+Future<bool> closeOpenNewChart() async => _BirthEntryState._openNew?._closeForShare() ?? Future.value(true);
+
 class _BirthEntryState extends State<BirthEntry> {
+  /// The new chart's full-screen form on screen, if any.
+  static _BirthEntryState? _openNew;
+
+  /// The form right after a shared message filled it: only changes after that are the user's.
+  String? _shared;
   final _name = TextEditingController();
   final _date = TextEditingController();
   final _time = TextEditingController();
@@ -151,6 +160,9 @@ class _BirthEntryState extends State<BirthEntry> {
   Map<String, Object?>? _wantChoice; // the saved reading, to preselect when editing
   final _quick = TextEditingController();
   bool _quickBad = false, _tried = false;
+
+  /// The time quick entry filled without morning/evening in the message: asked to be checked while it is unchanged.
+  String? _unsureTime;
 
   /// Birth details found on the clipboard, offered as a chip. Read once, only when a new chart's form opens.
   String? _clip;
@@ -224,9 +236,14 @@ class _BirthEntryState extends State<BirthEntry> {
       _resolve();
     }
     if (widget.now) _setNow();
+    if (c == null && !widget.docked) _openNew = this;
     if (widget.prefill case final s?) {
       _quick.text = s;
-      WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _quickFill(s) : null);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _quickFill(s);
+        _shared = _snapshot;
+      });
     } else if (c == null && !widget.now && defaultTargetPlatform == TargetPlatform.android) {
       _readClipboard();
     }
@@ -250,6 +267,7 @@ class _BirthEntryState extends State<BirthEntry> {
 
   @override
   void dispose() {
+    if (_openNew == this) _openNew = null;
     _nameFocus.dispose();
     super.dispose();
   }
@@ -353,6 +371,7 @@ class _BirthEntryState extends State<BirthEntry> {
     if (name.isNotEmpty) _name.text = name;
     _date.text = dmy(d);
     _time.text = '${two(h)}:${two(m)}${sec == 0 ? '' : ':${two(sec)}'}';
+    _unsureTime = quickTimeUnsure(s) ? _time.text : null;
     if (place.isNotEmpty) {
       _place.text = place;
       if (!_manual) {
@@ -500,6 +519,33 @@ class _BirthEntryState extends State<BirthEntry> {
         ],
       ),
     );
+  }
+
+  Future<bool> _closeForShare() async {
+    if (!mounted) return true;
+    if (_snapshot != (_shared ?? _start)) {
+      final l = L.of(context);
+      final go = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(l.v111ReplaceForm),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(c, true),
+              style: TextButton.styleFrom(foregroundColor: Theme.of(c).colorScheme.error),
+              child: Text(l.v111Replace),
+            ),
+            FilledButton(onPressed: () => Navigator.pop(c, false), child: Text(l.entryKeepEditing)),
+          ],
+        ),
+      );
+      if (go != true) return false;
+    }
+    if (!mounted) return true;
+    final nav = Navigator.of(context), route = ModalRoute.of(context);
+    nav.popUntil((r) => r == route);
+    nav.pop();
+    return true;
   }
 
   /// Leaving: a changed form asks first (Keep editing / Discard).
@@ -691,6 +737,11 @@ class _BirthEntryState extends State<BirthEntry> {
           ]),
         ),
       ),
+      if (_unsureTime != null && _unsureTime == _time.text)
+        Padding(
+          padding: EdgeInsets.only(left: indent, bottom: Space.s),
+          child: Notice(l.v111AmPmCheck, key: const ValueKey('ampmCheck')),
+        ),
       KeyedSubtree(
         key: _placeKey,
         child: !_manual ? _placeSearch(l, row, hintStyle, docked) : _manualPlace(l, row, field, eg),

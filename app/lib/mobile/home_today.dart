@@ -48,10 +48,10 @@ class TodayStrip extends StatelessWidget {
   Widget _strip(BuildContext context, rs.PanchangView v) {
     final l = L.of(context), t = Terms.of(context), tt = Theme.of(context).textTheme, tok = context.tokens;
     final jd = jdOf(DateTime.now());
-    // the limb running now, with its end ("शुक्ल पंचमी 14:22 तक")
+    // the limb running now, with its end ("शुक्ल पंचमी 14:22 तक"; after today "कल 11:23 तक" or the date)
     String limb(List<rs.Limb> ls, String Function(int i) name) {
       final i = ls.indexWhere((x) => x.end.jd > jd);
-      return i < 0 ? '' : '${name(i)} (${l.shellUntil(hm(ls[i].end))})';
+      return i < 0 ? '' : '${name(i)} (${l.shellUntil(limbEnd(l, ls[i].end, v.date))})';
     }
 
     final rahu = v.kalas.where((k) => k.id == 'rahu_kalam').firstOrNull;
@@ -89,6 +89,14 @@ class TodayStrip extends StatelessWidget {
       ),
     );
   }
+}
+
+/// When a panchang limb ends, seen from [today] (the strip's date, YYYY-MM-DD): "11:23" today, "tomorrow 11:23",
+/// else with the date: an end at 11:23 read at 17:44 must not look already past.
+String limbEnd(L l, rs.Moment m, String today) {
+  final w = wall(m), d = DateTime.parse(today);
+  final days = DateTime.utc(w.year, w.month, w.day).difference(DateTime.utc(d.year, d.month, d.day)).inDays;
+  return days == 0 ? hm(m) : days == 1 ? l.v111Tomorrow(hm(m)) : '${dmy(w)} ${hm(m)}';
 }
 
 final _dashaOf = <String, (List<String>, double)?>{};

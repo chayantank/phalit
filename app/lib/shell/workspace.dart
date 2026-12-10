@@ -621,21 +621,31 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     if (v == null || v == now || !mounted) return;
     final before = c.rec.overrides;
     setOption(a, v);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(l.frameSetFor(name, optionLabel(l, v))),
-          action: SnackBarAction(
-            label: l.frameUndo,
-            onPressed: () {
-              setState(() => c.rec.overrides = before);
-              _persist(c.rec);
-            },
-          ),
+    final m = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    // a few seconds, and gone on leaving this screen (dropUndo): an Undo seen elsewhere would change this chart blind
+    final bar = _undo = m.showSnackBar(
+      SnackBar(
+        content: Text(l.frameSetFor(name, optionLabel(l, v))),
+        duration: const Duration(seconds: 6),
+        persist: false,
+        action: SnackBarAction(
+          label: l.frameUndo,
+          onPressed: () {
+            if ((current?.parent ?? current) != c) return; // only the chart it was made for, while on screen
+            setState(() => c.rec.overrides = before);
+            _persist(c.rec);
+          },
         ),
-      );
+      ),
+    );
+    bar.closed.whenComplete(() => _undo == bar ? _undo = null : null);
   }
+
+  /// The Undo snackbar of the last setting change, while it is up.
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _undo;
+
+  /// Navigation: the setting's Undo belongs to the screen it was made on.
+  void dropUndo() => _undo?.close();
 
   /// The KP workbench is on screen: it always uses KP New, Placidus and the mean node.
   /// On the phone and tablet: the KP page is open.
@@ -931,7 +941,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
 
   void _hit(ChartHit h) {
     final p = planetOfAbbr(h.body?.abbr);
-    select((planet: p, house: p == null ? h.house : null, dasha: null));
+    select((planet: p, house: p == null ? h.house : null, dasha: null, varga: h.varga));
   }
 
   // ------------------------------------------------------------------ layout

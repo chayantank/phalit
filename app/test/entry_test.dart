@@ -9,7 +9,7 @@ import 'fake_engine.dart';
 
 Future<Future<ChartRecord?> Function()> _host(WidgetTester t,
     {bool now = false, ChartDb? db, Size size = const Size(1200, 1400), bool requireSex = false, Engine? engine,
-    Locale? locale}) async {
+    Locale? locale, String? prefill}) async {
   ChartRecord? result;
   var done = false;
   t.view.physicalSize = size;
@@ -23,7 +23,7 @@ Future<Future<ChartRecord?> Function()> _host(WidgetTester t,
       builder: (c) => TextButton(
         onPressed: () async {
           result = await showBirthEntry(c, engine ?? FakeEngine(), profileId: 'parashari_lahiri', now: now, db: db,
-              requireSex: requireSex);
+              requireSex: requireSex, prefill: prefill);
           done = true;
         },
         child: const Text('go'),
@@ -102,6 +102,63 @@ void main() {
     await t.tap(find.text('Same as last: Pune, Maharashtra'));
     await t.pumpAndSettle();
     expect(find.text('Pune, Maharashtra'), findsOneWidget);
+  });
+
+  testWidgets('quick entry: a time without morning or evening is asked to be checked; romanised "sham" is evening',
+      (t) async {
+    await _host(t);
+    await t.pump();
+    await t.tap(find.text('go'));
+    await t.pumpAndSettle();
+    await t.enterText(_field('Quick entry'), 'Asha 21.6.1993 5:10 Pune');
+    await t.testTextInput.receiveAction(TextInputAction.done);
+    await t.pumpAndSettle();
+    expect(find.text('05:10'), findsOneWidget); // kept as written, never guessed
+    expect(find.byKey(const ValueKey('ampmCheck')), findsOneWidget);
+    await t.enterText(find.text('05:10'), '17:10'); // checked and changed: the note goes
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('ampmCheck')), findsNothing);
+    await t.enterText(_field('Quick entry'), 'Asha 21.6.1993 sham 5:10 Pune');
+    await t.testTextInput.receiveAction(TextInputAction.done);
+    await t.pumpAndSettle();
+    expect(find.text('17:10'), findsOneWidget);
+    expect(find.byKey(const ValueKey('ampmCheck')), findsNothing);
+  });
+
+  testWidgets('a message shared while a new chart is open replaces that form; asks first when it has changes',
+      (t) async {
+    var result = await _host(t, prefill: 'Asha 21.6.1993 sham 5:10 Pune');
+    await t.pump();
+    await t.tap(find.text('go'));
+    await t.pumpAndSettle();
+    expect(find.text('17:10'), findsOneWidget);
+    // only the shared details: closed without asking, for the next share's form
+    var closing = closeOpenNewChart();
+    await t.pumpAndSettle();
+    expect(await closing, isTrue);
+    expect(await result(), isNull);
+    expect(find.byType(BirthEntry), findsNothing);
+    expect(await closeOpenNewChart(), isTrue); // none open
+
+    result = await _host(t, prefill: 'Asha 21.6.1993 sham 5:10 Pune');
+    await t.pump();
+    await t.tap(find.text('go'));
+    await t.pumpAndSettle();
+    await t.enterText(_field('Name'), 'Asha Verma'); // the user's own change
+    closing = closeOpenNewChart();
+    await t.pumpAndSettle();
+    expect(find.text('Replace'), findsOneWidget);
+    await t.tap(find.text('Keep editing'));
+    await t.pumpAndSettle();
+    expect(await closing, isFalse);
+    expect(find.text('Asha Verma'), findsOneWidget);
+    closing = closeOpenNewChart();
+    await t.pumpAndSettle();
+    await t.tap(find.text('Replace'));
+    await t.pumpAndSettle();
+    expect(await closing, isTrue);
+    expect(find.byType(BirthEntry), findsNothing);
+    expect(await result(), isNull);
   });
 
   testWidgets('enter a chart: atlas pick, zone resolved, saved with UT', (t) async {

@@ -7319,6 +7319,48 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Phone: third tab'**
   String get sendThirdTab;
+
+  /// New chart: quick entry filled a time of 1-12 o'clock with no am/pm or day part
+  ///
+  /// In en, this message translates to:
+  /// **'Morning or evening? The message does not say: check the time.'**
+  String get v111AmPmCheck;
+
+  /// Home panchang strip: an end time on the next day
+  ///
+  /// In en, this message translates to:
+  /// **'tomorrow {time}'**
+  String v111Tomorrow(String time);
+
+  /// New chart: a message was shared while the form had the user's own changes
+  ///
+  /// In en, this message translates to:
+  /// **'Replace this form with the newly shared details? Your changes here will be lost.'**
+  String get v111ReplaceForm;
+
+  /// New chart: replace the open form with the shared details
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get v111Replace;
+
+  /// Reports sent log: how a report left the app; the phone cannot confirm a send
+  ///
+  /// In en, this message translates to:
+  /// **'{via, select, whatsapp{Opened in WhatsApp (not confirmed)} email{Opened in e-mail (not confirmed)} share{Shared (not confirmed)} save{Saved} other{{via}}}'**
+  String v111SentVia(String via);
+
+  /// Home matching chip: title of the chart list picking the first person
+  ///
+  /// In en, this message translates to:
+  /// **'Matching: pick the first chart'**
+  String get v111MatchPickFirst;
+
+  /// Phone chart menu: opens the display options sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Display (text size, theme, language)'**
+  String get v111Display;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

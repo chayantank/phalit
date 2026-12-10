@@ -125,7 +125,7 @@ void main() {
 
   testWidgets('a selection opens the Inspector as a draggable bottom sheet; closing it clears the flag', (t) async {
     final ws = await _app(t);
-    ws.select((planet: 'sun', house: null, dasha: null));
+    ws.select((planet: 'sun', house: null, dasha: null, varga: null));
     await settle(t);
     await t.pump(const Duration(milliseconds: 300));
     await _settle(t);

@@ -93,7 +93,7 @@ class ClientDetails extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: Space.s),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${sentDay(r)} · ${l.reportModel(r.model)} · ${l.sendVia(r.via)}', style: tt.bodySmall),
+                Text('${sentDay(r)} · ${l.reportModel(r.model)} · ${l.v111SentVia(r.via)}', style: tt.bodySmall),
                 Text(r.fileName, style: tt.labelSmall?.copyWith(color: context.tokens.muted)),
               ]),
             ),

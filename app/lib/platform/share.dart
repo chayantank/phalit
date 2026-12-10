@@ -50,17 +50,16 @@ Future<String> _lendable(Uint8List bytes, String name) async {
   return f.path;
 }
 
-/// Android: the PDF straight to WhatsApp, else WhatsApp Business, else the share sheet. WhatsApp then asks for the
-/// contact: Android has no public way to attach a file to one chat. 'whatsapp', or 'share' when neither is installed.
-Future<String> sendToWhatsApp(Uint8List bytes, String name) async {
+/// Android: the PDF straight to WhatsApp, else WhatsApp Business. WhatsApp then asks for the contact: Android has no
+/// public way to attach a file to one chat. False when neither is installed (the caller offers the share sheet).
+Future<bool> sendToWhatsApp(Uint8List bytes, String name) async {
   final path = await _lendable(bytes, name);
   for (final p in whatsAppPackages) {
     if (await _send.invokeMethod<bool>('sendFile', {'path': path, 'mime': 'application/pdf', 'package': p}) == true) {
-      return 'whatsapp';
+      return true;
     }
   }
-  await _send.invokeMethod<bool>('sendFile', {'path': path, 'mime': 'application/pdf'});
-  return 'share';
+  return false;
 }
 
 /// Android: the PDF to an e-mail app with [email] (the client's, if known) and [subject] filled in; the share sheet when

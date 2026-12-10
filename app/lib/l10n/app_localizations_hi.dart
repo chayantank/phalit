@@ -4318,4 +4318,38 @@ class LHi extends L {
 
   @override
   String get sendThirdTab => 'फ़ोन: तीसरा टैब';
+
+  @override
+  String get v111AmPmCheck =>
+      'सुबह या शाम? संदेश में नहीं लिखा है: समय जाँचें।';
+
+  @override
+  String v111Tomorrow(String time) {
+    return 'कल $time';
+  }
+
+  @override
+  String get v111ReplaceForm =>
+      'यह फ़ॉर्म नए साझा विवरण से बदलें? यहाँ के आपके बदलाव मिट जाएंगे।';
+
+  @override
+  String get v111Replace => 'बदलें';
+
+  @override
+  String v111SentVia(String via) {
+    String _temp0 = intl.Intl.selectLogic(via, {
+      'whatsapp': 'WhatsApp में खोली (पुष्टि नहीं)',
+      'email': 'ई-मेल में खोली (पुष्टि नहीं)',
+      'share': 'साझा किया (पुष्टि नहीं)',
+      'save': 'सहेजी',
+      'other': '$via',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get v111MatchPickFirst => 'मिलान: पहली कुंडली चुनें';
+
+  @override
+  String get v111Display => 'दिखावट (अक्षर, थीम, भाषा)';
 }

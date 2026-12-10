@@ -119,7 +119,7 @@ void main() {
   testWidgets('Inspector: title in the planet colour, five tabs; aspects, hits, strength, yogas; source footer', variant: _mac,
       (t) async {
     final ws = await _open(t, size: const Size(1700, 1000));
-    ws.select((planet: 'mars', house: null, dasha: null));
+    ws.select((planet: 'mars', house: null, dasha: null, varga: null));
     await settle(t);
     final insp = find.byType(Inspector);
     final title = find.descendant(of: insp, matching: find.text('Mars')).first;
@@ -147,10 +147,20 @@ void main() {
     expect(find.textContaining('365.2422'), findsNothing);
 
     // a house: no Strength tab
-    ws.select((planet: null, house: 4, dasha: null));
+    ws.select((planet: null, house: 4, dasha: null, varga: null));
     await settle(t);
     expect(find.descendant(of: insp, matching: find.text('Strength')), findsNothing);
     expect(find.descendant(of: insp, matching: find.text('Aspects')), findsOneWidget);
+
+    // a house tapped in D10: that varga's house (its own lagna sign and occupants), not the birth chart's
+    final f = ws.focused(ws.current!);
+    final d10 = f.engine.vargaSigns([for (final r in f.rows) r.lon], 10);
+    expect(d10.first, isNot(f.view!.asc.sign)); // the canned chart: D10 lagna differs from D1
+    ws.select((planet: null, house: 1, dasha: null, varga: 10));
+    await settle(t);
+    expect(find.descendant(of: insp, matching: find.textContaining('(D10) · House 1')), findsOneWidget);
+    expect(find.descendant(of: insp, matching: find.text(signNames[d10.first])), findsWidgets);
+    expect(find.descendant(of: insp, matching: find.text('Aspects')), findsNothing); // those read the birth chart
   });
 
   test('transit hits: runs of days in or aspecting a sign, from the cursor', () {

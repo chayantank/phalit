@@ -156,10 +156,10 @@ void main() {
     await _settle(t);
     expect(find.byType(Inspector), findsOneWidget);
     expect(ws.selected, isNotNull); // the house, or a body in it
-    ws.select((planet: null, house: 1, dasha: null));
+    ws.select((planet: null, house: 1, dasha: null, varga: null));
     await _settle(t);
     expect(find.textContaining('House 1'), findsOneWidget);
-    ws.select((planet: 'sun', house: null, dasha: null));
+    ws.select((planet: 'sun', house: null, dasha: null, varga: null));
     await _settle(t);
     // the Inspector's heading, in the Sun's colour
     expect(find.descendant(of: find.byType(Inspector), matching: find.text('Sun')), findsWidgets);

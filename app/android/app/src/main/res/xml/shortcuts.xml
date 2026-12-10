@@ -4,7 +4,7 @@
     <shortcut
         android:shortcutId="new_chart"
         android:enabled="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_shortcut_new_chart"
         android:shortcutShortLabel="@string/shortcut_new_chart">
         <intent
             android:action="io.github.chayantank.phalit.NEW_CHART"
@@ -14,7 +14,7 @@
     <shortcut
         android:shortcutId="horary"
         android:enabled="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_shortcut_horary"
         android:shortcutShortLabel="@string/shortcut_horary">
         <intent
             android:action="io.github.chayantank.phalit.HORARY"
