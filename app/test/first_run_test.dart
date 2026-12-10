@@ -1,5 +1,6 @@
 import 'package:app/charts/chart_data.dart';
 import 'package:app/data/db.dart';
+import 'package:app/mobile/mobile_shell.dart' show kpTabOn;
 import 'package:app/onboarding/first_run.dart';
 import 'package:app/settings/app_settings.dart';
 import 'package:app/shell/app.dart';
@@ -69,5 +70,30 @@ void main() {
 
     await _app(t, onboarded: true);
     expect(find.byType(FirstRunWizard), findsNothing);
+  });
+
+  testWidgets('text size and theme in one step, the wizard redrawn at the size picked; KP daily sets the third tab',
+      (t) async {
+    final s = await _app(t);
+    await t.tap(find.text('Next'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Next'));
+    await t.pumpAndSettle();
+    expect(find.text('Text size and theme'), findsWidgets);
+    final preview = find.byKey(const ValueKey('textPreview'));
+    final before = t.getSize(preview).height;
+    await t.tap(find.text('Large'));
+    await t.pumpAndSettle();
+    expect(s.zoom, closeTo(1.2, 1e-9));
+    expect(t.getSize(preview).height, greaterThan(before)); // the live preview
+    await t.tap(find.text('Dark'));
+    await t.pumpAndSettle();
+    expect(s.theme, AppTheme.dark);
+    await t.tap(find.text('Next'));
+    await t.pumpAndSettle();
+    expect(kpTabOn(s.db), isFalse); // Transit by default
+    await t.tap(find.text('Do you use KP daily?'));
+    await t.pumpAndSettle();
+    expect(kpTabOn(s.db), isTrue);
   });
 }

@@ -115,6 +115,70 @@ class _KpCuspSubLordsState extends State<KpCuspSubLords> {
         Text('${l.kpSources}: ${l.kpCuspSubSources}', style: Theme.of(context).textTheme.labelSmall),
       ]),
     );
-    return panels([(3, table), (2, detail)]);
+    // a phone: a card per cusp, two to a row, in place of the wide table
+    final tok = context.tokens;
+    final tt = Theme.of(context).textTheme;
+    Widget card(KpPoint p, double w) => SizedBox(
+      width: w,
+      child: Semantics(
+        selected: p.house == cusp,
+        button: true,
+        label: '${l.kpCuspN(p.house)}: ${t.sign(p.sign)} ${kdms(p.lon)}; ${l.starLord} ${t.planet(p.starLord)}, '
+            '${l.subLord} ${t.planet(p.subLord)}, ${l.kpSubSubLord} ${t.planet(p.subsubLord)}; '
+            '${l.kpSubLordSignifies} ${signifies(p.subLord).join(', ')}',
+        excludeSemantics: true,
+        child: Material(
+          color: p.house == cusp ? tok.selection : tok.panel,
+          shape: RoundedRectangleBorder(
+            side: BorderSide(color: p.house == cusp ? tok.accent : tok.line),
+            borderRadius: BorderRadius.circular(Radii.panel),
+          ),
+          child: InkWell(
+            onTap: () => setState(() => cusp = p.house),
+            child: Padding(
+              padding: const EdgeInsets.all(Space.s),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: Space.xs,
+                children: [
+                  Text.rich(
+                    TextSpan(children: [
+                      TextSpan(text: '${p.house}  ', style: const TextStyle(fontWeight: FontWeight.w700)),
+                      TextSpan(text: '${signText(t, p.sign)} ${kdms(p.lon)}'),
+                    ]),
+                    style: tt.bodyMedium!.merge(tabular),
+                  ),
+                  tokens(context, [p.starLord, p.subLord, p.subsubLord], strong: {p.subLord}),
+                  housePills(context, signifies(p.subLord)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final cards = PanelFrame(
+      key: const ValueKey('cuspCards'),
+      title: l.kpCuspSubLordsTitle,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          // two to a row while a card keeps 150 dp of text width
+          final two = box.maxWidth / MediaQuery.textScalerOf(context).scale(1) >= 300 + Space.s;
+          final w = two ? (box.maxWidth - Space.s) / 2 : box.maxWidth;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('${l.starLord} · ${l.subLord} · ${l.kpSubSubLord}', style: tt.labelSmall!.copyWith(color: tok.muted)),
+              const SizedBox(height: Space.s),
+              Wrap(spacing: Space.s, runSpacing: Space.s, children: [for (final p in c.cusps) card(p, w)]),
+              caption(context, l.kpCuspTapHint),
+            ],
+          );
+        },
+      ),
+    );
+    return LayoutBuilder(
+      builder: (context, box) => panels([(3, box.maxWidth < 600 ? cards : table), (2, detail)]),
+    );
   }
 }

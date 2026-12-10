@@ -121,7 +121,7 @@ class PanelFrame extends StatelessWidget {
                 onTap: () => _openPicker(context, entries),
                 borderRadius: BorderRadius.circular(Radii.control),
                 child: Container(
-                  constraints: BoxConstraints(minHeight: t.touch ? t.control : 0), // 48 dp on touch
+                  constraints: BoxConstraints(minHeight: t.touch ? t.control : 0, minWidth: t.touch ? t.control : 0), // 48 dp on touch (▾ alone beside tabs too)
                   padding: const EdgeInsets.symmetric(vertical: Space.xs),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -138,7 +138,7 @@ class PanelFrame extends StatelessWidget {
     final lead = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Flexible(child: head),
+        if (tabs == null) Flexible(child: head) else head, // beside tabs: unflexed, the row is laid out unbounded
         if (cycle != null) ...[
           const SizedBox(width: Space.s),
           icon(Icons.chevron_left, l!.uiPrevious, () => cycle(-1)),
@@ -160,8 +160,8 @@ class PanelFrame extends StatelessWidget {
               child: Align(alignment: Alignment.centerLeft, child: lead),
             )
           else
-            // the title gives way (ellipsis) before the tabs overflow a narrow panel
-            Flexible(child: lead),
+            // with tabs the lead is only ▾ (and ‹ ›): not Flexible, which would take half the row from the tabs
+            lead,
           if (tabs != null)
             Expanded(
               child: SingleChildScrollView(

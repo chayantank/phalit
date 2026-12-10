@@ -49,6 +49,7 @@ String bookIn(L l, String cite) {
         .substring(en.length)
         .replaceAll('(Mishra numbering)', '(${l.v102dRefMishra})')
         .replaceAll('ch.', l.v102dRefChapter)
+        .replaceAll(' pp. ', ' ${l.v102dRefPage} ')
         .replaceAll(' p. ', ' ${l.v102dRefPage} ')
         .replaceAll(' item ', ' ${l.v102dRefItem} ');
     return name + (r.startsWith(' v.') ? ' ${l.v102dRefVerse}${r.substring(3)}' : r);

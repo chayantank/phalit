@@ -210,7 +210,7 @@ void main() {
     debugDefaultTargetPlatformOverride = null;
   });
 
-  testWidgets('phone report builder: the preview swipes page by page; Share is the main action', (t) async {
+  testWidgets('phone report builder: the preview swipes page by page; WhatsApp is the main action', (t) async {
     final ws = await _app(t, const Size(412, 915), lang: 'hi');
     await t.runAsync(() async {
       Navigator.of(ws.context).push(MaterialPageRoute<void>(
@@ -222,7 +222,7 @@ void main() {
     await _settle(t);
     expect(find.byType(PageView), findsOneWidget);
     expect(find.text('1 / 2'), findsOneWidget);
-    expect(find.widgetWithText(FilledButton, 'PDF शेयर करें'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'WhatsApp पर भेजें'), findsOneWidget);
     await t.fling(find.byType(PageView), const Offset(-300, 0), 1000);
     await _settle(t);
     expect(find.text('2 / 2'), findsOneWidget);

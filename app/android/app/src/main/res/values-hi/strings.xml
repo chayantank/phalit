@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">कुंडली</string>
+    <string name="share_label">फलित में कुंडली बनाएं</string>
+    <string name="shortcut_new_chart">नई कुंडली</string>
+    <string name="shortcut_horary">के.पी. प्रश्न</string>
 </resources>

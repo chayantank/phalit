@@ -10,7 +10,7 @@ import 'package:sqlite3/sqlite3.dart';
 import 'db.dart';
 
 /// Written into every backup. Keep in step with pubspec.yaml `version`.
-const appVersion = '1.0.2';
+const appVersion = '1.1.0';
 
 /// How many daily safety copies are kept.
 const keepDaily = 5;
@@ -112,12 +112,12 @@ BackupInfo inspectBackup(String path) {
 
 /// Tables in parent-first order (deleted in reverse, filled forward: the foreign keys hold throughout).
 const _tables = [
-  'charts', 'tags', 'chart_tags', 'events', 'horary', 'matches', 'profiles', 'report_presets', 'layouts', 'settings',
+  'charts', 'tags', 'chart_tags', 'events', 'horary', 'report_log', 'matches', 'profiles', 'report_presets', 'layouts', 'settings',
 ];
 
 /// Restores [backupPath] into [db]. First writes an automatic copy of [db] into [safetyDir] (returned path);
 /// nothing is changed if that fails. [merge]: charts whose id is not in [db] are added, and where both have a chart
-/// the newer `modified` wins (its tags, events and horary come with it); profiles, presets and layouts missing here
+/// the newer `modified` wins (its tags, events, horary and report log come with it); profiles, presets and layouts missing here
 /// are added; settings stay. Otherwise every table is replaced by the backup's. One transaction: all or nothing.
 /// Returns (charts added or replaced, the automatic copy).
 (int, String) restoreBackup(ChartDb db, String backupPath, Directory safetyDir, {required bool merge}) {
@@ -156,6 +156,9 @@ const _tables = [
         m.execute('DELETE FROM main.events WHERE chart_id IN temp.pick');
         m.execute('INSERT INTO main.events (chart_id, date, kind, note) '
             'SELECT chart_id, date, kind, note FROM b.events WHERE chart_id IN temp.pick');
+        m.execute('DELETE FROM main.report_log WHERE chart_id IN temp.pick');
+        m.execute('INSERT INTO main.report_log (chart_id, sent, model, file_name, via, options) '
+            'SELECT chart_id, sent, model, file_name, via, options FROM b.report_log WHERE chart_id IN temp.pick');
         final h = cols('horary').join(',');
         m.execute('INSERT OR REPLACE INTO main.horary ($h) SELECT $h FROM b.horary WHERE chart_id IN temp.pick');
         for (final t in ['profiles', 'report_presets', 'layouts']) {
@@ -216,7 +219,8 @@ String? dailyBackup(ChartDb db, Directory dir, {DateTime? now}) {
 // ---------------------------------------------------------------- CSV
 
 /// Charts as CSV in the layout the CSV import reads (engine_rs/src/import.rs): name, date, time, place, lat, lon,
-/// tz (the stored UTC offset, so the birth moment round-trips exactly), gender, notes, tags (`;`-separated).
+/// tz (the stored UTC offset, so the birth moment round-trips exactly), gender, notes, tags (`;`-separated), phone,
+/// email.
 /// The place as the UI shows it ([hindi]: Devanagari). Not carried: id, folder, accuracy, profile and overrides (use a
 /// backup or `.kundli.json` for those).
 String exportCsv(List<ChartRecord> charts, {bool hindi = false}) {
@@ -232,11 +236,11 @@ String exportCsv(List<ChartRecord> charts, {bool hindi = false}) {
   }
 
   return [
-    'name,date,time,place,lat,lon,tz,gender,notes,tags',
+    'name,date,time,place,lat,lon,tz,gender,notes,tags,phone,email',
     for (final c in charts)
       [
         c.name, c.birthLocal.substring(0, 10), c.birthLocal.substring(11), c.placeFor(hindi: hindi), c.lat, c.lon,
-        offset(c.utcOffsetS), c.sex ?? '', c.notes ?? '', c.tags.join(';'),
+        offset(c.utcOffsetS), c.sex ?? '', c.notes ?? '', c.tags.join(';'), c.phone ?? '', c.email ?? '',
       ].map(cell).join(','),
   ].join('\r\n');
 }

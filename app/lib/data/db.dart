@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS charts (
   jd_ut REAL NOT NULL, accuracy TEXT, uncertainty_min INTEGER, profile_id TEXT NOT NULL,
   overrides TEXT NOT NULL DEFAULT '{}', folder TEXT, notes TEXT,
   created TEXT NOT NULL, modified TEXT NOT NULL, opened TEXT, summary_cache TEXT, deleted_at TEXT,
-  pinned INTEGER NOT NULL DEFAULT 0, place_name_hi TEXT);
+  pinned INTEGER NOT NULL DEFAULT 0, place_name_hi TEXT, phone TEXT, email TEXT);
 CREATE TABLE IF NOT EXISTS tags (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);
 CREATE TABLE IF NOT EXISTS chart_tags (chart_id TEXT NOT NULL REFERENCES charts(id) ON DELETE CASCADE,
   tag_id INTEGER NOT NULL REFERENCES tags(id), PRIMARY KEY (chart_id, tag_id));
@@ -33,14 +33,17 @@ CREATE TABLE IF NOT EXISTS report_presets (id TEXT PRIMARY KEY, name TEXT NOT NU
 CREATE TABLE IF NOT EXISTS layouts (id TEXT PRIMARY KEY, name TEXT NOT NULL, spec TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS place_names_hi (place_id INTEGER PRIMARY KEY, name_hi TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS report_log (id INTEGER PRIMARY KEY, chart_id TEXT NOT NULL REFERENCES charts(id) ON DELETE CASCADE,
+  sent TEXT NOT NULL, model TEXT NOT NULL, file_name TEXT NOT NULL, via TEXT NOT NULL, options TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS charts_birth ON charts(birth_local);
+CREATE INDEX IF NOT EXISTS report_log_chart ON report_log(chart_id, sent);
 ''';
 
 /// Columns of `charts` that a chart carries around (all of them but the cache and the trash stamp).
 const _cols = [
   'id', 'kind', 'name', 'sex', 'birth_local', 'place_name', 'place_name_hi', 'place_id', 'lat', 'lon', 'country', 'admin1',
   'tz_zone', 'tz_choice', 'utc_offset_s', 'jd_ut', 'accuracy', 'uncertainty_min', 'profile_id', 'overrides',
-  'folder', 'notes', 'created', 'modified', 'opened',
+  'folder', 'notes', 'created', 'modified', 'opened', 'phone', 'email',
 ];
 
 /// One chart. Truth = `birthLocal` (clock time as typed, "YYYY-MM-DDTHH:MM:SS", no zone) + place + `tzChoice`;
@@ -73,6 +76,8 @@ class ChartRecord {
     String? modified,
     this.opened,
     this.tags = const [],
+    this.phone,
+    this.email,
   })  : id = id ?? newId(),
         created = created ?? _now(),
         modified = modified ?? _now();
@@ -80,6 +85,9 @@ class ChartRecord {
   final String id, kind, name, birthLocal, placeName, tzZone, profileId, created;
   String modified;
   String? sex, country, admin1, accuracy, folder, notes, opened;
+
+  /// The client's mobile, `+` and digits with the country code ([normalisePhone]), and e-mail; both optional.
+  String? phone, email;
 
   /// The atlas's Hindi name of the place ("जयपुर, राजस्थान"), filled by [ChartDb.save] from [placeId]; '' = the atlas
   /// has none. Show places with [placeFor].
@@ -99,6 +107,7 @@ class ChartRecord {
         'tz_choice': tzChoice, 'utc_offset_s': utcOffsetS, 'jd_ut': jdUt, 'accuracy': accuracy,
         'uncertainty_min': uncertaintyMin, 'profile_id': profileId, 'overrides': overrides, 'folder': folder,
         'notes': notes, 'created': created, 'modified': modified, 'opened': opened, 'tags': tags,
+        'phone': phone, 'email': email,
       };
 
   /// Year-length ids saved before the rename (engine_rs dasha::canonical_year), so old charts still load.
@@ -129,6 +138,7 @@ class ChartRecord {
       overrides: _renameOldIds(obj('overrides') ?? {}), folder: opt<String>('folder'), notes: opt<String>('notes'),
       created: opt<String>('created'), modified: opt<String>('modified'), opened: opt<String>('opened'),
       tags: switch (m['tags']) { List l => l.cast<String>(), String s => s.isEmpty ? [] : s.split('\u001f'), _ => [] },
+      phone: opt<String>('phone'), email: opt<String>('email'),
     );
   }
 
@@ -140,7 +150,9 @@ class ChartRecord {
       final deva = RegExp('[\u0900-\u097F]').hasMatch(placeName);
       return (deva ? ChartDb.englishPlace?.call(placeId, placeName, lat, lon) : null) ?? placeName;
     }
-    final h = placeNameHi ?? (placeId == null ? null : ChartDb.hindiPlace?.call(placeId!));
+    // a Latin text stored as the Hindi name (charts from before v1.0.2) is no Hindi name
+    final stored = placeNameHi == null || placeNameHi!.isEmpty || _deva.hasMatch(placeNameHi!) ? placeNameHi : null;
+    final h = stored ?? (placeId == null ? null : ChartDb.hindiPlace?.call(placeId!));
     if (h != null && h.isNotEmpty) return h;
     // none stored (''), or no place id (imported and older charts: the atlas place of that name at those
     // coordinates): a real Hindi name given since, else the English name
@@ -154,6 +166,8 @@ String placeTextOf(Terms t, ChartRecord r) => r.placeFor(hindi: t.hindi);
 
 String _now() => DateTime.now().toUtc().toIso8601String();
 
+final _deva = RegExp('[\u0900-\u097F]');
+
 /// Random (version 4) UUID.
 String newId() {
   final r = Random.secure();
@@ -165,7 +179,7 @@ String newId() {
 }
 
 class ChartDb {
-  static const schemaVersion = 6;
+  static const schemaVersion = 7;
 
   ChartDb(this.db) {
     // a file from a newer app version may hold columns or meanings this one would overwrite
@@ -193,6 +207,10 @@ class ChartDb {
       // chosen for the question: cleared, so the log asks for the event instead of showing another event's verdict
       if (v < 5) db.execute('UPDATE horary SET event = NULL, verdict_cache = NULL');
       // version 6 adds place_names_hi (in _schema): the Hindi names the user gave atlas places
+      // version 7 adds the client's phone and e-mail, and report_log (in _schema): the reports given to each client
+      for (final c in ['phone', 'email']) {
+        if (!cols.contains(c)) db.execute('ALTER TABLE charts ADD COLUMN $c TEXT');
+      }
       db.execute('PRAGMA user_version = $schemaVersion');
       db.execute('COMMIT');
     } catch (_) {
@@ -202,10 +220,36 @@ class ChartDb {
     userPlaceHindi
       ..clear()
       ..addAll({for (final r in db.select('SELECT place_id, name_hi FROM place_names_hi')) r['place_id'] as int: r['name_hi'] as String});
-    for (final r in db.select('SELECT id, place_id FROM charts WHERE place_id IS NOT NULL AND place_name_hi IS NULL')) {
-      final h = hindiPlace?.call(r['place_id'] as int);
-      if (h == null) break; // no atlas now: try again on the next open
-      db.execute('UPDATE charts SET place_name_hi = ? WHERE id = ?', [h, r['id']]);
+    _fillHindiPlaces();
+  }
+
+  /// Charts without a real Hindi place name get the atlas's (or the user's) where there is one: those picked from the
+  /// atlas and not looked up yet, and once (settings key `places_hi_v7`) every chart with none, an empty one or a Latin
+  /// one (before v1.0.2). Without an atlas now it waits for the next open.
+  void _fillHindiPlaces() {
+    if (hindiPlace?.call(0) == null) return; // no atlas now
+    final once = setting('places_hi_v7') == null;
+    final rows = db.select('SELECT id, place_id, place_name, place_name_hi, lat, lon, tz_zone FROM charts'
+        '${once ? '' : ' WHERE place_id IS NOT NULL AND place_name_hi IS NULL'}');
+    db.execute('BEGIN');
+    try {
+      for (final r in rows) {
+        final old = r['place_name_hi'] as String?, id = r['place_id'] as int?;
+        if (old != null && _deva.hasMatch(old)) continue;
+        var h = id == null ? null : hindiPlace!(id);
+        if (id == null && r['tz_zone'] != 'manual') {
+          h = hindiPlaceAt?.call(null, r['place_name'] as String, r['lat'] as double, r['lon'] as double);
+        }
+        // '' records "the atlas has none" for an atlas place; a Latin name typed before stays unless a real one is found
+        if (h != null && h.isNotEmpty || old == null && id != null) {
+          db.execute('UPDATE charts SET place_name_hi = ? WHERE id = ?', [h ?? '', r['id']]);
+        }
+      }
+      if (once) setSetting('places_hi_v7', '1');
+      db.execute('COMMIT');
+    } catch (_) {
+      db.execute('ROLLBACK');
+      rethrow;
     }
   }
 
@@ -385,6 +429,19 @@ class ChartDb {
   /// A consistent copy of this database at [path] (which must not exist yet), taken while it is open.
   void copyTo(String path) => db.execute('VACUUM INTO ?', [path]);
 
+  /// Records a report given to a client (newest first in [reportsFor]).
+  void logReport(ReportSent r) => db.execute(
+      'INSERT INTO report_log (chart_id, sent, model, file_name, via, options) VALUES (?, ?, ?, ?, ?, ?)',
+      [r.chartId, r.sent, r.model, r.fileName, r.via, jsonEncode(r.options)]);
+
+  /// The reports given for [chartId], newest first.
+  List<ReportSent> reportsFor(String chartId) => db
+      .select('SELECT * FROM report_log WHERE chart_id = ? ORDER BY sent DESC, id DESC', [chartId])
+      .map((r) => ReportSent(chartId: chartId, sent: r['sent'] as String, model: r['model'] as String,
+          fileName: r['file_name'] as String, via: r['via'] as String,
+          options: (jsonDecode(r['options'] as String) as Map).cast<String, Object?>()))
+      .toList();
+
   /// Saves a KP horary question: [chart] (kind 'horary': its moment and judging place) and its `horary` row, asked
   /// for the chart `h.clientId`. The chart first: a failed row leaves an ordinary horary chart, never a dangling row.
   void saveHorary(ChartRecord chart, HoraryEntry h) {
@@ -417,6 +474,34 @@ class HoraryEntry {
   final int number;
   final String? event, author, verdict;
   final double jdUt, lat, lon;
+}
+
+/// A report given to a client (table `report_log`): when (UTC ISO), its model, file name and how it left the app
+/// (`whatsapp`, `email`, `share`, `save`); [options] are the builder's choices, to make it again.
+class ReportSent {
+  ReportSent({required this.chartId, String? sent, required this.model, required this.fileName, required this.via,
+      this.options = const {}})
+      : sent = sent ?? _now();
+  final String chartId, sent, model, fileName, via;
+  final Map<String, Object?> options;
+}
+
+/// A typed mobile number as `+` and digits: without a country code a 10-digit number (or one with a leading 0) is
+/// Indian (+91); `00` reads as `+`. Null when it is not a phone number (8 to 15 digits in all).
+String? normalisePhone(String typed) {
+  var d = typed.trim().replaceAll(RegExp(r'[\s\-().]'), '');
+  if (d.startsWith('00')) d = '+${d.substring(2)}';
+  if (!d.startsWith('+')) {
+    d = d.replaceFirst(RegExp('^0'), '');
+    d = d.length == 10 ? '+91$d' : (d.length == 12 && d.startsWith('91') ? '+$d' : '');
+  }
+  return RegExp(r'^\+\d{8,15}$').hasMatch(d) ? d : null;
+}
+
+/// An e-mail address as typed, or null when it does not look like one.
+String? normaliseEmail(String typed) {
+  final e = typed.trim();
+  return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(e) ? e : null;
 }
 
 enum ChartSort { opened, name, born, created }

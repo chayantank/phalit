@@ -1,3 +1,7 @@
+import 'dart:math' as math;
+
+import 'package:flutter/rendering.dart' show RenderProxyBox;
+import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:material_ui/material_ui.dart';
 
 import '../charts/kundli_chart.dart'
@@ -229,31 +233,7 @@ class ChartPanel extends StatelessWidget {
     final t = Terms.of(context);
     final c = f.chart;
     void set(int n) => c.focusVarga = n;
-    final p = f.natal.profile;
-    final v = f.view;
-    final caption = v == null
-        ? const <String>[]
-        : [
-            if (c.focusVarga == bhavaChalit) l.shellChalitCaption,
-            signDms(t, v.asc.lon, seconds: false),
-            '${optionLabel(l, p.ayanamsa)} ${dms(v.ayanamsa, seconds: false)}',
-            '${optionLabel(l, p.options['node']!)} ☊',
-            optionLabel(l, p.options['houses']!),
-            switch (c.style) {
-              ChartStyle.north => l.styleNorth,
-              ChartStyle.south => l.styleSouth,
-              _ => l.styleEast,
-            },
-          ];
-    // the legend lists only the markers this chart shows
-    final legend = v == null || (c.focusVarga != 1 && c.focusVarga != bhavaChalit)
-        ? null
-        : ChartLegend(
-            data: ChartData(
-              ascendantSign: 0,
-              bodies: [for (final m in chartMarks(f)) ChartBody(abbr: '', sign: 0, states: m)],
-            ),
-          );
+    final legend = _legend(f, c.focusVarga);
     // the legend in the title bar when the pane has room, giving its line to the chart; under the chart in
     // a narrow pane or at large text, where it wraps
     return LayoutBuilder(
@@ -264,20 +244,324 @@ class ChartPanel extends StatelessWidget {
           picks: vargaPicks(context, f, set),
           onCycle: vargaCycle(f, c.focusVarga, set),
           actions: [?(inTitle ? legend : null)],
-          child: _chartOver(_chart(context, f, c.focusVarga, onTap: f.onHit == null ? null : (h) => f.onHit!(f, h)), [
-            if (legend != null && !inTitle)
-              Padding(
-                padding: const EdgeInsets.only(top: Space.xs),
-                child: Center(child: legend),
-              ),
-            if (caption.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: Space.xs),
-                child: ChartCaption([for (final part in caption) (part, null)]),
-              ),
-          ]),
+          child: _chartPage(context, f, c.focusVarga, legend: !inTitle),
         );
       },
+    );
+  }
+}
+
+/// The legend of chart [n]: only the markers it shows (D1 and Chalit carry them), or none.
+Widget? _legend(Focused f, int n) => f.view == null || (n != 1 && n != bhavaChalit)
+    ? null
+    : ChartLegend(
+        data: ChartData(
+          ascendantSign: 0,
+          bodies: [for (final m in chartMarks(f)) ChartBody(abbr: '', sign: 0, states: m)],
+        ),
+      );
+
+/// Chart [n] of [f] with its legend (unless in the title) and caption under it; [zoom]: pinch-zoomable (the pager's
+/// page, whose title bar shows only "D9": the caption names the chart).
+Widget _chartPage(BuildContext context, Focused f, int n, {bool legend = true, ValueChanged<bool>? zoom}) {
+  final l = L.of(context);
+  final t = Terms.of(context);
+  final c = f.chart;
+  final p = f.natal.profile;
+  final v = f.view;
+  final lg = legend ? _legend(f, n) : null;
+  final caption = v == null
+      ? const <String>[]
+      : [
+          if (zoom != null) vargaName(t, n),
+          if (n == bhavaChalit) l.shellChalitCaption,
+          signDms(t, v.asc.lon, seconds: false),
+          '${optionLabel(l, p.ayanamsa)} ${dms(v.ayanamsa, seconds: false)}',
+          '${optionLabel(l, p.options['node']!)} ☊',
+          optionLabel(l, p.options['houses']!),
+          switch (c.style) {
+            ChartStyle.north => l.styleNorth,
+            ChartStyle.south => l.styleSouth,
+            _ => l.styleEast,
+          },
+        ];
+  final chart = _chart(context, f, n, onTap: f.onHit == null ? null : (h) => f.onHit!(f, h));
+  return _chartOver(zoom == null ? chart : _Zoom(onZoom: zoom, child: chart), [
+    if (lg != null)
+      Padding(
+        padding: const EdgeInsets.only(top: Space.xs),
+        child: Center(child: lg),
+      ),
+    if (caption.isNotEmpty)
+      Padding(
+        padding: const EdgeInsets.only(top: Space.xs),
+        child: ChartCaption([for (final part in caption) (part, null)]),
+      ),
+  ]);
+}
+
+/// Pinch-zoom (1-2.5×) on a chart; a double tap, offered only while zoomed (so a plain tap is not delayed), resets it.
+class _Zoom extends StatefulWidget {
+  const _Zoom({required this.onZoom, required this.child});
+  final ValueChanged<bool> onZoom;
+  final Widget child;
+
+  @override
+  State<_Zoom> createState() => _ZoomState();
+}
+
+class _ZoomState extends State<_Zoom> {
+  final _c = TransformationController();
+  bool _zoomed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _c.addListener(() {
+      final z = _c.value.getMaxScaleOnAxis() > 1.01;
+      if (z == _zoomed) return;
+      setState(() => _zoomed = z);
+      widget.onZoom(z);
+    });
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onDoubleTap: _zoomed ? () => _c.value = Matrix4.identity() : null,
+    child: InteractiveViewer(
+      key: const ValueKey('chartZoom'),
+      transformationController: _c,
+      minScale: 1,
+      maxScale: 2.5,
+      // at 1× a one-finger drag belongs to the pager and the page; zoomed, it pans the chart
+      panEnabled: _zoomed,
+      child: widget.child,
+    ),
+  );
+}
+
+/// The phone's chart card: D1, D9, Chalit and the [pinned] vargas as pages to swipe, named by tabs in the title bar
+/// (the page indicator); + pins or unpins vargas ([onPin]). Pages build as they come into view; the card takes the
+/// shown page's height. A pinch zooms the chart (the swipe waits while zoomed).
+class ChartPager extends StatefulWidget {
+  const ChartPager(this.f, {super.key, this.pinned = const [], this.onPin});
+  final Focused f;
+  final List<int> pinned;
+  final ValueChanged<List<int>>? onPin;
+
+  static const base = [1, 9, bhavaChalit];
+
+  @override
+  State<ChartPager> createState() => _ChartPagerState();
+}
+
+class _ChartPagerState extends State<ChartPager> {
+  late final PageController _pc = PageController(initialPage: math.max(0, _pages.indexOf(widget.f.chart.focusVarga)));
+  late int _page = _pc.initialPage;
+  final _heights = <int, double>{};
+  bool _zoomed = false;
+
+  List<int> get _pages => [...ChartPager.base, for (final d in widget.pinned) if (!ChartPager.base.contains(d)) d];
+
+  @override
+  void dispose() {
+    _pc.dispose();
+    super.dispose();
+  }
+
+  void _shown(int i) {
+    setState(() => _page = i);
+    // the number keys, the Inspector and the landscape chart follow the page
+    widget.f.chart.focusVarga = _pages[i];
+    widget.f.onChanged?.call();
+  }
+
+  Future<void> _pin() async {
+    final t = Terms.of(context);
+    final on = {...widget.pinned};
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, again) => AlertDialog(
+          title: Text(L.of(ctx).chart11PinVargas),
+          contentPadding: const EdgeInsets.symmetric(vertical: Space.m),
+          content: SizedBox(
+            width: 360,
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                for (final d in vargaChoices)
+                  if (!ChartPager.base.contains(d))
+                    CheckboxListTile(
+                      value: on.contains(d),
+                      title: Text(vargaName(t, d)),
+                      onChanged: (v) => again(() => v! ? on.add(d) : on.remove(d)),
+                    ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(MaterialLocalizations.of(ctx).okButtonLabel)),
+          ],
+        ),
+      ),
+    );
+    if (!mounted) return;
+    final next = [for (final d in vargaChoices) if (on.contains(d)) d];
+    if (next.join() == widget.pinned.join()) return;
+    final keep = _pages[_page];
+    widget.onPin?.call(next);
+    // stay on the chart shown (back to D1 if it was unpinned)
+    final i = math.max(0, [...ChartPager.base, ...next].indexOf(keep));
+    if (_pc.hasClients) _pc.jumpToPage(i);
+    if (i != _page) _shown(i);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final t = Terms.of(context);
+    final pages = _pages;
+    if (_page >= pages.length) _page = pages.length - 1;
+    String tab(int d) => d == bhavaChalit ? t.termAbbr('bhava_chalit') : 'D$d';
+    return LayoutBuilder(
+      builder: (context, box) {
+        // until a page is measured: a square of the width and two caption lines
+        final h = _heights[_page] ?? box.maxWidth + MediaQuery.textScalerOf(context).scale(64);
+        return PanelFrame(
+          key: const ValueKey('chartPager'),
+          title: widget.f.chart.parent != null
+              ? '${l.transit} · ${vargaName(t, pages[_page])}'
+              : vargaName(t, pages[_page]),
+          tabs: [for (final d in pages) tab(d)],
+          tab: _page,
+          onTab: (i) => _pc.hasClients ? _pc.animateToPage(i, duration: Durations.medium2, curve: Curves.easeOut) : null,
+          actions: [
+            if (widget.onPin != null)
+              IconButton(
+                tooltip: l.chart11PinVargas,
+                onPressed: _pin,
+                icon: const Icon(Icons.add, size: 18),
+              ),
+          ],
+          padding: EdgeInsets.zero,
+          child: AnimatedSize(
+            duration: Durations.short4,
+            alignment: Alignment.topCenter,
+            child: SizedBox(
+              height: h,
+              child: PageView.builder(
+                controller: _pc,
+                physics: _zoomed ? const NeverScrollableScrollPhysics() : null,
+                itemCount: pages.length,
+                onPageChanged: _shown,
+                itemBuilder: (context, i) => Semantics(
+                  label: vargaName(t, pages[i]),
+                  child: OverflowBox(
+                    alignment: Alignment.topCenter,
+                    minHeight: 0,
+                    maxHeight: double.infinity,
+                    child: _Measure(
+                      onHeight: (v) {
+                        if (mounted && _heights[i] != v) setState(() => _heights[i] = v);
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(Space.m),
+                        child: _chartPage(context, widget.f, pages[i], zoom: (z) => setState(() => _zoomed = z)),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Reports its child's laid-out height after the frame (the pager sizes itself to the page shown).
+class _Measure extends SingleChildRenderObjectWidget {
+  const _Measure({required this.onHeight, super.child});
+  final ValueChanged<double> onHeight;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderMeasure(onHeight);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderMeasure r) => r.onHeight = onHeight;
+}
+
+class _RenderMeasure extends RenderProxyBox {
+  _RenderMeasure(this.onHeight);
+  ValueChanged<double> onHeight;
+  double? _last;
+
+  @override
+  void performLayout() {
+    super.performLayout();
+    final h = size.height;
+    if (h == _last) return;
+    _last = h;
+    SchedulerBinding.instance.addPostFrameCallback((_) => onHeight(h));
+  }
+}
+
+/// The planets in one line under the phone's chart: each one's glyph in its colour, sign and degree; it scrolls
+/// sideways, and a tap opens that planet in the Inspector.
+class PlanetStrip extends StatelessWidget {
+  const PlanetStrip(this.f, {super.key});
+  final Focused f;
+
+  /// Its height at the text size (the shell pins it at this extent).
+  static double extent(BuildContext context) =>
+      math.max(context.tokens.control, MediaQuery.textScalerOf(context).scale(16) * 1.5 + 2 * Space.s);
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Terms.of(context);
+    final tok = context.tokens;
+    final tt = Theme.of(context).textTheme;
+    final rows = f.view == null ? const <PlanetRow>[] : f.rows;
+    return Material(
+      key: const ValueKey('planetStrip'),
+      color: tok.panel,
+      shape: Border(bottom: BorderSide(color: tok.line), top: BorderSide(color: tok.line)),
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: Space.s),
+        children: [
+          for (final r in rows)
+            InkWell(
+              onTap: f.onSelect == null ? null : () => f.onSelect!((planet: r.name, house: null, dasha: null)),
+              child: Container(
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: Space.s),
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: t.planetAbbr(r.name),
+                        style: TextStyle(color: planetColor(context, r.name), fontWeight: FontWeight.w700),
+                      ),
+                      if (r.retro) TextSpan(text: '℞', style: TextStyle(color: tok.muted)),
+                      TextSpan(text: ' ${signDms(t, r.lon, seconds: false)}'),
+                    ],
+                  ),
+                  style: tt.bodySmall!.merge(tabular),
+                  semanticsLabel: '${t.planet(r.name)} ${t.sign(r.sign)} ${dms(r.lon % 30, seconds: false)}',
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

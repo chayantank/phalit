@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the app icon: MainActivity hands these actions to lib/platform/intake.dart -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_chart"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_new_chart">
+        <intent
+            android:action="io.github.chayantank.phalit.NEW_CHART"
+            android:targetPackage="io.github.chayantank.phalit"
+            android:targetClass="io.github.chayantank.phalit.MainActivity"/>
+    </shortcut>
+    <shortcut
+        android:shortcutId="horary"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_horary">
+        <intent
+            android:action="io.github.chayantank.phalit.HORARY"
+            android:targetPackage="io.github.chayantank.phalit"
+            android:targetClass="io.github.chayantank.phalit.MainActivity"/>
+    </shortcut>
+</shortcuts>

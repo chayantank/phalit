@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../charts/chart_data.dart' show ChartStyle;
@@ -8,6 +9,7 @@ import '../data/db_location.dart';
 import '../data/engine.dart';
 import '../import/import_screen.dart';
 import '../l10n/app_localizations.dart';
+import '../mobile/mobile_shell.dart' show kpTabOn, kpTabSetting;
 import '../shell/chart_database.dart';
 import '../shell/shortcuts.dart';
 import '../entry/form_row.dart';
@@ -132,6 +134,15 @@ class SettingsScreen extends StatelessWidget {
                             ChartStyle.east: l.styleEast,
                           }, (v) => s.chartStyle = v),
                         ),
+                        // the phone's third bottom tab (mobile_shell.dart): Transit, or KP for daily KP work
+                        if (defaultTargetPlatform == TargetPlatform.android)
+                          StatefulBuilder(
+                            builder: (context, again) => FormRow(
+                              l.sendThirdTab,
+                              seg(kpTabOn(s.db) ? 'kp' : 'transit', {'transit': l.transit, 'kp': l.kp},
+                                  (v) => again(() => s.db.setSetting(kpTabSetting, v))),
+                            ),
+                          ),
                         FormRow(
                           l.shellPlanetColours,
                           Align(

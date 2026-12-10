@@ -103,7 +103,7 @@ void main() {
       await _settle(t);
       final card = find.byKey(const ValueKey('runningCard'));
       await t.scrollUntilVisible(card, 300,
-          scrollable: find.ancestor(of: find.byType(ChartPanel), matching: find.byType(Scrollable)).first);
+          scrollable: find.ancestor(of: find.byType(ChartPager), matching: find.byType(Scrollable)).first);
       expect(find.descendant(of: card, matching: find.text('Venus')), findsOneWidget); // full name, not "Ve"
       expect(find.descendant(of: card, matching: find.byType(DenseTable)), findsNothing);
       expect(_innerScroll(t, card), 0);
@@ -153,18 +153,13 @@ void main() {
     await _done(t);
   });
 
-  testWidgets('chip strip: a fade and › while chips are off to the right, gone at the end; none on the KP page',
-      (t) async {
+  testWidgets('phone settings line: one chip, nothing off to the right; none on the KP page', (t) async {
     final ws = await _app(t, const Size(360, 800), lang: 'hi');
-    final more = find.byKey(const ValueKey('moreRight'));
-    expect(more, findsOneWidget);
-    final strip = find.ancestor(of: find.byTooltip(RegExp('^अयनांश|^Ayanamsa')), matching: find.byType(SingleChildScrollView)).first;
-    await t.drag(strip, const Offset(-2000, 0));
-    await _settle(t);
-    expect(more, findsNothing);
+    expect(find.byKey(const ValueKey('settingsChip')), findsOneWidget);
+    expect(find.byKey(const ValueKey('moreRight')), findsNothing);
     ws.openViewPage(ViewId.kp.index);
     await _settle(t);
-    expect(find.byKey(const ValueKey('moreRight')), findsNothing); // KP shows its own fixed ayanamsa / houses / node chips
+    expect(find.byKey(const ValueKey('settingsChip')), findsNothing); // KP shows its own fixed ayanamsa / houses / node
     expect(t.takeException(), isNull);
     await _done(t);
   });

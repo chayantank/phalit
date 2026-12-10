@@ -11,6 +11,7 @@ import '../settings/profiles.dart';
 import '../settings/settings_screen.dart' show DatabaseFileTile;
 import '../shell/chart_slot.dart';
 import '../entry/form_row.dart';
+import '../mobile/mobile_shell.dart' show kpTabOn, kpTabSetting;
 import '../ui/ui.dart';
 
 // A sample chart for the style and theme previews (lagna first, then Sun .. Ketu; sidereal longitudes).
@@ -83,9 +84,50 @@ class _FirstRunWizardState extends State<FirstRunWizard> {
                   ),
               ]),
             ),
+            // text size and theme in one step: the wizard itself redraws at the size picked (a live preview)
             (
-              l.theme,
-              _choices([
+              l.chart11StepLook,
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text(l.chart11TextSize, style: tt.labelLarge),
+                const SizedBox(height: Space.m),
+                _choices([
+                  for (final (z, name) in [(1.0, l.chart11SizeNormal), (1.2, l.chart11SizeLarge), (1.5, l.chart11SizeHuge)])
+                    _Tile(
+                      selected: (s.zoom - z).abs() < .05,
+                      label: name,
+                      onTap: () => s.zoom = z,
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        // each sample at its own size, whatever size is picked now
+                        Text(lang == 'hi' ? 'अ आ' : 'Aa',
+                            style: tt.titleLarge,
+                            textScaler: TextScaler.linear(MediaQuery.textScalerOf(context).scale(1) / s.zoom * z)),
+                        const SizedBox(height: Space.s),
+                        Text(name, style: tt.titleMedium),
+                      ]),
+                    ),
+                ], width: 160),
+                const SizedBox(height: Space.l),
+                Container(
+                  key: const ValueKey('textPreview'),
+                  padding: const EdgeInsets.all(Space.m),
+                  decoration: BoxDecoration(
+                    color: context.tokens.panel,
+                    border: Border.all(color: context.tokens.line),
+                    borderRadius: BorderRadius.circular(Radii.panel),
+                  ),
+                  child: Builder(builder: (context) {
+                    final t = Terms.of(context);
+                    return Text(
+                      '${t.planet('lagna')} ${t.sign(2)} 4°04′ · ${t.planet('sun')} ${t.sign(9)} 1°01′ · '
+                      '${t.planet('moon')} ${t.sign(1)} 3°12′',
+                      style: tt.bodyLarge,
+                    );
+                  }),
+                ),
+                const SizedBox(height: Space.xxl),
+                Text(l.theme, style: tt.labelLarge),
+                const SizedBox(height: Space.m),
+                _choices([
                 for (final (th, name) in [
                   (AppTheme.light, l.themeLight),
                   (AppTheme.dark, l.themeDark),
@@ -113,10 +155,12 @@ class _FirstRunWizardState extends State<FirstRunWizard> {
                       Text(name, style: tt.titleMedium),
                     ]),
                   ),
-              ], width: 190),
+                ], width: 190),
+              ]),
             ),
             (
               l.defaultProfile,
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               _choices([
                 for (final p in builtinProfiles)
                   _Tile(
@@ -137,6 +181,17 @@ class _FirstRunWizardState extends State<FirstRunWizard> {
                     ]),
                   ),
               ], width: 260),
+              const SizedBox(height: Space.l),
+              // KP as the phone's third tab (Transit otherwise); a long-press on the tab changes it later
+              SwitchListTile(
+                key: const ValueKey('kpDaily'),
+                contentPadding: EdgeInsets.zero,
+                value: kpTabOn(s.db),
+                title: Text(l.chart11KpDaily),
+                subtitle: Text(l.chart11KpDailyHelp),
+                onChanged: (v) => setState(() => s.db.setSetting(kpTabSetting, v ? 'kp' : 'transit')),
+              ),
+              ]),
             ),
             (
               l.frameHomePlace,
@@ -219,7 +274,7 @@ class _FirstRunWizardState extends State<FirstRunWizard> {
                             style: tt.labelSmall!.copyWith(color: i == _step ? tok.panel : tok.text)),
                       ),
                       const SizedBox(width: Space.s),
-                      Text(name, style: i == _step ? tt.labelLarge : tt.bodySmall!.copyWith(color: tok.muted)),
+                      Flexible(child: Text(name, style: i == _step ? tt.labelLarge : tt.bodySmall!.copyWith(color: tok.muted))),
                     ]),
                   ),
                 ),

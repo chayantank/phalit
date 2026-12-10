@@ -4174,4 +4174,179 @@ class LEn extends L {
   @override
   String get v102dPlaceHindiHelp =>
       'Empty: the English name is shown in Hindi too.';
+
+  @override
+  String get sendPhone => 'Mobile';
+
+  @override
+  String get sendPhoneHint => '+91 98765 43210 (no code: India)';
+
+  @override
+  String get sendPhoneBad =>
+      'Not a mobile number: 10 digits, or + and the country code';
+
+  @override
+  String get sendEmail => 'E-mail';
+
+  @override
+  String get sendEmailBad => 'Not an e-mail address';
+
+  @override
+  String get sendWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String get sendByEmail => 'Send by e-mail';
+
+  @override
+  String get sendOtherApps => 'Other apps';
+
+  @override
+  String get sendOpenChat => 'Open chat';
+
+  @override
+  String get sendCopyNumber => 'Copy number';
+
+  @override
+  String get sendNumberCopied => 'Number copied';
+
+  @override
+  String get sendTitle => 'Send the report';
+
+  @override
+  String get sendMore => 'More ways to send';
+
+  @override
+  String get sendHow =>
+      'WhatsApp opens with the PDF: pick the client there. Android cannot put a file into one chat by itself.';
+
+  @override
+  String get sendHowNumber =>
+      'Copy the number first, then paste it into WhatsApp\'s search.';
+
+  @override
+  String get sendNoWhatsApp => 'WhatsApp is not installed: pick an app.';
+
+  @override
+  String sendEmailBody(String file) {
+    return 'Your report is attached ($file).';
+  }
+
+  @override
+  String sendAttachSaved(String path) {
+    return 'E-mail opened: attach the saved PDF $path';
+  }
+
+  @override
+  String get sendNoMailApp => 'No mail app opened';
+
+  @override
+  String get sendResend => 'Resend last report';
+
+  @override
+  String sendResendOn(String date) {
+    return 'Resend last report ($date)';
+  }
+
+  @override
+  String get sendSent => 'Reports sent';
+
+  @override
+  String get sendNoneSent => 'No report sent yet';
+
+  @override
+  String sendVia(String via) {
+    String _temp0 = intl.Intl.selectLogic(via, {
+      'whatsapp': 'WhatsApp',
+      'email': 'E-mail',
+      'share': 'Shared',
+      'save': 'Saved',
+      'other': '$via',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sendClient => 'Client details';
+
+  @override
+  String get sendPlaceHindiEdit => 'Change the Hindi name';
+
+  @override
+  String get chart11PinVargas => 'Pin vargas';
+
+  @override
+  String chart11ThirdTab(String name) {
+    return 'Third tab: $name';
+  }
+
+  @override
+  String get chart11TextBigger => 'Larger text';
+
+  @override
+  String get chart11TextSmaller => 'Smaller text';
+
+  @override
+  String get chart11DarkMode => 'Dark mode';
+
+  @override
+  String get chart11LightMode => 'Light mode';
+
+  @override
+  String get chart11StepLook => 'Text size and theme';
+
+  @override
+  String get chart11TextSize => 'Text size';
+
+  @override
+  String get chart11SizeNormal => 'Normal';
+
+  @override
+  String get chart11SizeLarge => 'Large';
+
+  @override
+  String get chart11SizeHuge => 'Very large';
+
+  @override
+  String get chart11KpDaily => 'Do you use KP daily?';
+
+  @override
+  String get chart11KpDailyHelp =>
+      'On a phone, KP takes the place of Transit on the bottom bar. Long-press that tab to change it later.';
+
+  @override
+  String get chart11Ruling => 'Ruling';
+
+  @override
+  String homeToday(String place) {
+    return 'Today · $place';
+  }
+
+  @override
+  String get homeSearchHint => 'Search clients by name (Hindi or English)';
+
+  @override
+  String get homeResults => 'Search results';
+
+  @override
+  String get homeHorary => 'Horary';
+
+  @override
+  String get homeMatch => 'Matching';
+
+  @override
+  String get homeClipFill => 'Fill from clipboard';
+
+  @override
+  String chart11HoraryTitle(String place) {
+    return 'Horary (now, $place)';
+  }
+
+  @override
+  String get chart11HoraryLogStandalone => 'Questions without a chart';
+
+  @override
+  String get chart11HoraryLogStandaloneEmpty => 'No questions saved yet.';
+
+  @override
+  String get sendThirdTab => 'Phone: third tab';
 }

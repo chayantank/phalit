@@ -177,7 +177,7 @@ void main() {
     await t.pump();
     await t.tap(find.text('Save'));
     await t.pumpAndSettle();
-    expect(find.text('Ramesh Kumar'), findsOneWidget); // the form is still there, as typed
+    expect(find.text('Ramesh Kumar', skipOffstage: false), findsOneWidget); // the form is still there, as typed (scrolled to the date)
     expect(find.text('Pick the place from the list'), findsOneWidget);
     expect(find.text('Required'), findsNWidgets(2)); // date and time
     expect(find.textContaining('Pune, Maharashtra'), findsWidgets); // the matches stay open
@@ -194,7 +194,7 @@ void main() {
     expect(discard.style!.foregroundColor!.resolve({}), Theme.of(ctx).colorScheme.error);
     await t.tap(find.text('Keep editing'));
     await t.pumpAndSettle();
-    expect(find.text('Ramesh Kumar'), findsOneWidget);
+    expect(find.text('Ramesh Kumar', skipOffstage: false), findsOneWidget);
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();
     await t.tap(find.text('Discard'));
@@ -240,11 +240,40 @@ void main() {
     await t.enterText(_field('Quick entry'), 'Sunita Verma 02-02-1991 11:00 Kolkata');
     await t.testTextInput.receiveAction(TextInputAction.done);
     await t.pumpAndSettle();
+    // a place with a Hindi name: the field is folded, not a repeat of the place
+    expect(find.widgetWithText(TextField, 'कोलकाता, पश्चिम बंगाल'), findsNothing);
+    expect(find.text('Hindi name'), findsNothing);
+    await t.tap(find.text('Change the Hindi name'));
+    await t.pumpAndSettle();
     expect(find.widgetWithText(TextField, 'कोलकाता, पश्चिम बंगाल'), findsOneWidget);
     expect(find.textContaining('Suggestion:'), findsNothing);
     await t.tap(find.text('Save'));
     await t.pumpAndSettle();
     expect((await result())!.placeNameHi, 'कोलकाता, पश्चिम बंगाल');
+  });
+
+  testWidgets('client mobile and e-mail: optional, checked, saved with the country code', (t) async {
+    final result = await _host(t);
+    await t.pump();
+    await t.tap(find.text('go'));
+    await t.pumpAndSettle();
+    await t.enterText(_field('Quick entry'), 'Ramesh Kumar 12-03-1984 06:40 Pune');
+    await t.testTextInput.receiveAction(TextInputAction.done);
+    await t.pumpAndSettle();
+    await t.enterText(_field('Mobile'), '12345');
+    await t.enterText(_field('E-mail'), 'ram@');
+    await t.pump();
+    expect(find.text('Not a mobile number: 10 digits, or + and the country code'), findsOneWidget);
+    expect(find.text('Not an e-mail address'), findsOneWidget);
+    await t.tap(find.text('Save'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Mobile, E-mail'), findsOneWidget); // what blocks saving
+    await t.enterText(_field('Mobile'), '98765 43210');
+    await t.enterText(_field('E-mail'), 'ram@example.invalid');
+    await t.tap(find.text('Save'));
+    await t.pumpAndSettle();
+    final c = (await result())!;
+    expect((c.phone, c.email), ('+919876543210', 'ram@example.invalid'));
   });
 
   testWidgets('Hindi: the clock picker is 24-hour, no English AM/PM', (t) async {

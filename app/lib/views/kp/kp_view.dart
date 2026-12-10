@@ -109,6 +109,8 @@ class _KpViewState extends State<KpView> {
     ].join(' · ');
     // at the time cursor, following the clock a minute at a time while it does (no rebuild of the view)
     Widget at(double cursorJd) => KpRulingHero(
+      // a phone: one line, the full card a tap away (it took 40 % of the first screen)
+      compact: MediaQuery.sizeOf(context).width < 600,
       jdUt: jd ?? cursorJd, lat: lat ?? widget.lat, lon: lon ?? widget.lon, order: rpOrder,
       aspectMode: aspectMode, sunrise: sunrise, ayanamsa: ayanamsa, trueNode: widget.trueNode,
       onNow: now == null || jd != null ? null : () => now(jdOf(DateTime.now())),
@@ -173,7 +175,10 @@ class _KpViewState extends State<KpView> {
 
   /// The user picked what the question is about; a saved question keeps it (judged again by its panel).
   Future<void> chooseEvent() async {
+    // the dialog gives focus back to the question field on close: its keyboard would cover Save
+    FocusManager.instance.primaryFocus?.unfocus();
     final e = await pickKpEvent(context, current: event);
+    FocusManager.instance.primaryFocus?.unfocus();
     if (e == null || !mounted) return;
     setState(() {
       event = e;
@@ -343,10 +348,11 @@ class _KpViewState extends State<KpView> {
       // the chart's past questions under the entry, before the judgment: one tap reopens one
       if (canSave)
         PanelFrame(
-          title: l.kpHoraryLog,
+          // standalone questions (the Now chart's) belong to no chart
+          title: widget.clientId == standaloneQuestions ? l.chart11HoraryLogStandalone : l.kpHoraryLog,
           padding: EdgeInsets.zero,
           child: log.isEmpty
-              ? Padding(padding: const EdgeInsets.all(Space.m), child: Text(l.kpHoraryLogEmpty))
+              ? Padding(padding: const EdgeInsets.all(Space.m), child: Text(widget.clientId == standaloneQuestions ? l.chart11HoraryLogStandaloneEmpty : l.kpHoraryLogEmpty))
               : DenseTable(
                   columns: [
                     Col(l.date),

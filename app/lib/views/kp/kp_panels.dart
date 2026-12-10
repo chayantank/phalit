@@ -422,7 +422,8 @@ class _KpBoardState extends State<KpBoard> {
 
 /// Ruling planets at a moment and place: the ruling set strongest first, large, in full names and
 /// planet colours (the answer comes first); under it each component's lord, then the rejected ones
-/// with the reason. [below]: the view's settings line.
+/// with the reason. [below]: the view's settings line. [compact] (a phone): one line of the ruling set; a tap opens the
+/// whole card in a sheet.
 class KpRulingHero extends StatelessWidget {
   const KpRulingHero({
     super.key,
@@ -436,10 +437,11 @@ class KpRulingHero extends StatelessWidget {
     this.trueNode = false,
     this.onNow,
     this.below = const [],
+    this.compact = false,
   });
   final double jdUt, lat, lon;
   final String order, aspectMode, sunrise, ayanamsa;
-  final bool trueNode;
+  final bool trueNode, compact;
 
   /// Moves the time cursor to now (the ↻ button); null hides it.
   final VoidCallback? onNow;
@@ -465,6 +467,7 @@ class KpRulingHero extends StatelessWidget {
       'moon_star' => l.kpStarLordOf(t.planet('moon')),
       _ => l.kpDayLord(kpSunriseLabel(l, sunrise)),
     };
+    if (compact) return _line(context, r);
     final big = tt.titleLarge!.copyWith(fontWeight: FontWeight.w600);
     final slot = tt.bodyMedium!.copyWith(fontWeight: FontWeight.w600);
     Widget part(String caption, Widget value, String said) => Semantics(
@@ -526,6 +529,67 @@ class KpRulingHero extends StatelessWidget {
             ),
           if (below.isNotEmpty) ...[const SizedBox(height: Space.s), ...below],
         ],
+      ),
+    );
+  }
+}
+
+extension on KpRulingHero {
+  /// "Ruling  Ma · Ke · Ju  ↻": one 48 dp line; the full card (components, rejected, settings) in a sheet.
+  Widget _line(BuildContext context, KpRulingPlanets r) {
+    final l = L.of(context);
+    final t = Terms.of(context);
+    final tok = context.tokens;
+    final tt = Theme.of(context).textTheme;
+    void sheet() => showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(Space.m, 0, Space.m, Space.m),
+          child: KpRulingHero(jdUt: jdUt, lat: lat, lon: lon, order: order, aspectMode: aspectMode, sunrise: sunrise,
+              ayanamsa: ayanamsa, trueNode: trueNode, below: below),
+        ),
+      ),
+    );
+    return Material(
+      key: const ValueKey('rpLine'),
+      color: tok.sunken,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: tok.line),
+        borderRadius: BorderRadius.circular(Radii.panel),
+      ),
+      child: InkWell(
+        onTap: sheet,
+        child: Container(
+          constraints: BoxConstraints(minHeight: tok.control),
+          padding: const EdgeInsets.only(left: Space.m),
+          child: Row(
+            children: [
+              Text(l.chart11Ruling, style: tt.labelMedium!.copyWith(color: tok.muted)),
+              const SizedBox(width: Space.m),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(children: [
+                    for (final (i, p) in r.ruling.indexed) ...[
+                      if (i > 0) TextSpan(text: ' · ', style: TextStyle(color: tok.muted)),
+                      TextSpan(text: t.planet(p), style: TextStyle(color: tok.planet(p))),
+                    ],
+                  ]),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: tt.titleSmall!.copyWith(fontWeight: FontWeight.w600),
+                  semanticsLabel: '${l.chart11Ruling}: ${r.ruling.map(t.planet).join(', ')}',
+                ),
+              ),
+              if (onNow != null)
+                IconButton(tooltip: l.kpRpNow, icon: const Icon(Icons.refresh, size: 18), onPressed: onNow),
+              Icon(Icons.expand_more, size: 18, color: tok.muted),
+              const SizedBox(width: Space.s),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -165,6 +165,7 @@ void main() {
     expect(bookIn(hi, 'Brihat Jataka 19.1'), 'बृहज्जातक 19.1');
     expect(bookIn(hi, 'Muhurta Chintamani'), 'मुहूर्त चिंतामणि'); // the source filter: a book alone
     expect(bookIn(hi, 'B.V. Raman ch. XIX p. 91'), 'बी.वी. रमन अ. XIX पृ. 91');
+    expect(bookIn(hi, 'B.V. Raman ch. XXII pp. 125-126'), 'बी.वी. रमन अ. XXII पृ. 125-126');
     expect(bookIn(hi, 'B.V. Raman ch. XIV p. 12 item 3'), 'बी.वी. रमन अ. XIV पृ. 12 क्र. 3');
     expect(bookIn(hi, 'Saravali 34.2'), 'सारावली 34.2');
     expect(bookIn(hi, 'Brihat Samhita 68.1-2'), 'बृहत् संहिता 68.1-2');

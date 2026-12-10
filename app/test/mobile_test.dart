@@ -159,6 +159,10 @@ void main() {
     await _tap(t, find.text('KP horary (1–249)'));
     expect(find.text('Horary number (1-249)'), findsOneWidget);
     expect(find.byKey(const ValueKey('horaryEvent')), findsOneWidget);
+    // its own page: titled with the moment's place, its list not "this chart's questions"
+    expect(find.textContaining(RegExp(r'^Horary \(now, ')), findsOneWidget);
+    expect(find.text('Questions without a chart'), findsOneWidget);
+    expect(find.text('Horary questions for this chart'), findsNothing);
     await _done(t);
   });
 

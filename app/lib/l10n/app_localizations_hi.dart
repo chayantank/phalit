@@ -4143,4 +4143,179 @@ class LHi extends L {
 
   @override
   String get v102dPlaceHindiHelp => 'खाली: हिंदी में भी अंग्रेज़ी नाम दिखेगा।';
+
+  @override
+  String get sendPhone => 'मोबाइल';
+
+  @override
+  String get sendPhoneHint => '+91 98765 43210 (कोड न हो तो भारत)';
+
+  @override
+  String get sendPhoneBad => 'मोबाइल नंबर सही नहीं: 10 अंक, या + और देश का कोड';
+
+  @override
+  String get sendEmail => 'ई-मेल';
+
+  @override
+  String get sendEmailBad => 'ई-मेल पता सही नहीं';
+
+  @override
+  String get sendWhatsApp => 'WhatsApp पर भेजें';
+
+  @override
+  String get sendByEmail => 'ई-मेल पर भेजें';
+
+  @override
+  String get sendOtherApps => 'अन्य ऐप';
+
+  @override
+  String get sendOpenChat => 'चैट खोलें';
+
+  @override
+  String get sendCopyNumber => 'नंबर कॉपी करें';
+
+  @override
+  String get sendNumberCopied => 'नंबर कॉपी हुआ';
+
+  @override
+  String get sendTitle => 'रिपोर्ट भेजें';
+
+  @override
+  String get sendMore => 'भेजने के और तरीके';
+
+  @override
+  String get sendHow =>
+      'WhatsApp PDF के साथ खुलेगा: वहाँ ग्राहक चुनें। Android अपने आप किसी एक चैट में फ़ाइल नहीं डाल सकता।';
+
+  @override
+  String get sendHowNumber =>
+      'पहले नंबर कॉपी करें, फिर WhatsApp की खोज में चिपकाएँ।';
+
+  @override
+  String get sendNoWhatsApp => 'WhatsApp नहीं मिला: कोई ऐप चुनें।';
+
+  @override
+  String sendEmailBody(String file) {
+    return 'आपकी रिपोर्ट संलग्न है ($file)।';
+  }
+
+  @override
+  String sendAttachSaved(String path) {
+    return 'ई-मेल खुला: सहेजी गई PDF $path जोड़ें';
+  }
+
+  @override
+  String get sendNoMailApp => 'कोई मेल ऐप नहीं खुला';
+
+  @override
+  String get sendResend => 'पिछली रिपोर्ट फिर भेजें';
+
+  @override
+  String sendResendOn(String date) {
+    return 'पिछली रिपोर्ट फिर भेजें ($date)';
+  }
+
+  @override
+  String get sendSent => 'भेजी गई रिपोर्टें';
+
+  @override
+  String get sendNoneSent => 'अभी कोई रिपोर्ट नहीं भेजी';
+
+  @override
+  String sendVia(String via) {
+    String _temp0 = intl.Intl.selectLogic(via, {
+      'whatsapp': 'WhatsApp',
+      'email': 'ई-मेल',
+      'share': 'शेयर',
+      'save': 'सहेजी',
+      'other': '$via',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get sendClient => 'ग्राहक विवरण';
+
+  @override
+  String get sendPlaceHindiEdit => 'हिंदी नाम बदलें';
+
+  @override
+  String get chart11PinVargas => 'वर्ग जोड़ें या हटाएं';
+
+  @override
+  String chart11ThirdTab(String name) {
+    return 'तीसरा टैब: $name';
+  }
+
+  @override
+  String get chart11TextBigger => 'अक्षर बड़े करें';
+
+  @override
+  String get chart11TextSmaller => 'अक्षर छोटे करें';
+
+  @override
+  String get chart11DarkMode => 'गहरी थीम';
+
+  @override
+  String get chart11LightMode => 'हल्की थीम';
+
+  @override
+  String get chart11StepLook => 'अक्षर का आकार और थीम';
+
+  @override
+  String get chart11TextSize => 'अक्षर का आकार';
+
+  @override
+  String get chart11SizeNormal => 'सामान्य';
+
+  @override
+  String get chart11SizeLarge => 'बड़ा';
+
+  @override
+  String get chart11SizeHuge => 'बहुत बड़ा';
+
+  @override
+  String get chart11KpDaily => 'क्या आप रोज़ के.पी. देखते हैं?';
+
+  @override
+  String get chart11KpDailyHelp =>
+      'फ़ोन पर नीचे की पट्टी में गोचर की जगह के.पी. आएगा। बाद में बदलने के लिए उस टैब को देर तक दबाएं।';
+
+  @override
+  String get chart11Ruling => 'शासक';
+
+  @override
+  String homeToday(String place) {
+    return 'आज · $place';
+  }
+
+  @override
+  String get homeSearchHint => 'नाम से ग्राहक खोजें (हिंदी या अंग्रेज़ी)';
+
+  @override
+  String get homeResults => 'खोज परिणाम';
+
+  @override
+  String get homeHorary => 'प्रश्न';
+
+  @override
+  String get homeMatch => 'मिलान';
+
+  @override
+  String get homeClipFill => 'क्लिपबोर्ड से भरें';
+
+  @override
+  String chart11HoraryTitle(String place) {
+    return 'प्रश्न (अभी, $place)';
+  }
+
+  @override
+  String get chart11HoraryLogStandalone => 'बिना कुंडली के प्रश्न';
+
+  @override
+  String get chart11HoraryLogStandaloneEmpty =>
+      'अभी कोई प्रश्न नहीं सहेजा गया।';
+
+  @override
+  String get sendThirdTab => 'फ़ोन: तीसरा टैब';
 }

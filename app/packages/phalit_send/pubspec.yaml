@@ -1,0 +1,19 @@
+name: phalit_send
+description: "Android only: hands a finished report to one app (WhatsApp, an e-mail app) with the file attached."
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.3.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: io.github.chayantank.phalit_send
+        pluginClass: PhalitSendPlugin

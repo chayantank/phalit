@@ -248,9 +248,10 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
-  testWidgets('phone: model, language and paper folded; Share at the bottom', (t) async {
+  testWidgets('phone: model, language and paper folded; WhatsApp at the bottom, the other ways beside it', (t) async {
     await _open(t, AppSettings(ChartDb.memory()), sampleChart(), size: const Size(400, 800));
-    expect(find.text('Share PDF'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Send on WhatsApp'), findsOneWidget);
+    expect(find.byTooltip('More ways to send'), findsOneWidget);
     expect(find.byType(CheckboxListTile), findsNothing); // no page editing on the phone (D7)
     await t.tap(find.text('Report options'));
     await t.pumpAndSettle();

@@ -1,4 +1,4 @@
-// Phone layout: stacked cards with ▾ / ‹ › / ⋮ and the dasha card on the Chart tab, the native ⇄
+// Phone layout: stacked cards with ▾ / ⋮ (the chart card a pager) and the dasha card on the Chart tab, the native ⇄
 // transit pills, the floating time pill and its sheet, the Inspector as a draggable bottom sheet, the dasha card's
 // 48 dp buttons in a 360 dp title bar. Android touch density, the fake engine.
 import 'package:app/data/db.dart';
@@ -63,9 +63,11 @@ void main() {
     final card = find.byKey(const ValueKey('runningCard')); // the running dasha, no period list
     expect(card, findsOneWidget); // the dasha card under the chart
     expect(find.byType(PanelHost), findsWidgets);
-    expect(t.getRect(card).top, greaterThan(t.getRect(find.byType(ChartPanel)).bottom));
+    expect(t.getRect(card).top, greaterThan(t.getRect(find.byType(ChartPager)).bottom));
     // ⋮ of the dasha card: remove it
     final menu = find.descendant(of: card, matching: find.byTooltip('Panel menu'));
+    await t.ensureVisible(menu); // under the chart pager and the planet strip
+    await _settle(t);
     await _tap(t, menu);
     await _tap(t, find.text('Remove pane'));
     expect(card, findsNothing);
@@ -73,6 +75,8 @@ void main() {
     await t.scrollUntilVisible(find.byType(PositionsPanel), 200, scrollable: find.byType(Scrollable).first);
     await _tap(t, find.descendant(of: find.byType(PositionsPanel), matching: find.text('▾ ')));
     await t.scrollUntilVisible(find.text('Running dasha'), 100, scrollable: find.byType(Scrollable).last);
+    await t.ensureVisible(find.text('Running dasha'));
+    await _settle(t);
     await _tap(t, find.text('Running dasha'));
     await _settle(t);
     expect(card, findsOneWidget);

@@ -11,12 +11,14 @@ import '../import/import_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../platform/share.dart'; // android hook
 import '../reports/report_builder.dart';
+import '../reports/sharing.dart';
 import '../settings/app_settings.dart';
 import '../settings/data_safety.dart';
 import '../settings/profiles.dart';
 import '../ui/ui.dart';
 import 'chart_slot.dart';
 import 'shortcuts.dart';
+import 'workspace.dart' show chartName;
 
 /// Full option set a chart was computed with, for `.kundli.json` (profile flattened with overrides).
 Map<String, Object?> chartOptions(ChartRecord c) => {...profileById(c.profileId).options, ...c.overrides};
@@ -27,7 +29,10 @@ Future<void> exportCharts(BuildContext context, List<ChartRecord> charts, ChartD
   try {
     final name = charts.length == 1 ? '${safeFileName(charts.first.name)}.kundli.json' : 'charts.kundli.json';
     final bytes = utf8.encode(db.exportJson(charts, chartOptions));
-    if (shareInsteadOfSave) return await shareFile(bytes, name, 'application/json'); // android hook: share sheet
+    if (shareInsteadOfSave) {
+      await shareFile(bytes, name, 'application/json'); // android hook: share sheet
+      return;
+    }
     final uri = await FilePicker.saveFile(fileName: name, bytes: bytes, mimeType: 'application/json');
     if (uri != null) m.showSnackBar(SnackBar(content: Text(l.exported(charts.length))));
   } catch (e) {
@@ -195,12 +200,16 @@ class _ChartDatabaseState extends State<ChartDatabase> {
     setState(() => _sel = _shown[(i + d).clamp(0, _shown.length - 1)]);
   }
 
-  void _report(ChartRecord c) => Navigator.of(context).push(
-    MaterialPageRoute(
-      // AppSettings is a view over this database's settings table: the same branding the settings screen edits
-      builder: (_) => ReportBuilder(chart: c, engine: widget.engine, settings: AppSettings(db)),
-    ),
-  );
+  /// [resend]: the client's last report again, straight to the send sheet. The preview's report log refreshes after.
+  Future<void> _report(ChartRecord c, {bool resend = false}) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        // AppSettings is a view over this database's settings table: the same branding the settings screen edits
+        builder: (_) => ReportBuilder(chart: c, engine: widget.engine, settings: AppSettings(db), resend: resend),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -326,7 +335,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
       children: [
         for (final c in charts)
           ListTile(
-            title: Text(c.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+            title: Text(chartName(l, c), maxLines: 1, overflow: TextOverflow.ellipsis),
             subtitle: Text('${dateTime(naive(c.birthLocal))} · ${placeTextOf(Terms.of(context), c)}',
                 maxLines: 2, overflow: TextOverflow.ellipsis),
             trailing: pins.contains(c.id) ? Icon(Icons.push_pin, size: 16, semanticLabel: l.flowPinned) : null,
@@ -364,7 +373,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
                 onChanged: (v) => setState(() => v! ? _picked.add(c.id) : _picked.remove(c.id)),
               ),
               pins.contains(c.id) ? Icon(Icons.push_pin, size: 14, semanticLabel: l.flowPinned) : '',
-              c.name,
+              chartName(l, c),
               if (wide)
                 switch (c.sex) {
                   'm' => l.male,
@@ -585,7 +594,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
       chart = ErrorState(e);
     }
     return PanelFrame(
-      title: c.name,
+      title: chartName(l, c),
       // the actions stay in view; the facts scroll
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -609,6 +618,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
                   if (c.tags.isNotEmpty) (l.tags, c.tags.join(', ')),
                   if (c.notes != null) (l.notes, c.notes!),
                 ]),
+                ClientDetails(c, db, onResend: () => _report(c, resend: true)),
               ],
             ),
           ),

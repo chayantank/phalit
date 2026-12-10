@@ -81,8 +81,12 @@ void main() {
         ws.cursor = DateTime.utc(2026, 12, 7, 1, 0);
         await settle(t);
         await t.pumpAndSettle();
-        // ‹ on the Lagna chart: D1 wraps to the last choice, the Bhava Chalit chart
-        await t.tap(find.byTooltip(L.of(t.element(find.byType(Workspace))).uiPrevious).first);
+        // ‹ on the Lagna chart: D1 wraps to the last choice, the Bhava Chalit chart (a phone: its page's tab)
+        await t.tap(phone
+            ? find.descendant(
+                of: find.byType(ChartPager),
+                matching: find.text(Terms.of(t.element(find.byType(Workspace))).termAbbr('bhava_chalit')))
+            : find.byTooltip(L.of(t.element(find.byType(Workspace))).uiPrevious).first);
         await settle(t);
         await t.pumpAndSettle();
         expect(ws.current!.focusVarga, bhavaChalit);

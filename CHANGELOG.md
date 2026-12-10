@@ -2,6 +2,34 @@
 
 All notable changes to Phalit are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.1.0
+
+A faster phone experience for daily practice.
+
+### Added
+
+- **Today home screen (phone):** the panchang for your home place (tithi, nakshatra, yoga, karana, sunrise, sunset and
+  rahu kaal), client search in Hindi or English, each client's running dasha, and quick actions for horary, matching
+  and panchang.
+- **Quick intake:** share birth details from WhatsApp or any app to Phalit, or fill the new-chart form from the
+  clipboard. Many common message formats are understood, in English and Hindi. Long-press the app icon for New chart
+  and KP horary.
+- **Sending reports:** client phone and e-mail fields; "Send on WhatsApp" and "Send by e-mail" from the report screen;
+  copy the client's number or open their chat. Each client's last report settings are remembered, a log of reports
+  sent is kept per client, and the last report can be sent again in one step.
+- **Chart screen (phone):** swipe between D1, D9, Chalit and pinned vargas; pinch to zoom the chart; a planet strip
+  under the chart; all chart settings behind one chip.
+- **KP on the phone:** KP can be the third bottom tab; ruling planets on one line; cusp sub lords as cards.
+- **Text size and dark mode** in first-run setup and in the chart menu.
+
+### Fixed
+
+- A lone planet in a narrow house keeps its degree and markers.
+- Place names in Hindi for charts saved by earlier versions, where a real Hindi name exists.
+- Horary charts are named in the interface language; standalone horary has its own title and returns to the client on
+  Back.
+- The time bar no longer covers the readings.
+
 ## 1.0.2
 
 First public release, for Windows, macOS and Android, in English and Hindi.

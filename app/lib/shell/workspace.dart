@@ -124,12 +124,22 @@ const defaultHome = Place(
   tz: 'Asia/Kolkata',
 );
 
-/// A chart's name as shown: the Now chart says so ("Now · Jaipur").
+/// A chart's name as shown: the Now chart says so ("Now · Jaipur"); a horary chart named in English when it was saved
+/// ("Horary 58: …") in the UI language, its stored name unchanged.
 String chartName(L l, ChartRecord r) => switch (r.kind) {
   'now' => l.frameNowAt(r.placeFor(hindi: l.localeName == 'hi').split(',').first), // the place in the UI language
   'transit' => '${l.transit}: ${r.name}',
+  'horary' => horaryName(l, r.name),
   _ => r.name,
 };
+
+/// "Horary 58: Vivah kab hoga" -> "प्रश्न 58: Vivah kab hoga", "Horary 10-12-2026 14:47" -> "प्रश्न 10-12-2026 14:47"
+/// in Hindi; other names as they are.
+String horaryName(L l, String name) {
+  final n = RegExp(r'^Horary (\d+)(?=:|$)').firstMatch(name);
+  if (n != null) return l.v102vHoraryName(int.parse(n[1]!)) + name.substring(n.end);
+  return name.startsWith('Horary ') ? '${l.kpHorary} ${name.substring(7)}' : name;
+}
 
 /// 26°55′N 75°47′E
 String latLonDm(double lat, double lon) {
@@ -380,8 +390,8 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
 
   /// ⌘N: a new "Untitled" chart, its form docked in the rail; the panels show the Now chart greyed until the form
   /// is complete, then follow every change. Phone: the full-screen form. [from]: a Now chart's moment and
-  /// place as the starting values (F2 on the Now chart).
-  Future<void> newChart({bool now = false, ChartRecord? from}) async {
+  /// place as the starting values (F2 on the Now chart). [prefill]: shared text for the phone form's quick entry.
+  Future<void> newChart({bool now = false, ChartRecord? from, String? prefill}) async {
     if (isPhone(context)) {
       final c = await showBirthEntry(
         context,
@@ -391,6 +401,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
         initial: from,
         suggestPlace: widget.settings.homePlace,
         db: db,
+        prefill: prefill,
       );
       if (c == null) return;
       db.save(c);
@@ -505,13 +516,13 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     ),
   );
 
-  // daily-flow hook: report
-  void openReport() {
+  // daily-flow hook: report; [resend]: the client's last report again, straight to the send sheet
+  void openReport({bool resend = false}) {
     final c = current?.parent ?? current;
     if (c == null) return;
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => ReportBuilder(chart: c.rec, engine: engine, settings: widget.settings),
+        builder: (_) => ReportBuilder(chart: c.rec, engine: engine, settings: widget.settings, resend: resend),
       ),
     );
   }
@@ -814,6 +825,8 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
         Command(actLabel(l, a), () => act(a),
             keys: keyLabel(a), alias: '${actLabel(le, a)} ${actLabel(lh, a)}', group: group(a)),
       if (current != null) Command(l.openTransitChart, openTransit, group: charts),
+      if (current != null)
+        Command(l.sendResend, () => openReport(resend: true), alias: '${le.sendResend} ${lh.sendResend}', group: charts),
       Command(l.frameSetHome, pickHome, group: settings),
       // daily-flow hook: import
       Command(l.flowImportCharts, () => openImport(context, db, engine, s.profileId), group: charts),

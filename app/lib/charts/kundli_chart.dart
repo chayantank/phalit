@@ -413,6 +413,10 @@ class _Labels {
   /// The chart's one label size: a house tries it without degrees before shrinking below it; 0 for none.
   double keep = 0;
 
+  /// A lone label too wide for a narrow box (a North side triangle): 1 puts degree and markers under the
+  /// abbreviation, 2 each on its own line.
+  int split = 0;
+
   /// "Ju 0°08′ ↑c": abbreviation semibold in the planet colour (lagna 700 in the text colour), degree 0.62× muted,
   /// markers 0.85× bold in the planet colour. Transits: the same sizes, italic, `transit` colour, prefixed "t".
   /// Degrees and markers at least [degreeFloor]. The "+N" chip: accent, semibold.
@@ -420,7 +424,9 @@ class _Labels {
     if (identical(b.name, _more)) {
       return TextSpan(text: b.abbr, style: TextStyle(fontSize: a, fontWeight: FontWeight.w600, color: t.accent));
     }
-    final [name, degree, markers] = b.labelParts(script: script, degrees: degrees, style: markerStyle);
+    var [name, degree, markers] = b.labelParts(script: script, degrees: degrees, style: markerStyle);
+    if (split > 0 && degree.isNotEmpty) degree = '\n${degree.substring(1)}'; // the line break replaces the thin space
+    if (split > 1 && markers.isNotEmpty) markers = '\n${markers.substring(1)}';
     if (overlay) {
       return TextSpan(style: TextStyle(fontStyle: FontStyle.italic, color: t.transit), children: [
         TextSpan(text: 't$name', style: TextStyle(fontSize: a)),
@@ -456,6 +462,13 @@ class _Labels {
         floor = f;
       }
       if (_fit(cell, labels, boxes, a0, stack)) return;
+      // one body alone keeps its degree on a second (third) line before any degree shrinks or goes to a chip
+      if (stack && labels.length == 1) {
+        for (split = 1; split <= 2; split++) {
+          if (_fit(cell, labels, boxes, a0, stack)) return;
+        }
+        split = 0;
+      }
       if (degrees) {
         degreeFloor = crowdedDegreeFloor;
         if (_fit(cell, labels, boxes, a0, stack)) return;
@@ -489,6 +502,7 @@ class _Labels {
       degrees = withDegrees;
       floor = f;
       degreeFloor = df;
+      split = 0;
     }
   }
 

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,6 +13,9 @@ import '../shell/panels.dart' show Focused, OpenChart;
 import '../shell/shortcuts.dart';
 import '../ui/ui.dart';
 import 'form_row.dart';
+import 'quick_parse.dart';
+
+export 'quick_parse.dart' show parseQuickLine;
 
 const _monthNames = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september',
   'october', 'november', 'december'];
@@ -58,23 +62,6 @@ DateTime? parseDate(String s) {
   return h < 24 && mi < 60 && sec < 60 ? (h, mi, sec) : null;
 }
 
-/// Quick entry: "Ramesh Kumar 12 Mar 1984 6:40 pm Pune" -> (name, date, time, place); name and place
-/// may be empty. Null unless a date directly followed by a time is found.
-(String, DateTime, (int, int, int), String)? parseQuickLine(String s) {
-  final w = s.trim().split(RegExp(r'\s+'));
-  for (var j = 0; j < w.length; j++) {
-    for (var i = j + 1; i <= w.length && i <= j + 4; i++) {
-      final date = parseDate(w.sublist(j, i).join(' '));
-      if (date == null) continue;
-      for (final k in [2, 1]) {
-        final t = i + k <= w.length ? parseTime(w.sublist(i, i + k).join(' ')) : null;
-        if (t != null) return (w.sublist(0, j).join(' '), date, t, w.sublist(i + k).join(' '));
-      }
-    }
-  }
-  return null;
-}
-
 const accuracies = ['AA', 'A', 'B', 'C', 'DD'];
 
 /// The weekday of a date in the UI language ("Saturday", "शनिवार").
@@ -86,18 +73,21 @@ String weekday(Terms t, DateTime d) => t.vara(const ['soma', 'mangala', 'budha',
 /// home place offered as a chip. [requireSex]: the gender must be given (a matchmaking partner).
 Future<ChartRecord?> showBirthEntry(BuildContext context, Engine engine,
         {ChartRecord? initial, required String profileId, bool now = false, Place? suggestPlace, ChartDb? db,
-        bool requireSex = false}) =>
+        bool requireSex = false, String? prefill}) =>
     Navigator.of(context).push<ChartRecord>(MaterialPageRoute(
       fullscreenDialog: true,
       builder: (_) => BirthEntry(engine: engine, initial: initial, profileId: profileId, now: now,
-          suggestPlace: suggestPlace, db: db, requireSex: requireSex),
+          suggestPlace: suggestPlace, db: db, requireSex: requireSex, prefill: prefill),
     ));
 
 class BirthEntry extends StatefulWidget {
   const BirthEntry({super.key, required this.engine, this.initial, required this.profileId, this.now = false,
       this.docked = false, this.onChanged, this.onSave, this.onCancel, this.suggestPlace, this.db,
-      this.requireSex = false});
+      this.requireSex = false, this.prefill});
   final Engine engine;
+
+  /// Text shared to the app (a WhatsApp message): put through quick entry on opening, for review.
+  final String? prefill;
 
   /// The chart database: duplicate check on saving a new chart, and the home place chip.
   final ChartDb? db;
@@ -142,6 +132,11 @@ class _BirthEntryState extends State<BirthEntry> {
   final _folder = TextEditingController();
   final _tags = TextEditingController();
   final _notes = TextEditingController();
+  // the client's mobile (no country code: India) and e-mail, for sending reports
+  final _phone = TextEditingController();
+  final _email = TextEditingController();
+  // the Hindi name field, folded while it only repeats the place's real Hindi name
+  bool _hiOpen = false;
   final _nameFocus = FocusNode();
   String? _sex, _accuracy;
   String _kind = 'natal';
@@ -157,13 +152,17 @@ class _BirthEntryState extends State<BirthEntry> {
   final _quick = TextEditingController();
   bool _quickBad = false, _tried = false;
 
+  /// Birth details found on the clipboard, offered as a chip. Read once, only when a new chart's form opens.
+  String? _clip;
+
   /// The fields a failed save scrolls to, and the place field the suggestions open under.
   final _nameKey = GlobalKey(), _dateKey = GlobalKey(), _timeKey = GlobalKey(), _placeKey = GlobalKey();
 
   /// The form as opened: anything else asks before it is thrown away.
   String? _start;
   String get _snapshot => [
-        for (final c in [_quick, _name, _date, _time, _unc, _place, _placeHi, _lat, _lon, _offset, _folder, _tags, _notes]) c.text,
+        for (final c in [_quick, _name, _date, _time, _unc, _place, _placeHi, _lat, _lon, _offset, _folder, _tags, _notes,
+          _phone, _email]) c.text,
         _sex, _kind, _accuracy, _profile, _picked?.id, _manual,
       ].join('\u0000');
   bool get _dirty => _start != null && _snapshot != _start;
@@ -196,6 +195,8 @@ class _BirthEntryState extends State<BirthEntry> {
       _folder.text = c.folder ?? '';
       _tags.text = c.tags.join(', ');
       _notes.text = c.notes ?? '';
+      _phone.text = c.phone ?? '';
+      _email.text = c.email ?? '';
       _wantChoice = c.tzChoice;
       final src = c.tzChoice?['source_rule'] as String? ?? '';
       if (src.startsWith('manual')) {
@@ -223,6 +224,19 @@ class _BirthEntryState extends State<BirthEntry> {
       _resolve();
     }
     if (widget.now) _setNow();
+    if (widget.prefill case final s?) {
+      _quick.text = s;
+      WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _quickFill(s) : null);
+    } else if (c == null && !widget.now && defaultTargetPlatform == TargetPlatform.android) {
+      _readClipboard();
+    }
+  }
+
+  Future<void> _readClipboard() async {
+    try {
+      final t = (await Clipboard.getData(Clipboard.kTextPlain))?.text;
+      if (t != null && mounted && parseQuickLine(t) != null) setState(() => _clip = t);
+    } catch (_) {} // no clipboard: no chip
   }
 
   @override
@@ -323,6 +337,7 @@ class _BirthEntryState extends State<BirthEntry> {
     _picked = p;
     _place.text = placeLabel(p, hindi: Terms.of(context).hindi); // shown; the record keeps [_placeLabel]
     _placeHi.text = hindiLabelOf(p) ?? ''; // a real name only; a guess is offered beside the field
+    _hiOpen = false;
     _hits = [];
     _resolve();
   }
@@ -354,6 +369,9 @@ class _BirthEntryState extends State<BirthEntry> {
     return u.isEmpty || (n != null && n >= 0 && n <= 1440) ? null : l.flowUncertaintyInvalid;
   }
 
+  bool get _phoneBad => _phone.text.trim().isNotEmpty && normalisePhone(_phone.text) == null;
+  bool get _emailBad => _email.text.trim().isNotEmpty && normaliseEmail(_email.text) == null;
+
   /// What still blocks saving, by field label.
   List<String> _missing(L l) => [
         if (_name.text.trim().isEmpty) l.name,
@@ -362,6 +380,8 @@ class _BirthEntryState extends State<BirthEntry> {
         if (_choice == null) l.timeZone,
         if (_uncError(l) != null) l.uncertaintyMin,
         if (widget.requireSex && _sex == null) l.sex,
+        if (_phoneBad) l.sendPhone,
+        if (_emailBad) l.sendEmail,
       ];
 
   /// The chart as typed: null until date, time, place and the zone reading are complete (the name may be empty).
@@ -396,6 +416,8 @@ class _BirthEntryState extends State<BirthEntry> {
       notes: _notes.text.trim().isEmpty ? null : _notes.text.trim(),
       opened: old?.opened,
       tags: _tags.text.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList(),
+      phone: normalisePhone(_phone.text),
+      email: normaliseEmail(_email.text),
     );
   }
 
@@ -586,6 +608,24 @@ class _BirthEntryState extends State<BirthEntry> {
             onSubmitted: _quickFill,
           ),
         ),
+      if (_clip case final clip? when _old == null)
+        Padding(
+          padding: EdgeInsets.only(left: indent, bottom: Space.s),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: ActionChip(
+              key: const ValueKey('clipFill'),
+              avatar: const Icon(Icons.content_paste, size: 16),
+              label: Text('${l.homeClipFill}: ${clip.trim().replaceAll(RegExp(r'\s+'), ' ')}',
+                  maxLines: 1, overflow: TextOverflow.ellipsis),
+              onPressed: () {
+                _quick.text = clip;
+                setState(() => _clip = null);
+                _quickFill(clip);
+              },
+            ),
+          ),
+        ),
       KeyedSubtree(
         key: _nameKey,
         child: row(l.name, field(_name, focus: _nameFocus, error: req(_name.text.trim().isEmpty), onChanged: (_) {
@@ -695,6 +735,13 @@ class _BirthEntryState extends State<BirthEntry> {
           padding: const EdgeInsets.only(top: Space.m),
           child: Notice('${l.rectification}: ${l.rectificationPending}', tone: Tone.neutral),
         ),
+      // optional, for sending the report; after the birth data, which a save scrolls to (a horary chart has no client of its own)
+      if (_kind == 'natal') ...[
+        row(l.sendPhone, field(_phone, hint: l.sendPhoneHint, keyboard: TextInputType.phone,
+            error: _phoneBad ? l.sendPhoneBad : null, onChanged: (_) => setState(() {}))),
+        row(l.sendEmail, field(_email, keyboard: TextInputType.emailAddress,
+            error: _emailBad ? l.sendEmailBad : null, onChanged: (_) => setState(() {}))),
+      ],
       Align(
         alignment: Alignment.centerLeft,
         child: TextButton(
@@ -878,7 +925,15 @@ class _BirthEntryState extends State<BirthEntry> {
       );
 
   /// The place's Hindi name under the picker; when empty, a Devanagari reading of the atlas name to take in one tap.
+  /// Folded to "Change the Hindi name" while it holds the place's real Hindi name (the place field shows it already).
   Widget _placeHindi(L l, Widget Function(String, Widget) row) {
+    final real = _manual || _picked == null ? null : hindiLabelOf(_picked!);
+    if (!_hiOpen && real != null && _placeHi.text.trim() == real) {
+      return Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton(onPressed: () => setState(() => _hiOpen = true), child: Text(l.sendPlaceHindiEdit)),
+      );
+    }
     final guess = _manual || _picked == null ? null : hindiGuessOf(_picked!);
     return row(
       l.v102dPlaceHindi,

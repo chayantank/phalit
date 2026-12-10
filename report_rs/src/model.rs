@@ -519,6 +519,7 @@ pub fn cite_in(c: String, lang: &str) -> String {
             let r = c[en.len()..]
                 .replace("(Mishra numbering)", &format!("({})", l("ref_mishra")))
                 .replace("ch.", &l("ref_ch"))
+                .replace(" pp. ", &format!(" {} ", l("ref_p")))
                 .replace(" p. ", &format!(" {} ", l("ref_p")))
                 .replace(" item ", &format!(" {} ", l("ref_item")));
             let r = match r.strip_prefix(" v.") {

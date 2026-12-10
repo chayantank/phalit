@@ -175,6 +175,7 @@ fn zone_labels_and_citations_as_the_app_shows_them() {
     assert_eq!(cite_in("B.V. Raman ch. XIX p. 91".into(), "hi"), "बी.वी. रमन अ. XIX पृ. 91");
     assert_eq!(cite_in("B.V. Raman ch. XIV p. 12 item 3".into(), "hi"), "बी.वी. रमन अ. XIV पृ. 12 क्र. 3");
     assert_eq!(cite_in("B.V. Raman ch. XIX p. 91".into(), "en"), "B.V. Raman ch. XIX p. 91");
+    assert_eq!(cite_in("B.V. Raman ch. XXII pp. 125-126".into(), "hi"), "बी.वी. रमन अ. XXII पृ. 125-126");
     assert_eq!(cite_in("Saravali 34.2".into(), "hi"), "सारावली 34.2");
     assert_eq!(cite_in("Brihat Samhita 68.1-2".into(), "hi"), "बृहत् संहिता 68.1-2");
     assert_eq!(cite_in("Jataka Parijata 7.10".into(), "hi"), "जातक पारिजात 7.10");

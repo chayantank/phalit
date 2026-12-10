@@ -7019,6 +7019,306 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Empty: the English name is shown in Hindi too.'**
   String get v102dPlaceHindiHelp;
+
+  /// Chart form: the client's mobile number
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get sendPhone;
+
+  /// Chart form: example and the default country code
+  ///
+  /// In en, this message translates to:
+  /// **'+91 98765 43210 (no code: India)'**
+  String get sendPhoneHint;
+
+  /// Chart form: phone error
+  ///
+  /// In en, this message translates to:
+  /// **'Not a mobile number: 10 digits, or + and the country code'**
+  String get sendPhoneBad;
+
+  /// Chart form: the client's e-mail
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get sendEmail;
+
+  /// Chart form: e-mail error
+  ///
+  /// In en, this message translates to:
+  /// **'Not an e-mail address'**
+  String get sendEmailBad;
+
+  /// Report: send the PDF to WhatsApp
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get sendWhatsApp;
+
+  /// Report: send the PDF by e-mail
+  ///
+  /// In en, this message translates to:
+  /// **'Send by e-mail'**
+  String get sendByEmail;
+
+  /// Report send sheet: the system share sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps'**
+  String get sendOtherApps;
+
+  /// Report send sheet: open the client's WhatsApp chat (wa.me)
+  ///
+  /// In en, this message translates to:
+  /// **'Open chat'**
+  String get sendOpenChat;
+
+  /// Report send sheet: copy the client's number
+  ///
+  /// In en, this message translates to:
+  /// **'Copy number'**
+  String get sendCopyNumber;
+
+  /// Snack bar
+  ///
+  /// In en, this message translates to:
+  /// **'Number copied'**
+  String get sendNumberCopied;
+
+  /// Report send sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Send the report'**
+  String get sendTitle;
+
+  /// Report: button that opens the send sheet
+  ///
+  /// In en, this message translates to:
+  /// **'More ways to send'**
+  String get sendMore;
+
+  /// Report send sheet: the honest WhatsApp flow
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp opens with the PDF: pick the client there. Android cannot put a file into one chat by itself.'**
+  String get sendHow;
+
+  /// Report send sheet: tip when the client has a number
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the number first, then paste it into WhatsApp\'s search.'**
+  String get sendHowNumber;
+
+  /// Snack bar
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp is not installed: pick an app.'**
+  String get sendNoWhatsApp;
+
+  /// E-mail body
+  ///
+  /// In en, this message translates to:
+  /// **'Your report is attached ({file}).'**
+  String sendEmailBody(String file);
+
+  /// Desktop: after Save, the mail app opens; the user attaches the file
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail opened: attach the saved PDF {path}'**
+  String sendAttachSaved(String path);
+
+  /// Snack bar
+  ///
+  /// In en, this message translates to:
+  /// **'No mail app opened'**
+  String get sendNoMailApp;
+
+  /// Chart menu: make the last report again and send it
+  ///
+  /// In en, this message translates to:
+  /// **'Resend last report'**
+  String get sendResend;
+
+  /// Chart menu, with the date it was sent
+  ///
+  /// In en, this message translates to:
+  /// **'Resend last report ({date})'**
+  String sendResendOn(String date);
+
+  /// Chart info: the report log
+  ///
+  /// In en, this message translates to:
+  /// **'Reports sent'**
+  String get sendSent;
+
+  /// Chart info: empty report log
+  ///
+  /// In en, this message translates to:
+  /// **'No report sent yet'**
+  String get sendNoneSent;
+
+  /// How a report left the app
+  ///
+  /// In en, this message translates to:
+  /// **'{via, select, whatsapp{WhatsApp} email{E-mail} share{Shared} save{Saved} other{{via}}}'**
+  String sendVia(String via);
+
+  /// Chart menu and sheet: phone, e-mail and reports sent
+  ///
+  /// In en, this message translates to:
+  /// **'Client details'**
+  String get sendClient;
+
+  /// Chart form: opens the Hindi place name field when the place already has one
+  ///
+  /// In en, this message translates to:
+  /// **'Change the Hindi name'**
+  String get sendPlaceHindiEdit;
+
+  /// No description provided for @chart11PinVargas.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin vargas'**
+  String get chart11PinVargas;
+
+  /// No description provided for @chart11ThirdTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Third tab: {name}'**
+  String chart11ThirdTab(String name);
+
+  /// No description provided for @chart11TextBigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text'**
+  String get chart11TextBigger;
+
+  /// No description provided for @chart11TextSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller text'**
+  String get chart11TextSmaller;
+
+  /// No description provided for @chart11DarkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get chart11DarkMode;
+
+  /// No description provided for @chart11LightMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Light mode'**
+  String get chart11LightMode;
+
+  /// No description provided for @chart11StepLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size and theme'**
+  String get chart11StepLook;
+
+  /// No description provided for @chart11TextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get chart11TextSize;
+
+  /// No description provided for @chart11SizeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get chart11SizeNormal;
+
+  /// No description provided for @chart11SizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get chart11SizeLarge;
+
+  /// No description provided for @chart11SizeHuge.
+  ///
+  /// In en, this message translates to:
+  /// **'Very large'**
+  String get chart11SizeHuge;
+
+  /// No description provided for @chart11KpDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you use KP daily?'**
+  String get chart11KpDaily;
+
+  /// No description provided for @chart11KpDailyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'On a phone, KP takes the place of Transit on the bottom bar. Long-press that tab to change it later.'**
+  String get chart11KpDailyHelp;
+
+  /// No description provided for @chart11Ruling.
+  ///
+  /// In en, this message translates to:
+  /// **'Ruling'**
+  String get chart11Ruling;
+
+  /// Home: the panchang strip title
+  ///
+  /// In en, this message translates to:
+  /// **'Today · {place}'**
+  String homeToday(String place);
+
+  /// Home: the client search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search clients by name (Hindi or English)'**
+  String get homeSearchHint;
+
+  /// Home: heading over the search results
+  ///
+  /// In en, this message translates to:
+  /// **'Search results'**
+  String get homeResults;
+
+  /// Home: quick action, a numbered KP horary for now
+  ///
+  /// In en, this message translates to:
+  /// **'Horary'**
+  String get homeHorary;
+
+  /// Home: quick action, matchmaking
+  ///
+  /// In en, this message translates to:
+  /// **'Matching'**
+  String get homeMatch;
+
+  /// New chart: chip that fills the form from birth details on the clipboard
+  ///
+  /// In en, this message translates to:
+  /// **'Fill from clipboard'**
+  String get homeClipFill;
+
+  /// No description provided for @chart11HoraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Horary (now, {place})'**
+  String chart11HoraryTitle(String place);
+
+  /// No description provided for @chart11HoraryLogStandalone.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions without a chart'**
+  String get chart11HoraryLogStandalone;
+
+  /// No description provided for @chart11HoraryLogStandaloneEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions saved yet.'**
+  String get chart11HoraryLogStandaloneEmpty;
+
+  /// Settings: Transit or KP as the phone's third bottom tab
+  ///
+  /// In en, this message translates to:
+  /// **'Phone: third tab'**
+  String get sendThirdTab;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

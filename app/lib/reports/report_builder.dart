@@ -19,6 +19,7 @@ import '../shell/shortcuts.dart';
 import '../entry/form_row.dart';
 import '../ui/ui.dart';
 import '../views/rules/matchmaking_view.dart' show MatchPartnerPicker;
+import 'sharing.dart';
 
 /// Pages of a PDF: its page objects. Null when none are visible (a writer that packs objects into compressed streams).
 int? pdfPageCount(Uint8List pdf) {
@@ -73,15 +74,20 @@ const pageGroups = {
 
 /// Report builder: a model is an ordered page list (tick, drag to reorder), live preview 300 ms after a
 /// change, language, paper, theme, colour or black and white, the family block, a partner for the match page, and
-/// Print / Save PDF / Share. The phone picks model, language and paper only, then shares (D7).
+/// Print / Save PDF / Share / E-mail. The phone picks model, language and paper only, then sends it on WhatsApp (D7).
+/// It opens on the client's last report (model, language, options; [ReportSent]); every report sent is logged.
 class ReportBuilder extends StatefulWidget {
-  const ReportBuilder({super.key, required this.chart, required this.engine, required this.settings, this.model = 'brief'});
+  const ReportBuilder({super.key, required this.chart, required this.engine, required this.settings, this.model = 'brief',
+      this.resend = false});
   final ChartRecord chart;
   final Engine engine;
   final AppSettings settings;
 
-  /// The model it opens on.
+  /// The model it opens on, when the client was sent no report before.
   final String model;
+
+  /// Make the client's last report again, sensitive and broad readings as they were, and open the send sheet.
+  final bool resend;
 
   @override
   State<ReportBuilder> createState() => _ReportBuilderState();
@@ -122,11 +128,42 @@ class _ReportBuilderState extends State<ReportBuilder> {
   // desktop preview: null fits the whole page, else the page width as a multiple of the panel width (1 = fit width)
   double? _scale = 1;
 
+  late bool _sendOnRender = widget.resend;
+
   @override
   void initState() {
     super.initState();
     _pick(_model);
+    if (widget.settings.db.reportsFor(widget.chart.id).firstOrNull case final last?) {
+      _apply(last.options, all: widget.resend);
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) => _render());
+  }
+
+  /// The choices that make this report again (logged with each report sent).
+  Map<String, Object?> get _options => {
+        'model': _model, 'pages': _pages, 'lang': _lang, 'paper': _paper, 'theme': _theme, 'bw': _bw, 'style': _style,
+        'phal_full': _phalFull, 'partner': _partner, 'sensitive': _sensitive, 'broad': _broad,
+      };
+
+  /// A logged report's choices, those this app still knows. [all]: its sensitive and broad readings too (a resend);
+  /// otherwise they stay off, as for every new report.
+  void _apply(Map<String, Object?> o, {required bool all}) {
+    if (o['model'] case final String m when _models.containsKey(m)) _pick(m);
+    if (o['pages'] case final List p) {
+      _pages = [for (final x in p) if (x is String && _models['all']!.contains(x)) x];
+    }
+    if (o['lang'] case final String v when reportLanguages.containsKey(v)) _lang = v;
+    if (o['paper'] case final String v when const ['a4', 'us-letter', 'a5'].contains(v)) _paper = v;
+    if (o['theme'] case final String v when const ['plain', 'traditional', 'saffron'].contains(v)) _theme = v;
+    if (o['style'] case final String v when const ['north', 'south', 'east'].contains(v)) _style = v;
+    if (o['bw'] case final bool v) _bw = v;
+    if (o['phal_full'] case final bool v) _phalFull = v;
+    if (o['partner'] case final String v when widget.settings.db.get(v) != null) _partner = v;
+    if (all) {
+      _sensitive = o['sensitive'] == true;
+      _broad = o['broad'] == true;
+    }
   }
 
   /// A model's pages ticked in its order.
@@ -243,6 +280,10 @@ class _ReportBuilderState extends State<ReportBuilder> {
           _fine.clear();
           _page = _page.clamp(0, p.pages.length - 1);
         });
+        if (_sendOnRender) {
+          _sendOnRender = false;
+          WidgetsBinding.instance.addPostFrameCallback((_) => _sendSheet());
+        }
         return p.pdf;
       }
     } catch (e) {
@@ -290,29 +331,85 @@ class _ReportBuilderState extends State<ReportBuilder> {
     ));
   }
 
-  String get _fileName => reportFileName(_client.text.trim().isEmpty ? widget.chart.name : _client.text.trim(),
-      L.of(context).reportModel(_model), DateTime.now());
+  String get _clientName => _client.text.trim().isEmpty ? widget.chart.name : _client.text.trim();
+
+  String get _fileName => reportFileName(_clientName, L.of(context).reportModel(_model), DateTime.now());
 
   /// Save (desktop: a save dialog; Android: the share sheet), Share (the OS share sheet) or Print (the system PDF
   /// viewer, whose print dialog prints it; Android's share sheet carries the print service).
   Future<void> _out(String how) async {
+    if (how != 'print') return _send(how == 'share' ? SendWay.share : SendWay.save);
     if (_busy) return;
     final l = L.of(context);
     final m = ScaffoldMessenger.of(context);
     final b = _preview?.pdf ?? await _render();
     if (b == null) return;
     try {
-      if (how == 'share' || shareInsteadOfSave) return await shareFile(b, _fileName, 'application/pdf');
-      if (how == 'print') {
-        final f = File('${(await getTemporaryDirectory()).path}/$_fileName');
-        await f.writeAsBytes(b, flush: true);
-        final (cmd, args, env) = printCommand(defaultTargetPlatform, f.path);
-        await Process.run(cmd, args, environment: env);
-        m.showSnackBar(SnackBar(content: Text(l.reportPrintOpened)));
+      final f = File('${(await getTemporaryDirectory()).path}/$_fileName');
+      await f.writeAsBytes(b, flush: true);
+      final (cmd, args, env) = printCommand(defaultTargetPlatform, f.path);
+      await Process.run(cmd, args, environment: env);
+      m.showSnackBar(SnackBar(content: Text(l.reportPrintOpened)));
+    } catch (e) {
+      m.showSnackBar(errorSnack(m, l.exportFailed, e));
+    }
+  }
+
+  /// The send sheet ([pickSendWay]), then that way.
+  Future<void> _sendSheet() async {
+    final w = await pickSendWay(context, widget.chart);
+    if (w != null && mounted) await _send(w);
+  }
+
+  /// Sends the PDF [w]'s way and logs it for the client (the next report opens on these choices; "resend" makes it
+  /// again). Desktop e-mail: a mailto link cannot carry a file, so the PDF is saved first and the user attaches it.
+  Future<void> _send(SendWay w) async {
+    if (_busy) return;
+    final l = L.of(context);
+    final m = ScaffoldMessenger.of(context);
+    final c = widget.chart;
+    final phone = phoneOf(c);
+    try {
+      if (w == SendWay.copy && phone != null) {
+        await Clipboard.setData(ClipboardData(text: phone));
+        m.showSnackBar(SnackBar(content: Text(l.sendNumberCopied)));
+        if (mounted) await _sendSheet(); // back to the sheet: WhatsApp next
         return;
       }
-      final uri = await FilePicker.saveFile(fileName: _fileName, bytes: b, mimeType: 'application/pdf');
-      if (uri != null) m.showSnackBar(SnackBar(content: Text(l.flowPdfSaved)));
+      if (w == SendWay.chat && phone != null) {
+        if (!await openLink(waLink(phone))) m.showSnackBar(SnackBar(content: Text(l.sendNoWhatsApp)));
+        return;
+      }
+      final b = _preview?.pdf ?? await _render();
+      if (b == null || !mounted) return;
+      final name = _fileName;
+      final subject = '${l.reportModel(_model)} · $_clientName';
+      final String via;
+      switch (w) {
+        case SendWay.whatsapp:
+          via = await sendToWhatsApp(b, name);
+          if (via != 'whatsapp') m.showSnackBar(SnackBar(content: Text(l.sendNoWhatsApp)));
+        case SendWay.email when shareInsteadOfSave:
+          await sendByEmail(b, name, email: c.email, subject: subject);
+          via = 'email';
+        case SendWay.email:
+          final saved = await FilePicker.saveFile(fileName: name, bytes: b, mimeType: 'application/pdf');
+          if (saved == null) return;
+          via = 'email';
+          final ok = await openLink(mailtoLink(c.email ?? '', subject, l.sendEmailBody(name)));
+          final path = saved.isScheme('file') ? saved.toFilePath() : '$saved';
+          m.showSnackBar(SnackBar(content: Text(ok ? l.sendAttachSaved(path) : l.sendNoMailApp)));
+        case SendWay.save when !shareInsteadOfSave:
+          if (await FilePicker.saveFile(fileName: name, bytes: b, mimeType: 'application/pdf') == null) return;
+          m.showSnackBar(SnackBar(content: Text(l.flowPdfSaved)));
+          via = 'save';
+        case SendWay.share || SendWay.save: // Android saves through the share sheet
+          if (!await shareFile(b, name, 'application/pdf')) return;
+          via = 'share';
+        case SendWay.chat || SendWay.copy:
+          return;
+      }
+      widget.settings.db.logReport(ReportSent(chartId: c.id, model: _model, fileName: name, via: via, options: _options));
     } catch (e) {
       m.showSnackBar(errorSnack(m, l.exportFailed, e));
     }
@@ -603,14 +700,17 @@ class _ReportBuilderState extends State<ReportBuilder> {
                       label: Text(l.reportPrint),
                     ),
                     const SizedBox(width: Space.s),
+                    // Android tablet: the send sheet (WhatsApp first); desktop: Save, and Share opens the sheet (e-mail,
+                    // save, the system share) in the room the Share button had
                     Tooltip(
                       message: cmdLabel('S'),
-                      child: FilledButton(onPressed: _busy ? null : () => _out('save'), child: Text(share)),
+                      child: FilledButton(onPressed: _busy ? null : (shareInsteadOfSave ? _sendSheet : () => _out('save')),
+                          child: Text(share)),
                     ),
                     const SizedBox(width: Space.s),
                     if (!shareInsteadOfSave)
                       OutlinedButton.icon(
-                        onPressed: _busy ? null : () => _out('share'),
+                        onPressed: _busy ? null : _sendSheet,
                         icon: const Icon(Icons.ios_share, size: 18),
                         label: Text(l.reportShare),
                       ),
@@ -621,11 +721,24 @@ class _ReportBuilderState extends State<ReportBuilder> {
               ? SafeArea(
                   child: Padding(
                     padding: const EdgeInsets.all(Space.m),
-                    child: FilledButton.icon(
-                      onPressed: _busy ? null : () => _out('share'),
-                      icon: const Icon(Icons.share),
-                      label: Text(l.flowSharePdf),
-                    ),
+                    // one tap to WhatsApp (Android); the other ways in the sheet beside it
+                    child: Row(children: [
+                      Expanded(
+                        child: FilledButton.icon(
+                          key: const ValueKey('sendPrimary'),
+                          onPressed: _busy ? null : () => _send(shareInsteadOfSave ? SendWay.whatsapp : SendWay.save),
+                          icon: Icon(shareInsteadOfSave ? Icons.send : Icons.save_alt),
+                          label: Text(shareInsteadOfSave ? l.sendWhatsApp : l.flowSavePdf),
+                        ),
+                      ),
+                      const SizedBox(width: Space.s),
+                      IconButton.outlined(
+                        key: const ValueKey('sendMore'),
+                        tooltip: l.sendMore,
+                        onPressed: _busy ? null : _sendSheet,
+                        icon: const Icon(Icons.more_horiz),
+                      ),
+                    ]),
                   ),
                 )
               : null,

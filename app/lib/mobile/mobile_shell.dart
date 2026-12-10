@@ -12,12 +12,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../charts/kundli_chart.dart' show ChartStyle;
 import '../settings/practice.dart';
+import '../settings/profiles.dart' show optionLabel, profileById, profileName;
 import '../shell/inspector.dart';
-import '../data/db.dart' show ChartRecord, placeTextOf;
+import '../data/db.dart' show ChartDb, ChartRecord, placeTextOf;
 import '../import/import_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../reports/report_builder.dart';
-import '../shell/chart_database.dart' show exportCharts;
+import '../reports/sharing.dart' show sentDay, showClientDetails;
+import '../platform/intake.dart';
+import '../shell/chart_database.dart' show ChartDatabase, exportCharts;
 import '../shell/hosted.dart';
 import '../shell/panels.dart';
 import '../shell/shortcuts.dart' show Act;
@@ -25,6 +28,14 @@ import '../shell/time_bar.dart' show stepName, stepOrder, timeSteps;
 import '../shell/workspace.dart';
 import '../views/time/time_common.dart' show liveCursor;
 import '../ui/ui.dart';
+import 'home_today.dart';
+
+/// The phone's third bottom tab: Transit, or KP for those who use it daily (first run, ⋮, a long-press on the tab).
+const kpTabSetting = 'mobile_third_tab';
+bool kpTabOn(ChartDb db) => db.setting(kpTabSetting) == 'kp';
+
+/// The vargas pinned to the phone's chart pager after D1, D9 and Chalit ("10,7").
+const _pinnedSetting = 'mobile_chart_pages';
 
 bool get _touch => defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS;
 
@@ -94,9 +105,27 @@ class MobileShellState extends State<MobileShell> {
   final _scaffold = GlobalKey<ScaffoldState>();
   final _dasha = GlobalKey<DashaPanelState>(); // the Dasha tab's panel: Back goes up its levels first
 
-  /// The phone's Chart tab, top to bottom: each card's ▾ swaps it, its ⋮ adds one below or removes it.
+  /// The phone's Chart tab, top to bottom: each card's ▾ swaps it, its ⋮ adds one below or removes it. D9 and the
+  /// other vargas are pages of the chart card.
   // shortcut: kept for the session only; save it with the layouts if users ask for their own phone cards.
-  static final cards = [ViewId.chart, ViewId.running, ViewId.positions, ViewId.varga, ViewId.facts];
+  static final cards = [ViewId.chart, ViewId.running, ViewId.positions, ViewId.facts];
+
+  // read once (not a database query per build); written through on change
+  late bool _kp = kpTabOn(ws.db);
+  late List<int> _pinned = [
+    for (final v in (ws.db.setting(_pinnedSetting) ?? '').split(',')) ?int.tryParse(v),
+  ];
+
+  void _setPinned(List<int> v) => setState(() {
+    _pinned = v;
+    ws.db.setSetting(_pinnedSetting, v.join(','));
+  });
+
+  /// The third tab between Transit and KP; it stays the selected tab.
+  void _swapThird() => setState(() {
+    _kp = !_kp;
+    ws.db.setSetting(kpTabSetting, _kp ? 'kp' : 'transit');
+  });
 
   /// [view] for the readings (phal) page: not a view of its own on the desktop (a tab of Yogas there).
   static const readingsView = -1;
@@ -118,6 +147,23 @@ class MobileShellState extends State<MobileShell> {
     super.initState();
     _shown = ws.current;
     home = _shown == null;
+    // Android: a shared message opens a new chart filled from it; the launcher shortcuts
+    listenIntake((kind, value) {
+      if (!mounted) return;
+      if (kind == 'share') {
+        ws.newChart(prefill: value);
+      } else if (value == 'new') {
+        ws.newChart();
+      } else if (value == 'horary') {
+        _horaryNow();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _query.dispose();
+    super.dispose();
   }
 
   @override
@@ -188,7 +234,18 @@ class MobileShellState extends State<MobileShell> {
           if (f != null && view != null) MaterialPage(key: ValueKey('view $view'), child: _view(context, f, view!)),
         ],
         onDidRemovePage: (p) => setState(() {
-          if (p.key == ValueKey('view $view')) view = null;
+          if (p.key == ValueKey('view $view')) {
+            view = null;
+            // a Now-chart page opened from home or a client: back there
+            if (_back case final b?) {
+              _back = null;
+              if (b.home) {
+                home = true;
+              } else if (b.chart case final c? when ws.open.contains(c)) {
+                ws.update(() => ws.focus = ws.open.indexOf(c));
+              }
+            }
+          }
           if (p.key == const ValueKey('chart')) {
             home = true;
             view = null;
@@ -200,15 +257,122 @@ class MobileShellState extends State<MobileShell> {
 
   // ------------------------------------------------------------------ pages
 
-  /// Home: the open charts, then the recently opened ones; the full database and import behind the menu.
+  /// Home ("आज"): today's panchang at the home place, client search, quick actions, the open charts, then the
+  /// recently opened clients with their running dasha; the full database and import behind the menu. A tablet puts
+  /// the panchang, search and actions in a column beside the list.
   Widget _charts(BuildContext context) {
     final l = L.of(context);
-    final opened = ws.db.list(recent: true);
-    final recent = opened.isNotEmpty ? opened : ws.db.list().take(20).toList(); // none opened yet: the newest
+    final q = _query.text.trim();
+    final opened = q.isEmpty ? ws.db.list(recent: true) : const <ChartRecord>[];
+    final recent = q.isNotEmpty
+        ? searchClients(ws.db, q)
+        : opened.isNotEmpty
+        ? opened
+        : ws.db.list().take(20).toList(); // none opened yet: the newest
     final tt = Theme.of(context).textTheme;
     Widget head(String t) => Padding(
       padding: const EdgeInsets.fromLTRB(Space.xl, Space.l, Space.xl, Space.s),
       child: Semantics(header: true, child: Text(t, style: tt.labelMedium)),
+    );
+    final top = [
+      TodayStrip(
+        place: ws.home,
+        profile: profileById(ws.widget.settings.profileId),
+        onTap: () => _nowView(ViewId.panchang),
+      ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.s),
+        child: TextField(
+          key: const ValueKey('homeSearch'),
+          controller: _query,
+          decoration: InputDecoration(
+            hintText: l.homeSearchHint,
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: q.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: l.cancel,
+                    icon: const Icon(Icons.close),
+                    onPressed: () => setState(_query.clear),
+                  ),
+          ),
+          onChanged: (_) => setState(() {}),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Space.l),
+        child: Wrap(
+          spacing: Space.s,
+          runSpacing: Space.s,
+          children: [
+            for (final (icon, label, go) in [
+              (Icons.help_outline, l.homeHorary, _horaryNow),
+              (Icons.favorite_border, l.homeMatch, _matchHome),
+              (Icons.wb_sunny_outlined, l.panchang, () => _nowView(ViewId.panchang)),
+            ])
+              ActionChip(avatar: Icon(icon, size: 18), label: Text(label), onPressed: go),
+          ],
+        ),
+      ),
+    ];
+    final rows = <Widget>[
+      if (ws.open.isNotEmpty && q.isEmpty) ...[
+        head(l.openCharts),
+        for (final (i, o) in ws.open.indexed)
+          ListTile(
+            leading: Icon(
+              o.parent == null ? Icons.description_outlined : Icons.subdirectory_arrow_right,
+              semanticLabel: o.parent == null ? null : l.derivedChart,
+            ),
+            title: Text(chartName(l, o.rec), overflow: TextOverflow.ellipsis),
+            // the Now chart's time follows the clock, not the moment it was opened
+            subtitle: o.rec.kind == 'now'
+                ? ValueListenableBuilder(
+                    valueListenable: liveCursor,
+                    builder: (_, _, _) => Text(_born(ws.focused(o).chart.rec)),
+                  )
+                : Text(o.parent == null ? _born(o.rec) : l.followsCursor),
+            selected: i == ws.focus,
+            onTap: () => _focus(i),
+            trailing: IconButton(
+              tooltip: l.closeChart,
+              icon: const Icon(Icons.close),
+              onPressed: () {
+                ws.update(() => ws.focus = i);
+                ws.closeChart();
+              },
+            ),
+          ),
+      ],
+      if (recent.isNotEmpty) head(q.isEmpty ? l.flowRecent : l.homeResults),
+      if (recent.isEmpty && q.isNotEmpty)
+        Padding(padding: const EdgeInsets.all(Space.xl), child: Text(l.noMatches, style: tt.bodyMedium)),
+    ];
+    // the clients are built as they scroll in: each computes its running dasha once
+    Widget client(ChartRecord r) {
+      final tag = dashaTag(context, ws.engine, r);
+      return ListTile(
+        title: Text(chartName(l, r), overflow: TextOverflow.ellipsis),
+        subtitle: Text(_born(r), overflow: TextOverflow.ellipsis),
+        trailing: tag == null
+            ? null
+            : Text(tag, style: tt.labelMedium!.copyWith(color: context.tokens.accent)),
+        onTap: () {
+          ws.openChart(r);
+          setState(() => home = false);
+        },
+      );
+    }
+
+    final all = ListTile(leading: const Icon(Icons.folder_open), title: Text(l.allCharts), onTap: ws.openDatabase);
+    Widget list(List<Widget> before) => ListView.builder(
+      padding: const EdgeInsets.only(bottom: 88), // clear of the FAB
+      itemCount: before.length + recent.length + 1,
+      itemBuilder: (_, i) => i < before.length
+          ? before[i]
+          : i - before.length < recent.length
+          ? client(recent[i - before.length])
+          : all,
     );
     return Scaffold(
       appBar: AppBar(
@@ -232,62 +396,55 @@ class MobileShellState extends State<MobileShell> {
         icon: const Icon(Icons.add),
         label: Text(l.newChart),
       ),
-      body: recent.isEmpty && ws.open.isEmpty
-          ? EmptyState(
-              l.noCharts,
-              action: OutlinedButton(onPressed: ws.openNow, child: Text(l.nowChart)),
-            )
-          : ListView(
-              padding: const EdgeInsets.only(bottom: 88),
+      body: isTablet(context) && MediaQuery.sizeOf(context).width >= 720
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // clear of the FAB
-                if (ws.open.isNotEmpty) ...[
-                  head(l.openCharts),
-                  for (final (i, o) in ws.open.indexed)
-                    ListTile(
-                      leading: Icon(
-                        o.parent == null ? Icons.description_outlined : Icons.subdirectory_arrow_right,
-                        semanticLabel: o.parent == null ? null : l.derivedChart,
-                      ),
-                      title: Text(chartName(l, o.rec), overflow: TextOverflow.ellipsis),
-                      subtitle: Text(o.parent == null ? _born(o.rec) : l.followsCursor),
-                      selected: i == ws.focus,
-                      onTap: () => _focus(i),
-                      trailing: IconButton(
-                        tooltip: l.closeChart,
-                        icon: const Icon(Icons.close),
-                        onPressed: () {
-                          ws.update(() => ws.focus = i);
-                          ws.closeChart();
-                        },
-                      ),
-                    ),
-                ],
-                if (recent.isNotEmpty) head(l.flowRecent),
-                for (final r in recent)
-                  ListTile(
-                    title: Text(r.name, overflow: TextOverflow.ellipsis),
-                    subtitle: Text(_born(r)),
-                    onTap: () {
-                      ws.openChart(r);
-                      setState(() => home = false);
-                    },
-                  ),
-                ListTile(leading: const Icon(Icons.folder_open), title: Text(l.allCharts), onTap: ws.openDatabase),
+                SizedBox(width: 380, child: ListView(children: top)),
+                VerticalDivider(width: 1, color: context.tokens.line),
+                Expanded(child: list(rows)),
               ],
-            ),
+            )
+          : list([...top, ...rows]),
     );
   }
 
   String _born(ChartRecord r) => '${dateTime(naive(r.birthLocal))} · ${placeTextOf(Terms.of(context), r)}';
 
-  /// A numbered (1-249) KP horary without a client: the Now chart's KP page, on its question tab (logged as
-  /// standalone questions).
-  void _horaryNow() {
+  /// Home search: the clients whose name has this.
+  final _query = TextEditingController();
+
+  /// Where Back from a Now-chart page opened by [_nowView] goes: home, or the client's chart it was opened over.
+  ({bool home, OpenChart? chart})? _back;
+
+  /// A view of the Now chart at the home place (horary, panchang) as its own page; Back returns to where it was
+  /// opened (home or the client's chart), not to the Now chart.
+  void _nowView(ViewId v) {
+    _back = (home: home, chart: home ? null : ws.current);
     ws.openNow();
     setState(() {
       home = false;
-      view = ViewId.kp.index;
+      view = v.index;
+    });
+  }
+
+  /// A numbered (1-249) KP horary without a client: the Now chart's KP page, on its question tab (logged as
+  /// standalone questions).
+  void _horaryNow() => _nowView(ViewId.kp);
+
+  /// Matching from home: pick the first person from the database, then their matching page (partner picker there).
+  Future<void> _matchHome() async {
+    final c = await Navigator.of(ws.context).push<ChartRecord>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (_) => ChartDatabase(db: ws.db, engine: ws.engine, profileId: ws.widget.settings.profileId),
+      ),
+    );
+    if (c == null || !mounted) return;
+    ws.openChart(c);
+    setState(() {
+      home = false;
+      view = ViewId.match.index;
     });
   }
 
@@ -303,6 +460,7 @@ class MobileShellState extends State<MobileShell> {
     final derived = f.chart.parent != null;
     final land = MediaQuery.orientationOf(context) == Orientation.landscape;
     final tablet = isTablet(context);
+    final kp = _kp;
     final body = switch (tab) {
       0 when tablet => _tabletChart(context, f),
       0 when land => LayoutBuilder(
@@ -327,12 +485,21 @@ class MobileShellState extends State<MobileShell> {
           ],
         ),
       ),
-      0 => ListView(
-        padding: const EdgeInsets.only(bottom: Space.m),
-        children: [_summary(context, f), for (var i = 0; i < cards.length; i++) _card(l, f, i)],
+      // the planet strip stays pinned under the app bar once the chart scrolls away
+      0 => CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(child: _summary(context, f)),
+          for (var i = 0; i < cards.length; i++) ...[
+            SliverToBoxAdapter(child: _card(l, f, i)),
+            if (cards[i] == ViewId.chart)
+              SliverPersistentHeader(pinned: true, delegate: _Pinned(PlanetStrip.extent(context), PlanetStrip(f))),
+          ],
+          const SliverPadding(padding: EdgeInsets.only(bottom: Space.m)),
+        ],
       ),
       // the running MD / AD / PD first; every dasha system is under More
       1 => _DashaTab(f, panel: _dasha, page: _bigText(context) || (land && !tablet)),
+      2 when kp => views(l, ws.db)[ViewId.kp.index].$2(f),
       2 => transitView(f),
       _ => _more(l),
     };
@@ -340,7 +507,7 @@ class MobileShellState extends State<MobileShell> {
     final dests = [
       (Icons.grid_view, l.chart),
       (Icons.timeline, l.dasha),
-      (Icons.public, l.transit),
+      kp ? (Icons.account_tree_outlined, l.kp) : (Icons.public, l.transit),
       (Icons.more_horiz, l.more),
     ];
     final framed = _framed(
@@ -351,7 +518,7 @@ class MobileShellState extends State<MobileShell> {
       // the settings line where it acts on what is shown: the chart (beside it in landscape) and transits; the Dasha
       // tab gives its height to the hero and periods (its year option is in More › Dasha), More has nothing to set.
       // A tablet has it in the app bar.
-      strip: !tablet && ((tab == 0 && !land) || tab == 2),
+      strip: !tablet && ((tab == 0 && !land) || (tab == 2 && !kp)),
       tall: !tablet && land && tab == 2,
       list: tab == 1 || tab == 3 || (tab == 0 && (tablet || !land)),
     );
@@ -406,9 +573,15 @@ class MobileShellState extends State<MobileShell> {
               () => ws.update(() => f.chart.style = ChartStyle.values[(style.index + 1) % ChartStyle.values.length]),
             ),
             (l.flowReport, () => _report(f)),
+            if (f.natal.rec.kind == 'natal') ...[
+              (l.sendClient, () => showClientDetails(context, f.natal.rec, ws.db, onResend: () => _report(f, resend: true))),
+              if (ws.db.reportsFor(f.natal.rec.id).firstOrNull case final r?)
+                (l.sendResendOn(sentDay(r)), () => _report(f, resend: true)),
+            ],
             (l.export, () => exportCharts(ws.context, [f.natal.rec], ws.db)),
             (l.closeChart, ws.closeChart),
-            ..._display(l),
+            (l.chart11ThirdTab(kp ? l.kp : l.transit), _swapThird),
+            ..._display(l, quick: true),
           ]),
         ],
       ),
@@ -423,9 +596,11 @@ class MobileShellState extends State<MobileShell> {
                     // at large text four labelled destinations would not fit the height: icons, labels as tooltips
                     labelType: _bigText(context) ? NavigationRailLabelType.none : NavigationRailLabelType.all,
                     destinations: [
-                      for (final (i, t) in dests)
+                      for (final (k, (i, t)) in dests.indexed)
                         NavigationRailDestination(
-                          icon: Tooltip(message: t, child: Icon(i)),
+                          icon: k == 2
+                              ? GestureDetector(onLongPress: _swapThird, child: Icon(i, semanticLabel: t))
+                              : Tooltip(message: t, child: Icon(i)),
                           label: Text(t),
                         ),
                     ],
@@ -442,7 +617,20 @@ class MobileShellState extends State<MobileShell> {
               height: _bigText(context) ? null : 64, // not 80: the Dasha tab keeps room for its periods
               selectedIndex: tab,
               onDestinationSelected: (i) => setState(() => tab = i),
-              destinations: [for (final (i, t) in dests) NavigationDestination(icon: Icon(i), label: t)],
+              destinations: [
+                for (final (k, (i, t)) in dests.indexed)
+                  if (k == 2) // a long-press picks Transit or KP (its tooltip would take the long-press)
+                    GestureDetector(
+                      key: const ValueKey('thirdTab'),
+                      onLongPress: _swapThird,
+                      child: Semantics(
+                        onLongPressHint: l.chart11ThirdTab(kp ? l.transit : l.kp),
+                        child: NavigationDestination(icon: Icon(i), label: t, tooltip: ''),
+                      ),
+                    )
+                  else
+                    NavigationDestination(icon: Icon(i), label: t),
+              ],
             ),
       ),
     );
@@ -529,7 +717,7 @@ class MobileShellState extends State<MobileShell> {
         onAdd: (k) => edit(() => cards.insert(i + 1, _cardViews[k])),
         onRemove: cards.length > 1 ? () => edit(() => cards.removeAt(i)) : null,
         child: switch (v) {
-          ViewId.chart => _swipe(f, ChartPanel(f)),
+          ViewId.chart => ChartPager(f, pinned: _pinned, onPin: _setPinned),
           ViewId.running => _runningCard(l, f),
           _ => _framedPane(l, v, f, height: 520),
         },
@@ -695,8 +883,14 @@ class MobileShellState extends State<MobileShell> {
             ),
           )
         : views(l, ws.db)[i];
+    // KP over the Now chart is the standalone horary: "Horary (now, Bhopal)", not the Now chart's KP
+    final standalone = i == ViewId.kp.index && f.rec.kind == 'now';
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(
+        title: Text(
+          standalone ? l.chart11HoraryTitle(placeTextOf(Terms.of(context), f.rec).split(',').first) : title,
+        ),
+      ),
       body: SafeArea(
         top: false,
         child: _framed(
@@ -742,10 +936,18 @@ class MobileShellState extends State<MobileShell> {
           return Column(
             children: [
               Expanded(child: page),
+              // a bar of its own, ruled off from the page: over prose of the page's colour it looked afloat
               if (!typing)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(Space.l, Space.xs, Space.l, Space.xs),
-                  child: Align(alignment: Alignment.centerRight, child: _timePill(context, c.maxWidth - 2 * Space.l)),
+                DecoratedBox(
+                  key: const ValueKey('pillDock'),
+                  decoration: BoxDecoration(
+                    color: context.tokens.sunken,
+                    border: Border(top: BorderSide(color: context.tokens.line)),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(Space.l, Space.xs, Space.l, Space.xs),
+                    child: Align(alignment: Alignment.centerRight, child: _timePill(context, c.maxWidth - 2 * Space.l)),
+                  ),
                 ),
             ],
           );
@@ -795,11 +997,15 @@ class MobileShellState extends State<MobileShell> {
 
   // ------------------------------------------------------------------ parts
 
-  void _report(Focused f) => Navigator.of(ws.context).push(
+  /// [resend]: the client's last report again, straight to the send sheet.
+  void _report(Focused f, {bool resend = false}) => Navigator.of(ws.context).push(
     MaterialPageRoute(
-      builder: (_) => ReportBuilder(chart: f.natal.rec, engine: ws.engine, settings: ws.widget.settings),
+      builder: (_) => ReportBuilder(chart: f.natal.rec, engine: ws.engine, settings: ws.widget.settings, resend: resend),
     ),
   );
+
+  /// A value alone reads as one: "Mean", "Whole sign" (the option labels are written for mid-sentence).
+  static String _cap(String v) => v.isEmpty ? v : v[0].toUpperCase() + v.substring(1);
 
   static String _styleName(L l, ChartStyle s) => switch (s) {
     ChartStyle.north => l.styleNorth,
@@ -807,8 +1013,19 @@ class MobileShellState extends State<MobileShell> {
     ChartStyle.east => l.styleEast,
   };
 
-  /// Language, names and theme in the ⋮ menu.
-  List<(String, VoidCallback)> _display(L l) => [
+  /// Language, names and theme in the ⋮ menu; [quick] (the chart's): text size and dark mode at a tap.
+  List<(String, VoidCallback)> _display(L l, {bool quick = false}) => [
+    if (quick) ...[
+      (l.chart11TextBigger, () => ws.act(Act.zoomIn)),
+      (l.chart11TextSmaller, () => ws.act(Act.zoomOut)),
+      (
+        Theme.of(context).brightness == Brightness.dark ? l.chart11LightMode : l.chart11DarkMode,
+        () {
+          final s = ws.widget.settings;
+          s.theme = Theme.of(context).brightness == Brightness.dark ? AppTheme.light : AppTheme.dark;
+        },
+      ),
+    ],
     (
       Localizations.localeOf(context).languageCode == 'hi' ? 'Language: English' : 'भाषा: हिन्दी',
       () => ws.act(Act.toggleLanguage),
@@ -845,10 +1062,111 @@ class MobileShellState extends State<MobileShell> {
     ),
   );
 
-  /// On the phone, the settings chips in one line that scrolls sideways; a tap opens a sheet.
-  /// A fade and › at the right edge while more chips are off screen.
-  Widget _strip(L l, Focused f) =>
-      Material(color: context.tokens.sunken, child: _MoreRight(ws.settingsChips(f, phone: true)));
+  /// On the phone, the settings in one chip ("Lahiri · Mean · Whole sign ▾", ● when changed for this chart); a tap
+  /// opens them all in a sheet.
+  Widget _strip(L l, Focused f) {
+    final tok = context.tokens;
+    final tt = Theme.of(context).textTheme;
+    final o = f.profile.options;
+    final base = profileById(f.profile.id).options;
+    final changed = const ['ayanamsa', 'node', 'houses', 'year'].any((k) => base[k] != o[k]);
+    final text = [for (final k in const ['ayanamsa', 'node', 'houses']) _cap(optionLabel(l, o[k]!))].join(' · ');
+    final shape = RoundedRectangleBorder(
+      side: BorderSide(color: tok.lineStrong),
+      borderRadius: BorderRadius.circular(Radii.control),
+    );
+    return Material(
+      color: tok.sunken,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.xs),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Semantics(
+            button: true,
+            label: '${l.settingsLine}: $text',
+            excludeSemantics: true,
+            child: Material(
+              key: const ValueKey('settingsChip'),
+              color: tok.panel,
+              shape: shape,
+              child: InkWell(
+                customBorder: shape,
+                onTap: () => _settingsSheet(l, f),
+                child: Container(
+                  constraints: BoxConstraints(minHeight: tok.control),
+                  padding: const EdgeInsets.symmetric(horizontal: Space.m),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (changed)
+                        Padding(
+                          padding: const EdgeInsets.only(right: Space.s),
+                          child: Text('●', style: tt.labelSmall!.copyWith(color: tok.fg(Tone.warn))),
+                        ),
+                      Flexible(
+                        child: Text(
+                          text,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: tt.bodySmall!.copyWith(color: tok.text, fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                      Text(' ▾', style: tt.labelSmall),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Every calculation setting of the chart, one row each; a tap opens its picker (the workspace's, with Undo).
+  void _settingsSheet(L l, Focused f) {
+    final o = f.profile.options;
+    final base = profileById(f.profile.id).options;
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            ListTile(title: Text(l.settingsLine, style: Theme.of(ctx).textTheme.titleMedium)),
+            for (final (a, label, key) in [
+              (Act.ayanamsa, l.ayanamsa, 'ayanamsa'),
+              (Act.node, l.node, 'node'),
+              (Act.houses, l.houses, 'houses'),
+              (Act.dashaYear, l.frameYear, 'year'),
+            ])
+              ListTile(
+                title: Text(label),
+                subtitle: Text(
+                  '${base[key] != o[key] ? '● ' : ''}${key == 'year' ? yearLabel(l, o[key]!) : _cap(optionLabel(l, o[key]!))}',
+                ),
+                trailing: const Icon(Icons.arrow_drop_down),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  ws.pickOption(a);
+                },
+              ),
+            ListTile(
+              title: Text(l.profile),
+              subtitle: Text(profileName(l, f.profile)),
+              trailing: const Icon(Icons.arrow_drop_down),
+              onTap: () {
+                Navigator.pop(ctx);
+                ws.pickProfile();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   /// The time cursor as a floating pill: ‹ the moment and its step › ; a tap on the moment
   /// opens [_timeSheet]. The moment shrinks rather than break inside the date.
@@ -1124,6 +1442,25 @@ class _DashaTabState extends State<_DashaTab> {
           : panel,
     );
   }
+}
+
+/// A pinned sliver of a fixed [extent] (the planet strip).
+class _Pinned extends SliverPersistentHeaderDelegate {
+  _Pinned(this.extent, this.child);
+  final double extent;
+  final Widget child;
+
+  @override
+  double get minExtent => extent;
+
+  @override
+  double get maxExtent => extent;
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) => SizedBox.expand(child: child);
+
+  @override
+  bool shouldRebuild(_Pinned old) => true;
 }
 
 /// [child] (one sideways scroller, on [bg], default `sunken`) with a fade and › at its right edge while more of it is

@@ -39,13 +39,14 @@
 //! ## CSV columns
 //! UTF-8 (or Latin-1), comma-separated, RFC 4180 quotes. A header row is detected when its first row names both `name`
 //! and `date` (any case; aliases below); columns may then be in any order and unknown ones are ignored with a warning.
-//! Without a header the order is: name, date, time, place, lat, lon, tz, gender, notes, tags.
+//! Without a header the order is: name, date, time, place, lat, lon, tz, gender, notes, tags, phone, email.
 //! - name (required); date `YYYY-MM-DD` (1800-2399, the ephemeris range); time `HH:MM[:SS]`, 24-hour clock
 //! - place: text, matched to the atlas (the part before the first comma); lat/lon: decimal degrees, north/east positive.
 //!   Give place or lat+lon (both best: the atlas place must lie within ~30 km of the coordinates).
 //! - tz: `+05:30` / `-04:00[:SS]` (optionally prefixed UTC/GMT), `UTC`, `LMT`, or an IANA zone (`Asia/Kolkata`);
 //!   blank = the atlas reading for the place (an error if the clock time is ambiguous there).
-//! - gender: m/male/f/female/blank; notes: free text; tags: separated by `;`.
+//! - gender: m/male/f/female/blank; notes: free text; tags: separated by `;`; phone (alias mobile) and email: the
+//!   client's, as written.
 
 use crate::atlas::{
     civil_from_days, days_from_civil, fmt_offset, jd_from_utc, lmt_offset, to_ut, ymdhms, Atlas, Place, Reading,
@@ -78,6 +79,8 @@ pub struct ImportedChart {
     pub jd_ut: f64,
     pub notes: Option<String>,
     pub tags: Vec<String>,
+    pub phone: Option<String>,
+    pub email: Option<String>,
     pub warnings: Vec<String>,
 }
 
@@ -90,6 +93,7 @@ impl ImportedChart {
             "country": self.country, "admin1": self.admin1, "tz_zone": self.tz_zone,
             "tz_choice": {"label": self.tz_label, "source_rule": self.tz_source_rule, "offset": self.utc_offset_s},
             "utc_offset_s": self.utc_offset_s, "jd_ut": self.jd_ut, "notes": self.notes, "tags": self.tags,
+            "phone": self.phone, "email": self.email,
         })
     }
 }
@@ -126,6 +130,8 @@ struct Raw {
     tz: Tz,
     notes: Option<String>,
     tags: Vec<String>,
+    phone: Option<String>,
+    email: Option<String>,
 }
 
 // ---------------------------------------------------------------- shared checks
@@ -325,6 +331,8 @@ fn finish(r: Raw, place: Option<Place>, mut w: Vec<String>) -> Result<ImportedCh
         jd_ut: chosen.jd_ut,
         notes: r.notes,
         tags: r.tags,
+        phone: r.phone,
+        email: r.email,
         warnings: w,
     })
 }
@@ -380,6 +388,8 @@ fn parse_jhd(text: &str, file_name: &str) -> Result<(Raw, Vec<String>), String> 
         tz: Tz::Offset(off),
         notes: None,
         tags: vec![],
+        phone: None,
+        email: None,
     };
     Ok((raw, w))
 }
@@ -394,7 +404,8 @@ pub fn import_jhd(data: &[u8], file_name: &str, atlas: Option<&Atlas>) -> Result
 
 // ---------------------------------------------------------------- CSV
 
-const FIELDS: [&str; 10] = ["name", "date", "time", "place", "lat", "lon", "tz", "gender", "notes", "tags"];
+const FIELDS: [&str; 12] =
+    ["name", "date", "time", "place", "lat", "lon", "tz", "gender", "notes", "tags", "phone", "email"];
 
 fn field(h: &str) -> Option<usize> {
     let h = h.trim().to_lowercase().replace([' ', '-'], "_");
@@ -408,6 +419,8 @@ fn field(h: &str) -> Option<usize> {
         "sex" => "gender",
         "note" => "notes",
         "tag" => "tags",
+        "mobile" | "phone_number" | "whatsapp" => "phone",
+        "e_mail" | "mail" => "email",
         _ => &h,
     };
     FIELDS.iter().position(|&x| x == f)
@@ -491,7 +504,7 @@ fn parse_tz(s: &str) -> Result<Tz, String> {
     }
 }
 
-fn csv_row(cells: &[String], cols: &[Option<usize>; 10], atlas: Option<&Atlas>) -> Result<ImportedChart, String> {
+fn csv_row(cells: &[String], cols: &[Option<usize>; 12], atlas: Option<&Atlas>) -> Result<ImportedChart, String> {
     let get = |k: usize| cols[k].and_then(|i| cells.get(i)).map_or("", |s| s.trim());
     let ints = |s: &str, sep: char, what: &str| -> Result<Vec<i64>, String> {
         s.split(sep)
@@ -542,6 +555,8 @@ fn csv_row(cells: &[String], cols: &[Option<usize>; 10], atlas: Option<&Atlas>) 
         tz: parse_tz(get(6))?,
         notes: Some(get(8).to_string()).filter(|s| !s.is_empty()),
         tags: get(9).split(';').map(str::trim).filter(|s| !s.is_empty()).map(String::from).collect(),
+        phone: Some(get(10).to_string()).filter(|s| !s.is_empty()),
+        email: Some(get(11).to_string()).filter(|s| !s.is_empty()),
     };
     let (place, w2) = lookup(atlas, &raw.place, raw.coords)?;
     w.extend(w2);
@@ -556,7 +571,7 @@ pub fn import_csv(data: &[u8], atlas: Option<&Atlas>) -> Result<CsvImport, Strin
         .collect();
     let Some((_, first)) = recs.first() else { return Err("the file has no rows".into()) };
     let mut warnings = vec![];
-    let mut cols = [None; 10];
+    let mut cols = [None; 12];
     let header = [0, 1].iter().all(|k| first.iter().any(|h| field(h) == Some(*k)));
     if header {
         for (i, h) in first.iter().enumerate() {
@@ -776,6 +791,24 @@ mod tests {
     }
 
     #[test]
+    fn csv_phone_and_email() {
+        // the app's export layout, and the mobile alias
+        let r = import_csv(
+            b"name,date,time,place,lat,lon,tz,gender,notes,tags,phone,email\nA,2000-01-01,12:00,,10,20,+01:00,,,,+919876543210,a@example.invalid\n",
+            None,
+        )
+        .unwrap();
+        let c = r.rows[0].chart.as_ref().unwrap();
+        assert_eq!((c.phone.as_deref(), c.email.as_deref()), (Some("+919876543210"), Some("a@example.invalid")));
+        assert_eq!(c.record_json()["phone"], "+919876543210");
+        let r =
+            import_csv(b"Name,DOB,TOB,Lat,Lon,TZ,Mobile\nB,2000-01-01,12:00,10,20,+01:00,98765 43210\n", None).unwrap();
+        assert!(r.warnings.is_empty(), "{:?}", r.warnings);
+        let c = r.rows[0].chart.as_ref().unwrap();
+        assert_eq!((c.phone.as_deref(), c.email.as_deref()), (Some("98765 43210"), None));
+    }
+
+    #[test]
     fn csv_headers_and_file_errors() {
         let r = import_csv(b"A,2000-01-01,12:00,,10,20,+01:00\n", None).unwrap(); // no header: default order
         assert!(r.rows[0].chart.is_some() && r.warnings[0].contains("No header"));
@@ -827,6 +860,8 @@ mod tests {
             "jd_ut",
             "notes",
             "tags",
+            "phone",
+            "email",
         ];
         assert_eq!(j.as_object().unwrap().keys().filter(|k| !cols.contains(&k.as_str())).count(), 0);
         assert_eq!(
