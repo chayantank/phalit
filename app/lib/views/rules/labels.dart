@@ -23,6 +23,21 @@ String ruleText(RuleItem r, bool hi) => hi && r.textHi.isNotEmpty ? r.textHi : r
 /// Astrology" -> "B.V. Raman"). Same as the report's citation (report_rs model.rs).
 String bookOf(RuleSource s) => s.book.split(',').first.trim();
 
+/// A citation ("Phaladeepika 26.3", or a book alone) with the book named in the UI language where the app has that
+/// name: "फलदीपिका 26.3" in Hindi. The verse stays; other books stay as written. Same as cite_in in report_rs.
+String bookIn(L l, String cite) {
+  for (final (en, name) in [
+    ('Brihat Parashara Hora Shastra', l.reportBookBphs),
+    ('Phaladeepika', l.timePhaladeepika),
+    ('Brihat Jataka', l.timeBrihatJataka),
+    ('Surya Siddhanta', l.strengthSuryaSiddhanta),
+    ('Muhurta Chintamani', l.bookMuhurtaChintamani),
+  ]) {
+    if (cite.startsWith(en)) return name + cite.substring(en.length);
+  }
+  return cite;
+}
+
 /// A reference for readers: no remark in a closing parenthesis ("(effects 6.45)"; a verse number such as "(6.21)"
 /// stays). Same as the report's citation (report_rs model.rs).
 String refOf(RuleSource s) {

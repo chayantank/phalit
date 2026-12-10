@@ -125,7 +125,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
       }();
 
   Future<void> _new() async {
-    final c = await showBirthEntry(context, widget.engine, profileId: widget.profileId);
+    final c = await showBirthEntry(context, widget.engine, profileId: widget.profileId, db: db);
     if (c != null && mounted) {
       db.save(c);
       _open(c);
@@ -209,6 +209,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
     final charts = _shown = _list();
     final pins = db.pinnedIds();
     final wide = MediaQuery.sizeOf(context).width >= 900;
+    final phone = MediaQuery.sizeOf(context).width < 600;
     final sel = _sel;
     _picked.retainWhere((id) => charts.any((c) => c.id == id));
     final emptyDb = charts.isEmpty && _q.isEmpty && _filter.$1 == 'all';
@@ -232,11 +233,12 @@ class _ChartDatabaseState extends State<ChartDatabase> {
       ('all', _) => l.allCharts,
       ('recent', _) => l.flowRecent,
       ('pinned', _) => l.flowPinned,
+      ('folder', 'Horary') => l.kpHorary, // the folder the KP view files horary charts in (stored in English)
       (_, final name) => name!,
     };
 
     final search = TextField(
-      autofocus: true,
+      autofocus: wide, // on a phone the keyboard would cover half the list
       decoration: InputDecoration(hintText: l.flowSearchHint, prefixIcon: const Icon(Icons.search)),
       onChanged: (q) => setState(() {
         _q = q;
@@ -318,6 +320,24 @@ class _ChartDatabaseState extends State<ChartDatabase> {
       ),
     );
 
+    // a phone: two-line rows (name / date · place) that never cut the date; a long press selects
+    void togglePick(ChartRecord c) => setState(() => _picked.contains(c.id) ? _picked.remove(c.id) : _picked.add(c.id));
+    final phoneList = Material(type: MaterialType.transparency, child: ListView(
+      children: [
+        for (final c in charts)
+          ListTile(
+            title: Text(c.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+            subtitle: Text('${dateTime(naive(c.birthLocal))} · ${placeTextOf(Terms.of(context), c)}',
+                maxLines: 2, overflow: TextOverflow.ellipsis),
+            trailing: pins.contains(c.id) ? Icon(Icons.push_pin, size: 16, semanticLabel: l.flowPinned) : null,
+            selected: _picked.contains(c.id),
+            selectedTileColor: tok.selection,
+            onTap: () => _picked.isEmpty ? _open(c) : togglePick(c),
+            onLongPress: () => togglePick(c),
+          ),
+      ],
+    ));
+
     final table = DenseTable(
       columns: [
         Col('', width: tok.touch ? 48 : 32),
@@ -393,7 +413,8 @@ class _ChartDatabaseState extends State<ChartDatabase> {
     );
 
     final listPanel = PanelFrame(
-      title: '${filterName(_filter)} · ${l.flowChartCount(charts.length)}',
+      // a phone shows the filter as the chosen chip above
+      title: phone ? l.flowChartCount(charts.length) : '${filterName(_filter)} · ${l.flowChartCount(charts.length)}',
       padding: EdgeInsets.zero,
       actions: [
         OptionChip<ChartSort>(
@@ -407,15 +428,19 @@ class _ChartDatabaseState extends State<ChartDatabase> {
           },
           onChanged: (v) => setState(() => _sort = v),
         ),
-        IconButton(
-          tooltip: l.exportShown,
-          onPressed: charts.isEmpty ? null : () => exportCharts(context, charts, db),
-          icon: const Icon(Icons.save_alt),
-        ),
+        // a phone has no room for it beside the sort chip: in the menu there
+        if (!phone)
+          IconButton(
+            tooltip: l.exportShown,
+            onPressed: charts.isEmpty ? null : () => exportCharts(context, charts, db),
+            icon: const Icon(Icons.save_alt),
+          ),
         PopupMenuButton<void>(
           tooltip: l.more,
           icon: const Icon(Icons.more_vert),
           itemBuilder: (_) => [
+            if (phone && charts.isNotEmpty)
+              PopupMenuItem(onTap: () => exportCharts(context, charts, db), child: Text(l.exportShown)),
             if (wide)
               CheckedPopupMenuItem(
                 checked: _facts,
@@ -449,6 +474,8 @@ class _ChartDatabaseState extends State<ChartDatabase> {
                   )
                 : charts.isEmpty
                 ? EmptyState(l.noCharts)
+                : phone
+                ? phoneList
                 : table,
           ),
         ],

@@ -190,7 +190,7 @@ class _KpBoardState extends State<KpBoard> {
       return ErrorState(e);
     }
     List<Object> lords(KpPoint p) => [
-      t.signAbbr(p.sign),
+      signText(t, p.sign),
       kdms(p.lon),
       t.nakshatra(p.nakshatra),
       '${p.pada}',

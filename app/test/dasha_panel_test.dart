@@ -1,0 +1,67 @@
+// The running-dasha panel (phone Dasha tab): a row opens its sub-periods under a path, the date moves only through
+// the labelled calendar button, pratyantars through a labelled button, and the days left name the cursor's date.
+import 'package:app/data/engine.dart' show utcFromJd;
+import 'package:app/l10n/app_localizations.dart';
+import 'package:app/shell/panels.dart';
+import 'package:app/src/rust/api/kundli.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'fake_engine.dart';
+
+/// FakeEngine with the three running Vimshottari levels (Venus maha from birth), as the real engine gives them.
+class _Engine extends FakeEngine {
+  @override
+  ChartView compute(double jdUt, double lat, double lon,
+      {required String ayanamsa, required bool trueNode, required double nowJd, required String year}) {
+    final v = super.compute(jdUt, lat, lon, ayanamsa: ayanamsa, trueNode: trueNode, nowJd: nowJd, year: year);
+    Period at(Period p) => subPeriods(p).firstWhere((s) => s.start <= nowJd && nowJd < s.end);
+    final md = (lord: 'venus', start: jdUt, end: jdUt + 7305.0);
+    final ad = at(md), pd = at(ad);
+    return ChartView(jdUt: v.jdUt, ayanamsa: v.ayanamsa, asc: v.asc, planets: v.planets, madhyas: v.madhyas,
+        sandhis: v.sandhis, dasha: [for (final p in [md, ad, pd]) ChartDashaRow(lord: p.lord, startJd: p.start, endJd: p.end)]);
+  }
+}
+
+void main() {
+  testWidgets('a row opens its pratyantars; the date moves only by the calendar button; days left at the cursor',
+      (t) async {
+    t.view.physicalSize = const Size(400, 900);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final rec = sampleChart();
+    final picked = <DateTime>[];
+    final f = Focused(OpenChart(rec), _Engine(), utcFromJd(rec.jdUt + 100), onCursor: picked.add);
+    await t.pumpWidget(MaterialApp(
+      localizationsDelegates: [L.delegate, ...GlobalMaterialLocalizations.delegates],
+      supportedLocales: L.supportedLocales,
+      home: Material(child: SizedBox(width: 400, height: 900, child: DashaPanel(f))),
+    ));
+    await t.pumpAndSettle();
+    // the cursor is not today: the days left say from which date
+    expect(find.textContaining(RegExp(r'days? left in Venus Pratyantardasha on \d\d-\d\d-\d{4}$')), findsOneWidget);
+    expect(find.text('Venus Mahadasha'), findsOneWidget); // the path's one crumb
+    expect(find.text('Pratyantardasha in Venus'), findsOneWidget); // the labelled way to the running pratyantars
+
+    // a tap on the Sun antar opens its nine pratyantars, the cursor stays
+    await t.tap(find.text('Sun').first);
+    await t.pumpAndSettle();
+    expect(picked, isEmpty);
+    expect(find.text('›'), findsOneWidget);
+    expect(find.text('Sun Antardasha'), findsOneWidget);
+    final sun = subPeriods(subPeriods((lord: 'venus', start: rec.jdUt, end: rec.jdUt + 7305.0))[1]);
+    expect(sun.first.lord, 'sun');
+    // the calendar button moves the cursor to the period's start
+    await t.tap(find.byIcon(Icons.event_available_outlined).first);
+    await t.pumpAndSettle();
+    expect(picked.single, utcFromJd(sun.first.start));
+    // the maha crumb goes back up
+    await t.tap(find.text('Venus Mahadasha'));
+    await t.pumpAndSettle();
+    expect(find.text('›'), findsNothing);
+    // the pratyantar button opens the running antar's
+    await t.tap(find.text('Pratyantardasha in Venus'));
+    await t.pumpAndSettle();
+    expect(find.text('Venus Antardasha'), findsOneWidget);
+  });
+}

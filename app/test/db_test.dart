@@ -86,7 +86,7 @@ void main() {
     db.trash(a.id);
     db.restore(a.id);
     expect(db.get(a.id)!.notes, 'edited');
-    expect(db.hasDuplicate('ramesh kumar', a.birthLocal), isTrue);
+    expect(db.similarTo(sampleChart(name: 'ramesh  KUMAR')).map((c) => c.id), contains(a.id));
     final d = db.duplicate(a, 'Ramesh copy');
     expect(d.id, isNot(a.id));
     expect(db.get(d.id)!.tags, a.tags);
@@ -149,7 +149,7 @@ void main() {
     expect(db.list(), isEmpty); // none written
     db.saveAll([a, b]);
     expect(db.ids(), {a.id, b.id});
-    expect(db.duplicateKeys(), contains(ChartDb.dupKey(' ramesh KUMAR ', a.birthLocal)));
+    expect(ChartDb.dupKey(' ramesh KUMAR ', a.birthLocal), ChartDb.dupKey('Ramesh Kumar', a.birthLocal));
     expect(db.db.select("SELECT 1 FROM sqlite_master WHERE name = 'charts_birth'"), isNotEmpty);
   });
 
@@ -184,5 +184,34 @@ void main() {
     expect(db.get(log.first.chartId)!.kind, 'horary');
     db.trash(log.first.chartId);
     expect(db.horaryFor(client.id).single.number, 100); // a trashed horary chart leaves the log
+  });
+
+  test('duplicates: similar name within 10 minutes, or the same moment within 30 km', () {
+    expect(sameName('Ramesh Kumar', ' ramesh   KUMAR'), isTrue);
+    expect(sameName('Ramesh Kumar', 'रमेश कुमार'), isTrue);
+    expect(sameName('Sunita Verma', 'सुनीता वर्मा'), isTrue);
+    expect(sameName('Ramesh', 'Ramesh Kumar'), isTrue); // one name is part of the other
+    expect(sameName('Laxmi Bhatt', 'लक्ष्मी भट्ट'), isTrue);
+    expect(sameName('Ramesh Kumar', 'Rakesh Kumar'), isFalse);
+    expect(sameName('Priya Sharma', 'Sunita Verma'), isFalse);
+    final a = sampleChart(); // Pune, 1984-03-12 06:40
+    ChartRecord at(String name, String local, {double lat = 18.51957, double lon = 73.85535}) =>
+        ChartRecord.fromJson(sampleChart(name: name).toJson()..['birth_local'] = local..['lat'] = lat..['lon'] = lon);
+    final f = DuplicateFinder([a]);
+    List<ChartRecord> find(ChartRecord c) => f.find(c.name, c.birthLocal, c.lat, c.lon);
+    expect(find(at('रमेश कुमार', '1984-03-12T06:48:00')), [a]); // 8 minutes, other script
+    expect(find(at('Ramesh Kumar', '1984-03-12T06:52:00')), isEmpty); // 12 minutes
+    expect(find(at('Ramesh Kumar', '1984-03-13T06:40:00')), isEmpty); // another day
+    expect(find(at('R. K.', '1984-03-12T06:40:00', lat: 18.6, lon: 73.9)), [a]); // same moment, ~10 km
+    expect(find(at('R. K.', '1984-03-12T06:40:00', lat: 19.07, lon: 72.88)), isEmpty); // Mumbai, ~120 km
+    expect(kmBetween(18.51957, 73.85535, 19.07, 72.88), closeTo(118, 5));
+  });
+
+  test('a chart without a place id (imported) still shows the atlas Hindi name of its place', () {
+    FakeEngine();
+    final c = ChartRecord.fromJson(sampleChart().toJson()..['place_id'] = null);
+    expect(c.placeFor(hindi: true), 'पुणे, महाराष्ट्र');
+    final far = ChartRecord.fromJson(c.toJson()..['lat'] = 0.0); // another place of that name: the stored one
+    expect(far.placeFor(hindi: true), 'Pune, Maharashtra');
   });
 }

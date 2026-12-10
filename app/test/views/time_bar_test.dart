@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../fake_engine.dart';
+import '../settle.dart';
 import 'time_views_test.dart' show chart, cursor, initAll, latinWords, show, text;
 
 Future<(WorkspaceState, ChartDb)> _workspace(WidgetTester t) async {
@@ -109,12 +110,12 @@ void main() {
 
     await _key(t, LogicalKeyboardKey.keyR);
     await t.tap(find.text('Hints…'));
-    await t.pumpAndSettle();
+    await settleAll(t); // the scan runs off the UI thread
     expect(find.text('Rectification hints'), findsOneWidget);
     final f = ws.focused(ws.current!);
-    final events = rs.boundaryScan(
+    final events = (await t.runAsync(() => rs.boundaryScan(
         chart: timeChartOf(saved, f.profile),
-        windowMin: 10);
+        windowMin: 10)))!;
     expect(events, isNotEmpty); // ±10 min (the chart's uncertainty)
     expect(find.text('Step to it'), findsNWidgets(events.length));
     await t.tap(find.text('Step to it').first);
@@ -133,8 +134,8 @@ void main() {
 
   testWidgets('panchang: horas, moonrise and moonset, tara and chandra bala (en, hi)', (t) async {
     await show(t, PanchangView(lat: 13.0, lon: 77.58, tz: 'Asia/Kolkata', cursor: cursor, natalJd: chart.jdUt));
-    final p = rs.panchang(lat: 13.0, lon: 77.58, tz: 'Asia/Kolkata', atJd: jdOf(cursor), sunrise: 'crc', month: 'amanta',
-        karana: 'brihat_samhita', abhijit: false, natalJd: chart.jdUt, ayanamsa: 'lahiri', hora: 'equal');
+    final p = (await t.runAsync(() => rs.panchang(lat: 13.0, lon: 77.58, tz: 'Asia/Kolkata', atJd: jdOf(cursor), sunrise: 'crc', month: 'amanta',
+        karana: 'brihat_samhita', abhijit: false, natalJd: chart.jdUt, ayanamsa: 'lahiri', hora: 'equal')))!;
     expect(p.horas.first.id, 'moon'); // Monday: the first hora is the Moon's (MM vivaha 32)
     expect(find.bySemanticsLabel(RegExp(r'^1: Moon, 06:30 – ')), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp(r'^24: ')), findsOneWidget);

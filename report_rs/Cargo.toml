@@ -10,6 +10,7 @@ description = "Report PDFs: Typst (Apache-2.0) embedded, bundled Noto fonts (OFL
 engine_rs = { path = "../engine_rs" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+comemo = "=0.5.1"  # Typst's memo cache, evicted after each compile
 typst = "=0.15.1"
 typst-layout = "=0.15.1"
 typst-pdf = "=0.15.1"

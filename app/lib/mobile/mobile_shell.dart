@@ -86,7 +86,7 @@ class MobileShell extends StatefulWidget {
 class MobileShellState extends State<MobileShell> {
   final _nav = GlobalKey<NavigatorState>();
   int tab = 0; // bottom bar: Chart, Dasha, Transit, More
-  int? view; // a view open as its own page
+  int? view; // a view open as its own page ([readingsView]: the readings)
   bool home = true; // the charts list is on top (open charts stay open)
   OpenChart? _shown;
   bool _inspecting = false; // the Inspector sheet is up
@@ -95,6 +95,9 @@ class MobileShellState extends State<MobileShell> {
   /// The phone's Chart tab, top to bottom: each card's ▾ swaps it, its ⋮ adds one below or removes it.
   // shortcut: kept for the session only; save it with the layouts if users ask for their own phone cards.
   static final cards = [ViewId.chart, ViewId.running, ViewId.positions, ViewId.varga, ViewId.facts];
+
+  /// [view] for the readings (phal) page: not a view of its own on the desktop (a tab of Yogas there).
+  static const readingsView = -1;
 
   WorkspaceState get ws => widget.ws;
 
@@ -355,6 +358,21 @@ class MobileShellState extends State<MobileShell> {
               )
             : _switcher(l, f),
         actions: [
+          // the report is the deliverable for every client: one tap from the chart, labelled (an icon at large text)
+          if (_bigText(context))
+            IconButton(
+              key: const ValueKey('reportAction'),
+              tooltip: l.flowReport,
+              onPressed: () => _report(f),
+              icon: const Icon(Icons.picture_as_pdf_outlined),
+            )
+          else
+            TextButton.icon(
+              key: const ValueKey('reportAction'),
+              onPressed: () => _report(f),
+              icon: const Icon(Icons.picture_as_pdf_outlined),
+              label: Text(l.flowReport),
+            ),
           _menu([
             (l.editChart, ws.editChart),
             (l.openTransitChart, ws.openTransit),
@@ -643,7 +661,15 @@ class MobileShellState extends State<MobileShell> {
   /// A view on its own page; it rebuilds with the workspace, so it follows the time cursor.
   Widget _view(BuildContext context, Focused f, int i) {
     final l = L.of(context);
-    final (title, build) = views(l, ws.db)[i];
+    final (title, build) = i == readingsView
+        ? (
+            l.navReadings,
+            (Focused f) => Material(
+              color: context.tokens.panel,
+              child: Padding(padding: const EdgeInsets.only(top: Space.m), child: phalView(f)),
+            ),
+          )
+        : views(l, ws.db)[i];
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: SafeArea(
@@ -652,7 +678,8 @@ class MobileShellState extends State<MobileShell> {
           l,
           f,
           build(f),
-          f.chart.parent != null || _cursorViews.contains(i),
+          // the readings' running dasha and transits are at the time cursor
+          f.chart.parent != null || _cursorViews.contains(i) || i == readingsView,
           // KP shows its own fixed ayanamsa, houses and node: the chart's chips above it would contradict them
           strip: i != ViewId.kp.index,
           tall: MediaQuery.orientationOf(context) == Orientation.landscape,
@@ -683,30 +710,36 @@ class MobileShellState extends State<MobileShell> {
                   ],
                 );
           if (!cursor) return page;
+          // typing (the horary number, a question): the pill would float over the fields above the keyboard. The raw
+          // inset (a Scaffold body sees 0); the tree keeps its shape so the field keeps its focus
+          final typing = (WidgetsBinding.instance.platformDispatcher.implicitView?.viewInsets.bottom ?? 0) > 0;
           final mq = MediaQuery.of(context);
           return Stack(
             children: [
-              // lists scroll their last rows clear of the pill
+              // every page's scroll ends a pill band lower (ui scrollPad, list views): its last rows clear the pill
               MediaQuery(
-                data: mq.copyWith(padding: mq.padding.copyWith(bottom: mq.padding.bottom + 72)),
+                data: mq.copyWith(padding: mq.padding.copyWith(bottom: mq.padding.bottom + _pillBand(context))),
                 child: page,
               ),
-              Positioned(
-                right: Space.l,
-                bottom: Space.l,
-                left: Space.l,
-                child: Align(alignment: Alignment.centerRight, child: _timePill(context, c.maxWidth - 2 * Space.l)),
-              ),
+              if (!typing)
+                Positioned(
+                  right: Space.l,
+                  bottom: Space.l,
+                  left: Space.l,
+                  child: Align(alignment: Alignment.centerRight, child: _timePill(context, c.maxWidth - 2 * Space.l)),
+                ),
             ],
           );
         },
       );
 
-  /// Every view not on the bottom bar, then the chart's tools.
+  /// The report, then every view not on the bottom bar, as often as an astrologer uses them (readings, KP, matching,
+  /// panchang first), then the chart's tools.
   Widget _more(L l) {
     final vs = views(l, ws.db);
     Widget tile(String t, VoidCallback onTap, [IconData icon = Icons.chevron_right]) =>
         ListTile(title: Text(t), trailing: Icon(icon), onTap: onTap);
+    const first = [ViewId.kp, ViewId.match, ViewId.panchang];
     final practice = ws.widget.settings;
     return ListView(
       children: [
@@ -718,13 +751,22 @@ class MobileShellState extends State<MobileShell> {
           ),
           const Divider(height: 1),
         ],
-        for (var i = ViewId.facts.index; i < vs.length; i++) tile(vs[i].$1, () => openView(i)),
+        if (ws.current case final c?)
+          ListTile(
+            leading: const Icon(Icons.picture_as_pdf_outlined),
+            title: Text(l.flowReport),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => _report(ws.focused(c)),
+          ),
+        tile(l.navReadings, () => openView(readingsView)),
+        for (final v in first) tile(vs[v.index].$1, () => openView(v.index)),
+        for (var i = ViewId.facts.index; i < vs.length; i++)
+          if (!first.contains(ViewId.values[i])) tile(vs[i].$1, () => openView(i)),
         tile(vs[ViewId.positions.index].$1, () => openView(ViewId.positions.index)),
         // the Dasha tab shows the running Vimshottari; every system, level and option is the full view
         tile('${vs[ViewId.dasha.index].$1} · ${l.shellPeriods}', () => openView(ViewId.dasha.index)),
         const Divider(height: 1),
         tile(l.openTransitChart, ws.openTransit, Icons.public),
-        if (ws.current case final c?) tile(l.flowReport, () => _report(ws.focused(c)), Icons.picture_as_pdf_outlined),
         tile(l.chartDatabase, ws.openDatabase, Icons.folder_open),
         tile(l.settings, ws.openSettings, Icons.settings_outlined),
       ],
@@ -1059,11 +1101,22 @@ class _MoreRight extends StatefulWidget {
 
 class _MoreRightState extends State<_MoreRight> {
   bool _more = false;
+  ScrollPosition? _position; // the scroller's, so a tap on › can scroll it
 
-  bool _on(ScrollMetrics m) {
-    final more = m.axis == Axis.horizontal && m.extentAfter > 1;
+  bool _on(ScrollMetrics m, BuildContext? from) {
+    if (m.axis != Axis.horizontal) return false;
+    _position = from == null ? _position : Scrollable.maybeOf(from)?.position ?? _position;
+    final more = m.extentAfter > 1;
     if (more != _more) setState(() => _more = more);
     return false;
+  }
+
+  /// Most of a screen further right.
+  void _next() {
+    final p = _position;
+    if (p == null) return;
+    p.animateTo(math.min(p.pixels + p.viewportDimension * .7, p.maxScrollExtent),
+        duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
   }
 
   @override
@@ -1071,9 +1124,9 @@ class _MoreRightState extends State<_MoreRight> {
     final tok = context.tokens;
     final bg = widget.bg ?? tok.sunken;
     return NotificationListener<ScrollMetricsNotification>(
-      onNotification: (n) => _on(n.metrics),
+      onNotification: (n) => _on(n.metrics, n.context),
       child: NotificationListener<ScrollUpdateNotification>(
-        onNotification: (n) => _on(n.metrics),
+        onNotification: (n) => _on(n.metrics, n.context),
         child: Stack(
           children: [
             widget.child,
@@ -1082,15 +1135,21 @@ class _MoreRightState extends State<_MoreRight> {
                 right: 0,
                 top: 0,
                 bottom: 0,
-                child: IgnorePointer(
-                  child: Container(
-                    key: const ValueKey('moreRight'),
-                    width: 32,
-                    alignment: Alignment.centerRight,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(colors: [bg.withValues(alpha: 0), bg]),
-                    ),
-                    child: Icon(Icons.chevron_right, size: 20, color: tok.accent),
+                // a wide fade, so the cut chip reads as "more", and › that scrolls to it
+                child: Container(
+                  key: const ValueKey('moreRight'),
+                  width: 64,
+                  alignment: Alignment.centerRight,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(colors: [bg.withValues(alpha: 0), bg.withValues(alpha: .9), bg],
+                        stops: const [0, .55, 1]),
+                  ),
+                  child: IconButton(
+                    tooltip: MaterialLocalizations.of(context).nextPageTooltip,
+                    onPressed: _next,
+                    icon: Icon(Icons.chevron_right, size: 20, color: tok.accent),
+                    constraints: const BoxConstraints.tightFor(width: 32),
+                    padding: EdgeInsets.zero,
                   ),
                 ),
               ),

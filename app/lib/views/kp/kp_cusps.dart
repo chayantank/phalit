@@ -58,7 +58,7 @@ class _KpCuspSubLordsState extends State<KpCuspSubLords> {
               DenseRow(
                 [
                   '${p.house}',
-                  t.signAbbr(p.sign),
+                  signText(t, p.sign),
                   kdms(p.lon),
                   PlanetToken(p.starLord),
                   PlanetToken(p.subLord),

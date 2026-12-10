@@ -8,8 +8,12 @@ import '../../ui/ui.dart';
 import 'kp_cusps.dart';
 import 'kp_ephemeris.dart';
 import 'kp_panels.dart';
-import '../time/time_common.dart' show jdOf;
+import '../time/time_common.dart' show dateOfJd, jdOf;
 import 'kp_promise.dart';
+
+/// The client id of horary questions asked without a client chart (from the Now chart): `horary.client_id` is free
+/// text, so they are logged together under this one.
+const standaloneQuestions = '';
 
 /// The KP workbench: Placidus always; ayanamsa KP New (default), KP Old or
 /// Lahiri, picked in the view; the node from the chart's profile ([trueNode]).
@@ -18,7 +22,7 @@ import 'kp_promise.dart';
 class KpView extends StatefulWidget {
   const KpView({super.key, required this.jdUt, required this.lat, required this.lon, required this.cursorJd,
       this.style = ChartStyle.north, this.onCursor, this.initialTab = 0, this.trueNode = false, this.db, this.clientId,
-      this.horaryRecord});
+      this.horaryRecord, this.clock = DateTime.now});
   final double jdUt, lat, lon, cursorJd;
   final ChartStyle style;
   final bool trueNode;
@@ -27,12 +31,15 @@ class KpView extends StatefulWidget {
   final ValueChanged<double>? onCursor;
   final int initialTab;
 
-  /// Where horary questions are saved and listed, for the chart [clientId]; null: no log.
+  /// Where horary questions are saved and listed, for the chart [clientId] ([standaloneQuestions]: none); null: no log.
   final ChartDb? db;
   final String? clientId;
 
   /// The horary chart for a moment at the judging place (its lat/lon are used); null: the chart's place, not saved.
   final ChartRecord Function(double jdUt)? horaryRecord;
+
+  /// The time now (tests fix it): a new question's moment is the time of asking, not the time cursor's.
+  final DateTime Function() clock;
 
   @override
   State<KpView> createState() => _KpViewState();
@@ -44,6 +51,8 @@ class _KpViewState extends State<KpView> {
   final horaryText = TextEditingController(), questionText = TextEditingController();
   int horary = 0;
   HoraryEntry? opened; // a saved question reopened: its moment, place, event and author
+  double? asked; // a new question's moment (UT JD): stamped when it is entered, again on save unless [askedSet]
+  bool askedSet = false; // the user picked the moment: saving keeps it
   (String, String, String)? verdict; // the horary promise shown: event, author, verdict
 
   @override
@@ -59,7 +68,7 @@ class _KpViewState extends State<KpView> {
 
   Widget page(List<Widget> children) => ColoredBox(
         color: context.tokens.canvas,
-        child: SingleChildScrollView(padding: const EdgeInsets.all(Space.m), child: stack(children)),
+        child: SingleChildScrollView(padding: scrollPad(context), child: stack(children)),
       );
 
   Map<String, String> ayanamsas(L l) =>
@@ -135,12 +144,39 @@ class _KpViewState extends State<KpView> {
   /// Opens a saved question (or, with null, starts a new one at the cursor).
   void reopen(HoraryEntry? h) => setState(() {
     opened = h;
+    asked = null;
+    askedSet = false;
     horary = h?.number ?? 0;
     horaryText.text = h == null ? '' : '${h.number}';
     questionText.text = h?.question ?? '';
   });
 
-  void saveHorary(double jd) {
+  double now() => jdOf(widget.clock().toUtc());
+
+  /// The question was entered or edited: its moment is now, the first time (or always, until the user sets one).
+  void stamp() {
+    if (opened == null && !askedSet) asked ??= now();
+  }
+
+  /// Lets the user set the moment of asking (a question asked earlier by phone): date, then time, in the home zone.
+  Future<void> pickMoment(double jd) async {
+    final utc = dateOfJd(jd);
+    final local = atHome(utc).local;
+    final offset = local.difference(utc);
+    final d = await showDatePicker(context: context, initialDate: local, firstDate: DateTime(1900),
+        lastDate: DateTime(2200));
+    if (d == null || !mounted) return;
+    final tm = await showTimePicker(context: context, initialTime: TimeOfDay(hour: local.hour, minute: local.minute));
+    if (tm == null || !mounted) return;
+    setState(() {
+      asked = jdOf(DateTime.utc(d.year, d.month, d.day, tm.hour, tm.minute).subtract(offset));
+      askedSet = true;
+    });
+  }
+
+  void saveHorary() {
+    if (!askedSet) asked = now(); // the time of asking is when it is saved, if the user set none
+    final jd = asked!;
     final v = verdict;
     final q = questionText.text.trim();
     // a horary chart in the folder Horary; name and folder are stored data (English), not UI text
@@ -156,7 +192,7 @@ class _KpViewState extends State<KpView> {
 
   Widget horaryTab(L l, String aya) {
     final o = opened;
-    final jd = o?.jdUt ?? widget.cursorJd;
+    final jd = o?.jdUt ?? asked ?? widget.cursorJd; // a new question: the time it was entered
     final rec = o == null ? widget.horaryRecord?.call(jd) : null;
     final (lat, lon) = o != null ? (o.lat, o.lon) : rec != null ? (rec.lat, rec.lon) : (widget.lat, widget.lon);
     final place = o?.placeName ?? rec?.placeName.split(',').first;
@@ -171,7 +207,7 @@ class _KpViewState extends State<KpView> {
       _ => l.kpVerdictUnknown,
     };
     return page([
-      hero(l, aya, jd: o?.jdUt, lat: lat, lon: lon), // ruling planets at the judgment's moment and place
+      hero(l, aya, jd: o?.jdUt ?? asked, lat: lat, lon: lon), // ruling planets at the judgment's moment and place
       Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
         SizedBox(
           width: 240,
@@ -183,6 +219,7 @@ class _KpViewState extends State<KpView> {
               errorText: horaryText.text.isEmpty || horary > 0 ? null : l.kpHoraryError,
             ),
             onChanged: (s) => setState(() {
+              stamp();
               final n = int.tryParse(s.trim()) ?? 0;
               horary = n >= 1 && n <= 249 ? n : 0;
             }),
@@ -194,17 +231,36 @@ class _KpViewState extends State<KpView> {
             child: TextField(
               controller: questionText,
               decoration: InputDecoration(labelText: l.kpHoraryQuestion),
-              onChanged: (_) => setState(() {}),
+              onChanged: (_) => setState(stamp),
             ),
           ),
       ]),
-      Text(place == null ? l.kpHoraryMoment(utDate(jd)) : l.kpHoraryMomentAt(utDate(jd), place),
-          style: Theme.of(context).textTheme.labelSmall),
+      Wrap(spacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        Text(place == null ? l.kpHoraryMoment(utDate(jd)) : l.kpHoraryMomentAt(utDate(jd), place),
+            style: Theme.of(context).textTheme.labelSmall),
+        // a new question's moment stays editable: now again, or a moment the user picks
+        if (o == null) ...[
+          TextButton.icon(
+            onPressed: () => setState(() {
+              asked = now();
+              askedSet = true;
+            }),
+            icon: const Icon(Icons.schedule, size: 18),
+            label: Text(l.horaryMomentNow),
+          ),
+          TextButton.icon(
+            onPressed: () => pickMoment(jd),
+            icon: const Icon(Icons.edit_calendar_outlined, size: 18),
+            label: Text(l.horaryMomentChange),
+          ),
+        ],
+      ]),
+      if (o == null) Text(l.horaryMomentNote, style: Theme.of(context).textTheme.labelSmall),
       if (canSave)
         Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
           if (o == null)
             FilledButton.icon(
-              onPressed: horary > 0 ? () => saveHorary(jd) : null,
+              onPressed: horary > 0 ? saveHorary : null,
               icon: const Icon(Icons.save_outlined, size: 18),
               label: Text(l.kpHorarySave),
             )

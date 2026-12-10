@@ -2,7 +2,7 @@
 
 All notable changes to Phalit are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
-## 1.0.0
+## 1.0.1
 
 First public release, for Windows, macOS and Android, in English and Hindi.
 

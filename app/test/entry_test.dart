@@ -1,4 +1,5 @@
 import 'package:app/data/db.dart';
+import 'package:app/data/engine.dart';
 import 'package:app/entry/birth_entry_dialog.dart';
 import 'package:app/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,10 +7,11 @@ import 'package:material_ui/material_ui.dart';
 
 import 'fake_engine.dart';
 
-Future<Future<ChartRecord?> Function()> _host(WidgetTester t, {bool now = false}) async {
+Future<Future<ChartRecord?> Function()> _host(WidgetTester t,
+    {bool now = false, ChartDb? db, Size size = const Size(1200, 1400), bool requireSex = false, Engine? engine}) async {
   ChartRecord? result;
   var done = false;
-  t.view.physicalSize = const Size(1200, 1400);
+  t.view.physicalSize = size;
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
   await t.pumpWidget(MaterialApp(
@@ -18,7 +20,8 @@ Future<Future<ChartRecord?> Function()> _host(WidgetTester t, {bool now = false}
     home: Builder(
       builder: (c) => TextButton(
         onPressed: () async {
-          result = await showBirthEntry(c, FakeEngine(), profileId: 'parashari_lahiri', now: now);
+          result = await showBirthEntry(c, engine ?? FakeEngine(), profileId: 'parashari_lahiri', now: now, db: db,
+              requireSex: requireSex);
           done = true;
         },
         child: const Text('go'),
@@ -160,4 +163,104 @@ void main() {
     await t.pumpAndSettle();
     expect(await result(), isNull);
   });
+
+  testWidgets('phone: an incomplete save keeps every field, marks what is missing; Back asks before discarding',
+      (t) async {
+    final result = await _host(t, size: const Size(412, 915), engine: _TwoHits());
+    await t.pump();
+    await t.tap(find.text('go'));
+    await t.pumpAndSettle();
+    await t.enterText(_phoneField('Name'), 'Ramesh Kumar');
+    await t.enterText(_phoneField('Place'), 'bhopal'); // typed, not picked: two matches
+    await t.pump();
+    await t.tap(find.text('Save'));
+    await t.pumpAndSettle();
+    expect(find.text('Ramesh Kumar'), findsOneWidget); // the form is still there, as typed
+    expect(find.text('Pick the place from the list'), findsOneWidget);
+    expect(find.text('Required'), findsNWidgets(2)); // date and time
+    expect(find.textContaining('Pune, Maharashtra'), findsWidgets); // the matches stay open
+    expect(t.takeException(), isNull);
+    final banner = t.getRect(find.textContaining('Missing:'));
+    expect(banner.top, greaterThan(500)); // in the footer, not over the status bar
+    await t.binding.handlePopRoute(); // Back
+    await t.pumpAndSettle();
+    expect(find.text('Discard changes?'), findsOneWidget);
+    await t.tap(find.text('Keep editing'));
+    await t.pumpAndSettle();
+    expect(find.text('Ramesh Kumar'), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    await t.tap(find.text('Discard'));
+    await t.pumpAndSettle();
+    expect(await result(), isNull);
+  });
+
+  testWidgets('a place typed but not picked is taken when it is the one match; gender starts unset', (t) async {
+    final result = await _host(t);
+    await t.pump();
+    await t.tap(find.text('go'));
+    await t.pumpAndSettle();
+    expect(t.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Male')).selected, isFalse);
+    expect(t.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Female')).selected, isFalse);
+    await t.enterText(_field('Name'), 'Ramesh Kumar');
+    await t.enterText(_field('Date'), '12-03-1984');
+    await t.enterText(_field('Local time'), '06:40');
+    await t.enterText(_field('Place'), 'Pune');
+    await t.pump();
+    await t.tap(find.text('Save'));
+    await t.pumpAndSettle();
+    final c = (await result())!;
+    expect((c.placeId, c.sex), (pune.id, null));
+  });
+
+  testWidgets('a matchmaking partner needs the gender', (t) async {
+    final result = await _host(t, requireSex: true);
+    await t.pump();
+    await t.tap(find.text('go'));
+    await t.pumpAndSettle();
+    await t.enterText(_field('Quick entry'), 'Sunita Verma 22-03-1988 14:15 Pune');
+    await t.testTextInput.receiveAction(TextInputAction.done);
+    await t.pumpAndSettle();
+    await t.tap(find.text('Save'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Missing: Sex'), findsOneWidget);
+    await t.tap(find.text('Female'));
+    await t.tap(find.text('Save'));
+    await t.pumpAndSettle();
+    expect((await result())!.sex, 'f');
+  });
+
+  testWidgets('the same person again: open the saved chart or save anyway', (t) async {
+    final db = ChartDb.memory();
+    final a = sampleChart(); // Ramesh Kumar, Pune, 12-03-1984 06:40
+    db.save(a);
+    for (final (button, same) in [('Open existing', true), ('Save anyway', false)]) {
+      final result = await _host(t, db: db);
+      await t.pump();
+      await t.tap(find.text('go'));
+      await t.pumpAndSettle();
+      await t.enterText(_field('Quick entry'), 'रमेश कुमार 12-03-1984 06:45 Pune');
+      await t.testTextInput.receiveAction(TextInputAction.done);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Save'));
+      await t.pumpAndSettle();
+      expect(find.text('Already in your charts?'), findsOneWidget);
+      expect(find.text('Ramesh Kumar'), findsOneWidget);
+      await t.tap(find.text(button));
+      await t.pumpAndSettle();
+      final c = (await result())!;
+      expect(c.id == a.id, same);
+    }
+  });
 }
+
+/// An atlas where every search finds two places, neither of them the one typed.
+class _TwoHits extends FakeEngine {
+  @override
+  List<Place> search(String q) => q.trim().length < 2 ? [] : [pune, kolkata];
+}
+
+/// The text field under [label] (a phone stacks labels above their fields).
+Finder _phoneField(String label) => find
+    .descendant(of: find.ancestor(of: find.text(label).first, matching: find.byType(Column)).first, matching: find.byType(TextField))
+    .first;

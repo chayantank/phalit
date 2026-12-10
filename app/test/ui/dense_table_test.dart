@@ -58,6 +58,32 @@ void main() {
     expect(t.getRect(find.byType(RawScrollbar)).bottom, greaterThan(last.bottom + 3));
   });
 
+  // the phone page's bottom inset (the time pill's band) moved the bar up across a row; a 48 dp touch row sat its
+  // cells at the top while the frozen one was centred
+  testWidgets('touch, under a page inset: the bar ignores the inset; the frozen cell on its row\'s line', (t) async {
+    await t.pumpWidget(MaterialApp(
+      theme: buildTheme(Brightness.light, touch: true),
+      home: MediaQuery(
+        data: const MediaQueryData(padding: EdgeInsets.only(bottom: 80)),
+        child: Scaffold(
+          body: SizedBox(
+            width: 300,
+            child: ListView(padding: EdgeInsets.zero, children: [
+              DenseTable(
+                columns: [for (var i = 0; i < 4; i++) const Col('Column')],
+                rows: [for (var r = 0; r < 4; r++) DenseRow(['row $r with a long first cell', 'b$r', 'c', 'd'], onTap: () {})],
+              ),
+            ]),
+          ),
+        ),
+      ),
+    ));
+    expect(MediaQuery.paddingOf(t.element(find.byType(RawScrollbar))), EdgeInsets.zero);
+    for (var r = 0; r < 4; r++) {
+      expect(t.getCenter(find.text('row $r with a long first cell')).dy, closeTo(t.getCenter(find.text('b$r')).dy, 0.5));
+    }
+  });
+
   testWidgets('a table that fits neither scrolls nor freezes', (t) async {
     await t.pumpWidget(MaterialApp(
       theme: buildTheme(Brightness.light),

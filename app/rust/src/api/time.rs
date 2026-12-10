@@ -381,7 +381,6 @@ pub struct BoundaryEvent {
 
 /// The rectification hints: every change of lagna sign, navamsa lagna, Moon pada and
 /// antardasha lord within the birth time +- window_min, in time order.
-#[flutter_rust_bridge::frb(sync)]
 pub fn boundary_scan(chart: TimeChart, window_min: f64) -> Result<Vec<BoundaryEvent>, String> {
     let (_, aya) = natal(&chart)?;
     let (at, _) = clock(chart.lat, chart.lon, &chart.tz, &chart.country, &chart.admin1, chart.jd_ut)?;
@@ -583,7 +582,6 @@ pub struct ChandraBala {
 /// month: amanta | purnimanta; karana: brihat_samhita | surya_siddhanta; ayanamsa: the chart's (lahiri | raman |
 /// kp_new | kp_old). country/admin1: as TimeChart. hora: equal | kala (engine_rs::panchang::horas).
 #[allow(clippy::too_many_arguments)]
-#[flutter_rust_bridge::frb(sync)]
 pub fn panchang(
     lat: f64, lon: f64, tz: Option<String>, at_jd: f64, sunrise: String, month: String, karana: String, abhijit: bool,
     natal_jd: Option<f64>, ayanamsa: String, country: Option<String>, admin1: Option<String>, hora: String,

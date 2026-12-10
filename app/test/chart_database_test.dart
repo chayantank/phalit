@@ -8,8 +8,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'fake_engine.dart';
 
-Future<ChartDb> _show(WidgetTester t) async {
-  t.view.physicalSize = const Size(1400, 900);
+Future<ChartDb> _show(WidgetTester t, {Size size = const Size(1400, 900), Locale? locale}) async {
+  t.view.physicalSize = size;
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
   final db = ChartDb.memory()
@@ -19,6 +19,7 @@ Future<ChartDb> _show(WidgetTester t) async {
   await t.pumpWidget(MaterialApp(
     localizationsDelegates: [L.delegate, ...GlobalMaterialLocalizations.delegates],
     supportedLocales: L.supportedLocales,
+    locale: locale,
     home: Scaffold(body: ChartDatabase(db: db, engine: FakeEngine(), profileId: 'parashari_lahiri')),
   ));
   await t.pumpAndSettle();
@@ -82,5 +83,18 @@ void main() {
     await t.pumpAndSettle();
     expect(db.list(), hasLength(3));
     expect(_row('Anil'), findsOneWidget);
+  });
+
+  testWidgets('phone: no keyboard on entry, the Horary folder in Hindi, two-line rows without checkboxes', (t) async {
+    final db = await _show(t, size: const Size(412, 915), locale: const Locale('hi'));
+    db.save(sampleChart(name: 'Q', tags: [])..folder = 'Horary');
+    await t.tap(find.text('सभी कुंडलियाँ').first); // a rebuild picks up the new folder
+    await t.pumpAndSettle();
+    expect(FocusManager.instance.primaryFocus?.context?.widget is EditableText, isFalse);
+    expect(find.widgetWithText(FilterChip, 'प्रश्न'), findsOneWidget);
+    expect(find.text('Horary'), findsNothing);
+    expect(find.byType(Checkbox), findsNothing);
+    expect(find.widgetWithText(ListTile, 'Ramesh Kumar'), findsOneWidget);
+    expect(find.textContaining('12-03-1984 06:40 · पुणे, महाराष्ट्र'), findsWidgets); // the whole date, then the place
   });
 }

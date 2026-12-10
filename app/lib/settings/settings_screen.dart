@@ -57,6 +57,7 @@ class SettingsScreen extends StatelessWidget {
                       padding: EdgeInsets.zero,
                       Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                         DenseTable(
+                          moreLabel: l.dbAllColumns,
                           columns: [
                             Col(l.profile),
                             Col(l.ayanamsa),
@@ -87,7 +88,7 @@ class SettingsScreen extends StatelessWidget {
                         ),
                         Padding(
                           padding: const EdgeInsets.all(Space.m),
-                          child: Text(l.flowProfilesHelp, style: tt.labelSmall),
+                          child: Text(l.dbProfilesHelp, style: tt.labelSmall), // neither "click" nor "tap"
                         ),
                       ]),
                     ),
@@ -161,7 +162,6 @@ class SettingsScreen extends StatelessWidget {
                     group(
                       l.dataYourData,
                       Column(children: [
-                        FormRow(l.databaseFile, DatabaseFileTile(settings: s)),
                         YourDataRows(db: s.db, onRestored: s.reloaded),
                         FormRow(
                           l.flowImportExport,
@@ -178,6 +178,15 @@ class SettingsScreen extends StatelessWidget {
                               onPressed: () => exportCharts(context, s.db.list(), s.db),
                             ),
                           ]),
+                        ),
+                        // where the file is: for the technically minded, not in everyone's way
+                        ExpansionTile(
+                          title: Text(l.dbAdvanced, style: tt.labelMedium),
+                          tilePadding: EdgeInsets.zero,
+                          childrenPadding: const EdgeInsets.only(top: Space.s),
+                          shape: const Border(),
+                          collapsedShape: const Border(),
+                          children: [FormRow(l.databaseFile, DatabaseFileTile(settings: s))],
                         ),
                       ]),
                     ),

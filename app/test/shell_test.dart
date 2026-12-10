@@ -50,6 +50,19 @@ void main() {
   // The hosted views call the Rust core directly (host build: see test/views/time_views_test.dart).
   setUpAll(() => RustLib.init(externalLibrary: ExternalLibrary.open('rust/target/release/librust_lib_app.dylib')));
 
+  testWidgets('relaunch: the chart last looked at, not the Now chart', (t) async {
+    t.view.physicalSize = const Size(400, 860);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final a = sampleChart();
+    final db = ChartDb.memory()
+      ..save(a)
+      ..markOpened(a.id);
+    await t.pumpWidget(KundliApp(settings: AppSettings(db), engine: FakeEngine(), dbPath: ':memory:'));
+    await t.pumpAndSettle();
+    expect(t.state<WorkspaceState>(find.byType(Workspace)).current!.rec.id, a.id);
+  });
+
   testWidgets('desktop: palette opens a chart, panels, settings line, time stepper, presets, derived chart', (t) async {
     await _app(t, const Size(1400, 900));
     expect(find.text('Now · New Delhi'), findsWidgets); // never an empty start: the Now chart (rail, header)
@@ -322,6 +335,8 @@ void main() {
     expect(ws.current!.rec.birthLocal, '1990-07-21T04:35:00'); // live
     expect(find.text('No change to lagna, Moon or dasha'), findsOneWidget); // the diff line (canned engine)
     await t.tap(find.text('Cancel'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Discard')); // the time was changed: it asks first
     await t.pumpAndSettle();
     expect(ws.current!.rec.birthLocal, '1990-07-21T14:35:00');
 

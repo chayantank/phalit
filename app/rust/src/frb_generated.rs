@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1151506112;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 573231865;
 
 // Section: executor
 
@@ -48,9 +48,7 @@ flutter_rust_bridge::frb_generated_default_handler!();
 // Section: wire_funcs
 
 fn wire__crate__api__strength__ashtakavarga_view_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -60,14 +58,9 @@ fn wire__crate__api__strength__ashtakavarga_view_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_jd_ut = <f64>::sse_decode(&mut deserializer);
             let api_lat = <f64>::sse_decode(&mut deserializer);
             let api_lon = <f64>::sse_decode(&mut deserializer);
@@ -92,9 +85,7 @@ fn wire__crate__api__strength__ashtakavarga_view_impl(
     )
 }
 fn wire__crate__api__atlas__atlas_open_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -104,14 +95,9 @@ fn wire__crate__api__atlas__atlas_open_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_path = <String>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, String>((move || {
@@ -122,9 +108,7 @@ fn wire__crate__api__atlas__atlas_open_impl(
     )
 }
 fn wire__crate__api__atlas__atlas_resolve_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -134,14 +118,9 @@ fn wire__crate__api__atlas__atlas_resolve_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_id = <i64>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, String>((move || {
@@ -152,9 +131,7 @@ fn wire__crate__api__atlas__atlas_resolve_impl(
     )
 }
 fn wire__crate__api__atlas__atlas_search_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -164,14 +141,9 @@ fn wire__crate__api__atlas__atlas_search_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_query = <String>::sse_decode(&mut deserializer);
             let api_country = <Option<String>>::sse_decode(&mut deserializer);
             let api_limit = <i64>::sse_decode(&mut deserializer);
@@ -184,9 +156,7 @@ fn wire__crate__api__atlas__atlas_search_impl(
     )
 }
 fn wire__crate__api__rules__avakhada_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -196,31 +166,23 @@ fn wire__crate__api__rules__avakhada_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_jd_ut = <f64>::sse_decode(&mut deserializer);
             let api_lat = <f64>::sse_decode(&mut deserializer);
             let api_lon = <f64>::sse_decode(&mut deserializer);
             let api_ayanamsa = <String>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, String>((move || {
-                let output_ok =
-                    crate::api::rules::avakhada(api_jd_ut, api_lat, api_lon, api_ayanamsa)?;
+                let output_ok = crate::api::rules::avakhada(api_jd_ut, api_lat, api_lon, api_ayanamsa)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
     )
 }
 fn wire__crate__api__kundli__birth_panchang_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -230,14 +192,9 @@ fn wire__crate__api__kundli__birth_panchang_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_jd_ut = <f64>::sse_decode(&mut deserializer);
             let api_lat = <f64>::sse_decode(&mut deserializer);
             let api_lon = <f64>::sse_decode(&mut deserializer);
@@ -260,41 +217,35 @@ fn wire__crate__api__kundli__birth_panchang_impl(
     )
 }
 fn wire__crate__api__time__boundary_scan_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "boundary_scan",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_chart = <crate::api::time::TimeChart>::sse_decode(&mut deserializer);
             let api_window_min = <f64>::sse_decode(&mut deserializer);
             deserializer.end();
-            transform_result_sse::<_, String>((move || {
-                let output_ok = crate::api::time::boundary_scan(api_chart, api_window_min)?;
-                std::result::Result::Ok(output_ok)
-            })())
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::time::boundary_scan(api_chart, api_window_min)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
         },
     )
 }
 fn wire__crate__api__rules__chart_phal_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -304,14 +255,9 @@ fn wire__crate__api__rules__chart_phal_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_birth = <crate::api::rules::Birth>::sse_decode(&mut deserializer);
             let api_options = <crate::api::rules::RulesOptions>::sse_decode(&mut deserializer);
             let api_now_jd = <f64>::sse_decode(&mut deserializer);
@@ -319,12 +265,7 @@ fn wire__crate__api__rules__chart_phal_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::rules::chart_phal(
-                        api_birth,
-                        api_options,
-                        api_now_jd,
-                        api_year,
-                    )?;
+                    let output_ok = crate::api::rules::chart_phal(api_birth, api_options, api_now_jd, api_year)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -333,9 +274,7 @@ fn wire__crate__api__rules__chart_phal_impl(
 }
 fn wire__crate__api__rules__chart_rules_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -345,14 +284,9 @@ fn wire__crate__api__rules__chart_rules_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_birth = <crate::api::rules::Birth>::sse_decode(&mut deserializer);
             let api_options = <crate::api::rules::RulesOptions>::sse_decode(&mut deserializer);
             deserializer.end();
@@ -366,9 +300,7 @@ fn wire__crate__api__rules__chart_rules_impl(
     )
 }
 fn wire__crate__api__kundli__compute_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -378,14 +310,9 @@ fn wire__crate__api__kundli__compute_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_jd_ut = <f64>::sse_decode(&mut deserializer);
             let api_lat = <f64>::sse_decode(&mut deserializer);
             let api_lon = <f64>::sse_decode(&mut deserializer);
@@ -410,9 +337,7 @@ fn wire__crate__api__kundli__compute_impl(
     )
 }
 fn wire__crate__api__time__dasha_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -422,14 +347,9 @@ fn wire__crate__api__time__dasha_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_chart = <crate::api::time::TimeChart>::sse_decode(&mut deserializer);
             let api_system = <String>::sse_decode(&mut deserializer);
             let api_year = <String>::sse_decode(&mut deserializer);
@@ -438,23 +358,15 @@ fn wire__crate__api__time__dasha_impl(
             let api_at_jd = <f64>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, String>((move || {
-                let output_ok = crate::api::time::dasha(
-                    api_chart,
-                    api_system,
-                    api_year,
-                    api_balance,
-                    api_path,
-                    api_at_jd,
-                )?;
+                let output_ok =
+                    crate::api::time::dasha(api_chart, api_system, api_year, api_balance, api_path, api_at_jd)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
     )
 }
 fn wire__crate__api__time__dasha_boundary_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -464,14 +376,9 @@ fn wire__crate__api__time__dasha_boundary_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_chart = <crate::api::time::TimeChart>::sse_decode(&mut deserializer);
             let api_system = <String>::sse_decode(&mut deserializer);
             let api_year = <String>::sse_decode(&mut deserializer);
@@ -497,9 +404,7 @@ fn wire__crate__api__time__dasha_boundary_impl(
 }
 fn wire__crate__api__time__dasha_prepare_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -509,14 +414,9 @@ fn wire__crate__api__time__dasha_prepare_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_chart = <crate::api::time::TimeChart>::sse_decode(&mut deserializer);
             let api_system = <String>::sse_decode(&mut deserializer);
             let api_year = <String>::sse_decode(&mut deserializer);
@@ -524,12 +424,7 @@ fn wire__crate__api__time__dasha_prepare_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::time::dasha_prepare(
-                        api_chart,
-                        api_system,
-                        api_year,
-                        api_balance,
-                    )?;
+                    let output_ok = crate::api::time::dasha_prepare(api_chart, api_system, api_year, api_balance)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -537,9 +432,7 @@ fn wire__crate__api__time__dasha_prepare_impl(
     )
 }
 fn wire__crate__api__time__dasha_systems_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -549,14 +442,9 @@ fn wire__crate__api__time__dasha_systems_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let output_ok = Ok::<_, ()>(crate::api::time::dasha_systems())?;
@@ -567,9 +455,7 @@ fn wire__crate__api__time__dasha_systems_impl(
 }
 fn wire__crate__api__import__import_csv_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -579,14 +465,9 @@ fn wire__crate__api__import__import_csv_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_bytes = <Vec<u8>>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
@@ -600,9 +481,7 @@ fn wire__crate__api__import__import_csv_impl(
 }
 fn wire__crate__api__import__import_jhd_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -612,14 +491,9 @@ fn wire__crate__api__import__import_jhd_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_bytes = <Vec<u8>>::sse_decode(&mut deserializer);
             let api_file_name = <String>::sse_decode(&mut deserializer);
             deserializer.end();
@@ -634,9 +508,7 @@ fn wire__crate__api__import__import_jhd_impl(
 }
 fn wire__crate__api__kundli__init_app_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -646,14 +518,9 @@ fn wire__crate__api__kundli__init_app_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
@@ -667,9 +534,7 @@ fn wire__crate__api__kundli__init_app_impl(
     )
 }
 fn wire__crate__api__kundli__init_ephemeris_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -679,14 +544,9 @@ fn wire__crate__api__kundli__init_ephemeris_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_dir = <String>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, String>((move || {
@@ -697,9 +557,7 @@ fn wire__crate__api__kundli__init_ephemeris_impl(
     )
 }
 fn wire__crate__api__strength__jaimini_view_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -709,14 +567,9 @@ fn wire__crate__api__strength__jaimini_view_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_jd_ut = <f64>::sse_decode(&mut deserializer);
             let api_lat = <f64>::sse_decode(&mut deserializer);
             let api_lon = <f64>::sse_decode(&mut deserializer);
@@ -747,9 +600,7 @@ fn wire__crate__api__strength__jaimini_view_impl(
     )
 }
 fn wire__crate__api__kp__kp_chart_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -759,14 +610,9 @@ fn wire__crate__api__kp__kp_chart_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_input = <crate::api::kp::KpInput>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, String>((move || {
@@ -777,26 +623,20 @@ fn wire__crate__api__kp__kp_chart_impl(
     )
 }
 fn wire__crate__api__kp__kp_ephemeris_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "kp_ephemeris",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_from_jd = <f64>::sse_decode(&mut deserializer);
             let api_to_jd = <f64>::sse_decode(&mut deserializer);
             let api_lat = <f64>::sse_decode(&mut deserializer);
@@ -807,27 +647,27 @@ fn wire__crate__api__kp__kp_ephemeris_impl(
             let api_planets = <Vec<String>>::sse_decode(&mut deserializer);
             let api_subsub = <bool>::sse_decode(&mut deserializer);
             deserializer.end();
-            transform_result_sse::<_, String>((move || {
-                let output_ok = crate::api::kp::kp_ephemeris(
-                    api_from_jd,
-                    api_to_jd,
-                    api_lat,
-                    api_lon,
-                    api_ayanamsa,
-                    api_true_node,
-                    api_lagna,
-                    api_planets,
-                    api_subsub,
-                )?;
-                std::result::Result::Ok(output_ok)
-            })())
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::kp::kp_ephemeris(
+                        api_from_jd,
+                        api_to_jd,
+                        api_lat,
+                        api_lon,
+                        api_ayanamsa,
+                        api_true_node,
+                        api_lagna,
+                        api_planets,
+                        api_subsub,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
         },
     )
 }
 fn wire__crate__api__kp__kp_events_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -837,14 +677,9 @@ fn wire__crate__api__kp__kp_events_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let output_ok = Ok::<_, ()>(crate::api::kp::kp_events())?;
@@ -854,43 +689,36 @@ fn wire__crate__api__kp__kp_events_impl(
     )
 }
 fn wire__crate__api__kp__kp_promise_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "kp_promise",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_input = <crate::api::kp::KpInput>::sse_decode(&mut deserializer);
             let api_event = <String>::sse_decode(&mut deserializer);
             let api_author = <String>::sse_decode(&mut deserializer);
             let api_need = <Option<String>>::sse_decode(&mut deserializer);
             deserializer.end();
-            transform_result_sse::<_, String>((move || {
-                let output_ok =
-                    crate::api::kp::kp_promise(api_input, api_event, api_author, api_need)?;
-                std::result::Result::Ok(output_ok)
-            })())
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::kp::kp_promise(api_input, api_event, api_author, api_need)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
         },
     )
 }
 fn wire__crate__api__kp__kp_ruling_planets_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -900,14 +728,9 @@ fn wire__crate__api__kp__kp_ruling_planets_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_jd_ut = <f64>::sse_decode(&mut deserializer);
             let api_lat = <f64>::sse_decode(&mut deserializer);
             let api_lon = <f64>::sse_decode(&mut deserializer);
@@ -934,9 +757,7 @@ fn wire__crate__api__kp__kp_ruling_planets_impl(
     )
 }
 fn wire__crate__api__kp__kp_significators_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -946,14 +767,9 @@ fn wire__crate__api__kp__kp_significators_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_input = <crate::api::kp::KpInput>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, String>((move || {
@@ -964,26 +780,20 @@ fn wire__crate__api__kp__kp_significators_impl(
     )
 }
 fn wire__crate__api__kp__kp_timing_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "kp_timing",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_input = <crate::api::kp::KpInput>::sse_decode(&mut deserializer);
             let api_event = <String>::sse_decode(&mut deserializer);
             let api_author = <String>::sse_decode(&mut deserializer);
@@ -993,26 +803,26 @@ fn wire__crate__api__kp__kp_timing_impl(
             let api_rp_order = <String>::sse_decode(&mut deserializer);
             let api_sunrise = <String>::sse_decode(&mut deserializer);
             deserializer.end();
-            transform_result_sse::<_, String>((move || {
-                let output_ok = crate::api::kp::kp_timing(
-                    api_input,
-                    api_event,
-                    api_author,
-                    api_from_jd,
-                    api_to_jd,
-                    api_rp_jd,
-                    api_rp_order,
-                    api_sunrise,
-                )?;
-                std::result::Result::Ok(output_ok)
-            })())
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::kp::kp_timing(
+                        api_input,
+                        api_event,
+                        api_author,
+                        api_from_jd,
+                        api_to_jd,
+                        api_rp_jd,
+                        api_rp_order,
+                        api_sunrise,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
         },
     )
 }
 fn wire__crate__api__atlas__local_to_ut_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -1022,14 +832,9 @@ fn wire__crate__api__atlas__local_to_ut_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_local = <i64>::sse_decode(&mut deserializer);
             let api_place = <crate::api::atlas::Place>::sse_decode(&mut deserializer);
             let api_manual = <Option<String>>::sse_decode(&mut deserializer);
@@ -1043,9 +848,7 @@ fn wire__crate__api__atlas__local_to_ut_impl(
 }
 fn wire__crate__api__rules__match_charts_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -1055,22 +858,16 @@ fn wire__crate__api__rules__match_charts_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_groom = <crate::api::rules::Birth>::sse_decode(&mut deserializer);
             let api_bride = <crate::api::rules::Birth>::sse_decode(&mut deserializer);
             let api_ayanamsa = <String>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok =
-                        crate::api::rules::match_charts(api_groom, api_bride, api_ayanamsa)?;
+                    let output_ok = crate::api::rules::match_charts(api_groom, api_bride, api_ayanamsa)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1078,9 +875,7 @@ fn wire__crate__api__rules__match_charts_impl(
     )
 }
 fn wire__crate__api__time__next_boundary_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -1090,48 +885,36 @@ fn wire__crate__api__time__next_boundary_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_chart = <crate::api::time::TimeChart>::sse_decode(&mut deserializer);
             let api_kind = <String>::sse_decode(&mut deserializer);
             let api_at_jd = <f64>::sse_decode(&mut deserializer);
             let api_back = <bool>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, String>((move || {
-                let output_ok =
-                    crate::api::time::next_boundary(api_chart, api_kind, api_at_jd, api_back)?;
+                let output_ok = crate::api::time::next_boundary(api_chart, api_kind, api_at_jd, api_back)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
     )
 }
 fn wire__crate__api__time__panchang_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "panchang",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_lat = <f64>::sse_decode(&mut deserializer);
             let api_lon = <f64>::sse_decode(&mut deserializer);
             let api_tz = <Option<String>>::sse_decode(&mut deserializer);
@@ -1146,32 +929,32 @@ fn wire__crate__api__time__panchang_impl(
             let api_admin1 = <Option<String>>::sse_decode(&mut deserializer);
             let api_hora = <String>::sse_decode(&mut deserializer);
             deserializer.end();
-            transform_result_sse::<_, String>((move || {
-                let output_ok = crate::api::time::panchang(
-                    api_lat,
-                    api_lon,
-                    api_tz,
-                    api_at_jd,
-                    api_sunrise,
-                    api_month,
-                    api_karana,
-                    api_abhijit,
-                    api_natal_jd,
-                    api_ayanamsa,
-                    api_country,
-                    api_admin1,
-                    api_hora,
-                )?;
-                std::result::Result::Ok(output_ok)
-            })())
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::time::panchang(
+                        api_lat,
+                        api_lon,
+                        api_tz,
+                        api_at_jd,
+                        api_sunrise,
+                        api_month,
+                        api_karana,
+                        api_abhijit,
+                        api_natal_jd,
+                        api_ayanamsa,
+                        api_country,
+                        api_admin1,
+                        api_hora,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
         },
     )
 }
 fn wire__crate__api__report__render_report_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -1181,14 +964,9 @@ fn wire__crate__api__report__render_report_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_spec = <crate::api::report::ReportSpec>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
@@ -1200,11 +978,36 @@ fn wire__crate__api__report__render_report_impl(
         },
     )
 }
+fn wire__crate__api__report__render_report_page_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "render_report_page",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_page = <u32>::sse_decode(&mut deserializer);
+            let api_ppi = <f32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::report::render_report_page(api_page, api_ppi)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__report__render_report_preview_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -1214,14 +1017,9 @@ fn wire__crate__api__report__render_report_preview_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_spec = <crate::api::report::ReportSpec>::sse_decode(&mut deserializer);
             let api_ppi = <f32>::sse_decode(&mut deserializer);
             deserializer.end();
@@ -1236,9 +1034,7 @@ fn wire__crate__api__report__render_report_preview_impl(
 }
 fn wire__crate__api__report__report_data_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -1248,14 +1044,9 @@ fn wire__crate__api__report__report_data_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_spec = <crate::api::report::ReportSpec>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
@@ -1268,9 +1059,7 @@ fn wire__crate__api__report__report_data_impl(
     )
 }
 fn wire__crate__api__report__report_models_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -1280,14 +1069,9 @@ fn wire__crate__api__report__report_models_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let output_ok = Ok::<_, ()>(crate::api::report::report_models())?;
@@ -1298,9 +1082,7 @@ fn wire__crate__api__report__report_models_impl(
 }
 fn wire__crate__api__strength__strength_view_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -1310,14 +1092,9 @@ fn wire__crate__api__strength__strength_view_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_jd_ut = <f64>::sse_decode(&mut deserializer);
             let api_lat = <f64>::sse_decode(&mut deserializer);
             let api_lon = <f64>::sse_decode(&mut deserializer);
@@ -1351,9 +1128,7 @@ fn wire__crate__api__strength__strength_view_impl(
 }
 fn wire__crate__api__time__transits_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -1363,14 +1138,9 @@ fn wire__crate__api__time__transits_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_chart = <crate::api::time::TimeChart>::sse_decode(&mut deserializer);
             let api_at_jd = <f64>::sse_decode(&mut deserializer);
             let api_table = <String>::sse_decode(&mut deserializer);
@@ -1378,8 +1148,7 @@ fn wire__crate__api__time__transits_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok =
-                        crate::api::time::transits(api_chart, api_at_jd, api_table, api_vedha)?;
+                    let output_ok = crate::api::time::transits(api_chart, api_at_jd, api_table, api_vedha)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1387,9 +1156,7 @@ fn wire__crate__api__time__transits_impl(
     )
 }
 fn wire__crate__api__atlas__ut_to_local_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -1399,14 +1166,9 @@ fn wire__crate__api__atlas__ut_to_local_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_utc = <i64>::sse_decode(&mut deserializer);
             let api_place = <crate::api::atlas::Place>::sse_decode(&mut deserializer);
             deserializer.end();
@@ -1418,9 +1180,7 @@ fn wire__crate__api__atlas__ut_to_local_impl(
     )
 }
 fn wire__crate__api__kundli__varga_signs_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -1430,14 +1190,9 @@ fn wire__crate__api__kundli__varga_signs_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_lons = <Vec<f64>>::sse_decode(&mut deserializer);
             let api_n = <u32>::sse_decode(&mut deserializer);
             deserializer.end();
@@ -1449,9 +1204,7 @@ fn wire__crate__api__kundli__varga_signs_impl(
     )
 }
 fn wire__crate__api__strength__vargas_view_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
@@ -1461,14 +1214,9 @@ fn wire__crate__api__strength__vargas_view_impl(
         },
         move || {
             let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
             };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_jd_ut = <f64>::sse_decode(&mut deserializer);
             let api_lat = <f64>::sse_decode(&mut deserializer);
             let api_lon = <f64>::sse_decode(&mut deserializer);
@@ -1550,12 +1298,7 @@ impl SseDecode for crate::api::rules::AvakhadaRow {
         let mut var_en = <String>::sse_decode(deserializer);
         let mut var_hi = <String>::sse_decode(deserializer);
         let mut var_source = <String>::sse_decode(deserializer);
-        return crate::api::rules::AvakhadaRow {
-            id: var_id,
-            en: var_en,
-            hi: var_hi,
-            source: var_source,
-        };
+        return crate::api::rules::AvakhadaRow { id: var_id, en: var_en, hi: var_hi, source: var_source };
     }
 }
 
@@ -1671,10 +1414,7 @@ impl SseDecode for crate::api::time::ChandraBala {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_house = <u32>::sse_decode(deserializer);
         let mut var_good = <bool>::sse_decode(deserializer);
-        return crate::api::time::ChandraBala {
-            house: var_house,
-            good: var_good,
-        };
+        return crate::api::time::ChandraBala { house: var_house, good: var_good };
     }
 }
 
@@ -1685,12 +1425,7 @@ impl SseDecode for crate::api::strength::CharaPeriod {
         let mut var_years = <i32>::sse_decode(deserializer);
         let mut var_start = <String>::sse_decode(deserializer);
         let mut var_end = <String>::sse_decode(deserializer);
-        return crate::api::strength::CharaPeriod {
-            sign: var_sign,
-            years: var_years,
-            start: var_start,
-            end: var_end,
-        };
+        return crate::api::strength::CharaPeriod { sign: var_sign, years: var_years, start: var_start, end: var_end };
     }
 }
 
@@ -1700,11 +1435,7 @@ impl SseDecode for crate::api::kundli::ChartDashaRow {
         let mut var_lord = <String>::sse_decode(deserializer);
         let mut var_startJd = <f64>::sse_decode(deserializer);
         let mut var_endJd = <f64>::sse_decode(deserializer);
-        return crate::api::kundli::ChartDashaRow {
-            lord: var_lord,
-            start_jd: var_startJd,
-            end_jd: var_endJd,
-        };
+        return crate::api::kundli::ChartDashaRow { lord: var_lord, start_jd: var_startJd, end_jd: var_endJd };
     }
 }
 
@@ -1735,10 +1466,7 @@ impl SseDecode for crate::api::import::CsvResult {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_rows = <Vec<crate::api::import::ImportItem>>::sse_decode(deserializer);
         let mut var_warnings = <Vec<String>>::sse_decode(deserializer);
-        return crate::api::import::CsvResult {
-            rows: var_rows,
-            warnings: var_warnings,
-        };
+        return crate::api::import::CsvResult { rows: var_rows, warnings: var_warnings };
     }
 }
 
@@ -1784,11 +1512,7 @@ impl SseDecode for crate::api::rules::DashakootaRow {
         let mut var_id = <String>::sse_decode(deserializer);
         let mut var_verdict = <Option<bool>>::sse_decode(deserializer);
         let mut var_faultIgnored = <bool>::sse_decode(deserializer);
-        return crate::api::rules::DashakootaRow {
-            id: var_id,
-            verdict: var_verdict,
-            fault_ignored: var_faultIgnored,
-        };
+        return crate::api::rules::DashakootaRow { id: var_id, verdict: var_verdict, fault_ignored: var_faultIgnored };
     }
 }
 
@@ -1798,11 +1522,7 @@ impl SseDecode for crate::api::time::DayPart {
         let mut var_id = <String>::sse_decode(deserializer);
         let mut var_start = <crate::api::time::Moment>::sse_decode(deserializer);
         let mut var_end = <crate::api::time::Moment>::sse_decode(deserializer);
-        return crate::api::time::DayPart {
-            id: var_id,
-            start: var_start,
-            end: var_end,
-        };
+        return crate::api::time::DayPart { id: var_id, start: var_start, end: var_end };
     }
 }
 
@@ -1811,10 +1531,7 @@ impl SseDecode for crate::api::rules::DoshaRow {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_dosha = <String>::sse_decode(deserializer);
         let mut var_cancellation = <Option<String>>::sse_decode(deserializer);
-        return crate::api::rules::DoshaRow {
-            dosha: var_dosha,
-            cancellation: var_cancellation,
-        };
+        return crate::api::rules::DoshaRow { dosha: var_dosha, cancellation: var_cancellation };
     }
 }
 
@@ -1870,11 +1587,7 @@ impl SseDecode for crate::api::time::Ingress {
         let mut var_id = <String>::sse_decode(deserializer);
         let mut var_sign = <u8>::sse_decode(deserializer);
         let mut var_at = <crate::api::time::Moment>::sse_decode(deserializer);
-        return crate::api::time::Ingress {
-            id: var_id,
-            sign: var_sign,
-            at: var_at,
-        };
+        return crate::api::time::Ingress { id: var_id, sign: var_sign, at: var_at };
     }
 }
 
@@ -1888,8 +1601,7 @@ impl SseDecode for crate::api::strength::JaiminiView {
         let mut var_karakas = <Vec<crate::api::strength::Karaka>>::sse_decode(deserializer);
         let mut var_points = <Vec<crate::api::strength::Point>>::sse_decode(deserializer);
         let mut var_coLords = <Vec<crate::api::strength::Point>>::sse_decode(deserializer);
-        let mut var_specialLagnas =
-            <Vec<crate::api::strength::SpecialLagna>>::sse_decode(deserializer);
+        let mut var_specialLagnas = <Vec<crate::api::strength::SpecialLagna>>::sse_decode(deserializer);
         let mut var_rasiDrishti = <Vec<Vec<u8>>>::sse_decode(deserializer);
         let mut var_charaDasha = <Vec<crate::api::strength::CharaPeriod>>::sse_decode(deserializer);
         return crate::api::strength::JaiminiView {
@@ -1912,10 +1624,7 @@ impl SseDecode for crate::api::strength::Karaka {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_role = <String>::sse_decode(deserializer);
         let mut var_planets = <Vec<String>>::sse_decode(deserializer);
-        return crate::api::strength::Karaka {
-            role: var_role,
-            planets: var_planets,
-        };
+        return crate::api::strength::Karaka { role: var_role, planets: var_planets };
     }
 }
 
@@ -1975,11 +1684,7 @@ impl SseDecode for crate::api::kp::KpChart {
         let mut var_ayanamsa = <f64>::sse_decode(deserializer);
         let mut var_cusps = <Vec<crate::api::kp::KpPoint>>::sse_decode(deserializer);
         let mut var_planets = <Vec<crate::api::kp::KpPoint>>::sse_decode(deserializer);
-        return crate::api::kp::KpChart {
-            ayanamsa: var_ayanamsa,
-            cusps: var_cusps,
-            planets: var_planets,
-        };
+        return crate::api::kp::KpChart { ayanamsa: var_ayanamsa, cusps: var_cusps, planets: var_planets };
     }
 }
 
@@ -1990,12 +1695,7 @@ impl SseDecode for crate::api::kp::KpCitation {
         let mut var_book = <String>::sse_decode(deserializer);
         let mut var_refs = <String>::sse_decode(deserializer);
         let mut var_secondary = <bool>::sse_decode(deserializer);
-        return crate::api::kp::KpCitation {
-            role: var_role,
-            book: var_book,
-            refs: var_refs,
-            secondary: var_secondary,
-        };
+        return crate::api::kp::KpCitation { role: var_role, book: var_book, refs: var_refs, secondary: var_secondary };
     }
 }
 
@@ -2020,10 +1720,7 @@ impl SseDecode for crate::api::kp::KpHouseSignificators {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_house = <u8>::sse_decode(deserializer);
         let mut var_levels = <Vec<Vec<String>>>::sse_decode(deserializer);
-        return crate::api::kp::KpHouseSignificators {
-            house: var_house,
-            levels: var_levels,
-        };
+        return crate::api::kp::KpHouseSignificators { house: var_house, levels: var_levels };
     }
 }
 
@@ -2078,10 +1775,7 @@ impl SseDecode for crate::api::kp::KpPlanetHouses {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_planet = <String>::sse_decode(deserializer);
         let mut var_houses = <Vec<u8>>::sse_decode(deserializer);
-        return crate::api::kp::KpPlanetHouses {
-            planet: var_planet,
-            houses: var_houses,
-        };
+        return crate::api::kp::KpPlanetHouses { planet: var_planet, houses: var_houses };
     }
 }
 
@@ -2157,11 +1851,7 @@ impl SseDecode for crate::api::kp::KpRejected {
         let mut var_planet = <String>::sse_decode(deserializer);
         let mut var_retrograde = <bool>::sse_decode(deserializer);
         let mut var_starOf = <Option<String>>::sse_decode(deserializer);
-        return crate::api::kp::KpRejected {
-            planet: var_planet,
-            retrograde: var_retrograde,
-            star_of: var_starOf,
-        };
+        return crate::api::kp::KpRejected { planet: var_planet, retrograde: var_retrograde, star_of: var_starOf };
     }
 }
 
@@ -2170,10 +1860,7 @@ impl SseDecode for crate::api::kp::KpRpPart {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_role = <String>::sse_decode(deserializer);
         let mut var_planet = <String>::sse_decode(deserializer);
-        return crate::api::kp::KpRpPart {
-            role: var_role,
-            planet: var_planet,
-        };
+        return crate::api::kp::KpRpPart { role: var_role, planet: var_planet };
     }
 }
 
@@ -2183,11 +1870,7 @@ impl SseDecode for crate::api::kp::KpRulingPlanets {
         let mut var_parts = <Vec<crate::api::kp::KpRpPart>>::sse_decode(deserializer);
         let mut var_ruling = <Vec<String>>::sse_decode(deserializer);
         let mut var_rejected = <Vec<crate::api::kp::KpRejected>>::sse_decode(deserializer);
-        return crate::api::kp::KpRulingPlanets {
-            parts: var_parts,
-            ruling: var_ruling,
-            rejected: var_rejected,
-        };
+        return crate::api::kp::KpRulingPlanets { parts: var_parts, ruling: var_ruling, rejected: var_rejected };
     }
 }
 
@@ -2215,11 +1898,7 @@ impl SseDecode for crate::api::kp::KpTiming {
         let mut var_significators = <Vec<String>>::sse_decode(deserializer);
         let mut var_ruling = <Vec<String>>::sse_decode(deserializer);
         let mut var_periods = <Vec<crate::api::kp::KpPeriod>>::sse_decode(deserializer);
-        return crate::api::kp::KpTiming {
-            significators: var_significators,
-            ruling: var_ruling,
-            periods: var_periods,
-        };
+        return crate::api::kp::KpTiming { significators: var_significators, ruling: var_ruling, periods: var_periods };
     }
 }
 
@@ -2230,12 +1909,7 @@ impl SseDecode for crate::api::time::Limb {
         let mut var_name = <String>::sse_decode(deserializer);
         let mut var_start = <crate::api::time::Moment>::sse_decode(deserializer);
         let mut var_end = <crate::api::time::Moment>::sse_decode(deserializer);
-        return crate::api::time::Limb {
-            number: var_number,
-            name: var_name,
-            start: var_start,
-            end: var_end,
-        };
+        return crate::api::time::Limb { number: var_number, name: var_name, start: var_start, end: var_end };
     }
 }
 
@@ -2305,9 +1979,7 @@ impl SseDecode for Vec<crate::api::strength::CharaPeriod> {
         let mut len_ = <i32>::sse_decode(deserializer);
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
-            ans_.push(<crate::api::strength::CharaPeriod>::sse_decode(
-                deserializer,
-            ));
+            ans_.push(<crate::api::strength::CharaPeriod>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -2319,9 +1991,7 @@ impl SseDecode for Vec<crate::api::kundli::ChartDashaRow> {
         let mut len_ = <i32>::sse_decode(deserializer);
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
-            ans_.push(<crate::api::kundli::ChartDashaRow>::sse_decode(
-                deserializer,
-            ));
+            ans_.push(<crate::api::kundli::ChartDashaRow>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -2465,9 +2135,7 @@ impl SseDecode for Vec<crate::api::kp::KpHouseSignificators> {
         let mut len_ = <i32>::sse_decode(deserializer);
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
-            ans_.push(<crate::api::kp::KpHouseSignificators>::sse_decode(
-                deserializer,
-            ));
+            ans_.push(<crate::api::kp::KpHouseSignificators>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -2731,9 +2399,7 @@ impl SseDecode for Vec<crate::api::strength::ShadbalaRow> {
         let mut len_ = <i32>::sse_decode(deserializer);
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
-            ans_.push(<crate::api::strength::ShadbalaRow>::sse_decode(
-                deserializer,
-            ));
+            ans_.push(<crate::api::strength::ShadbalaRow>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -2745,9 +2411,7 @@ impl SseDecode for Vec<crate::api::strength::SpecialLagna> {
         let mut len_ = <i32>::sse_decode(deserializer);
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
-            ans_.push(<crate::api::strength::SpecialLagna>::sse_decode(
-                deserializer,
-            ));
+            ans_.push(<crate::api::strength::SpecialLagna>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -2807,9 +2471,7 @@ impl SseDecode for Vec<crate::api::strength::VimshopakaRow> {
         let mut len_ = <i32>::sse_decode(deserializer);
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
-            ans_.push(<crate::api::strength::VimshopakaRow>::sse_decode(
-                deserializer,
-            ));
+            ans_.push(<crate::api::strength::VimshopakaRow>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -2859,10 +2521,8 @@ impl SseDecode for crate::api::rules::MatchView {
         let mut var_auspicious = <bool>::sse_decode(deserializer);
         let mut var_doshas = <Vec<crate::api::rules::DoshaRow>>::sse_decode(deserializer);
         let mut var_notes = <Vec<String>>::sse_decode(deserializer);
-        let mut var_groomManglik =
-            <Option<crate::api::rules::ManglikInfo>>::sse_decode(deserializer);
-        let mut var_brideManglik =
-            <Option<crate::api::rules::ManglikInfo>>::sse_decode(deserializer);
+        let mut var_groomManglik = <Option<crate::api::rules::ManglikInfo>>::sse_decode(deserializer);
+        let mut var_brideManglik = <Option<crate::api::rules::ManglikInfo>>::sse_decode(deserializer);
         let mut var_manglikCancelled = <bool>::sse_decode(deserializer);
         let mut var_manglikDosha = <bool>::sse_decode(deserializer);
         let mut var_dashakoota = <Vec<crate::api::rules::DashakootaRow>>::sse_decode(deserializer);
@@ -2892,10 +2552,7 @@ impl SseDecode for crate::api::time::Moment {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_jd = <f64>::sse_decode(deserializer);
         let mut var_local = <i64>::sse_decode(deserializer);
-        return crate::api::time::Moment {
-            jd: var_jd,
-            local: var_local,
-        };
+        return crate::api::time::Moment { jd: var_jd, local: var_local };
     }
 }
 
@@ -2905,11 +2562,7 @@ impl SseDecode for crate::api::rules::MoonInfo {
         let mut var_sign = <String>::sse_decode(deserializer);
         let mut var_nakshatra = <String>::sse_decode(deserializer);
         let mut var_pada = <u8>::sse_decode(deserializer);
-        return crate::api::rules::MoonInfo {
-            sign: var_sign,
-            nakshatra: var_nakshatra,
-            pada: var_pada,
-        };
+        return crate::api::rules::MoonInfo { sign: var_sign, nakshatra: var_nakshatra, pada: var_pada };
     }
 }
 
@@ -3027,9 +2680,7 @@ impl SseDecode for Option<crate::api::report::ReportPartner> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
-            return Some(<crate::api::report::ReportPartner>::sse_decode(
-                deserializer,
-            ));
+            return Some(<crate::api::report::ReportPartner>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -3250,10 +2901,7 @@ impl SseDecode for crate::api::strength::Point {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_name = <String>::sse_decode(deserializer);
         let mut var_sign = <u8>::sse_decode(deserializer);
-        return crate::api::strength::Point {
-            name: var_name,
-            sign: var_sign,
-        };
+        return crate::api::strength::Point { name: var_name, sign: var_sign };
     }
 }
 
@@ -3263,11 +2911,7 @@ impl SseDecode for crate::api::time::Position {
         let mut var_id = <String>::sse_decode(deserializer);
         let mut var_lon = <f64>::sse_decode(deserializer);
         let mut var_retro = <bool>::sse_decode(deserializer);
-        return crate::api::time::Position {
-            id: var_id,
-            lon: var_lon,
-            retro: var_retro,
-        };
+        return crate::api::time::Position { id: var_id, lon: var_lon, retro: var_retro };
     }
 }
 
@@ -3294,10 +2938,7 @@ impl SseDecode for crate::api::report::ReportModel {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_id = <String>::sse_decode(deserializer);
         let mut var_pages = <Vec<String>>::sse_decode(deserializer);
-        return crate::api::report::ReportModel {
-            id: var_id,
-            pages: var_pages,
-        };
+        return crate::api::report::ReportModel { id: var_id, pages: var_pages };
     }
 }
 
@@ -3328,10 +2969,7 @@ impl SseDecode for crate::api::report::ReportPreview {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_pdf = <Vec<u8>>::sse_decode(deserializer);
         let mut var_pages = <Vec<Vec<u8>>>::sse_decode(deserializer);
-        return crate::api::report::ReportPreview {
-            pdf: var_pdf,
-            pages: var_pages,
-        };
+        return crate::api::report::ReportPreview { pdf: var_pdf, pages: var_pages };
     }
 }
 
@@ -3482,10 +3120,7 @@ impl SseDecode for crate::api::rules::RuleSource {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_book = <String>::sse_decode(deserializer);
         let mut var_reference = <String>::sse_decode(deserializer);
-        return crate::api::rules::RuleSource {
-            book: var_book,
-            reference: var_reference,
-        };
+        return crate::api::rules::RuleSource { book: var_book, reference: var_reference };
     }
 }
 
@@ -3574,10 +3209,7 @@ impl SseDecode for crate::api::strength::SpecialLagna {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_name = <String>::sse_decode(deserializer);
         let mut var_lon = <f64>::sse_decode(deserializer);
-        return crate::api::strength::SpecialLagna {
-            name: var_name,
-            lon: var_lon,
-        };
+        return crate::api::strength::SpecialLagna { name: var_name, lon: var_lon };
     }
 }
 
@@ -3610,12 +3242,7 @@ impl SseDecode for crate::api::time::TaraBala {
         let mut var_name = <String>::sse_decode(deserializer);
         let mut var_round = <u32>::sse_decode(deserializer);
         let mut var_verdict = <String>::sse_decode(deserializer);
-        return crate::api::time::TaraBala {
-            tara: var_tara,
-            name: var_name,
-            round: var_round,
-            verdict: var_verdict,
-        };
+        return crate::api::time::TaraBala { tara: var_tara, name: var_name, round: var_round, verdict: var_verdict };
     }
 }
 
@@ -3750,10 +3377,7 @@ impl SseDecode for crate::api::strength::Upagraha {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_name = <String>::sse_decode(deserializer);
         let mut var_lon = <f64>::sse_decode(deserializer);
-        return crate::api::strength::Upagraha {
-            name: var_name,
-            lon: var_lon,
-        };
+        return crate::api::strength::Upagraha { name: var_name, lon: var_lon };
     }
 }
 
@@ -3763,11 +3387,7 @@ impl SseDecode for crate::api::strength::VargaChart {
         let mut var_n = <u32>::sse_decode(deserializer);
         let mut var_scheme = <String>::sse_decode(deserializer);
         let mut var_rows = <Vec<crate::api::strength::VargaPos>>::sse_decode(deserializer);
-        return crate::api::strength::VargaChart {
-            n: var_n,
-            scheme: var_scheme,
-            rows: var_rows,
-        };
+        return crate::api::strength::VargaChart { n: var_n, scheme: var_scheme, rows: var_rows };
     }
 }
 
@@ -3797,12 +3417,8 @@ impl SseDecode for crate::api::strength::VargasView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_charts = <Vec<crate::api::strength::VargaChart>>::sse_decode(deserializer);
-        let mut var_vimshopaka =
-            <Vec<crate::api::strength::VimshopakaRow>>::sse_decode(deserializer);
-        return crate::api::strength::VargasView {
-            charts: var_charts,
-            vimshopaka: var_vimshopaka,
-        };
+        let mut var_vimshopaka = <Vec<crate::api::strength::VimshopakaRow>>::sse_decode(deserializer);
+        return crate::api::strength::VargasView { charts: var_charts, vimshopaka: var_vimshopaka };
     }
 }
 
@@ -3823,36 +3439,35 @@ impl SseDecode for crate::api::strength::VimshopakaRow {
 }
 
 fn pde_ffi_dispatcher_primary_impl(
-    func_id: i32,
-    port: flutter_rust_bridge::for_generated::MessagePort,
-    ptr: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len: i32,
-    data_len: i32,
+    func_id: i32, port: flutter_rust_bridge::for_generated::MessagePort,
+    ptr: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len: i32, data_len: i32,
 ) {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
+        7 => wire__crate__api__time__boundary_scan_impl(port, ptr, rust_vec_len, data_len),
         8 => wire__crate__api__rules__chart_phal_impl(port, ptr, rust_vec_len, data_len),
         9 => wire__crate__api__rules__chart_rules_impl(port, ptr, rust_vec_len, data_len),
         13 => wire__crate__api__time__dasha_prepare_impl(port, ptr, rust_vec_len, data_len),
         15 => wire__crate__api__import__import_csv_impl(port, ptr, rust_vec_len, data_len),
         16 => wire__crate__api__import__import_jhd_impl(port, ptr, rust_vec_len, data_len),
         17 => wire__crate__api__kundli__init_app_impl(port, ptr, rust_vec_len, data_len),
+        21 => wire__crate__api__kp__kp_ephemeris_impl(port, ptr, rust_vec_len, data_len),
+        23 => wire__crate__api__kp__kp_promise_impl(port, ptr, rust_vec_len, data_len),
+        26 => wire__crate__api__kp__kp_timing_impl(port, ptr, rust_vec_len, data_len),
         28 => wire__crate__api__rules__match_charts_impl(port, ptr, rust_vec_len, data_len),
+        30 => wire__crate__api__time__panchang_impl(port, ptr, rust_vec_len, data_len),
         31 => wire__crate__api__report__render_report_impl(port, ptr, rust_vec_len, data_len),
-        32 => {
-            wire__crate__api__report__render_report_preview_impl(port, ptr, rust_vec_len, data_len)
-        }
-        33 => wire__crate__api__report__report_data_impl(port, ptr, rust_vec_len, data_len),
-        35 => wire__crate__api__strength__strength_view_impl(port, ptr, rust_vec_len, data_len),
-        36 => wire__crate__api__time__transits_impl(port, ptr, rust_vec_len, data_len),
+        32 => wire__crate__api__report__render_report_page_impl(port, ptr, rust_vec_len, data_len),
+        33 => wire__crate__api__report__render_report_preview_impl(port, ptr, rust_vec_len, data_len),
+        34 => wire__crate__api__report__report_data_impl(port, ptr, rust_vec_len, data_len),
+        36 => wire__crate__api__strength__strength_view_impl(port, ptr, rust_vec_len, data_len),
+        37 => wire__crate__api__time__transits_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
 
 fn pde_ffi_dispatcher_sync_impl(
-    func_id: i32,
-    ptr: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len: i32,
+    func_id: i32, ptr: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len: i32,
     data_len: i32,
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
@@ -3863,7 +3478,6 @@ fn pde_ffi_dispatcher_sync_impl(
         4 => wire__crate__api__atlas__atlas_search_impl(ptr, rust_vec_len, data_len),
         5 => wire__crate__api__rules__avakhada_impl(ptr, rust_vec_len, data_len),
         6 => wire__crate__api__kundli__birth_panchang_impl(ptr, rust_vec_len, data_len),
-        7 => wire__crate__api__time__boundary_scan_impl(ptr, rust_vec_len, data_len),
         10 => wire__crate__api__kundli__compute_impl(ptr, rust_vec_len, data_len),
         11 => wire__crate__api__time__dasha_impl(ptr, rust_vec_len, data_len),
         12 => wire__crate__api__time__dasha_boundary_impl(ptr, rust_vec_len, data_len),
@@ -3871,19 +3485,15 @@ fn pde_ffi_dispatcher_sync_impl(
         18 => wire__crate__api__kundli__init_ephemeris_impl(ptr, rust_vec_len, data_len),
         19 => wire__crate__api__strength__jaimini_view_impl(ptr, rust_vec_len, data_len),
         20 => wire__crate__api__kp__kp_chart_impl(ptr, rust_vec_len, data_len),
-        21 => wire__crate__api__kp__kp_ephemeris_impl(ptr, rust_vec_len, data_len),
         22 => wire__crate__api__kp__kp_events_impl(ptr, rust_vec_len, data_len),
-        23 => wire__crate__api__kp__kp_promise_impl(ptr, rust_vec_len, data_len),
         24 => wire__crate__api__kp__kp_ruling_planets_impl(ptr, rust_vec_len, data_len),
         25 => wire__crate__api__kp__kp_significators_impl(ptr, rust_vec_len, data_len),
-        26 => wire__crate__api__kp__kp_timing_impl(ptr, rust_vec_len, data_len),
         27 => wire__crate__api__atlas__local_to_ut_impl(ptr, rust_vec_len, data_len),
         29 => wire__crate__api__time__next_boundary_impl(ptr, rust_vec_len, data_len),
-        30 => wire__crate__api__time__panchang_impl(ptr, rust_vec_len, data_len),
-        34 => wire__crate__api__report__report_models_impl(ptr, rust_vec_len, data_len),
-        37 => wire__crate__api__atlas__ut_to_local_impl(ptr, rust_vec_len, data_len),
-        38 => wire__crate__api__kundli__varga_signs_impl(ptr, rust_vec_len, data_len),
-        39 => wire__crate__api__strength__vargas_view_impl(ptr, rust_vec_len, data_len),
+        35 => wire__crate__api__report__report_models_impl(ptr, rust_vec_len, data_len),
+        38 => wire__crate__api__atlas__ut_to_local_impl(ptr, rust_vec_len, data_len),
+        39 => wire__crate__api__kundli__varga_signs_impl(ptr, rust_vec_len, data_len),
+        40 => wire__crate__api__strength__vargas_view_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -3904,10 +3514,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::strength::AshtakavargaView {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::strength::AshtakavargaView
-{
-}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::AshtakavargaView {}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::AshtakavargaView>
     for crate::api::strength::AshtakavargaView
 {
@@ -3929,9 +3536,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::rules::Avakhada {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::Avakhada {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::Avakhada>
-    for crate::api::rules::Avakhada
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::Avakhada> for crate::api::rules::Avakhada {
     fn into_into_dart(self) -> crate::api::rules::Avakhada {
         self
     }
@@ -3948,13 +3553,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::rules::AvakhadaRow {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::rules::AvakhadaRow
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::AvakhadaRow>
-    for crate::api::rules::AvakhadaRow
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::AvakhadaRow {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::AvakhadaRow> for crate::api::rules::AvakhadaRow {
     fn into_into_dart(self) -> crate::api::rules::AvakhadaRow {
         self
     }
@@ -3975,9 +3575,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::strength::BavRow {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::BavRow {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::BavRow>
-    for crate::api::strength::BavRow
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::BavRow> for crate::api::strength::BavRow {
     fn into_into_dart(self) -> crate::api::strength::BavRow {
         self
     }
@@ -3994,13 +3592,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::strength::BhavaRow {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::strength::BhavaRow
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::BhavaRow>
-    for crate::api::strength::BhavaRow
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::BhavaRow {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::BhavaRow> for crate::api::strength::BhavaRow {
     fn into_into_dart(self) -> crate::api::strength::BhavaRow {
         self
     }
@@ -4041,13 +3634,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::kundli::BirthPanchang {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::kundli::BirthPanchang
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::kundli::BirthPanchang>
-    for crate::api::kundli::BirthPanchang
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::kundli::BirthPanchang {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::kundli::BirthPanchang> for crate::api::kundli::BirthPanchang {
     fn into_into_dart(self) -> crate::api::kundli::BirthPanchang {
         self
     }
@@ -4065,13 +3653,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::time::BoundaryEvent {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::time::BoundaryEvent
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::time::BoundaryEvent>
-    for crate::api::time::BoundaryEvent
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::time::BoundaryEvent {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::time::BoundaryEvent> for crate::api::time::BoundaryEvent {
     fn into_into_dart(self) -> crate::api::time::BoundaryEvent {
         self
     }
@@ -4079,17 +3662,11 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::time::BoundaryEvent>
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::time::ChandraBala {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.house.into_into_dart().into_dart(),
-            self.good.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.house.into_into_dart().into_dart(), self.good.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::time::ChandraBala {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::time::ChandraBala>
-    for crate::api::time::ChandraBala
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::time::ChandraBala> for crate::api::time::ChandraBala {
     fn into_into_dart(self) -> crate::api::time::ChandraBala {
         self
     }
@@ -4106,13 +3683,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::strength::CharaPeriod {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::strength::CharaPeriod
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::CharaPeriod>
-    for crate::api::strength::CharaPeriod
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::CharaPeriod {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::CharaPeriod> for crate::api::strength::CharaPeriod {
     fn into_into_dart(self) -> crate::api::strength::CharaPeriod {
         self
     }
@@ -4128,13 +3700,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::kundli::ChartDashaRow {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::kundli::ChartDashaRow
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::kundli::ChartDashaRow>
-    for crate::api::kundli::ChartDashaRow
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::kundli::ChartDashaRow {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::kundli::ChartDashaRow> for crate::api::kundli::ChartDashaRow {
     fn into_into_dart(self) -> crate::api::kundli::ChartDashaRow {
         self
     }
@@ -4155,9 +3722,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::kundli::ChartView {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::kundli::ChartView {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::kundli::ChartView>
-    for crate::api::kundli::ChartView
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::kundli::ChartView> for crate::api::kundli::ChartView {
     fn into_into_dart(self) -> crate::api::kundli::ChartView {
         self
     }
@@ -4165,17 +3730,11 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::kundli::ChartView>
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::import::CsvResult {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.rows.into_into_dart().into_dart(),
-            self.warnings.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.rows.into_into_dart().into_dart(), self.warnings.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::import::CsvResult {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::import::CsvResult>
-    for crate::api::import::CsvResult
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::import::CsvResult> for crate::api::import::CsvResult {
     fn into_into_dart(self) -> crate::api::import::CsvResult {
         self
     }
@@ -4213,9 +3772,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::time::DashaView {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::time::DashaView {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::time::DashaView>
-    for crate::api::time::DashaView
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::time::DashaView> for crate::api::time::DashaView {
     fn into_into_dart(self) -> crate::api::time::DashaView {
         self
     }
@@ -4231,13 +3788,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::rules::DashakootaRow {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::rules::DashakootaRow
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::DashakootaRow>
-    for crate::api::rules::DashakootaRow
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::DashakootaRow {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::DashakootaRow> for crate::api::rules::DashakootaRow {
     fn into_into_dart(self) -> crate::api::rules::DashakootaRow {
         self
     }
@@ -4262,17 +3814,11 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::time::DayPart> for crate::api
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::rules::DoshaRow {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.dosha.into_into_dart().into_dart(),
-            self.cancellation.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.dosha.into_into_dart().into_dart(), self.cancellation.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::DoshaRow {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::DoshaRow>
-    for crate::api::rules::DoshaRow
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::DoshaRow> for crate::api::rules::DoshaRow {
     fn into_into_dart(self) -> crate::api::rules::DoshaRow {
         self
     }
@@ -4290,13 +3836,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::import::ImportItem {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::import::ImportItem
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::import::ImportItem>
-    for crate::api::import::ImportItem
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::import::ImportItem {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::import::ImportItem> for crate::api::import::ImportItem {
     fn into_into_dart(self) -> crate::api::import::ImportItem {
         self
     }
@@ -4336,13 +3877,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::strength::JaiminiView {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::strength::JaiminiView
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::JaiminiView>
-    for crate::api::strength::JaiminiView
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::JaiminiView {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::JaiminiView> for crate::api::strength::JaiminiView {
     fn into_into_dart(self) -> crate::api::strength::JaiminiView {
         self
     }
@@ -4350,17 +3886,11 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::JaiminiView>
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::strength::Karaka {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.role.into_into_dart().into_dart(),
-            self.planets.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.role.into_into_dart().into_dart(), self.planets.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::Karaka {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::Karaka>
-    for crate::api::strength::Karaka
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::Karaka> for crate::api::strength::Karaka {
     fn into_into_dart(self) -> crate::api::strength::Karaka {
         self
     }
@@ -4380,9 +3910,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::rules::KootaRow {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::KootaRow {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::KootaRow>
-    for crate::api::rules::KootaRow
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::KootaRow> for crate::api::rules::KootaRow {
     fn into_into_dart(self) -> crate::api::rules::KootaRow {
         self
     }
@@ -4460,9 +3988,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::kp::KpEventInfo {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::kp::KpEventInfo {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::kp::KpEventInfo>
-    for crate::api::kp::KpEventInfo
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::kp::KpEventInfo> for crate::api::kp::KpEventInfo {
     fn into_into_dart(self) -> crate::api::kp::KpEventInfo {
         self
     }
@@ -4470,20 +3996,11 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::kp::KpEventInfo>
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::kp::KpHouseSignificators {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.house.into_into_dart().into_dart(),
-            self.levels.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.house.into_into_dart().into_dart(), self.levels.into_into_dart().into_dart()].into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::kp::KpHouseSignificators
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::kp::KpHouseSignificators>
-    for crate::api::kp::KpHouseSignificators
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::kp::KpHouseSignificators {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::kp::KpHouseSignificators> for crate::api::kp::KpHouseSignificators {
     fn into_into_dart(self) -> crate::api::kp::KpHouseSignificators {
         self
     }
@@ -4534,20 +4051,11 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::kp::KpPeriod> for crate::api:
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::kp::KpPlanetHouses {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.planet.into_into_dart().into_dart(),
-            self.houses.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.planet.into_into_dart().into_dart(), self.houses.into_into_dart().into_dart()].into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::kp::KpPlanetHouses
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::kp::KpPlanetHouses>
-    for crate::api::kp::KpPlanetHouses
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::kp::KpPlanetHouses {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::kp::KpPlanetHouses> for crate::api::kp::KpPlanetHouses {
     fn into_into_dart(self) -> crate::api::kp::KpPlanetHouses {
         self
     }
@@ -4625,11 +4133,7 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::kp::KpRejected> for crate::ap
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::kp::KpRpPart {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.role.into_into_dart().into_dart(),
-            self.planet.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.role.into_into_dart().into_dart(), self.planet.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::kp::KpRpPart {}
@@ -4649,13 +4153,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::kp::KpRulingPlanets {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::kp::KpRulingPlanets
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::kp::KpRulingPlanets>
-    for crate::api::kp::KpRulingPlanets
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::kp::KpRulingPlanets {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::kp::KpRulingPlanets> for crate::api::kp::KpRulingPlanets {
     fn into_into_dart(self) -> crate::api::kp::KpRulingPlanets {
         self
     }
@@ -4673,13 +4172,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::kp::KpSignificators {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::kp::KpSignificators
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::kp::KpSignificators>
-    for crate::api::kp::KpSignificators
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::kp::KpSignificators {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::kp::KpSignificators> for crate::api::kp::KpSignificators {
     fn into_into_dart(self) -> crate::api::kp::KpSignificators {
         self
     }
@@ -4732,9 +4226,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::atlas::LocalTime {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::atlas::LocalTime {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::atlas::LocalTime>
-    for crate::api::atlas::LocalTime
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::atlas::LocalTime> for crate::api::atlas::LocalTime {
     fn into_into_dart(self) -> crate::api::atlas::LocalTime {
         self
     }
@@ -4752,13 +4244,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::rules::ManglikInfo {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::rules::ManglikInfo
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::ManglikInfo>
-    for crate::api::rules::ManglikInfo
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::ManglikInfo {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::ManglikInfo> for crate::api::rules::ManglikInfo {
     fn into_into_dart(self) -> crate::api::rules::ManglikInfo {
         self
     }
@@ -4786,9 +4273,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::rules::MatchView {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::MatchView {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::MatchView>
-    for crate::api::rules::MatchView
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::MatchView> for crate::api::rules::MatchView {
     fn into_into_dart(self) -> crate::api::rules::MatchView {
         self
     }
@@ -4796,11 +4281,7 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::MatchView>
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::time::Moment {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.jd.into_into_dart().into_dart(),
-            self.local.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.jd.into_into_dart().into_dart(), self.local.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::time::Moment {}
@@ -4821,9 +4302,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::rules::MoonInfo {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::MoonInfo {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::MoonInfo>
-    for crate::api::rules::MoonInfo
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::MoonInfo> for crate::api::rules::MoonInfo {
     fn into_into_dart(self) -> crate::api::rules::MoonInfo {
         self
     }
@@ -4860,13 +4339,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::time::PanchangView {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::time::PanchangView
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::time::PanchangView>
-    for crate::api::time::PanchangView
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::time::PanchangView {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::time::PanchangView> for crate::api::time::PanchangView {
     fn into_into_dart(self) -> crate::api::time::PanchangView {
         self
     }
@@ -4893,9 +4367,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::rules::PhalGroup {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::PhalGroup {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::PhalGroup>
-    for crate::api::rules::PhalGroup
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::PhalGroup> for crate::api::rules::PhalGroup {
     fn into_into_dart(self) -> crate::api::rules::PhalGroup {
         self
     }
@@ -4918,13 +4390,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::rules::PhalReading {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::rules::PhalReading
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::PhalReading>
-    for crate::api::rules::PhalReading
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::PhalReading {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::PhalReading> for crate::api::rules::PhalReading {
     fn into_into_dart(self) -> crate::api::rules::PhalReading {
         self
     }
@@ -4973,9 +4440,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::kundli::PlanetRow {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::kundli::PlanetRow {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::kundli::PlanetRow>
-    for crate::api::kundli::PlanetRow
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::kundli::PlanetRow> for crate::api::kundli::PlanetRow {
     fn into_into_dart(self) -> crate::api::kundli::PlanetRow {
         self
     }
@@ -4983,17 +4448,11 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::kundli::PlanetRow>
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::strength::Point {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.name.into_into_dart().into_dart(),
-            self.sign.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.name.into_into_dart().into_dart(), self.sign.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::Point {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::Point>
-    for crate::api::strength::Point
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::Point> for crate::api::strength::Point {
     fn into_into_dart(self) -> crate::api::strength::Point {
         self
     }
@@ -5037,20 +4496,11 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::atlas::Reading> for crate::ap
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::report::ReportModel {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.id.into_into_dart().into_dart(),
-            self.pages.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.id.into_into_dart().into_dart(), self.pages.into_into_dart().into_dart()].into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::report::ReportModel
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::report::ReportModel>
-    for crate::api::report::ReportModel
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::report::ReportModel {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::report::ReportModel> for crate::api::report::ReportModel {
     fn into_into_dart(self) -> crate::api::report::ReportModel {
         self
     }
@@ -5070,13 +4520,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::report::ReportPartner {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::report::ReportPartner
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::report::ReportPartner>
-    for crate::api::report::ReportPartner
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::report::ReportPartner {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::report::ReportPartner> for crate::api::report::ReportPartner {
     fn into_into_dart(self) -> crate::api::report::ReportPartner {
         self
     }
@@ -5084,20 +4529,11 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::report::ReportPartner>
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::report::ReportPreview {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.pdf.into_into_dart().into_dart(),
-            self.pages.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.pdf.into_into_dart().into_dart(), self.pages.into_into_dart().into_dart()].into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::report::ReportPreview
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::report::ReportPreview>
-    for crate::api::report::ReportPreview
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::report::ReportPreview {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::report::ReportPreview> for crate::api::report::ReportPreview {
     fn into_into_dart(self) -> crate::api::report::ReportPreview {
         self
     }
@@ -5152,13 +4588,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::report::ReportSpec {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::report::ReportSpec
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::report::ReportSpec>
-    for crate::api::report::ReportSpec
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::report::ReportSpec {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::report::ReportSpec> for crate::api::report::ReportSpec {
     fn into_into_dart(self) -> crate::api::report::ReportSpec {
         self
     }
@@ -5193,9 +4624,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::rules::RuleItem {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::RuleItem {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::RuleItem>
-    for crate::api::rules::RuleItem
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::RuleItem> for crate::api::rules::RuleItem {
     fn into_into_dart(self) -> crate::api::rules::RuleItem {
         self
     }
@@ -5203,17 +4632,11 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::RuleItem>
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::rules::RuleSource {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.book.into_into_dart().into_dart(),
-            self.reference.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.book.into_into_dart().into_dart(), self.reference.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::RuleSource {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::RuleSource>
-    for crate::api::rules::RuleSource
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::RuleSource> for crate::api::rules::RuleSource {
     fn into_into_dart(self) -> crate::api::rules::RuleSource {
         self
     }
@@ -5231,9 +4654,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::rules::RuleStatus {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::RuleStatus {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::RuleStatus>
-    for crate::api::rules::RuleStatus
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::RuleStatus> for crate::api::rules::RuleStatus {
     fn into_into_dart(self) -> crate::api::rules::RuleStatus {
         self
     }
@@ -5251,13 +4672,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::rules::RulesOptions {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::rules::RulesOptions
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::RulesOptions>
-    for crate::api::rules::RulesOptions
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::RulesOptions {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::RulesOptions> for crate::api::rules::RulesOptions {
     fn into_into_dart(self) -> crate::api::rules::RulesOptions {
         self
     }
@@ -5290,13 +4706,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::strength::ShadbalaRow {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::strength::ShadbalaRow
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::ShadbalaRow>
-    for crate::api::strength::ShadbalaRow
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::ShadbalaRow {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::ShadbalaRow> for crate::api::strength::ShadbalaRow {
     fn into_into_dart(self) -> crate::api::strength::ShadbalaRow {
         self
     }
@@ -5304,20 +4715,11 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::ShadbalaRow>
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::strength::SpecialLagna {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.name.into_into_dart().into_dart(),
-            self.lon.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.name.into_into_dart().into_dart(), self.lon.into_into_dart().into_dart()].into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::strength::SpecialLagna
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::SpecialLagna>
-    for crate::api::strength::SpecialLagna
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::SpecialLagna {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::SpecialLagna> for crate::api::strength::SpecialLagna {
     fn into_into_dart(self) -> crate::api::strength::SpecialLagna {
         self
     }
@@ -5337,13 +4739,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::strength::StrengthView {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::strength::StrengthView
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::StrengthView>
-    for crate::api::strength::StrengthView
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::StrengthView {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::StrengthView> for crate::api::strength::StrengthView {
     fn into_into_dart(self) -> crate::api::strength::StrengthView {
         self
     }
@@ -5383,9 +4780,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::time::TimeChart {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::time::TimeChart {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::time::TimeChart>
-    for crate::api::time::TimeChart
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::time::TimeChart> for crate::api::time::TimeChart {
     fn into_into_dart(self) -> crate::api::time::TimeChart {
         self
     }
@@ -5430,9 +4825,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::time::TransitRow {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::time::TransitRow {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::time::TransitRow>
-    for crate::api::time::TransitRow
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::time::TransitRow> for crate::api::time::TransitRow {
     fn into_into_dart(self) -> crate::api::time::TransitRow {
         self
     }
@@ -5455,9 +4848,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::time::TransitView {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::time::TransitView {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::time::TransitView>
-    for crate::api::time::TransitView
-{
+impl flutter_rust_bridge::IntoIntoDart<crate::api::time::TransitView> for crate::api::time::TransitView {
     fn into_into_dart(self) -> crate::api::time::TransitView {
         self
     }
@@ -5465,20 +4856,11 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::time::TransitView>
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::strength::Upagraha {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.name.into_into_dart().into_dart(),
-            self.lon.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.name.into_into_dart().into_dart(), self.lon.into_into_dart().into_dart()].into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::strength::Upagraha
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::Upagraha>
-    for crate::api::strength::Upagraha
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::Upagraha {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::Upagraha> for crate::api::strength::Upagraha {
     fn into_into_dart(self) -> crate::api::strength::Upagraha {
         self
     }
@@ -5494,13 +4876,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::strength::VargaChart {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::strength::VargaChart
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::VargaChart>
-    for crate::api::strength::VargaChart
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::VargaChart {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::VargaChart> for crate::api::strength::VargaChart {
     fn into_into_dart(self) -> crate::api::strength::VargaChart {
         self
     }
@@ -5520,13 +4897,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::strength::VargaPos {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::strength::VargaPos
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::VargaPos>
-    for crate::api::strength::VargaPos
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::VargaPos {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::VargaPos> for crate::api::strength::VargaPos {
     fn into_into_dart(self) -> crate::api::strength::VargaPos {
         self
     }
@@ -5534,20 +4906,11 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::VargaPos>
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::strength::VargasView {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.charts.into_into_dart().into_dart(),
-            self.vimshopaka.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        [self.charts.into_into_dart().into_dart(), self.vimshopaka.into_into_dart().into_dart()].into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::strength::VargasView
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::VargasView>
-    for crate::api::strength::VargasView
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::VargasView {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::VargasView> for crate::api::strength::VargasView {
     fn into_into_dart(self) -> crate::api::strength::VargasView {
         self
     }
@@ -5564,13 +4927,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::strength::VimshopakaRow {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::strength::VimshopakaRow
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::VimshopakaRow>
-    for crate::api::strength::VimshopakaRow
-{
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::strength::VimshopakaRow {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::strength::VimshopakaRow> for crate::api::strength::VimshopakaRow {
     fn into_into_dart(self) -> crate::api::strength::VimshopakaRow {
         self
     }
@@ -7177,9 +6535,7 @@ mod io {
     // Section: imports
 
     use super::*;
-    use flutter_rust_bridge::for_generated::byteorder::{
-        NativeEndian, ReadBytesExt, WriteBytesExt,
-    };
+    use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
     use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
     use flutter_rust_bridge::{Handler, IntoIntoDart};
 
@@ -7199,9 +6555,7 @@ mod web {
     // Section: imports
 
     use super::*;
-    use flutter_rust_bridge::for_generated::byteorder::{
-        NativeEndian, ReadBytesExt, WriteBytesExt,
-    };
+    use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
     use flutter_rust_bridge::for_generated::wasm_bindgen;
     use flutter_rust_bridge::for_generated::wasm_bindgen::prelude::*;
     use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};

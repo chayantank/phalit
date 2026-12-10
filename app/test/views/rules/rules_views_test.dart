@@ -12,7 +12,8 @@ import 'package:app/views/rules/rules_side_panel.dart';
 import 'package:app/views/rules/rule_tile.dart';
 import 'package:app/ui/ui.dart' show StatusTag;
 import 'package:flutter/services.dart';
-import 'package:app/views/rules/labels.dart' show bookOf, refOf, ruleTitle;
+import 'package:app/views/rules/labels.dart' show bookIn, bookOf, refOf, ruleTitle;
+import 'package:app/l10n/app_localizations_hi.dart';
 import 'package:app/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -152,12 +153,28 @@ void main() {
     await t.pump();
     expect(find.widgetWithText(FilterChip, 'संवेदनशील'), findsOneWidget);
     expect(find.textContaining('शुभ ·'), findsOneWidget); // the "auspicious" group header
-    expect(find.textContaining('अनुवाद समीक्षाधीन'), findsOneWidget); // once, over the list, closable
-    await t.tap(find.byIcon(Icons.close));
-    await t.pump();
-    expect(find.textContaining('अनुवाद समीक्षाधीन'), findsNothing);
+    expect(find.textContaining('अनुवाद समीक्षाधीन'), findsOneWidget); // once, one small line over the list
     expect(find.text('to confirm'), findsNothing);
     expect(find.text('Sensitive'), findsNothing);
+  });
+
+  test('citations name the book in Hindi where the app has the name; the verse stays', () {
+    final hi = LHi(), en = LEn();
+    expect(bookIn(hi, 'Phaladeepika 26.3'), 'फलदीपिका 26.3');
+    expect(bookIn(hi, 'Brihat Parashara Hora Shastra 80.47'), 'बृहत् पाराशर होरा शास्त्र 80.47');
+    expect(bookIn(hi, 'Brihat Jataka 19.1'), 'बृहज्जातक 19.1');
+    expect(bookIn(hi, 'Muhurta Chintamani'), 'मुहूर्त चिंतामणि'); // the source filter: a book alone
+    expect(bookIn(hi, 'B.V. Raman ch. XIX p. 91'), 'B.V. Raman ch. XIX p. 91'); // no Hindi name in the app
+    expect(bookIn(en, 'Phaladeepika 26.3'), 'Phaladeepika 26.3');
+  });
+
+  testWidgets('matchmaking on a phone: the score and the kootas first, the charts after them', (t) async {
+    size(t, const Size(412, 4000)); // tall: every part laid out
+    await t.pumpWidget(host(MatchmakingView(
+        match: loadMatch(), groomChart: const SizedBox(height: 300, child: Text('chart A')),
+        brideChart: const SizedBox(height: 300, child: Text('chart B')))));
+    final y = [for (final s in ['/ 36', 'Varna', 'chart A', 'chart B']) t.getTopLeft(find.textContaining(s).first).dy];
+    expect(y, orderedEquals([...y]..sort()));
   });
 
   testWidgets('side panel lists present rules involving a planet or house', (t) async {

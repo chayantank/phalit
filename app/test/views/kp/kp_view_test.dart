@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../ui/tokens_test.dart' show contrast;
+import '../../settle.dart';
 import '../rules/host.dart';
 
 const cursor = 2461381.75;
@@ -24,10 +25,12 @@ void main() {
       {List<double>? cursorSink, Brightness b = Brightness.light, bool hindi = false, Size s = const Size(1366, 1800)}) async {
     size(tester, s);
     await tester.pumpWidget(host(
-      KpView(key: UniqueKey(), jdUt: 2451545.0, lat: 13.0, lon: 77.58, cursorJd: cursor, initialTab: tab, onCursor: cursorSink?.add),
+      KpView(key: UniqueKey(), jdUt: 2451545.0, lat: 13.0, lon: 77.58, cursorJd: cursor, initialTab: tab, onCursor: cursorSink?.add,
+          clock: () => DateTime.utc(2026, 12, 7, 6)), // = the cursor: horary moments as before
       b: b,
       hindi: hindi,
     ));
+    await settleAll(tester); // the promise and timing run off the UI thread
   }
 
   Future<void> shot(String name) => expectLater(find.byType(KpView), matchesGoldenFile('../../goldens/views_kp_$name.png'));
@@ -64,11 +67,11 @@ void main() {
     expect(find.textContaining(RegExp(r'^KP New 23°46′.* · Placidus · Node mean · RP order KSK$')), findsOneWidget);
     expect(find.byType(LockedChip), findsNothing);
     await tester.tap(find.byIcon(Icons.settings_outlined));
-    await tester.pumpAndSettle();
+    await settleAll(tester);
     expect(find.textContaining('Ayanamsa 23°46′'), findsOneWidget); // the ayanamsa is a choice now (KP New, KP Old, Lahiri)
     expect(find.byType(LockedChip), findsNWidgets(2));
     await tester.tap(find.text('Close'));
-    await tester.pumpAndSettle();
+    await settleAll(tester);
     // house significators, all four levels: house 1 and 7
     expect(row(tester, 1, 0).sublist(1, 5), ['–', '–', '–', 'Me●']);
     expect(row(tester, 1, 6).sublist(1, 5), ['–', 'Su●', '–', 'Ju●']);
@@ -194,15 +197,15 @@ void main() {
   testWidgets('secondary author, experimental badge on other events', (tester) async {
     await pump(tester, 2);
     await tester.tap(find.text('KSK (Reader III)'));
-    await tester.pumpAndSettle();
+    await settleAll(tester);
     await tester.tap(find.text('Astro Secrets 4').last);
-    await tester.pumpAndSettle();
+    await settleAll(tester);
     expect(find.text('yes'), findsOneWidget);
     expect(find.textContaining('Part IV: Rectification of Birth Time, p. 114 · secondary'), findsOneWidget);
     await tester.tap(find.text('Marriage'));
-    await tester.pumpAndSettle();
+    await settleAll(tester);
     await tester.tap(find.text('Children').last);
-    await tester.pumpAndSettle();
+    await settleAll(tester);
     expect(find.text('experimental'), findsOneWidget);
   });
 
@@ -212,7 +215,7 @@ void main() {
     await tester.pump();
     expect(find.text('Enter a whole number from 1 to 249'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '100');
-    await tester.pump();
+    await settleAll(tester);
     final c1 = row(tester, 0, 0); // the cusps come first
     expect(c1.sublist(1, 3), ['Le', '24°00′00″']);
     expect(c1.sublist(5), ['Su', 'Ve', 'Me', 'Me']);
@@ -241,7 +244,7 @@ void main() {
     }
     expect(focused(), isTrue);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pumpAndSettle();
+    await settleAll(tester);
     expect(find.byType(TextField), findsOneWidget); // the horary number
   });
 

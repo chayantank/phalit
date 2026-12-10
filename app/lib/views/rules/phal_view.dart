@@ -3,6 +3,9 @@ import 'package:app/src/rust/api/rules.dart';
 import 'package:app/ui/ui.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'labels.dart';
+import 'rules_browser.dart' show englishOnlyNotice;
+
 /// Phal: the client readings of the open chart, grouped as the PDF report's Readings page (report_rs phal, through
 /// [chartPhal]): the lagna, each planet in its house and sign, each house with its lord, the running dasha and the next
 /// antardashas, then the transits from the natal Moon at the time cursor; the Moon's nakshatra after the lagna. Under each heading: the general reading, then what supports, what to watch (with a fixed word when the
@@ -70,7 +73,7 @@ class _PhalViewState extends State<PhalView> {
               style: tt.bodySmall,
             ),
           Text(txt(r), style: intro ? tt.bodyMedium!.copyWith(color: tok.muted) : tt.bodyMedium),
-          Text(r.sources.join(' · '), style: muted),
+          Text(r.sources.map((c) => bookIn(l, c)).join(' · '), style: muted),
         ],
       ),
     );
@@ -167,9 +170,11 @@ class _PhalViewState extends State<PhalView> {
               ),
               const SizedBox(height: Space.s),
               Notice(
-                [l.rulesPhalIntro, if (_sensitive) l.rulesSensitiveNote, if (t.hindi) l.rulesPhalDraft].join(' '),
+                [l.rulesPhalIntro, if (_sensitive) l.rulesSensitiveNote].join(' '),
                 tone: Tone.neutral,
               ),
+              // the draft-translation note: one small line over the list
+              ?englishOnlyNotice(context),
             ],
           ),
         ),

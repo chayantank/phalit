@@ -126,7 +126,7 @@ class ChartBody {
     final markers = [
       for (final s in BodyState.values)
         if (states.contains(s) && !(retro && s == BodyState.retrograde)) marker(s, script, style),
-    ].join(_wj);
+    ].join(_thin); // apart: "व अ" never reads as a word
     return [
       retro && style == MarkerStyle.minusPrefix ? '$r$name' : retro ? '$name$r' : name,
       degrees && degree != null ? '$_thin${formatDegree(degree!).split('').join(_wj)}' : '',
@@ -134,9 +134,13 @@ class ChartBody {
     ];
   }
 
-  /// "Rahu 11°16′ retrograde" (screen readers); [hindi]: the glossary's words ("राहु 11°16′ वक्री").
+  /// "Rahu 11°16′ retrograde" (screen readers); [hindi]: the glossary's words ("राहु 11°16′ वक्री", "लग्न 5°10′").
   String spoken({bool hindi = false}) => [
-        hindi && name == null ? glossary['grahas']![fullName.toLowerCase()]?.$3 ?? fullName : fullName,
+        !hindi || name != null
+            ? fullName
+            : abbr == 'As'
+            ? glossary['chart_terms']!['lagna']!.$3
+            : glossary['grahas']![fullName.toLowerCase()]?.$3 ?? fullName,
         if (degree != null) formatDegree(degree!),
         for (final s in BodyState.values)
           if (states.contains(s)) hindi ? glossary['chart_terms']![_termIds[s]!]!.$3 : stateWords[s]!,

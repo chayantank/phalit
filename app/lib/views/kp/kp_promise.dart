@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../../src/rust/api/kp.dart';
 import '../../ui/ui.dart';
+import '../slow.dart';
 import 'kp_panels.dart';
 
 /// Validation (our test set) found only marriage reliable: promise 88%, timing 69%.
@@ -79,97 +80,101 @@ class _KpPromisePanelState extends State<KpPromisePanel> {
       if (e.secondary) StatusTag(l.kpToConfirm, tone: Tone.warn),
     ]);
 
-    Widget body;
-    try {
-      final p = kpPromise(input: input, event: e.id, author: author, need: need);
-      widget.onVerdict?.call(e.id, author, p.verdict);
-      final tm = kpTiming(input: input, event: e.id, author: author, fromJd: widget.cursorJd,
-          toJd: widget.cursorJd + years * 365.2422, rpJd: useRps ? widget.cursorJd : null,
-          rpOrder: widget.rpOrder, sunrise: widget.sunrise);
-      String hs(List<int> h) => h.isEmpty ? l.kpNone : h.join(', ');
-      String hits(List<int> h, List<int> hit) => '${hs(h)} → ${l.kpSignified}: ${hs(hit)}';
-      final (verdict, tone) = switch (p.verdict) {
-        'yes' => (l.kpVerdictYes, Tone.good),
-        'qualified' => (l.kpVerdictQualified, Tone.warn),
-        'no' => (l.kpVerdictNo, Tone.bad),
-        _ => (l.kpVerdictUnknown, Tone.neutral),
-      };
-      final note = input.horary > 0;
-      final promise = PanelFrame(
-        title: l.kpPromiseOf(l.kpEventName(e.id)),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          KeyValueList([
-            (l.kpVerdict, Semantics(liveRegion: true, label: '${l.kpVerdict}: $verdict', child: StatusTag(verdict, tone: tone))),
-            if (p.subLord != null) ...[
-              (l.kpCuspSubLord, l.kpCuspSubLordValue(p.cusp!, t.planetAbbr(p.subLord!), t.planetAbbr(p.subLordStar!))),
-              (l.kpSignifiesHouses, hs(p.signifies)),
-              ('${l.kpSupportingHouses} (${l.kpNeedIs(p.need)})', hits(p.support, p.supportHits)),
-              (l.kpNegatingHouses, hits(p.negate, p.negateHits)),
-              if (p.subLordRetro)
-                ('${t.term('retrograde')}: ${t.planetAbbr(p.subLord!)}', note ? l.kpRetroDeniesHorary : l.kpRetroNatal),
-              if (p.starLordRetro)
-                ('${t.term('retrograde')}: ${t.planetAbbr(p.subLordStar!)}', note ? l.kpStarRetroHorary : l.kpRetroNatal),
-            ],
-          ]),
-          if (p.subLord == null) ...[const SizedBox(height: Space.s), Notice(l.kpNoRule, tone: Tone.neutral)],
-          if (p.needsPlanet != null) ...[const SizedBox(height: Space.s), Notice(l.kpNeedsPlanet(t.planet(p.needsPlanet!)), tone: Tone.neutral)],
-          SectionHeader(l.kpSources),
-          KeyValueList([
-            for (final c in p.citations)
-              (switch (c.role) { 'support' => l.kpSupportingHouses, 'negate' => l.kpNegatingHouses, _ => l.kpRule },
-                  '${c.book}, ${c.refs}${c.secondary ? ' · ${l.kpSecondary}' : ''}'),
-          ]),
-        ]),
-      );
-      final span = [
-        OptionChip(label: l.kpSpan, value: years, items: {for (final y in [1, 3, 5, 10, 20]) y: l.kpYears(y)},
-            onChanged: (v) => setState(() => years = v)),
-        FilterChip(label: Text(l.kpRankByRp), selected: useRps, onSelected: (v) => setState(() => useRps = v)),
-      ];
-      // on a phone at large text the two controls are wider than the title bar: they go above the table instead
-      final narrow = MediaQuery.sizeOf(context).width / MediaQuery.textScalerOf(context).scale(1) < 600;
-      final timing = PanelFrame(
-        title: l.kpTimingFrom(utDate(widget.cursorJd).substring(0, 10)),
-        padding: EdgeInsets.zero,
-        actions: narrow ? const [] : span,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          if (narrow)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Space.m, Space.m, Space.m, 0),
-              child: Wrap(spacing: Space.m, runSpacing: Space.s, children: span),
-            ),
-          Padding(
-            padding: const EdgeInsets.all(Space.m),
-            child: KeyValueList([
-              (l.kpEventSignificators,
-                  Semantics(label: said(context, tm.significators), child: tokens(context, tm.significators))),
-              if (useRps) (l.kpRpAtCursor, Semantics(label: said(context, tm.ruling), child: tokens(context, tm.ruling))),
+    final from = widget.cursorJd, rpOrder = widget.rpOrder, sunrise = widget.sunrise;
+    // off the UI thread, cached by its inputs (the timing scan takes tens of ms, more on a phone)
+    final body = Slow<(KpPromise, KpTiming)>(
+      args: ('kpPromise', input, e.id, author, need, from, years, useRps, rpOrder, sunrise),
+      call: () async => (
+        await kpPromise(input: input, event: e.id, author: author, need: need),
+        await kpTiming(input: input, event: e.id, author: author, fromJd: from, toJd: from + years * 365.2422,
+            rpJd: useRps ? from : null, rpOrder: rpOrder, sunrise: sunrise),
+      ),
+      builder: (r) {
+        final (p, tm) = r;
+        widget.onVerdict?.call(e.id, author, p.verdict);
+        String hs(List<int> h) => h.isEmpty ? l.kpNone : h.join(', ');
+        String hits(List<int> h, List<int> hit) => '${hs(h)} → ${l.kpSignified}: ${hs(hit)}';
+        final (verdict, tone) = switch (p.verdict) {
+          'yes' => (l.kpVerdictYes, Tone.good),
+          'qualified' => (l.kpVerdictQualified, Tone.warn),
+          'no' => (l.kpVerdictNo, Tone.bad),
+          _ => (l.kpVerdictUnknown, Tone.neutral),
+        };
+        final note = input.horary > 0;
+        final promise = PanelFrame(
+          title: l.kpPromiseOf(l.kpEventName(e.id)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            KeyValueList([
+              (l.kpVerdict, Semantics(liveRegion: true, label: '${l.kpVerdict}: $verdict', child: StatusTag(verdict, tone: tone))),
+              if (p.subLord != null) ...[
+                (l.kpCuspSubLord, l.kpCuspSubLordValue(p.cusp!, t.planetAbbr(p.subLord!), t.planetAbbr(p.subLordStar!))),
+                (l.kpSignifiesHouses, hs(p.signifies)),
+                ('${l.kpSupportingHouses} (${l.kpNeedIs(p.need)})', hits(p.support, p.supportHits)),
+                (l.kpNegatingHouses, hits(p.negate, p.negateHits)),
+                if (p.subLordRetro)
+                  ('${t.term('retrograde')}: ${t.planetAbbr(p.subLord!)}', note ? l.kpRetroDeniesHorary : l.kpRetroNatal),
+                if (p.starLordRetro)
+                  ('${t.term('retrograde')}: ${t.planetAbbr(p.subLordStar!)}', note ? l.kpStarRetroHorary : l.kpRetroNatal),
+              ],
             ]),
-          ),
-          if (tm.periods.isEmpty)
-            EmptyState(l.kpNoPeriods)
-          else
-            DenseTable(
-              columns: [
-                for (final d in ['maha', 'antar', 'pratyantar']) lordCol(context, t.dashaLevel(d)),
-                Col(l.kpFrom, numeric: true), Col(l.kpTo, numeric: true), if (useRps) Col(l.kpRpHits, numeric: true),
-              ],
-              rows: [
-                for (final w in tm.periods)
-                  DenseRow(
-                    [for (final x in w.lords) PlanetToken(x), dmy(DateTime.parse(w.start)), dmy(DateTime.parse(w.end)), if (useRps) '${w.rpHits}'],
-                    semanticLabel: [said(context, w.lords), dmy(DateTime.parse(w.start)), dmy(DateTime.parse(w.end)),
-                        if (useRps) '${l.kpRpHits} ${w.rpHits}'].join(', '),
-                    onTap: widget.onCursor == null ? null : () => widget.onCursor!(w.startJd),
-                  ),
-              ],
+            if (p.subLord == null) ...[const SizedBox(height: Space.s), Notice(l.kpNoRule, tone: Tone.neutral)],
+            if (p.needsPlanet != null) ...[const SizedBox(height: Space.s), Notice(l.kpNeedsPlanet(t.planet(p.needsPlanet!)), tone: Tone.neutral)],
+            SectionHeader(l.kpSources),
+            KeyValueList([
+              for (final c in p.citations)
+                (switch (c.role) { 'support' => l.kpSupportingHouses, 'negate' => l.kpNegatingHouses, _ => l.kpRule },
+                    '${c.book}, ${c.refs}${c.secondary ? ' · ${l.kpSecondary}' : ''}'),
+            ]),
+          ]),
+        );
+        final span = [
+          OptionChip(label: l.kpSpan, value: years, items: {for (final y in [1, 3, 5, 10, 20]) y: l.kpYears(y)},
+              onChanged: (v) => setState(() => years = v)),
+          FilterChip(label: Text(l.kpRankByRp), selected: useRps, onSelected: (v) => setState(() => useRps = v)),
+        ];
+        // on a phone at large text the two controls are wider than the title bar: they go above the table instead
+        final narrow = MediaQuery.sizeOf(context).width / MediaQuery.textScalerOf(context).scale(1) < 600;
+        final timing = PanelFrame(
+          title: l.kpTimingFrom(utDate(widget.cursorJd).substring(0, 10)),
+          padding: EdgeInsets.zero,
+          actions: narrow ? const [] : span,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            if (narrow)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Space.m, Space.m, Space.m, 0),
+                child: Wrap(spacing: Space.m, runSpacing: Space.s, children: span),
+              ),
+            Padding(
+              padding: const EdgeInsets.all(Space.m),
+              child: KeyValueList([
+                (l.kpEventSignificators,
+                    Semantics(label: said(context, tm.significators), child: tokens(context, tm.significators))),
+                if (useRps) (l.kpRpAtCursor, Semantics(label: said(context, tm.ruling), child: tokens(context, tm.ruling))),
+              ]),
             ),
-        ]),
-      );
-      body = panels([(2, promise), (3, timing)]);
-    } catch (e) {
-      body = ErrorState(e);
-    }
+            if (tm.periods.isEmpty)
+              EmptyState(l.kpNoPeriods)
+            else
+              DenseTable(
+                columns: [
+                  for (final d in ['maha', 'antar', 'pratyantar']) lordCol(context, t.dashaLevel(d)),
+                  Col(l.kpFrom, numeric: true), Col(l.kpTo, numeric: true), if (useRps) Col(l.kpRpHits, numeric: true),
+                ],
+                rows: [
+                  for (final w in tm.periods)
+                    DenseRow(
+                      [for (final x in w.lords) PlanetToken(x), dmy(DateTime.parse(w.start)), dmy(DateTime.parse(w.end)), if (useRps) '${w.rpHits}'],
+                      semanticLabel: [said(context, w.lords), dmy(DateTime.parse(w.start)), dmy(DateTime.parse(w.end)),
+                          if (useRps) '${l.kpRpHits} ${w.rpHits}'].join(', '),
+                      onTap: widget.onCursor == null ? null : () => widget.onCursor!(w.startJd),
+                    ),
+                ],
+              ),
+          ]),
+        );
+        return panels([(2, promise), (3, timing)]);
+      },
+    );
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [options, const SizedBox(height: Space.m), body]);
   }
 }

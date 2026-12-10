@@ -201,6 +201,8 @@ void main() {
     expect(find.text('Place not in list: enter coordinates'), findsNothing);
     await t.tap(find.byTooltip('Cancel'));
     await t.pumpAndSettle();
+    await t.tap(find.text('Discard')); // a place was picked: it asks first
+    await t.pumpAndSettle();
     expect(find.byType(BirthEntry), findsNothing);
     expect(out, isNull);
     await t.pumpWidget(const SizedBox());

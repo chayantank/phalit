@@ -83,7 +83,7 @@ double? nextBoundary({
 
 /// The rectification hints: every change of lagna sign, navamsa lagna, Moon pada and
 /// antardasha lord within the birth time +- window_min, in time order.
-List<BoundaryEvent> boundaryScan({
+Future<List<BoundaryEvent>> boundaryScan({
   required TimeChart chart,
   required double windowMin,
 }) => RustLib.instance.api.crateApiTimeBoundaryScan(
@@ -108,7 +108,7 @@ Future<TransitView> transits({
 /// Panchang of the civil date at the place on which `at_jd` falls. sunrise: crc | hindu | astronomical;
 /// month: amanta | purnimanta; karana: brihat_samhita | surya_siddhanta; ayanamsa: the chart's (lahiri | raman |
 /// kp_new | kp_old). country/admin1: as TimeChart. hora: equal | kala (engine_rs::panchang::horas).
-PanchangView panchang({
+Future<PanchangView> panchang({
   required double lat,
   required double lon,
   String? tz,

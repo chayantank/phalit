@@ -104,7 +104,7 @@ class _TransitViewState extends State<TransitView> {
               DenseRow(
                 [
                   PlanetCell(r.id, retro: _retro(r.id, r.retro)),
-                  t.signAbbr(r.lon ~/ 30),
+                  signText(t, r.lon ~/ 30),
                   dms(r.lon % 30, seconds: false),
                   '${r.houseFromMoon}',
                   Text(status(r.status), style: TextStyle(color: context.tokens.fg(tone(r.status)))),
@@ -162,7 +162,7 @@ class _TransitViewState extends State<TransitView> {
           ? Row(crossAxisAlignment: CrossAxisAlignment.start,
               children: [Expanded(child: saturn), gap, Expanded(child: ingresses)])
           : Column(children: [saturn, gap, ingresses]);
-      return ListView(padding: const EdgeInsets.all(Space.m), children: [
+      return ListView(padding: scrollPad(context), children: [
         if (wide)
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SizedBox(width: 360, child: chart),

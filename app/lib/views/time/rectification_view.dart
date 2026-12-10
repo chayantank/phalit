@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../../src/rust/api/time.dart' as rs;
 import '../../ui/ui.dart';
+import '../slow.dart';
 import 'time_common.dart';
 
 /// "+12.3 min" / "−0.5 मिनट": the window's "±n min" with the sign of [min].
@@ -35,12 +36,6 @@ class _RectificationViewState extends State<RectificationView> {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final t = Terms.of(context);
-    List<rs.BoundaryEvent> events;
-    try {
-      events = rs.boundaryScan(chart: widget.chart, windowMin: _window.toDouble());
-    } catch (e) {
-      return ErrorState(e);
-    }
     String value(String kind, String v) => switch (kind) {
           'moon_pada' => '${nakshatraAt(t, int.parse(v) ~/ 4)} ${int.parse(v) % 4 + 1}',
           'antardasha' => t.planet(v),
@@ -59,29 +54,33 @@ class _RectificationViewState extends State<RectificationView> {
         ),
       ),
       const SizedBox(height: Space.m),
-      if (events.isEmpty)
-        Notice(l.rectifyNone('$_window'), tone: Tone.neutral)
-      else
-        DenseTable(
-          columns: [
-            Col(l.rectifyFactor),
-            Col(l.rectifyChange),
-            Col(l.rectifyAt, numeric: true),
-            const Col('±', numeric: true),
-            Col('', width: 120),
-          ],
-          rows: [
-            for (final e in events)
-              DenseRow([
-                l.rectifyKind(e.kind),
-                '${value(e.kind, e.from)} → ${value(e.kind, e.to)}',
-                hhmm(wall(e.at), seconds: true),
-                signedMinutes(l, e.offsetMin),
-                TextButton(onPressed: () => widget.onStep(e.at.jd + 1e-7), child: Text(l.rectifyStepTo)),
-              ], semanticLabel: '${l.rectifyKind(e.kind)}: ${value(e.kind, e.from)} → ${value(e.kind, e.to)}, '
-                  '${hhmm(wall(e.at), seconds: true)}'),
-          ],
-        ),
+      // off the UI thread, cached by chart and window
+      Slow<List<rs.BoundaryEvent>>(
+        args: ('boundaryScan', widget.chart, _window),
+        call: () => rs.boundaryScan(chart: widget.chart, windowMin: _window.toDouble()),
+        builder: (events) => events.isEmpty
+            ? Notice(l.rectifyNone('$_window'), tone: Tone.neutral)
+            : DenseTable(
+                columns: [
+                  Col(l.rectifyFactor),
+                  Col(l.rectifyChange),
+                  Col(l.rectifyAt, numeric: true),
+                  const Col('±', numeric: true),
+                  Col('', width: 120),
+                ],
+                rows: [
+                  for (final e in events)
+                    DenseRow([
+                      l.rectifyKind(e.kind),
+                      '${value(e.kind, e.from)} → ${value(e.kind, e.to)}',
+                      hhmm(wall(e.at), seconds: true),
+                      signedMinutes(l, e.offsetMin),
+                      TextButton(onPressed: () => widget.onStep(e.at.jd + 1e-7), child: Text(l.rectifyStepTo)),
+                    ], semanticLabel: '${l.rectifyKind(e.kind)}: ${value(e.kind, e.from)} → ${value(e.kind, e.to)}, '
+                        '${hhmm(wall(e.at), seconds: true)}'),
+                ],
+              ),
+      ),
     ]);
   }
 }

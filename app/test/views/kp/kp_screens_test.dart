@@ -10,7 +10,8 @@ import 'package:app/src/rust/frb_generated.dart';
 import 'package:app/ui/ui.dart' show DenseTable;
 import 'package:app/views/kp/kp_cusps.dart';
 import 'package:app/views/kp/kp_ephemeris.dart';
-import 'package:app/views/kp/kp_panels.dart' show PlanetToken;
+import 'package:app/views/kp/kp_panels.dart' show PlanetToken, utDate;
+import 'package:app/views/time/time_common.dart' show jdOf;
 import 'package:app/views/kp/kp_view.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
@@ -18,9 +19,13 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../settle.dart';
 import '../rules/host.dart';
 
 const cursor = 2461381.75;
+
+/// The clock the horary tab reads (the time of asking); the cursor's moment unless a test moves it.
+var _now = DateTime.utc(2026, 12, 7, 6);
 final _out = Platform.environment['KP_SHOTS'];
 
 /// A horary chart at the test place (the shell builds it at the home place).
@@ -33,18 +38,18 @@ void main() {
   });
 
   Future<void> pump(WidgetTester t, int tab, {bool hindi = false, Size s = const Size(1366, 1800), double text = 1,
-      ChartDb? db, Brightness b = Brightness.light}) async {
+      ChartDb? db, Brightness b = Brightness.light, String client = 'client-1'}) async {
     size(t, s);
     t.platformDispatcher.textScaleFactorTestValue = text;
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
     debugDefaultTargetPlatformOverride = s.width < 600 ? TargetPlatform.android : null; // reset at each test's end
     await t.pumpWidget(host(
       KpView(key: UniqueKey(), jdUt: 2451545.0, lat: 13.0, lon: 77.58, cursorJd: cursor, initialTab: tab, db: db,
-          clientId: db == null ? null : 'client-1', horaryRecord: db == null ? null : _horary),
+          clientId: db == null ? null : client, horaryRecord: db == null ? null : _horary, clock: () => _now),
       hindi: hindi,
       b: b,
     ));
-    await t.pumpAndSettle();
+    await settleAll(t);
   }
 
   String txt(Object c) => switch (c) {
@@ -66,7 +71,7 @@ void main() {
     expect(row(t, 0, 6)[6], '5 8 9 11 12'); // = the promise panel's "signifies" for cusp 7's sub lord
     expect(find.text("Cusp 1: the sub lord's chain"), findsOneWidget);
     t.widget<DenseTable>(find.byType(DenseTable)).rows[6].onTap!(); // select cusp 7
-    await t.pumpAndSettle();
+    await settleAll(t);
     expect(find.text("Cusp 7: the sub lord's chain"), findsOneWidget);
     if (_out != null) await _shot(t, 'kp_cusp7_chain_en');
     expect(find.text('Saturn is in the star of'), findsOneWidget);
@@ -86,14 +91,14 @@ void main() {
     final kpNew = row(t, 0, 0)[2];
     expect(kpNew, '9°41′44″');
     await t.tap(find.byIcon(Icons.settings_outlined));
-    await t.pumpAndSettle();
+    await settleAll(t);
     await t.tap(find.textContaining('Ayanamsa 23°46′'));
-    await t.pumpAndSettle();
+    await settleAll(t);
     if (_out != null) await _shot(t, 'kp_ayanamsa_menu_en');
     await t.tap(find.text('KP Old').last);
-    await t.pumpAndSettle();
+    await settleAll(t);
     await t.tap(find.text('Close'));
-    await t.pumpAndSettle();
+    await settleAll(t);
     expect(find.textContaining(RegExp(r'^KP Old 23°45′')), findsOneWidget);
     expect(row(t, 0, 0)[2], isNot(kpNew)); // the cusps move by the ~16" between KP New and KP Old
   });
@@ -105,56 +110,81 @@ void main() {
     expect(n, greaterThan(249)); // the lagna passes every sub in a day, the Moon some
     expect({for (final r in table.rows) txt(r.cells[1])}, {'lagna', 'moon'});
     await t.tap(find.text('Other planets'));
-    await t.pumpAndSettle();
+    await settleAll(t);
     final more = t.widget<DenseTable>(find.descendant(of: find.byType(KpEphemeris), matching: find.byType(DenseTable)));
     expect(more.rows.length, greaterThanOrEqualTo(n));
     await t.tap(find.text('Lagna'));
-    await t.pumpAndSettle();
+    await settleAll(t);
     final noLagna = t.widget<DenseTable>(find.descendant(of: find.byType(KpEphemeris), matching: find.byType(DenseTable)));
     expect(noLagna.rows.every((r) => txt(r.cells[1]) != 'lagna'), isTrue);
     expect(noLagna.rows.map((r) => txt(r.cells[0])).toList(), [...noLagna.rows.map((r) => txt(r.cells[0]))]..sort());
     await t.tap(find.byTooltip('Later'));
-    await t.pumpAndSettle();
+    await settleAll(t);
     expect(t.takeException(), isNull);
   });
 
   testWidgets('horary: number, question, save into the log, reopen', (t) async {
     final db = ChartDb.memory();
+    _now = DateTime.utc(2026, 12, 7, 6);
+    addTearDown(() => _now = DateTime.utc(2026, 12, 7, 6));
     await pump(t, 3, db: db);
     expect(find.text('No horary questions saved for this chart yet.'), findsOneWidget);
     await t.enterText(find.widgetWithText(TextField, 'Horary number (1-249)'), '100');
     await t.enterText(find.widgetWithText(TextField, 'Question'), 'Will the test job come?');
-    await t.pumpAndSettle();
+    await settleAll(t);
+    _now = _now.add(const Duration(minutes: 4)); // asked, then saved four minutes later: the moment is the save's
     await t.tap(find.text('Save question'));
-    await t.pumpAndSettle();
+    await settleAll(t);
     final log = db.horaryFor('client-1');
+    expect(log.single.jdUt, closeTo(cursor + 4 / 1440, 1e-6));
     expect(log.single.number, 100);
     expect((log.single.question, log.single.event, log.single.verdict), ('Will the test job come?', 'marriage', 'qualified'));
     expect(db.get(log.single.chartId)!.kind, 'horary');
     expect(db.get(log.single.chartId)!.folder, 'Horary');
     expect(find.textContaining('Saved question of'), findsOneWidget);
     await t.tap(find.text('New question'));
-    await t.pumpAndSettle();
+    await settleAll(t);
     await t.enterText(find.widgetWithText(TextField, 'Horary number (1-249)'), '37');
     await t.enterText(find.widgetWithText(TextField, 'Question'), 'Test question two');
-    await t.pumpAndSettle();
+    await settleAll(t);
     await t.tap(find.text('Save question'));
-    await t.pumpAndSettle();
+    await settleAll(t);
     expect(db.horaryFor('client-1').length, 2);
     await t.tap(find.text('New question'));
-    await t.pumpAndSettle();
+    await settleAll(t);
     expect(find.text('Save question'), findsOneWidget);
     await t.tap(find.text('Will the test job come?'));
-    await t.pumpAndSettle();
+    await settleAll(t);
     expect(find.widgetWithText(TextField, '100'), findsOneWidget);
     expect(find.text('qualified'), findsNWidgets(3)); // the reopened verdict, and both in the log
     if (_out != null) {
       await t.pump(const Duration(seconds: 6)); // the snack bar gone
       await t.ensureVisible(find.text('Horary questions for this chart'));
-      await t.pumpAndSettle();
+      await settleAll(t);
       await _shot(t, 'kp_horary_log_en');
     }
     expect(db.horaryFor('another-chart'), isEmpty);
+  });
+
+  testWidgets('horary: the moment is the time of asking, not the time cursor; standalone questions are logged', (t) async {
+    final db = ChartDb.memory();
+    _now = DateTime.utc(2026, 12, 9, 10, 43); // two days after the cursor
+    addTearDown(() => _now = DateTime.utc(2026, 12, 7, 6));
+    await pump(t, 3, db: db, client: standaloneQuestions);
+    await t.enterText(find.widgetWithText(TextField, 'Horary number (1-249)'), '12');
+    await settleAll(t);
+    final asked = utDate(jdOf(_now));
+    expect(find.textContaining('Moment and place: $asked'), findsOneWidget); // stamped when entered
+    expect(find.textContaining('Ruling planets at $asked'), findsOneWidget); // and judged then
+    // the user sets it back to now (unchanged here), then saves: the moment stays the one set
+    await t.tap(find.text('Set to now'));
+    await settleAll(t);
+    _now = _now.add(const Duration(minutes: 10));
+    await t.tap(find.text('Save question'));
+    await settleAll(t);
+    final log = db.horaryFor(standaloneQuestions);
+    expect(log.single.number, 12);
+    expect(utDate(log.single.jdUt), asked);
   });
 
   // every new panel at the three window sizes, phones at 200 % text too, English and Hindi: nothing overflows
@@ -167,7 +197,7 @@ void main() {
             await pump(t, tab, hindi: hindi, s: s, text: text, db: ChartDb.memory());
             if (tab == 3) {
               await t.enterText(find.byType(TextField).first, '100');
-              await t.pumpAndSettle();
+              await settleAll(t);
             }
             final e = t.takeException();
             if (_out != null) await _shot(t, 'kp_tab${tab}_$name');

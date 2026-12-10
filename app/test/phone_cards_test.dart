@@ -143,15 +143,11 @@ void main() {
       await _app(t, lang: lang, text: text);
       await _tap(t, find.byType(NavigationDestination).at(1));
       expect(t.takeException(), isNull, reason: '$lang $text');
-      final tips = lang == 'en' ? ['Jump to now', 'More levels'] : ['अभी पर जाएँ', 'अधिक स्तर'];
-      for (final tip in tips) {
-        final r = t.getRect(find.byTooltip(tip));
-        expect(r.width, greaterThanOrEqualTo(48));
-        expect(r.height, greaterThanOrEqualTo(48));
-      }
-      // the level toggle: pratyantars of the running antar, and back
-      await _tap(t, find.byTooltip(tips[1]));
-      expect(find.byTooltip(lang == 'en' ? 'Fewer levels' : 'कम स्तर'), findsOneWidget);
+      final r = t.getRect(find.byTooltip(lang == 'en' ? 'Jump to now' : 'अभी पर जाएँ'));
+      expect(r.width, greaterThanOrEqualTo(48));
+      expect(r.height, greaterThanOrEqualTo(48));
+      // no unlabelled level icon: pratyantars open from a row or a labelled button (dasha_panel_test.dart)
+      expect(find.byIcon(Icons.unfold_more), findsNothing);
       await _done(t);
     }
   });

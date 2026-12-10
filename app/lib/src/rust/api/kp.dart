@@ -40,7 +40,7 @@ KpRulingPlanets kpRulingPlanets({
 List<KpEventInfo> kpEvents() => RustLib.instance.api.crateApiKpKpEvents();
 
 /// Promise by the cuspal sub-lord rule, with the houses and where they come from. need: None = the rule's own.
-KpPromise kpPromise({
+Future<KpPromise> kpPromise({
   required KpInput input,
   required String event,
   required String author,
@@ -54,7 +54,7 @@ KpPromise kpPromise({
 
 /// Dasa-bhukti-antara periods between from_jd and to_jd whose lords all signify the event, ranked by hits with
 /// the ruling planets at rp_jd (same place; none when rp_jd is None).
-KpTiming kpTiming({
+Future<KpTiming> kpTiming({
   required KpInput input,
   required String event,
   required String author,
@@ -76,7 +76,7 @@ KpTiming kpTiming({
 
 /// KP ephemeris between from_jd and to_jd (at most 366 days) at a place (the lagna needs it): when the lagna, the
 /// Moon and `planets` enter a new sign, star or sub, and with `subsub` the lagna's and Moon's sub-subs too.
-List<KpChange> kpEphemeris({
+Future<List<KpChange>> kpEphemeris({
   required double fromJd,
   required double toJd,
   required double lat,

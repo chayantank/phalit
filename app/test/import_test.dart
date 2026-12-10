@@ -66,7 +66,7 @@ void main() {
     expect(find.textContaining('charts.csv, line'), findsWidgets);
     expect(box('Sydney DST').value, isTrue);
     expect(box('Delhi LMT').value, isFalse); // already in the database
-    expect(find.textContaining('Already in the database'), findsOneWidget);
+    expect(find.textContaining('already in the database'), findsOneWidget);
     expect(find.textContaining(RegExp(r'^\d+ warnings?$')), findsWidgets); // engine warnings shown per chart
     expect(box('From JSON').value, isTrue);
 
@@ -102,12 +102,29 @@ void main() {
     await t.pumpAndSettle();
     final box = find.byWidgetPredicate((w) => w is Checkbox && w.semanticLabel == 'Old export');
     expect(t.widget<Checkbox>(box).value, isFalse); // flagged as already there
-    expect(find.textContaining('Already in the database'), findsOneWidget);
+    expect(find.textContaining('already in the database'), findsOneWidget);
     await t.tap(box); // the user wants it anyway
     await t.pump();
     await t.tap(find.textContaining('Import 1 chart'));
     await t.pumpAndSettle();
     expect(db.get(old.id)!.name, 'Edited since'); // untouched
     expect(db.list().map((c) => c.name), unorderedEquals(['Edited since', 'Old export'])); // saved as a new chart
+  });
+
+  testWidgets('import: the same person in Devanagari, 5 minutes later, is flagged as already there', (t) async {
+    t.view.physicalSize = const Size(1200, 1000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final db = ChartDb.memory()..save(sampleChart()); // Ramesh Kumar 12-03-1984 06:40
+    final again = ChartRecord.fromJson(sampleChart(name: 'रमेश कुमार').toJson()..['birth_local'] = '1984-03-12T06:45:00');
+    final file = utf8.encode(db.exportJson([again], (_) => {}));
+    await t.pumpWidget(MaterialApp(
+      localizationsDelegates: [L.delegate, ...GlobalMaterialLocalizations.delegates],
+      supportedLocales: L.supportedLocales,
+      home: ImportScreen(files: [('again.kundli.json', file)], db: db, engine: FakeEngine(), profileId: 'kp'),
+    ));
+    await t.pumpAndSettle();
+    final box = find.byWidgetPredicate((w) => w is Checkbox && w.semanticLabel == 'रमेश कुमार');
+    expect(t.widget<Checkbox>(box).value, isFalse);
   });
 }

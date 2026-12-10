@@ -1656,5 +1656,83 @@
   "timeHoraKala": "काल होरा (उदित क्रांतिवृत्त से)",
   "timeHoraEqualNote": "समान होरा: सूर्योदय से सूर्यास्त और सूर्यास्त से अगले सूर्योदय तक, प्रत्येक के 12 भाग; पहली होरा वार स्वामी की। यह पंचांगों की प्रचलित परंपरा है; इसका कोई शास्त्रीय श्लोक नहीं मिला।",
   "timeHoraKalaNote": "उदित क्रांतिवृत्त से काल होरा: लग्न के सूर्य से हर 15° और आगे जाने पर नई होरा (मुहूर्त मार्तण्ड, विवाह 32; मुहूर्त चिंतामणि 1.55 की पीयूषधारा टीका में उद्धृत विवाह वृंदावन)।",
-  "bookMuhurtaChintamani": "मुहूर्त चिंतामणि"
+  "bookMuhurtaChintamani": "मुहूर्त चिंतामणि",
+  "navReadings": "फलादेश",
+  "reportTapToRead": "पूरी स्क्रीन पर पढ़ने के लिए पेज पर टैप करें",
+  "reportBookBphs": "बृहत् पाराशर होरा शास्त्र",
+  "entryPickPlace": "सूची से स्थान चुनें",
+  "entryDiscardTitle": "बदलाव छोड़ें?",
+  "entryKeepEditing": "भरना जारी रखें",
+  "entryDiscard": "छोड़ें",
+  "entryDupTitle": "पहले से मौजूद?",
+  "entryDupHelp": "इन सहेजी गई कुंडलियों में जन्म तिथि वही है और समय पास है, साथ में मिलता-जुलता नाम या पास का स्थान।",
+  "entryOpenExisting": "मौजूदा खोलें",
+  "entrySaveAnyway": "फिर भी सहेजें",
+  "entryPickDate": "दिनांक चुनें",
+  "entryPickTime": "समय चुनें",
+  "entrySexForMatch": "मिलान के लिए लिंग बताएँ",
+  "backupSaveToFolder": "फ़ोल्डर में सहेजें",
+  "backupShare": "शेयर करें",
+  "backupLastOut": "पिछला बैकअप ऐप से बाहर सहेजा गया: {date}",
+  "backupNeverOut": "अभी तक कोई बैकअप ऐप से बाहर नहीं सहेजा गया। फ़ोल्डर में सहेजें या शेयर करें (ड्राइव, ई-मेल), ताकि फ़ोन खोने पर भी कुंडलियाँ बची रहें।",
+  "dbAdvanced": "उन्नत",
+  "dbAllColumns": "सभी कॉलम",
+  "dbAlreadyInDb": "शायद डेटाबेस में पहले से है (वही जन्म, मिलता-जुलता नाम या पास का स्थान); अचयनित",
+  "dbProfilesHelp": "किसी गणना-पद्धति को चुनकर उसे नई कुंडलियों के लिए मानक बनाएँ। हर कुंडली अपनी पद्धति रखती है; उसे कुंडली से बदलें।",
+  "chartvChartLabel": "{style} कुंडली",
+  "@chartvChartLabel": {
+    "placeholders": {
+      "style": {
+        "type": "String"
+      }
+    }
+  },
+  "horaryMomentNow": "अभी का समय लें",
+  "horaryMomentChange": "क्षण बदलें",
+  "horaryMomentNote": "नए प्रश्न का क्षण पूछने का समय है: प्रश्न लिखते समय लिया जाता है, और सहेजते समय फिर से, जब तक आप स्वयं न बदलें।",
+  "dashaGoToDate": "इस तिथि पर जाएँ ({date})",
+  "@dashaGoToDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashaTapToOpen": "इसकी {sub} देखने के लिए टैप करें",
+  "@dashaTapToOpen": {
+    "placeholders": {
+      "sub": {
+        "type": "String"
+      }
+    }
+  },
+  "dashaShowSubs": "{lord} में {level}",
+  "@dashaShowSubs": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "lord": {
+        "type": "String"
+      }
+    }
+  },
+  "dashaPath": "दशा क्रम",
+  "dashaDaysLeftOn": "{date} को {lord} {level}: {n} दिन शेष",
+  "@dashaDaysLeftOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "lord": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

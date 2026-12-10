@@ -492,6 +492,22 @@ pub fn citation(book: &str, r: &str) -> String {
     [book, r.trim()].into_iter().filter(|s| !s.is_empty()).collect::<Vec<_>>().join(" ")
 }
 
+/// A citation with its book named in `lang` where labels.yaml has that name (book_*): "Phaladeepika 26.3" ->
+/// "फलदीपिका 26.3". The verse stays; other books stay as written. Same as bookIn in app/lib/views/rules/labels.dart.
+pub fn cite_in(c: String, lang: &str) -> String {
+    const BOOKS: [(&str, &str); 5] = [
+        ("Brihat Parashara Hora Shastra", "book_bphs"),
+        ("Phaladeepika", "book_pd"),
+        ("Brihat Jataka", "book_bj"),
+        ("Surya Siddhanta", "book_ss"),
+        ("Muhurta Chintamani", "book_mc"),
+    ];
+    match BOOKS.iter().find(|(en, _)| c.starts_with(en)) {
+        Some((en, key)) => format!("{}{}", label(key, lang), &c[en.len()..]),
+        None => c,
+    }
+}
+
 /// The app's zoneAbbr (app/lib/ui/format.dart), so a report names a zone as the screen does: "Asia/Kolkata (IST)" ->
 /// IST, "Asia/Kolkata (+0630)" -> UTC+06:30, LMT, "Indian Standard Time" -> IST, else the name without its note.
 pub fn zone_abbr(name: &str, offset: i64) -> String {
@@ -726,7 +742,7 @@ pub fn build(spec: Spec) -> Result<Report, String> {
                 sources: r["source"].as_array().map_or(vec![], |a| {
                     // one citation once: several source entries of a rule can shorten to the same "Brihat Jataka 14.1"
                     let mut v: Vec<String> = vec![];
-                    for c in a.iter().map(|x| citation(&s(x, "book"), &s(x, "ref"))) {
+                    for c in a.iter().map(|x| cite_in(citation(&s(x, "book"), &s(x, "ref")), lang)) {
                         if !v.contains(&c) {
                             v.push(c)
                         }
@@ -837,6 +853,9 @@ pub fn build(spec: Spec) -> Result<Report, String> {
             for g in &mut p.groups {
                 g.readings.retain(|r| !r.sensitive)
             }
+        }
+        for r in p.groups.iter_mut().flat_map(|g| g.intro.iter_mut().chain(g.readings.iter_mut())) {
+            r.sources = std::mem::take(&mut r.sources).into_iter().map(|c| cite_in(c, &spec.lang)).collect();
         }
         if !spec.phal_full {
             crate::phal::summarize(&mut p, PHAL_SUMMARY)

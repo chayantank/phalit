@@ -128,8 +128,9 @@ void main() {
       expect(ra.spoken(hindi: true), endsWith('11°16′ वक्री')); // screen readers hear the chart's language
       const sa = ChartBody(
           abbr: 'Sa', sign: 10, states: {BodyState.combust, BodyState.exalted, BodyState.vargottama, BodyState.ownSign});
-      expect(plain(sa.label()), 'Sa c↑◦□');
-      expect(plain(sa.label(script: ChartScript.devanagari)), 'श अ↑◦□');
+      expect(plain(sa.label()), 'Sa c ↑ ◦ □'); // apart: never read as one word
+      expect(plain(sa.label(script: ChartScript.devanagari)), 'श अ ↑ ◦ □');
+      expect(const ChartBody(abbr: 'As', sign: 4, degree: 5.17).spoken(hindi: true), 'लग्न 5°10′');
       expect(markerWord(BodyState.retrograde, ChartScript.devanagari), 'वक्री');
       expect(formatDegree(29.9999), '29°59′');
     });

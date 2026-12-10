@@ -9,6 +9,8 @@ import 'package:app/shell/panels.dart';
 import 'package:app/shell/app.dart';
 import 'package:app/shell/workspace.dart';
 import 'package:app/src/rust/frb_generated.dart';
+import 'package:app/reports/report_builder.dart';
+import 'package:app/views/rules/phal_view.dart';
 import 'package:app/views/time/panchang_view.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
@@ -99,6 +101,28 @@ void main() {
     await _back(t);
     await _back(t);
     expect(find.text('Open charts'), findsOneWidget);
+    await _done(t);
+  });
+
+  testWidgets('phone: Report on the chart\'s bar; More opens with Report, Readings, KP, Matchmaking, Panchang', (t) async {
+    await _app(t, phone);
+    await _back(t);
+    await _tap(t, find.text('Ramesh Kumar'));
+    expect(find.byKey(const ValueKey('reportAction')), findsOneWidget);
+    await _tap(t, find.text('More'));
+    final titles = [
+      for (final e in find.descendant(of: find.byType(ListTile), matching: find.byType(Text)).evaluate())
+        (e.widget as Text).data,
+    ];
+    expect(titles.take(5), ['Report', 'Readings', 'KP', 'Matchmaking', 'Panchang']);
+    expect(titles.where((x) => x == 'Report'), hasLength(1));
+    await _tap(t, find.text('Readings'));
+    expect(find.byType(NavigationBar), findsNothing); // its own page
+    expect(find.byType(PhalView), findsOneWidget);
+    await _back(t);
+    await _tap(t, find.byKey(const ValueKey('reportAction')));
+    expect(find.byType(ReportBuilder), findsOneWidget);
+    await _back(t);
     await _done(t);
   });
 

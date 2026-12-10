@@ -168,6 +168,12 @@ fn zone_labels_and_citations_as_the_app_shows_them() {
     );
     assert_eq!(citation("B.V. Raman, Hindu Predictive Astrology", "ch. XIX p. 91"), "B.V. Raman ch. XIX p. 91");
     assert_eq!(citation("Adawal, Encyclopedia of Vedic Astrology: Yogas", "p. 94 (6.21)"), "Adawal p. 94 (6.21)");
+    // Hindi book names where labels.yaml has them; the verse stays, other books as written
+    assert_eq!(cite_in("Phaladeepika 26.3".into(), "hi"), "फलदीपिका 26.3");
+    assert_eq!(cite_in("Brihat Parashara Hora Shastra 75.1-2".into(), "hi"), "बृहत् पाराशर होरा शास्त्र 75.1-2");
+    assert_eq!(cite_in("Brihat Jataka 19.1".into(), "hi"), "बृहज्जातक 19.1");
+    assert_eq!(cite_in("B.V. Raman ch. XIX p. 91".into(), "hi"), "B.V. Raman ch. XIX p. 91");
+    assert_eq!(cite_in("Phaladeepika 26.3".into(), "en"), "Phaladeepika 26.3");
 }
 
 /// A synthetic partner (not a real person): 1998-06-15 05:00 UT, Pune.

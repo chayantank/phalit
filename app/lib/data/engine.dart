@@ -34,14 +34,30 @@ class Engine {
             _ => '',
           };
     ChartDb.englishPlace = (id, name, lat, lon) {
-      final p = id != null
-          ? resolve(id)
-          : search(name.split(',').first.trim())
-              .where((p) => (p.lat - lat).abs() < 0.1 && (p.lon - lon).abs() < 0.1)
-              .firstOrNull;
+      final p = id != null ? resolve(id) : _placeAt(name, lat, lon);
       return p == null ? null : placeLabel(p);
     };
+    ChartDb.hindiPlaceAt = (name, lat, lon) => switch (_placeAt(name, lat, lon)) {
+          final p? when p.nameHi != null => placeLabel(p, hindi: true),
+          _ => null,
+        };
   }
+
+  /// The atlas place named [name] ("Fīrozābād, Uttar Pradesh") at about [lat], [lon]; looked up once per chart place.
+  Place? _placeAt(String name, double lat, double lon) {
+    if (!atlasReady) return null;
+    return _at.putIfAbsent('$name $lat $lon', () {
+      try {
+        return search(name.split(',').first.trim())
+            .where((p) => (p.lat - lat).abs() < 0.1 && (p.lon - lon).abs() < 0.1)
+            .firstOrNull;
+      } catch (_) {
+        return null;
+      }
+    });
+  }
+
+  final _at = <String, Place?>{};
 
   bool atlasReady = false;
 
@@ -109,6 +125,9 @@ class Engine {
   /// The PDF plus every page as a PNG at [ppi] (the builder's preview), off the UI thread.
   Future<ReportPreview> renderReportPreview(ReportSpec spec, {double ppi = 110}) =>
       rep.renderReportPreview(spec: spec, ppi: ppi);
+
+  /// Page [page] (from 0) of the last preview as a PNG at [ppi], without compiling again: the page read zoomed.
+  Future<Uint8List> renderReportPage(int page, double ppi) => rep.renderReportPage(page: page, ppi: ppi);
 
   /// Avakhada chakra of a birth: rows with their sources, and the attributes left out for want of one.
   Avakhada avakhada(double jdUt, double lat, double lon, String ayanamsa) =>

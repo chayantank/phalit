@@ -83,7 +83,7 @@ Widget kpView(Focused f, [ChartDb? db]) {
       tzChoice: {'label': zone, 'source_rule': 'iana:${p.tz}', 'offset': off}, utcOffsetS: off, jdUt: jd, profileId: 'kp');
   }
   return KpView(key: ValueKey('kp ${r.id}'), jdUt: r.jdUt, lat: r.lat, lon: r.lon, cursorJd: jdFromUtc(f.cursor),
-      style: f.chart.style, trueNode: f.natal.profile.trueNode, db: db, clientId: r.kind == 'now' ? null : r.id,
+      style: f.chart.style, trueNode: f.natal.profile.trueNode, db: db, clientId: r.kind == 'now' ? standaloneQuestions : r.id,
       horaryRecord: db == null ? null : horary,
       onCursor: f.onCursor == null ? null : (jd) => f.onCursor!(utcFromJd(jd)));
 }
@@ -157,7 +157,8 @@ class _MatchPaneState extends State<MatchPane> {
   String? other;
 
   Future<void> _newPartner() async {
-    final c = await showBirthEntry(context, widget.f.engine, profileId: widget.f.rec.profileId);
+    final c = await showBirthEntry(context, widget.f.engine, profileId: widget.f.rec.profileId, db: widget.db,
+        requireSex: true);
     if (c == null) return;
     widget.db.save(c);
     setState(() => other = c.id);
@@ -192,16 +193,13 @@ class _MatchPaneState extends State<MatchPane> {
         ),
       ]);
     }
-    final (g, b) = me.sex == 'f' ? (o, me) : (me, o);
+    // the bride is whichever chart is female; with the open chart's gender unset, a male partner makes it the bride
+    final (g, b) = me.sex == 'f' || (me.sex != 'm' && o.sex == 'm') ? (o, me) : (me, o);
     final f = widget.f;
     // both D1 charts in the focused chart's style
     Widget d1(ChartRecord r) => chartOf(context, Focused(OpenChart(r)..style = f.chart.style, f.engine, f.cursor));
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      bar,
-      Expanded(
-        child: MatchmakingScreen(key: ValueKey('${g.id} ${b.id}'), groom: birthOf(g), bride: birthOf(b),
-            groomName: g.name, brideName: b.name, groomChart: d1(g), brideChart: d1(b)),
-      ),
-    ]);
+    // the search scrolls away with the result: on a phone it would keep a band of the screen
+    return MatchmakingScreen(key: ValueKey('${g.id} ${b.id}'), groom: birthOf(g), bride: birthOf(b),
+        groomName: g.name, brideName: b.name, groomChart: d1(g), brideChart: d1(b), top: bar);
   }
 }

@@ -9,8 +9,11 @@ import '../theme/theme.dart';
 /// One entry of a panel picker: what it shows, the aliases it is also found by (shown muted: "D9 · नवांश"), and
 /// the group it is listed under.
 class PanelChoice {
-  const PanelChoice(this.label, {this.hint = '', this.group = ''});
+  const PanelChoice(this.label, {this.hint = '', this.group = '', this.chip});
   final String label, hint, group;
+
+  /// A common choice: also a chip with this short text at the top of the picker (D1, D9, D10, Chalit).
+  final String? chip;
 }
 
 /// Put above a pane's content by a layout: the [PanelFrame] inside turns its title into a ▾ picker
@@ -318,7 +321,7 @@ class _PickerState extends State<_Picker> {
             Padding(
               padding: const EdgeInsets.all(Space.m),
               child: TextField(
-                autofocus: true,
+                autofocus: !t.touch, // a phone's keyboard would cover the list it filters
                 decoration: InputDecoration(
                   isDense: true,
                   hintText: L.of(context).uiFindPanel,
@@ -333,6 +336,19 @@ class _PickerState extends State<_Picker> {
                 shrinkWrap: true,
                 padding: const EdgeInsets.only(bottom: Space.s),
                 children: [
+                  if (words.isEmpty && widget.entries.any((e) => e.$1.chip != null))
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.s),
+                      child: Wrap(
+                        spacing: Space.s,
+                        runSpacing: Space.s,
+                        children: [
+                          for (final e in widget.entries)
+                            if (e.$1.chip case final c?)
+                              ActionChip(label: Text(c), tooltip: e.$1.label, onPressed: () => _pick(e)),
+                        ],
+                      ),
+                    ),
                   for (final (i, e) in hits.indexed) ...[
                     if (words.isEmpty && e.$1.group.isNotEmpty && (i == 0 || hits[i - 1].$1.group != e.$1.group))
                       Padding(
@@ -399,3 +415,8 @@ Widget minHeight(double min, Widget child) => LayoutBuilder(
     );
   },
 );
+
+/// A page's scroll padding: [all] round, plus the bottom inset the phone shell keeps for its floating time pill
+/// (MediaQuery padding), so the last rows scroll clear of it; a bare explicit padding would drop that inset.
+EdgeInsets scrollPad(BuildContext context, [double all = Space.m]) =>
+    EdgeInsets.fromLTRB(all, all, all, all + MediaQuery.paddingOf(context).bottom);

@@ -30,6 +30,20 @@ int? pdfPageCount(Uint8List pdf) {
 String safeFileName(String name) =>
     name.replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1f]'), '_').replaceFirst(RegExp(r'^[.\s]+'), '_').trim();
 
+/// `Ramesh_Kumar_Client_brief_2026-12-10.pdf`: name, report type and date, spaces as `_`, safe on every file system
+/// (no trailing dot, at most 60 characters a part). A clash with a saved file is left to the save dialog, which asks
+/// or numbers it.
+String reportFileName(String name, String type, DateTime day) {
+  String part(String s) {
+    final p = safeFileName(s.trim()).replaceAll(RegExp(r'\s+'), '_').replaceAll(RegExp(r'[.]+$'), '');
+    return p.length > 60 ? p.substring(0, 60) : p;
+  }
+
+  final ymd = '${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
+  final base = [part(name), part(type), ymd].where((s) => s.isNotEmpty).join('_');
+  return '$base.pdf';
+}
+
 /// The command that opens [path] in the system PDF viewer's print flow: (executable, arguments, environment).
 /// On Windows the path reaches PowerShell only through an environment variable, so a chart name with spaces, `$`,
 /// `;`, backticks or quotes is never parsed as PowerShell code.
@@ -96,13 +110,15 @@ class _ReportBuilderState extends State<ReportBuilder> {
   }();
   ReportPreview? _preview;
   int _page = 0, _run = 0;
-  bool _busy = false;
+  bool _busy = false, _stale = false;
   String? _error;
   Timer? _debounce;
-  // phone layout: the pages swipe and pinch-zoom; the options fold away above them
+  // the preview's pages are coarse (thumbnails, a placeholder); a page shown large is rendered finer, once per preview
+  static const _coarsePpi = 60.0, _finePpi = 250.0;
+  final _fine = <int, Future<Uint8List?>>{};
+  // phone layout: the pages swipe, a tap reads one full screen; the options fold away above them
   final _pageView = PageController();
-  final _zoom = TransformationController();
-  bool _zoomed = false, _optionsOpen = false;
+  bool _optionsOpen = false;
   // desktop preview: null fits the whole page, else the page width as a multiple of the panel width (1 = fit width)
   double? _scale = 1;
 
@@ -131,7 +147,6 @@ class _ReportBuilderState extends State<ReportBuilder> {
       c.dispose();
     }
     _pageView.dispose();
-    _zoom.dispose();
     super.dispose();
   }
 
@@ -140,6 +155,7 @@ class _ReportBuilderState extends State<ReportBuilder> {
     setState(() {
       f?.call();
       _preview = null;
+      _fine.clear();
     });
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 300), _render);
@@ -203,33 +219,79 @@ class _ReportBuilderState extends State<ReportBuilder> {
     );
   }
 
+  /// One render at a time (an engine call cannot be cancelled): a change during it renders once more after it, and
+  /// the renders in between never start.
   Future<Uint8List?> _render() async {
     if (!mounted || _lang == null) return null;
-    final run = ++_run; // a newer render wins over a slower older one
+    if (_busy) {
+      _stale = true;
+      return null;
+    }
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      // desktop pages are read zoomed: rendered finer than the phone's
-      final phone = MediaQuery.sizeOf(context).width < 600;
-      final p = await widget.engine.renderReportPreview(_spec(), ppi: phone ? 110 : 160);
-      if (mounted && run == _run) {
+      while (true) {
+        _stale = false;
+        _run++;
+        final p = await widget.engine.renderReportPreview(_spec(), ppi: _coarsePpi);
+        if (!mounted) return null;
+        if (_stale) continue;
         setState(() {
           _preview = p;
+          _fine.clear();
           _page = _page.clamp(0, p.pages.length - 1);
         });
+        return p.pdf;
       }
-      return p.pdf;
     } catch (e) {
-      if (mounted && run == _run) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = '$e');
       return null;
     } finally {
-      if (mounted && run == _run) setState(() => _busy = false);
+      if (mounted) setState(() => _busy = false);
     }
   }
 
-  String get _fileName => '${safeFileName(_client.text.trim().isEmpty ? widget.chart.name : _client.text.trim())}.pdf';
+  /// Page [i] rendered fine from the engine's last compile; null (the coarse page stays) while a render runs, on an
+  /// error, or when a render started since replaced that compile.
+  Future<Uint8List?> _finePage(int i) => _fine[i] ??= () async {
+    final run = _run;
+    if (_busy || _preview == null) return null;
+    try {
+      final b = await widget.engine.renderReportPage(i, _finePpi);
+      return run == _run ? b : null;
+    } catch (_) {
+      return null;
+    }
+  }();
+
+  /// Page [i] as large as it is shown: fine once rendered, decoded at [width] (the coarse page until then).
+  Widget _pageImage(ReportPreview pv, int i, {double? width}) => FutureBuilder<Uint8List?>(
+    future: _finePage(i),
+    builder: (context, s) => Image.memory(
+      s.data ?? pv.pages[i],
+      gaplessPlayback: true,
+      width: width,
+      fit: BoxFit.contain,
+      cacheWidth: width == null ? null : (width * MediaQuery.devicePixelRatioOf(context)).round(),
+      semanticLabel: '${L.of(context).flowPdfTitle} ${i + 1}',
+    ),
+  );
+
+  /// Page [i] full screen: swipe, pinch or double-tap to zoom; back on the page it was left on.
+  void _read(int i) {
+    final pv = _preview;
+    if (pv == null) return;
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      fullscreenDialog: true,
+      builder: (_) => ReportPageViewer(
+        pages: pv.pages, initial: i, fine: _finePage, title: widget.chart.name, onPage: _go),
+    ));
+  }
+
+  String get _fileName => reportFileName(_client.text.trim().isEmpty ? widget.chart.name : _client.text.trim(),
+      L.of(context).reportModel(_model), DateTime.now());
 
   /// Save (desktop: a save dialog; Android: the share sheet), Share (the OS share sheet) or Print (the system PDF
   /// viewer, whose print dialog prints it; Android's share sheet carries the print service).
@@ -409,7 +471,9 @@ class _ReportBuilderState extends State<ReportBuilder> {
         child: Container(
           margin: const EdgeInsets.only(right: Space.s),
           decoration: BoxDecoration(border: Border.all(color: i == _page ? tok.accent : tok.line, width: i == _page ? 2 : 1)),
-          child: Image.memory(pv!.pages[i], gaplessPlayback: true, fit: BoxFit.fitHeight),
+          // decoded at the strip's height, not the page's
+          child: Image.memory(pv!.pages[i], gaplessPlayback: true, fit: BoxFit.fitHeight,
+              cacheHeight: (64 * MediaQuery.devicePixelRatioOf(context)).round()),
         ),
       ),
     );
@@ -458,34 +522,38 @@ class _ReportBuilderState extends State<ReportBuilder> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Semantics(liveRegion: true, child: Text(l.flowPdfInfo(pv.pages.length, kb), style: tt.titleMedium)),
+                Text(l.reportTapToRead, style: tt.labelSmall?.copyWith(color: tok.muted)),
                 const SizedBox(height: Space.m),
                 Expanded(
                   child: phone
-                      // a page per screen: swipe between pages, pinch to zoom (then the swipe pans the page)
+                      // a page per screen at the full width, scrolled down; swipe between pages, tap to read it
                       ? PageView.builder(
                           controller: _pageView,
-                          physics: _zoomed ? const NeverScrollableScrollPhysics() : null,
                           itemCount: pv.pages.length,
-                          onPageChanged: (i) => setState(() {
-                            _page = i;
-                            _zoom.value = Matrix4.identity();
-                            _zoomed = false;
-                          }),
-                          itemBuilder: (_, i) => InteractiveViewer(
-                            maxScale: 4,
-                            transformationController: i == _page ? _zoom : null,
-                            onInteractionEnd: (_) => setState(() => _zoomed = _zoom.value.getMaxScaleOnAxis() > 1.01),
-                            child: Center(
-                              child: Image.memory(pv.pages[i], gaplessPlayback: true,
-                                  semanticLabel: '${l.flowPdfTitle} ${i + 1}'),
+                          onPageChanged: (i) => setState(() => _page = i),
+                          itemBuilder: (_, i) => LayoutBuilder(
+                            builder: (context, box) => SingleChildScrollView(
+                              // the whole page area takes the tap, not only the drawn page
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () => _read(i),
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(minHeight: box.maxHeight),
+                                  child: _pageImage(pv, i, width: box.maxWidth),
+                                ),
+                              ),
                             ),
                           ),
                         )
                       // the real page as Typst renders it: the whole page, or at the panel width (× zoom) and scrolled
                       : LayoutBuilder(builder: (context, box) {
-                          final page = Image.memory(pv.pages[_page], gaplessPlayback: true,
-                              width: _scale == null ? null : box.maxWidth * _scale!,
-                              semanticLabel: '${l.flowPdfTitle} ${_page + 1}');
+                          final page = MouseRegion(
+                            cursor: SystemMouseCursors.zoomIn,
+                            child: GestureDetector(
+                              onTap: () => _read(_page),
+                              child: _pageImage(pv, _page, width: _scale == null ? null : box.maxWidth * _scale!),
+                            ),
+                          );
                           return _scale == null
                               ? Center(child: page)
                               : SingleChildScrollView(
@@ -628,6 +696,98 @@ class _ReportBuilderState extends State<ReportBuilder> {
                       Expanded(flex: 2, child: preview),
                     ],
                   ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The report's pages full screen: swipe between them, pinch or double-tap to zoom (a zoomed page pans instead of
+/// swiping). Each page shows fine once [fine] renders it, the coarse page until then.
+class ReportPageViewer extends StatefulWidget {
+  const ReportPageViewer({
+    super.key,
+    required this.pages,
+    required this.initial,
+    required this.fine,
+    required this.title,
+    this.onPage,
+  });
+  final List<Uint8List> pages;
+  final int initial;
+  final Future<Uint8List?> Function(int) fine;
+  final String title;
+
+  /// The page shown, as it changes.
+  final ValueChanged<int>? onPage;
+
+  @override
+  State<ReportPageViewer> createState() => _ReportPageViewerState();
+}
+
+class _ReportPageViewerState extends State<ReportPageViewer> {
+  late final _pages = PageController(initialPage: widget.initial);
+  final _zoom = TransformationController();
+  late int _page = widget.initial;
+  bool _zoomed = false;
+  Offset _tap = Offset.zero;
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    _zoom.dispose();
+    super.dispose();
+  }
+
+  /// Double-tap: 2.5 x around the tapped point, or back to the whole page.
+  void _toggleZoom() => setState(() {
+    const s = 2.5;
+    _zoom.value = _zoomed
+        ? Matrix4.identity()
+        : (Matrix4.identity()
+            ..translateByDouble(-_tap.dx * (s - 1), -_tap.dy * (s - 1), 0, 1)
+            ..scaleByDouble(s, s, 1, 1));
+    _zoomed = !_zoomed;
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final n = widget.pages.length;
+    return Scaffold(
+      backgroundColor: context.tokens.sunken,
+      appBar: AppBar(title: Text('${widget.title} · ${_page + 1} / $n', overflow: TextOverflow.ellipsis)),
+      body: PageView.builder(
+        controller: _pages,
+        physics: _zoomed ? const NeverScrollableScrollPhysics() : null,
+        itemCount: n,
+        onPageChanged: (i) {
+          setState(() {
+            _page = i;
+            _zoom.value = Matrix4.identity();
+            _zoomed = false;
+          });
+          widget.onPage?.call(i);
+        },
+        itemBuilder: (_, i) => GestureDetector(
+          onDoubleTapDown: (d) => _tap = d.localPosition,
+          onDoubleTap: _toggleZoom,
+          child: InteractiveViewer(
+            maxScale: 6,
+            panEnabled: _zoomed,
+            transformationController: i == _page ? _zoom : null,
+            onInteractionEnd: (_) => setState(() => _zoomed = _zoom.value.getMaxScaleOnAxis() > 1.01),
+            child: Center(
+              child: FutureBuilder<Uint8List?>(
+                future: widget.fine(i),
+                builder: (_, s) => Image.memory(
+                  s.data ?? widget.pages[i],
+                  gaplessPlayback: true,
+                  semanticLabel: '${l.flowPdfTitle} ${i + 1}',
+                ),
+              ),
+            ),
           ),
         ),
       ),

@@ -4,6 +4,7 @@ import '../../l10n/app_localizations.dart';
 import '../../src/rust/api/kp.dart';
 import '../../ui/ui.dart';
 import '../time/time_common.dart' show dateOfJd, jdOf;
+import '../slow.dart';
 import 'kp_panels.dart';
 
 /// KP ephemeris: when the lagna (at the chart place), the Moon and optionally the other
@@ -46,64 +47,73 @@ class _KpEphemerisState extends State<KpEphemeris> {
       FilterChip(label: Text(l.kpOtherPlanets), selected: planets, onSelected: (v) => setState(() => planets = v)),
       FilterChip(label: Text(l.kpWithSubSub), selected: subsub, onSelected: (v) => setState(() => subsub = v)),
     ]);
-    final List<KpChange> rows;
-    try {
-      rows = kpEphemeris(fromJd: fromJd, toJd: toJd, lat: widget.lat, lon: widget.lon, ayanamsa: widget.ayanamsa,
-          trueNode: widget.trueNode, lagna: lagna, planets: ['moon', if (planets) ...others], subsub: subsub);
-    } catch (e) {
-      return ErrorState(e);
-    }
     String level(int i) => [l.sign, l.kpStar, l.kpSub, l.kpSubSub][i];
     final retro = t.termAbbr('retrograde');
-    final table = DenseTable(
-      columns: [
-        Col(l.kpTime),
-        lordCol(context, l.body),
-        Col(l.kpEnters),
-        Col(l.sign),
-        Col(l.degree, numeric: true, priority: 3),
-        Col(l.nakshatra, priority: 2),
-        lordCol(context, l.starLord),
-        lordCol(context, l.subLord),
-        lordCol(context, l.kpSubSubLord, priority: 1),
-      ],
-      rows: [
-        for (final r in rows)
-          DenseRow(
-            [
-              () {
-                final w = dateOfJd(r.jdUt).add(offset);
-                return days == 1 ? hhmm(w, seconds: true) : '${dmy(w).substring(0, 5)} ${hhmm(w, seconds: true)}';
-              }(),
-              PlanetToken(r.body),
-              r.retro ? '${level(r.level)} ($retro)' : level(r.level),
-              t.signAbbr(r.sign),
-              kdms(r.lon),
-              t.nakshatra(r.nakshatra),
-              PlanetToken(r.starLord),
-              PlanetToken(r.subLord),
-              PlanetToken(r.subsubLord),
-            ],
-            strong: r.level < 2,
-            semanticLabel: '${hhmm(dateOfJd(r.jdUt).add(offset), seconds: true)}, ${t.planet(r.body)} '
-                '${l.kpEnters} ${level(r.level)}: ${t.sign(r.sign)} ${kdms(r.lon)}, ${t.nakshatra(r.nakshatra)}; '
-                '${t.planet(r.starLord)}, ${t.planet(r.subLord)}, ${t.planet(r.subsubLord)}',
-          ),
-      ],
-    );
+    Widget results(List<KpChange> rows) {
+      final table = DenseTable(
+        columns: [
+          Col(l.kpTime),
+          lordCol(context, l.body),
+          Col(l.kpEnters),
+          Col(l.sign),
+          Col(l.degree, numeric: true, priority: 3),
+          Col(l.nakshatra, priority: 2),
+          lordCol(context, l.starLord),
+          lordCol(context, l.subLord),
+          lordCol(context, l.kpSubSubLord, priority: 1),
+        ],
+        rows: [
+          for (final r in rows)
+            DenseRow(
+              [
+                () {
+                  final w = dateOfJd(r.jdUt).add(offset);
+                  return days == 1 ? hhmm(w, seconds: true) : '${dmy(w).substring(0, 5)} ${hhmm(w, seconds: true)}';
+                }(),
+                PlanetToken(r.body),
+                r.retro ? '${level(r.level)} ($retro)' : level(r.level),
+                signText(t, r.sign),
+                kdms(r.lon),
+                t.nakshatra(r.nakshatra),
+                PlanetToken(r.starLord),
+                PlanetToken(r.subLord),
+                PlanetToken(r.subsubLord),
+              ],
+              strong: r.level < 2,
+              semanticLabel: '${hhmm(dateOfJd(r.jdUt).add(offset), seconds: true)}, ${t.planet(r.body)} '
+                  '${l.kpEnters} ${level(r.level)}: ${t.sign(r.sign)} ${kdms(r.lon)}, ${t.nakshatra(r.nakshatra)}; '
+                  '${t.planet(r.starLord)}, ${t.planet(r.subLord)}, ${t.planet(r.subsubLord)}',
+            ),
+        ],
+      );
+      return PanelFrame(
+        title: l.kpEphemerisTitle(rows.length),
+        padding: EdgeInsets.zero,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Expanded(child: table),
+          caption(context, l.kpEphemerisNote(home.zone)),
+        ]),
+      );
+    }
+
+    final (lat, lon, aya, node) = (widget.lat, widget.lon, widget.ayanamsa, widget.trueNode);
+    final (withLagna, withPlanets, withSubsub) = (lagna, planets, subsub);
     return Padding(
-      padding: const EdgeInsets.all(Space.m),
+      padding: scrollPad(context),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         options,
         const SizedBox(height: Space.s),
+        // off the UI thread (7 days to the sub-sub take seconds), cached by its inputs; the options stay usable
         Expanded(
-          child: PanelFrame(
-            title: l.kpEphemerisTitle(rows.length),
-            padding: EdgeInsets.zero,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Expanded(child: table),
-              caption(context, l.kpEphemerisNote(home.zone)),
-            ]),
+          child: MediaQuery.removePadding( // the page's padding already clears the time pill
+            context: context,
+            removeBottom: true,
+            child: Slow<List<KpChange>>(
+            args: ('kpEphemeris', fromJd, toJd, lat, lon, aya, node, withLagna, withPlanets, withSubsub),
+            call: () => kpEphemeris(fromJd: fromJd, toJd: toJd, lat: lat, lon: lon, ayanamsa: aya, trueNode: node,
+                lagna: withLagna, planets: ['moon', if (withPlanets) ...others], subsub: withSubsub),
+            builder: results,
+          ),
           ),
         ),
       ]),

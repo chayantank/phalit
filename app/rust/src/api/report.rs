@@ -115,6 +115,11 @@ pub fn render_report_preview(spec: ReportSpec, ppi: f32) -> Result<ReportPreview
     Ok(ReportPreview { pdf, pages })
 }
 
+/// Page `page` (from 0) of the last preview as a PNG at `ppi`, without compiling again: the page read zoomed.
+pub fn render_report_page(page: u32, ppi: f32) -> Result<Vec<u8>, String> {
+    report_rs::render_page(page as usize, ppi)
+}
+
 /// The data the report's templates read, as JSON (checks that the PDF says what the screen says).
 pub fn report_data(spec: ReportSpec) -> Result<String, String> {
     serde_json::to_string(&build(spec)?).map_err(|e| e.to_string())

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/db.dart';
 import '../data/engine.dart';
 import '../l10n/app_localizations.dart';
+import '../settings/app_settings.dart' show AppSettings;
 import '../settings/profiles.dart';
 import '../shell/command_palette.dart' show KeyCap;
 import '../shell/format.dart' hide dms;
@@ -81,17 +82,28 @@ String weekday(Terms t, DateTime d) => t.vara(const ['soma', 'mangala', 'budha',
 
 /// New / edit birth data as a full-screen page (phone, and the chart database). Returns the chart to save, or null.
 /// The desktop workspace docks the same form in its rail instead.
+/// [db]: checked for the same person entered before (a new chart; "Open existing" returns the saved chart), and its
+/// home place offered as a chip. [requireSex]: the gender must be given (a matchmaking partner).
 Future<ChartRecord?> showBirthEntry(BuildContext context, Engine engine,
-        {ChartRecord? initial, required String profileId, bool now = false, Place? suggestPlace}) =>
+        {ChartRecord? initial, required String profileId, bool now = false, Place? suggestPlace, ChartDb? db,
+        bool requireSex = false}) =>
     Navigator.of(context).push<ChartRecord>(MaterialPageRoute(
       fullscreenDialog: true,
-      builder: (_) => BirthEntry(engine: engine, initial: initial, profileId: profileId, now: now, suggestPlace: suggestPlace),
+      builder: (_) => BirthEntry(engine: engine, initial: initial, profileId: profileId, now: now,
+          suggestPlace: suggestPlace, db: db, requireSex: requireSex),
     ));
 
 class BirthEntry extends StatefulWidget {
   const BirthEntry({super.key, required this.engine, this.initial, required this.profileId, this.now = false,
-      this.docked = false, this.onChanged, this.onSave, this.onCancel, this.suggestPlace});
+      this.docked = false, this.onChanged, this.onSave, this.onCancel, this.suggestPlace, this.db,
+      this.requireSex = false});
   final Engine engine;
+
+  /// The chart database: duplicate check on saving a new chart, and the home place chip.
+  final ChartDb? db;
+
+  /// Saving needs the gender (matchmaking picks bride and groom by it).
+  final bool requireSex;
 
   /// The chart to edit; a Now chart (kind 'now') starts a new chart from its moment and place.
   final ChartRecord? initial;
@@ -143,6 +155,17 @@ class _BirthEntryState extends State<BirthEntry> {
   final _quick = TextEditingController();
   bool _quickBad = false, _tried = false;
 
+  /// The fields a failed save scrolls to, and the place field the suggestions open under.
+  final _nameKey = GlobalKey(), _dateKey = GlobalKey(), _timeKey = GlobalKey(), _placeKey = GlobalKey();
+
+  /// The form as opened: anything else asks before it is thrown away.
+  String? _start;
+  String get _snapshot => [
+        for (final c in [_quick, _name, _date, _time, _unc, _place, _lat, _lon, _offset, _folder, _tags, _notes]) c.text,
+        _sex, _kind, _accuracy, _profile, _picked?.id, _manual,
+      ].join('\u0000');
+  bool get _dirty => _start != null && _snapshot != _start;
+
   /// The place of the last chart saved in this session: offered as a chip on the next new chart.
   static Place? _lastPlace;
 
@@ -180,13 +203,31 @@ class _BirthEntryState extends State<BirthEntry> {
         _offset.text = src == 'manual:LMT' ? 'LMT' : offset(c.utcOffsetS);
         _place.text = c.placeName;
       } else {
-        _picked = Place(id: c.placeId ?? 0, name: c.placeName.split(',').first, admin1: c.admin1, country: c.country,
-            lat: c.lat, lon: c.lon, population: 0, tz: c.tzZone);
+        // the atlas entry when the id is known (its Hindi name), else the place as stored; shown in the UI language
+        // once the context is there (didChangeDependencies)
+        Place? atlas;
+        try {
+          atlas = c.placeId == null ? null : e.resolve(c.placeId!);
+        } catch (_) {}
+        // never move a saved birth place because the atlas changed
+        if (atlas != null && ((atlas.lat - c.lat).abs() > 1e-4 || (atlas.lon - c.lon).abs() > 1e-4)) atlas = null;
+        _picked = atlas ??
+            Place(id: c.placeId ?? 0, name: c.placeName.split(',').first, admin1: c.admin1, country: c.country,
+                lat: c.lat, lon: c.lon, population: 0, tz: c.tzZone);
         _place.text = c.placeName;
       }
       _resolve();
     }
     if (widget.now) _setNow();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_start != null) return;
+    final c = widget.initial;
+    if (c != null && !_manual) _place.text = c.placeFor(hindi: Terms.of(context).hindi);
+    _start = _snapshot;
   }
 
   @override
@@ -315,6 +356,7 @@ class _BirthEntryState extends State<BirthEntry> {
         if (_placeOrNull() == null) l.place,
         if (_choice == null) l.timeZone,
         if (_uncError(l) != null) l.uncertaintyMin,
+        if (widget.requireSex && _sex == null) l.sex,
       ];
 
   /// The chart as typed: null until date, time, place and the zone reading are complete (the name may be empty).
@@ -351,18 +393,121 @@ class _BirthEntryState extends State<BirthEntry> {
     );
   }
 
-  void _save() {
+  /// A place typed but not picked: the one match, or the one whose name is exactly what was typed, is taken;
+  /// otherwise the matches stay open under the field.
+  void _pickTyped() {
+    final typed = _place.text.trim();
+    if (_manual || _picked != null || typed.length < 2) return;
+    if (_hits.isEmpty) _search(typed);
+    final exact = _hits.where((p) => p.name.toLowerCase() == typed.toLowerCase() || p.nameHi == typed).toList();
+    if (_hits.length == 1) {
+      _pick(_hits.first);
+    } else if (exact.length == 1) {
+      _pick(exact.first);
+    }
+  }
+
+  Future<void> _save() async {
     final l = L.of(context);
+    _pickTyped();
     if (_missing(l).isNotEmpty) {
       setState(() => _tried = true);
+      // the first field to fix comes into view; everything typed stays
+      final first = [
+        if (_name.text.trim().isEmpty) _nameKey,
+        if (parseDate(_date.text) == null) _dateKey,
+        if (parseTime(_time.text) == null) _timeKey,
+        if (_placeOrNull() == null) _placeKey,
+      ].firstOrNull;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final c = first?.currentContext;
+        if (c != null && c.mounted) Scrollable.ensureVisible(c, alignment: 0.1, duration: const Duration(milliseconds: 200));
+      });
       return;
     }
-    final out = _record(l)!;
+    var out = _record(l)!;
+    final db = widget.db;
+    if (db != null && _old == null && out.kind == 'natal') {
+      final same = db.similarTo(out);
+      if (same.isNotEmpty) {
+        final pick = await _askDuplicate(l, same, out);
+        if (pick == null || !mounted) return;
+        out = pick;
+      }
+    }
     if (!_manual) _lastPlace = _placeOrNull();
     widget.onSave != null ? widget.onSave!(out) : Navigator.of(context).pop(out);
   }
 
-  void _cancel() => widget.onCancel != null ? widget.onCancel!() : Navigator.pop(context);
+  /// The charts that look like this one: open one of them (returned), save this one anyway ([out]), or keep editing
+  /// (null).
+  Future<ChartRecord?> _askDuplicate(L l, List<ChartRecord> same, ChartRecord out) {
+    final t = Terms.of(context);
+    return showDialog<ChartRecord>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(l.entryDupTitle),
+        content: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text(l.entryDupHelp, style: Theme.of(c).textTheme.bodySmall),
+            const SizedBox(height: Space.m),
+            for (final d in same)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(d.name),
+                subtitle: Text('${dateTime(naive(d.birthLocal))} · ${placeTextOf(t, d)}'),
+                trailing: TextButton(onPressed: () => Navigator.pop(c, d), child: Text(l.entryOpenExisting)),
+              ),
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(l.entryKeepEditing)),
+          FilledButton(onPressed: () => Navigator.pop(c, out), child: Text(l.entrySaveAnyway)),
+        ],
+      ),
+    );
+  }
+
+  /// Leaving: a changed form asks first (Keep editing / Discard).
+  Future<void> _cancel() async {
+    if (_dirty) {
+      final l = L.of(context);
+      final go = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(l.entryDiscardTitle),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.entryKeepEditing)),
+            FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l.entryDiscard)),
+          ],
+        ),
+      );
+      if (go != true || !mounted) return;
+    }
+    widget.onCancel != null ? widget.onCancel!() : Navigator.pop(context);
+  }
+
+  /// The calendar, for those who would rather not type the date.
+  Future<void> _pickDate() async {
+    final first = DateTime(1800), last = DateTime(DateTime.now().year + 50);
+    final typed = parseDate(_date.text);
+    final at = typed != null && typed.isAfter(first) && typed.isBefore(last) ? typed : DateTime(1990);
+    final d = await showDatePicker(context: context, initialDate: at, firstDate: first, lastDate: last,
+        initialDatePickerMode: typed == null ? DatePickerMode.year : DatePickerMode.day);
+    if (d == null) return;
+    _date.text = dmy(d);
+    _resolve();
+  }
+
+  /// The clock, for those who would rather not type the time.
+  Future<void> _pickTime() async {
+    final t = parseTime(_time.text);
+    final r = await showTimePicker(context: context,
+        initialTime: t == null ? const TimeOfDay(hour: 12, minute: 0) : TimeOfDay(hour: t.$1, minute: t.$2));
+    if (r == null) return;
+    _time.text = '${two(r.hour)}:${two(r.minute)}';
+    _resolve();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -378,12 +523,13 @@ class _BirthEntryState extends State<BirthEntry> {
     //; errors wrap too
     Widget field(TextEditingController c,
             {String? hint, ValueChanged<String>? onChanged, String? error, Widget? prefix, int? maxLines = 1,
-            FocusNode? focus}) =>
+            FocusNode? focus, TextInputType? keyboard}) =>
         TextField(
           controller: c,
           focusNode: focus,
           autofocus: docked && focus != null, // ⌘N lands on Name
           maxLines: maxLines,
+          keyboardType: keyboard,
           decoration: InputDecoration(hintText: docked ? hint : null, helperText: docked ? null : hint,
               helperMaxLines: 3, hintStyle: hintStyle, errorText: error, errorMaxLines: 3, prefixIcon: prefix,
               isDense: docked),
@@ -395,7 +541,10 @@ class _BirthEntryState extends State<BirthEntry> {
     final timeBad = _time.text.isNotEmpty && parseTime(_time.text) == null;
     final acc = {'': l.notGiven, 'AA': l.flowAccAA, 'A': l.flowAccA, 'B': l.flowAccB, 'C': l.flowAccC, 'DD': l.flowAccDD};
     final d = parseDate(_date.text);
-    final suggest = _lastPlace ?? widget.suggestPlace;
+    final home = widget.suggestPlace ?? (widget.db == null ? null : AppSettings.homePlaceIn(widget.db!));
+    // the chips line up under the fields; on a phone the labels sit above the fields, so the chips start at the edge
+    final indent = docked ? 64.0 : (MediaQuery.sizeOf(context).width - 2 * Space.xl < 480 ? 0.0 : 136.0);
+    final hindi = Terms.of(context).hindi;
 
     final fields = <Widget>[
       if (_old == null)
@@ -416,66 +565,94 @@ class _BirthEntryState extends State<BirthEntry> {
             onSubmitted: _quickFill,
           ),
         ),
-      row(l.name, field(_name, focus: _nameFocus, error: req(_name.text.trim().isEmpty), onChanged: (_) {
-        if (_tried) setState(() {});
-        _emit();
-      })),
+      KeyedSubtree(
+        key: _nameKey,
+        child: row(l.name, field(_name, focus: _nameFocus, error: req(_name.text.trim().isEmpty), onChanged: (_) {
+          if (_tried) setState(() {});
+          _emit();
+        })),
+      ),
+      // unset until chosen (a tap on the chosen one clears it again): matchmaking needs it, so it is never guessed
       row(
         l.sex,
-        Wrap(spacing: Space.s, children: [
-          for (final (v, label) in [('m', l.male), ('f', l.female), (null, l.notGiven)])
+        Wrap(spacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          for (final (v, label) in [('m', l.male), ('f', l.female)])
             ChoiceChip(
               label: Text(label),
               selected: _sex == v,
               showCheckmark: false,
-              onSelected: (_) => setState(() => _sex = v),
+              onSelected: (on) => setState(() => _sex = on ? v : null),
             ),
+          if (widget.requireSex && _sex == null)
+            Text(l.entrySexForMatch,
+                style: tt.bodySmall!.copyWith(color: _tried ? Theme.of(context).colorScheme.error : tok.muted)),
         ]),
       ),
-      row(
-        l.date,
-        Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          SizedBox(
-            width: docked ? 112 : 200,
-            child: field(_date,
-                hint: docked ? 'DD/MM/YYYY' : eg(l.flowDateHint), // a format, not a value
-                error: dateBad ? l.flowBadDate : req(_date.text.isEmpty),
-                onChanged: (_) => _resolve()),
-          ),
-          if (d != null) Text(weekday(Terms.of(context), d), style: tt.bodySmall!.copyWith(color: tok.muted)),
-        ]),
+      KeyedSubtree(
+        key: _dateKey,
+        child: row(
+          l.date,
+          Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            SizedBox(
+              width: docked ? 112 : 200,
+              child: field(_date,
+                  hint: docked ? 'DD/MM/YYYY' : eg(l.flowDateHint), // a format, not a value
+                  error: dateBad ? l.flowBadDate : req(_date.text.isEmpty),
+                  keyboard: TextInputType.datetime, // digits with - / : on a phone
+                  onChanged: (_) => _resolve()),
+            ),
+            if (!docked)
+              IconButton(
+                tooltip: l.entryPickDate,
+                icon: const Icon(Icons.calendar_month_outlined),
+                onPressed: _pickDate,
+              ),
+            if (d != null) Text(weekday(Terms.of(context), d), style: tt.bodySmall!.copyWith(color: tok.muted)),
+          ]),
+        ),
       ),
-      row(
-        docked ? l.frameTime : l.localTime,
-        Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          SizedBox(
-            width: docked ? 112 : 200,
-            child: field(_time,
-                hint: docked ? 'hh:mm' : eg(l.flowTimeHint),
-                error: timeBad ? l.flowBadTime : req(_time.text.isEmpty),
-                onChanged: (_) => _resolve()),
-          ),
-          OutlinedButton.icon(onPressed: () => setState(_setNow), icon: const Icon(Icons.schedule, size: 16), label: Text(l.now)),
-        ]),
+      KeyedSubtree(
+        key: _timeKey,
+        child: row(
+          docked ? l.frameTime : l.localTime,
+          Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            SizedBox(
+              width: docked ? 112 : 200,
+              child: field(_time,
+                  hint: docked ? 'hh:mm' : eg(l.flowTimeHint),
+                  error: timeBad ? l.flowBadTime : req(_time.text.isEmpty),
+                  keyboard: TextInputType.datetime,
+                  onChanged: (_) => _resolve()),
+            ),
+            if (!docked)
+              IconButton(tooltip: l.entryPickTime, icon: const Icon(Icons.access_time), onPressed: _pickTime),
+            OutlinedButton.icon(onPressed: () => setState(_setNow), icon: const Icon(Icons.schedule, size: 16), label: Text(l.now)),
+          ]),
+        ),
       ),
-      if (!_manual) _placeSearch(l, row, hintStyle, docked) else _manualPlace(l, row, field, eg),
-      if (_old == null && suggest != null && _placeOrNull() == null && !_manual)
+      KeyedSubtree(
+        key: _placeKey,
+        child: !_manual ? _placeSearch(l, row, hintStyle, docked) : _manualPlace(l, row, field, eg),
+      ),
+      // one tap for the last place used and the home place (nothing is filled in unasked)
+      if (_old == null && _placeOrNull() == null && !_manual)
         Padding(
-          padding: EdgeInsets.only(left: docked ? 64 : 136, bottom: Space.s),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: ActionChip(
-              avatar: const Icon(Icons.place_outlined, size: 16),
-              label: Text(_lastPlace != null
-                  ? l.frameSameAsLast(placeLabel(suggest, hindi: Terms.of(context).hindi))
-                  : '${l.frameHomePlace}: ${placeLabel(suggest, hindi: Terms.of(context).hindi)}'),
-              onPressed: () => setState(() => _pick(suggest)),
-            ),
-          ),
+          padding: EdgeInsets.only(left: indent, bottom: Space.s),
+          child: Wrap(spacing: Space.s, runSpacing: Space.s, children: [
+            for (final (p, label) in [
+              if (_lastPlace case final p?) (p, l.frameSameAsLast(placeLabel(p, hindi: hindi))),
+              if (home != null && home.id != _lastPlace?.id) (home, '${l.frameHomePlace}: ${placeLabel(home, hindi: hindi)}'),
+            ])
+              ActionChip(
+                avatar: const Icon(Icons.place_outlined, size: 16),
+                label: Text(label, overflow: TextOverflow.ellipsis),
+                onPressed: () => setState(() => _pick(p)),
+              ),
+          ]),
         ),
       if (e.atlasReady && (_manual || _placeOrNull() == null)) // once a place is picked the link is noise
         Padding(
-          padding: EdgeInsets.only(left: docked ? 56 : 136),
+          padding: EdgeInsets.only(left: docked ? 56 : indent),
           child: Align(
             alignment: Alignment.centerLeft,
             child: TextButton(
@@ -557,7 +734,8 @@ class _BirthEntryState extends State<BirthEntry> {
             const SizedBox(width: Space.m),
             buttons,
           ])
-        : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        // min: in the page's bottom bar a full-height column took the whole screen and hid the form
+        : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Notice(l.missingFields(missing.join(', ')), tone: Tone.bad),
             const SizedBox(height: Space.s),
             buttons,
@@ -589,19 +767,27 @@ class _BirthEntryState extends State<BirthEntry> {
         ),
       );
     }
-    return CallbackShortcuts(
-      bindings: keys,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(_old == null ? l.newChart : l.editChart),
-          leading: IconButton(tooltip: l.cancel, icon: const Icon(Icons.close), onPressed: _cancel),
-          actions: [if (_kind != 'natal') StatusTag(l.shellKind(_kind), tone: Tone.accent), const SizedBox(width: Space.l)],
-        ),
-        body: ListView(padding: const EdgeInsets.all(Space.xl), children: fields),
-        bottomNavigationBar: Container(
-          decoration: BoxDecoration(color: tok.sunken, border: Border(top: BorderSide(color: tok.line))),
-          padding: const EdgeInsets.all(Space.m),
-          child: SafeArea(top: false, child: footer),
+    // Back (the phone's reflex to hide the keyboard) on a changed form asks first; always through [_cancel], as not
+    // every keystroke rebuilds this
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _cancel();
+      },
+      child: CallbackShortcuts(
+        bindings: keys,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(_old == null ? l.newChart : l.editChart),
+            leading: IconButton(tooltip: l.cancel, icon: const Icon(Icons.close), onPressed: _cancel),
+            actions: [if (_kind != 'natal') StatusTag(l.shellKind(_kind), tone: Tone.accent), const SizedBox(width: Space.l)],
+          ),
+          body: ListView(padding: const EdgeInsets.all(Space.xl), children: fields),
+          bottomNavigationBar: Container(
+            decoration: BoxDecoration(color: tok.sunken, border: Border(top: BorderSide(color: tok.line))),
+            padding: const EdgeInsets.all(Space.m),
+            child: SafeArea(child: footer),
+          ),
         ),
       ),
     );
@@ -618,6 +804,9 @@ class _BirthEntryState extends State<BirthEntry> {
             },
             child: TextField(
               controller: _place,
+              // on a phone the keyboard covers the lower half: scrolling to the caret keeps room for about four
+              // matches under the field, so they show above the keyboard
+              scrollPadding: EdgeInsets.fromLTRB(20, 20, 20, docked ? 20 : 260),
               decoration: InputDecoration(
                 hintText: l.placeHint,
                 hintStyle: hintStyle,
@@ -627,7 +816,7 @@ class _BirthEntryState extends State<BirthEntry> {
                 errorText: _place.text.trim().length >= 2 && _hits.isEmpty && _placeOrNull() == null
                     ? l.noMatches // typed, nothing found: the coordinates link is right below
                     : _tried && _placeOrNull() == null
-                        ? l.flowRequired
+                        ? (_hits.isNotEmpty ? l.entryPickPlace : l.flowRequired)
                         : null,
               ),
               onChanged: _search,

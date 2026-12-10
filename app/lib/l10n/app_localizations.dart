@@ -6659,6 +6659,192 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Muhurta Chintamani'**
   String get bookMuhurtaChintamani;
+
+  /// More: the client readings (phal) of the chart, on their own page
+  ///
+  /// In en, this message translates to:
+  /// **'Readings'**
+  String get navReadings;
+
+  /// Report preview: under the page count
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a page to read it full screen'**
+  String get reportTapToRead;
+
+  /// A book's name in source citations
+  ///
+  /// In en, this message translates to:
+  /// **'Brihat Parashara Hora Shastra'**
+  String get reportBookBphs;
+
+  /// No description provided for @entryPickPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the place from the list'**
+  String get entryPickPlace;
+
+  /// No description provided for @entryDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get entryDiscardTitle;
+
+  /// No description provided for @entryKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get entryKeepEditing;
+
+  /// No description provided for @entryDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get entryDiscard;
+
+  /// No description provided for @entryDupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your charts?'**
+  String get entryDupTitle;
+
+  /// No description provided for @entryDupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'These saved charts have the same birth date and a close time, with a similar name or a place nearby.'**
+  String get entryDupHelp;
+
+  /// No description provided for @entryOpenExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Open existing'**
+  String get entryOpenExisting;
+
+  /// No description provided for @entrySaveAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Save anyway'**
+  String get entrySaveAnyway;
+
+  /// No description provided for @entryPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get entryPickDate;
+
+  /// No description provided for @entryPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get entryPickTime;
+
+  /// No description provided for @entrySexForMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Matchmaking needs the gender'**
+  String get entrySexForMatch;
+
+  /// No description provided for @backupSaveToFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to a folder'**
+  String get backupSaveToFolder;
+
+  /// No description provided for @backupShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get backupShare;
+
+  /// No description provided for @backupLastOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup saved outside the app: {date}'**
+  String backupLastOut(String date);
+
+  /// No description provided for @backupNeverOut.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup saved outside the app yet. Save one to a folder or share it (Drive, e-mail), so the charts survive a lost phone.'**
+  String get backupNeverOut;
+
+  /// No description provided for @dbAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get dbAdvanced;
+
+  /// No description provided for @dbAllColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'All columns'**
+  String get dbAllColumns;
+
+  /// No description provided for @dbAlreadyInDb.
+  ///
+  /// In en, this message translates to:
+  /// **'Probably already in the database (same birth, with a similar name or a place nearby); unticked'**
+  String get dbAlreadyInDb;
+
+  /// No description provided for @dbProfilesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a profile to make it the default for new charts. Each chart keeps its own profile; change it from the chart.'**
+  String get dbProfilesHelp;
+
+  /// No description provided for @chartvChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{style} Indian chart'**
+  String chartvChartLabel(String style);
+
+  /// No description provided for @horaryMomentNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Set to now'**
+  String get horaryMomentNow;
+
+  /// No description provided for @horaryMomentChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change moment'**
+  String get horaryMomentChange;
+
+  /// No description provided for @horaryMomentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A new question\'s moment is the time of asking: taken when it is entered, and again when it is saved unless you set it.'**
+  String get horaryMomentNote;
+
+  /// No description provided for @dashaGoToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to this date ({date})'**
+  String dashaGoToDate(String date);
+
+  /// No description provided for @dashaTapToOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'tap to show its {sub}'**
+  String dashaTapToOpen(String sub);
+
+  /// No description provided for @dashaShowSubs.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} in {lord}'**
+  String dashaShowSubs(String level, String lord);
+
+  /// No description provided for @dashaPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Period path'**
+  String get dashaPath;
+
+  /// No description provided for @dashaDaysLeftOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day} other{{n} days}} left in {lord} {level} on {date}'**
+  String dashaDaysLeftOn(int n, String lord, String level, String date);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

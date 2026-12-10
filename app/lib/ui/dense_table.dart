@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
@@ -30,7 +31,7 @@ class Col {
 class DenseRow {
   const DenseRow(this.cells,
       {this.selected = false, this.strong = false, this.now = false, this.hovered = false, this.onTap, this.onHover,
-      this.semanticLabel});
+      this.semanticLabel, this.actions});
   final List<Object> cells;
   final bool selected, strong, now, hovered;
   final VoidCallback? onTap;
@@ -38,6 +39,9 @@ class DenseRow {
 
   /// What a screen reader says for the row; defaults to the text cells joined.
   final String? semanticLabel;
+
+  /// The row's buttons other than its tap, for a screen reader (the row speaks as one node, its cells unread).
+  final Map<CustomSemanticsAction, VoidCallback>? actions;
 }
 
 /// The one data table: sticky header, hairline rows, tabular digits, numeric columns right-aligned, hover and
@@ -53,10 +57,13 @@ class DenseRow {
 ///     rows: [for (final p in planets) DenseRow([t.planetAbbr(p.id), t.signAbbr(p.sign), dms(p.lon % 30)])],
 ///   )
 class DenseTable extends StatefulWidget {
-  const DenseTable({super.key, required this.columns, required this.rows, this.reveal});
+  const DenseTable({super.key, required this.columns, required this.rows, this.reveal, this.moreLabel});
   final List<Col> columns;
   final List<DenseRow> rows;
   final int? reveal;
+
+  /// The dropped-columns cue in words ("All columns ›") instead of "+2 ›", for tables read by non-experts.
+  final String? moreLabel;
 
   @override
   State<DenseTable> createState() => _DenseTableState();
@@ -123,6 +130,7 @@ class _DenseTableState extends State<DenseTable> {
             }).ceilToDouble() + 2 * pad,
     ];
     int prio(int i) => columns[i].priority;
+    String more(int hidden) => widget.moreLabel == null ? '+$hidden ›' : '${widget.moreLabel} ›';
     // drop order: highest priority first, rightmost first among equals; priority 0 never drops
     final dropOrder = [for (var i = 0; i < columns.length; i++) if (prio(i) > 0) i]
       ..sort((a, b) => prio(a) != prio(b) ? prio(b) - prio(a) : b - a);
@@ -139,7 +147,7 @@ class _DenseTableState extends State<DenseTable> {
       final shown = List<bool>.filled(columns.length, true);
       var natural = widths.fold(0.0, (a, b) => a + b);
       if (!_all) {
-        final cueRoom = measure('+9 ›', headStyle) + 2 * pad + 1; // the cue needs room too once a column goes
+        final cueRoom = measure(more(9), headStyle) + 2 * pad + 1; // the cue needs room too once a column goes
         for (final (k, i) in dropOrder.indexed) {
           if (natural + (k == 0 ? 0 : cueRoom) <= avail) break;
           shown[i] = false;
@@ -148,7 +156,7 @@ class _DenseTableState extends State<DenseTable> {
       }
       final hidden = shown.where((s) => !s).length;
       final idx = [for (var i = 0; i < columns.length; i++) if (shown[i]) i];
-      final cueWidth = hidden == 0 && !_all ? 0.0 : measure(_all ? '‹' : '+$hidden ›', headStyle) + 2 * pad + 1;
+      final cueWidth = hidden == 0 && !_all ? 0.0 : measure(_all ? '‹' : more(hidden), headStyle) + 2 * pad + 1;
       // spare width: to the fill columns (at most doubling them: a 600 px gap at 1920 loses the row), or else up to
       // 4 * pad more per column; the rest stays empty on the right
       final spare = avail - natural - cueWidth;
@@ -183,7 +191,8 @@ class _DenseTableState extends State<DenseTable> {
           return rules ? IntrinsicHeight(child: r) : r;
         }
         if (!scrolls) return row(false);
-        return Stack(children: [
+        // centred like the frozen cell: a 48 dp touch row is taller than its cells (they sat at its top)
+        return Stack(alignment: AlignmentDirectional.centerStart, children: [
           row(true),
           Positioned(
             left: 0,
@@ -213,7 +222,7 @@ class _DenseTableState extends State<DenseTable> {
                   constraints: BoxConstraints(minHeight: tok.control), // a 48 dp target on touch
                   alignment: Alignment.center,
                   padding: EdgeInsets.symmetric(horizontal: pad),
-                  child: Text(_all ? '‹' : '+$hidden ›', style: headStyle.copyWith(color: tok.accent)),
+                  child: Text(_all ? '‹' : more(hidden), style: headStyle.copyWith(color: tok.accent)),
                 ),
               ),
             );
@@ -251,18 +260,30 @@ class _DenseTableState extends State<DenseTable> {
       var acc = 0.0;
       // it scrolls sideways: a thin bar in its own lane under the rows, and a fade with › while more is to the right
       return Stack(children: [
-        RawScrollbar(
-          controller: _scroll,
-          thumbVisibility: true,
-          thickness: 3,
-          radius: const Radius.circular(2),
-          thumbColor: tok.lineStrong,
-          child: SingleChildScrollView(
+        // the bar ignores the page's insets (the phone's time-pill band): it stays in its lane under the rows, never
+        // drawn across one
+        MediaQuery.removePadding(
+          context: context,
+          removeLeft: true,
+          removeTop: true,
+          removeRight: true,
+          removeBottom: true,
+          child: RawScrollbar(
             controller: _scroll,
-            scrollDirection: Axis.horizontal,
-            // touch: it comes to rest with a whole column at the frozen one's edge
-            physics: tok.touch ? _SnapPhysics([0, for (final i in idx.skip(1)) acc += widths[i] + extraOf(i)]) : null,
-            child: Padding(padding: const EdgeInsets.only(bottom: 6), child: SizedBox(width: width, child: body)),
+            thumbVisibility: true,
+            thickness: 3,
+            radius: const Radius.circular(2),
+            thumbColor: tok.lineStrong,
+            child: MediaQuery(
+              data: MediaQuery.of(context), // the rows keep the page's insets
+              child: SingleChildScrollView(
+                controller: _scroll,
+                scrollDirection: Axis.horizontal,
+                // touch: it comes to rest with a whole column at the frozen one's edge
+                physics: tok.touch ? _SnapPhysics([0, for (final i in idx.skip(1)) acc += widths[i] + extraOf(i)]) : null,
+                child: Padding(padding: const EdgeInsets.only(bottom: 6), child: SizedBox(width: width, child: body)),
+              ),
+            ),
           ),
         ),
         Positioned(
@@ -322,6 +343,7 @@ class _RowState extends State<_Row> {
       button: r.onTap != null,
       excludeSemantics: true,
       onTap: r.onTap,
+      customSemanticsActions: r.actions,
       child: MouseRegion(
         onEnter: (_) {
           setState(() => _hover = true);

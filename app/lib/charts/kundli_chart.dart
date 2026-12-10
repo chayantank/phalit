@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/app_localizations.dart';
 import '../theme/theme.dart';
 import 'chart_data.dart';
 import 'chart_geometry.dart';
@@ -84,9 +85,9 @@ class _KundliChartState extends State<KundliChart> {
     // The theme's text style carries the bundled fallbacks (Devanagari, the ↑ ↓ markers): lib/theme/theme.dart.
     final base = (Theme.of(context).textTheme.bodyMedium ?? const TextStyle()).copyWith(color: tokens.text);
     final scaler = MediaQuery.textScalerOf(context);
-    final script = widget.script ??
-        chartLabelScript ??
-        (Localizations.maybeLocaleOf(context)?.languageCode == 'hi' ? ChartScript.devanagari : ChartScript.latin);
+    final hindi = Localizations.maybeLocaleOf(context)?.languageCode == 'hi';
+    final script = widget.script ?? chartLabelScript ?? (hindi ? ChartScript.devanagari : ChartScript.latin);
+    final l = Localizations.of<L>(context, L); // null in a bare test host: English
     return LayoutBuilder(builder: (context, c) {
       final side = math.min(c.maxWidth.isFinite ? c.maxWidth : 400.0, c.maxHeight.isFinite ? c.maxHeight : 400.0);
       final layout = ChartLayout.compute(
@@ -99,10 +100,17 @@ class _KundliChartState extends State<KundliChart> {
         tokens: tokens,
         markerStyle: widget.markerStyle,
         textScaler: scaler,
+        spokenHindi: hindi, // the screen reader speaks the UI language, whatever script the labels use
       );
+      final style = switch (widget.style) {
+        ChartStyle.north => l?.styleNorth,
+        ChartStyle.south => l?.styleSouth,
+        ChartStyle.east => l?.styleEast,
+      };
       return Semantics(
         container: true,
-        label: '${_styleNames[widget.style]} chart${widget.data.title == null ? '' : ', ${widget.data.title}'}',
+        label: '${l == null ? '${_styleNames[widget.style]} chart' : l.chartvChartLabel(style!)}'
+            '${widget.data.title == null ? '' : ', ${widget.data.title}'}',
         child: SizedBox.square(
           dimension: side,
           child: MouseRegion(
@@ -144,13 +152,14 @@ class _KundliChartState extends State<KundliChart> {
     });
   }
 
-  /// The "+N" chip of a crowded house: hover or tap lists the bodies it hides (they stay in the house's Semantics).
+  /// The "+N" (or "°") chip of a crowded house: hover or tap lists the bodies it hides (or draws without their
+  /// degrees) with their degrees; they stay in the house's Semantics.
   Widget _more(LaidCell cell, ChartScript script) => Positioned.fromRect(
         rect: cell.moreRect!.inflate(2),
         child: Tooltip(
           triggerMode: TooltipTriggerMode.tap,
           message: [
-            for (final (b, overlay) in cell.hidden)
+            for (final (b, overlay) in [...cell.hidden, ...cell.undegreed])
               '${overlay ? 't' : ''}${b.label(script: script, degrees: true, style: widget.markerStyle)}'
                   .replaceAll('\u2060', ''),
           ].join('\n'),
@@ -217,9 +226,10 @@ class LaidCell {
   bool isLagna = false;
   final List<(Rect, ChartBody, bool overlay)> bodyRects = [];
 
-  /// A house too crowded for every label at the minimum size: the "+N" chip and the labels it stands for.
+  /// A house too crowded for every label at the minimum size: the "+N" chip and the labels it stands for; or, when
+  /// every label fits but not with its degree, the "°" chip (when it fits) and the labels drawn without one.
   Rect? moreRect;
-  final List<(ChartBody, bool overlay)> hidden = [];
+  final List<(ChartBody, bool overlay)> hidden = [], undegreed = [];
 
   /// The abbreviation size its labels were fitted at.
   double? size;
@@ -249,10 +259,10 @@ class ChartLayout {
   TextPainter? title;
   Offset titleAt = Offset.zero;
 
-  /// Crowding floors: abbreviations never below 11 px (Devanagari 1.08×), degrees never
-  /// below 11 px either, both times the text scale. Past them a house
-  /// drops its degrees, then shows "+N".
-  static const minFont = 11.0, minDegreeFont = 11.0;
+  /// Crowding floors: abbreviations never below 11 px (Devanagari 1.08×), degrees never below 11 px either, both
+  /// times the text scale. Past them a crowded house's degrees go down to [crowdedDegreeFont]; then it shows "+N"
+  /// (its tap lists the rest with their degrees); only a chart too small even for that drops degrees.
+  static const minFont = 11.0, minDegreeFont = 11.0, crowdedDegreeFont = 9.0;
 
   /// Degrees are drawn only on charts at least this wide; they stay in Semantics and the tap result.
   static const degreeMinSide = 260.0;
@@ -272,7 +282,9 @@ class ChartLayout {
     bool showDegrees = false,
     MarkerStyle markerStyle = MarkerStyle.glyphs,
     TextScaler textScaler = TextScaler.noScaling,
+    bool? spokenHindi,
   }) {
+    final hi = spokenHindi ?? script == ChartScript.devanagari; // the houses' Semantics language
     final ringed = style != ChartStyle.north && data.overlay.isNotEmpty;
     final pad = side * .01;
     final innerSide = ringed ? (side - 2 * pad) / (1 + 2 * ringThickness) : side - 2 * pad;
@@ -284,17 +296,18 @@ class ChartLayout {
     final a0 = labelSize(innerSide, textScaler, script);
     final deva = script == ChartScript.devanagari ? 1.08 : 1;
     final labels = _Labels(baseStyle, tokens, script, showDegrees && side >= degreeMinSide, markerStyle,
-        floor: textScaler.scale(minFont) * deva, degreeFloor: textScaler.scale(minDegreeFont));
-    // One label size per chart: a crowded house drops its degrees
-    // before its labels shrink; the chart then takes the size the most crowded house needs, but at least 12 px, and
-    // a house that needs less still goes down to the floor.
+        floor: textScaler.scale(minFont) * deva, degreeFloor: textScaler.scale(minDegreeFont),
+        crowdedDegreeFloor: textScaler.scale(crowdedDegreeFont));
+    // One label size per chart: a crowded house keeps its degrees and shrinks; the chart then takes the size the most
+    // crowded house needs, but at least 12 px, and a house that needs less still goes down to the floor.
     labels.keep = a0;
-    var cells = _cells(data, style, script, labels, a0, px, pxRect, innerSide, baseStyle, tokens, textScaler, ringed);
+    var cells = _cells(data, style, script, labels, a0, px, pxRect, innerSide, baseStyle, tokens, textScaler, ringed, hi);
     final need = cells.map((c) => c.size ?? a0).fold(a0, math.min);
-    final uniform = math.max(need, textScaler.scale(12) * deva);
+    // at most 20 % smaller than the chart's own size: one crowded house shrinks below that by itself
+    final uniform = math.max(need, math.max(textScaler.scale(12) * deva, a0 * .8));
     if (uniform < a0 - .01) {
       labels.keep = uniform;
-      cells = _cells(data, style, script, labels, uniform, px, pxRect, innerSide, baseStyle, tokens, textScaler, ringed);
+      cells = _cells(data, style, script, labels, uniform, px, pxRect, innerSide, baseStyle, tokens, textScaler, ringed, hi);
     }
     // labels drawn at the floor in a small chart may run past its edge: kept inside the square, 2 px in
     final square = Rect.fromLTWH(0, 0, side, side).deflate(2);
@@ -324,7 +337,7 @@ class ChartLayout {
 
   static List<LaidCell> _cells(ChartData data, ChartStyle style, ChartScript script, _Labels labels, double a0,
       Offset Function(Offset) px, Rect Function(Rect) pxRect, double innerSide, TextStyle baseStyle, Tokens tokens,
-      TextScaler textScaler, bool ringed) {
+      TextScaler textScaler, bool ringed, bool hi) {
     final cells = <LaidCell>[];
     for (final g in chartCells(style)) {
       final north = style == ChartStyle.north;
@@ -357,7 +370,6 @@ class ChartLayout {
         cell.number = tp;
         cell.numberAt = px(g.numberAt!) - Offset(tp.width / 2, tp.height / 2);
       }
-      final hi = script == ChartScript.devanagari; // spoken in the chart's language
       cell.semanticLabel = [
         hi ? 'भाव $house' : 'House $house',
         hi ? glossary['rashis']!.values.elementAt(sign).$3 : signNames[sign],
@@ -388,14 +400,15 @@ class ChartLayout {
 
 /// Builds and fits the body labels of one chart.
 class _Labels {
-  _Labels(this.base, this.t, this.script, this.degrees, this.markerStyle, {required this.floor, required this.degreeFloor});
+  _Labels(this.base, this.t, this.script, this.degrees, this.markerStyle,
+      {required this.floor, required this.degreeFloor, required this.crowdedDegreeFloor});
   final TextStyle base;
   final Tokens t;
   final ChartScript script;
   bool degrees;
   final MarkerStyle markerStyle;
-  double floor;
-  final double degreeFloor;
+  double floor, degreeFloor;
+  final double crowdedDegreeFloor;
 
   /// The chart's one label size: a house tries it without degrees before shrinking below it; 0 for none.
   double keep = 0;
@@ -430,24 +443,33 @@ class _Labels {
   static const _more = '+N chip';
 
   /// Crowding, never below [floor]: [stack] puts one body per line, up to 4 in one column, 5+ in two, text
-  /// shrinking to 0.8×; then more columns down to the floor; then without degrees; then the first labels and a "+N"
-  /// chip for the rest. Otherwise (the outer ring) the labels flow and wrap between bodies, with the same fallbacks.
+  /// shrinking to 0.8×; then more columns down to the floor; then smaller degrees; then the first labels and a "+N"
+  /// chip for the rest; only then without degrees. Degrees are never dropped while "+N" can keep them. Otherwise (the
+  /// outer ring) the labels flow and wrap between bodies, with the same fallbacks.
   void fit(LaidCell cell, List<(ChartBody, bool)> labels, List<Rect> boxes, double a0, {required bool stack}) {
     if (labels.isEmpty) return;
-    final withDegrees = degrees, f = floor;
+    final withDegrees = degrees, f = floor, df = degreeFloor;
     try {
       if (keep > 0) {
         floor = math.max(f, keep);
-        for (final d in {degrees, false}) {
-          degrees = d;
-          if (_fit(cell, labels, boxes, a0, stack)) return;
-        }
-        floor = f;
-        degrees = withDegrees;
-      }
-      for (final d in {degrees, false}) {
-        degrees = d;
         if (_fit(cell, labels, boxes, a0, stack)) return;
+        floor = f;
+      }
+      if (_fit(cell, labels, boxes, a0, stack)) return;
+      if (degrees) {
+        degreeFloor = crowdedDegreeFloor;
+        if (_fit(cell, labels, boxes, a0, stack)) return;
+        // every body still shown, without its degree, and a "°" chip that lists them with their degrees
+        degrees = false;
+        if (_fit(cell, [...labels, (const ChartBody(abbr: '°', sign: 0, name: _more), false)], boxes, a0, stack)) {
+          cell.undegreed.addAll(labels);
+          return;
+        }
+        // no room for the chip either: every body still beats its degree (the house's tap lists them with degrees)
+        if (_fit(cell, labels, boxes, a0, stack)) {
+          cell.undegreed.addAll(labels);
+          return;
+        }
       }
       // "+N" stands for two or more (a "+1" would take the room of the label it hides); one label at least is shown
       for (var k = labels.length - 2; k >= 1; k--) {
@@ -466,6 +488,7 @@ class _Labels {
     } finally {
       degrees = withDegrees;
       floor = f;
+      degreeFloor = df;
     }
   }
 

@@ -113,14 +113,19 @@ class _ImportScreenState extends State<ImportScreen> {
   Future<void> _read() async {
     final (rows, notes) = await readImports(widget.engine, widget.files, L.of(context));
     // one query each, not one per row (large imports froze the UI)
-    final inDb = widget.db.duplicateKeys(), ids = widget.db.ids();
+    final inDb = DuplicateFinder(widget.db.list()), ids = widget.db.ids();
     final seen = <String>{};
     for (final r in rows) {
       final c = r.record;
       if (c == null) continue;
       final key = ChartDb.dupKey('${c['name']}', '${c['birth_local']}');
-      // the same id is the same chart, maybe edited since this file was written: never replaced unasked
-      if (inDb.contains(key) || ids.contains(c['id'])) r.duplicate = true;
+      // the same id is the same chart, maybe edited since this file was written: never replaced unasked; a similar
+      // name at the same birth, or the same birth moment and place, is probably the same person
+      if (ids.contains(c['id']) ||
+          inDb.find('${c['name']}', '${c['birth_local']}', (c['lat'] as num? ?? 0).toDouble(),
+              (c['lon'] as num? ?? 0).toDouble()).isNotEmpty) {
+        r.duplicate = true;
+      }
       if (!seen.add(key)) r.repeat = true;
       if (r.duplicate || r.repeat) r.take = false;
     }
@@ -220,7 +225,7 @@ class _ImportScreenState extends State<ImportScreen> {
                 semanticLabel: [
                   name(r),
                   ?r.error,
-                  if (r.duplicate) l.flowAlreadyInDb,
+                  if (r.duplicate) l.dbAlreadyInDb,
                   if (r.repeat) l.flowRepeatedInImport,
                   ...r.warnings,
                 ].join(', '),
@@ -234,7 +239,7 @@ class _ImportScreenState extends State<ImportScreen> {
         for (final note in _notes) () => _gap(Notice(note, tone: Tone.neutral)),
         for (final r in rows) ...[
           if (r.error != null) () => _gap(Notice('${where(r)}: ${r.error}', tone: Tone.bad)),
-          if (r.duplicate) () => _gap(Notice('${where(r)}: ${l.flowAlreadyInDb}', tone: Tone.neutral)),
+          if (r.duplicate) () => _gap(Notice('${where(r)}: ${l.dbAlreadyInDb}', tone: Tone.neutral)),
           if (r.repeat) () => _gap(Notice('${where(r)}: ${l.flowRepeatedInImport}', tone: Tone.neutral)),
           for (final w in r.warnings) () => _gap(Notice('${where(r)}: $w')),
         ],

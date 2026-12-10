@@ -2,6 +2,7 @@
 /// the chart header.
 library;
 
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/engine.dart';
@@ -57,8 +58,9 @@ String _date(Focused f, double jd) => dmy(atChart(f.engine, f.rec, jd).local);
 
 /// The running Vimshottari periods at the time cursor: the maha, antar and pratyantar lords in their colours (large),
 /// a bar of the pratyantar with the days left, then the antardashas of the maha dasha with the running one marked
-/// "now" (L+ shows the pratyantars of the running antar instead). Nw jumps to now, ‹ › to the other maha dashas;
-/// a row moves the time cursor to its start, a hero line selects the period for the Inspector.
+/// "now". A tap on an antar opens its pratyantars under a path (maha › antar; the maha goes back up), and a labelled
+/// button opens the running antar's. Now jumps to now, ‹ › to the other maha dashas; a row's calendar button (a
+/// screen reader's action) moves the time cursor to its start; a hero line selects the period for the Inspector.
 class DashaPanel extends StatefulWidget {
   const DashaPanel(this.f, {super.key});
   final Focused f;
@@ -69,7 +71,7 @@ class DashaPanel extends StatefulWidget {
 
 class _DashaPanelState extends State<DashaPanel> {
   int shift = 0; // maha dashas away from the running one
-  int level = 1; // 1: antardashas of the maha, 2: pratyantars of the running antar
+  Period? antar; // the antar whose pratyantars are listed (a tapped row); null: the antars of the maha
 
   @override
   Widget build(BuildContext context) {
@@ -148,8 +150,7 @@ class _DashaPanelState extends State<DashaPanel> {
       );
     }
 
-    // touch: 48 dp icon buttons, and one level toggle instead of L− / L+ (two levels: one is always off), so the
-    // phone title bar keeps room for its title (it overflowed with three 48 dp text buttons)
+    // touch: a 48 dp icon button, so the phone title bar keeps room for its title
     Widget btn(String label, String tip, VoidCallback? on, IconData icon) => tok.touch
         ? IconButton(
             tooltip: tip,
@@ -180,86 +181,120 @@ class _DashaPanelState extends State<DashaPanel> {
           );
 
     final pd = run.last; // the pratyantar (the engine gives all three levels inside the cycle)
-    final left = (pd.end - now).ceil();
-    final parent = level == 1 ? mahaAfter(run[0], shift) : run[run.length > 1 ? 1 : 0];
-    // the sub-periods of [parent] at [lvl] (1 antar, 2 pratyantar) under their header, the running one marked now
-    List<Widget> periods(Period parent, int lvl) {
+    // whole days left in it from the time cursor; when the cursor is not today, the line says from which date (the
+    // count was right for the cursor, but read as "left today" after a row moved the cursor)
+    final left = (pd.end - now).floor();
+    final today = (now - jdFromUtc(DateTime.now().toUtc())).abs() < 1;
+    final md = mahaAfter(run[0], shift);
+    final jump = f.onCursor;
+    // the sub-periods of [parent] at [lvl] (1 antar, 2 pratyantar), the running one marked now; an antar row opens
+    // its pratyantars, the calendar button moves the time cursor to a period's start
+    Widget table(Period parent, int lvl) {
       final subs = subPeriods(parent);
-      return [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.m),
-          child: SectionHeader(
-            l.shellPeriodsIn(t.dashaLevel(levels[lvl]), t.planet(parent.lord), t.dashaLevel(levels[lvl - 1])),
-          ),
-        ),
-        Expanded(
-          child: DenseTable(
-            reveal: subs.indexWhere((p) => p.start <= now && now < p.end).clamp(0, 8),
-            columns: [
-              const Col(''),
-              Col(l.shellLord),
-              Col(l.shellStart, numeric: true, priority: 2),
-              Col(l.shellEnd, numeric: true),
-              const Col('', priority: 1),
-            ],
-            rows: [
-              for (final p in subs)
-                () {
-                  final on = p.start <= now && now < p.end;
-                  return DenseRow(
-                    [
-                      on ? '▸' : '',
-                      PlanetCell(p.lord, full: true),
-                      _date(f, p.start),
-                      _date(f, p.end),
-                      on ? const NowMark() : '',
-                    ],
-                    now: on,
-                    strong: on,
-                    semanticLabel:
-                        '${t.planet(p.lord)} ${_date(f, p.start)} – ${_date(f, p.end)}${on ? ', ${l.now}' : ''}',
-                    onTap: f.onCursor == null ? null : () => f.onCursor!(utcFromJd(p.start)),
-                  );
-                }(),
-            ],
-          ),
-        ),
-      ];
+      final open = lvl == 1;
+      final sub = t.dashaLevel(levels[2]);
+      return DenseTable(
+        reveal: subs.indexWhere((p) => p.start <= now && now < p.end).clamp(0, 8),
+        columns: [
+          const Col(''),
+          Col(l.shellLord),
+          Col(l.shellStart, numeric: true, priority: 2),
+          Col(l.shellEnd, numeric: true),
+          const Col('', priority: 1),
+          if (jump != null) Col('', width: tok.control),
+          if (open) Col('', width: tok.row),
+        ],
+        rows: [
+          for (final p in subs)
+            () {
+              final on = p.start <= now && now < p.end;
+              void go() => jump!(utcFromJd(p.start));
+              return DenseRow(
+                [
+                  on ? '▸' : '',
+                  PlanetCell(p.lord, full: true),
+                  _date(f, p.start),
+                  _date(f, p.end),
+                  on ? const NowMark() : '',
+                  if (jump != null)
+                    IconButton(
+                      tooltip: l.dashaGoToDate(_date(f, p.start)),
+                      onPressed: go,
+                      icon: const Icon(Icons.event_available_outlined, size: 18),
+                      constraints: BoxConstraints.tightFor(width: tok.control, height: tok.row),
+                      padding: EdgeInsets.zero,
+                    ),
+                  if (open) Icon(Icons.chevron_right, size: 18, color: tok.muted),
+                ],
+                now: on,
+                strong: on,
+                semanticLabel:
+                    '${t.planet(p.lord)} ${_date(f, p.start)} – ${_date(f, p.end)}${on ? ', ${l.now}' : ''}'
+                    '${open ? ', ${l.dashaTapToOpen(sub)}' : ''}',
+                onTap: open ? () => setState(() => antar = p) : null,
+                actions: jump == null ? null : {CustomSemanticsAction(label: l.dashaGoToDate(_date(f, p.start))): go},
+              );
+            }(),
+        ],
+      );
     }
+
+    // where the list is: "Venus mahadasha › Rahu antardasha"; the maha crumb goes back up. At the top, a labelled
+    // button opens the pratyantars of the running antar
+    final a = antar;
+    Widget crumb(String text, VoidCallback? onTap) => onTap == null
+        ? Text(text, style: tt.labelMedium!.copyWith(fontWeight: FontWeight.w600))
+        : TextButton(
+            onPressed: onTap,
+            style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: Space.s)),
+            child: Text(text, style: tt.labelMedium!.copyWith(color: tok.accent)),
+          );
+    final trail = Padding(
+      padding: const EdgeInsets.fromLTRB(Space.m, 0, Space.m, Space.s),
+      child: Wrap(
+        spacing: Space.s,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Semantics(
+            label: l.dashaPath,
+            container: true,
+            child: Wrap(
+              spacing: Space.xs,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                crumb(
+                  '${t.planet(md.lord)} ${t.dashaLevel(levels[0])}',
+                  a == null ? null : () => setState(() => antar = null),
+                ),
+                if (a != null) ...[
+                  Text('›', style: tt.labelMedium),
+                  crumb('${t.planet(a.lord)} ${t.dashaLevel(levels[1])}', null),
+                ],
+              ],
+            ),
+          ),
+          if (a == null && shift == 0 && run.length > 1)
+            TextButton.icon(
+              onPressed: () => setState(() => antar = run[1]),
+              icon: const Icon(Icons.subdirectory_arrow_right, size: 18),
+              label: Text(l.dashaShowSubs(t.dashaLevel(levels[2]), t.planet(run[1].lord))),
+            ),
+        ],
+      ),
+    );
 
     return PanelFrame(
       title: title,
       padding: EdgeInsets.zero,
-      onCycle: level == 1 ? (d) => setState(() => shift += d) : null,
+      onCycle: a == null ? (d) => setState(() => shift += d) : null,
       actions: [
         btn(l.now, l.shellJumpToNow, () {
-          setState(() => shift = 0);
+          setState(() {
+            shift = 0;
+            antar = null;
+          });
           f.onCursor?.call(DateTime.now().toUtc());
         }, Icons.today),
-        if (tok.touch)
-          btn(
-            '',
-            level > 1 ? l.shellFewerLevels : l.shellMoreLevels,
-            () => setState(() {
-              level = 3 - level;
-              shift = 0;
-            }),
-            level > 1 ? Icons.unfold_less : Icons.unfold_more,
-          )
-        else ...[
-          btn('L−', l.shellFewerLevels, level > 1 ? () => setState(() => level--) : null, Icons.unfold_less),
-          btn(
-            'L+',
-            l.shellMoreLevels,
-            level < 2
-                ? () => setState(() {
-                    level++;
-                    shift = 0;
-                  })
-                : null,
-            Icons.unfold_more,
-          ),
-        ],
       ],
       child: minHeight(
         360,
@@ -285,12 +320,20 @@ class _DashaPanelState extends State<DashaPanel> {
                   ),
                   const SizedBox(height: Space.xs),
                   Text(
-                    l.shellDaysLeft(left, t.planet(pd.lord), t.dashaLevel(levels[run.length - 1])),
+                    today
+                        ? l.shellDaysLeft(left, t.planet(pd.lord), t.dashaLevel(levels[run.length - 1]))
+                        : l.dashaDaysLeftOn(
+                            left,
+                            t.planet(pd.lord),
+                            t.dashaLevel(levels[run.length - 1]),
+                            _date(f, now),
+                          ),
                     style: tt.labelSmall,
                   ),
                 ],
               ),
             ),
+            trail,
             Expanded(
               child: LayoutBuilder(
                 // room for two full lists (a tall panel, 1920 px): the pratyantars of the running antar under the
@@ -298,9 +341,16 @@ class _DashaPanelState extends State<DashaPanel> {
                 builder: (context, c) => Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    ...periods(parent, level),
-                    if (level == 1 && shift == 0 && run.length > 1 && c.maxHeight >= 16 * tok.row)
-                      ...periods(run[1], 2),
+                    Expanded(child: a == null ? table(md, 1) : table(a, 2)),
+                    if (a == null && shift == 0 && run.length > 1 && c.maxHeight >= 16 * tok.row) ...[
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Space.m),
+                        child: SectionHeader(
+                          l.shellPeriodsIn(t.dashaLevel(levels[2]), t.planet(run[1].lord), t.dashaLevel(levels[1])),
+                        ),
+                      ),
+                      Expanded(child: table(run[1], 2)),
+                    ],
                   ],
                 ),
               ),

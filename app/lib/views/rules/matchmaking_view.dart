@@ -56,11 +56,15 @@ class MatchmakingScreen extends StatefulWidget {
     this.brideName,
     this.groomChart,
     this.brideChart,
+    this.top,
   });
   final Birth groom, bride;
   final String? groomName, brideName;
   /// The two D1 charts as drawn (the shell's chart widget), or none.
   final Widget? groomChart, brideChart;
+
+  /// Above the names, scrolling away with the result (the shell's partner search).
+  final Widget? top;
 
   @override
   State<MatchmakingScreen> createState() => _MatchmakingScreenState();
@@ -88,7 +92,7 @@ class _MatchmakingScreenState extends State<MatchmakingScreen> {
     final (gChart, bChart) = _swapped ? (widget.brideChart, widget.groomChart) : (widget.groomChart, widget.brideChart);
     // the names, swap and ayanamsa scroll away with the result: in a short pane (landscape phone, large text) they
     // would otherwise leave it no room
-    final header = Padding(
+    final names = Padding(
         padding: const EdgeInsets.all(Space.m),
         child: Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
           Text('${l.rulesGroom}: $gName · ${l.rulesBride}: $bName', style: Theme.of(context).textTheme.labelLarge),
@@ -101,6 +105,9 @@ class _MatchmakingScreenState extends State<MatchmakingScreen> {
               onChanged: (v) => _update(() => _aya = v)),
         ]),
       );
+    final header = widget.top == null
+        ? names
+        : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [widget.top!, names]);
     return FutureBuilder<MatchView>(
       future: _match,
       builder: (context, s) => Stack(fit: StackFit.expand, children: [
@@ -303,14 +310,18 @@ class MatchmakingView extends StatelessWidget {
       child: SelectionArea(
         child: ListView(padding: const EdgeInsets.all(Space.m), children: [
           ?header,
-          // D1 of A · score hero over the koota table · D1 of B (the kootas above the fold),
-          // then doshas, Manglik and dashakoota across the full width
+          // D1 of A · score hero over the koota table · D1 of B (the kootas above the fold); narrow (a phone), the
+          // score and kootas first and the charts after them. Then doshas, Manglik and dashakoota.
           if (groomChart != null && brideChart != null)
-            panels([
-              (2, PanelFrame(title: '$g · D1', child: groomChart!)),
-              (3, stack([hero, kootas])),
-              (2, PanelFrame(title: '$b · D1', child: brideChart!)),
-            ])
+            LayoutBuilder(
+              builder: (context, c) {
+                final (gd1, bd1) =
+                    (PanelFrame(title: '$g · D1', child: groomChart!), PanelFrame(title: '$b · D1', child: brideChart!));
+                return c.maxWidth >= 900
+                    ? panels([(2, gd1), (3, stack([hero, kootas])), (2, bd1)])
+                    : stack([hero, kootas, gd1, bd1]);
+              },
+            )
           else
             stack([hero, kootas]),
           const SizedBox(height: Space.m),

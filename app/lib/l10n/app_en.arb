@@ -2221,5 +2221,93 @@
   "timeHoraKala": "Kala hora (by the rising ecliptic)",
   "timeHoraEqualNote": "Equal horas: sunrise to sunset and sunset to the next sunrise, each divided into 12, the first hora the day lord’s. This is the almanac convention; no classical verse for it was found.",
   "timeHoraKalaNote": "Kala horas by the rising ecliptic: a new hora each time the lagna moves 15° further from the Sun (Muhurta Martanda, vivaha 32; Vivaha Vrindavana, quoted in the Piyushadhara on Muhurta Chintamani 1.55).",
-  "bookMuhurtaChintamani": "Muhurta Chintamani"
+  "bookMuhurtaChintamani": "Muhurta Chintamani",
+  "navReadings": "Readings",
+  "@navReadings": {"description": "More: the client readings (phal) of the chart, on their own page"},
+  "reportTapToRead": "Tap a page to read it full screen",
+  "@reportTapToRead": {"description": "Report preview: under the page count"},
+  "reportBookBphs": "Brihat Parashara Hora Shastra",
+  "@reportBookBphs": {"description": "A book's name in source citations"},
+  "entryPickPlace": "Pick the place from the list",
+  "entryDiscardTitle": "Discard changes?",
+  "entryKeepEditing": "Keep editing",
+  "entryDiscard": "Discard",
+  "entryDupTitle": "Already in your charts?",
+  "entryDupHelp": "These saved charts have the same birth date and a close time, with a similar name or a place nearby.",
+  "entryOpenExisting": "Open existing",
+  "entrySaveAnyway": "Save anyway",
+  "entryPickDate": "Pick a date",
+  "entryPickTime": "Pick a time",
+  "entrySexForMatch": "Matchmaking needs the gender",
+  "backupSaveToFolder": "Save to a folder",
+  "backupShare": "Share",
+  "backupLastOut": "Last backup saved outside the app: {date}",
+  "@backupLastOut": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNeverOut": "No backup saved outside the app yet. Save one to a folder or share it (Drive, e-mail), so the charts survive a lost phone.",
+  "dbAdvanced": "Advanced",
+  "dbAllColumns": "All columns",
+  "dbAlreadyInDb": "Probably already in the database (same birth, with a similar name or a place nearby); unticked",
+  "dbProfilesHelp": "Choose a profile to make it the default for new charts. Each chart keeps its own profile; change it from the chart.",
+  "chartvChartLabel": "{style} Indian chart",
+  "@chartvChartLabel": {
+    "placeholders": {
+      "style": {
+        "type": "String"
+      }
+    }
+  },
+  "horaryMomentNow": "Set to now",
+  "horaryMomentChange": "Change moment",
+  "horaryMomentNote": "A new question's moment is the time of asking: taken when it is entered, and again when it is saved unless you set it.",
+  "dashaGoToDate": "Go to this date ({date})",
+  "@dashaGoToDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashaTapToOpen": "tap to show its {sub}",
+  "@dashaTapToOpen": {
+    "placeholders": {
+      "sub": {
+        "type": "String"
+      }
+    }
+  },
+  "dashaShowSubs": "{level} in {lord}",
+  "@dashaShowSubs": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "lord": {
+        "type": "String"
+      }
+    }
+  },
+  "dashaPath": "Period path",
+  "dashaDaysLeftOn": "{n, plural, =1{1 day} other{{n} days}} left in {lord} {level} on {date}",
+  "@dashaDaysLeftOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "lord": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

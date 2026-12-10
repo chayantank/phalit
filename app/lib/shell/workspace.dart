@@ -192,6 +192,8 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
   void initState() {
     super.initState();
     openNow(); // never an empty start
+    // a relaunch goes back to the chart last looked at, not the Now chart
+    if (db.list(recent: true).firstOrNull case final last?) openChart(last);
     FocusManager.instance.addListener(_keepKeys);
   }
 
@@ -388,6 +390,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
         now: now,
         initial: from,
         suggestPlace: widget.settings.homePlace,
+        db: db,
       );
       if (c == null) return;
       db.save(c);
@@ -1260,6 +1263,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
           profileId: widget.settings.profileId,
           docked: true,
           suggestPlace: widget.settings.homePlace,
+          db: db,
           onChanged: _formChanged,
           onSave: _formSaved,
           onCancel: _formCancelled,
@@ -1826,7 +1830,20 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
       children: [
         _button(Icons.edit_outlined, l.edit, Act.editChart, editChart, iconOnly: icons),
         _button(Icons.public, l.transit, null, openTransit, iconOnly: icons, tip: l.openTransitChart),
-        _button(Icons.print_outlined, l.flowReport, Act.report, openReport, iconOnly: icons),
+        // the report is the deliverable for every client: filled and labelled, also where the others are icons
+        Tooltip(
+          message: keyTip(l.flowReport, Act.report),
+          child: FilledButton.tonalIcon(
+            key: const ValueKey('reportAction'),
+            onPressed: openReport,
+            style: FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: Space.m),
+              visualDensity: VisualDensity.compact,
+            ),
+            icon: const Icon(Icons.picture_as_pdf_outlined, size: 16),
+            label: Text(l.flowReport),
+          ),
+        ),
         _button(Icons.slideshow_outlined, l.shellPresent, Act.present, () => act(Act.present), iconOnly: icons),
         _settingsMenu(l),
       ],

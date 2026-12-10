@@ -39,6 +39,11 @@ class FakeEngine extends Engine {
       pdf: Uint8List.fromList('%PDF-1.7\n1 0 obj << /Type /Page >>\n2 0 obj << /Type /Page >>'.codeUnits),
       pages: [onePixelPng, onePixelPng])).$2;
 
+  /// A page read zoomed: the same 1x1 PNG; the pages asked for, newest last.
+  @override
+  Future<Uint8List> renderReportPage(int page, double ppi) async => (pageRequests..add(page), onePixelPng).$2;
+  final pageRequests = <int>[];
+
   /// The specs the builder asked for, newest last.
   final specs = <ReportSpec>[];
 

@@ -1,5 +1,5 @@
-// Crowded houses: labels never below 11 px (Devanagari 1.08×), degrees never below 11 px;
-// two columns, then no degrees, then a "+N" chip whose tooltip lists the rest.
+// Crowded houses: labels never below 11 px (Devanagari 1.08×), degrees 11 px, crowded 9 px;
+// two columns, smaller degrees, then a "°" or "+N" chip whose tooltip lists them with their degrees.
 import 'package:app/charts/kundli_chart.dart';
 import 'package:app/theme/theme.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,7 +35,7 @@ void main() {
                 tp.text!.visitChildren((s) {
                   final size = s.style?.fontSize;
                   if (size == null) return true;
-                  expect(size, greaterThanOrEqualTo(ChartLayout.minDegreeFont - 1e-9));
+                  expect(size, greaterThanOrEqualTo(ChartLayout.crowdedDegreeFont - 1e-9)); // crowded degrees go to 9 px
                   final abbr = (s.style!.fontWeight?.value ?? 400) >= 600 && (s as TextSpan).text != null &&
                       !s.text!.startsWith(' ');
                   if (abbr) expect(size, greaterThanOrEqualTo(floor - 1e-9), reason: '${s.text} in house ${c.house}');
@@ -49,7 +49,7 @@ void main() {
                   if (style == ChartStyle.north ? data.houseOf(b) == c.house : b.sign == c.sign) b.abbr,
               ];
               expect({for (final r in c.bodyRects) r.$2.abbr, for (final h in c.hidden) h.$1.abbr}, here.toSet());
-              expect(c.hidden.isEmpty, c.moreRect == null);
+              expect(c.hidden.isEmpty, c.moreRect == null || c.undegreed.isNotEmpty);
               for (final (r, b, _) in c.bodyRects) {
                 expect(c.bounds.inflate(1).contains(r.topLeft) && c.bounds.inflate(1).contains(r.bottomRight), isTrue,
                     reason: '${b.abbr} $r outside ${c.bounds}');
@@ -67,6 +67,42 @@ void main() {
     final cancer = l.cells.singleWhere((c) => c.house == 3);
     expect(cancer.bodyRects.length, 5);
     expect(cancer.hidden, isEmpty);
+  });
+
+  // the review chart on a phone: four planets in house 12 keep their degrees (South), or show "°" for them (North at
+  // 340 px); none hidden, the flags apart ("व अ", not "वअ")
+  test('crowded house on a phone: degrees kept or a "°" chip, never dropped silently', () {
+    const review = ChartData(ascendantSign: 4, ascendantDegree: 5.17, bodies: [
+      ChartBody(abbr: 'Su', sign: 3, degree: 28.5),
+      ChartBody(abbr: 'Mo', sign: 3, degree: 10.86, states: {BodyState.ownSign}),
+      ChartBody(abbr: 'Ma', sign: 3, degree: 19.77, states: {BodyState.combust, BodyState.debilitated}),
+      ChartBody(abbr: 'Me', sign: 3, degree: 21.53, states: {BodyState.retrograde, BodyState.combust}),
+      ChartBody(abbr: 'Sa', sign: 6, degree: 29.1, states: {BodyState.exalted}),
+      ChartBody(abbr: 'Ke', sign: 6, degree: 19.52, states: {BodyState.retrograde}),
+    ]);
+    for (final style in [ChartStyle.north, ChartStyle.south]) {
+      for (final side in [340.0, 420.0]) {
+        final l = ChartLayout.compute(data: review, style: style, side: side, baseStyle: base, tokens: Tokens.light,
+            script: ChartScript.devanagari, showDegrees: true);
+        final cancer = l.cells.singleWhere((c) => c.sign == 3), libra = l.cells.singleWhere((c) => c.sign == 6);
+        final text = cancer.texts.map((x) => x.$1.text!.toPlainText()).join(' ').replaceAll('\u2060', '');
+        expect(cancer.hidden, isEmpty, reason: '${style.name} $side');
+        expect(cancer.bodyRects.length, 4);
+        expect(text, contains('बु'));
+        expect(text, isNot(contains('वअ')));
+        if (cancer.undegreed.isEmpty) {
+          expect(RegExp('°').allMatches(text).length, 4, reason: '${style.name} $side: $text');
+        } else {
+          expect(cancer.moreRect, isNotNull);
+        }
+        expect(libra.undegreed, isEmpty, reason: 'two planets keep their degrees');
+        expect(libra.texts.map((x) => x.$1.text!.toPlainText()).join().replaceAll('\u2060', ''), contains('29°06′'));
+      }
+    }
+    // South at 340 has room for all four with their degrees
+    final south = ChartLayout.compute(data: review, style: ChartStyle.south, side: 340, baseStyle: base,
+        tokens: Tokens.light, showDegrees: true);
+    expect(south.cells.singleWhere((c) => c.sign == 3).undegreed, isEmpty);
   });
 
   testWidgets('"+N" lists the hidden bodies on tap', (t) async {

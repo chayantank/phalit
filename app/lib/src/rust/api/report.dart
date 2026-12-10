@@ -26,6 +26,10 @@ Future<ReportPreview> renderReportPreview({
   ppi: ppi,
 );
 
+/// Page `page` (from 0) of the last preview as a PNG at `ppi`, without compiling again: the page read zoomed.
+Future<Uint8List> renderReportPage({required int page, required double ppi}) =>
+    RustLib.instance.api.crateApiReportRenderReportPage(page: page, ppi: ppi);
+
 /// The data the report's templates read, as JSON (checks that the PDF says what the screen says).
 Future<String> reportData({required ReportSpec spec}) =>
     RustLib.instance.api.crateApiReportReportData(spec: spec);

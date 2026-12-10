@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../../src/rust/api/time.dart' as rs;
 import '../../ui/ui.dart';
+import '../slow.dart';
 import 'time_common.dart';
 
 class PanchangView extends StatefulWidget {
@@ -53,49 +54,40 @@ class PanchangView extends StatefulWidget {
 class _PanchangViewState extends State<PanchangView> {
   late String _sunrise = widget.sunrise, _month = widget.month;
   String _hora = 'equal';
-  rs.PanchangView? _p;
-  Object? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    _compute();
-  }
-
-  @override
-  void didUpdateWidget(PanchangView old) {
-    super.didUpdateWidget(old);
-    _compute();
-  }
-
-  void _compute() {
-    try {
-      _p = rs.panchang(lat: widget.lat, lon: widget.lon, tz: widget.tz, atJd: jdOf(widget.cursor), sunrise: _sunrise,
-          month: _month, karana: widget.karana, abhijit: widget.abhijit, natalJd: widget.natalJd,
-          ayanamsa: widget.ayanamsa, country: widget.country, admin1: widget.admin1, hora: _hora);
-      _error = null;
-    } catch (e) {
-      _error = e;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
+    final w = widget, at = jdOf(widget.cursor), sunrise = _sunrise, month = _month, hora = _hora;
+    // off the UI thread, cached by its inputs: it no longer runs again on every rebuild of the workspace
+    return Slow<(rs.PanchangView?, Object?)>(
+      args: ('panchang', w.lat, w.lon, w.tz, at, sunrise, month, w.karana, w.abhijit, w.natalJd, w.ayanamsa, w.country,
+          w.admin1, hora),
+      call: () async {
+        try {
+          return (await rs.panchang(lat: w.lat, lon: w.lon, tz: w.tz, atJd: at, sunrise: sunrise, month: month,
+              karana: w.karana, abhijit: w.abhijit, natalJd: w.natalJd, ayanamsa: w.ayanamsa, country: w.country,
+              admin1: w.admin1, hora: hora), null);
+        } catch (e) {
+          return (null, e); // shown under the options, which stay usable
+        }
+      },
+      builder: (r) => _view(context, r.$1, r.$2),
+    );
+  }
+
+  Widget _view(BuildContext context, rs.PanchangView? p, Object? error) {
     final l = L.of(context);
     final t = Terms.of(context);
     final options = Wrap(spacing: Space.m, runSpacing: Space.s, children: [
       OptionChip(label: l.sunrise, value: _sunrise,
           items: {'crc': l.timeSunriseCrc, 'hindu': l.timeSunriseHindu, 'astronomical': l.timeSunriseAstronomical},
-          onChanged: (v) => setState(() { _sunrise = v; _compute(); })),
+          onChanged: (v) => setState(() => _sunrise = v)),
       OptionChip(label: l.timeMonth, value: _month, items: {'amanta': l.timeAmanta, 'purnimanta': l.timePurnimanta},
-          onChanged: (v) => setState(() { _month = v; _compute(); })),
+          onChanged: (v) => setState(() => _month = v)),
       OptionChip(label: l.timeHoraMethod, value: _hora, items: {'equal': l.timeHoraEqual, 'kala': l.timeHoraKala},
-          onChanged: (v) => setState(() { _hora = v; _compute(); })),
+          onChanged: (v) => setState(() => _hora = v)),
     ]);
-    final p = _p;
-    if (_error != null || p == null) {
-      return ListView(padding: const EdgeInsets.all(Space.m), children: [options, ErrorState(_error ?? '')]);
-    }
+    final pad = scrollPad(context);
+    if (p == null) return ListView(padding: pad, children: [options, ErrorState(error ?? '')]);
     // "06:30", or the full date and time when it falls on another civil day
     String at(rs.Moment m) => ymd(m) == dmy(DateTime.parse(p.date)) ? hm(m) : ymdhm(m);
     final day = PanelFrame(
@@ -207,7 +199,7 @@ class _PanchangViewState extends State<PanchangView> {
     );
     const gap = SizedBox(width: Space.m, height: Space.m);
     return LayoutBuilder(
-      builder: (context, box) => ListView(padding: const EdgeInsets.all(Space.m), children: [
+      builder: (context, box) => ListView(padding: pad, children: [
         if (box.maxWidth >= 900)
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(child: Column(children: [day, gap, limbs])),

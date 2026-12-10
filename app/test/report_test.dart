@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:app/data/db.dart';
@@ -43,6 +44,18 @@ Future<void> _pick(WidgetTester t, String chip, String item) async {
   await t.pumpAndSettle();
   await t.tap(find.text(item).last);
   await t.pumpAndSettle();
+}
+
+/// A fake engine whose previews finish only when the test says so.
+class _Slow extends FakeEngine {
+  final pending = <Completer<void>>[];
+  @override
+  Future<ReportPreview> renderReportPreview(ReportSpec spec, {double ppi = 110}) async {
+    final c = Completer<void>();
+    pending.add(c);
+    await c.future;
+    return super.renderReportPreview(spec, ppi: ppi);
+  }
 }
 
 void main() {
@@ -184,6 +197,57 @@ void main() {
     expect(find.text('इस रिपोर्ट में'), findsOneWidget);
   });
 
+  testWidgets('a tapped page opens full screen: rendered fine, swipes to the next page, double-tap zooms', (t) async {
+    final e = await _open(t, AppSettings(ChartDb.memory()), sampleChart(), size: const Size(400, 800));
+    expect(e.pageRequests, [0]); // the page on screen, finer than the preview's
+    expect(find.text('Tap a page to read it full screen'), findsOneWidget);
+    await t.tap(find.byType(PageView));
+    await t.pumpAndSettle();
+    expect(find.byType(ReportPageViewer), findsOneWidget);
+    expect(find.textContaining('1 / 2'), findsWidgets);
+    await t.fling(find.byType(ReportPageViewer), const Offset(-300, 0), 1000);
+    await t.pumpAndSettle();
+    expect(find.textContaining('2 / 2'), findsWidgets);
+    expect(e.pageRequests, containsAll([0, 1]));
+    final page = find.descendant(of: find.byType(ReportPageViewer), matching: find.byType(InteractiveViewer)).last;
+    await t.tap(page);
+    await t.pump(const Duration(milliseconds: 50));
+    await t.tap(page);
+    await t.pumpAndSettle();
+    expect(t.widget<InteractiveViewer>(page).transformationController!.value.getMaxScaleOnAxis(), 2.5);
+    await t.tap(find.byType(CloseButton)); // a full-screen dialog closes with ×
+    await t.pumpAndSettle();
+    expect(find.text('2 / 2'), findsOneWidget); // the builder follows the page read
+  });
+
+  testWidgets('a change during a render renders once more after it, not once per change', (t) async {
+    t.view.physicalSize = const Size(1440, 1000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final e = _Slow();
+    await t.pumpWidget(MaterialApp(
+      localizationsDelegates: [L.delegate, ...GlobalMaterialLocalizations.delegates],
+      supportedLocales: L.supportedLocales,
+      home: ReportBuilder(chart: sampleChart(), engine: e, settings: AppSettings(ChartDb.memory())),
+    ));
+    await t.pump();
+    expect(e.pending, hasLength(1)); // the first render runs
+    for (final name in ['A', 'AB', 'ABC']) {
+      await t.enterText(_field('Client name on the report'), name);
+      await t.pump(const Duration(milliseconds: 400)); // past the debounce: each asks for a render
+    }
+    expect(e.pending, hasLength(1)); // none started beside the running one
+    e.pending.first.complete();
+    await t.pump();
+    await t.pump();
+    expect(e.pending, hasLength(2)); // one more, with the last change
+    e.pending.last.complete();
+    await t.pump();
+    await t.pump();
+    expect(e.specs.map((s) => s.clientName), [sampleChart().name, 'ABC']);
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('phone: model, language and paper folded; Share at the bottom', (t) async {
     await _open(t, AppSettings(ChartDb.memory()), sampleChart(), size: const Size(400, 800));
     expect(find.text('Share PDF'), findsOneWidget);
@@ -198,6 +262,8 @@ void main() {
     expect(safeFileName('Ram S/O Shyam'), 'Ram S_O Shyam');
     expect(safeFileName('../a:b*?"<>|'), '__a_b______');
     expect(safeFileName('..secret'), '_secret');
+    expect(reportFileName('Ramesh Kumar', 'Client brief', DateTime(2026, 12, 10)), 'Ramesh_Kumar_Client_brief_2026-12-10.pdf');
+    expect(reportFileName(' Ram S/O Shyam. ', 'पूर्ण तकनीकी', DateTime(2026, 1, 5)), 'Ram_S_O_Shyam_पूर्ण_तकनीकी_2026-01-05.pdf');
   });
 
   test('print command: the PDF path never becomes PowerShell code', () {
@@ -231,6 +297,11 @@ void main() {
       final p = await Engine().renderReportPreview(realSpec(sampleChart(), 'en'), ppi: 36);
       expect(pdfPageCount(p.pdf), inInclusiveRange(2, 10));
       expect(p.pages.length, pdfPageCount(p.pdf));
+      // a page read zoomed: rendered finer from the same compile (PNG width at bytes 16-19)
+      int width(Uint8List png) => ByteData.sublistView(png, 16, 20).getUint32(0);
+      final fine = await Engine().renderReportPage(1, 144);
+      expect(width(fine), closeTo(width(p.pages[1]) * 4, 4));
+      await expectLater(Engine().renderReportPage(99, 144), throwsA(anything));
     });
 
     test('the bridge lists the models; every model renders', () async {

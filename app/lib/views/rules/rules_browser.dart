@@ -29,9 +29,22 @@ class ChartRulesView extends StatelessWidget {
       );
 }
 
-/// In the Hindi UI: rule names and texts stay English until the bridge passes name_hi / text_hi.
-Widget? englishOnlyNotice(BuildContext context) =>
-    Terms.of(context).hindi ? Notice(L.of(context).rulesEnglishOnly, tone: Tone.neutral) : null;
+/// In the Hindi UI, one small line: the Hindi texts are draft translations, not yet reviewed.
+Widget? englishOnlyNotice(BuildContext context) => Terms.of(context).hindi
+    ? Padding(
+        padding: const EdgeInsets.only(top: Space.xs),
+        child: Row(children: [
+          Icon(Icons.info_outline, size: 14, color: context.tokens.muted),
+          const SizedBox(width: Space.xs),
+          Expanded(
+            child: Text(L.of(context).rulesEnglishOnly,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: context.tokens.muted)),
+          ),
+        ]),
+      )
+    : null;
 
 /// Yogas & readings browser over the result of [chartRules]. Broad and sensitive rules are shown by
 /// default; chips hide them.
@@ -54,7 +67,7 @@ class _RulesBrowserState extends State<RulesBrowser> {
   final _on = {..._defaults};
   String? _group, _book;
   String _query = '';
-  bool _filters = false, _noticeClosed = false;
+  bool _filters = false;
 
   static bool _inTab(RulesTab tab, RuleItem r) => switch (tab) {
         RulesTab.yogas => !r.reading && r.status == RuleStatus.fired,
@@ -178,29 +191,14 @@ class _RulesBrowserState extends State<RulesBrowser> {
             OptionChip<String?>(
               label: l.rulesSourceBook,
               value: _book,
-              items: {null: l.rulesAll, for (final b in books) b: b},
+              items: {null: l.rulesAll, for (final b in books) b: bookIn(l, b)},
               onChanged: (b) => setState(() => _book = b),
             ),
           ]),
           if (notes.isNotEmpty) ...[const SizedBox(height: Space.s), Notice(notes.join(' '), tone: Tone.neutral)],
           ],
-          // the draft-translation note once, closable (not a tag on every rule)
-          if (english != null && !_noticeClosed && !phal) ...[
-            const SizedBox(height: Space.s),
-            Stack(children: [
-              english,
-              Positioned(
-                right: 0,
-                top: 0,
-                bottom: 0,
-                child: IconButton(
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  icon: const Icon(Icons.close, size: 16),
-                  onPressed: () => setState(() => _noticeClosed = true),
-                ),
-              ),
-            ]),
-          ],
+          // the draft-translation note once, one small line (not a tag on every rule)
+          if (english != null && !phal) english,
         ]),
       ),
       if (phal) Expanded(child: widget.phal!) else ...[

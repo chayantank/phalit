@@ -7,7 +7,7 @@ import '../settings/profiles.dart';
 import '../src/rust/api/rules.dart' show RuleItem;
 import '../src/rust/api/strength.dart' show ashtakavargaView, strengthView, vargasView;
 import '../ui/ui.dart';
-import '../views/rules/labels.dart' show bookOf, refOf, ruleTitle;
+import '../views/rules/labels.dart' show bookIn, bookOf, refOf, ruleTitle;
 import '../views/rules/rules_side_panel.dart';
 import '../views/slow.dart';
 import 'hosted.dart' show withRules;
@@ -93,16 +93,19 @@ class _InspectorState extends State<Inspector> {
         sign = (asc + s.house! - 1) % 12;
         head = '${l.shellHouse} ${s.house} · ${t.bhava(s.house!)}';
         value = t.sign(sign);
+        final here = [for (final r in f.rows.skip(1)) if (r.sign == sign) r];
         facts = [
           (l.sign, t.sign(sign)),
           (l.shellLord, t.planet(signLords[sign])),
-          (
-            l.shellOccupants,
-            [
-              for (final r in f.rows.skip(1))
-                if (r.sign == sign) t.planet(r.name),
-            ].join(', '),
-          ),
+          // each occupant on its own line with its degree, sign and nakshatra (a crowded chart house may draw them
+          // without their degrees)
+          if (here.isEmpty) (l.shellOccupants, '–'),
+          for (final r in here)
+            (
+              [t.planet(r.name), if (r.retro && r.name != 'rahu' && r.name != 'ketu') t.term('retrograde'),
+                if (r.combust) t.term('combust')].join(', '),
+              '${dms(r.lon % 30)} ${t.sign(r.sign)} · ${nakshatraOf(t, r.lon)} ${r.pada}',
+            ),
           (l.houses, optionLabel(l, 'whole_sign')),
         ];
         source = [(l.shellSource, 'BPHS 3, 7')];
@@ -241,7 +244,7 @@ class _InspectorState extends State<Inspector> {
         children: [
           Text(ruleTitle(l, r, Terms.of(context).hindi), style: tt.bodyMedium),
           Text(
-            r.sources.map((s) => '${bookOf(s)} ${refOf(s)}').toSet().join(' · '),
+            r.sources.map((s) => bookIn(l, '${bookOf(s)} ${refOf(s)}')).toSet().join(' · '),
             style: tt.bodySmall!.copyWith(color: context.tokens.muted),
           ),
         ],

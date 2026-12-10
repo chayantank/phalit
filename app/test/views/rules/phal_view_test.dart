@@ -175,7 +175,8 @@ void main() {
     await t.tap(find.text('फलादेश'));
     await t.pumpAndSettle();
     expect(find.text(sun.readings.first.textHi), findsOneWidget);
-    expect(find.textContaining('प्रारूप'), findsOneWidget);
+    expect(find.textContaining('अनुवाद समीक्षाधीन'), findsOneWidget); // one small line, not per reading
+    expect(find.textContaining('फलदीपिका'), findsWidgets); // the sources' books in Hindi
     expect(find.text('सूर्य: सप्तम भाव में, धनु राशि में'), findsOneWidget);
     expect(find.text('चंद्र स्वाति नक्षत्र में, चरण 4'), findsOneWidget);
     await shot(t, 'app_phal_1280_hi');

@@ -195,6 +195,7 @@ List<(PanelChoice, VoidCallback)> vargaPicks(BuildContext context, Focused f, Va
         PanelChoice(
           vargaName(t, d),
           group: group,
+          chip: d == bhavaChalit ? t.term('bhava_chalit') : const {1, 9, 10}.contains(d) ? 'D$d' : null,
           hint: (d == bhavaChalit
                   ? [glossary[G.term.key]!['bhava_chalit']!.$1, glossary[G.term.key]!['bhava_chalit']!.$3]
                   : [glossary[G.varga.key]?['D$d']?.$1, glossary[G.varga.key]?['D$d']?.$3])
@@ -581,7 +582,14 @@ class PositionsPanel extends StatelessWidget {
                 },
                 '${placidus?[r.name] ?? (sripati ? r.bhava : (r.sign - asc) % 12 + 1)}',
               ],
-              semanticLabel: t.planet(r.name),
+              // "लग्न 5°10′55″ सिंह, मघा 2": the row in the UI language
+              semanticLabel: [
+                t.planet(r.name),
+                if (r.retro && r.name != 'rahu' && r.name != 'ketu') t.term('retrograde'),
+                if (r.combust) t.term('combust'),
+                '${dms(r.lon % 30)} ${t.sign(r.sign)}',
+                '${nakshatraOf(t, r.lon)} ${r.pada}',
+              ].join(', '),
               selected: f.selected?.planet == r.name,
               onTap: f.onSelect == null ? null : () => f.onSelect!((planet: r.name, house: null, dasha: null)),
             ),
@@ -626,6 +634,9 @@ class TransitPanel extends StatelessWidget {
   }
 }
 
+/// Birth panchangs computed, by engine and inputs (a birth's panchang never changes).
+final _birthPanchang = <Object, BirthPanchang>{};
+
 /// Birth facts in three tabs: Avakhada, the birth panchang, and the birth data (clock time, place, zone,
 /// UT, ayanamsa, accuracy), each as two key / value columns.
 class FactsPanel extends StatefulWidget {
@@ -650,7 +661,11 @@ class _FactsPanelState extends State<FactsPanel> {
       return _frame(l, AvakhadaTable(f));
     } else if (tab == 1) {
       try {
-        final p = f.engine.panchang(r.jdUt, r.lat, r.lon, r.utcOffsetS, f.profile.sunrise, ayanamsa: f.profile.ayanamsa);
+        final key = (f.engine, r.jdUt, r.lat, r.lon, r.utcOffsetS, f.profile.sunrise, f.profile.ayanamsa);
+        if (_birthPanchang.length > 32) _birthPanchang.clear();
+        // once per chart and option, not on every rebuild (the time cursor's ticks redraw this panel)
+        final p = _birthPanchang[key] ??=
+            f.engine.panchang(r.jdUt, r.lat, r.lon, r.utcOffsetS, f.profile.sunrise, ayanamsa: f.profile.ayanamsa);
         String local(double jd) => hhmm(utcFromJd(jd).add(Duration(seconds: r.utcOffsetS)));
         pairs = [
           (l.shellWeekday, byEnglish(t, G.vara, p.vara)),

@@ -44,7 +44,7 @@ class RuleTile extends StatelessWidget {
           Text(statusLabel(l, r), style: tt.bodySmall),
         if (r.note != null && r.note != 'to confirm') Text('${l.rulesToConfirm}: ${r.note}', style: tt.bodySmall),
         if (involves.isNotEmpty) Text('${l.rulesInvolves}: ${involves.join(', ')}', style: muted),
-        Text('${l.rulesSources}: ${r.sources.map((s) => '${bookOf(s)} ${refOf(s)}').toSet().join(' · ')}', style: muted),
+        Text('${l.rulesSources}: ${r.sources.map((s) => bookIn(l, '${bookOf(s)} ${refOf(s)}')).toSet().join(' · ')}', style: muted),
       ]),
     );
   }

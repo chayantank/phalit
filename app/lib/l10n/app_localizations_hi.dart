@@ -3941,4 +3941,114 @@ class LHi extends L {
 
   @override
   String get bookMuhurtaChintamani => 'मुहूर्त चिंतामणि';
+
+  @override
+  String get navReadings => 'फलादेश';
+
+  @override
+  String get reportTapToRead => 'पूरी स्क्रीन पर पढ़ने के लिए पेज पर टैप करें';
+
+  @override
+  String get reportBookBphs => 'बृहत् पाराशर होरा शास्त्र';
+
+  @override
+  String get entryPickPlace => 'सूची से स्थान चुनें';
+
+  @override
+  String get entryDiscardTitle => 'बदलाव छोड़ें?';
+
+  @override
+  String get entryKeepEditing => 'भरना जारी रखें';
+
+  @override
+  String get entryDiscard => 'छोड़ें';
+
+  @override
+  String get entryDupTitle => 'पहले से मौजूद?';
+
+  @override
+  String get entryDupHelp =>
+      'इन सहेजी गई कुंडलियों में जन्म तिथि वही है और समय पास है, साथ में मिलता-जुलता नाम या पास का स्थान।';
+
+  @override
+  String get entryOpenExisting => 'मौजूदा खोलें';
+
+  @override
+  String get entrySaveAnyway => 'फिर भी सहेजें';
+
+  @override
+  String get entryPickDate => 'दिनांक चुनें';
+
+  @override
+  String get entryPickTime => 'समय चुनें';
+
+  @override
+  String get entrySexForMatch => 'मिलान के लिए लिंग बताएँ';
+
+  @override
+  String get backupSaveToFolder => 'फ़ोल्डर में सहेजें';
+
+  @override
+  String get backupShare => 'शेयर करें';
+
+  @override
+  String backupLastOut(String date) {
+    return 'पिछला बैकअप ऐप से बाहर सहेजा गया: $date';
+  }
+
+  @override
+  String get backupNeverOut =>
+      'अभी तक कोई बैकअप ऐप से बाहर नहीं सहेजा गया। फ़ोल्डर में सहेजें या शेयर करें (ड्राइव, ई-मेल), ताकि फ़ोन खोने पर भी कुंडलियाँ बची रहें।';
+
+  @override
+  String get dbAdvanced => 'उन्नत';
+
+  @override
+  String get dbAllColumns => 'सभी कॉलम';
+
+  @override
+  String get dbAlreadyInDb =>
+      'शायद डेटाबेस में पहले से है (वही जन्म, मिलता-जुलता नाम या पास का स्थान); अचयनित';
+
+  @override
+  String get dbProfilesHelp =>
+      'किसी गणना-पद्धति को चुनकर उसे नई कुंडलियों के लिए मानक बनाएँ। हर कुंडली अपनी पद्धति रखती है; उसे कुंडली से बदलें।';
+
+  @override
+  String chartvChartLabel(String style) {
+    return '$style कुंडली';
+  }
+
+  @override
+  String get horaryMomentNow => 'अभी का समय लें';
+
+  @override
+  String get horaryMomentChange => 'क्षण बदलें';
+
+  @override
+  String get horaryMomentNote =>
+      'नए प्रश्न का क्षण पूछने का समय है: प्रश्न लिखते समय लिया जाता है, और सहेजते समय फिर से, जब तक आप स्वयं न बदलें।';
+
+  @override
+  String dashaGoToDate(String date) {
+    return 'इस तिथि पर जाएँ ($date)';
+  }
+
+  @override
+  String dashaTapToOpen(String sub) {
+    return 'इसकी $sub देखने के लिए टैप करें';
+  }
+
+  @override
+  String dashaShowSubs(String level, String lord) {
+    return '$lord में $level';
+  }
+
+  @override
+  String get dashaPath => 'दशा क्रम';
+
+  @override
+  String dashaDaysLeftOn(int n, String lord, String level, String date) {
+    return '$date को $lord $level: $n दिन शेष';
+  }
 }

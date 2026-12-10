@@ -3965,4 +3965,120 @@ class LEn extends L {
 
   @override
   String get bookMuhurtaChintamani => 'Muhurta Chintamani';
+
+  @override
+  String get navReadings => 'Readings';
+
+  @override
+  String get reportTapToRead => 'Tap a page to read it full screen';
+
+  @override
+  String get reportBookBphs => 'Brihat Parashara Hora Shastra';
+
+  @override
+  String get entryPickPlace => 'Pick the place from the list';
+
+  @override
+  String get entryDiscardTitle => 'Discard changes?';
+
+  @override
+  String get entryKeepEditing => 'Keep editing';
+
+  @override
+  String get entryDiscard => 'Discard';
+
+  @override
+  String get entryDupTitle => 'Already in your charts?';
+
+  @override
+  String get entryDupHelp =>
+      'These saved charts have the same birth date and a close time, with a similar name or a place nearby.';
+
+  @override
+  String get entryOpenExisting => 'Open existing';
+
+  @override
+  String get entrySaveAnyway => 'Save anyway';
+
+  @override
+  String get entryPickDate => 'Pick a date';
+
+  @override
+  String get entryPickTime => 'Pick a time';
+
+  @override
+  String get entrySexForMatch => 'Matchmaking needs the gender';
+
+  @override
+  String get backupSaveToFolder => 'Save to a folder';
+
+  @override
+  String get backupShare => 'Share';
+
+  @override
+  String backupLastOut(String date) {
+    return 'Last backup saved outside the app: $date';
+  }
+
+  @override
+  String get backupNeverOut =>
+      'No backup saved outside the app yet. Save one to a folder or share it (Drive, e-mail), so the charts survive a lost phone.';
+
+  @override
+  String get dbAdvanced => 'Advanced';
+
+  @override
+  String get dbAllColumns => 'All columns';
+
+  @override
+  String get dbAlreadyInDb =>
+      'Probably already in the database (same birth, with a similar name or a place nearby); unticked';
+
+  @override
+  String get dbProfilesHelp =>
+      'Choose a profile to make it the default for new charts. Each chart keeps its own profile; change it from the chart.';
+
+  @override
+  String chartvChartLabel(String style) {
+    return '$style Indian chart';
+  }
+
+  @override
+  String get horaryMomentNow => 'Set to now';
+
+  @override
+  String get horaryMomentChange => 'Change moment';
+
+  @override
+  String get horaryMomentNote =>
+      'A new question\'s moment is the time of asking: taken when it is entered, and again when it is saved unless you set it.';
+
+  @override
+  String dashaGoToDate(String date) {
+    return 'Go to this date ($date)';
+  }
+
+  @override
+  String dashaTapToOpen(String sub) {
+    return 'tap to show its $sub';
+  }
+
+  @override
+  String dashaShowSubs(String level, String lord) {
+    return '$level in $lord';
+  }
+
+  @override
+  String get dashaPath => 'Period path';
+
+  @override
+  String dashaDaysLeftOn(int n, String lord, String level, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0 left in $lord $level on $date';
+  }
 }

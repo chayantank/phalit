@@ -90,7 +90,7 @@ void main() {
     expect((t.getCenter(find.byType(RunningDashaLine)).dy - t.getCenter(find.text('Ramesh Kumar').first).dy).abs(),
         lessThan(4));
     expect(find.textContaining('12-03-1984 (Monday)'), findsNothing);
-    expect(find.byTooltip(RegExp('12-03-1984')), findsOneWidget);
+    expect(find.byTooltip(RegExp('^12-03-1984')), findsOneWidget);
   });
 
   testWidgets('on KP the chips show KP New, Placidus and the KP profile, locked; never Parashari-Lahiri',

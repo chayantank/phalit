@@ -1,7 +1,7 @@
 //! Report PDFs: Typst compiled in-process. Fonts and templates are compiled in; no system fonts, no network.
 //! Client and practice text reaches Typst only as data (`/data.json`, read with `json()`), never as markup.
 
-use std::sync::LazyLock;
+use std::sync::{LazyLock, Mutex};
 
 use typst::diag::{FileError, FileResult, SourceDiagnostic};
 use typst::foundations::{Bytes, Datetime, Duration};
@@ -68,7 +68,10 @@ impl ReportWorld {
     }
 
     pub fn compile(&self) -> Result<PagedDocument, String> {
-        typst::compile::<PagedDocument>(self).output.map_err(|e| fmt_diags(&e))
+        let doc = typst::compile::<PagedDocument>(self).output;
+        // Typst memoizes across compiles; keep what the last two used, so a long session's cache stays bounded
+        comemo::evict(2);
+        doc.map_err(|e| fmt_diags(&e))
     }
 }
 
@@ -134,15 +137,33 @@ pub fn render(r: &Report) -> Result<Vec<u8>, String> {
     pdf(&report_world(r)?.compile()?)
 }
 
-/// Report data -> PDF bytes plus every page as a PNG at `ppi` pixels per inch (the builder's preview), one compile.
-pub fn render_with_pages(r: &Report, ppi: f32) -> Result<(Vec<u8>, Vec<Vec<u8>>), String> {
-    let doc = report_world(r)?.compile()?;
+/// The document of the last [render_with_pages], for [render_page] (one at a time: the builder's preview).
+static LAST: Mutex<Option<PagedDocument>> = Mutex::new(None);
+
+fn png(page: &typst_layout::Page, ppi: f32) -> Result<Vec<u8>, String> {
     let opts = typst_render::RenderOptions {
         pixel_per_pt: typst::utils::Scalar::new(f64::from(ppi) / 72.0),
         render_bleed: false,
     };
-    let pages = doc.pages().iter().map(|p| typst_render::render(p, &opts).encode_png().map_err(|e| e.to_string()));
-    Ok((pdf(&doc)?, pages.collect::<Result<_, _>>()?))
+    typst_render::render(page, &opts).encode_png().map_err(|e| e.to_string())
+}
+
+/// Report data -> PDF bytes plus every page as a PNG at `ppi` pixels per inch (the builder's preview), one compile.
+/// The document is kept for [render_page].
+pub fn render_with_pages(r: &Report, ppi: f32) -> Result<(Vec<u8>, Vec<Vec<u8>>), String> {
+    let doc = report_world(r)?.compile()?;
+    let pages = doc.pages().iter().map(|p| png(p, ppi)).collect::<Result<_, _>>()?;
+    let out = (pdf(&doc)?, pages);
+    *LAST.lock().unwrap_or_else(|e| e.into_inner()) = Some(doc);
+    Ok(out)
+}
+
+/// Page `page` (from 0) of the last [render_with_pages] as a PNG at `ppi`, without compiling again (a page read
+/// zoomed renders finer than the preview's pages).
+pub fn render_page(page: usize, ppi: f32) -> Result<Vec<u8>, String> {
+    let last = LAST.lock().unwrap_or_else(|e| e.into_inner());
+    let p = last.as_ref().and_then(|d| d.pages().get(page)).ok_or("no such page")?;
+    png(p, ppi)
 }
 
 #[cfg(test)]

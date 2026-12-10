@@ -1,4 +1,5 @@
 import 'package:app/charts/kundli_chart.dart';
+import 'package:app/l10n/app_localizations.dart';
 import 'package:app/theme/theme.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,6 +60,24 @@ void main() {
       findsOneWidget,
     );
     expect(find.bySemanticsLabel(RegExp(r'^House 8, Capricorn, Sun 16°18′, Mercury 1°54′ combust$')), findsOneWidget);
+    handle.dispose();
+  });
+
+  testWidgets('Hindi UI: the chart and its houses are spoken in Hindi', (tester) async {
+    final handle = tester.ensureSemantics();
+    tester.view.physicalSize = const Size.square(400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('hi'),
+      localizationsDelegates: [L.delegate, ...GlobalMaterialLocalizations.delegates],
+      supportedLocales: L.supportedLocales,
+      home: const Material(child: KundliChart(data: natal, showDegrees: true)),
+    ));
+    await tester.pumpAndSettle(); // the Hindi strings load
+    expect(find.bySemanticsLabel(RegExp('^उत्तर भारतीय कुंडली, ')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp(r'^भाव 1, मिथुन, लग्न 4°30′, राहु 11°16′ वक्री$')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Ascendant|North')), findsNothing);
     handle.dispose();
   });
 

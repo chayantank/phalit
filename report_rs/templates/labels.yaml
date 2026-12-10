@@ -147,6 +147,8 @@ notes: {en: Notes, hi: टिप्पणी}
 book_pd: {en: Phaladeepika, hi: फलदीपिका}
 book_mc: {en: Muhurta Chintamani, hi: मुहूर्त चिंतामणि}
 book_bphs: {en: Brihat Parashara Hora Shastra, hi: बृहत् पाराशर होरा शास्त्र}
+book_bj: {en: Brihat Jataka, hi: बृहज्जातक}
+book_ss: {en: Surya Siddhanta, hi: सूर्य सिद्धांत}
 avakhada: {en: Avakhada chakra, hi: अवकहड़ा चक्र}
 av_varna: {en: Varna, hi: वर्ण}
 av_yoni: {en: Yoni, hi: योनि}

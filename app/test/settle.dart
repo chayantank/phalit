@@ -12,3 +12,13 @@ Future<void> settle(WidgetTester t) async {
     if (!Slow.busy) await t.pump(); // the views' setState from the completed call; may start another
   }
 }
+
+/// [WidgetTester.pumpAndSettle] for views with engine calls off the UI thread: their progress bar never settles, so
+/// wait for the calls, then run the other animations out (a tab's slide, which may start another call).
+Future<void> settleAll(WidgetTester t) async {
+  for (var i = 0; i < 50; i++) {
+    await settle(t);
+    if (!t.binding.hasScheduledFrame) return;
+    await t.pump(const Duration(milliseconds: 100));
+  }
+}

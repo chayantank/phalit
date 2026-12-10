@@ -16,11 +16,14 @@ import '../platform/share.dart';
 import '../reports/report_builder.dart' show safeFileName;
 import '../ui/ui.dart';
 
-Future<void> backupDatabase(BuildContext context, ChartDb db) async {
+/// The backup to the share sheet (Android) or a save dialog; [toFolder]: a save dialog on Android too. A backup that
+/// left the app is remembered ([lastBackupOut]).
+Future<void> backupDatabase(BuildContext context, ChartDb db, {bool toFolder = false}) async {
   final l = L.of(context);
   final m = ScaffoldMessenger.of(context);
   try {
-    if (await saveOrShare(backupBytes(db), backupFileName(), 'application/octet-stream')) {
+    if (await saveOrShare(backupBytes(db), backupFileName(), 'application/octet-stream', toFolder: toFolder)) {
+      db.setSetting(_lastOutKey, DateTime.now().toUtc().toIso8601String());
       m.showSnackBar(SnackBar(content: Text(l.dataBackupSaved)));
     }
   } catch (e) {
@@ -28,13 +31,18 @@ Future<void> backupDatabase(BuildContext context, ChartDb db) async {
   }
 }
 
-/// Charts to CSV in the layout the CSV import reads.
-Future<void> exportCsvFile(BuildContext context, List<ChartRecord> charts) async {
+const _lastOutKey = 'last_backup_out';
+
+/// When a backup was last saved or shared out of the app (the daily copies stay on the device); null if never.
+DateTime? lastBackupOut(ChartDb db) => DateTime.tryParse(db.setting(_lastOutKey) ?? '')?.toLocal();
+
+/// Charts to CSV in the layout the CSV import reads; [toFolder] as for [backupDatabase].
+Future<void> exportCsvFile(BuildContext context, List<ChartRecord> charts, {bool toFolder = false}) async {
   final l = L.of(context);
   final m = ScaffoldMessenger.of(context);
   try {
     final name = charts.length == 1 ? '${safeFileName(charts.first.name)}.csv' : 'charts.csv';
-    if (await saveOrShare(utf8.encode(exportCsv(charts)), name, 'text/csv')) {
+    if (await saveOrShare(utf8.encode(exportCsv(charts)), name, 'text/csv', toFolder: toFolder)) {
       m.showSnackBar(SnackBar(content: Text(l.exported(charts.length))));
     }
   } catch (e) {
@@ -131,46 +139,81 @@ Future<void> showErrorLog(BuildContext context) {
 }
 
 /// The rows of the settings "Your data" section.
-class YourDataRows extends StatelessWidget {
+class YourDataRows extends StatefulWidget {
   const YourDataRows({super.key, required this.db, required this.onRestored});
   final ChartDb db;
   final VoidCallback onRestored;
+
+  @override
+  State<YourDataRows> createState() => _YourDataRowsState();
+}
+
+class _YourDataRowsState extends State<YourDataRows> {
+  ChartDb get db => widget.db;
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final tt = Theme.of(context).textTheme;
     final m = ScaffoldMessenger.of(context);
-    Widget row(String label, String help, List<Widget> buttons) => FormRow(
+    Widget row(String label, String help, List<Widget> buttons, {Widget? note}) => FormRow(
           label,
           Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(help, style: tt.labelSmall),
+            if (note != null) ...[const SizedBox(height: Space.s), note],
             if (buttons.isNotEmpty) ...[
               const SizedBox(height: Space.s),
               Wrap(spacing: Space.m, runSpacing: Space.s, children: buttons),
             ],
           ]),
         );
+    // Android shares by default; "Save to a folder" is the system's save dialog (desktop's one button already is)
+    final last = lastBackupOut(db);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      row(l.dataBackup, l.dataBackupHelp, [
-        OutlinedButton.icon(
-          icon: const Icon(Icons.backup_outlined),
-          label: Text(l.dataBackup),
-          onPressed: () => backupDatabase(context, db),
-        ),
-        OutlinedButton.icon(
-          icon: const Icon(Icons.restore),
-          label: Text(l.dataRestore),
-          onPressed: () async {
-            if (await restoreDatabase(context, db)) onRestored();
-          },
-        ),
-        OutlinedButton.icon(
-          icon: const Icon(Icons.table_view_outlined),
-          label: Text(l.dataExportCsv),
-          onPressed: () => exportCsvFile(context, db.list()),
-        ),
-      ]),
+      row(
+        l.dataBackup,
+        l.dataBackupHelp,
+        note: last == null
+            ? Notice(l.backupNeverOut)
+            : Text(l.backupLastOut(dateTime(last)), style: tt.bodySmall),
+        [
+          OutlinedButton.icon(
+            icon: Icon(shareInsteadOfSave ? Icons.share_outlined : Icons.backup_outlined),
+            label: Text(l.dataBackup),
+            onPressed: () async {
+              await backupDatabase(context, db);
+              if (mounted) setState(() {});
+            },
+          ),
+          if (shareInsteadOfSave)
+            OutlinedButton.icon(
+              icon: const Icon(Icons.folder_outlined),
+              label: Text(l.backupSaveToFolder),
+              onPressed: () async {
+                await backupDatabase(context, db, toFolder: true);
+                if (mounted) setState(() {});
+              },
+            ),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.restore),
+            label: Text(l.dataRestore),
+            onPressed: () async {
+              if (await restoreDatabase(context, db)) widget.onRestored();
+            },
+          ),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.table_view_outlined),
+            label: Text(l.dataExportCsv),
+            onPressed: () => exportCsvFile(context, db.list()),
+          ),
+          if (shareInsteadOfSave)
+            OutlinedButton.icon(
+              icon: const Icon(Icons.folder_outlined),
+              label: Text('CSV: ${l.backupSaveToFolder}'),
+              onPressed: () => exportCsvFile(context, db.list(), toFolder: true),
+            ),
+        ],
+      ),
       row(l.dataAutoCopies, l.dataAutoCopiesHelp, const []),
       row(l.dataErrorLog, l.dataErrorLogHelp, [
         OutlinedButton(onPressed: () => showErrorLog(context), child: Text(l.dataView)),

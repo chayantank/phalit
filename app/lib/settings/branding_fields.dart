@@ -51,7 +51,9 @@ class _BrandingFieldsState extends State<BrandingFields> {
     }
   }
 
-  Widget _text(String label, String value, void Function(String) save, {String? hint, TextInputType? type}) => FormRow(
+  // one node, so a screen reader names the empty field by its label
+  Widget _text(String label, String value, void Function(String) save, {String? hint, TextInputType? type}) =>
+      MergeSemantics(child: FormRow(
         label,
         TextFormField(
           initialValue: value,
@@ -62,7 +64,7 @@ class _BrandingFieldsState extends State<BrandingFields> {
             _changed();
           },
         ),
-      );
+      ));
 
   Widget _image(String label, Uint8List bytes, String none, String set, String choose, String remove,
           void Function(Uint8List) save, {Widget? preview}) =>

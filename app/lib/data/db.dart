@@ -138,7 +138,10 @@ class ChartRecord {
       return (deva ? ChartDb.englishPlace?.call(placeId, placeName, lat, lon) : null) ?? placeName;
     }
     final h = placeNameHi ?? (placeId == null ? null : ChartDb.hindiPlace?.call(placeId!));
-    return h != null && h.isNotEmpty ? h : placeName.replaceFirst(RegExp(r',\s*[A-Z]{2}$'), '');
+    if (h != null && h.isNotEmpty) return h;
+    // imported and older charts carry no place id: the atlas place of that name at those coordinates
+    final at = placeId == null && tzZone != 'manual' ? ChartDb.hindiPlaceAt?.call(placeName, lat, lon) : null;
+    return at ?? placeName.replaceFirst(RegExp(r',\s*[A-Z]{2}$'), '');
   }
 }
 
@@ -195,6 +198,10 @@ class ChartDb {
   /// those coordinates; null when there is no atlas or no such place. Set by [Engine].
   static String? Function(int? placeId, String name, double lat, double lon)? englishPlace;
 
+  /// The atlas's Hindi label of the place named [name] near those coordinates (charts without a place id); null when
+  /// there is no atlas, no such place or no Hindi name. Set by [Engine].
+  static String? Function(String name, double lat, double lon)? hindiPlaceAt;
+
   factory ChartDb.open(String path) => ChartDb(sqlite3.open(path));
   factory ChartDb.memory() => ChartDb(sqlite3.openInMemory());
 
@@ -240,10 +247,9 @@ class ChartDb {
       .map((r) => r['folder'] as String)
       .toList();
 
-  /// Same name and birth clock time (duplicate detection).
-  bool hasDuplicate(String name, String birthLocal) => db.select(
-      'SELECT 1 FROM charts WHERE deleted_at IS NULL AND lower(name) = lower(?) AND birth_local = ?',
-      [name.trim(), birthLocal]).isNotEmpty;
+  /// Charts that are probably [c] entered before (see [DuplicateFinder]), [c] itself left out.
+  List<ChartRecord> similarTo(ChartRecord c) =>
+      DuplicateFinder(list()).find(c.name, c.birthLocal, c.lat, c.lon).where((d) => d.id != c.id).toList();
 
   /// A copy under a new id, saved; tags, notes and folder kept, "opened" cleared.
   ChartRecord duplicate(ChartRecord c, String name) {
@@ -263,10 +269,6 @@ class ChartDb {
   }
 
   List<String> tags() => db.select('SELECT name FROM tags ORDER BY name').map((r) => r['name'] as String).toList();
-
-  /// The (name, birth time) keys of every chart, for duplicate checks over many rows at once (one query).
-  Set<String> duplicateKeys() =>
-      db.select('SELECT name, birth_local FROM charts WHERE deleted_at IS NULL').map((r) => dupKey('${r['name']}', '${r['birth_local']}')).toSet();
 
   static String dupKey(String name, String birthLocal) => '${name.trim().toLowerCase()}|$birthLocal';
 
@@ -378,3 +380,76 @@ class HoraryEntry {
 }
 
 enum ChartSort { opened, name, born, created }
+
+/// Finds charts that are probably the same birth entered again: the same birth date and either
+/// - a clock time within 10 minutes and a similar name ([sameName]), or
+/// - the same clock time to the minute and a place within 30 km.
+/// Built once over many charts, so an import checks every row against one read of the database.
+class DuplicateFinder {
+  DuplicateFinder(Iterable<ChartRecord> charts) {
+    for (final c in charts) {
+      (_byDate[c.birthLocal.substring(0, 10)] ??= []).add(c);
+    }
+  }
+  final _byDate = <String, List<ChartRecord>>{};
+
+  List<ChartRecord> find(String name, String birthLocal, double lat, double lon) {
+    final t = DateTime.tryParse(birthLocal);
+    if (t == null) return [];
+    bool near(ChartRecord c) {
+      final dt = DateTime.parse(c.birthLocal).difference(t).inSeconds.abs();
+      return dt <= 600 && sameName(name, c.name) || dt < 60 && kmBetween(lat, lon, c.lat, c.lon) <= 30;
+    }
+
+    return [...?_byDate[birthLocal.substring(0, 10)]?.where(near)];
+  }
+}
+
+/// Great-circle distance in km.
+double kmBetween(double lat1, double lon1, double lat2, double lon2) {
+  const d = pi / 180;
+  final a = pow(sin((lat2 - lat1) * d / 2), 2) + cos(lat1 * d) * cos(lat2 * d) * pow(sin((lon2 - lon1) * d / 2), 2);
+  return 2 * 6371 * asin(sqrt(a));
+}
+
+/// Two names of probably the same person: case, spacing and punctuation ignored, Devanagari read as Latin, and every
+/// word of the shorter name found in the longer ("Ramesh" ~ "ramesh  KUMAR" ~ "रमेश कुमार").
+bool sameName(String a, String b) {
+  final x = nameKeys(a), y = nameKeys(b);
+  if (x.isEmpty || y.isEmpty) return a.trim().toLowerCase() == b.trim().toLowerCase();
+  return x.length <= y.length ? y.containsAll(x) : x.containsAll(y);
+}
+
+/// The consonant skeleton of each word of a name, in Latin: vowels, h and doubled letters dropped, so spellings and
+/// scripts meet ("Sharma", "Sarma", "शर्मा" -> "srm"; "Bhatt", "भट्ट" -> "bt").
+// shortcut: a letter map, not a full transliteration; fine as a hint (the user decides on every match), use the
+// glossary's transliteration if it misses real duplicates.
+Set<String> nameKeys(String name) => {
+      for (final w in name.toLowerCase().split(RegExp(r'[\s.,\-_/]+')))
+        if (w.split('').map((ch) => _devaLatin[ch] ?? _foldLatin[ch] ?? ch).join()
+                .replaceAll('x', 'ks')
+                .replaceAll(RegExp('[^a-z]'), '')
+                .replaceAll('w', 'v')
+                .replaceAll('f', 'p')
+                .replaceAll('z', 'j')
+                .replaceAll('q', 'k')
+                .replaceAll(RegExp('[aeiouh]'), '')
+                .replaceAllMapped(RegExp(r'(.)\1+'), (m) => m[1]!)
+            case final k when k.isNotEmpty)
+          k,
+    };
+
+/// Devanagari consonants (and anusvara) as Latin; vowels and signs fall away in [nameKeys].
+const _devaLatin = {
+  'क': 'k', 'ख': 'k', 'ग': 'g', 'घ': 'g', 'ङ': 'n', 'च': 'c', 'छ': 'c', 'ज': 'j', 'झ': 'j', 'ञ': 'n',
+  'ट': 't', 'ठ': 't', 'ड': 'd', 'ढ': 'd', 'ण': 'n', 'त': 't', 'थ': 't', 'द': 'd', 'ध': 'd', 'न': 'n',
+  'प': 'p', 'फ': 'p', 'ब': 'b', 'भ': 'b', 'म': 'm', 'य': 'y', 'र': 'r', 'ल': 'l', 'ळ': 'l', 'व': 'v',
+  'श': 's', 'ष': 's', 'स': 's', 'ह': 'h', 'ं': 'n', 'ँ': 'n',
+};
+
+/// Latin letters with diacritics (IAST and the like) folded to plain ones.
+const _foldLatin = {
+  'ā': 'a', 'ī': 'i', 'ū': 'u', 'ṛ': 'r', 'ṝ': 'r', 'ḷ': 'l', 'ē': 'e', 'ō': 'o', 'ṃ': 'm', 'ṁ': 'm', 'ḥ': 'h',
+  'ṅ': 'n', 'ñ': 'n', 'ṭ': 't', 'ḍ': 'd', 'ṇ': 'n', 'ś': 's', 'ṣ': 's', 'é': 'e', 'è': 'e', 'á': 'a', 'í': 'i',
+  'ó': 'o', 'ú': 'u', 'ü': 'u', 'ö': 'o', 'ä': 'a',
+};

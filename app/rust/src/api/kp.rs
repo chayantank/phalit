@@ -295,7 +295,6 @@ fn book(author: &str) -> String {
 }
 
 /// Promise by the cuspal sub-lord rule, with the houses and where they come from. need: None = the rule's own.
-#[flutter_rust_bridge::frb(sync)]
 pub fn kp_promise(input: KpInput, event: String, author: String, need: Option<String>) -> Result<KpPromise, String> {
     let c = chart(&input)?;
     let r = kp::event_rule(&c, &event, &author)?;
@@ -342,7 +341,6 @@ pub fn kp_promise(input: KpInput, event: String, author: String, need: Option<St
 /// Dasa-bhukti-antara periods between from_jd and to_jd whose lords all signify the event, ranked by hits with
 /// the ruling planets at rp_jd (same place; none when rp_jd is None).
 #[allow(clippy::too_many_arguments)]
-#[flutter_rust_bridge::frb(sync)]
 pub fn kp_timing(
     input: KpInput, event: String, author: String, from_jd: f64, to_jd: f64, rp_jd: Option<f64>, rp_order: String,
     sunrise: String,
@@ -404,7 +402,6 @@ pub struct KpChange {
 /// KP ephemeris between from_jd and to_jd (at most 366 days) at a place (the lagna needs it): when the lagna, the
 /// Moon and `planets` enter a new sign, star or sub, and with `subsub` the lagna's and Moon's sub-subs too.
 #[allow(clippy::too_many_arguments)]
-#[flutter_rust_bridge::frb(sync)]
 pub fn kp_ephemeris(
     from_jd: f64, to_jd: f64, lat: f64, lon: f64, ayanamsa: String, true_node: bool, lagna: bool, planets: Vec<String>,
     subsub: bool,
