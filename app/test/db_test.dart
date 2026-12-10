@@ -133,9 +133,10 @@ void main() {
     final c = db.get(a.id)!;
     expect((c.placeNameHi, c.placeFor(hindi: true), c.placeFor(hindi: false)),
         ('पुणे, महाराष्ट्र', 'पुणे, महाराष्ट्र', 'Pune, Maharashtra, IN'));
-    db.save(ChartRecord.fromJson(c.toJson()..['place_id'] = kolkata.id..['place_name'] = 'Kolkata, West Bengal, IN'));
-    expect(db.get(a.id)!.placeNameHi, ''); // the atlas has no Hindi name for it: the stored name, without IN
-    expect(db.get(a.id)!.placeFor(hindi: true), 'Kolkata, West Bengal');
+    // the chart form clears the Hindi name when the place changes
+    db.save(ChartRecord.fromJson(c.toJson()..['place_id'] = kolkata.id..['place_name'] = 'Kolkata, West Bengal, IN'..['place_name_hi'] = null));
+    expect(db.get(a.id)!.placeNameHi, ''); // the atlas has no Hindi name for it: the English name, never a guess
+    expect(db.get(a.id)!.placeFor(hindi: true), 'Kolkata, West Bengal'); // no guessed spelling
     expect(db.list(query: 'पुणे'), isEmpty);
     final now = ChartRecord.fromJson(sampleChart().toJson()..['kind'] = 'now'); // never saved
     expect(now.placeFor(hindi: true), 'पुणे, महाराष्ट्र');
@@ -186,7 +187,24 @@ void main() {
     expect(db.horaryFor(client.id).single.number, 100); // a trashed horary chart leaves the log
   });
 
-  test('duplicates: similar name within 10 minutes, or the same moment within 30 km', () {
+  test('KP horary: a version 4 file loses the events it never chose; a picked event is kept', () {
+    final raw = sqlite3.openInMemory()
+      ..execute('CREATE TABLE horary (chart_id TEXT PRIMARY KEY, number INTEGER, question TEXT, event TEXT, author TEXT, '
+          'verdict_cache TEXT, client_id TEXT)')
+      // version 4: the promise panel's event (marriage by default) was saved with every question
+      ..execute("INSERT INTO horary VALUES ('h1', 137, 'Naukri kab milegi', 'marriage', 'ksk', 'qualified', 'c1')")
+      ..execute('PRAGMA user_version = 4');
+    final db = ChartDb(raw);
+    expect(raw.select('PRAGMA user_version').first.values.first, ChartDb.schemaVersion);
+    final row = raw.select('SELECT event, author, verdict_cache FROM horary').single;
+    expect((row['event'], row['author'], row['verdict_cache']), (null, 'ksk', null));
+    // the question's own event, set once picked, survives the next open
+    db.setHoraryEvent('h1', 'service', 'ksk', 'yes');
+    ChartDb(raw);
+    expect(raw.select('SELECT event, verdict_cache FROM horary').single.values, ['service', 'yes']);
+  });
+
+  test('duplicates: similar name within 30 minutes, or the same moment within 30 km', () {
     expect(sameName('Ramesh Kumar', ' ramesh   KUMAR'), isTrue);
     expect(sameName('Ramesh Kumar', 'रमेश कुमार'), isTrue);
     expect(sameName('Sunita Verma', 'सुनीता वर्मा'), isTrue);
@@ -200,7 +218,10 @@ void main() {
     final f = DuplicateFinder([a]);
     List<ChartRecord> find(ChartRecord c) => f.find(c.name, c.birthLocal, c.lat, c.lon);
     expect(find(at('रमेश कुमार', '1984-03-12T06:48:00')), [a]); // 8 minutes, other script
-    expect(find(at('Ramesh Kumar', '1984-03-12T06:52:00')), isEmpty); // 12 minutes
+    expect(find(at('Ramesh Kumar', '1984-03-12T06:55:00')), [a]); // 15 minutes: an edited copy
+    expect(find(at('Ramesh Kumar', '1984-03-12T07:10:00')), [a]); // 30 minutes
+    expect(find(at('Ramesh Kumar', '1984-03-12T07:11:00')), isEmpty); // 31 minutes
+    expect(find(at('Priya Sharma', '1984-03-12T06:55:00')), isEmpty); // another name
     expect(find(at('Ramesh Kumar', '1984-03-13T06:40:00')), isEmpty); // another day
     expect(find(at('R. K.', '1984-03-12T06:40:00', lat: 18.6, lon: 73.9)), [a]); // same moment, ~10 km
     expect(find(at('R. K.', '1984-03-12T06:40:00', lat: 19.07, lon: 72.88)), isEmpty); // Mumbai, ~120 km

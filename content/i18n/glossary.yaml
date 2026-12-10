@@ -120,16 +120,16 @@ tithis:  # 1-15 sukla, 16-30 krishna; id = the engine's name, lower case
 yogas:  # nitya yogas of the panchang; id = the engine's name, lower case
   source: [{book: 'Sewell and Dikshit, The Indian Calendar', ref: 'Art. 9, Table VIII'}, {book: Surya Siddhanta, ref: '2.65 (Burgess notes)'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'headwords'}]
   items:
-    - {id: vishkambha, en: Vishkambha, iast: Viṣkambha, hi: विष्कम्भ, alt: [विष्कुंभ]}
+    - {id: vishkambha, en: Vishkambha, iast: Viṣkambha, hi: विष्कंभ, alt: [विष्कम्भ, विष्कुंभ]}
     - {id: priti, en: Priti, iast: Prīti, hi: प्रीति}
     - {id: ayushmat, en: Ayushman, iast: Āyuṣmat, hi: आयुष्मान, alt: [Āyuṣmān]}
     - {id: saubhagya, en: Saubhagya, iast: Saubhāgya, hi: सौभाग्य}
     - {id: sobhana, en: Shobhana, iast: Śobhana, hi: शोभन}
-    - {id: atiganda, en: Atiganda, iast: Atigaṇḍa, hi: अतिगण्ड, alt: [अतिगंड]}
+    - {id: atiganda, en: Atiganda, iast: Atigaṇḍa, hi: अतिगंड, alt: [अतिगण्ड]}
     - {id: sukarman, en: Sukarma, iast: Sukarman, hi: सुकर्मा}
     - {id: dhriti, en: Dhriti, iast: Dhṛti, hi: धृति}
     - {id: sula, en: Shula, iast: Śūla, hi: शूल}
-    - {id: ganda, en: Ganda, iast: Gaṇḍa, hi: गण्ड, alt: [गंड]}
+    - {id: ganda, en: Ganda, iast: Gaṇḍa, hi: गंड, alt: [गण्ड]}
     - {id: vriddhi, en: Vriddhi, iast: Vṛddhi, hi: वृद्धि}
     - {id: dhruva, en: Dhruva, iast: Dhruva, hi: ध्रुव}
     - {id: vyaghata, en: Vyaghata, iast: Vyāghāta, hi: व्याघात}
@@ -145,7 +145,7 @@ yogas:  # nitya yogas of the panchang; id = the engine's name, lower case
     - {id: subha, en: Shubha, iast: Śubha, hi: शुभ}
     - {id: sukla, en: Shukla, iast: Śukla, hi: शुक्ल}
     - {id: brahman, en: Brahma, iast: Brahman, hi: ब्रह्म}
-    - {id: indra, en: Indra, iast: Indra, hi: इन्द्र, alt: [ऐन्द्र, इंद्र]}
+    - {id: indra, en: Indra, iast: Indra, hi: इंद्र, alt: [इन्द्र, ऐन्द्र]}
     - {id: vaidhriti, en: Vaidhriti, iast: Vaidhṛti, hi: वैधृति}
 
 karanas:  # 7 movable then 4 fixed; id = the engine's name, lower case
@@ -215,7 +215,7 @@ dashas:  # id = content/reference/dashas.yaml system name; chara = the Jaimini c
   levels:
     - {id: maha, en: Mahadasha, iast: Mahādaśā, hi: महादशा}
     - {id: antar, en: Antardasha, iast: Antardaśā, hi: अंतर्दशा, alt: [अन्तर्दशा]}
-    - {id: pratyantar, en: Pratyantardasha, iast: Pratyantardaśā, hi: प्रत्यन्तर्दशा, alt: [प्रत्यंतर्दशा]}
+    - {id: pratyantar, en: Pratyantardasha, iast: Pratyantardaśā, hi: प्रत्यंतर्दशा, alt: [प्रत्यन्तर्दशा]}
     - {id: sookshma, en: Sookshma, iast: Sūkṣma, hi: सूक्ष्म}
     - {id: prana, en: Prana, iast: Prāṇa, hi: प्राण}
 
@@ -253,10 +253,10 @@ upagrahas:  # Sun-based five (PD 25.5), then the time-based ones; engine token i
     - {id: dhuma, en: Dhuma, iast: Dhūma, hi: धूम}
     - {id: vyatipata, en: Vyatipata, iast: Vyatīpāta, hi: व्यतीपात, alt: [Pāta, पात]}
     - {id: parivesha, en: Parivesha, iast: Pariveṣa, hi: परिवेष}
-    - {id: indrachapa, en: Indrachapa, iast: Indracāpa, hi: इन्द्रचाप, alt: [Kodaṇḍa, कोदण्ड]}
+    - {id: indrachapa, en: Indrachapa, iast: Indracāpa, hi: इंद्रचाप, alt: [इन्द्रचाप, Kodaṇḍa, कोदंड, कोदण्ड]}
     - {id: upaketu, en: Upaketu, iast: Upaketu, hi: उपकेतु}
     - {id: gulika, token: mandi, en: Gulika, iast: Gulika, hi: गुलिक}
-    - {id: mandi, token: mandi_pd, en: Mandi, iast: Māndi, hi: मान्दि, alt: [मांदि]}
+    - {id: mandi, token: mandi_pd, en: Mandi, iast: Māndi, hi: मांदि, alt: [मान्दि]}
     - {id: yamakantaka, token: yamakantaka_pd, en: Yamakantaka, iast: Yamakaṇṭaka, hi: यमकंटक, alt: [यमकण्टक]}
     - {id: ardhaprahara, token: ardhaprahara_pd, en: Ardhaprahara, iast: Ardhaprahara, hi: अर्धप्रहर}
     - {id: kala, token: kala_pd, en: Kala, iast: Kāla, hi: काल}

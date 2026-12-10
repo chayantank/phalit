@@ -6845,6 +6845,180 @@ abstract class L {
   /// In en, this message translates to:
   /// **'{n, plural, =1{1 day} other{{n} days}} left in {lord} {level} on {date}'**
   String dashaDaysLeftOn(int n, String lord, String level, String date);
+
+  /// Subject of the Manglik line on the match card ("Manglik: neither has it")
+  ///
+  /// In en, this message translates to:
+  /// **'Manglik'**
+  String get v102dManglik;
+
+  /// A book's author in source citations
+  ///
+  /// In en, this message translates to:
+  /// **'B.V. Raman'**
+  String get v102dBookRaman;
+
+  /// A book's name in source citations
+  ///
+  /// In en, this message translates to:
+  /// **'Brihat Samhita'**
+  String get v102dBookBrihatSamhita;
+
+  /// A book's name in source citations
+  ///
+  /// In en, this message translates to:
+  /// **'Saravali'**
+  String get v102dBookSaravali;
+
+  /// A book's name in source citations
+  ///
+  /// In en, this message translates to:
+  /// **'Laghu Parashari'**
+  String get v102dBookLaghuParashari;
+
+  /// A book's name in source citations
+  ///
+  /// In en, this message translates to:
+  /// **'Jataka Parijata'**
+  String get v102dBookJatakaParijata;
+
+  /// A book's author in source citations
+  ///
+  /// In en, this message translates to:
+  /// **'Adawal'**
+  String get v102dBookAdawal;
+
+  /// A dictionary's author in source citations
+  ///
+  /// In en, this message translates to:
+  /// **'Monier-Williams'**
+  String get v102dBookMonierWilliams;
+
+  /// A book's authors in source citations
+  ///
+  /// In en, this message translates to:
+  /// **'Sewell and Dikshit'**
+  String get v102dBookSewellDikshit;
+
+  /// A book's author in source citations
+  ///
+  /// In en, this message translates to:
+  /// **'P.V.R. Narasimha Rao'**
+  String get v102dBookNarasimhaRao;
+
+  /// Which edition numbers the verses of a citation
+  ///
+  /// In en, this message translates to:
+  /// **'Mishra numbering'**
+  String get v102dRefMishra;
+
+  /// Chapter, abbreviated, in a citation ("ch. XX")
+  ///
+  /// In en, this message translates to:
+  /// **'ch.'**
+  String get v102dRefChapter;
+
+  /// Page, abbreviated, in a citation ("p. 110")
+  ///
+  /// In en, this message translates to:
+  /// **'p.'**
+  String get v102dRefPage;
+
+  /// Verse, abbreviated, in a citation ("v.12")
+  ///
+  /// In en, this message translates to:
+  /// **'v.'**
+  String get v102dRefVerse;
+
+  /// Item number in a citation ("item 3")
+  ///
+  /// In en, this message translates to:
+  /// **'item'**
+  String get v102dRefItem;
+
+  /// No description provided for @v102vEventChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose event'**
+  String get v102vEventChoose;
+
+  /// No description provided for @v102vEventSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search events'**
+  String get v102vEventSearch;
+
+  /// No description provided for @v102vEventCommon.
+  ///
+  /// In en, this message translates to:
+  /// **'Common questions'**
+  String get v102vEventCommon;
+
+  /// No description provided for @v102vEventAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All events'**
+  String get v102vEventAll;
+
+  /// No description provided for @v102vEventNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the event this question is about to see its verdict.'**
+  String get v102vEventNeeded;
+
+  /// No description provided for @v102vHoraryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Horary {n}'**
+  String v102vHoraryName(int n);
+
+  /// No description provided for @v102vHoraryPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place of judgment'**
+  String get v102vHoraryPlace;
+
+  /// No description provided for @v102vHoraryPlaceChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change place'**
+  String get v102vHoraryPlaceChange;
+
+  /// No description provided for @v102vHoraryNumbered.
+  ///
+  /// In en, this message translates to:
+  /// **'KP horary (1–249)'**
+  String get v102vHoraryNumbered;
+
+  /// No description provided for @v102vFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'Frozen'**
+  String get v102vFrozen;
+
+  /// No description provided for @v102vAllMahas.
+  ///
+  /// In en, this message translates to:
+  /// **'All mahadashas'**
+  String get v102vAllMahas;
+
+  /// Chart form: the place's name in Hindi, shown in Hindi mode and Hindi reports
+  ///
+  /// In en, this message translates to:
+  /// **'Hindi name'**
+  String get v102dPlaceHindi;
+
+  /// Chart form: a Devanagari reading of the place name the user can take with one tap
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion: {name} — use'**
+  String v102dPlaceHindiSuggest(String name);
+
+  /// Chart form: what an empty Hindi place name means
+  ///
+  /// In en, this message translates to:
+  /// **'Empty: the English name is shown in Hindi too.'**
+  String get v102dPlaceHindiHelp;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

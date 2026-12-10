@@ -41,8 +41,10 @@ Future<void> exportCsvFile(BuildContext context, List<ChartRecord> charts, {bool
   final l = L.of(context);
   final m = ScaffoldMessenger.of(context);
   try {
-    final name = charts.length == 1 ? '${safeFileName(charts.first.name)}.csv' : 'charts.csv';
-    if (await saveOrShare(utf8.encode(exportCsv(charts)), name, 'text/csv', toFolder: toFolder)) {
+    final name = charts.length == 1 ? '${safeFileName(charts.first.name)}.csv' : csvFileName();
+    // the place in the UI language; lat, lon and tz carry the birth, so the file imports back either way
+    final csv = exportCsv(charts, hindi: Terms.of(context).hindi);
+    if (await saveOrShare(utf8.encode(csv), name, 'text/csv', toFolder: toFolder)) {
       m.showSnackBar(SnackBar(content: Text(l.exported(charts.length))));
     }
   } catch (e) {

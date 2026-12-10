@@ -148,40 +148,34 @@ class _PhalViewState extends State<PhalView> {
         ),
       );
     }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(Space.m, 0, Space.m, Space.m),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+    // the sensitive filter and the notice scroll away with the readings: pinned, they took a fifth of a phone screen
+    final header = Padding(
+      padding: const EdgeInsets.fromLTRB(Space.m, 0, Space.m, Space.m),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: Space.m,
+            runSpacing: Space.s,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Wrap(
-                spacing: Space.m,
-                runSpacing: Space.s,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  FilterChip(
-                    label: Text(l.rulesSensitive),
-                    selected: _sensitive,
-                    onSelected: (v) => setState(() => _sensitive = v),
-                  ),
-                ],
+              FilterChip(
+                label: Text(l.rulesSensitive),
+                selected: _sensitive,
+                onSelected: (v) => setState(() => _sensitive = v),
               ),
-              const SizedBox(height: Space.s),
-              Notice(
-                [l.rulesPhalIntro, if (_sensitive) l.rulesSensitiveNote].join(' '),
-                tone: Tone.neutral,
-              ),
-              // the draft-translation note: one small line over the list
-              ?englishOnlyNotice(context),
             ],
           ),
-        ),
-        Expanded(
-          child: SelectionArea(child: ListView(children: rows)),
-        ),
-      ],
+          const SizedBox(height: Space.s),
+          Notice(
+            [l.rulesPhalIntro, if (_sensitive) l.rulesSensitiveNote].join(' '),
+            tone: Tone.neutral,
+          ),
+          // the draft-translation note: one small line over the list
+          ?englishOnlyNotice(context),
+        ],
+      ),
     );
+    return SelectionArea(child: ListView(children: [header, ...rows]));
   }
 }

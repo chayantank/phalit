@@ -172,7 +172,18 @@ fn zone_labels_and_citations_as_the_app_shows_them() {
     assert_eq!(cite_in("Phaladeepika 26.3".into(), "hi"), "फलदीपिका 26.3");
     assert_eq!(cite_in("Brihat Parashara Hora Shastra 75.1-2".into(), "hi"), "बृहत् पाराशर होरा शास्त्र 75.1-2");
     assert_eq!(cite_in("Brihat Jataka 19.1".into(), "hi"), "बृहज्जातक 19.1");
-    assert_eq!(cite_in("B.V. Raman ch. XIX p. 91".into(), "hi"), "B.V. Raman ch. XIX p. 91");
+    assert_eq!(cite_in("B.V. Raman ch. XIX p. 91".into(), "hi"), "बी.वी. रमन अ. XIX पृ. 91");
+    assert_eq!(cite_in("B.V. Raman ch. XIV p. 12 item 3".into(), "hi"), "बी.वी. रमन अ. XIV पृ. 12 क्र. 3");
+    assert_eq!(cite_in("B.V. Raman ch. XIX p. 91".into(), "en"), "B.V. Raman ch. XIX p. 91");
+    assert_eq!(cite_in("Saravali 34.2".into(), "hi"), "सारावली 34.2");
+    assert_eq!(cite_in("Brihat Samhita 68.1-2".into(), "hi"), "बृहत् संहिता 68.1-2");
+    assert_eq!(cite_in("Jataka Parijata 7.10".into(), "hi"), "जातक पारिजात 7.10");
+    assert_eq!(cite_in("Laghu Parashari v.12-14 (ch.3)".into(), "hi"), "लघु पाराशरी श्लो.12-14 (अ.3)");
+    assert_eq!(
+        cite_in("Brihat Parashara Hora Shastra (Mishra numbering) 32.13".into(), "hi"),
+        "बृहत् पाराशर होरा शास्त्र (मिश्र क्रमांकन) 32.13"
+    );
+    assert_eq!(cite_in("Swiss Ephemeris".into(), "hi"), "Swiss Ephemeris"); // software keeps its name
     assert_eq!(cite_in("Phaladeepika 26.3".into(), "en"), "Phaladeepika 26.3");
 }
 
@@ -1080,6 +1091,23 @@ fn kp_page_sub_sub_lords_and_ruling_planets() {
                     typst_render::render(p, &opts).encode_png().unwrap(),
                 )
                 .unwrap();
+            }
+        }
+    }
+}
+
+/// How long the technical report takes to build and render, the first
+/// time and again (Typst's memo cache warm). Prints only; run with
+/// `cargo test --release time_reports -- --ignored --nocapture`.
+#[test]
+#[ignore]
+fn time_reports() {
+    for model in ["technical"] {
+        for lang in ["en", "hi"] {
+            for run in ["first", "again"] {
+                let t = std::time::Instant::now();
+                let pdf = render(&build(spec(model, lang)).unwrap()).unwrap();
+                eprintln!("{model} {lang} {run}: {} ms, {} KB", t.elapsed().as_millis(), pdf.len() / 1024);
             }
         }
     }

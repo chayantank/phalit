@@ -8,7 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import 'fake_engine.dart';
 
 Future<Future<ChartRecord?> Function()> _host(WidgetTester t,
-    {bool now = false, ChartDb? db, Size size = const Size(1200, 1400), bool requireSex = false, Engine? engine}) async {
+    {bool now = false, ChartDb? db, Size size = const Size(1200, 1400), bool requireSex = false, Engine? engine,
+    Locale? locale}) async {
   ChartRecord? result;
   var done = false;
   t.view.physicalSize = size;
@@ -17,6 +18,7 @@ Future<Future<ChartRecord?> Function()> _host(WidgetTester t,
   await t.pumpWidget(MaterialApp(
     localizationsDelegates: [L.delegate, ...GlobalMaterialLocalizations.delegates],
     supportedLocales: L.supportedLocales,
+    locale: locale,
     home: Builder(
       builder: (c) => TextButton(
         onPressed: () async {
@@ -185,6 +187,11 @@ void main() {
     await t.binding.handlePopRoute(); // Back
     await t.pumpAndSettle();
     expect(find.text('Discard changes?'), findsOneWidget);
+    // the safe choice is the filled button; discarding is red text
+    expect(find.widgetWithText(FilledButton, 'Keep editing'), findsOneWidget);
+    final discard = t.widget<TextButton>(find.widgetWithText(TextButton, 'Discard'));
+    final ctx = t.element(find.text('Discard'));
+    expect(discard.style!.foregroundColor!.resolve({}), Theme.of(ctx).colorScheme.error);
     await t.tap(find.text('Keep editing'));
     await t.pumpAndSettle();
     expect(find.text('Ramesh Kumar'), findsOneWidget);
@@ -193,6 +200,67 @@ void main() {
     await t.tap(find.text('Discard'));
     await t.pumpAndSettle();
     expect(await result(), isNull);
+  });
+
+  testWidgets('place Hindi name: empty with a one-tap suggestion when the atlas has none; remembered per place', (t) async {
+    final db = ChartDb.memory();
+    addTearDown(userPlaceHindi.clear);
+    Future<ChartRecord?> enter(String line, {String? typeHi, bool takeGuess = false}) async {
+      final result = await _host(t, db: db);
+      await t.pump();
+      await t.tap(find.text('go'));
+      await t.pumpAndSettle();
+      await t.enterText(_field('Quick entry'), line);
+      await t.testTextInput.receiveAction(TextInputAction.done);
+      await t.pumpAndSettle();
+      if (takeGuess) {
+        expect(find.widgetWithText(TextField, 'कोलकता, वेस्त बेंगल'), findsNothing); // the guess is not filled in
+        await t.tap(find.text('Suggestion: कोलकता, वेस्त बेंगल — use'));
+        await t.pumpAndSettle();
+        expect(find.widgetWithText(TextField, 'कोलकता, वेस्त बेंगल'), findsOneWidget);
+      }
+      if (typeHi != null) await t.enterText(_field('Hindi name'), typeHi);
+      await t.tap(find.text('Save'));
+      await t.pumpAndSettle();
+      return result();
+    }
+
+    // Pune has a GeoNames Hindi name: prefilled, not remembered (the atlas has it)
+    expect((await enter('Ramesh Kumar 12-03-1984 06:40 Pune'))!.placeNameHi, 'पुणे, महाराष्ट्र');
+    expect(userPlaceHindi, isEmpty);
+    // Kolkata has none: the suggestion fills the field in one tap; corrected and saved, it is remembered
+    final c = await enter('Anil Gupta 01-01-1990 10:00 Kolkata', takeGuess: true, typeHi: 'कोलकाता, पश्चिम बंगाल');
+    expect(c!.placeNameHi, 'कोलकाता, पश्चिम बंगाल');
+    expect(userPlaceHindi[kolkata.id], 'कोलकाता, पश्चिम बंगाल');
+    // the next chart at Kolkata starts with it
+    final result = await _host(t, db: db);
+    await t.pump();
+    await t.tap(find.text('go'));
+    await t.pumpAndSettle();
+    await t.enterText(_field('Quick entry'), 'Sunita Verma 02-02-1991 11:00 Kolkata');
+    await t.testTextInput.receiveAction(TextInputAction.done);
+    await t.pumpAndSettle();
+    expect(find.widgetWithText(TextField, 'कोलकाता, पश्चिम बंगाल'), findsOneWidget);
+    expect(find.textContaining('Suggestion:'), findsNothing);
+    await t.tap(find.text('Save'));
+    await t.pumpAndSettle();
+    expect((await result())!.placeNameHi, 'कोलकाता, पश्चिम बंगाल');
+  });
+
+  testWidgets('Hindi: the clock picker is 24-hour, no English AM/PM', (t) async {
+    await _host(t, locale: const Locale('hi'));
+    await t.pump();
+    await t.tap(find.text('go'));
+    await t.pumpAndSettle();
+    final l = await L.delegate.load(const Locale('hi'));
+    await t.tap(find.byTooltip(l.entryPickTime));
+    await t.pumpAndSettle();
+    final dialog = find.byType(TimePickerDialog);
+    expect(dialog, findsOneWidget);
+    expect(MediaQuery.of(t.element(find.descendant(of: dialog, matching: find.byType(Material)).first)).alwaysUse24HourFormat,
+        isTrue);
+    expect(find.text('AM'), findsNothing);
+    expect(find.text('PM'), findsNothing);
   });
 
   testWidgets('a place typed but not picked is taken when it is the one match; gender starts unset', (t) async {
@@ -246,6 +314,9 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('Already in your charts?'), findsOneWidget);
       expect(find.text('Ramesh Kumar'), findsOneWidget);
+      // opening the saved chart is the filled button
+      expect(find.widgetWithText(FilledButton, 'Open existing'), findsOneWidget);
+      expect(find.widgetWithText(TextButton, 'Save anyway'), findsOneWidget);
       await t.tap(find.text(button));
       await t.pumpAndSettle();
       final c = (await result())!;

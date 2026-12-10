@@ -149,6 +149,20 @@ book_mc: {en: Muhurta Chintamani, hi: मुहूर्त चिंताम�
 book_bphs: {en: Brihat Parashara Hora Shastra, hi: बृहत् पाराशर होरा शास्त्र}
 book_bj: {en: Brihat Jataka, hi: बृहज्जातक}
 book_ss: {en: Surya Siddhanta, hi: सूर्य सिद्धांत}
+book_raman: {en: B.V. Raman, hi: बी.वी. रमन}
+book_bs: {en: Brihat Samhita, hi: बृहत् संहिता}
+book_sar: {en: Saravali, hi: सारावली}
+book_lp: {en: Laghu Parashari, hi: लघु पाराशरी}
+book_jp: {en: Jataka Parijata, hi: जातक पारिजात}
+book_adawal: {en: Adawal, hi: अदावल}
+book_mw: {en: Monier-Williams, hi: मोनियर-विलियम्स}
+book_sd: {en: Sewell and Dikshit, hi: सीवेल और दीक्षित}
+book_pvr: {en: P.V.R. Narasimha Rao, hi: पी.वी.आर. नरसिम्हा राव}
+ref_mishra: {en: Mishra numbering, hi: मिश्र क्रमांकन}
+ref_ch: {en: ch., hi: अ.}
+ref_p: {en: p., hi: पृ.}
+ref_v: {en: v., hi: श्लो.}
+ref_item: {en: item, hi: क्र.}
 avakhada: {en: Avakhada chakra, hi: अवकहड़ा चक्र}
 av_varna: {en: Varna, hi: वर्ण}
 av_yoni: {en: Yoni, hi: योनि}

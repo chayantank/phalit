@@ -24,7 +24,9 @@ String ruleText(RuleItem r, bool hi) => hi && r.textHi.isNotEmpty ? r.textHi : r
 String bookOf(RuleSource s) => s.book.split(',').first.trim();
 
 /// A citation ("Phaladeepika 26.3", or a book alone) with the book named in the UI language where the app has that
-/// name: "फलदीपिका 26.3" in Hindi. The verse stays; other books stay as written. Same as cite_in in report_rs.
+/// name: "फलदीपिका 26.3", "B.V. Raman ch. XX p. 110" -> "बी.वी. रमन अ. XX पृ. 110" in Hindi. The numbers stay, the
+/// words around them (ch., p., v., item, Mishra numbering) follow the UI language; other books stay as written. Same
+/// as cite_in in report_rs.
 String bookIn(L l, String cite) {
   for (final (en, name) in [
     ('Brihat Parashara Hora Shastra', l.reportBookBphs),
@@ -32,8 +34,24 @@ String bookIn(L l, String cite) {
     ('Brihat Jataka', l.timeBrihatJataka),
     ('Surya Siddhanta', l.strengthSuryaSiddhanta),
     ('Muhurta Chintamani', l.bookMuhurtaChintamani),
+    ('B.V. Raman', l.v102dBookRaman),
+    ('Brihat Samhita', l.v102dBookBrihatSamhita),
+    ('Saravali', l.v102dBookSaravali),
+    ('Laghu Parashari', l.v102dBookLaghuParashari),
+    ('Jataka Parijata', l.v102dBookJatakaParijata),
+    ('Adawal', l.v102dBookAdawal),
+    ('Monier-Williams', l.v102dBookMonierWilliams),
+    ('Sewell and Dikshit', l.v102dBookSewellDikshit),
+    ('P.V.R. Narasimha Rao', l.v102dBookNarasimhaRao),
   ]) {
-    if (cite.startsWith(en)) return name + cite.substring(en.length);
+    if (!cite.startsWith(en)) continue;
+    final r = cite
+        .substring(en.length)
+        .replaceAll('(Mishra numbering)', '(${l.v102dRefMishra})')
+        .replaceAll('ch.', l.v102dRefChapter)
+        .replaceAll(' p. ', ' ${l.v102dRefPage} ')
+        .replaceAll(' item ', ' ${l.v102dRefItem} ');
+    return name + (r.startsWith(' v.') ? ' ${l.v102dRefVerse}${r.substring(3)}' : r);
   }
   return cite;
 }

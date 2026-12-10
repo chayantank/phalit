@@ -9,6 +9,7 @@ import '../charts/kundli_chart.dart' show ChartHit;
 import '../data/db.dart';
 import '../data/engine.dart';
 import '../entry/birth_entry_dialog.dart' show showBirthEntry;
+import '../onboarding/first_run.dart' show HomePlacePicker;
 import '../l10n/app_localizations.dart';
 import '../settings/app_settings.dart' show AppSettings;
 import '../src/rust/api/rules.dart';
@@ -67,9 +68,7 @@ Widget kpView(Focused f, [ChartDb? db]) {
   final r = f.natal.rec;
   final home = db == null ? null : AppSettings.homePlaceIn(db);
   // a horary chart at the judging place, its clock time read there as the Now chart does (workspace nowRecord)
-  ChartRecord horary(double jd) {
-    final p = home ?? Place(id: r.placeId ?? 0, name: r.placeName.split(',').first, admin1: r.admin1,
-        country: r.country, lat: r.lat, lon: r.lon, population: 0, tz: r.tzZone);
+  ChartRecord Function(double) horaryAt(Place p) => (jd) {
     final utc = utcFromJd(jd);
     var (off, zone) = (0, p.tz);
     try {
@@ -81,10 +80,30 @@ Widget kpView(Focused f, [ChartDb? db]) {
       placeName: [p.name, ?p.admin1, ?p.country].join(', '), placeId: p.id == 0 ? null : p.id, lat: p.lat,
       lon: p.lon, country: p.country, admin1: p.admin1, tzZone: p.tz,
       tzChoice: {'label': zone, 'source_rule': 'iana:${p.tz}', 'offset': off}, utcOffsetS: off, jdUt: jd, profileId: 'kp');
+  };
+  final horary = horaryAt(home ?? Place(id: r.placeId ?? 0, name: r.placeName.split(',').first, admin1: r.admin1,
+      country: r.country, lat: r.lat, lon: r.lon, population: 0, tz: r.tzZone));
+  // another judging place for new questions (the astrologer away from home)
+  Future<ChartRecord Function(double)?> pickPlace(BuildContext context) async {
+    final l = L.of(context);
+    final p = await showDialog<Place>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.v102vHoraryPlace),
+        content: SizedBox(
+          width: 420,
+          child: HomePlacePicker(engine: f.engine, current: home, onPicked: (p) => Navigator.pop(ctx, p)),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel))],
+      ),
+    );
+    return p == null ? null : horaryAt(p);
   }
+
   return KpView(key: ValueKey('kp ${r.id}'), jdUt: r.jdUt, lat: r.lat, lon: r.lon, cursorJd: jdFromUtc(f.cursor),
       style: f.chart.style, trueNode: f.natal.profile.trueNode, db: db, clientId: r.kind == 'now' ? standaloneQuestions : r.id,
-      horaryRecord: db == null ? null : horary,
+      horaryRecord: db == null ? null : horary, pickHoraryPlace: db == null ? null : pickPlace,
+      initialTab: r.kind == 'now' ? 3 : 0, // the Now chart's KP is where standalone questions (1-249) are asked
       onCursor: f.onCursor == null ? null : (jd) => f.onCursor!(utcFromJd(jd)));
 }
 

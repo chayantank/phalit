@@ -12,6 +12,10 @@ import '../../l10n/glossary.g.dart';
 import '../../src/rust/api/time.dart' as rs;
 import '../../ui/ui.dart';
 
+/// The time cursor while it follows the clock (the shell moves it each minute); null once the user moved it. What
+/// shows "now" (the time pill, KP ruling planets) listens here, so the minute never rebuilds the whole workspace.
+final liveCursor = ValueNotifier<DateTime?>(null);
+
 /// Julian day (UT) of an instant.
 double jdOf(DateTime t) => t.toUtc().microsecondsSinceEpoch / 8.64e10 + 2440587.5;
 

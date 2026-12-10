@@ -2309,5 +2309,94 @@
         "type": "String"
       }
     }
+  },
+  "v102dManglik": "Manglik",
+  "@v102dManglik": {
+    "description": "Subject of the Manglik line on the match card (\"Manglik: neither has it\")"
+  },
+  "v102dBookRaman": "B.V. Raman",
+  "@v102dBookRaman": {
+    "description": "A book's author in source citations"
+  },
+  "v102dBookBrihatSamhita": "Brihat Samhita",
+  "@v102dBookBrihatSamhita": {
+    "description": "A book's name in source citations"
+  },
+  "v102dBookSaravali": "Saravali",
+  "@v102dBookSaravali": {
+    "description": "A book's name in source citations"
+  },
+  "v102dBookLaghuParashari": "Laghu Parashari",
+  "@v102dBookLaghuParashari": {
+    "description": "A book's name in source citations"
+  },
+  "v102dBookJatakaParijata": "Jataka Parijata",
+  "@v102dBookJatakaParijata": {
+    "description": "A book's name in source citations"
+  },
+  "v102dBookAdawal": "Adawal",
+  "@v102dBookAdawal": {
+    "description": "A book's author in source citations"
+  },
+  "v102dBookMonierWilliams": "Monier-Williams",
+  "@v102dBookMonierWilliams": {
+    "description": "A dictionary's author in source citations"
+  },
+  "v102dBookSewellDikshit": "Sewell and Dikshit",
+  "@v102dBookSewellDikshit": {
+    "description": "A book's authors in source citations"
+  },
+  "v102dBookNarasimhaRao": "P.V.R. Narasimha Rao",
+  "@v102dBookNarasimhaRao": {
+    "description": "A book's author in source citations"
+  },
+  "v102dRefMishra": "Mishra numbering",
+  "@v102dRefMishra": {
+    "description": "Which edition numbers the verses of a citation"
+  },
+  "v102dRefChapter": "ch.",
+  "@v102dRefChapter": {
+    "description": "Chapter, abbreviated, in a citation (\"ch. XX\")"
+  },
+  "v102dRefPage": "p.",
+  "@v102dRefPage": {
+    "description": "Page, abbreviated, in a citation (\"p. 110\")"
+  },
+  "v102dRefVerse": "v.",
+  "@v102dRefVerse": {
+    "description": "Verse, abbreviated, in a citation (\"v.12\")"
+  },
+  "v102dRefItem": "item",
+  "@v102dRefItem": {
+    "description": "Item number in a citation (\"item 3\")"
+  },
+  "v102vEventChoose": "Choose event",
+  "v102vEventSearch": "Search events",
+  "v102vEventCommon": "Common questions",
+  "v102vEventAll": "All events",
+  "v102vEventNeeded": "Choose the event this question is about to see its verdict.",
+  "v102vHoraryName": "Horary {n}",
+  "@v102vHoraryName": {"placeholders": {"n": {"type": "int"}}},
+  "v102vHoraryPlace": "Place of judgment",
+  "v102vHoraryPlaceChange": "Change place",
+  "v102vHoraryNumbered": "KP horary (1–249)",
+  "v102vFrozen": "Frozen",
+  "v102vAllMahas": "All mahadashas",
+  "v102dPlaceHindi": "Hindi name",
+  "@v102dPlaceHindi": {
+    "description": "Chart form: the place's name in Hindi, shown in Hindi mode and Hindi reports"
+  },
+  "v102dPlaceHindiSuggest": "Suggestion: {name} — use",
+  "@v102dPlaceHindiSuggest": {
+    "description": "Chart form: a Devanagari reading of the place name the user can take with one tap",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "v102dPlaceHindiHelp": "Empty: the English name is shown in Hindi too.",
+  "@v102dPlaceHindiHelp": {
+    "description": "Chart form: what an empty Hindi place name means"
   }
 }

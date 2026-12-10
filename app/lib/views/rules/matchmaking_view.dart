@@ -215,11 +215,12 @@ class MatchmakingView extends StatelessWidget {
         ToneText(m.auspicious ? l.uxCMatchGood(pts(m.total)) : l.uxCMatchBad(pts(m.total)),
             m.auspicious ? Tone.good : Tone.bad, style: tt.titleMedium),
         const SizedBox(height: Space.xs),
+        // the subject first: "मांगलिक: किसी में नहीं" reads alone, under the score
         m.manglikCancelled
-            ? ToneText(l.rulesManglikBoth, Tone.good)
+            ? ToneText('${l.v102dManglik}: ${l.rulesManglikBoth}', Tone.good)
             : m.manglikDosha
-                ? ToneText(l.rulesManglikOne, Tone.bad)
-                : Text(l.rulesManglikNeither, style: tt.bodySmall),
+                ? ToneText('${l.v102dManglik}: ${l.rulesManglikOne}', Tone.bad)
+                : Text('${l.v102dManglik}: ${l.rulesManglikNeither}', style: tt.bodySmall),
         const SizedBox(height: Space.m),
         KeyValueList([
           ('$g · ${t.planet('moon')}', moon(m.groomMoon)),

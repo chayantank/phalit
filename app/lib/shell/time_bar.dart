@@ -52,12 +52,23 @@ String stepName(L l, Terms t, int i) => switch (timeSteps[i]) {
     };
 
 mixin TimeCursor<T extends StatefulWidget> on State<T> {
-  DateTime cursor = DateTime.now().toUtc();
+  DateTime _cursor = DateTime.now().toUtc();
   int step = 2; // index into [timeSteps]: 1 day
+
+  /// The time cursor. Set to now it follows the clock ([liveCursor], a minute at a time) until set elsewhere: then it
+  /// stays there (frozen) until set to now again.
+  DateTime get cursor => _cursor;
+  set cursor(DateTime t) {
+    _cursor = t;
+    liveCursor.value = t.difference(DateTime.now().toUtc()).inMilliseconds.abs() < 1000 ? t : null;
+  }
+
+  /// Following the clock (not moved by the user).
+  bool get following => liveCursor.value != null;
 
   /// Rectify mode: the chart whose birth time the bar moves, and its record as saved.
   ({OpenChart chart, ChartRecord original})? rectifying;
-  Timer? _play, _live;
+  Timer? _play, _live, _minute;
   bool get playing => _play != null;
   bool get live => _live != null;
 
@@ -67,9 +78,28 @@ mixin TimeCursor<T extends StatefulWidget> on State<T> {
   ChartDb get db;
 
   @override
+  void initState() {
+    super.initState();
+    liveCursor.value = _cursor;
+    _minute = Timer.periodic(const Duration(seconds: 10), (_) => _tick());
+  }
+
+  /// A new minute while following the clock: the cursor moves to it without a rebuild (the pill and the ruling
+  /// planets listen to [liveCursor]; everything else picks it up at its next build).
+  void _tick() {
+    final was = liveCursor.value, now = DateTime.now().toUtc();
+    if (was == null || _play != null || rectifying != null || was.minute == now.minute && now.difference(was).inMinutes < 1) {
+      return;
+    }
+    _cursor = now;
+    liveCursor.value = now;
+  }
+
+  @override
   void dispose() {
     _play?.cancel();
     _live?.cancel();
+    _minute?.cancel();
     super.dispose();
   }
 
@@ -250,13 +280,13 @@ mixin TimeCursor<T extends StatefulWidget> on State<T> {
       visualDensity: VisualDensity.compact,
     );
     final secs = !_coarse.contains(timeSteps[step]);
-    final String moment;
-    if (r != null) {
-      final b = r.chart.rec;
-      moment = '${dateTime(naive(b.birthLocal), seconds: true)} ${zoneAbbr('${b.tzChoice?['label'] ?? b.tzZone}', b.utcOffsetS)}';
-    } else {
-      final w = atHome(cursor);
-      moment = '${dateTime(w.local, seconds: secs)} ${w.zone}';
+    String moment() {
+      if (r != null) {
+        final b = r.chart.rec;
+        return '${dateTime(naive(b.birthLocal), seconds: true)} ${zoneAbbr('${b.tzChoice?['label'] ?? b.tzZone}', b.utcOffsetS)}';
+      }
+      final w = atHome(liveCursor.value ?? cursor); // following the clock: its minute, without a rebuild
+      return '${dateTime(w.local, seconds: secs)} ${w.zone}';
     }
     final bar = Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
@@ -277,7 +307,10 @@ mixin TimeCursor<T extends StatefulWidget> on State<T> {
         btn(Icons.chevron_left, l.stepBack, Act.stepBack, () => moveCursor(-1)),
         Semantics(
           label: r != null ? l.timeMovingBirth : l.timeCursor,
-          child: Text(moment, style: tt.labelLarge!.merge(tabular)),
+          child: ValueListenableBuilder(
+            valueListenable: liveCursor,
+            builder: (_, _, _) => Text(moment(), style: tt.labelLarge!.merge(tabular)),
+          ),
         ),
         btn(Icons.chevron_right, l.stepForward, Act.stepFwd, () => moveCursor(1)),
         btn(Icons.keyboard_double_arrow_right, l.bigStepForward, Act.bigStepFwd, () => moveCursor(1, big: true)),

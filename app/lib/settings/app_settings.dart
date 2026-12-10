@@ -82,7 +82,8 @@ class AppSettings extends ChangeNotifier {
     final v = db.setting('home_place') ?? '';
     if (v.isEmpty) return null;
     final m = jsonDecode(v) as Map<String, dynamic>;
-    return Place(id: m['id'] as int, name: m['name'] as String, admin1: m['admin1'] as String?,
+    // the atlas entry carries the Hindi names (the setting keeps only the English ones)
+    return ChartDb.resolvePlace?.call(m['id'] as int) ?? Place(id: m['id'] as int, name: m['name'] as String, admin1: m['admin1'] as String?,
         country: m['country'] as String?, lat: m['lat'] as double, lon: m['lon'] as double, population: 0,
         tz: m['tz'] as String);
   }

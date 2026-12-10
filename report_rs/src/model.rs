@@ -493,17 +493,40 @@ pub fn citation(book: &str, r: &str) -> String {
 }
 
 /// A citation with its book named in `lang` where labels.yaml has that name (book_*): "Phaladeepika 26.3" ->
-/// "फलदीपिका 26.3". The verse stays; other books stay as written. Same as bookIn in app/lib/views/rules/labels.dart.
+/// "फलदीपिका 26.3", "B.V. Raman ch. XX p. 110" -> "बी.वी. रमन अ. XX पृ. 110". The numbers stay, the words around
+/// them (ch., p., v., item, Mishra numbering) follow `lang`; other books stay as written. Same as bookIn in
+/// app/lib/views/rules/labels.dart.
 pub fn cite_in(c: String, lang: &str) -> String {
-    const BOOKS: [(&str, &str); 5] = [
+    const BOOKS: [(&str, &str); 14] = [
         ("Brihat Parashara Hora Shastra", "book_bphs"),
         ("Phaladeepika", "book_pd"),
         ("Brihat Jataka", "book_bj"),
         ("Surya Siddhanta", "book_ss"),
         ("Muhurta Chintamani", "book_mc"),
+        ("B.V. Raman", "book_raman"),
+        ("Brihat Samhita", "book_bs"),
+        ("Saravali", "book_sar"),
+        ("Laghu Parashari", "book_lp"),
+        ("Jataka Parijata", "book_jp"),
+        ("Adawal", "book_adawal"),
+        ("Monier-Williams", "book_mw"),
+        ("Sewell and Dikshit", "book_sd"),
+        ("P.V.R. Narasimha Rao", "book_pvr"),
     ];
     match BOOKS.iter().find(|(en, _)| c.starts_with(en)) {
-        Some((en, key)) => format!("{}{}", label(key, lang), &c[en.len()..]),
+        Some((en, key)) => {
+            let l = |k| label(k, lang);
+            let r = c[en.len()..]
+                .replace("(Mishra numbering)", &format!("({})", l("ref_mishra")))
+                .replace("ch.", &l("ref_ch"))
+                .replace(" p. ", &format!(" {} ", l("ref_p")))
+                .replace(" item ", &format!(" {} ", l("ref_item")));
+            let r = match r.strip_prefix(" v.") {
+                Some(v) => format!(" {}{v}", l("ref_v")),
+                None => r,
+            };
+            format!("{}{r}", l(key))
+        }
         None => c,
     }
 }

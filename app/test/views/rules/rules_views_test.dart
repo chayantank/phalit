@@ -164,7 +164,17 @@ void main() {
     expect(bookIn(hi, 'Brihat Parashara Hora Shastra 80.47'), 'बृहत् पाराशर होरा शास्त्र 80.47');
     expect(bookIn(hi, 'Brihat Jataka 19.1'), 'बृहज्जातक 19.1');
     expect(bookIn(hi, 'Muhurta Chintamani'), 'मुहूर्त चिंतामणि'); // the source filter: a book alone
-    expect(bookIn(hi, 'B.V. Raman ch. XIX p. 91'), 'B.V. Raman ch. XIX p. 91'); // no Hindi name in the app
+    expect(bookIn(hi, 'B.V. Raman ch. XIX p. 91'), 'बी.वी. रमन अ. XIX पृ. 91');
+    expect(bookIn(hi, 'B.V. Raman ch. XIV p. 12 item 3'), 'बी.वी. रमन अ. XIV पृ. 12 क्र. 3');
+    expect(bookIn(hi, 'Saravali 34.2'), 'सारावली 34.2');
+    expect(bookIn(hi, 'Brihat Samhita 68.1-2'), 'बृहत् संहिता 68.1-2');
+    expect(bookIn(hi, 'Jataka Parijata 7.10'), 'जातक पारिजात 7.10');
+    expect(bookIn(hi, 'Laghu Parashari v.12-14 (ch.3)'), 'लघु पाराशरी श्लो.12-14 (अ.3)');
+    expect(bookIn(hi, 'Adawal p. 94 (6.21)'), 'अदावल पृ. 94 (6.21)');
+    expect(bookIn(hi, 'Brihat Parashara Hora Shastra (Mishra numbering) 32.13'),
+        'बृहत् पाराशर होरा शास्त्र (मिश्र क्रमांकन) 32.13');
+    expect(bookIn(en, 'B.V. Raman ch. XIX p. 91'), 'B.V. Raman ch. XIX p. 91');
+    expect(bookIn(en, 'Laghu Parashari v.12-14 (ch.3)'), 'Laghu Parashari v.12-14 (ch.3)');
     expect(bookIn(en, 'Phaladeepika 26.3'), 'Phaladeepika 26.3');
   });
 

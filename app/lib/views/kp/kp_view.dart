@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../charts/kundli_chart.dart';
-import '../../data/db.dart' show ChartDb, ChartRecord, HoraryEntry;
+import '../../data/db.dart' show ChartDb, ChartRecord, HoraryEntry, placeTextOf;
 import '../../l10n/app_localizations.dart';
 import '../../src/rust/api/kp.dart';
 import '../../ui/ui.dart';
 import 'kp_cusps.dart';
 import 'kp_ephemeris.dart';
 import 'kp_panels.dart';
-import '../time/time_common.dart' show dateOfJd, jdOf;
+import '../time/time_common.dart' show dateOfJd, jdOf, liveCursor;
 import 'kp_promise.dart';
 
 /// The client id of horary questions asked without a client chart (from the Now chart): `horary.client_id` is free
@@ -22,7 +22,7 @@ const standaloneQuestions = '';
 class KpView extends StatefulWidget {
   const KpView({super.key, required this.jdUt, required this.lat, required this.lon, required this.cursorJd,
       this.style = ChartStyle.north, this.onCursor, this.initialTab = 0, this.trueNode = false, this.db, this.clientId,
-      this.horaryRecord, this.clock = DateTime.now});
+      this.horaryRecord, this.pickHoraryPlace, this.clock = DateTime.now});
   final double jdUt, lat, lon, cursorJd;
   final ChartStyle style;
   final bool trueNode;
@@ -37,6 +37,9 @@ class KpView extends StatefulWidget {
 
   /// The horary chart for a moment at the judging place (its lat/lon are used); null: the chart's place, not saved.
   final ChartRecord Function(double jdUt)? horaryRecord;
+
+  /// Asks for another place to judge new questions at: the horary chart builder for it, or null (cancelled).
+  final Future<ChartRecord Function(double jdUt)?> Function(BuildContext context)? pickHoraryPlace;
 
   /// The time now (tests fix it): a new question's moment is the time of asking, not the time cursor's.
   final DateTime Function() clock;
@@ -54,6 +57,9 @@ class _KpViewState extends State<KpView> {
   double? asked; // a new question's moment (UT JD): stamped when it is entered, again on save unless [askedSet]
   bool askedSet = false; // the user picked the moment: saving keeps it
   (String, String, String)? verdict; // the horary promise shown: event, author, verdict
+  String? event; // what the question is about (its verdict is judged for it); null: not chosen yet
+  ChartRecord Function(double jdUt)? placeOverride; // new questions judged at a place the user picked
+  ChartRecord Function(double jdUt)? get recordAt => placeOverride ?? widget.horaryRecord;
 
   @override
   void dispose() {
@@ -101,8 +107,9 @@ class _KpViewState extends State<KpView> {
       '${ayanamsas(l)[ayanamsa]} $aya', l.shellHousesPlacidus, '${l.node} ${nodeName(l)}',
       '${l.kpRpOrder} ${rpOrder == 'ksk' ? l.kpKsk : l.kpPopular}', if (level5) l.kpLevel5Toggle,
     ].join(' · ');
-    return KpRulingHero(
-      jdUt: jd ?? widget.cursorJd, lat: lat ?? widget.lat, lon: lon ?? widget.lon, order: rpOrder,
+    // at the time cursor, following the clock a minute at a time while it does (no rebuild of the view)
+    Widget at(double cursorJd) => KpRulingHero(
+      jdUt: jd ?? cursorJd, lat: lat ?? widget.lat, lon: lon ?? widget.lon, order: rpOrder,
       aspectMode: aspectMode, sunrise: sunrise, ayanamsa: ayanamsa, trueNode: widget.trueNode,
       onNow: now == null || jd != null ? null : () => now(jdOf(DateTime.now())),
       below: [
@@ -134,12 +141,50 @@ class _KpViewState extends State<KpView> {
         ]),
       ],
     );
+    // one widget type whatever [jd]: a type change here would rebuild the form under it and drop its focus
+    return ValueListenableBuilder(
+      valueListenable: liveCursor,
+      builder: (_, live, _) => at(live == null ? widget.cursorJd : jdOf(live)),
+    );
   }
 
-  Widget promise(KpInput i, {HoraryEntry? from, bool log = false}) => KpPromisePanel(
-      key: ValueKey(from?.chartId), input: i, cursorJd: widget.cursorJd, rpOrder: rpOrder, sunrise: sunrise,
-      onCursor: widget.onCursor, event: from?.event, author: from?.author,
-      onVerdict: log ? (e, a, v) => verdict = (e, a, v) : null);
+  Widget promise(KpInput i) =>
+      KpPromisePanel(input: i, cursorJd: widget.cursorJd, rpOrder: rpOrder, sunrise: sunrise, onCursor: widget.onCursor);
+
+  /// The horary question's promise: always for its own [event], never the वचन tab's or a default one.
+  Widget horaryPromise(KpInput i, String event, HoraryEntry? from, bool log) => KpPromisePanel(
+      key: ValueKey('${from?.chartId} $event'), input: i, cursorJd: widget.cursorJd, rpOrder: rpOrder, sunrise: sunrise,
+      onCursor: widget.onCursor, event: event, author: from?.event == event ? from?.author : null, fixedEvent: true,
+      onVerdict: log ? judged : null);
+
+  /// The panel judged the question: a saved one keeps its event's verdict (and the author picked) in the log.
+  void judged(String e, String a, String v) {
+    verdict = (e, a, v);
+    final o = opened;
+    if (o == null || o.event != e || (o.author == a && o.verdict == v)) return;
+    widget.db!.setHoraryEvent(o.chartId, e, a, v);
+    // told during the panel's build: the log redraws after it
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => opened = reload(o.chartId));
+    });
+  }
+
+  HoraryEntry reload(String chartId) => widget.db!.horaryFor(widget.clientId!).firstWhere((x) => x.chartId == chartId);
+
+  /// The user picked what the question is about; a saved question keeps it (judged again by its panel).
+  Future<void> chooseEvent() async {
+    final e = await pickKpEvent(context, current: event);
+    if (e == null || !mounted) return;
+    setState(() {
+      event = e;
+      stamp();
+      final o = opened;
+      if (o != null && o.event != e) {
+        widget.db!.setHoraryEvent(o.chartId, e, null, null);
+        opened = reload(o.chartId);
+      }
+    });
+  }
 
   /// Opens a saved question (or, with null, starts a new one at the cursor).
   void reopen(HoraryEntry? h) => setState(() {
@@ -147,6 +192,7 @@ class _KpViewState extends State<KpView> {
     asked = null;
     askedSet = false;
     horary = h?.number ?? 0;
+    event = h?.event;
     horaryText.text = h == null ? '' : '${h.number}';
     questionText.text = h?.question ?? '';
   });
@@ -177,25 +223,27 @@ class _KpViewState extends State<KpView> {
   void saveHorary() {
     if (!askedSet) asked = now(); // the time of asking is when it is saved, if the user set none
     final jd = asked!;
-    final v = verdict;
+    // the verdict shown, if it is this event's; the saved question's panel judges it again at the saved moment
+    final v = verdict?.$1 == event ? verdict : null;
     final q = questionText.text.trim();
-    // a horary chart in the folder Horary; name and folder are stored data (English), not UI text
-    final c = ChartRecord.fromJson(widget.horaryRecord!(jd).toJson()
-      ..['name'] = 'Horary $horary${q.isEmpty ? '' : ': $q'}'
+    // a horary chart in the folder Horary (stored data, English); its name is the user's, in the UI language
+    final c = ChartRecord.fromJson(recordAt!(jd).toJson()
+      ..['name'] = '${L.of(context).v102vHoraryName(horary)}${q.isEmpty ? '' : ': $q'}'
       ..['folder'] = 'Horary');
-    final h = HoraryEntry(clientId: widget.clientId!, number: horary, question: q, event: v?.$1, author: v?.$2,
+    final h = HoraryEntry(clientId: widget.clientId!, number: horary, question: q, event: event, author: v?.$2,
         verdict: v?.$3);
     widget.db!.saveHorary(c, h);
-    final saved = widget.db!.horaryFor(widget.clientId!).firstWhere((x) => x.chartId == c.id);
-    setState(() => opened = saved); // the "saved question of ..." tag confirms it
+    setState(() => opened = reload(c.id)); // the "saved question of ..." tag confirms it
   }
 
   Widget horaryTab(L l, String aya) {
     final o = opened;
     final jd = o?.jdUt ?? asked ?? widget.cursorJd; // a new question: the time it was entered
-    final rec = o == null ? widget.horaryRecord?.call(jd) : null;
+    final rec = o == null ? recordAt?.call(jd) : null;
     final (lat, lon) = o != null ? (o.lat, o.lon) : rec != null ? (rec.lat, rec.lon) : (widget.lat, widget.lon);
-    final place = o?.placeName ?? rec?.placeName.split(',').first;
+    // the place in the UI language (the saved chart's, or the one a new question is judged at)
+    final placed = o != null ? widget.db?.get(o.chartId) : rec;
+    final place = placed == null ? o?.placeName : placeTextOf(Terms.of(context), placed).split(',').first;
     final i = input(horary: horary, jd: jd, lat: lat, lon: lon);
     final canSave = widget.db != null && widget.clientId != null && widget.horaryRecord != null;
     final log = canSave ? widget.db!.horaryFor(widget.clientId!) : const <HoraryEntry>[];
@@ -206,6 +254,9 @@ class _KpViewState extends State<KpView> {
       null => '–',
       _ => l.kpVerdictUnknown,
     };
+    // "Service: qualified"; a question without its event asks for one rather than show another event's verdict
+    String judgment(HoraryEntry h) =>
+        h.event == null ? l.v102vEventChoose : '${l.kpEventName(h.event!)}: ${verdictText(h.verdict)}';
     return page([
       hero(l, aya, jd: o?.jdUt ?? asked, lat: lat, lon: lon), // ruling planets at the judgment's moment and place
       Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
@@ -224,6 +275,13 @@ class _KpViewState extends State<KpView> {
               horary = n >= 1 && n <= 249 ? n : 0;
             }),
           ),
+        ),
+        // what the question is about: the verdict is judged for this event only
+        OutlinedButton.icon(
+          key: const ValueKey('horaryEvent'),
+          onPressed: chooseEvent,
+          icon: const Icon(Icons.event_note_outlined, size: 18),
+          label: Text(event == null ? l.v102vEventChoose : '${l.kpEvent}: ${l.kpEventName(event!)}'),
         ),
         if (canSave)
           ConstrainedBox(
@@ -253,6 +311,15 @@ class _KpViewState extends State<KpView> {
             icon: const Icon(Icons.edit_calendar_outlined, size: 18),
             label: Text(l.horaryMomentChange),
           ),
+          if (widget.pickHoraryPlace != null)
+            TextButton.icon(
+              onPressed: () async {
+                final r = await widget.pickHoraryPlace!(context);
+                if (r != null && mounted) setState(() => placeOverride = r);
+              },
+              icon: const Icon(Icons.place_outlined, size: 18),
+              label: Text(l.v102vHoraryPlaceChange),
+            ),
         ],
       ]),
       if (o == null) Text(l.horaryMomentNote, style: Theme.of(context).textTheme.labelSmall),
@@ -285,7 +352,6 @@ class _KpViewState extends State<KpView> {
                     Col(l.date),
                     Col(l.kpHoraryNo, numeric: true),
                     Col(l.kpHoraryQuestion, fill: true),
-                    Col(l.kpEvent, priority: 2),
                     Col(l.kpVerdict, priority: 1),
                   ],
                   rows: [
@@ -295,18 +361,23 @@ class _KpViewState extends State<KpView> {
                           utDate(h.jdUt),
                           '${h.number}',
                           h.question.isEmpty ? '–' : h.question,
-                          h.event == null ? '–' : l.kpEventName(h.event!),
-                          verdictText(h.verdict),
+                          judgment(h),
                         ],
                         selected: h.chartId == o?.chartId,
                         onTap: () => reopen(h),
                         semanticLabel: '${utDate(h.jdUt)}, ${l.kpHorary} ${h.number}, ${h.question}, '
-                            '${h.event == null ? '' : l.kpEventName(h.event!)} ${verdictText(h.verdict)}. ${l.kpHoraryOpen}',
+                            '${judgment(h)}. ${l.kpHoraryOpen}',
                       ),
                   ],
                 ),
         ),
-      if (horary > 0) ...[KpBoard(input: i, style: widget.style), promise(i, from: o, log: canSave)],
+      if (horary > 0) ...[
+        KpBoard(input: i, style: widget.style),
+        if (event case final e?)
+          horaryPromise(i, e, o, canSave)
+        else
+          Notice(l.v102vEventNeeded, tone: Tone.neutral),
+      ],
     ]);
   }
 

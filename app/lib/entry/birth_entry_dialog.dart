@@ -134,6 +134,8 @@ class _BirthEntryState extends State<BirthEntry> {
   final _time = TextEditingController();
   final _unc = TextEditingController();
   final _place = TextEditingController();
+  /// The place's Hindi name (saved as place_name_hi): a real one, typed or confirmed here; empty shows the English.
+  final _placeHi = TextEditingController();
   final _lat = TextEditingController();
   final _lon = TextEditingController();
   final _offset = TextEditingController();
@@ -161,7 +163,7 @@ class _BirthEntryState extends State<BirthEntry> {
   /// The form as opened: anything else asks before it is thrown away.
   String? _start;
   String get _snapshot => [
-        for (final c in [_quick, _name, _date, _time, _unc, _place, _lat, _lon, _offset, _folder, _tags, _notes]) c.text,
+        for (final c in [_quick, _name, _date, _time, _unc, _place, _placeHi, _lat, _lon, _offset, _folder, _tags, _notes]) c.text,
         _sex, _kind, _accuracy, _profile, _picked?.id, _manual,
       ].join('\u0000');
   bool get _dirty => _start != null && _snapshot != _start;
@@ -202,6 +204,7 @@ class _BirthEntryState extends State<BirthEntry> {
         _lon.text = '${c.lon}';
         _offset.text = src == 'manual:LMT' ? 'LMT' : offset(c.utcOffsetS);
         _place.text = c.placeName;
+        _placeHi.text = c.placeNameHi ?? '';
       } else {
         // the atlas entry when the id is known (its Hindi name), else the place as stored; shown in the UI language
         // once the context is there (didChangeDependencies)
@@ -215,6 +218,7 @@ class _BirthEntryState extends State<BirthEntry> {
             Place(id: c.placeId ?? 0, name: c.placeName.split(',').first, admin1: c.admin1, country: c.country,
                 lat: c.lat, lon: c.lon, population: 0, tz: c.tzZone);
         _place.text = c.placeName;
+        _placeHi.text = c.placeNameHi?.isNotEmpty == true ? c.placeNameHi! : (atlas == null ? '' : hindiLabelOf(atlas) ?? '');
       }
       _resolve();
     }
@@ -318,6 +322,7 @@ class _BirthEntryState extends State<BirthEntry> {
   void _pick(Place p) {
     _picked = p;
     _place.text = placeLabel(p, hindi: Terms.of(context).hindi); // shown; the record keeps [_placeLabel]
+    _placeHi.text = hindiLabelOf(p) ?? ''; // a real name only; a guess is offered beside the field
     _hits = [];
     _resolve();
   }
@@ -373,6 +378,7 @@ class _BirthEntryState extends State<BirthEntry> {
       sex: _sex,
       birthLocal: '${ymd(t)}T${two(t.hour)}:${two(t.minute)}:${two(t.second)}',
       placeName: _manual ? p.name : _placeLabel(p),
+      placeNameHi: _placeHi.text.trim().isEmpty ? null : _placeHi.text.trim(),
       placeId: p.id == 0 ? null : p.id,
       lat: p.lat,
       lon: p.lon,
@@ -436,6 +442,11 @@ class _BirthEntryState extends State<BirthEntry> {
       }
     }
     if (!_manual) _lastPlace = _placeOrNull();
+    // a Hindi name the user gave an atlas place is remembered for later charts there (its GeoNames name is not)
+    if (_picked case final p? when !_manual && p.id != 0 && db != null) {
+      final hi = _placeHi.text.trim();
+      if (hi != (hindiLabelOf(p) ?? '')) db.rememberPlaceHindi(p.id, hi == geoHindiLabelOf(p) ? '' : hi);
+    }
     widget.onSave != null ? widget.onSave!(out) : Navigator.of(context).pop(out);
   }
 
@@ -456,13 +467,14 @@ class _BirthEntryState extends State<BirthEntry> {
                 contentPadding: EdgeInsets.zero,
                 title: Text(d.name),
                 subtitle: Text('${dateTime(naive(d.birthLocal))} · ${placeTextOf(t, d)}'),
-                trailing: TextButton(onPressed: () => Navigator.pop(c, d), child: Text(l.entryOpenExisting)),
+                // opening the chart already there is the likely wish: the filled button
+                trailing: FilledButton(onPressed: () => Navigator.pop(c, d), child: Text(l.entryOpenExisting)),
               ),
           ]),
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c), child: Text(l.entryKeepEditing)),
-          FilledButton(onPressed: () => Navigator.pop(c, out), child: Text(l.entrySaveAnyway)),
+          TextButton(onPressed: () => Navigator.pop(c, out), child: Text(l.entrySaveAnyway)),
         ],
       ),
     );
@@ -477,8 +489,13 @@ class _BirthEntryState extends State<BirthEntry> {
         builder: (c) => AlertDialog(
           title: Text(l.entryDiscardTitle),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.entryKeepEditing)),
-            FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l.entryDiscard)),
+            // the safe choice is the filled one; discarding is red text
+            TextButton(
+              onPressed: () => Navigator.pop(c, true),
+              style: TextButton.styleFrom(foregroundColor: Theme.of(c).colorScheme.error),
+              child: Text(l.entryDiscard),
+            ),
+            FilledButton(onPressed: () => Navigator.pop(c, false), child: Text(l.entryKeepEditing)),
           ],
         ),
       );
@@ -503,7 +520,11 @@ class _BirthEntryState extends State<BirthEntry> {
   Future<void> _pickTime() async {
     final t = parseTime(_time.text);
     final r = await showTimePicker(context: context,
-        initialTime: t == null ? const TimeOfDay(hour: 12, minute: 0) : TimeOfDay(hour: t.$1, minute: t.$2));
+        initialTime: t == null ? const TimeOfDay(hour: 12, minute: 0) : TimeOfDay(hour: t.$1, minute: t.$2),
+        // Hindi: a 24-hour clock, as the time is typed, not Flutter's English AM/PM toggle
+        builder: (c, child) => Terms.of(context).hindi
+            ? MediaQuery(data: MediaQuery.of(c).copyWith(alwaysUse24HourFormat: true), child: child!)
+            : child!);
     if (r == null) return;
     _time.text = '${two(r.hour)}:${two(r.minute)}';
     _resolve();
@@ -634,6 +655,7 @@ class _BirthEntryState extends State<BirthEntry> {
         key: _placeKey,
         child: !_manual ? _placeSearch(l, row, hintStyle, docked) : _manualPlace(l, row, field, eg),
       ),
+      if (_placeOrNull() != null) _placeHindi(l, row),
       // one tap for the last place used and the home place (nothing is filled in unasked)
       if (_old == null && _placeOrNull() == null && !_manual)
         Padding(
@@ -854,6 +876,29 @@ class _BirthEntryState extends State<BirthEntry> {
             ),
         ]),
       );
+
+  /// The place's Hindi name under the picker; when empty, a Devanagari reading of the atlas name to take in one tap.
+  Widget _placeHindi(L l, Widget Function(String, Widget) row) {
+    final guess = _manual || _picked == null ? null : hindiGuessOf(_picked!);
+    return row(
+      l.v102dPlaceHindi,
+      Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        TextField(
+          controller: _placeHi,
+          decoration: InputDecoration(helperText: _placeHi.text.trim().isEmpty ? l.v102dPlaceHindiHelp : null),
+          onChanged: (_) => setState(() {}),
+        ),
+        if (guess != null && _placeHi.text.trim().isEmpty)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              onPressed: () => setState(() => _placeHi.text = guess),
+              child: Text(l.v102dPlaceHindiSuggest(guess)),
+            ),
+          ),
+      ]),
+    );
+  }
 
   Widget _manualPlace(L l, Widget Function(String, Widget) row,
           Widget Function(TextEditingController, {String? hint, ValueChanged<String>? onChanged}) field,

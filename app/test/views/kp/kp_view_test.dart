@@ -216,6 +216,12 @@ void main() {
     expect(find.text('Enter a whole number from 1 to 249'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '100');
     await settleAll(tester);
+    // the question's event (no verdict before it is chosen)
+    expect(find.text('qualified'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('horaryEvent')));
+    await settleAll(tester);
+    await tester.tap(find.text('Marriage'));
+    await settleAll(tester);
     final c1 = row(tester, 0, 0); // the cusps come first
     expect(c1.sublist(1, 3), ['Le', '24°00′00″']);
     expect(c1.sublist(5), ['Su', 'Ve', 'Me', 'Me']);

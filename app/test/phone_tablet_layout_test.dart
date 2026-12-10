@@ -67,7 +67,7 @@ Future<void> _tab(WidgetTester t, int i) async {
 void main() {
   setUpAll(() => RustLib.init(externalLibrary: ExternalLibrary.open('rust/target/release/librust_lib_app.dylib')));
 
-  testWidgets('landscape phone: the chart fits the height beside its tables, tabs on a rail, dasha periods show',
+  testWidgets('landscape phone: the chart beside its tables wide enough for degrees, tabs on a rail, dasha periods show',
       (t) async {
     for (final text in [1.0, 2.0]) {
       await _app(t, const Size(915, 412), lang: 'hi', text: text);
@@ -75,8 +75,8 @@ void main() {
       expect(find.byType(NavigationBar), findsNothing);
       if (text == 1) {
         final chart = t.getRect(find.byType(KundliChart).first);
-        expect(chart.bottom, lessThanOrEqualTo(412));
-        expect(chart.width, greaterThan(200));
+        // as wide as portrait needs for degrees; taller than the screen, it scrolls in its column
+        expect(chart.width, greaterThanOrEqualTo(ChartLayout.degreeMinSide));
       }
       expect(find.byKey(const ValueKey('summary')), findsOneWidget);
       await _tab(t, 1);
@@ -145,6 +145,7 @@ void main() {
     expect(rows.length, greaterThanOrEqualTo(6));
     // every dasha system stays one tap away under More
     await _tab(t, 3);
+    await t.scrollUntilVisible(find.text('Dasha · periods'), 100);
     expect(find.text('Dasha · periods'), findsOneWidget);
     await _done(t);
   });

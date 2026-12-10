@@ -4051,4 +4051,96 @@ class LHi extends L {
   String dashaDaysLeftOn(int n, String lord, String level, String date) {
     return '$date को $lord $level: $n दिन शेष';
   }
+
+  @override
+  String get v102dManglik => 'मांगलिक';
+
+  @override
+  String get v102dBookRaman => 'बी.वी. रमन';
+
+  @override
+  String get v102dBookBrihatSamhita => 'बृहत् संहिता';
+
+  @override
+  String get v102dBookSaravali => 'सारावली';
+
+  @override
+  String get v102dBookLaghuParashari => 'लघु पाराशरी';
+
+  @override
+  String get v102dBookJatakaParijata => 'जातक पारिजात';
+
+  @override
+  String get v102dBookAdawal => 'अदावल';
+
+  @override
+  String get v102dBookMonierWilliams => 'मोनियर-विलियम्स';
+
+  @override
+  String get v102dBookSewellDikshit => 'सीवेल और दीक्षित';
+
+  @override
+  String get v102dBookNarasimhaRao => 'पी.वी.आर. नरसिम्हा राव';
+
+  @override
+  String get v102dRefMishra => 'मिश्र क्रमांकन';
+
+  @override
+  String get v102dRefChapter => 'अ.';
+
+  @override
+  String get v102dRefPage => 'पृ.';
+
+  @override
+  String get v102dRefVerse => 'श्लो.';
+
+  @override
+  String get v102dRefItem => 'क्र.';
+
+  @override
+  String get v102vEventChoose => 'घटना चुनें';
+
+  @override
+  String get v102vEventSearch => 'घटना खोजें';
+
+  @override
+  String get v102vEventCommon => 'आम प्रश्न';
+
+  @override
+  String get v102vEventAll => 'सभी घटनाएं';
+
+  @override
+  String get v102vEventNeeded =>
+      'निर्णय देखने के लिए चुनें कि प्रश्न किस घटना के बारे में है।';
+
+  @override
+  String v102vHoraryName(int n) {
+    return 'प्रश्न $n';
+  }
+
+  @override
+  String get v102vHoraryPlace => 'प्रश्न का स्थान';
+
+  @override
+  String get v102vHoraryPlaceChange => 'स्थान बदलें';
+
+  @override
+  String get v102vHoraryNumbered => 'के.पी. प्रश्न (1–249)';
+
+  @override
+  String get v102vFrozen => 'रोका गया';
+
+  @override
+  String get v102vAllMahas => 'सभी महादशाएं';
+
+  @override
+  String get v102dPlaceHindi => 'हिंदी नाम';
+
+  @override
+  String v102dPlaceHindiSuggest(String name) {
+    return 'सुझाव: $name — उपयोग करें';
+  }
+
+  @override
+  String get v102dPlaceHindiHelp => 'खाली: हिंदी में भी अंग्रेज़ी नाम दिखेगा।';
 }

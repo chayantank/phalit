@@ -10,7 +10,7 @@ import 'package:sqlite3/sqlite3.dart';
 import 'db.dart';
 
 /// Written into every backup. Keep in step with pubspec.yaml `version`.
-const appVersion = '1.0.1';
+const appVersion = '1.0.2';
 
 /// How many daily safety copies are kept.
 const keepDaily = 5;
@@ -20,6 +20,9 @@ String _ymd(DateTime d) =>
 
 /// `phalit-backup-2026-12-08.kundlidb`
 String backupFileName([DateTime? now]) => 'phalit-backup-${_ymd(now ?? DateTime.now())}.kundlidb';
+
+/// `phalit-charts-2026-12-08.csv`
+String csvFileName([DateTime? now]) => 'phalit-charts-${_ymd(now ?? DateTime.now())}.csv';
 
 /// A consistent copy of [db] at [path] (which must not exist), with a `kundli_backup` table naming the app and
 /// schema version it was made by.
@@ -214,8 +217,9 @@ String? dailyBackup(ChartDb db, Directory dir, {DateTime? now}) {
 
 /// Charts as CSV in the layout the CSV import reads (engine_rs/src/import.rs): name, date, time, place, lat, lon,
 /// tz (the stored UTC offset, so the birth moment round-trips exactly), gender, notes, tags (`;`-separated).
-/// Not carried: id, folder, accuracy, profile and overrides (use a backup or `.kundli.json` for those).
-String exportCsv(List<ChartRecord> charts) {
+/// The place as the UI shows it ([hindi]: Devanagari). Not carried: id, folder, accuracy, profile and overrides (use a
+/// backup or `.kundli.json` for those).
+String exportCsv(List<ChartRecord> charts, {bool hindi = false}) {
   String cell(Object? v) {
     final s = '${v ?? ''}';
     return s.contains(RegExp('[",\r\n]')) || s != s.trim() ? '"${s.replaceAll('"', '""')}"' : s;
@@ -231,7 +235,7 @@ String exportCsv(List<ChartRecord> charts) {
     'name,date,time,place,lat,lon,tz,gender,notes,tags',
     for (final c in charts)
       [
-        c.name, c.birthLocal.substring(0, 10), c.birthLocal.substring(11), c.placeName, c.lat, c.lon,
+        c.name, c.birthLocal.substring(0, 10), c.birthLocal.substring(11), c.placeFor(hindi: hindi), c.lat, c.lon,
         offset(c.utcOffsetS), c.sex ?? '', c.notes ?? '', c.tags.join(';'),
       ].map(cell).join(','),
   ].join('\r\n');

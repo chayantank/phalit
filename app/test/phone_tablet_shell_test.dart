@@ -124,7 +124,7 @@ void main() {
     await _tap(t, _dest(1));
     ws.update(() => ws.step = timeSteps.indexOf('tithi'));
     await _settle(t);
-    expect(find.text('Step Tithi ▾'), findsOneWidget);
+    expect(find.textContaining('Step Tithi ▾'), findsOneWidget);
     await _tap(t, find.byTooltip('Play'));
     expect(ws.playing, isTrue);
     await t.pump(const Duration(milliseconds: 300));

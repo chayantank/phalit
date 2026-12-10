@@ -1734,5 +1734,35 @@
         "type": "String"
       }
     }
-  }
+  },
+  "v102dManglik": "मांगलिक",
+  "v102dBookRaman": "बी.वी. रमन",
+  "v102dBookBrihatSamhita": "बृहत् संहिता",
+  "v102dBookSaravali": "सारावली",
+  "v102dBookLaghuParashari": "लघु पाराशरी",
+  "v102dBookJatakaParijata": "जातक पारिजात",
+  "v102dBookAdawal": "अदावल",
+  "v102dBookMonierWilliams": "मोनियर-विलियम्स",
+  "v102dBookSewellDikshit": "सीवेल और दीक्षित",
+  "v102dBookNarasimhaRao": "पी.वी.आर. नरसिम्हा राव",
+  "v102dRefMishra": "मिश्र क्रमांकन",
+  "v102dRefChapter": "अ.",
+  "v102dRefPage": "पृ.",
+  "v102dRefVerse": "श्लो.",
+  "v102dRefItem": "क्र.",
+  "v102vEventChoose": "घटना चुनें",
+  "v102vEventSearch": "घटना खोजें",
+  "v102vEventCommon": "आम प्रश्न",
+  "v102vEventAll": "सभी घटनाएं",
+  "v102vEventNeeded": "निर्णय देखने के लिए चुनें कि प्रश्न किस घटना के बारे में है।",
+  "v102vHoraryName": "प्रश्न {n}",
+  "@v102vHoraryName": {"placeholders": {"n": {"type": "int"}}},
+  "v102vHoraryPlace": "प्रश्न का स्थान",
+  "v102vHoraryPlaceChange": "स्थान बदलें",
+  "v102vHoraryNumbered": "के.पी. प्रश्न (1–249)",
+  "v102vFrozen": "रोका गया",
+  "v102vAllMahas": "सभी महादशाएं",
+  "v102dPlaceHindi": "हिंदी नाम",
+  "v102dPlaceHindiSuggest": "सुझाव: {name} — उपयोग करें",
+  "v102dPlaceHindiHelp": "खाली: हिंदी में भी अंग्रेज़ी नाम दिखेगा।"
 }

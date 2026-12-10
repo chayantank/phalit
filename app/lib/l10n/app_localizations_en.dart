@@ -4081,4 +4081,97 @@ class LEn extends L {
     );
     return '$_temp0 left in $lord $level on $date';
   }
+
+  @override
+  String get v102dManglik => 'Manglik';
+
+  @override
+  String get v102dBookRaman => 'B.V. Raman';
+
+  @override
+  String get v102dBookBrihatSamhita => 'Brihat Samhita';
+
+  @override
+  String get v102dBookSaravali => 'Saravali';
+
+  @override
+  String get v102dBookLaghuParashari => 'Laghu Parashari';
+
+  @override
+  String get v102dBookJatakaParijata => 'Jataka Parijata';
+
+  @override
+  String get v102dBookAdawal => 'Adawal';
+
+  @override
+  String get v102dBookMonierWilliams => 'Monier-Williams';
+
+  @override
+  String get v102dBookSewellDikshit => 'Sewell and Dikshit';
+
+  @override
+  String get v102dBookNarasimhaRao => 'P.V.R. Narasimha Rao';
+
+  @override
+  String get v102dRefMishra => 'Mishra numbering';
+
+  @override
+  String get v102dRefChapter => 'ch.';
+
+  @override
+  String get v102dRefPage => 'p.';
+
+  @override
+  String get v102dRefVerse => 'v.';
+
+  @override
+  String get v102dRefItem => 'item';
+
+  @override
+  String get v102vEventChoose => 'Choose event';
+
+  @override
+  String get v102vEventSearch => 'Search events';
+
+  @override
+  String get v102vEventCommon => 'Common questions';
+
+  @override
+  String get v102vEventAll => 'All events';
+
+  @override
+  String get v102vEventNeeded =>
+      'Choose the event this question is about to see its verdict.';
+
+  @override
+  String v102vHoraryName(int n) {
+    return 'Horary $n';
+  }
+
+  @override
+  String get v102vHoraryPlace => 'Place of judgment';
+
+  @override
+  String get v102vHoraryPlaceChange => 'Change place';
+
+  @override
+  String get v102vHoraryNumbered => 'KP horary (1–249)';
+
+  @override
+  String get v102vFrozen => 'Frozen';
+
+  @override
+  String get v102vAllMahas => 'All mahadashas';
+
+  @override
+  String get v102dPlaceHindi => 'Hindi name';
+
+  @override
+  String v102dPlaceHindiSuggest(String name) {
+    return 'Suggestion: $name — use';
+  }
+
+  @override
+  String get v102dPlaceHindiHelp =>
+      'Empty: the English name is shown in Hindi too.';
 }

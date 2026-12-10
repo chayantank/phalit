@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../../src/rust/api/kp.dart';
 import '../../ui/ui.dart';
+import '../rules/labels.dart' show bookIn;
 import '../slow.dart';
 import 'kp_panels.dart';
 
@@ -18,8 +19,11 @@ const authorLabels = {
 /// Event promise (cuspal sub lord) with its reason trail and citations, and ranked dasha periods.
 class KpPromisePanel extends StatefulWidget {
   const KpPromisePanel({super.key, required this.input, required this.cursorJd, required this.rpOrder,
-      required this.sunrise, this.onCursor, this.event, this.author, this.onVerdict});
+      required this.sunrise, this.onCursor, this.event, this.author, this.onVerdict, this.fixedEvent = false});
   final KpInput input;
+
+  /// The event is the question's own (a horary question): no event or sensitive chip here.
+  final bool fixedEvent;
 
   /// The event and author to open on (a reopened horary question); null: marriage, its first author.
   final String? event, author;
@@ -39,7 +43,7 @@ class KpPromisePanel extends StatefulWidget {
 }
 
 class _KpPromisePanelState extends State<KpPromisePanel> {
-  static final events = {for (final e in kpEvents().where((e) => e.authors.isNotEmpty)) e.id: e};
+  static final events = kpEventInfos;
   late String event = events.containsKey(widget.event) ? widget.event! : 'marriage';
   late String author = events[event]!.authors.contains(widget.author) ? widget.author! : events[event]!.authors.first;
   String? need; // null: the rule's own
@@ -55,22 +59,24 @@ class _KpPromisePanelState extends State<KpPromisePanel> {
     final shown = events.values.where((x) => sensitive || !x.sensitive || x.id == event);
     final input = widget.input;
     final options = Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
-      OptionChip(
-        label: l.kpEvent,
-        value: event,
-        items: {for (final x in shown) x.id: x.secondary ? '${l.kpEventName(x.id)} (${l.kpSecondary})' : l.kpEventName(x.id)},
-        onChanged: (v) => setState(() {
-          event = v;
-          author = events[v]!.authors.first;
-        }),
-      ),
-      FilterChip(label: Text(l.rulesSensitive), selected: sensitive, onSelected: (v) => setState(() {
-        sensitive = v;
-        if (!v && e.sensitive) {
-          event = 'marriage';
-          author = events[event]!.authors.first;
-        }
-      })),
+      if (!widget.fixedEvent) ...[
+        OptionChip(
+          label: l.kpEvent,
+          value: event,
+          items: {for (final x in shown) x.id: x.secondary ? '${l.kpEventName(x.id)} (${l.kpSecondary})' : l.kpEventName(x.id)},
+          onChanged: (v) => setState(() {
+            event = v;
+            author = events[v]!.authors.first;
+          }),
+        ),
+        FilterChip(label: Text(l.rulesSensitive), selected: sensitive, onSelected: (v) => setState(() {
+          sensitive = v;
+          if (!v && e.sensitive) {
+            event = 'marriage';
+            author = events[event]!.authors.first;
+          }
+        })),
+      ],
       OptionChip(label: l.kpAuthor, value: author, items: {for (final a in e.authors) a: authorLabels[a] ?? a},
           onChanged: (v) => setState(() => author = v)),
       OptionChip<String?>(label: l.kpNeedLabel, value: need, items: {null: l.kpNeedRule, 'any': l.kpNeedAny, 'all': l.kpNeedAll},
@@ -123,7 +129,7 @@ class _KpPromisePanelState extends State<KpPromisePanel> {
             KeyValueList([
               for (final c in p.citations)
                 (switch (c.role) { 'support' => l.kpSupportingHouses, 'negate' => l.kpNegatingHouses, _ => l.kpRule },
-                    '${c.book}, ${c.refs}${c.secondary ? ' · ${l.kpSecondary}' : ''}'),
+                    '${bookIn(l, c.book)}, ${c.refs}${c.secondary ? ' · ${l.kpSecondary}' : ''}'),
             ]),
           ]),
         );
@@ -176,5 +182,111 @@ class _KpPromisePanelState extends State<KpPromisePanel> {
       },
     );
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [options, const SizedBox(height: Space.m), body]);
+  }
+}
+
+/// The KP events with a rule (an author to judge by), by id.
+final kpEventInfos = {for (final e in kpEvents().where((e) => e.authors.isNotEmpty)) e.id: e};
+
+/// The events a horary question is most often about, first in the picker: job, marriage, health, money, property,
+/// travel, children, litigation, education.
+const commonEvents = [
+  'service', 'marriage', 'recovery', 'money_gain', 'property_purchase', 'foreign_travel', 'children',
+  'litigation_competition', 'education',
+];
+
+/// Asks which event a question is about: a search field, the common events first, then the rest by name. Sensitive
+/// events only with their toggle (on when [current] is one). Null: cancelled.
+Future<String?> pickKpEvent(BuildContext context, {String? current}) =>
+    showDialog<String>(context: context, builder: (_) => _EventPicker(current));
+
+class _EventPicker extends StatefulWidget {
+  const _EventPicker(this.current);
+  final String? current;
+
+  @override
+  State<_EventPicker> createState() => _EventPickerState();
+}
+
+class _EventPickerState extends State<_EventPicker> {
+  String query = '';
+  late bool sensitive = kpEventInfos[widget.current]?.sensitive ?? false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final tt = Theme.of(context).textTheme;
+    String name(KpEventInfo e) => e.secondary ? '${l.kpEventName(e.id)} (${l.kpSecondary})' : l.kpEventName(e.id);
+    final q = query.trim().toLowerCase();
+    final shown = [
+      for (final e in kpEventInfos.values)
+        if ((sensitive || !e.sensitive) && (q.isEmpty || name(e).toLowerCase().contains(q) || e.id.contains(q))) e,
+    ];
+    final common = [for (final id in commonEvents) ?shown.where((e) => e.id == id).firstOrNull];
+    final rest = shown.where((e) => !commonEvents.contains(e.id)).toList()..sort((a, b) => name(a).compareTo(name(b)));
+    Widget head(String s) => Padding(
+      padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.l, Space.xs),
+      child: Semantics(header: true, child: Text(s, style: tt.labelMedium)),
+    );
+    Widget tile(KpEventInfo e) => ListTile(
+      title: Text(name(e)),
+      selected: e.id == widget.current,
+      trailing: e.id == widget.current ? const Icon(Icons.check) : null,
+      onTap: () => Navigator.pop(context, e.id),
+    );
+    return Dialog(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440, maxHeight: 600),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.l, Space.l, Space.l, Space.s),
+              child: Text(l.v102vEventChoose, style: tt.titleMedium),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.l),
+              child: TextField(
+                decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: l.v102vEventSearch),
+                onChanged: (s) => setState(() => query = s),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, 0),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: FilterChip(
+                  label: Text(l.rulesSensitive),
+                  selected: sensitive,
+                  onSelected: (v) => setState(() => sensitive = v),
+                ),
+              ),
+            ),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  if (common.isNotEmpty && q.isEmpty) head(l.v102vEventCommon),
+                  for (final e in common) tile(e),
+                  if (rest.isNotEmpty && q.isEmpty) head(l.v102vEventAll),
+                  for (final e in rest) tile(e),
+                ],
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: Padding(
+                padding: const EdgeInsets.all(Space.s),
+                child: TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

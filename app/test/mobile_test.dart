@@ -12,6 +12,8 @@ import 'package:app/src/rust/frb_generated.dart';
 import 'package:app/reports/report_builder.dart';
 import 'package:app/views/rules/phal_view.dart';
 import 'package:app/views/time/panchang_view.dart';
+import 'package:app/views/time/transit_view.dart';
+import 'package:app/ui/ui.dart' show DenseTable;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -90,6 +92,8 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget); // back on the chart, More still selected
     expect(find.text('Strength (shadbala)'), findsOneWidget);
     await _back(t);
+    expect(find.byKey(const ValueKey('runningCard')), findsOneWidget); // Back on a tab: the Chart tab first
+    await _back(t);
     expect(find.text('Open charts'), findsOneWidget); // the list; the chart stays open
     expect(ws.open, hasLength(2)); // the Now chart and Ramesh Kumar
 
@@ -101,6 +105,60 @@ void main() {
     await _back(t);
     await _back(t);
     expect(find.text('Open charts'), findsOneWidget);
+    await _done(t);
+  });
+
+  testWidgets('phone: Back goes up the dasha levels, then to the Chart tab, then home', (t) async {
+    await _app(t, phone);
+    await _back(t);
+    await _tap(t, find.text('Ramesh Kumar'));
+    await _tap(t, find.text('Dasha').last);
+    expect(find.text('All mahadashas'), findsOneWidget);
+    // into the running antar's pratyantars, then Back: antars, maha dashas, the Chart tab, home
+    await _tap(t, find.descendant(of: find.byType(DenseTable), matching: find.byIcon(Icons.chevron_right)).first);
+    expect(find.textContaining(RegExp(r'^[A-Z][a-z]+ Antardasha$')), findsOneWidget);
+    await _back(t);
+    expect(find.textContaining(RegExp(r'^[A-Z][a-z]+ Antardasha$')), findsNothing);
+    expect(find.textContaining(RegExp(r'^[A-Z][a-z]+ Mahadasha$')), findsOneWidget);
+    await _back(t);
+    expect(find.textContaining(RegExp(r'^[A-Z][a-z]+ Mahadasha$')), findsNothing); // the maha dasha list
+    expect(find.byType(NavigationBar), findsOneWidget);
+    await _back(t);
+    expect(find.byKey(const ValueKey('runningCard')), findsOneWidget);
+    await _back(t);
+    expect(find.text('Open charts'), findsOneWidget);
+    await _done(t);
+  });
+
+  testWidgets('phone: the time pill follows the clock until moved, then says frozen with one tap back to now', (t) async {
+    final (_, ws) = await _app(t, phone);
+    await _back(t);
+    await _tap(t, find.text('Ramesh Kumar'));
+    await _tap(t, find.text('Transit').last);
+    // docked under the page: nothing scrolls under it
+    final pill = t.getRect(find.byKey(const ValueKey('timePill')));
+    expect(pill.top, greaterThanOrEqualTo(t.getRect(find.byType(TransitView)).bottom - 1));
+    expect(find.textContaining(RegExp(r'^Now · ')), findsOneWidget);
+    expect(find.byKey(const ValueKey('pillNow')), findsNothing);
+    // the minute ticks (no rebuild) and it still follows the clock
+    await t.pump(const Duration(seconds: 70));
+    expect(ws.following, isTrue);
+    await _tap(t, find.byTooltip('Step forward'));
+    expect(ws.following, isFalse);
+    expect(find.textContaining(RegExp(r'^Frozen · ')), findsOneWidget);
+    await _tap(t, find.byKey(const ValueKey('pillNow')));
+    expect(ws.following, isTrue);
+    expect(ws.cursor.difference(DateTime.now().toUtc()).inSeconds.abs(), lessThan(5));
+    await _done(t);
+  });
+
+  testWidgets('phone: numbered KP horary from home, without a client: the Now chart\'s question tab', (t) async {
+    await _app(t, phone);
+    await _back(t);
+    await _tap(t, find.byType(PopupMenuButton<VoidCallback>));
+    await _tap(t, find.text('KP horary (1–249)'));
+    expect(find.text('Horary number (1-249)'), findsOneWidget);
+    expect(find.byKey(const ValueKey('horaryEvent')), findsOneWidget);
     await _done(t);
   });
 

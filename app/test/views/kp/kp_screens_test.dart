@@ -132,16 +132,36 @@ void main() {
     await t.enterText(find.widgetWithText(TextField, 'Horary number (1-249)'), '100');
     await t.enterText(find.widgetWithText(TextField, 'Question'), 'Will the test job come?');
     await settleAll(t);
+    // no event yet: no verdict, the form asks for one
+    expect(find.text('Choose the event this question is about to see its verdict.'), findsOneWidget);
+    expect(find.text('Verdict'), findsNothing);
+    // the event picker: common events first, search narrows it
+    await t.tap(find.byKey(const ValueKey('horaryEvent')));
+    await settleAll(t);
+    expect(find.text('Common questions'), findsOneWidget);
+    expect(t.widget<Text>(find.descendant(of: find.byType(ListTile).first, matching: find.byType(Text))).data, 'Service');
+    await t.enterText(find.widgetWithText(TextField, 'Search events'), 'serv');
+    await settleAll(t);
+    expect(find.text('Marriage'), findsNothing);
+    await t.tap(find.text('Service'));
+    await settleAll(t);
+    expect(find.text('Event: Service'), findsOneWidget);
+    expect(find.text('Promise: Service'), findsOneWidget); // judged for the question's event, not marriage
     _now = _now.add(const Duration(minutes: 4)); // asked, then saved four minutes later: the moment is the save's
     await t.tap(find.text('Save question'));
     await settleAll(t);
     final log = db.horaryFor('client-1');
     expect(log.single.jdUt, closeTo(cursor + 4 / 1440, 1e-6));
     expect(log.single.number, 100);
-    expect((log.single.question, log.single.event, log.single.verdict), ('Will the test job come?', 'marriage', 'qualified'));
+    expect((log.single.question, log.single.event), ('Will the test job come?', 'service'));
+    expect(log.single.verdict, isNotNull);
     expect(db.get(log.single.chartId)!.kind, 'horary');
     expect(db.get(log.single.chartId)!.folder, 'Horary');
+    expect(db.get(log.single.chartId)!.name, 'Horary 100: Will the test job come?');
     expect(find.textContaining('Saved question of'), findsOneWidget);
+    final serviceVerdict = find.textContaining(RegExp(r'^Service: (yes|qualified|no|unknown)$'));
+    expect(serviceVerdict, findsOneWidget); // in the log: "Service: <its verdict>"
+    // a question saved without an event asks for one in the log
     await t.tap(find.text('New question'));
     await settleAll(t);
     await t.enterText(find.widgetWithText(TextField, 'Horary number (1-249)'), '37');
@@ -150,13 +170,24 @@ void main() {
     await t.tap(find.text('Save question'));
     await settleAll(t);
     expect(db.horaryFor('client-1').length, 2);
+    expect(find.text('Choose event'), findsNWidgets(2)); // the form's button and the log's row
+    // choosing it for the saved question judges it and keeps it
+    await t.tap(find.byKey(const ValueKey('horaryEvent')));
+    await settleAll(t);
+    await t.tap(find.text('Marriage'));
+    await settleAll(t);
+    final two = db.horaryFor('client-1').firstWhere((h) => h.number == 37);
+    expect(two.event, 'marriage');
+    expect(two.verdict, isNotNull);
+    expect(find.textContaining(RegExp(r'^Marriage: ')), findsOneWidget);
     await t.tap(find.text('New question'));
     await settleAll(t);
     expect(find.text('Save question'), findsOneWidget);
     await t.tap(find.text('Will the test job come?'));
     await settleAll(t);
     expect(find.widgetWithText(TextField, '100'), findsOneWidget);
-    expect(find.text('qualified'), findsNWidgets(3)); // the reopened verdict, and both in the log
+    expect(find.text('Event: Service'), findsOneWidget);
+    expect(find.text('Promise: Service'), findsOneWidget);
     if (_out != null) {
       await t.pump(const Duration(seconds: 6)); // the snack bar gone
       await t.ensureVisible(find.text('Horary questions for this chart'));
@@ -197,6 +228,11 @@ void main() {
             await pump(t, tab, hindi: hindi, s: s, text: text, db: ChartDb.memory());
             if (tab == 3) {
               await t.enterText(find.byType(TextField).first, '100');
+              await settleAll(t);
+              // the event picker, then its first common event: the question's promise
+              await t.tap(find.byKey(const ValueKey('horaryEvent')));
+              await settleAll(t);
+              await t.tap(find.byType(ListTile).first);
               await settleAll(t);
             }
             final e = t.takeException();

@@ -198,6 +198,8 @@ void main() {
       await shot(t, 'app_phal_360_${hindi ? 'hi' : 'en'}_dasha');
       await t.scrollUntilVisible(find.textContaining(hindi ? 'शनि ·' : 'Saturn ·'), 500, scrollable: find.byType(Scrollable).last);
       expect(t.takeException(), isNull);
+      // the sensitive chip and the notice scrolled away with the readings
+      expect(find.byType(FilterChip).hitTestable(), findsNothing);
       await shot(t, 'app_phal_360_${hindi ? 'hi' : 'en'}_gochar');
     }
   });

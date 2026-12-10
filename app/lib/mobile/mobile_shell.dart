@@ -23,6 +23,7 @@ import '../shell/panels.dart';
 import '../shell/shortcuts.dart' show Act;
 import '../shell/time_bar.dart' show stepName, stepOrder, timeSteps;
 import '../shell/workspace.dart';
+import '../views/time/time_common.dart' show liveCursor;
 import '../ui/ui.dart';
 
 bool get _touch => defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS;
@@ -91,6 +92,7 @@ class MobileShellState extends State<MobileShell> {
   OpenChart? _shown;
   bool _inspecting = false; // the Inspector sheet is up
   final _scaffold = GlobalKey<ScaffoldState>();
+  final _dasha = GlobalKey<DashaPanelState>(); // the Dasha tab's panel: Back goes up its levels first
 
   /// The phone's Chart tab, top to bottom: each card's ▾ swaps it, its ⋮ adds one below or removes it.
   // shortcut: kept for the session only; save it with the layouts if users ask for their own phone cards.
@@ -215,6 +217,7 @@ class MobileShellState extends State<MobileShell> {
           IconButton(tooltip: l.commandPalette, onPressed: () => ws.act(Act.palette), icon: const Icon(Icons.search)),
           _menu([
             (l.nowChart, ws.openNow),
+            (l.v102vHoraryNumbered, _horaryNow),
             (l.chartDatabase, ws.openDatabase),
             (l.flowImportCharts, () => openImport(ws.context, ws.db, ws.engine, ws.widget.settings.profileId)),
             ..._display(l),
@@ -278,6 +281,16 @@ class MobileShellState extends State<MobileShell> {
 
   String _born(ChartRecord r) => '${dateTime(naive(r.birthLocal))} · ${placeTextOf(Terms.of(context), r)}';
 
+  /// A numbered (1-249) KP horary without a client: the Now chart's KP page, on its question tab (logged as
+  /// standalone questions).
+  void _horaryNow() {
+    ws.openNow();
+    setState(() {
+      home = false;
+      view = ViewId.kp.index;
+    });
+  }
+
   void _focus(int i) {
     ws.update(() => ws.focus = i);
     setState(() => home = false);
@@ -296,7 +309,11 @@ class MobileShellState extends State<MobileShell> {
         builder: (context, c) => Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(width: math.min(c.maxHeight, c.maxWidth / 2), child: _swipe(f, ChartPanel(f))),
+            // wide enough for degrees (the portrait label rules), scrolling down where the height is shorter
+            SizedBox(
+              width: math.min(c.maxWidth / 2, math.max(c.maxHeight, 340)),
+              child: SingleChildScrollView(child: _swipe(f, ChartPanel(f))),
+            ),
             Expanded(
               child: ListView(
                 children: [
@@ -315,7 +332,7 @@ class MobileShellState extends State<MobileShell> {
         children: [_summary(context, f), for (var i = 0; i < cards.length; i++) _card(l, f, i)],
       ),
       // the running MD / AD / PD first; every dasha system is under More
-      1 => _DashaTab(f, band: _pillBand(context), page: _bigText(context) || (land && !tablet)),
+      1 => _DashaTab(f, panel: _dasha, page: _bigText(context) || (land && !tablet)),
       2 => transitView(f),
       _ => _more(l),
     };
@@ -338,7 +355,14 @@ class MobileShellState extends State<MobileShell> {
       tall: !tablet && land && tab == 2,
       list: tab == 1 || tab == 3 || (tab == 0 && (tablet || !land)),
     );
-    return Scaffold(
+    // Back on a phone: up the dasha levels first, then to the Chart tab, then home
+    return PopScope(
+      canPop: tab == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop || (tab == 1 && (_dasha.currentState?.up() ?? false))) return;
+        setState(() => tab = 0);
+      },
+      child: Scaffold(
       key: _scaffold,
       endDrawer: tablet
           ? Drawer(
@@ -420,6 +444,7 @@ class MobileShellState extends State<MobileShell> {
               onDestinationSelected: (i) => setState(() => tab = i),
               destinations: [for (final (i, t) in dests) NavigationDestination(icon: Icon(i), label: t)],
             ),
+      ),
     );
   }
 
@@ -688,7 +713,7 @@ class MobileShellState extends State<MobileShell> {
     );
   }
 
-  /// The settings line, the view, the time pill floating over it if [cursor]. With large text, or on a short
+  /// The settings line, the view, the time pill under it if [cursor]. With large text, or on a short
   /// landscape page ([tall]), that chrome would leave the view too little room: then the page scrolls and the view
   /// keeps a usable height (in landscape the dasha hero and all nine periods).
   Widget _framed(L l, Focused f, Widget view, bool cursor, {bool strip = true, bool tall = false, bool list = false}) =>
@@ -713,19 +738,13 @@ class MobileShellState extends State<MobileShell> {
           // typing (the horary number, a question): the pill would float over the fields above the keyboard. The raw
           // inset (a Scaffold body sees 0); the tree keeps its shape so the field keeps its focus
           final typing = (WidgetsBinding.instance.platformDispatcher.implicitView?.viewInsets.bottom ?? 0) > 0;
-          final mq = MediaQuery.of(context);
-          return Stack(
+          // the pill docked under the page, its room kept from the first frame: it never covers a chart or a heading
+          return Column(
             children: [
-              // every page's scroll ends a pill band lower (ui scrollPad, list views): its last rows clear the pill
-              MediaQuery(
-                data: mq.copyWith(padding: mq.padding.copyWith(bottom: mq.padding.bottom + _pillBand(context))),
-                child: page,
-              ),
+              Expanded(child: page),
               if (!typing)
-                Positioned(
-                  right: Space.l,
-                  bottom: Space.l,
-                  left: Space.l,
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(Space.l, Space.xs, Space.l, Space.xs),
                   child: Align(alignment: Alignment.centerRight, child: _timePill(context, c.maxWidth - 2 * Space.l)),
                 ),
             ],
@@ -760,6 +779,7 @@ class MobileShellState extends State<MobileShell> {
           ),
         tile(l.navReadings, () => openView(readingsView)),
         for (final v in first) tile(vs[v.index].$1, () => openView(v.index)),
+        tile(l.v102vHoraryNumbered, _horaryNow),
         for (var i = ViewId.facts.index; i < vs.length; i++)
           if (!first.contains(ViewId.values[i])) tile(vs[i].$1, () => openView(i)),
         tile(vs[ViewId.positions.index].$1, () => openView(ViewId.positions.index)),
@@ -833,22 +853,42 @@ class MobileShellState extends State<MobileShell> {
   /// The time cursor as a floating pill: ‹ the moment and its step › ; a tap on the moment
   /// opens [_timeSheet]. The moment shrinks rather than break inside the date.
   Widget _timePill(BuildContext context, double maxWidth) {
+    // "Now" while it follows the clock (its minute ticks here, no rebuild); moved, it says so and offers Now
+    return ValueListenableBuilder(
+      valueListenable: liveCursor,
+      builder: (context, live, _) => _pill(context, maxWidth, live),
+    );
+  }
+
+  Widget _pill(BuildContext context, double maxWidth, DateTime? live) {
     final l = L.of(context);
     final t = context.tokens;
     final tt = Theme.of(context).textTheme;
+    final at = zoned(atHome(live ?? ws.cursor));
+    // the Now button (moved only): its label at the text size, at least a control wide
+    final nowW = live != null
+        ? 0.0
+        : math.max(
+            t.control,
+            (TextPainter(
+              text: TextSpan(text: l.now, style: tt.labelLarge),
+              textDirection: TextDirection.ltr,
+              textScaler: MediaQuery.textScalerOf(context),
+            )..layout()).width + 2 * Space.s,
+          );
     return Material(
       color: t.panel,
-      shape: StadiumBorder(side: BorderSide(color: t.lineStrong)),
+      shape: StadiumBorder(side: BorderSide(color: live == null ? t.fg(Tone.warn) : t.lineStrong)),
       clipBehavior: Clip.antiAlias,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           IconButton(tooltip: l.stepBack, onPressed: () => ws.moveCursor(-1), icon: const Icon(Icons.chevron_left)),
           ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: math.max(0, maxWidth - 3 * t.control - 2)),
+            constraints: BoxConstraints(maxWidth: math.max(0, maxWidth - 3 * t.control - nowW - 2)),
             child: Semantics(
               button: true,
-              label: l.timeCursor,
+              label: '${l.timeCursor}, ${live == null ? l.v102vFrozen : l.now}',
               child: InkWell(
                 key: const ValueKey('timePill'),
                 onTap: () => _timeSheet(context),
@@ -860,13 +900,13 @@ class MobileShellState extends State<MobileShell> {
                     children: [
                       FittedBox(
                         fit: BoxFit.scaleDown,
-                        child: Text(zoned(atHome(ws.cursor)), maxLines: 1, style: tabular.copyWith(color: t.text)),
+                        child: Text(at, maxLines: 1, style: tabular.copyWith(color: t.text)),
                       ),
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          '${l.step} ${stepName(l, Terms.of(context), ws.step)} ▾',
-                          style: tt.labelSmall!.copyWith(color: t.accent),
+                          '${live == null ? l.v102vFrozen : l.now} · ${l.step} ${stepName(l, Terms.of(context), ws.step)} ▾',
+                          style: tt.labelSmall!.copyWith(color: live == null ? t.fg(Tone.warn) : t.accent),
                         ),
                       ),
                     ],
@@ -881,6 +921,20 @@ class MobileShellState extends State<MobileShell> {
             onPressed: ws.togglePlay,
             icon: Icon(ws.playing ? Icons.pause : Icons.play_arrow),
           ),
+          // moved: one tap back to now (and following the clock again)
+          if (live == null)
+            Tooltip(
+              message: l.shellJumpToNow,
+              child: TextButton(
+                key: const ValueKey('pillNow'),
+                onPressed: () => ws.act(Act.cursorNow),
+                style: TextButton.styleFrom(
+                  minimumSize: Size(t.control, t.control),
+                  padding: const EdgeInsets.symmetric(horizontal: Space.xs),
+                ),
+                child: Text(l.now),
+              ),
+            ),
         ],
       ),
     );
@@ -993,17 +1047,15 @@ class MobileShellState extends State<MobileShell> {
   }
 }
 
-/// Kept clear under a page for the floating time pill: the pill (taller at large text), its margin and a gap.
-double _pillBand(BuildContext context) =>
-    2 * Space.l + math.max(context.tokens.control, MediaQuery.textScalerOf(context).scale(38));
-
 /// The Dasha tab: it opens with the running period as the second visible row, and that row is never under the
-/// time pill ([band] stays clear for it). As a [page] (large text, landscape) it scrolls as one: the panel grows by
+/// time pill (docked under the page). As a [page] (large text, landscape) it scrolls as one: the panel grows by
 /// whatever its own lists would scroll, so nothing scrolls inside the page.
 class _DashaTab extends StatefulWidget {
-  const _DashaTab(this.f, {required this.band, required this.page});
+  const _DashaTab(this.f, {required this.panel, required this.page});
   final Focused f;
-  final double band;
+
+  /// The panel's, so the shell's Back can take it up a level.
+  final GlobalKey<DashaPanelState> panel;
   final bool page;
 
   @override
@@ -1011,7 +1063,6 @@ class _DashaTab extends StatefulWidget {
 }
 
 class _DashaTabState extends State<_DashaTab> {
-  final _panel = GlobalKey();
   double _extra = 0;
   int _passes = 0;
 
@@ -1022,7 +1073,7 @@ class _DashaTabState extends State<_DashaTab> {
   }
 
   void _fit() {
-    final root = _panel.currentContext;
+    final root = widget.panel.currentContext;
     if (!mounted || root == null) return;
     if (widget.page && _passes++ < 3) {
       var more = 0.0;
@@ -1057,33 +1108,20 @@ class _DashaTabState extends State<_DashaTab> {
     void table(Element e) => e.widget is DenseTable ? find(e) : e.visitChildren(table);
     // a frame later: DenseTable's own reveal jump and the panel's growth must settle first, or the row moves after
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _panel.currentContext == null) return;
+      if (!mounted || widget.panel.currentContext == null) return;
       row = null;
-      _panel.currentContext!.visitChildElements(table);
+      widget.panel.currentContext!.visitChildElements(table);
       if (row != null) Scrollable.ensureVisible(row!, alignment: 0.25);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    // the band, not the inherited padding, keeps the pill clear: an inner scroll view would take that padding
-    final panel = MediaQuery.removePadding(
-      context: context,
-      removeBottom: true,
-      child: DashaPanel(widget.f, key: _panel),
-    );
+    final panel = DashaPanel(widget.f, key: widget.panel);
     return LayoutBuilder(
       builder: (context, c) => widget.page
-          ? ListView(
-              padding: EdgeInsets.only(bottom: widget.band),
-              children: [SizedBox(height: c.maxHeight - widget.band + _extra, child: panel)],
-            )
-          : Column(
-              children: [
-                Expanded(child: panel),
-                SizedBox(height: widget.band),
-              ],
-            ),
+          ? ListView(children: [SizedBox(height: c.maxHeight + _extra, child: panel)])
+          : panel,
     );
   }
 }
@@ -1127,30 +1165,40 @@ class _MoreRightState extends State<_MoreRight> {
       onNotification: (n) => _on(n.metrics, n.context),
       child: NotificationListener<ScrollUpdateNotification>(
         onNotification: (n) => _on(n.metrics, n.context),
-        child: Stack(
+        // the › beside the scroller, never over a chip; a fade at the scroller's edge so the cut chip reads as "more"
+        child: Row(
           children: [
-            widget.child,
+            Expanded(
+              child: Stack(
+                children: [
+                  widget.child,
+                  if (_more)
+                    Positioned(
+                      right: 0,
+                      top: 0,
+                      bottom: 0,
+                      width: 24,
+                      child: IgnorePointer(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(colors: [bg.withValues(alpha: 0), bg]),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
             if (_more)
-              Positioned(
-                right: 0,
-                top: 0,
-                bottom: 0,
-                // a wide fade, so the cut chip reads as "more", and › that scrolls to it
-                child: Container(
-                  key: const ValueKey('moreRight'),
-                  width: 64,
-                  alignment: Alignment.centerRight,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: [bg.withValues(alpha: 0), bg.withValues(alpha: .9), bg],
-                        stops: const [0, .55, 1]),
-                  ),
-                  child: IconButton(
-                    tooltip: MaterialLocalizations.of(context).nextPageTooltip,
-                    onPressed: _next,
-                    icon: Icon(Icons.chevron_right, size: 20, color: tok.accent),
-                    constraints: const BoxConstraints.tightFor(width: 32),
-                    padding: EdgeInsets.zero,
-                  ),
+              ColoredBox(
+                key: const ValueKey('moreRight'),
+                color: bg,
+                child: IconButton(
+                  tooltip: MaterialLocalizations.of(context).nextPageTooltip,
+                  onPressed: _next,
+                  icon: Icon(Icons.chevron_right, size: 20, color: tok.accent),
+                  constraints: const BoxConstraints.tightFor(width: 32),
+                  padding: EdgeInsets.zero,
                 ),
               ),
           ],

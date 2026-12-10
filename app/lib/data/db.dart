@@ -6,6 +6,8 @@ import 'dart:math';
 import 'package:sqlite3/sqlite3.dart';
 
 import '../l10n/terms.dart';
+import '../src/rust/api/atlas.dart' show Place;
+import 'places.dart' show hindiLabelOf, userPlaceHindi;
 
 const _schema = '''
 CREATE TABLE IF NOT EXISTS charts (
@@ -30,6 +32,7 @@ CREATE TABLE IF NOT EXISTS profiles (id TEXT PRIMARY KEY, name TEXT NOT NULL, bu
 CREATE TABLE IF NOT EXISTS report_presets (id TEXT PRIMARY KEY, name TEXT NOT NULL, spec TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS layouts (id TEXT PRIMARY KEY, name TEXT NOT NULL, spec TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS place_names_hi (place_id INTEGER PRIMARY KEY, name_hi TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS charts_birth ON charts(birth_local);
 ''';
 
@@ -129,8 +132,8 @@ class ChartRecord {
     );
   }
 
-  /// The place as shown. Hindi: the atlas's Hindi name (stored, else looked up by [placeId] for unsaved charts such
-  /// as Now), else the stored name without ", IN". English: the stored name, or the atlas's English name when the
+  /// The place as shown. Hindi: a real Hindi name only (stored from the chart form, else the place id's user-given or
+  /// GeoNames one for unsaved charts such as Now), else the English name as stored without ", IN"; never a guess. English: the stored name, or the atlas's English name when the
   /// stored one is in Devanagari.
   String placeFor({required bool hindi}) {
     if (!hindi) {
@@ -139,8 +142,9 @@ class ChartRecord {
     }
     final h = placeNameHi ?? (placeId == null ? null : ChartDb.hindiPlace?.call(placeId!));
     if (h != null && h.isNotEmpty) return h;
-    // imported and older charts carry no place id: the atlas place of that name at those coordinates
-    final at = placeId == null && tzZone != 'manual' ? ChartDb.hindiPlaceAt?.call(placeName, lat, lon) : null;
+    // none stored (''), or no place id (imported and older charts: the atlas place of that name at those
+    // coordinates): a real Hindi name given since, else the English name
+    final at = tzZone != 'manual' ? ChartDb.hindiPlaceAt?.call(placeId, placeName, lat, lon) : null;
     return at ?? placeName.replaceFirst(RegExp(r',\s*[A-Z]{2}$'), '');
   }
 }
@@ -161,7 +165,7 @@ String newId() {
 }
 
 class ChartDb {
-  static const schemaVersion = 4;
+  static const schemaVersion = 6;
 
   ChartDb(this.db) {
     // a file from a newer app version may hold columns or meanings this one would overwrite
@@ -172,17 +176,32 @@ class ChartDb {
     }
     db.execute('PRAGMA busy_timeout = 3000;'); // a second window on the same file waits instead of failing
     db.execute('PRAGMA foreign_keys = ON;');
-    db.execute(_schema);
-    // version 1 files lack `pinned` (a local flag, not part of the chart record or .kundli.json)
-    final cols = db.select('PRAGMA table_info(charts)').map((r) => r['name']).toSet();
-    if (!cols.contains('pinned')) db.execute('ALTER TABLE charts ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0');
-    // version 2 files lack the Hindi place name: added, then filled from the atlas for charts picked from it
-    if (!cols.contains('place_name_hi')) db.execute('ALTER TABLE charts ADD COLUMN place_name_hi TEXT');
-    // version 3 files lack the chart a horary question was asked for (the KP view's log)
-    if (!db.select('PRAGMA table_info(horary)').any((r) => r['name'] == 'client_id')) {
-      db.execute('ALTER TABLE horary ADD COLUMN client_id TEXT');
+    // the whole upgrade in one transaction: a failure part way leaves the file as it was, never half upgraded
+    db.execute('BEGIN');
+    try {
+      db.execute(_schema);
+      // version 1 files lack `pinned` (a local flag, not part of the chart record or .kundli.json)
+      final cols = db.select('PRAGMA table_info(charts)').map((r) => r['name']).toSet();
+      if (!cols.contains('pinned')) db.execute('ALTER TABLE charts ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0');
+      // version 2 files lack the Hindi place name: added, then filled from the atlas for charts picked from it
+      if (!cols.contains('place_name_hi')) db.execute('ALTER TABLE charts ADD COLUMN place_name_hi TEXT');
+      // version 3 files lack the chart a horary question was asked for (the KP view's log)
+      if (!db.select('PRAGMA table_info(horary)').any((r) => r['name'] == 'client_id')) {
+        db.execute('ALTER TABLE horary ADD COLUMN client_id TEXT');
+      }
+      // up to version 4 a question's event was whatever the promise panel showed (marriage unless changed), never one
+      // chosen for the question: cleared, so the log asks for the event instead of showing another event's verdict
+      if (v < 5) db.execute('UPDATE horary SET event = NULL, verdict_cache = NULL');
+      // version 6 adds place_names_hi (in _schema): the Hindi names the user gave atlas places
+      db.execute('PRAGMA user_version = $schemaVersion');
+      db.execute('COMMIT');
+    } catch (_) {
+      db.execute('ROLLBACK');
+      rethrow;
     }
-    db.execute('PRAGMA user_version = $schemaVersion');
+    userPlaceHindi
+      ..clear()
+      ..addAll({for (final r in db.select('SELECT place_id, name_hi FROM place_names_hi')) r['place_id'] as int: r['name_hi'] as String});
     for (final r in db.select('SELECT id, place_id FROM charts WHERE place_id IS NOT NULL AND place_name_hi IS NULL')) {
       final h = hindiPlace?.call(r['place_id'] as int);
       if (h == null) break; // no atlas now: try again on the next open
@@ -190,17 +209,20 @@ class ChartDb {
     }
   }
 
-  /// The atlas's Hindi label of a place id ("जयपुर, राजस्थान"); '' when the atlas has none, null when there is no
-  /// atlas to ask. Set by [Engine].
+  /// The real Hindi label of a place id ([hindiLabelOf]: the user's, else GeoNames'); '' when it has none, null when
+  /// there is no atlas to ask. Set by [Engine].
   static String? Function(int placeId)? hindiPlace;
 
   /// The atlas's English label ("Jaipur, Rajasthan") of a place id, or without one of the place of that name at
   /// those coordinates; null when there is no atlas or no such place. Set by [Engine].
   static String? Function(int? placeId, String name, double lat, double lon)? englishPlace;
 
-  /// The atlas's Hindi label of the place named [name] near those coordinates (charts without a place id); null when
-  /// there is no atlas, no such place or no Hindi name. Set by [Engine].
-  static String? Function(String name, double lat, double lon)? hindiPlaceAt;
+  /// The real Hindi label ([hindiLabelOf]) of a place id, or without one of the place named [name] near those
+  /// coordinates. Null when there is no atlas, no such place or no real Hindi name. Set by [Engine].
+  static String? Function(int? placeId, String name, double lat, double lon)? hindiPlaceAt;
+
+  /// The atlas place of an id (null: unknown, or no atlas). Set by [Engine].
+  static Place? Function(int id)? resolvePlace;
 
   factory ChartDb.open(String path) => ChartDb(sqlite3.open(path));
   factory ChartDb.memory() => ChartDb(sqlite3.openInMemory());
@@ -283,8 +305,11 @@ class ChartDb {
     db.execute('BEGIN');
     try {
       for (final c in charts) {
-        // the Hindi name always follows the place id (a changed place must not keep the old one)
-        c.placeNameHi = c.placeId == null ? null : hindiPlace?.call(c.placeId!) ?? c.placeNameHi;
+        // a Hindi name typed or confirmed in the chart form stays; else the place id's real one (the form clears the
+        // field when the place changes, so a changed place never keeps the old name)
+        if (c.placeNameHi?.isNotEmpty != true) {
+          c.placeNameHi = c.placeId == null ? null : hindiPlace?.call(c.placeId!) ?? c.placeNameHi;
+        }
         final m = c.toJson()..remove('tags');
         for (final k in ['tz_choice', 'overrides']) {
           m[k] = m[k] == null ? null : jsonEncode(m[k]);
@@ -312,6 +337,17 @@ class ChartDb {
 
   /// Undo [trash].
   void restore(String id) => db.execute('UPDATE charts SET deleted_at = NULL WHERE id = ?', [id]);
+
+  /// Remembers [nameHi] as the Hindi label of atlas place [placeId] for later charts there ('' forgets it).
+  void rememberPlaceHindi(int placeId, String nameHi) {
+    if (nameHi.isEmpty) {
+      db.execute('DELETE FROM place_names_hi WHERE place_id = ?', [placeId]);
+      userPlaceHindi.remove(placeId);
+    } else {
+      db.execute('INSERT OR REPLACE INTO place_names_hi (place_id, name_hi) VALUES (?, ?)', [placeId, nameHi]);
+      userPlaceHindi[placeId] = nameHi;
+    }
+  }
 
   String? setting(String key) {
     final r = db.select('SELECT value FROM settings WHERE key = ?', [key]);
@@ -357,6 +393,10 @@ class ChartDb {
         'VALUES (?, ?, ?, ?, ?, ?, ?)', [chart.id, h.number, h.question, h.event, h.author, h.verdict, h.clientId]);
   }
 
+  /// Sets the event a saved horary question is judged for, with its author and verdict (null: not judged yet).
+  void setHoraryEvent(String chartId, String? event, String? author, String? verdict) => db.execute(
+      'UPDATE horary SET event = ?, author = ?, verdict_cache = ? WHERE chart_id = ?', [event, author, verdict, chartId]);
+
   /// The horary questions asked for [clientId], newest first (trashed horary charts left out).
   List<HoraryEntry> horaryFor(String clientId) => db
       .select('SELECT h.*, c.jd_ut, c.lat, c.lon, c.place_name FROM horary h JOIN charts c ON c.id = h.chart_id '
@@ -382,7 +422,7 @@ class HoraryEntry {
 enum ChartSort { opened, name, born, created }
 
 /// Finds charts that are probably the same birth entered again: the same birth date and either
-/// - a clock time within 10 minutes and a similar name ([sameName]), or
+/// - a clock time within 30 minutes and a similar name ([sameName]; an edited copy at 06:45 of a 06:30 birth), or
 /// - the same clock time to the minute and a place within 30 km.
 /// Built once over many charts, so an import checks every row against one read of the database.
 class DuplicateFinder {
@@ -398,7 +438,7 @@ class DuplicateFinder {
     if (t == null) return [];
     bool near(ChartRecord c) {
       final dt = DateTime.parse(c.birthLocal).difference(t).inSeconds.abs();
-      return dt <= 600 && sameName(name, c.name) || dt < 60 && kmBetween(lat, lon, c.lat, c.lon) <= 30;
+      return dt <= 1800 && sameName(name, c.name) || dt < 60 && kmBetween(lat, lon, c.lat, c.lon) <= 30;
     }
 
     return [...?_byDate[birthLocal.substring(0, 10)]?.where(near)];

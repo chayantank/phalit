@@ -240,7 +240,10 @@ void main() {
             expect(_showing(_wordmark), findsNothing);
             if (practice) expect(find.text(name), findsOneWidget);
             await _shot(t, 'more_$id');
-            await t.binding.handlePopRoute(); // back to the home list
+            await t.binding.handlePopRoute(); // back to the Chart tab, then the home list
+            await settle(t);
+            await t.pumpAndSettle();
+            await t.binding.handlePopRoute();
             await settle(t);
             await t.pumpAndSettle();
             if (marks) await _decode(t);

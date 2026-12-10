@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'db.dart';
+import 'places.dart';
 import '../src/rust/api/atlas.dart' as atlas;
 import '../src/rust/api/atlas.dart' show Place, ToUt, LocalTime;
 import '../src/rust/api/import.dart' as imp;
@@ -18,6 +19,7 @@ import '../src/rust/api/kundli.dart' show ChartView, BirthPanchang;
 import '../src/rust/frb_generated.dart';
 
 export '../src/rust/api/atlas.dart' show Place, Reading, ToUt, LocalTime;
+export 'places.dart';
 export '../src/rust/api/kundli.dart' show ChartView, PlanetRow, ChartDashaRow, BirthPanchang;
 export '../src/rust/api/import.dart' show ImportItem, CsvResult;
 export '../src/rust/api/report.dart' show ReportSpec, ReportPreview, ReportPartner, ReportModel;
@@ -30,17 +32,18 @@ class Engine {
     ChartDb.hindiPlace = (id) => !atlasReady
         ? null
         : switch (resolve(id)) {
-            final p? when p.nameHi != null => placeLabel(p, hindi: true),
+            final p? => hindiLabelOf(p) ?? '',
             _ => '',
           };
     ChartDb.englishPlace = (id, name, lat, lon) {
       final p = id != null ? resolve(id) : _placeAt(name, lat, lon);
       return p == null ? null : placeLabel(p);
     };
-    ChartDb.hindiPlaceAt = (name, lat, lon) => switch (_placeAt(name, lat, lon)) {
-          final p? when p.nameHi != null => placeLabel(p, hindi: true),
+    ChartDb.hindiPlaceAt = (id, name, lat, lon) => switch (id != null ? resolve(id) : _placeAt(name, lat, lon)) {
+          final p? => hindiLabelOf(p),
           _ => null,
         };
+    ChartDb.resolvePlace = resolve;
   }
 
   /// The atlas place named [name] ("Fīrozābād, Uttar Pradesh") at about [lat], [lon]; looked up once per chart place.
@@ -133,13 +136,6 @@ class Engine {
   Avakhada avakhada(double jdUt, double lat, double lon, String ayanamsa) =>
       rules.avakhada(jdUt: jdUt, lat: lat, lon: lon, ayanamsa: ayanamsa);
 }
-
-/// A place as shown: in Hindi the atlas's Hindi names when it has them, and no country code for India.
-String placeLabel(Place p, {bool hindi = false}) => [
-      hindi ? p.nameHi ?? p.name : p.name,
-      ?(hindi ? p.admin1Hi ?? p.admin1 : p.admin1),
-      if (p.country != 'IN') ?p.country,
-    ].join(', ');
 
 /// Wall-clock or UTC date-time <-> naive seconds since 1970-01-01, as the atlas bridge uses.
 int naiveSeconds(DateTime t) =>
