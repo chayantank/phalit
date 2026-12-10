@@ -77,24 +77,22 @@ class _PanchangViewState extends State<PanchangView> {
   Widget _view(BuildContext context, rs.PanchangView? p, Object? error) {
     final l = L.of(context);
     final t = Terms.of(context);
+    final horaOption = OptionChip(label: l.timeHoraMethod, value: _hora,
+        items: {'equal': l.timeHoraEqual, 'kala': l.timeHoraKala}, onChanged: (v) => setState(() => _hora = v));
     final options = Wrap(spacing: Space.m, runSpacing: Space.s, children: [
       OptionChip(label: l.sunrise, value: _sunrise,
           items: {'crc': l.timeSunriseCrc, 'hindu': l.timeSunriseHindu, 'astronomical': l.timeSunriseAstronomical},
           onChanged: (v) => setState(() => _sunrise = v)),
       OptionChip(label: l.timeMonth, value: _month, items: {'amanta': l.timeAmanta, 'purnimanta': l.timePurnimanta},
           onChanged: (v) => setState(() => _month = v)),
-      OptionChip(label: l.timeHoraMethod, value: _hora, items: {'equal': l.timeHoraEqual, 'kala': l.timeHoraKala},
-          onChanged: (v) => setState(() => _hora = v)),
     ]);
     final pad = scrollPad(context);
-    if (p == null) return ListView(padding: pad, children: [options, ErrorState(error ?? '')]);
+    if (p == null) return ListView(padding: pad, children: [options, horaOption, ErrorState(error ?? '')]);
     // "06:30", or the full date and time when it falls on another civil day
     String at(rs.Moment m) => ymd(m) == dmy(DateTime.parse(p.date)) ? hm(m) : ymdhm(m);
     final day = PanelFrame(
       title: '${dmy(DateTime.parse(p.date))}, ${fromEn(t, G.vara, p.vara)}',
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        options,
-        const SizedBox(height: Space.m),
         KeyValueList([
           (l.sunrise, at(p.sunrise)),
           (l.sunset, at(p.sunset)),
@@ -117,6 +115,9 @@ class _PanchangViewState extends State<PanchangView> {
         ],
         const SizedBox(height: Space.s),
         Text(l.timeDayNote, style: Theme.of(context).textTheme.labelSmall),
+        // the calculation methods after the results they change (they led the page and pushed the five limbs down)
+        const SizedBox(height: Space.m),
+        options,
       ]),
     );
     List<DenseRow> limb(String label, List<rs.Limb> v, String Function(int i) name) => [
@@ -141,20 +142,44 @@ class _PanchangViewState extends State<PanchangView> {
           'rahu_kalam' => l.timeRahuKalam, 'yamagandam' => l.timeYamagandam, 'gulika_kalam' => l.timeGulikaKalam,
           'abhijit' => l.timeAbhijit, _ => id,
         };
+    final cursorJd = jdOf(widget.cursor);
+    bool running(rs.Moment a, rs.Moment b) => a.jd <= cursorJd && cursorJd < b.jd;
+    // start–end in one column (a phone shows every column, nothing scrolls sideways); the running one marked "now"
+    String span(rs.Moment a, rs.Moment b) => '${at(a)}–${at(b)}';
+    final spanHead = '${l.timeStart}–${l.timeEnd}';
     final kalas = PanelFrame(
       title: l.timeKalas,
       padding: EdgeInsets.zero,
       child: DenseTable(
-        columns: [Col(l.name), Col(l.timeStart, numeric: true), Col(l.timeEnd, numeric: true)],
+        columns: [Col(l.name), Col(spanHead, numeric: true)],
         rows: [
           for (final k in p.kalas)
-            DenseRow([kala(k.id), at(k.start), at(k.end)], semanticLabel: '${kala(k.id)}: ${at(k.start)} – ${at(k.end)}'),
+            DenseRow([kala(k.id), span(k.start, k.end)],
+                now: running(k.start, k.end), strong: running(k.start, k.end),
+                semanticLabel: '${kala(k.id)}: ${at(k.start)} – ${at(k.end)}${running(k.start, k.end) ? ', ${l.now.toLowerCase()}' : ''}'),
         ],
       ),
     );
     // the lords in their colours; widget cells need a fixed width
     double names(String header) => cellWidth(context,
         [for (final e in [...p.dayEighths, ...p.nightEighths, ...p.horas]) t.planet(e.id)], header);
+    // narrow: the day's eighths, then the night's, each lord · start–end
+    List<DenseRow> eighthRows(List<rs.DayPart> v) => [
+          for (final e in v)
+            DenseRow([PlanetCell(e.id, full: true), span(e.start, e.end)],
+                now: running(e.start, e.end), strong: running(e.start, e.end),
+                semanticLabel: '${t.planet(e.id)}, ${at(e.start)} – ${at(e.end)}${running(e.start, e.end) ? ', ${l.now.toLowerCase()}' : ''}'),
+        ];
+    Widget eighthsNarrow() => PanelFrame(
+      title: l.timeEighths,
+      padding: EdgeInsets.zero,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        DenseTable(columns: [Col(l.timeDay, width: names(l.timeDay)), Col(spanHead, numeric: true)],
+            rows: eighthRows(p.dayEighths)),
+        DenseTable(columns: [Col(l.timeNight, width: names(l.timeNight)), Col(spanHead, numeric: true)],
+            rows: eighthRows(p.nightEighths)),
+      ]),
+    );
     final eighths = PanelFrame(
       title: l.timeEighths,
       padding: EdgeInsets.zero,
@@ -176,9 +201,9 @@ class _PanchangViewState extends State<PanchangView> {
         ],
       ),
     );
-    final cursorJd = jdOf(widget.cursor);
     final horas = PanelFrame(
-      title: '${l.timeHoras} · ${_hora == 'equal' ? l.timeHoraEqual : l.timeHoraKala}',
+      title: l.timeHoras,
+      actions: [horaOption],
       padding: EdgeInsets.zero,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Padding(
@@ -187,13 +212,19 @@ class _PanchangViewState extends State<PanchangView> {
               style: Theme.of(context).textTheme.labelSmall),
         ),
         DenseTable(
-        columns: [const Col('#', numeric: true), Col(l.timeHoraLord, width: names(l.timeHoraLord)), Col(l.timeStart, numeric: true), Col(l.timeEnd, numeric: true)],
-        rows: [
-          for (final (i, h) in p.horas.indexed)
-            DenseRow(['${i + 1}', PlanetCell(h.id, full: true), at(h.start), at(h.end)],
-                now: h.start.jd <= cursorJd && cursorJd < h.end.jd,
-                semanticLabel: '${i + 1}: ${t.planet(h.id)}, ${at(h.start)} – ${at(h.end)}'),
-        ],
+          columns: [Col(l.timeHoraLord, width: names(l.timeHoraLord)), Col(spanHead, numeric: true)],
+          // opened with the running hora in view
+          reveal: () {
+            final i = p.horas.indexWhere((h) => running(h.start, h.end));
+            return i < 0 ? null : i;
+          }(),
+          rows: [
+            for (final (i, h) in p.horas.indexed)
+              DenseRow([PlanetCell(h.id, full: true), span(h.start, h.end)],
+                  now: running(h.start, h.end), strong: running(h.start, h.end),
+                  semanticLabel: '${i + 1}: ${t.planet(h.id)}, ${at(h.start)} – ${at(h.end)}'
+                      '${running(h.start, h.end) ? ', ${l.now.toLowerCase()}' : ''}'),
+          ],
         ),
       ]),
     );
@@ -206,7 +237,9 @@ class _PanchangViewState extends State<PanchangView> {
             gap,
             Expanded(child: Column(children: [kalas, gap, eighths, gap, horas])),
           ])
-        else ...[day, gap, limbs, gap, kalas, gap, eighths, gap, horas],
+        // a phone: the five limbs first, then the inauspicious times and horas (the running ones marked), the day's
+        // facts and the methods last
+        else ...[limbs, gap, kalas, gap, horas, gap, eighthsNarrow(), gap, day],
       ]),
     );
   }

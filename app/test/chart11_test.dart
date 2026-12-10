@@ -80,7 +80,7 @@ void main() {
 
   testWidgets('the chip opens every setting in a sheet; a row opens its picker', (t) async {
     await _app(t);
-    expect(find.text('Lahiri · Mean · Whole sign'), findsOneWidget);
+    expect(find.widgetWithText(ActionChip, 'Lahiri ▾'), findsOneWidget); // the compact header's settings chip
     await _tap(t, find.byKey(const ValueKey('settingsChip')));
     for (final s in ['Ayanamsa', 'Node', 'Houses', 'Profile']) {
       expect(find.text(s), findsOneWidget);

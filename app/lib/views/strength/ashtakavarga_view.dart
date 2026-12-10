@@ -115,7 +115,7 @@ class _AshtakavargaViewState extends State<AshtakavargaView> {
       );
       const gap = SizedBox(width: Space.m, height: Space.m);
       return LayoutBuilder(
-        builder: (context, box) => ListView(padding: const EdgeInsets.all(Space.m), children: [
+        builder: (context, box) => ListView(padding: scrollPad(context), children: [
           grid,
           gap,
           if (box.maxWidth >= 800)

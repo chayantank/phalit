@@ -4383,4 +4383,200 @@ class LEn extends L {
 
   @override
   String get v111Display => 'Display (text size, theme, language)';
+
+  @override
+  String get onb2Previous => 'Previous';
+
+  @override
+  String get onb2NextChoice => 'Next choice';
+
+  @override
+  String get onb2PickPlace => 'Choose place';
+
+  @override
+  String get home2Now => 'now';
+
+  @override
+  String get home2Clients => 'Clients';
+
+  @override
+  String get home2NowChart => 'Chart now';
+
+  @override
+  String get home2Backup => 'Backup';
+
+  @override
+  String get home2Import => 'Import';
+
+  @override
+  String get home2Tools => 'Tools';
+
+  @override
+  String get home2Recent => 'Recent clients';
+
+  @override
+  String get home2SeeAll => 'See all';
+
+  @override
+  String home2PickFor(String what) {
+    return '$what: pick a client';
+  }
+
+  @override
+  String get home2FirstTitle => 'Make your first chart';
+
+  @override
+  String get home2FirstBody =>
+      'Enter the name, birth date, time and place. Every chart you make is saved here for next time.';
+
+  @override
+  String get home2Restore => 'Restore from backup';
+
+  @override
+  String get home2Remove => 'Remove from recent';
+
+  @override
+  String get home2Open => 'Open chart';
+
+  @override
+  String get home2Search => 'Search clients';
+
+  @override
+  String get home2GroupAnalysis => 'Analysis';
+
+  @override
+  String get home2GroupTools => 'Tools';
+
+  @override
+  String get home2Hora => 'Hora';
+
+  @override
+  String get home2TransitChart => 'Transit chart';
+
+  @override
+  String get uxcCall => 'Call';
+
+  @override
+  String get uxcWhatsApp => 'WhatsApp chat';
+
+  @override
+  String get uxcEmail => 'Write e-mail';
+
+  @override
+  String get uxcNewReport => 'New report';
+
+  @override
+  String get uxcOpenChart => 'Open chart';
+
+  @override
+  String get uxcAddPhone => 'Add mobile number';
+
+  @override
+  String get uxcRunningDasha => 'Running dasha';
+
+  @override
+  String get uxcCharts => 'Charts';
+
+  @override
+  String get uxcBirthChart => 'Birth chart';
+
+  @override
+  String get uxcContact => 'Contact';
+
+  @override
+  String uxcAge(int n) {
+    return '$n years';
+  }
+
+  @override
+  String uxcTrashed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n charts moved to the trash',
+      one: '1 chart moved to the trash',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get uxcOpenFailed => 'No app could open this';
+
+  @override
+  String get uxcNoEmail => 'No address saved: type it in the mail app';
+
+  @override
+  String get uxcSendHowShort => 'You pick the client\'s chat in WhatsApp';
+
+  @override
+  String uxcStep(int n, int total, String name) {
+    return 'Step $n of $total · $name';
+  }
+
+  @override
+  String get uxcSelectMode => 'Select';
+
+  @override
+  String get uxcMore => 'More actions';
+
+  @override
+  String get uxcNoQuestions => 'No horary questions yet';
+
+  @override
+  String get uxvTransitNow => 'Transit now';
+
+  @override
+  String uxvMatchDoshaStands(String score) {
+    return '$score of 36 (above 18), but a dosha stands';
+  }
+
+  @override
+  String uxvHoraryReason(
+    String cusp,
+    String lord,
+    String support,
+    String negate,
+  ) {
+    return 'Cusp $cusp sub lord $lord: for $support; against $negate';
+  }
+
+  @override
+  String get uxvEventMore => 'More…';
+
+  @override
+  String get uxvKpTabChart => 'Chart';
+
+  @override
+  String get uxvKpTabCusps => 'Cusps';
+
+  @override
+  String get uxvKpTabPromise => 'Promise';
+
+  @override
+  String get uxvKpTabTable => 'Table';
+
+  @override
+  String uxvDashaGoStart(String date) {
+    return 'Set the time to this period\'s start ($date)';
+  }
+
+  @override
+  String uxvTimeHeld(String date) {
+    return 'Time held at $date';
+  }
+
+  @override
+  String get uxvUndo => 'Undo';
+
+  @override
+  String get uxvTransitShown => 'Transit view';
+
+  @override
+  String get uxvKpStarShort => 'Star';
+
+  @override
+  String get uxvKpSubShort => 'Sub';
+
+  @override
+  String get uxvKpSubSubShort => 'Sub-sub';
 }

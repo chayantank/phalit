@@ -63,28 +63,68 @@ class _TransitViewState extends State<TransitView> {
             onChanged: (x) => setState(() => _vedha = x)),
       ]),
     );
+    final data = ChartData(
+      ascendantSign: v.ascLon ~/ 30,
+      ascendantDegree: v.ascLon % 30,
+      bodies: [for (final b in v.natal) _body(t, b.id, b.lon, b.retro)],
+      overlay: [for (final r in v.rows) _body(t, r.id, r.lon, r.retro)],
+      title: l.timeNatalTransit,
+    );
     final chart = PanelFrame(
       title: l.timeNatalTransit,
-      child: AspectRatio(
-        aspectRatio: 1,
-        child: KundliChart(
-          style: widget.style,
-          showDegrees: true,
-          data: ChartData(
-            ascendantSign: v.ascLon ~/ 30,
-            ascendantDegree: v.ascLon % 30,
-            bodies: [for (final b in v.natal) _body(t, b.id, b.lon, b.retro)],
-            overlay: [for (final r in v.rows) _body(t, r.id, r.lon, r.retro)],
-            title: l.timeNatalTransit,
-          ),
-        ),
-      ),
+      actions: [ChartLegend(data: data)], // says which names are the transits
+      child: AspectRatio(aspectRatio: 1, child: KundliChart(style: widget.style, showDegrees: true, data: data)),
     );
     String status(String s) => switch (s) {
           'favourable' => l.timeFavourable, 'unfavourable' => l.timeUnfavourable,
           'obstructed' => l.timeObstructed, 'relieved' => l.timeRelieved, _ => s,
         };
     Tone tone(String s) => switch (s) { 'favourable' => Tone.good, 'unfavourable' => Tone.bad, _ => Tone.warn };
+    String vedha(rs.TransitRow r) => r.vedhaHouse == null
+        ? '–'
+        : r.vedhaBy.isEmpty
+            ? l.timeVedhaClear(r.vedhaHouse!)
+            : l.timeVedhaBy(r.vedhaHouse!, r.vedhaBy.map(t.planetAbbr).join(', '));
+    final tok = context.tokens;
+    final tt = Theme.of(context).textTheme;
+    // a phone: one row a planet, every column shown (the table hid five behind "+5"): the planet, its place and the
+    // verdict, the rest in a muted second line
+    Widget phoneRow(rs.TransitRow r) => Semantics(
+      container: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.s),
+        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: tok.line))),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(width: 44, child: PlanetCell(r.id, retro: _retro(r.id, r.retro))),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('${t.sign(r.lon ~/ 30)} ${dms(r.lon % 30, seconds: false)} · ${l.timeFromMoon} ${r.houseFromMoon}',
+                  style: tt.bodyMedium!.merge(tabular)),
+              Text(
+                [
+                  '${l.timeVedha}: ${vedha(r)}',
+                  '${l.timeFromLagna} ${r.houseFromLagna}',
+                  '${nakshatraOf(t, r.lon).$1} ${r.pada}',
+                  '${l.timeBav} ${r.bindus ?? '–'}',
+                  '${l.timeSav} ${r.sav}',
+                ].join(' · '),
+                style: tt.labelSmall!.copyWith(color: tok.muted),
+              ),
+            ]),
+          ),
+          const SizedBox(width: Space.s),
+          StatusTag(status(r.status), tone: tone(r.status)),
+        ]),
+      ),
+    );
+    final phoneTable = PanelFrame(
+      title: l.timeGochara,
+      padding: EdgeInsets.zero,
+      child: Column(key: const ValueKey('gocharRows'), crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        options,
+        for (final r in v.rows) phoneRow(r),
+      ]),
+    );
     final table = PanelFrame(
       title: l.timeGochara,
       padding: EdgeInsets.zero,
@@ -108,11 +148,7 @@ class _TransitViewState extends State<TransitView> {
                   dms(r.lon % 30, seconds: false),
                   '${r.houseFromMoon}',
                   Text(status(r.status), style: TextStyle(color: context.tokens.fg(tone(r.status)))),
-                  r.vedhaHouse == null
-                      ? '–'
-                      : r.vedhaBy.isEmpty
-                          ? l.timeVedhaClear(r.vedhaHouse!)
-                          : l.timeVedhaBy(r.vedhaHouse!, r.vedhaBy.map(t.planetAbbr).join(', ')),
+                  vedha(r),
                   r.bindus?.toString() ?? '–',
                   '${r.sav}',
                   '${r.houseFromLagna}',
@@ -169,7 +205,11 @@ class _TransitViewState extends State<TransitView> {
             gap,
             Expanded(child: Column(children: [table, gap, lower])),
           ])
-        else ...[table, gap, lower, gap, chart],
+        else if (box.maxWidth >= 600)
+          ...[table, gap, lower, gap, chart]
+        // a phone: the chart first, then what changes next, the verdicts and Saturn
+        else
+          ...[chart, gap, ingresses, gap, phoneTable, gap, saturn],
       ]);
     });
   }

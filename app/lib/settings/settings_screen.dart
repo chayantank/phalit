@@ -49,7 +49,11 @@ class SettingsScreen extends StatelessWidget {
           return Scaffold(
             backgroundColor: context.tokens.canvas,
             appBar: AppBar(title: Text(l.settings)),
-            body: ListView(padding: const EdgeInsets.all(Space.m), children: [
+            // the last button clear of the system navigation bar
+            body: ListView(
+                padding: const EdgeInsets.all(Space.m)
+                    .copyWith(bottom: Space.m + MediaQuery.viewPaddingOf(context).bottom),
+                children: [
               Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 960),
@@ -100,15 +104,18 @@ class SettingsScreen extends StatelessWidget {
                         FormRow(
                           l.theme,
                           seg(s.theme, {
+                            AppTheme.system: l.themeSystem, // the default
                             AppTheme.light: l.themeLight,
                             AppTheme.dark: l.themeDark,
                             AppTheme.contrast: l.themeContrast,
-                            AppTheme.system: l.themeSystem,
                           }, (v) => s.theme = v),
                         ),
+                        // the first run's name and control on a phone; a computer keeps the fine slider (zoom keys)
                         FormRow(
-                          l.zoom,
-                          Row(children: [
+                          l.chart11TextSize,
+                          context.tokens.touch
+                              ? TextSizeChoice(settings: s)
+                              : Row(children: [
                             Flexible(
                               child: ConstrainedBox(
                                 constraints: const BoxConstraints(maxWidth: 280),
@@ -143,13 +150,15 @@ class SettingsScreen extends StatelessWidget {
                                   (v) => again(() => s.db.setSetting(kpTabSetting, v))),
                             ),
                           ),
-                        FormRow(
-                          l.shellPlanetColours,
-                          Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: Switch(value: s.planetColours, onChanged: (v) => s.planetColours = v),
-                          ),
-                        ),
+                        // label left, switch right (a phone stacked the switch under its label)
+                        Material(
+        type: MaterialType.transparency, // on the panel's box: the ink shows
+        child: SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(l.shellPlanetColours, style: tt.labelMedium),
+                          value: s.planetColours,
+                          onChanged: (v) => s.planetColours = v,
+                        )),
                         FormRow(
                           l.language,
                           seg(s.language ?? Localizations.localeOf(context).languageCode,
@@ -295,5 +304,36 @@ class DatabaseFileTile extends StatelessWidget {
           OutlinedButton(onPressed: () => _open(context), child: Text(l.flowOpenDatabase)),
         ]),
     ]);
+  }
+}
+
+/// Text size as three named steps (normal, large, very large) with the app redrawn at once; used by the first run and
+/// Settings. A zoom set elsewhere (the zoom keys on a computer) shows no step selected.
+class TextSizeChoice extends StatelessWidget {
+  const TextSizeChoice({super.key, required this.settings});
+  final AppSettings settings;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = settings;
+    return SizedBox(
+      width: double.infinity,
+      child: SegmentedButton<double>(
+        key: const ValueKey('textSize'),
+        showSelectedIcon: false,
+        emptySelectionAllowed: true,
+        segments: [
+          for (final (z, name) in [(1.0, l.chart11SizeNormal), (1.2, l.chart11SizeLarge), (1.5, l.chart11SizeHuge)])
+            ButtonSegment(value: z, label: Text(name, maxLines: 1, softWrap: false)),
+        ],
+        selected: {
+          for (final z in [1.0, 1.2, 1.5])
+            if ((s.zoom - z).abs() < .05) z,
+        },
+        onSelectionChanged: (v) {
+          if (v.isNotEmpty) s.zoom = v.first;
+        },
+      ),
+    );
   }
 }

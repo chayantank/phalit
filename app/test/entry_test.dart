@@ -67,16 +67,16 @@ void main() {
 
   testWidgets('quick entry fills the fields, picks the place; the next chart offers that place, never fills it',
       (t) async {
-    var result = await _host(t);
+    await _host(t, prefill: 'nonsense'); // a shared message
     await t.pump();
     await t.tap(find.text('go'));
     await t.pumpAndSettle();
-    await t.enterText(_field('Quick entry'), 'nonsense');
-    await t.testTextInput.receiveAction(TextInputAction.done);
-    await t.pump();
     expect(find.textContaining('Could not find a date'), findsOneWidget);
-    await t.enterText(_field('Quick entry'), 'Ramesh Kumar 12 Mar 1984 6:40 am Pune');
-    await t.testTextInput.receiveAction(TextInputAction.done);
+    expect(find.text('Quick entry'), findsNothing); // the full form has no typed one-line field (docked only)
+    await t.pumpWidget(const SizedBox()); // a fresh app: the next message
+    var result = await _host(t, prefill: 'Ramesh Kumar 12 Mar 1984 6:40 am Pune');
+    await t.pump();
+    await t.tap(find.text('go'));
     await t.pumpAndSettle();
     expect(find.textContaining('UTC+05:30'), findsOneWidget);
     expect(find.text('Monday'), findsOneWidget); // the weekday beside the date
@@ -106,20 +106,19 @@ void main() {
 
   testWidgets('quick entry: a time without morning or evening is asked to be checked; romanised "sham" is evening',
       (t) async {
-    await _host(t);
+    await _host(t, prefill: 'Asha 21.6.1993 5:10 Pune');
     await t.pump();
     await t.tap(find.text('go'));
-    await t.pumpAndSettle();
-    await t.enterText(_field('Quick entry'), 'Asha 21.6.1993 5:10 Pune');
-    await t.testTextInput.receiveAction(TextInputAction.done);
     await t.pumpAndSettle();
     expect(find.text('05:10'), findsOneWidget); // kept as written, never guessed
     expect(find.byKey(const ValueKey('ampmCheck')), findsOneWidget);
     await t.enterText(find.text('05:10'), '17:10'); // checked and changed: the note goes
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('ampmCheck')), findsNothing);
-    await t.enterText(_field('Quick entry'), 'Asha 21.6.1993 sham 5:10 Pune');
-    await t.testTextInput.receiveAction(TextInputAction.done);
+    await t.pumpWidget(const SizedBox());
+    await _host(t, prefill: 'Asha 21.6.1993 sham 5:10 Pune');
+    await t.pump();
+    await t.tap(find.text('go'));
     await t.pumpAndSettle();
     expect(find.text('17:10'), findsOneWidget);
     expect(find.byKey(const ValueKey('ampmCheck')), findsNothing);
@@ -218,7 +217,7 @@ void main() {
     await t.tap(find.text('go'));
     await t.pumpAndSettle();
     expect(find.textContaining('Horary (chart for now)'), findsWidgets);
-    await t.tap(find.text('Cancel'));
+    await t.tap(find.byTooltip('Cancel')); // the page's ✕: its only cancel
     await t.pumpAndSettle();
     expect(await result(), isNull);
   });
@@ -263,12 +262,9 @@ void main() {
     final db = ChartDb.memory();
     addTearDown(userPlaceHindi.clear);
     Future<ChartRecord?> enter(String line, {String? typeHi, bool takeGuess = false}) async {
-      final result = await _host(t, db: db);
+      final result = await _host(t, db: db, prefill: line);
       await t.pump();
       await t.tap(find.text('go'));
-      await t.pumpAndSettle();
-      await t.enterText(_field('Quick entry'), line);
-      await t.testTextInput.receiveAction(TextInputAction.done);
       await t.pumpAndSettle();
       if (takeGuess) {
         expect(find.widgetWithText(TextField, 'कोलकता, वेस्त बेंगल'), findsNothing); // the guess is not filled in
@@ -290,12 +286,9 @@ void main() {
     expect(c!.placeNameHi, 'कोलकाता, पश्चिम बंगाल');
     expect(userPlaceHindi[kolkata.id], 'कोलकाता, पश्चिम बंगाल');
     // the next chart at Kolkata starts with it
-    final result = await _host(t, db: db);
+    final result = await _host(t, db: db, prefill: 'Sunita Verma 02-02-1991 11:00 Kolkata');
     await t.pump();
     await t.tap(find.text('go'));
-    await t.pumpAndSettle();
-    await t.enterText(_field('Quick entry'), 'Sunita Verma 02-02-1991 11:00 Kolkata');
-    await t.testTextInput.receiveAction(TextInputAction.done);
     await t.pumpAndSettle();
     // a place with a Hindi name: the field is folded, not a repeat of the place
     expect(find.widgetWithText(TextField, 'कोलकाता, पश्चिम बंगाल'), findsNothing);
@@ -310,12 +303,9 @@ void main() {
   });
 
   testWidgets('client mobile and e-mail: optional, checked, saved with the country code', (t) async {
-    final result = await _host(t);
+    final result = await _host(t, prefill: 'Ramesh Kumar 12-03-1984 06:40 Pune');
     await t.pump();
     await t.tap(find.text('go'));
-    await t.pumpAndSettle();
-    await t.enterText(_field('Quick entry'), 'Ramesh Kumar 12-03-1984 06:40 Pune');
-    await t.testTextInput.receiveAction(TextInputAction.done);
     await t.pumpAndSettle();
     await t.enterText(_field('Mobile'), '12345');
     await t.enterText(_field('E-mail'), 'ram@');
@@ -354,8 +344,7 @@ void main() {
     await t.pump();
     await t.tap(find.text('go'));
     await t.pumpAndSettle();
-    expect(t.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Male')).selected, isFalse);
-    expect(t.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Female')).selected, isFalse);
+    expect(t.widget<SegmentedButton<String>>(find.byKey(const ValueKey('sex'))).selected, isEmpty);
     await t.enterText(_field('Name'), 'Ramesh Kumar');
     await t.enterText(_field('Date'), '12-03-1984');
     await t.enterText(_field('Local time'), '06:40');
@@ -368,12 +357,9 @@ void main() {
   });
 
   testWidgets('a matchmaking partner needs the gender', (t) async {
-    final result = await _host(t, requireSex: true);
+    final result = await _host(t, requireSex: true, prefill: 'Sunita Verma 22-03-1988 14:15 Pune');
     await t.pump();
     await t.tap(find.text('go'));
-    await t.pumpAndSettle();
-    await t.enterText(_field('Quick entry'), 'Sunita Verma 22-03-1988 14:15 Pune');
-    await t.testTextInput.receiveAction(TextInputAction.done);
     await t.pumpAndSettle();
     await t.tap(find.text('Save'));
     await t.pumpAndSettle();
@@ -389,12 +375,9 @@ void main() {
     final a = sampleChart(); // Ramesh Kumar, Pune, 12-03-1984 06:40
     db.save(a);
     for (final (button, same) in [('Open existing', true), ('Save anyway', false)]) {
-      final result = await _host(t, db: db);
+      final result = await _host(t, db: db, prefill: 'रमेश कुमार 12-03-1984 06:45 Pune');
       await t.pump();
       await t.tap(find.text('go'));
-      await t.pumpAndSettle();
-      await t.enterText(_field('Quick entry'), 'रमेश कुमार 12-03-1984 06:45 Pune');
-      await t.testTextInput.receiveAction(TextInputAction.done);
       await t.pumpAndSettle();
       await t.tap(find.text('Save'));
       await t.pumpAndSettle();

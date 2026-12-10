@@ -303,6 +303,12 @@ class ChartDb {
     return db.select(sql, [for (final w in words) '%$w%', ?tag, ?folder]).map((r) => ChartRecord.fromJson(r)).toList();
   }
 
+  /// The chart opened or saved last (not in the trash), or null when there is none.
+  ChartRecord? latest() => db
+      .select('SELECT * FROM ($_select) c ORDER BY coalesce(c.opened, c.modified) DESC LIMIT 1')
+      .map((r) => ChartRecord.fromJson(r))
+      .firstOrNull;
+
   Set<String> pinnedIds() =>
       db.select('SELECT id FROM charts WHERE pinned = 1 AND deleted_at IS NULL').map((r) => r['id'] as String).toSet();
 

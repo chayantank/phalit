@@ -31,10 +31,13 @@ class Col {
 class DenseRow {
   const DenseRow(this.cells,
       {this.selected = false, this.strong = false, this.now = false, this.hovered = false, this.onTap, this.onHover,
-      this.semanticLabel, this.actions});
+      this.semanticLabel, this.actions, this.onLongPress});
   final List<Object> cells;
   final bool selected, strong, now, hovered;
   final VoidCallback? onTap;
+
+  /// The row's menu on touch (a long-press), e.g. a dasha period's "set the time to its start".
+  final VoidCallback? onLongPress;
   final ValueChanged<bool>? onHover;
 
   /// What a screen reader says for the row; defaults to the text cells joined.
@@ -191,24 +194,25 @@ class _DenseTableState extends State<DenseTable> {
           return rules ? IntrinsicHeight(child: r) : r;
         }
         if (!scrolls) return row(false);
-        // centred like the frozen cell: a 48 dp touch row is taller than its cells (they sat at its top)
-        return Stack(alignment: AlignmentDirectional.centerStart, children: [
-          row(true),
-          Positioned(
-            left: 0,
-            top: 0,
-            bottom: 0,
-            child: AnimatedBuilder(
+        // centred like the frozen cell: a 48 dp touch row is taller than its cells (they sat at its top); the row is as
+        // tall as the taller of the two (a phone's first cell can take two lines), the frozen cell's band fills it
+        return IntrinsicHeight(
+          child: Stack(alignment: AlignmentDirectional.centerStart, children: [
+            row(true),
+            AnimatedBuilder(
               animation: _scroll,
               builder: (_, child) => Transform.translate(
                   offset: Offset(_scroll.hasClients ? _scroll.offset : 0, 0), child: child),
-              child: DecoratedBox(
-                decoration: BoxDecoration(color: bg, border: Border(right: BorderSide(color: tok.line))),
-                child: cell(idx.first, cells.first),
+              child: SizedBox(
+                height: double.infinity,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(color: bg, border: Border(right: BorderSide(color: tok.line))),
+                  child: cell(idx.first, cells.first),
+                ),
               ),
             ),
-          ),
-        ]);
+          ]),
+        );
       }
 
       // the dropped columns, as a cue in the header: tap to show them all (then the table scrolls)
@@ -343,6 +347,7 @@ class _RowState extends State<_Row> {
       button: r.onTap != null,
       excludeSemantics: true,
       onTap: r.onTap,
+      onLongPress: r.onLongPress,
       customSemanticsActions: r.actions,
       child: MouseRegion(
         onEnter: (_) {
@@ -357,6 +362,7 @@ class _RowState extends State<_Row> {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: r.onTap,
+          onLongPress: r.onLongPress,
           child: Container(
             constraints: BoxConstraints(minHeight: t.touch && r.onTap != null ? t.control : t.row), // 48 dp to tap
             decoration: BoxDecoration(

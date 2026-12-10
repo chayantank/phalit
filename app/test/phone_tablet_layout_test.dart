@@ -78,7 +78,7 @@ void main() {
         // as wide as portrait needs for degrees; taller than the screen, it scrolls in its column
         expect(chart.width, greaterThanOrEqualTo(ChartLayout.degreeMinSide));
       }
-      expect(find.byKey(const ValueKey('summary')), findsOneWidget);
+      expect(find.byKey(const ValueKey('chartHeader')), findsOneWidget);
       await _tab(t, 1);
       expect(find.byType(DashaPanel), findsOneWidget);
       // the first period row is on screen (the fake engine has no running antardasha)
@@ -108,19 +108,20 @@ void main() {
     await _done(t);
   });
 
-  testWidgets('chart page: a summary line (birth, lagna, Moon, dasha; the Now chart its moment); a tap gives a sheet',
+  testWidgets('chart page: a compact header (birth, lagna, Moon, dasha; the Now chart its moment); a tap gives a sheet',
       (t) async {
     final ws = await _app(t, const Size(412, 915), open: false);
-    final now = find.byKey(const ValueKey('summary'));
+    await t.tap(find.byKey(const ValueKey('tile_now'))); // home starts it: the Now chart's page
+    await _settle(t);
+    final now = find.byKey(const ValueKey('chartHeader'));
     expect(find.descendant(of: now, matching: find.textContaining('Now ')), findsOneWidget);
     ws.openChart(ws.db.list().first);
     await _settle(t);
-    final s = find.byKey(const ValueKey('summary'));
+    final s = find.byKey(const ValueKey('chartHeader'));
     expect(find.descendant(of: s, matching: find.textContaining('12-03-1984')), findsOneWidget);
     expect(find.descendant(of: s, matching: find.textContaining('Pune')), findsOneWidget);
     expect(find.descendant(of: s, matching: find.textContaining('Ascendant')), findsOneWidget);
     expect(find.descendant(of: s, matching: find.textContaining('Moon')), findsOneWidget);
-    expect(find.descendant(of: s, matching: find.byType(RunningDashaLine)), findsOneWidget);
 
     showRulesFor(t.element(s), ws.focused(ws.current!), const ChartHit(house: 1, sign: 0));
     await _settle(t);

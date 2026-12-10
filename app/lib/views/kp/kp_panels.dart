@@ -153,6 +153,30 @@ Widget housePills(BuildContext context, Iterable<int> hs) => hs.isEmpty
     ? Text('–', style: TextStyle(color: context.tokens.muted))
     : Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [for (final h in hs) housePill(context, h)]);
 
+/// A phone's sign-and-degree cell: the sign (after the cusp number, [house]), the degree under it in muted type (see
+/// [signDegreeCol]).
+Widget signOverDegree(BuildContext context, Terms t, KpPoint p, {bool house = false}) {
+  final tt = Theme.of(context).textTheme;
+  return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+    Text('${house ? '${p.house}  ' : ''}${signText(t, p.sign)}', style: tt.bodySmall),
+    Text(kdms(p.lon), style: tt.labelSmall!.copyWith(color: context.tokens.muted).merge(tabular)),
+  ]);
+}
+
+/// The column of [signOverDegree] cells: as wide as the longest sign or degree (widget cells need a fixed width).
+/// [house]: the cusp number leads it (a phone's cusp table: one column fewer, so the lords and "+N" fit).
+Col signDegreeCol(BuildContext context, Terms t, L l, {bool house = false}) {
+  final tt = Theme.of(context).textTheme;
+  final pad = context.tokens.touch ? Space.l : Space.m;
+  final head = house ? '${l.kpCusp} · ${l.sign}' : l.sign;
+  final w = [
+    for (var i = 0; i < 12; i++) textWidth(context, '${house ? '12  ' : ''}${signText(t, i)}', tt.bodySmall!),
+    textWidth(context, '29°59′59″', tt.labelSmall!),
+    textWidth(context, head, tt.labelMedium!),
+  ].reduce(math.max);
+  return Col(head, width: (w + 2 * pad + 2).ceilToDouble());
+}
+
 /// A [DenseTable] column of [PlanetToken]s (widget cells need a fixed width): one token plus padding.
 Col lordCol(BuildContext context, String label, {int priority = 0}) {
   final head = textWidth(context, label, Theme.of(context).textTheme.labelMedium!);
@@ -189,23 +213,23 @@ class _KpBoardState extends State<KpBoard> {
     } catch (e) {
       return ErrorState(e);
     }
-    List<Object> lords(KpPoint p) => [
-      signText(t, p.sign),
-      kdms(p.lon),
+    // narrow (a phone): the degree under the sign in one column, so the three lord columns fit without a sideways scroll
+    List<Object> lords(KpPoint p, bool narrow) => [
+      if (narrow) signOverDegree(context, t, p) else ...[signText(t, p.sign), kdms(p.lon)],
       t.nakshatra(p.nakshatra),
       '${p.pada}',
       for (final x in [p.signLord, p.starLord, p.subLord, p.subsubLord]) PlanetToken(x),
     ];
-    List<Col> cols(String first) => [
+    List<Col> cols(String first, bool narrow) => [
       Col(first),
-      Col(l.sign),
-      Col(l.degree, numeric: true),
+      if (narrow) signDegreeCol(context, t, l) else ...[Col(l.sign), Col(l.degree, numeric: true)],
       Col(l.nakshatra, priority: 1),
       Col(l.pada, numeric: true, priority: 2),
       lordCol(context, l.kpSignLord, priority: 3),
-      lordCol(context, l.starLord),
-      lordCol(context, l.subLord),
-      lordCol(context, l.kpSubSubLord),
+      // short headers on a phone: the header, not the token, sets these columns' width
+      lordCol(context, narrow ? l.uxvKpStarShort : l.starLord),
+      lordCol(context, narrow ? l.uxvKpSubShort : l.subLord),
+      lordCol(context, narrow ? l.uxvKpSubSubShort : l.kpSubSubLord),
     ];
     const en = Terms(); // the chart takes English abbreviations and draws Devanagari itself in the Hindi UI
     final data = ChartData(
@@ -248,26 +272,42 @@ class _KpBoardState extends State<KpBoard> {
     final cusps = PanelFrame(
       title: l.kpCuspsPlacidus,
       padding: EdgeInsets.zero,
-      child: DenseTable(columns: cols(l.kpCusp), rows: [for (final p in c.cusps) DenseRow(['${p.house}', ...lords(p)])]),
+      child: LayoutBuilder(
+        builder: (context, box) => DenseTable(
+          // a phone: the cusp number in the sign column
+          columns: box.maxWidth < 560
+              ? [signDegreeCol(context, t, l, house: true), ...cols(l.kpCusp, true).skip(2)]
+              : cols(l.kpCusp, false),
+          rows: [
+            for (final p in c.cusps)
+              DenseRow(
+                box.maxWidth < 560
+                    ? [signOverDegree(context, t, p, house: true), ...lords(p, true).skip(1)]
+                    : ['${p.house}', ...lords(p, false)],
+                semanticLabel: '${l.kpCuspN(p.house)}: ${t.sign(p.sign)} ${kdms(p.lon)}',
+              ),
+          ],
+        ),
+      ),
     );
     final planets = PanelFrame(
       title: l.kpPlanets,
       padding: EdgeInsets.zero,
-      child: DenseTable(
-        columns: [...cols(l.body), Col(l.kpHouse, numeric: true)],
+      child: LayoutBuilder(builder: (context, box) => DenseTable(
+        columns: [...cols(l.body, box.maxWidth < 560), Col(l.kpHouse, numeric: true)],
         rows: [
           for (final p in c.planets)
             DenseRow(
               [
                 Text('${t.planetAbbr(p.name)}${shownRetro(p) ? ' ($retro)' : ''}',
                     style: TextStyle(color: tok.planet(p.name), fontWeight: FontWeight.w600)),
-                ...lords(p),
+                ...lords(p, box.maxWidth < 560),
                 '${p.house}',
               ],
               semanticLabel: '${t.planet(p.name)}${shownRetro(p) ? ', ${t.term('retrograde')}' : ''}',
             ),
         ],
-      ),
+      )),
     );
 
     // The significators: a first column (house, or planet) and one column per level, each cell the items (planet

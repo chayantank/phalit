@@ -28,8 +28,8 @@ class KpPromisePanel extends StatefulWidget {
   /// The event and author to open on (a reopened horary question); null: marriage, its first author.
   final String? event, author;
 
-  /// Told the event, author and verdict shown (the horary log saves them).
-  final void Function(String event, String author, String verdict)? onVerdict;
+  /// Told the event, author and judgment shown (the horary log saves them; the प्रश्न tab's answer banner shows it).
+  final void Function(String event, String author, KpPromise promise)? onVerdict;
 
   /// Moment of judgment: ruling planets and the start of the timing range.
   final double cursorJd;
@@ -97,7 +97,7 @@ class _KpPromisePanelState extends State<KpPromisePanel> {
       ),
       builder: (r) {
         final (p, tm) = r;
-        widget.onVerdict?.call(e.id, author, p.verdict);
+        widget.onVerdict?.call(e.id, author, p);
         String hs(List<int> h) => h.isEmpty ? l.kpNone : h.join(', ');
         String hits(List<int> h, List<int> hit) => '${hs(h)} → ${l.kpSignified}: ${hs(hit)}';
         final (verdict, tone) = switch (p.verdict) {
@@ -197,8 +197,13 @@ const commonEvents = [
 
 /// Asks which event a question is about: a search field, the common events first, then the rest by name. Sensitive
 /// events only with their toggle (on when [current] is one). Null: cancelled.
-Future<String?> pickKpEvent(BuildContext context, {String? current}) =>
-    showDialog<String>(context: context, builder: (_) => _EventPicker(current));
+Future<String?> pickKpEvent(BuildContext context, {String? current}) => showModalBottomSheet<String>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  showDragHandle: true,
+  builder: (_) => _EventPicker(current),
+);
 
 class _EventPicker extends StatefulWidget {
   const _EventPicker(this.current);
@@ -234,15 +239,17 @@ class _EventPickerState extends State<_EventPicker> {
       trailing: e.id == widget.current ? const Icon(Icons.check) : null,
       onTap: () => Navigator.pop(context, e.id),
     );
-    return Dialog(
+    // a bottom sheet: up to 85 % of the height, clear of the system navigation bar
+    return SafeArea(
+      top: false,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 440, maxHeight: 600),
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .85),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(Space.l, Space.l, Space.l, Space.s),
+              padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.s),
               child: Text(l.v102vEventChoose, style: tt.titleMedium),
             ),
             Padding(
@@ -282,6 +289,72 @@ class _EventPickerState extends State<_EventPicker> {
                   onPressed: () => Navigator.pop(context),
                   child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
                 ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The horary question's answer, large and in its colour on the प्रश्न tab: "Marriage: qualified", then one line of
+/// why (the cusp's sub lord, the supporting and negating houses it signifies; a retrograde sub lord when it decides).
+class HoraryAnswer extends StatelessWidget {
+  const HoraryAnswer(this.event, this.promise, {super.key});
+  final String event;
+  final KpPromise promise;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final t = Terms.of(context);
+    final tok = context.tokens;
+    final tt = Theme.of(context).textTheme;
+    final p = promise;
+    final (word, tone, icon) = switch (p.verdict) {
+      'yes' => (l.kpVerdictYes, Tone.good, Icons.check_circle_outline),
+      'qualified' => (l.kpVerdictQualified, Tone.warn, Icons.help_outline),
+      'no' => (l.kpVerdictNo, Tone.bad, Icons.cancel_outlined),
+      _ => (l.kpVerdictUnknown, Tone.neutral, Icons.info_outline),
+    };
+    String hs(List<int> h) => h.isEmpty ? l.kpNone : h.join(', ');
+    final why = p.subLord == null
+        ? l.kpNoRule
+        : p.subLordRetro
+        ? '${t.term('retrograde')} ${t.planet(p.subLord!)}: ${l.kpRetroDeniesHorary}'
+        : p.starLordRetro
+        ? '${t.term('retrograde')} ${t.planet(p.subLordStar!)}: ${l.kpStarRetroHorary}'
+        : l.uxvHoraryReason('${p.cusp}', t.planet(p.subLord!), hs(p.supportHits), hs(p.negateHits));
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      label: '${l.kpEventName(event)}: $word. $why',
+      excludeSemantics: true,
+      child: Container(
+        key: const ValueKey('horaryAnswer'),
+        padding: const EdgeInsets.all(Space.l),
+        decoration: BoxDecoration(
+          color: tok.bg(tone),
+          border: Border.all(color: tok.fg(tone)),
+          borderRadius: BorderRadius.circular(Radii.control * 2),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: tok.fg(tone), size: 32),
+            const SizedBox(width: Space.m),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${l.kpEventName(event)}: $word',
+                    style: tt.headlineSmall!.copyWith(color: tok.fg(tone), fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: Space.xs),
+                  Text(why, style: tt.bodyMedium!.copyWith(color: tok.text)),
+                ],
               ),
             ),
           ],

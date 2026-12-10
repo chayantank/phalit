@@ -1,5 +1,5 @@
-/// The phone home ("आज"): today's panchang strip for the home place, the client search and each client's running
-/// dasha.
+/// The phone home's parts: today's panchang card for the home place, the feature tiles, the client search and each
+/// client's running dasha.
 library;
 
 import 'package:material_ui/material_ui.dart';
@@ -17,12 +17,13 @@ final _today = <Object, rs.PanchangView?>{};
 final _todayRunning = <Object, Future<void>>{};
 
 /// Today's tithi, nakshatra, yoga, karana, vara, sunrise and sunset and Rahu kalam at [place]; off the UI thread,
-/// once a day. [onTap]: the full panchang.
+/// once a day. [onTap]: the full panchang. [onPickPlace]: a "choose place" link (no home place set yet).
 class TodayStrip extends StatelessWidget {
-  const TodayStrip({super.key, required this.place, required this.profile, required this.onTap});
+  const TodayStrip({super.key, required this.place, required this.profile, required this.onTap, this.onPickPlace});
   final Place place;
   final Profile profile;
   final VoidCallback onTap;
+  final VoidCallback? onPickPlace;
 
   @override
   Widget build(BuildContext context) {
@@ -55,38 +56,140 @@ class TodayStrip extends StatelessWidget {
     }
 
     final rahu = v.kalas.where((k) => k.id == 'rahu_kalam').firstOrNull;
-    final lines = [
-      '${l.timeTithi}: ${limb(v.tithi, (i) => '${fromEn(t, G.paksha, v.paksha[i])} ${t.tithi(v.tithi[i].number)}')}',
-      '${l.nakshatra}: ${limb(v.nakshatra, (i) => fromEn(t, G.nakshatra, v.nakshatra[i].name))}',
-      '${l.yoga}: ${limb(v.yoga, (i) => fromEn(t, G.yoga, v.yoga[i].name))} · '
-          '${l.karana}: ${limb(v.karana, (i) => fromEn(t, G.karana, v.karana[i].name))}',
-      '${l.sunrise} ${hm(v.sunrise)} · ${l.sunset} ${hm(v.sunset)}'
-          '${rahu == null ? '' : ' · ${l.timeRahuKalam} ${hm(rahu.start)}–${hm(rahu.end)}'}',
-    ];
-    final title = '${l.homeToday(placeLabel(place, hindi: t.hindi).split(',').first)} · '
+    final rahuNow = rahu != null && rahu.start.jd <= jd && jd < rahu.end.jd;
+    // a stored place may lack its Hindi name: the atlas has it ("नई दिल्ली", not "New Delhi")
+    final at = place.nameHi == null && place.id != 0 ? ChartDb.resolvePlace?.call(place.id) ?? place : place;
+    final hora = v.horas.where((h) => h.start.jd <= jd && jd < h.end.jd).firstOrNull;
+    final title = '${l.homeToday(placeLabel(at, hindi: t.hindi).split(',').first)} · '
         '${fromEn(t, G.vara, v.vara)} ${dmy(DateTime.parse(v.date))}';
+    final body = tt.bodyMedium!, label = tt.bodyMedium!.copyWith(color: tok.muted);
+    // label then value: the eye finds tithi and nakshatra at the left edge
+    Widget line(String k, String val, {Widget? badge}) => Padding(
+      padding: const EdgeInsets.only(top: Space.xs),
+      child: Text.rich(TextSpan(children: [
+        TextSpan(text: '$k  ', style: label),
+        TextSpan(text: val, style: body),
+        if (badge != null) ...[
+          const TextSpan(text: '  '),
+          WidgetSpan(alignment: PlaceholderAlignment.middle, child: badge),
+        ],
+      ])),
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.l, Space.s),
       child: Material(
-        color: tok.sunken,
-        borderRadius: BorderRadius.circular(Radii.control),
+        color: tok.selection,
+        borderRadius: BorderRadius.circular(Radii.panel),
         child: InkWell(
           key: const ValueKey('todayStrip'),
-          borderRadius: BorderRadius.circular(Radii.control),
+          borderRadius: BorderRadius.circular(Radii.panel),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(Space.m),
+            padding: const EdgeInsets.fromLTRB(Space.xl, Space.l, Space.m, Space.l),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 Expanded(child: Text(title, style: tt.titleSmall!.copyWith(color: tok.accent))),
                 Icon(Icons.chevron_right, color: tok.muted),
               ]),
-              const SizedBox(height: Space.xs),
-              for (final s in lines) Text(s, style: tt.bodySmall),
+              const SizedBox(height: Space.s),
+              line(l.timeTithi, limb(v.tithi, (i) => '${fromEn(t, G.paksha, v.paksha[i])} ${t.tithi(v.tithi[i].number)}')),
+              line(l.nakshatra, limb(v.nakshatra, (i) => fromEn(t, G.nakshatra, v.nakshatra[i].name))),
+              if (hora != null)
+                line(l.home2Hora,'${t.planet(hora.id)} (${l.shellUntil(limbEnd(l, hora.end, v.date))})'),
+              line(l.sunrise, '${hm(v.sunrise)}  ·  ${l.sunset} ${hm(v.sunset)}'),
+              if (rahu != null)
+                line(
+                  l.timeRahuKalam,
+                  '${hm(rahu.start)}–${hm(rahu.end)}',
+                  // running now: said in words as well as colour
+                  badge: rahuNow
+                      ? DecoratedBox(
+                          decoration: BoxDecoration(color: tok.badBg, borderRadius: BorderRadius.circular(Radii.control)),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.xs),
+                            child: Text(l.home2Now, style: tt.labelMedium!.copyWith(color: tok.bad)),
+                          ),
+                        )
+                      : null,
+                ),
+              // no home place yet: the place to choose, under the times it decides
+              if (onPickPlace != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: Space.s),
+                  child: OutlinedButton.icon(
+                    key: const ValueKey('pickHomePlace'),
+                    onPressed: onPickPlace,
+                    icon: const Icon(Icons.place_outlined, size: 18),
+                    label: Text(l.onb2PickPlace),
+                  ),
+                ),
             ]),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The home's feature tiles: an icon over a label, as many columns as fit at the text size (4 on a phone, 2-3 at
+/// large text, 6 in landscape); a row is as tall as its tallest label, so nothing clips.
+class FeatureGrid extends StatelessWidget {
+  const FeatureGrid(this.tiles, {super.key});
+  final List<(String id, IconData icon, String label, VoidCallback onTap)> tiles;
+
+  @override
+  Widget build(BuildContext context) {
+    final tok = context.tokens, tt = Theme.of(context).textTheme;
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.m),
+      child: LayoutBuilder(builder: (context, box) {
+        // whole rows: 6, 4, 3 or 2 columns, the most that fit (12 tiles never leave two alone on a row)
+        final fit = box.maxWidth / (76 * scale);
+        final cols = [6, 4, 3].firstWhere((n) => n <= fit, orElse: () => 2);
+        Widget tile((String, IconData, String, VoidCallback) x) => Padding(
+          padding: const EdgeInsets.all(Space.s),
+          child: Material(
+            color: tok.panel,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(Radii.panel),
+              side: BorderSide(color: tok.line),
+            ),
+            child: InkWell(
+              key: ValueKey('tile_${x.$1}'),
+              customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.panel)),
+              onTap: x.$4,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(Space.xs, Space.l, Space.xs, Space.m),
+                child: Column(children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(color: tok.selection, shape: BoxShape.circle),
+                    child: Padding(
+                      padding: const EdgeInsets.all(Space.m + Space.xs),
+                      child: Icon(x.$2, size: 24, color: tok.accent),
+                    ),
+                  ),
+                  const SizedBox(height: Space.m),
+                  // one long word ("Ashtakavarga") shrinks to fit rather than breaking mid-word
+                  x.$3.contains(' ')
+                      ? Text(x.$3, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+                          style: tt.labelLarge)
+                      : FittedBox(fit: BoxFit.scaleDown, child: Text(x.$3, maxLines: 1, style: tt.labelLarge)),
+                ]),
+              ),
+            ),
+          ),
+        );
+        return Column(children: [
+          for (var r = 0; r < tiles.length; r += cols)
+            IntrinsicHeight(
+              child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                for (var c = r; c < r + cols; c++)
+                  Expanded(child: c < tiles.length ? tile(tiles[c]) : const SizedBox.shrink()),
+              ]),
+            ),
+        ]);
+      }),
     );
   }
 }
@@ -124,15 +227,22 @@ String? dashaTag(BuildContext context, Engine e, ChartRecord r) {
   return '${dashaChain(d.$1, Terms.of(context))} · ${L.of(context).shellUntil(dmy(end))}';
 }
 
-/// Clients whose name, place, date, tags or notes contain [q], then those whose name sounds like it in the other
-/// script ("रमेश" finds "Ramesh Kumar", "sunita" finds "सुनीता").
+/// Clients whose phone has the digits of [q] (when [q] is a number), then those whose name, place, date, tags or notes
+/// contain [q], then those whose name sounds like it in the other script ("रमेश" finds "Ramesh Kumar", "sunita" finds
+/// "सुनीता").
 List<ChartRecord> searchClients(ChartDb db, String q) {
+  // a phone number, any way it is written: its digits anywhere in the client's ("9425" finds +91 94250 12345)
+  final digits = q.replaceAll(RegExp(r'[^0-9]'), '');
+  final byPhone = digits.length >= 3 && RegExp(r'^[0-9+\-\s()]+$').hasMatch(q.trim())
+      ? [for (final c in db.list()) if ((c.phone ?? '').replaceAll(RegExp(r'[^0-9]'), '').contains(digits)) c]
+      : const <ChartRecord>[];
   final plain = db.list(query: q);
   final keys = nameKeys(q);
-  if (keys.isEmpty) return plain;
-  final ids = {for (final c in plain) c.id};
+  final ids = {for (final c in [...byPhone, ...plain]) c.id};
   return [
-    ...plain,
-    ...db.list().where((c) => !ids.contains(c.id) && keys.every((k) => nameKeys(c.name).any((n) => n.startsWith(k)))),
+    ...byPhone,
+    ...plain.where((c) => !byPhone.any((b) => b.id == c.id)),
+    if (keys.isNotEmpty)
+      ...db.list().where((c) => !ids.contains(c.id) && keys.every((k) => nameKeys(c.name).any((n) => n.startsWith(k)))),
   ];
 }

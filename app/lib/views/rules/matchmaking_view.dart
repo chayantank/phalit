@@ -204,16 +204,33 @@ class MatchmakingView extends StatelessWidget {
     String yn(bool v) => v ? l.rulesYes : l.rulesNo;
 
     final tt = Theme.of(context).textTheme;
-    // score hero: the total first, its verdict as words under it (not a
-    // pill), the Manglik result, then whose Moon is where
+    // a dosha that stands (or a one-sided Manglik) never sits under a plain green "auspicious": the verdict says so
+    final stands = m.doshas.any((d) => d.cancellation == null) || m.manglikDosha;
+    final (verdict, verdictTone) = !m.auspicious
+        ? (l.uxCMatchBad(pts(m.total)), Tone.bad)
+        : stands
+            ? (l.uxvMatchDoshaStands(pts(m.total)), Tone.warn)
+            : (l.uxCMatchGood(pts(m.total)), Tone.good);
+    // score hero: the total first, its verdict as words under it (not a pill), each dosha with whether it stands, the
+    // Manglik result, the classical notes, then whose Moon is where
     final hero = PanelFrame(
+      key: const ValueKey('matchHero'),
       title: l.rulesTotalMc,
       child: Column(children: [
         Text('${pts(m.total)} / 36',
             style: tt.displaySmall?.copyWith(fontWeight: FontWeight.w600)),
         const SizedBox(height: Space.s),
-        ToneText(m.auspicious ? l.uxCMatchGood(pts(m.total)) : l.uxCMatchBad(pts(m.total)),
-            m.auspicious ? Tone.good : Tone.bad, style: tt.titleMedium),
+        ToneText(verdict, verdictTone, style: tt.titleMedium),
+        if (m.doshas.isNotEmpty) ...[
+          const SizedBox(height: Space.s),
+          Wrap(alignment: WrapAlignment.center, spacing: Space.s, runSpacing: Space.xs, children: [
+            for (final d in m.doshas)
+              StatusTag(
+                '${l.rulesDoshaOf(l.rulesKoota(d.dosha))}: ${d.cancellation == null ? l.uxCFaultStands : l.rulesCancelled}',
+                tone: d.cancellation == null ? Tone.bad : Tone.warn,
+              ),
+          ]),
+        ],
         const SizedBox(height: Space.xs),
         // the subject first: "मांगलिक: किसी में नहीं" reads alone, under the score
         m.manglikCancelled
@@ -221,6 +238,7 @@ class MatchmakingView extends StatelessWidget {
             : m.manglikDosha
                 ? ToneText('${l.v102dManglik}: ${l.rulesManglikOne}', Tone.bad)
                 : Text('${l.v102dManglik}: ${l.rulesManglikNeither}', style: tt.bodySmall),
+        for (final n in m.notes) ...[const SizedBox(height: Space.s), Notice(notes[n] ?? n, tone: Tone.neutral)],
         const SizedBox(height: Space.m),
         KeyValueList([
           ('$g · ${t.planet('moon')}', moon(m.groomMoon)),
@@ -229,11 +247,45 @@ class MatchmakingView extends StatelessWidget {
       ]),
     );
 
+    String? doshaOf(String koota) => switch (m.doshas.where((d) => d.dosha == koota).firstOrNull) {
+          null => null,
+          final d => d.cancellation == null ? l.rulesDosha : l.rulesDoshaCancelled,
+        };
+    // a phone: one row per koota ("Varna · Vaishya / Shudra · 1/1"), every column shown, nothing scrolls sideways
+    Widget kootaRow(String name, String values, String score, String? dosha, {bool strong = false}) {
+      final st = strong ? tt.bodyMedium!.copyWith(fontWeight: FontWeight.w600) : tt.bodyMedium!;
+      return Container(
+        constraints: BoxConstraints(minHeight: context.tokens.control),
+        padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.xs),
+        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: context.tokens.line))),
+        child: Row(children: [
+          SizedBox(width: 88, child: Text(name, style: st.copyWith(fontWeight: FontWeight.w600))),
+          Expanded(child: Text(values, style: tt.bodySmall)),
+          if (dosha != null) ...[
+            StatusTag(dosha, tone: dosha == l.rulesDosha ? Tone.bad : Tone.warn),
+            const SizedBox(width: Space.s),
+          ],
+          Text(score, style: st.merge(tabular)),
+        ]),
+      );
+    }
     final kootas = PanelFrame(
       title: l.rulesAshtakoota,
       padding: EdgeInsets.zero,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        DenseTable(
+        LayoutBuilder(builder: (context, c) => c.maxWidth < 600
+            ? Column(key: const ValueKey('kootaRows'), crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(Space.m, Space.s, Space.m, Space.xs),
+                  child: Text('${l.rulesKootaCol} · $g / $b · ${l.rulesPoints}',
+                      style: tt.labelSmall!.copyWith(color: context.tokens.muted)),
+                ),
+                for (final k in m.kootas)
+                  kootaRow(l.rulesKoota(k.id), '${value(k.id, k.groom)} / ${value(k.id, k.bride)}',
+                      '${pts(k.points)}/${pts(k.max)}', doshaOf(k.id)),
+                kootaRow(l.rulesTotal, '', '${pts(m.total)}/36', null, strong: true),
+              ])
+            : DenseTable(
           columns: [
             Col(l.rulesKootaCol), Col(g), Col(b), Col(l.rulesPoints, numeric: true),
             Col(l.rulesMax, numeric: true, priority: 1), Col(l.rulesDoshaCol),
@@ -243,14 +295,11 @@ class MatchmakingView extends StatelessWidget {
             for (final k in m.kootas)
               DenseRow([
                 l.rulesKoota(k.id), value(k.id, k.groom), value(k.id, k.bride), pts(k.points), pts(k.max),
-                switch (m.doshas.where((d) => d.dosha == k.id).firstOrNull) {
-                  null => '',
-                  final d => d.cancellation == null ? l.rulesDosha : l.rulesDoshaCancelled,
-                },
+                doshaOf(k.id) ?? '',
               ]),
             DenseRow([l.rulesTotal, '', '', pts(m.total), '36', ''], strong: true),
           ],
-        ),
+        )),
         caption(context, l.rulesVashyaNote),
       ]),
     );
@@ -265,7 +314,6 @@ class MatchmakingView extends StatelessWidget {
                 d.cancellation == null ? ToneText(l.uxCFaultStands, Tone.bad) : '${l.rulesCancelled}: ${cancel(d.cancellation!)}'),
         ]),
         if (m.doshas.any((d) => d.cancellation != null)) caption(context, l.rulesCancelNote),
-        for (final n in m.notes) ...[const SizedBox(height: Space.s), Notice(notes[n] ?? n, tone: Tone.neutral)],
       ]),
     );
 
@@ -309,7 +357,7 @@ class MatchmakingView extends StatelessWidget {
     return ColoredBox(
       color: context.tokens.canvas,
       child: SelectionArea(
-        child: ListView(padding: const EdgeInsets.all(Space.m), children: [
+        child: ListView(padding: scrollPad(context), children: [
           ?header,
           // D1 of A · score hero over the koota table · D1 of B (the kootas above the fold); narrow (a phone), the
           // score and kootas first and the charts after them. Then doshas, Manglik and dashakoota.
@@ -318,15 +366,20 @@ class MatchmakingView extends StatelessWidget {
               builder: (context, c) {
                 final (gd1, bd1) =
                     (PanelFrame(title: '$g · D1', child: groomChart!), PanelFrame(title: '$b · D1', child: brideChart!));
+                // narrow: every result before the two charts
                 return c.maxWidth >= 900
-                    ? panels([(2, gd1), (3, stack([hero, kootas])), (2, bd1)])
-                    : stack([hero, kootas, gd1, bd1]);
+                    ? stack([
+                        panels([(2, gd1), (3, stack([hero, kootas])), (2, bd1)]),
+                        panels([(1, doshas), (1, stack([manglikPanel, dashakoota]))]),
+                      ])
+                    : stack([hero, kootas, doshas, manglikPanel, dashakoota, gd1, bd1]);
               },
             )
-          else
+          else ...[
             stack([hero, kootas]),
-          const SizedBox(height: Space.m),
-          panels([(1, doshas), (1, stack([manglikPanel, dashakoota]))]),
+            const SizedBox(height: Space.m),
+            panels([(1, doshas), (1, stack([manglikPanel, dashakoota]))]),
+          ],
         ]),
       ),
     );

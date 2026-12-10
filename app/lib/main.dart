@@ -18,6 +18,10 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   registerLicences();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge); // Android: draw under transparent system bars
+  // no scrim on the 3-button bar, once: a page's own bar style leaves this field out, so it keeps this value
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(systemNavigationBarColor: Colors.transparent, systemNavigationBarContrastEnforced: false),
+  );
   final support = (await getApplicationSupportDirectory()).path;
   ErrorLog.init(support);
   FlutterError.onError = (d) {
@@ -38,7 +42,7 @@ Future<void> main() async {
     } catch (e, st) {
       ErrorLog.add(e, st);
     }
-    runApp(KundliApp(settings: AppSettings(db, path: p), engine: engine, dbPath: p, wizard: true));
+    runApp(KundliApp(settings: AppSettings(db, path: p)..preferHindiOnFirstRun(), engine: engine, dbPath: p, wizard: true));
   }
   if (missing == null) return start(path);
   // the chosen file has gone: ask, never open an empty default silently

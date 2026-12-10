@@ -112,14 +112,15 @@ const _options = {
   Act.dashaYear: ('year', ['saura', 'sidereal_year', 'sidereal', 'savana']),
 };
 
-/// Where the Now chart opens until a home place is chosen (first-run wizard or ⚙).
+/// Where the Now chart opens until a home place is chosen (home page or ⚙) and no chart was saved yet: Ujjain, the
+/// traditional prime meridian.
 const defaultHome = Place(
-  id: 1261481,
-  name: 'New Delhi',
-  admin1: 'Delhi',
+  id: 1253914,
+  name: 'Ujjain',
+  admin1: 'Madhya Pradesh',
   country: 'IN',
-  lat: 28.63576,
-  lon: 77.22445,
+  lat: 23.18239,
+  lon: 75.77643,
   population: 0,
   tz: 'Asia/Kolkata',
 );
@@ -193,7 +194,15 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
   Engine get engine => widget.engine;
   @override
   OpenChart? get current => open.isEmpty ? null : open[focus];
-  Place get home => widget.settings.homePlace ?? defaultHome;
+  /// The home place; until one is set, the place of the chart opened or saved last, else [defaultHome].
+  Place get home {
+    if (widget.settings.homePlace case final p?) return p;
+    final r = db.latest();
+    if (r == null) return defaultHome;
+    return (r.placeId == null ? null : ChartDb.resolvePlace?.call(r.placeId!)) ??
+        Place(id: r.placeId ?? 0, name: r.placeName.split(',').first, admin1: r.admin1, country: r.country,
+            lat: r.lat, lon: r.lon, population: 0, tz: r.tzZone);
+  }
 
   /// The panes of a layout preset as the user left them.
   List<PaneCol> layout(Preset p) => _layouts[p] ??= loadLayout(db, p);

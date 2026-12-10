@@ -230,22 +230,7 @@ void main() {
             expect(_showing(_wordmark), findsNothing);
             await _shot(t, 'present_$id');
           } else {
-            expect(find.byType(MobileShell), findsOneWidget);
-            await t.tap(find.byIcon(Icons.more_horiz)); // More: the practice at the top
-            await settle(t);
-            await t.pumpAndSettle();
-            if (marks) await _decode(t);
-            expect(find.byType(PracticeMark), practice ? findsOneWidget : findsNothing);
-            expect(_showing(_mark), marks ? findsOneWidget : findsNothing);
-            expect(_showing(_wordmark), findsNothing);
-            if (practice) expect(find.text(name), findsOneWidget);
-            await _shot(t, 'more_$id');
-            await t.binding.handlePopRoute(); // back to the Chart tab, then the home list
-            await settle(t);
-            await t.pumpAndSettle();
-            await t.binding.handlePopRoute();
-            await settle(t);
-            await t.pumpAndSettle();
+            expect(find.byType(MobileShell), findsOneWidget); // starts on home: the practice in its app bar
             if (marks) await _decode(t);
             expect(find.descendant(of: find.byType(AppBar), matching: find.text(name)), findsOneWidget);
             expect(find.descendant(of: find.byType(AppBar), matching: _showing(_mark)), marks ? findsOneWidget : findsNothing);
@@ -266,10 +251,18 @@ void main() {
         expect(find.text(lang == 'hi' ? 'स्वागत है, $_nameHi' : 'Welcome, $_name'), findsOneWidget);
         await _shot(t, 'start_${lang}_${size.width.toInt()}');
         // the Your practice step: the fields hold the saved values and save as typed
-        final step = find.text(lang == 'hi' ? 'आपकी प्रैक्टिस' : 'Your practice').first;
-        await t.ensureVisible(step);
-        await t.pumpAndSettle();
-        await t.tap(step);
+        final step = find.text(lang == 'hi' ? 'आपकी प्रैक्टिस' : 'Your practice');
+        if (step.evaluate().isNotEmpty) {
+          await t.ensureVisible(step.first);
+          await t.pumpAndSettle();
+          await t.tap(step.first);
+        } else {
+          // a phone has no step chips: Next to the practice step (the fifth)
+          for (var i = 0; i < 4; i++) {
+            await t.tap(find.byKey(const ValueKey('wizardNext')));
+            await t.pumpAndSettle();
+          }
+        }
         await t.pumpAndSettle();
         expect(find.text(skipOffstage: false, lang == 'hi' ? 'यह आपकी रिपोर्ट पर छपता है और ऐप में दिखता है। इसे बाद में सेटिंग्स में बदल सकते हैं।'
             : 'Printed on your reports and shown in the app. You can change this later in Settings.'), findsOneWidget);

@@ -11,6 +11,9 @@ import 'kp_panels.dart';
 import '../time/time_common.dart' show dateOfJd, jdOf, liveCursor;
 import 'kp_promise.dart';
 
+/// The events offered as chips under the horary number (the rest under "More…").
+final quickEvents = commonEvents.take(7).toList();
+
 /// The client id of horary questions asked without a client chart (from the Now chart): `horary.client_id` is free
 /// text, so they are logged together under this one.
 const standaloneQuestions = '';
@@ -56,7 +59,7 @@ class _KpViewState extends State<KpView> {
   HoraryEntry? opened; // a saved question reopened: its moment, place, event and author
   double? asked; // a new question's moment (UT JD): stamped when it is entered, again on save unless [askedSet]
   bool askedSet = false; // the user picked the moment: saving keeps it
-  (String, String, String)? verdict; // the horary promise shown: event, author, verdict
+  (String, String, KpPromise)? verdict; // the horary promise shown: event, author, judgment (the answer banner)
   String? event; // what the question is about (its verdict is judged for it); null: not chosen yet
   ChartRecord Function(double jdUt)? placeOverride; // new questions judged at a place the user picked
   ChartRecord Function(double jdUt)? get recordAt => placeOverride ?? widget.horaryRecord;
@@ -157,12 +160,26 @@ class _KpViewState extends State<KpView> {
   Widget horaryPromise(KpInput i, String event, HoraryEntry? from, bool log) => KpPromisePanel(
       key: ValueKey('${from?.chartId} $event'), input: i, cursorJd: widget.cursorJd, rpOrder: rpOrder, sunrise: sunrise,
       onCursor: widget.onCursor, event: event, author: from?.event == event ? from?.author : null, fixedEvent: true,
-      onVerdict: log ? judged : null);
+      onVerdict: (e, a, p) => judged(e, a, p, log: log));
 
-  /// The panel judged the question: a saved one keeps its event's verdict (and the author picked) in the log.
-  void judged(String e, String a, String v) {
-    verdict = (e, a, v);
+  /// The panel judged the question: the answer banner shows it (redrawn after the panel's build when it changed), and
+  /// a saved one keeps its event's verdict (and the author picked) in the log.
+  void judged(String e, String a, KpPromise p, {bool log = true}) {
+    // by value: the promise's house lists compare by identity
+    String key((String, String, KpPromise)? x) => x == null
+        ? ''
+        : [x.$1, x.$2, x.$3.verdict, x.$3.subLord, x.$3.supportHits, x.$3.negateHits, x.$3.subLordRetro,
+            x.$3.starLordRetro].join('|');
+    final was = key(verdict);
+    verdict = (e, a, p);
+    if (was != key(verdict)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() {});
+      });
+    }
+    final v = p.verdict;
     final o = opened;
+    if (!log) return;
     if (o == null || o.event != e || (o.author == a && o.verdict == v)) return;
     widget.db!.setHoraryEvent(o.chartId, e, a, v);
     // told during the panel's build: the log redraws after it
@@ -173,13 +190,19 @@ class _KpViewState extends State<KpView> {
 
   HoraryEntry reload(String chartId) => widget.db!.horaryFor(widget.clientId!).firstWhere((x) => x.chartId == chartId);
 
-  /// The user picked what the question is about; a saved question keeps it (judged again by its panel).
+  /// The user picked what the question is about from the full list (with search).
   Future<void> chooseEvent() async {
-    // the dialog gives focus back to the question field on close: its keyboard would cover Save
+    // the sheet gives focus back to the question field on close: its keyboard would cover Save
     FocusManager.instance.primaryFocus?.unfocus();
     final e = await pickKpEvent(context, current: event);
     FocusManager.instance.primaryFocus?.unfocus();
     if (e == null || !mounted) return;
+    setEvent(e);
+  }
+
+  /// The question is about [e]; a saved question keeps it (judged again by its panel).
+  void setEvent(String e) {
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       event = e;
       stamp();
@@ -229,7 +252,7 @@ class _KpViewState extends State<KpView> {
     if (!askedSet) asked = now(); // the time of asking is when it is saved, if the user set none
     final jd = asked!;
     // the verdict shown, if it is this event's; the saved question's panel judges it again at the saved moment
-    final v = verdict?.$1 == event ? verdict : null;
+    final v = event != null && verdict?.$1 == event ? (verdict!.$1, verdict!.$2, verdict!.$3.verdict) : null;
     final q = questionText.text.trim();
     // a horary chart in the folder Horary (stored data, English); its name is the user's, in the UI language
     final c = ChartRecord.fromJson(recordAt!(jd).toJson()
@@ -281,13 +304,6 @@ class _KpViewState extends State<KpView> {
             }),
           ),
         ),
-        // what the question is about: the verdict is judged for this event only
-        OutlinedButton.icon(
-          key: const ValueKey('horaryEvent'),
-          onPressed: chooseEvent,
-          icon: const Icon(Icons.event_note_outlined, size: 18),
-          label: Text(event == null ? l.v102vEventChoose : '${l.kpEvent}: ${l.kpEventName(event!)}'),
-        ),
         if (canSave)
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 480),
@@ -298,6 +314,26 @@ class _KpViewState extends State<KpView> {
             ),
           ),
       ]),
+      // what the question is about (the verdict is judged for this event only): the common events one tap away
+      Wrap(spacing: Space.s, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        Text(event == null ? l.v102vEventChoose : l.kpEvent, style: Theme.of(context).textTheme.labelLarge),
+        for (final id in [...quickEvents, if (event != null && !quickEvents.contains(event)) event!])
+          if (kpEventInfos.containsKey(id))
+            ChoiceChip(
+              key: ValueKey('event $id'),
+              label: Text(l.kpEventName(id)),
+              selected: event == id,
+              onSelected: (_) => setEvent(id),
+            ),
+        ActionChip(
+          key: const ValueKey('horaryEvent'),
+          avatar: const Icon(Icons.search, size: 16),
+          label: Text(l.uxvEventMore),
+          onPressed: chooseEvent,
+        ),
+      ]),
+      // the answer, large, where the question is asked; its reasons and timing are further down
+      if (horary > 0 && event != null && verdict?.$1 == event) HoraryAnswer(event!, verdict!.$3),
       Wrap(spacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
         Text(place == null ? l.kpHoraryMoment(utDate(jd)) : l.kpHoraryMomentAt(utDate(jd), place),
             style: Theme.of(context).textTheme.labelSmall),
@@ -403,11 +439,22 @@ class _KpViewState extends State<KpView> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         TabBar(isScrollable: true, tabAlignment: TabAlignment.start, tabs: [
           // a long Hindi label at 200 % text is wider than a 360 dp phone: cap it and ellipsize, full text in the tooltip
-          for (final s in [l.kpTabOverview, l.kpTabCuspSubLords, l.kpTabPromise, l.kpHorary, l.kpTabEphemeris])
+            // a phone: short labels, so all five show and none is cut to a letter; the full name in the tooltip
+          for (final (s, short) in [
+            (l.kpTabOverview, l.uxvKpTabChart),
+            (l.kpTabCuspSubLords, l.uxvKpTabCusps),
+            (l.kpTabPromise, l.uxvKpTabPromise),
+            (l.kpHorary, l.kpHorary),
+            (l.kpTabEphemeris, l.uxvKpTabTable),
+          ])
             Tab(
               child: ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.8),
-                child: Tooltip(message: s, child: Text(s, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                child: Tooltip(
+                  message: s,
+                  child: Text(MediaQuery.sizeOf(context).width < 600 ? short : s, maxLines: 1,
+                      overflow: TextOverflow.ellipsis),
+                ),
               ),
             ),
         ]),

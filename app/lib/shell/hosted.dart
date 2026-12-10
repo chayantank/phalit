@@ -153,9 +153,13 @@ void showRulesFor(BuildContext context, Focused f, ChartHit hit) {
     showDragHandle: true,
     builder: (ctx) {
       final h = MediaQuery.sizeOf(ctx).height;
-      return SizedBox(
-        height: math.min(h * 0.9, math.max(h * 0.5, 360)),
-        child: Inspector(Focused(f.chart, f.engine, f.cursor, selected: sel), onClose: () => Navigator.pop(ctx)),
+      // its footer (sources, options used) stays above the system navigation bar
+      return SafeArea(
+        top: false,
+        child: SizedBox(
+          height: math.min(h * 0.9, math.max(h * 0.5, 360)),
+          child: Inspector(Focused(f.chart, f.engine, f.cursor, selected: sel), onClose: () => Navigator.pop(ctx)),
+        ),
       );
     },
   );

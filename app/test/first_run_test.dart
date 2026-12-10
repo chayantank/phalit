@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:app/charts/chart_data.dart';
 import 'package:app/data/db.dart';
 import 'package:app/mobile/mobile_shell.dart' show kpTabOn;
@@ -6,19 +9,37 @@ import 'package:app/settings/app_settings.dart';
 import 'package:app/shell/app.dart';
 import 'package:app/shell/workspace.dart';
 import 'package:app/theme/theme.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'fake_engine.dart';
 
-Future<AppSettings> _app(WidgetTester t, {bool onboarded = false}) async {
-  t.view.physicalSize = const Size(1400, 1200);
+Future<AppSettings> _app(WidgetTester t, {bool onboarded = false, Size size = const Size(1400, 1200), String? lang})
+    async {
+  t.view.physicalSize = size;
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
   final s = AppSettings(ChartDb.memory())..onboarded = onboarded;
+  if (lang != null) s.language = lang;
   await t.pumpWidget(KundliApp(settings: s, engine: FakeEngine(), dbPath: ':memory:', wizard: true));
   await t.pumpAndSettle();
   return s;
+}
+
+/// SHOTS=1: every step on a 360×740 phone in Hindi, into FIRST_RUN_SHOTS (default build/first_run_shots).
+final _shots = Platform.environment['SHOTS'] == '1';
+final _shotDir = Platform.environment['FIRST_RUN_SHOTS'] ?? 'build/first_run_shots';
+
+Future<void> _shot(WidgetTester t, String name) async {
+  await t.runAsync(() async {
+    final root = t.binding.renderViews.first;
+    final img = await (root.debugLayer! as OffsetLayer).toImage(Offset.zero & root.size, pixelRatio: 3);
+    final png = await img.toByteData(format: ui.ImageByteFormat.png);
+    File('$_shotDir/$name.png')
+      ..parent.createSync(recursive: true)
+      ..writeAsBytesSync(png!.buffer.asUint8List());
+  });
 }
 
 void main() {
@@ -26,23 +47,25 @@ void main() {
     final s = await _app(t);
     expect(find.byType(FirstRunWizard), findsOneWidget);
     expect(find.text('Database location'), findsOneWidget); // in the step indicator
+    expect(find.text('Home place'), findsNothing); // not asked: the last chart's place until one is set
     Future<void> next() async {
-      await t.tap(find.text('Next'));
+      await t.tap(find.byKey(const ValueKey('wizardNext')));
       await t.pumpAndSettle();
     }
 
     await next();
-    await t.tap(find.text('South').last); // the tile (the step's charts are previews, not buttons)
+    await t.tap(find.byKey(const ValueKey('carouselNext'))); // North → South
+    await t.pumpAndSettle();
+    expect(s.chartStyle, ChartStyle.south);
     await next();
-    await t.tap(find.text('Dark'));
+    expect(s.theme, AppTheme.system); // following the phone by default, listed first
+    await t.tap(find.byKey(const ValueKey('carouselNext'))); // System → Light → Dark
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('carouselNext')));
+    await t.pumpAndSettle();
+    expect(s.theme, AppTheme.dark);
     await next();
     await t.tap(find.text('KP'));
-    await next();
-    await t.enterText(find.byType(TextField), 'kol'); // the home place, for the Now chart
-    await t.pumpAndSettle();
-    await t.tap(find.text('Kolkata, West Bengal, IN'));
-    await t.pumpAndSettle();
-    expect(s.homePlace?.name, 'Kolkata');
     await next();
     expect(find.textContaining('You can change this later in Settings'), findsOneWidget); // the practice step
     await next();
@@ -58,7 +81,7 @@ void main() {
     await t.tap(find.text('शुरू करें'));
     await t.pumpAndSettle();
     expect(find.byType(Workspace), findsOneWidget);
-    expect(s.onboarded, isTrue);
+    expect((s.onboarded, s.homePlace), (true, null));
   });
 
   testWidgets('Skip keeps the defaults; an onboarded database goes straight to the workspace', (t) async {
@@ -72,28 +95,84 @@ void main() {
     expect(find.byType(FirstRunWizard), findsNothing);
   });
 
-  testWidgets('text size and theme in one step, the wizard redrawn at the size picked; KP daily sets the third tab',
-      (t) async {
+  testWidgets('theme carousel and text size in one step, the wizard redrawn at the size picked; KP daily sets the '
+      'third tab', (t) async {
     final s = await _app(t);
     await t.tap(find.text('Next'));
     await t.pumpAndSettle();
     await t.tap(find.text('Next'));
     await t.pumpAndSettle();
     expect(find.text('Text size and theme'), findsWidgets);
-    final preview = find.byKey(const ValueKey('textPreview'));
-    final before = t.getSize(preview).height;
+    final title = find.text('Text size and theme').last;
+    final before = t.getSize(title).height;
     await t.tap(find.text('Large'));
     await t.pumpAndSettle();
     expect(s.zoom, closeTo(1.2, 1e-9));
-    expect(t.getSize(preview).height, greaterThan(before)); // the live preview
-    await t.tap(find.text('Dark'));
+    expect(t.getSize(title).height, greaterThan(before)); // the live preview: the wizard itself
+    await t.drag(find.byType(PageView), const Offset(-500, 0)); // a swipe: System → Light
     await t.pumpAndSettle();
-    expect(s.theme, AppTheme.dark);
+    expect(s.theme, AppTheme.light);
+    await t.tap(find.byKey(const ValueKey('carouselPrev')));
+    await t.pumpAndSettle();
+    expect(s.theme, AppTheme.system);
     await t.tap(find.text('Next'));
     await t.pumpAndSettle();
     expect(kpTabOn(s.db), isFalse); // Transit by default
     await t.tap(find.text('Do you use KP daily?'));
     await t.pumpAndSettle();
     expect(kpTabOn(s.db), isTrue);
+  });
+
+  // a phone: the bottom bar on every step, nothing overflowing, the carousels without scrolling
+  for (final size in [const Size(360, 640), const Size(360, 740)]) {
+    for (final lang in ['hi', 'en']) {
+      testWidgets('phone ${size.height.toInt()} $lang: Back / Skip / Next pinned on every step', (t) async {
+        final s = await _app(t, size: size, lang: lang);
+        final next = find.byKey(const ValueKey('wizardNext'));
+        final steps = 5 + (Platform.isAndroid ? 0 : 1);
+        for (var i = 0; i < steps; i++) {
+          expect(t.takeException(), isNull, reason: 'step ${i + 1}');
+          for (final b in [next, find.byType(TextButton).last]) {
+            final r = t.getRect(b);
+            expect(r.bottom, lessThanOrEqualTo(size.height), reason: 'step ${i + 1}');
+            expect(r.top, greaterThan(size.height - 80), reason: 'pinned at the bottom, step ${i + 1}');
+          }
+          if (_shots && lang == 'hi' && size.height == 740) await _shot(t, '${i + 1}_step');
+          if (i == 1 || i == 2) {
+            // the carousel fills the step: nothing scrolls
+            expect(find.byType(Scrollable).evaluate().where((e) => (e.widget as Scrollable).axis == Axis.vertical),
+                isEmpty);
+            if (_shots && lang == 'hi' && size.height == 740) {
+              await t.tap(find.byKey(const ValueKey('carouselNext')));
+              await t.pumpAndSettle();
+              await _shot(t, '${i + 1}_step_b');
+            }
+          }
+          if (i < steps - 1) {
+            await t.tap(next);
+            await t.pumpAndSettle();
+          }
+        }
+        expect(find.text(lang == 'hi' ? 'शुरू करें' : 'Start'), findsOneWidget);
+        await t.tap(next);
+        await t.pumpAndSettle();
+        expect(s.onboarded, isTrue);
+        expect(s.homePlace, isNull);
+      });
+    }
+  }
+
+  testWidgets('phone: language choices side by side; a swipe changes the chart style', (t) async {
+    final s = await _app(t, size: const Size(360, 740), lang: 'hi');
+    expect(t.getRect(find.text('हिन्दी')).top, closeTo(t.getRect(find.text('English')).top, 4)); // one row
+    await t.tap(find.byKey(const ValueKey('wizardNext')));
+    await t.pumpAndSettle();
+    await t.drag(find.byType(PageView), const Offset(-300, 0));
+    await t.pumpAndSettle();
+    expect(s.chartStyle, ChartStyle.south);
+    await t.tap(find.byKey(const ValueKey('carouselNext')));
+    await t.pumpAndSettle();
+    expect(s.chartStyle, ChartStyle.east);
+    expect(t.widget<IconButton>(find.byKey(const ValueKey('carouselNext'))).onPressed, isNull); // the last one
   });
 }

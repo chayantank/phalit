@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from the app icon master SVG; regenerate rather than edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M32,32H68V68H32ZM50,32L68,50L50,68L32,50Z"
+        android:strokeColor="#9C4A00"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"/>
+    <path android:pathData="M55.5,68a12.5,12.5 0 1,0 25,0a12.5,12.5 0 1,0 -25,0z"
+        android:fillColor="#FFF6E8"/>
+    <path android:pathData="M58,68a10,10 0 1,0 20,0a10,10 0 1,0 -20,0z"
+        android:fillColor="#9C4A00"/>
+    <path android:pathData="M66.6,62.5h2.8v4.1h4.1v2.8h-4.1v4.1h-2.8v-4.1h-4.1v-2.8h4.1z"
+        android:fillColor="#FFF6E8"/>
+</vector>

@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/db.dart' show ChartRecord;
+import '../../l10n/app_localizations.dart';
 import '../../settings/profiles.dart' show Profile;
 import '../../l10n/glossary.g.dart';
 import '../../src/rust/api/time.dart' as rs;
@@ -82,3 +83,48 @@ double _colWidth(BuildContext context, List<String> words, TextStyle style, doub
   final most = words.map((s) => w(s, style.copyWith(fontWeight: FontWeight.w600)) + extra).fold(w(header, tt.labelMedium!), math.max);
   return (most + 2 * (context.tokens.touch ? Space.l : Space.m) + 2).ceilToDouble();
 }
+
+/// Moves the time cursor to [to] with [go] and says so ("Time held at [date]") with Undo: back to [from], or following
+/// the clock again if it was. The cursor moves the whole app (transits, KP), so it never moves silently.
+void holdTimeAt(BuildContext context, ValueChanged<DateTime> go, {required DateTime to, required DateTime from,
+    required String date}) {
+  final following = liveCursor.value != null;
+  final l = L.of(context);
+  // no Scaffold above (a bare host): the move alone, a snack bar has nowhere to show
+  final messenger = Scaffold.maybeOf(context) == null ? null : ScaffoldMessenger.maybeOf(context);
+  go(to);
+  messenger
+    ?..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(
+      content: Text(l.uxvTimeHeld(date)),
+      action: SnackBarAction(label: l.uxvUndo, onPressed: () => go(following ? DateTime.now().toUtc() : from)),
+    ));
+}
+
+/// A period row's menu (its long-press on touch): the period as the title, then [items] (icon, label, action).
+Future<void> periodMenu(BuildContext context, String title, List<(IconData, String, VoidCallback)> items) =>
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.s),
+              child: Text(title, style: Theme.of(ctx).textTheme.titleMedium),
+            ),
+            for (final (icon, label, on) in items)
+              ListTile(
+                leading: Icon(icon),
+                title: Text(label),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  on();
+                },
+              ),
+          ],
+        ),
+      ),
+    );

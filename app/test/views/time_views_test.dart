@@ -83,7 +83,7 @@ void main() {
     expect(find.byTooltip('Set time to start'), findsNWidgets(running.evaluate().length + 1));
     await t.tap(find.byTooltip('Set time to start').first);
     expect(jdOf(jumped!), closeTo(rs.dasha(chart: chart, system: 'vimshottari', year: 'saura', balance: 'longitude',
-        path: Uint32List(0), atJd: 0).rows.first.start.jd, 1e-6));
+        path: Uint32List(0), atJd: 0).rows.first.start.jd + 1 / 1440, 1e-6)); // a minute in: the period runs
     await t.scrollUntilVisible(find.text('07-12-2026 08:36').first, 300, // prana Jupiter
         scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first);
     expect(find.bySemanticsLabel('Prana Jupiter, 07-12-2026 08:36 to 08-12-2026 10:58, running now'), findsOneWidget);
@@ -196,7 +196,7 @@ void main() {
     expect(text('Parabhava, Saka 1948 expired'), findsOneWidget);
     expect(find.bySemanticsLabel('Rahu kalam: 07:55 – 09:20'), findsOneWidget);
     // the reference time 12:10:59.6 truncates to 12:10; the engine's wall clock rounds to the second
-    expect(find.bySemanticsLabel('Yamagandam: 10:45 – 12:11'), findsOneWidget);
+    expect(find.bySemanticsLabel('Yamagandam: 10:45 – 12:11, now'), findsOneWidget); // running at the cursor: marked
     expect(find.bySemanticsLabel('Gulika kalam: 13:36 – 15:01'), findsOneWidget);
     await expectLater(find.byType(PanchangView), matchesGoldenFile('../goldens/views_time_panchang.png'));
   });

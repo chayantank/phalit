@@ -65,7 +65,7 @@ void main() {
 
   testWidgets('desktop: palette opens a chart, panels, settings line, time stepper, presets, derived chart', (t) async {
     await _app(t, const Size(1400, 900));
-    expect(find.text('Now · New Delhi'), findsWidgets); // never an empty start: the Now chart (rail, header)
+    expect(find.text('Now · Pune'), findsWidgets); // never an empty start: the Now chart (rail, header)
     expect(find.text('RECENT'), findsOneWidget);
     await _openViaPalette(t);
     expect(find.text('Ramesh Kumar'), findsWidgets); // open-chart card, header
@@ -116,7 +116,7 @@ void main() {
 
   testWidgets('phone: bottom bar Chart / Dasha / Transit / More', (t) async {
     await _app(t, const Size(400, 860));
-    expect(find.byType(NavigationBar), findsOneWidget); // starts on the Now chart, not an empty list
+    expect(find.byType(NavigationBar), findsNothing); // starts on home, not a chart
     expect(find.text('EN'), findsNothing); // the language toggle left the app bar
     await _openViaPalette(t);
     expect(find.byType(NavigationBar), findsOneWidget);
@@ -139,12 +139,12 @@ void main() {
     await t.tap(find.text('हिन्दी'));
     await t.pumpAndSettle();
     expect((s.language, s.db.setting('language')), ('hi', 'hi'));
-    expect(find.text('अभी · New Delhi'), findsWidgets);
+    expect(find.text('अभी · पुणे'), findsWidgets);
     await t.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
     await t.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
     await t.sendKeyEvent(LogicalKeyboardKey.keyL);
     await t.pumpAndSettle();
-    expect(find.text('Now · New Delhi'), findsWidgets);
+    expect(find.text('Now · Pune'), findsWidgets);
     await t.sendKeyEvent(LogicalKeyboardKey.keyS);
     await t.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
     await t.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
@@ -155,7 +155,7 @@ void main() {
 
   testWidgets('Hindi UI, high contrast and zoom', (t) async {
     final s = await _app(t, const Size(1400, 900), lang: 'hi');
-    expect(find.text('अभी · New Delhi'), findsWidgets);
+    expect(find.text('अभी · पुणे'), findsWidgets);
     s.zoom = 1.5;
     await t.pumpAndSettle();
     final mq = MediaQuery.of(t.element(find.byType(Workspace)));
@@ -330,7 +330,7 @@ void main() {
     await t.sendKeyEvent(LogicalKeyboardKey.f2); // edit in place
     await t.pumpAndSettle();
     expect(find.text('EDIT BIRTH DATA · LIVE'), findsOneWidget);
-    await t.enterText(fields.at(2), '04:35'); // name, date, time
+    await t.enterText(fields.at(3), '04:35'); // name, mobile, date, time
     await t.pumpAndSettle();
     expect(ws.current!.rec.birthLocal, '1990-07-21T04:35:00'); // live
     expect(find.text('No change to lagna, Moon or dasha'), findsOneWidget); // the diff line (canned engine)

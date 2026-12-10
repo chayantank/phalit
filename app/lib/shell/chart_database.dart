@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../clients/client_actions.dart';
 import '../data/db.dart';
 import '../data/engine.dart';
 import '../entry/birth_entry_dialog.dart';
@@ -169,7 +170,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(l.flowTrashed(gone.length)),
+          content: Text(l.uxcTrashed(gone.length)),
           action: SnackBarAction(label: l.flowUndo, onPressed: () => setState(() => gone.forEach(db.restore))),
         ),
       );
@@ -332,12 +333,25 @@ class _ChartDatabaseState extends State<ChartDatabase> {
       ),
     );
 
-    // a phone: two-line rows (name / date · place) that never cut the date; a long press selects
+    // a phone: two-line rows (name / date · place) that never cut the date. A long press opens the client's actions
+    // (as on home); a tap on the initials selects, and while some are selected a tap on a row does too
     void togglePick(ChartRecord c) => setState(() => _picked.contains(c.id) ? _picked.remove(c.id) : _picked.add(c.id));
     final phoneList = Material(type: MaterialType.transparency, child: ListView(
+      padding: const EdgeInsets.only(bottom: 88), // clear of the New chart button
       children: [
         for (final c in charts)
           ListTile(
+            leading: Semantics(
+              button: true,
+              checked: _picked.contains(c.id),
+              label: l.flowSelectChart(c.name),
+              child: InkResponse(
+                key: ValueKey('pick ${c.id}'),
+                onTap: () => togglePick(c),
+                radius: 24,
+                child: ClientAvatar(c.name, selected: _picked.contains(c.id)),
+              ),
+            ),
             title: Text(chartName(l, c), maxLines: 1, overflow: TextOverflow.ellipsis),
             subtitle: Text('${dateTime(naive(c.birthLocal))} · ${placeTextOf(Terms.of(context), c)}',
                 maxLines: 2, overflow: TextOverflow.ellipsis),
@@ -345,7 +359,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
             selected: _picked.contains(c.id),
             selectedTileColor: tok.selection,
             onTap: () => _picked.isEmpty ? _open(c) : togglePick(c),
-            onLongPress: () => togglePick(c),
+            onLongPress: _picked.isNotEmpty ? () => togglePick(c) : () => _actions(c),
           ),
       ],
     ));
@@ -477,7 +491,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (_picked.isNotEmpty) selectionBar,
+          if (_picked.isNotEmpty && !phone) selectionBar,
           Expanded(
             child: emptyDb
                 ? EmptyState(
@@ -494,7 +508,13 @@ class _ChartDatabaseState extends State<ChartDatabase> {
       ),
     );
 
-    return CallbackShortcuts(
+    // Back with charts selected clears the selection first (Android's list convention)
+    return PopScope(
+      canPop: _picked.isEmpty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(_picked.clear);
+      },
+      child: CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.escape): () => Navigator.pop(context),
         const SingleActivator(LogicalKeyboardKey.arrowDown): () => _move(1),
@@ -519,17 +539,34 @@ class _ChartDatabaseState extends State<ChartDatabase> {
         },
         child: Scaffold(
           backgroundColor: tok.canvas,
-          appBar: AppBar(
-            title: Text(widget.title ?? l.chartDatabase),
-            actions: [
-              if (wide) SizedBox(width: 360, child: search),
-              const SizedBox(width: Space.m),
-              Tooltip(message: cmdLabel('N'), child: newBtn),
-              const SizedBox(width: Space.s),
-              Tooltip(message: cmdLabel('I'), child: importBtn),
-              const SizedBox(width: Space.m),
-            ],
-          ),
+          // a phone: New chart as the thumb's button, import an icon (the title keeps its room); with a selection,
+          // the selection's own bar (count, its actions as icons)
+          floatingActionButton: phone && _picked.isEmpty && MediaQuery.viewInsetsOf(context).bottom == 0
+              ? FloatingActionButton.extended(
+                  elevation: 0,
+                  highlightElevation: 0,
+                  onPressed: _new,
+                  icon: const Icon(Icons.add),
+                  label: Text(l.newChart),
+                )
+              : null,
+          appBar: phone && _picked.isNotEmpty
+              ? _selectionAppBar(l, charts, pins)
+              : AppBar(
+                  title: Text(widget.title ?? l.chartDatabase),
+                  actions: [
+                    if (wide) SizedBox(width: 360, child: search),
+                    if (phone)
+                      IconButton(tooltip: l.flowImport, onPressed: _import, icon: const Icon(Icons.file_open_outlined))
+                    else ...[
+                      const SizedBox(width: Space.m),
+                      Tooltip(message: cmdLabel('N'), child: newBtn),
+                      const SizedBox(width: Space.s),
+                      Tooltip(message: cmdLabel('I'), child: importBtn),
+                    ],
+                    const SizedBox(width: Space.m),
+                  ],
+                ),
           body: Padding(
             padding: const EdgeInsets.all(Space.m),
             child: wide
@@ -569,6 +606,58 @@ class _ChartDatabaseState extends State<ChartDatabase> {
           ),
         ),
       ),
+    ),
+    );
+  }
+
+  /// The long-press sheet: call, WhatsApp, report, edit, pin, trash; "Open chart" opens it from here.
+  void _actions(ChartRecord c) => showClientActions(context, c,
+      db: db, engine: widget.engine, onOpen: _open, onChanged: () {
+        if (mounted) setState(() {});
+      });
+
+  /// A phone with charts selected: ✕, "2 selected", and pin, folder, trash as icons; tag, export and select all in ⋮
+  /// (more icons cut the count off at 360 dp).
+  AppBar _selectionAppBar(L l, List<ChartRecord> charts, Set<String> pins) {
+    final allPinned = _picked.every(pins.contains);
+    return AppBar(
+      backgroundColor: context.tokens.selection,
+      leading: IconButton(
+        tooltip: l.flowClearSelection,
+        icon: const Icon(Icons.close),
+        onPressed: () => setState(_picked.clear),
+      ),
+      title: Text(l.flowSelected(_picked.length)),
+      actions: [
+        IconButton(
+          key: const ValueKey('selPin'),
+          tooltip: allPinned ? l.flowUnpin : l.flowPin,
+          icon: Icon(allPinned ? Icons.push_pin : Icons.push_pin_outlined),
+          onPressed: () => setState(() {
+            for (final id in _picked) {
+              db.setPinned(id, !allPinned);
+            }
+          }),
+        ),
+        IconButton(tooltip: l.flowMoveToFolder, icon: const Icon(Icons.drive_file_move_outline), onPressed: _moveTo),
+        IconButton(
+          key: const ValueKey('selTrash'),
+          tooltip: l.moveToTrash,
+          icon: const Icon(Icons.delete_outline),
+          onPressed: () => _trash([..._picked]),
+        ),
+        PopupMenuButton<void>(
+          tooltip: l.more,
+          itemBuilder: (_) => [
+            PopupMenuItem(onTap: _addTag, child: Text(l.flowAddTag)),
+            PopupMenuItem(onTap: () => exportCharts(context, _pickedCharts, db), child: Text(l.export)),
+            PopupMenuItem(
+              onTap: () => setState(() => _picked.addAll(charts.map((c) => c.id))),
+              child: Text(l.flowSelectAll),
+            ),
+          ],
+        ),
+      ],
     );
   }
 

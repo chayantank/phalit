@@ -23,7 +23,15 @@ class ChartLegend extends StatelessWidget {
         (Localizations.maybeLocaleOf(context)?.languageCode == 'hi' ? ChartScript.devanagari : ChartScript.latin);
     final present = {for (final b in [...data.bodies, ...data.overlay]) ...b.states};
     final style = Theme.of(context).textTheme.labelSmall;
+    final transit = context.tokens.transit;
     final items = [
+      // transits: their names underlined in the transit colour, as drawn
+      if (data.overlay.isNotEmpty)
+        Text(
+          sc == ChartScript.devanagari ? 'गोचर' : 'transit',
+          style: style?.copyWith(color: transit, decoration: TextDecoration.underline, decorationColor: transit),
+          maxLines: 1,
+        ),
       for (final s in BodyState.values)
         if (present.contains(s))
           Tooltip(

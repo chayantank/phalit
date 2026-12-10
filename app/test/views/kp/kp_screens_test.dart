@@ -142,10 +142,10 @@ void main() {
     expect(t.widget<Text>(find.descendant(of: find.byType(ListTile).first, matching: find.byType(Text))).data, 'Service');
     await t.enterText(find.widgetWithText(TextField, 'Search events'), 'serv');
     await settleAll(t);
-    expect(find.text('Marriage'), findsNothing);
-    await t.tap(find.text('Service'));
+    expect(find.descendant(of: find.byType(ListTile), matching: find.text('Marriage')), findsNothing);
+    await t.tap(find.descendant(of: find.byType(ListTile), matching: find.text('Service')));
     await settleAll(t);
-    expect(find.text('Event: Service'), findsOneWidget);
+    expect(t.widget<ChoiceChip>(find.byKey(const ValueKey('event service'))).selected, isTrue);
     expect(find.text('Promise: Service'), findsOneWidget); // judged for the question's event, not marriage
     _now = _now.add(const Duration(minutes: 4)); // asked, then saved four minutes later: the moment is the save's
     await t.tap(find.text('Save question'));
@@ -160,7 +160,7 @@ void main() {
     expect(db.get(log.single.chartId)!.name, 'Horary 100: Will the test job come?');
     expect(find.textContaining('Saved question of'), findsOneWidget);
     final serviceVerdict = find.textContaining(RegExp(r'^Service: (yes|qualified|no|unknown)$'));
-    expect(serviceVerdict, findsOneWidget); // in the log: "Service: <its verdict>"
+    expect(serviceVerdict, findsNWidgets(2)); // the answer by the question, and in the log: "Service: <its verdict>"
     // a question saved without an event asks for one in the log
     await t.tap(find.text('New question'));
     await settleAll(t);
@@ -174,19 +174,19 @@ void main() {
     // choosing it for the saved question judges it and keeps it
     await t.tap(find.byKey(const ValueKey('horaryEvent')));
     await settleAll(t);
-    await t.tap(find.text('Marriage'));
+    await t.tap(find.descendant(of: find.byType(ListTile), matching: find.text('Marriage')));
     await settleAll(t);
     final two = db.horaryFor('client-1').firstWhere((h) => h.number == 37);
     expect(two.event, 'marriage');
     expect(two.verdict, isNotNull);
-    expect(find.textContaining(RegExp(r'^Marriage: ')), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^Marriage: ')), findsNWidgets(2)); // the answer and the log row
     await t.tap(find.text('New question'));
     await settleAll(t);
     expect(find.text('Save question'), findsOneWidget);
     await t.tap(find.text('Will the test job come?'));
     await settleAll(t);
     expect(find.widgetWithText(TextField, '100'), findsOneWidget);
-    expect(find.text('Event: Service'), findsOneWidget);
+    expect(t.widget<ChoiceChip>(find.byKey(const ValueKey('event service'))).selected, isTrue);
     expect(find.text('Promise: Service'), findsOneWidget);
     if (_out != null) {
       await t.pump(const Duration(seconds: 6)); // the snack bar gone

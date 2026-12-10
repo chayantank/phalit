@@ -10,7 +10,7 @@ import 'package:sqlite3/sqlite3.dart';
 import 'db.dart';
 
 /// Written into every backup. Keep in step with pubspec.yaml `version`.
-const appVersion = '1.1.1';
+const appVersion = '1.2.0';
 
 /// How many daily safety copies are kept.
 const keepDaily = 5;

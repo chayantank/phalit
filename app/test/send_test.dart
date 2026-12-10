@@ -148,7 +148,7 @@ void main() {
     for (final w in ['Send the report', 'Copy number', 'Open chat', 'Send by e-mail', 'Other apps']) {
       expect(find.text(w), findsOneWidget, reason: w);
     }
-    expect(find.textContaining('Android cannot put a file into one chat'), findsOneWidget);
+    expect(find.text("You pick the client's chat in WhatsApp"), findsOneWidget); // one line, not a paragraph
     await t.tapAt(const Offset(10, 10)); // closes the sheet
     await t.pumpAndSettle();
 

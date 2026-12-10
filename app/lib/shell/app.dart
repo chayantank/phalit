@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/engine.dart';
@@ -42,12 +43,16 @@ class KundliApp extends StatelessWidget {
             locale: Locale(lang),
             localizationsDelegates: [L.delegate, ...GlobalMaterialLocalizations.delegates],
             supportedLocales: L.supportedLocales,
-            // one global zoom on top of the OS text size; the names mode for Terms.of
+            // one global zoom on top of the OS text size; the names mode for Terms.of; the system bars of the theme
+            // shown under every route (pages, sheets, the first run)
             builder: (context, child) {
               final mq = MediaQuery.of(context);
-              return MediaQuery(
-                data: mq.copyWith(textScaler: TextScaler.linear(mq.textScaler.scale(10) / 10 * settings.zoom)),
-                child: TermsScope(names: settings.names, child: child!),
+              return AnnotatedRegion<SystemUiOverlayStyle>(
+                value: systemBarsStyle(Theme.of(context).brightness),
+                child: MediaQuery(
+                  data: mq.copyWith(textScaler: TextScaler.linear(mq.textScaler.scale(10) / 10 * settings.zoom)),
+                  child: TermsScope(names: settings.names, child: child!),
+                ),
               );
             },
             home: wizard && !settings.onboarded

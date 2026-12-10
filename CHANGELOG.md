@@ -2,51 +2,45 @@
 
 All notable changes to Phalit are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
-## 1.1.1
+## 1.2.0
+
+A redesigned phone experience for daily practice.
 
 ### Added
 
-- A new app icon on every platform, with Android themed-icon support and icons for the launcher shortcuts.
-- Quick intake asks to confirm AM or PM when a message gives a time without morning or evening.
-
-### Fixed
-
-- Times written with romanised Hindi day parts (sham, subah, dopahar, raat and their common spellings) are read with the
-  correct AM or PM. Greetings and filler words no longer end up in the name or place.
-- The undo message after a settings change closes on its own and only applies to its own chart.
-- Panchang end times on the home screen show "tomorrow" or the date when they don't end today.
-- Sharing details again while a new-chart form is open replaces that form instead of opening another.
-- The report log no longer records a share that was cancelled, and marks sends it cannot confirm.
-- Tapping a house in a divisional chart shows that chart's house.
-- Display options (text size, theme, language) are grouped in one sheet; the chart menu is shorter.
-
-## 1.1.0
-
-A faster phone experience for daily practice.
-
-### Added
-
-- **Today home screen (phone):** the panchang for your home place (tithi, nakshatra, yoga, karana, sunrise, sunset and
-  rahu kaal), client search in Hindi or English, each client's running dasha, and quick actions for horary, matching
-  and panchang.
+- **Home dashboard (phone):** the app opens on a home screen with today's panchang (tithi, nakshatra, hora, sunrise,
+  sunset, rahu kaal), a New chart button, tiles for every feature, and recent clients with their running dasha.
+  Search clients by name in Hindi or English, or by phone number.
+- **Clients:** phone and e-mail fields; long-press a client for call, WhatsApp, new report, edit, pin or trash; a
+  client page with birth details, horary questions asked and the reports sent.
+- **Sending reports:** send on WhatsApp or by e-mail from the report screen. Each client's last report settings are
+  remembered, sends are logged, and the last report can be sent again in one step.
 - **Quick intake:** share birth details from WhatsApp or any app to Phalit, or fill the new-chart form from the
-  clipboard. Many common message formats are understood, in English and Hindi. Long-press the app icon for New chart
-  and KP horary.
-- **Sending reports:** client phone and e-mail fields; "Send on WhatsApp" and "Send by e-mail" from the report screen;
-  copy the client's number or open their chat. Each client's last report settings are remembered, a log of reports
-  sent is kept per client, and the last report can be sent again in one step.
-- **Chart screen (phone):** swipe between D1, D9, Chalit and pinned vargas; pinch to zoom the chart; a planet strip
-  under the chart; all chart settings behind one chip.
-- **KP on the phone:** KP can be the third bottom tab; ruling planets on one line; cusp sub lords as cards.
-- **Text size and dark mode** in first-run setup and in the chart menu.
+  clipboard. Common message formats are understood in English, Hindi and romanised Hindi (sham, subah, raat…); a
+  time without morning or evening is flagged for checking. Long-press the app icon for New chart and KP horary.
+- **Chart screen (phone):** a compact header; swipe between D1, D9, Chalit and pinned vargas; pinch to zoom; a planet
+  strip; all calculation settings behind one chip.
+- **KP on the phone:** KP can be the third bottom tab; ruling planets on one line; cusps as cards; horary events as
+  one-tap chips with a clear yes / no / conditional answer.
+- **Setup:** a shorter first run with language side by side, chart style and theme as swipeable previews, and the
+  buttons always at the bottom. The home place is no longer asked; it can be set from the home screen.
+- A new app icon on every platform, with Android themed-icon support.
+
+### Changed
+
+- Matching shows any standing dosha on the score card, next to the points.
+- Tables on the phone (hora, kala, ashtakoot, KP cusps, transit results) fit the screen without sideways scrolling.
+- The dasha "set time" action is in the row menu, uses the period start and can be undone.
+- The new-chart form puts mobile under the name, uses the right keyboard for each field and keeps Save at the bottom.
+- The app follows the phone's light or dark theme by default; system bars match the theme.
 
 ### Fixed
 
-- A lone planet in a narrow house keeps its degree and markers.
-- Place names in Hindi for charts saved by earlier versions, where a real Hindi name exists.
-- Horary charts are named in the interface language; standalone horary has its own title and returns to the client on
-  Back.
-- The time bar no longer covers the readings.
+- Place names in Hindi for charts saved by earlier versions; horary charts named in the interface language.
+- A lone planet in a narrow house keeps its degree; the Chalit tab is no longer clipped.
+- Panchang end times show "tomorrow" or the date when they don't end today.
+- The undo message after a settings change closes on its own.
+- Tapping a house in a divisional chart shows that chart's house.
 
 ## 1.0.2
 

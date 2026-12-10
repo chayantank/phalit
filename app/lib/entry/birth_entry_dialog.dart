@@ -434,9 +434,28 @@ class _BirthEntryState extends State<BirthEntry> {
       folder: _folder.text.trim().isEmpty ? null : _folder.text.trim(),
       notes: _notes.text.trim().isEmpty ? null : _notes.text.trim(),
       opened: old?.opened,
-      tags: _tags.text.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList(),
+      tags: _tagList,
       phone: normalisePhone(_phone.text),
       email: normaliseEmail(_email.text),
+    );
+  }
+
+  List<String> get _tagList => _tags.text.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+
+  /// The values already in use, as chips under a field: a tap fills it in (folders, tags).
+  Widget _suggest(Iterable<String> values, ValueChanged<String> use) {
+    final vs = values.take(8).toList();
+    if (vs.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.xs),
+      child: Wrap(spacing: Space.s, runSpacing: Space.xs, children: [
+        for (final v in vs)
+          ActionChip(
+            label: Text(v == 'Horary' ? L.of(context).kpHorary : v),
+            visualDensity: VisualDensity.compact,
+            onPressed: () => setState(() => use(v)),
+          ),
+      ]),
     );
   }
 
@@ -610,18 +629,24 @@ class _BirthEntryState extends State<BirthEntry> {
     String eg(String s) => l.frameEg(s);
     // the full-screen form gives an example as helper text under the field, where it wraps rather than being cut
     //; errors wrap too
+    // a client's details: no autofill (it would offer the astrologer's own name and number); Next moves on, a
+    // multi-line note gets a new line
     Widget field(TextEditingController c,
             {String? hint, ValueChanged<String>? onChanged, String? error, Widget? prefix, int? maxLines = 1,
-            FocusNode? focus, TextInputType? keyboard}) =>
+            FocusNode? focus, TextInputType? keyboard, TextCapitalization caps = TextCapitalization.none,
+            Widget? suffix, List<TextInputFormatter>? formatters, String? helper}) =>
         TextField(
           controller: c,
           focusNode: focus,
           autofocus: docked && focus != null, // ⌘N lands on Name
           maxLines: maxLines,
-          keyboardType: keyboard,
-          decoration: InputDecoration(hintText: docked ? hint : null, helperText: docked ? null : hint,
+          keyboardType: maxLines == 1 ? keyboard : TextInputType.multiline,
+          textInputAction: maxLines == 1 ? TextInputAction.next : TextInputAction.newline,
+          textCapitalization: caps,
+          inputFormatters: formatters,
+          decoration: InputDecoration(hintText: docked ? hint : null, helperText: docked ? null : helper ?? hint,
               helperMaxLines: 3, hintStyle: hintStyle, errorText: error, errorMaxLines: 3, prefixIcon: prefix,
-              isDense: docked),
+              suffixIcon: suffix, isDense: docked),
           onChanged: onChanged,
         );
     Widget row(String label, Widget child) => FormRow(label, child, labelWidth: docked ? 64 : 136, stackBelow: docked ? 0 : 480);
@@ -636,23 +661,28 @@ class _BirthEntryState extends State<BirthEntry> {
     final hindi = Terms.of(context).hindi;
 
     final fields = <Widget>[
-      if (_old == null)
+      // the typed one-line entry: docked (desktop) only; a phone fills from a share or the clipboard chip
+      if (_old == null && docked)
         row(
-          docked ? l.frameQuick : l.flowQuickEntry,
+          l.frameQuick,
           TextField(
             controller: _quick,
             decoration: InputDecoration(
-              hintText: docked ? l.frameQuickHint : null,
-              helperText: docked ? null : l.frameQuickHint,
-              helperMaxLines: 3,
+              hintText: l.frameQuickHint,
               hintStyle: hintStyle,
-              isDense: docked,
+              isDense: true,
               errorText: _quickBad ? l.flowQuickBad : null,
               errorMaxLines: 3,
               prefixIcon: const Icon(Icons.bolt, size: 18),
             ),
             onSubmitted: _quickFill,
           ),
+        ),
+      // a shared or pasted message that could not be read (the docked field shows it under itself)
+      if (_quickBad && !docked)
+        Padding(
+          padding: const EdgeInsets.only(bottom: Space.s),
+          child: Text(l.flowQuickBad, style: tt.bodySmall!.copyWith(color: Theme.of(context).colorScheme.error)),
         ),
       if (_clip case final clip? when _old == null)
         Padding(
@@ -674,67 +704,94 @@ class _BirthEntryState extends State<BirthEntry> {
         ),
       KeyedSubtree(
         key: _nameKey,
-        child: row(l.name, field(_name, focus: _nameFocus, error: req(_name.text.trim().isEmpty), onChanged: (_) {
+        child: row(l.name, field(_name, focus: _nameFocus, error: req(_name.text.trim().isEmpty),
+            keyboard: TextInputType.name, caps: TextCapitalization.words, onChanged: (_) {
           if (_tried) setState(() {});
           _emit();
         })),
       ),
+      // optional, for sending the report on WhatsApp; a horary chart has no client of its own
+      if (_kind == 'natal')
+        row(l.sendPhone, field(_phone, hint: l.sendPhoneHint, keyboard: TextInputType.phone,
+            error: _phoneBad ? l.sendPhoneBad : null, onChanged: (_) => setState(() {}))),
       // unset until chosen (a tap on the chosen one clears it again): matchmaking needs it, so it is never guessed
       row(
         l.sex,
-        Wrap(spacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          for (final (v, label) in [('m', l.male), ('f', l.female)])
-            ChoiceChip(
-              label: Text(label),
-              selected: _sex == v,
-              showCheckmark: false,
-              onSelected: (on) => setState(() => _sex = on ? v : null),
-            ),
+        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          SegmentedButton<String>(
+            key: const ValueKey('sex'),
+            emptySelectionAllowed: true,
+            showSelectedIcon: false,
+            segments: [for (final (v, label) in [('m', l.male), ('f', l.female)]) ButtonSegment(value: v, label: Text(label))],
+            selected: {?_sex},
+            onSelectionChanged: (v) => setState(() => _sex = v.firstOrNull),
+          ),
           if (widget.requireSex && _sex == null)
-            Text(l.entrySexForMatch,
-                style: tt.bodySmall!.copyWith(color: _tried ? Theme.of(context).colorScheme.error : tok.muted)),
+            Padding(
+              padding: const EdgeInsets.only(top: Space.xs),
+              child: Text(l.entrySexForMatch,
+                  style: tt.bodySmall!.copyWith(color: _tried ? Theme.of(context).colorScheme.error : tok.muted)),
+            ),
         ]),
       ),
       KeyedSubtree(
         key: _dateKey,
         child: row(
           l.date,
-          Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
-            SizedBox(
-              width: docked ? 112 : 200,
-              child: field(_date,
-                  hint: docked ? 'DD/MM/YYYY' : eg(l.flowDateHint), // a format, not a value
+          docked
+              ? Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                  SizedBox(
+                    width: 112,
+                    child: field(_date,
+                        hint: 'DD/MM/YYYY', // a format, not a value
+                        error: dateBad ? l.flowBadDate : req(_date.text.isEmpty),
+                        keyboard: TextInputType.datetime,
+                        formatters: const [DateDashes()],
+                        onChanged: (_) => _resolve()),
+                  ),
+                  if (d != null) Text(weekday(Terms.of(context), d), style: tt.bodySmall!.copyWith(color: tok.muted)),
+                ])
+              : field(_date,
+                  hint: eg(l.flowDateHint),
+                  helper: d == null ? null : weekday(Terms.of(context), d),
                   error: dateBad ? l.flowBadDate : req(_date.text.isEmpty),
                   keyboard: TextInputType.datetime, // digits with - / : on a phone
+                  formatters: const [DateDashes()], // 12031984 → 12-03-1984
+                  suffix: IconButton(
+                    tooltip: l.entryPickDate,
+                    icon: const Icon(Icons.calendar_month_outlined),
+                    onPressed: _pickDate,
+                  ),
                   onChanged: (_) => _resolve()),
-            ),
-            if (!docked)
-              IconButton(
-                tooltip: l.entryPickDate,
-                icon: const Icon(Icons.calendar_month_outlined),
-                onPressed: _pickDate,
-              ),
-            if (d != null) Text(weekday(Terms.of(context), d), style: tt.bodySmall!.copyWith(color: tok.muted)),
-          ]),
         ),
       ),
       KeyedSubtree(
         key: _timeKey,
         child: row(
           docked ? l.frameTime : l.localTime,
-          Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
-            SizedBox(
-              width: docked ? 112 : 200,
-              child: field(_time,
-                  hint: docked ? 'hh:mm' : eg(l.flowTimeHint),
+          docked
+              ? Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                  SizedBox(
+                    width: 112,
+                    child: field(_time,
+                        hint: 'hh:mm',
+                        error: timeBad ? l.flowBadTime : req(_time.text.isEmpty),
+                        keyboard: TextInputType.datetime,
+                        onChanged: (_) => _resolve()),
+                  ),
+                  OutlinedButton.icon(
+                      onPressed: () => setState(_setNow), icon: const Icon(Icons.schedule, size: 16), label: Text(l.now)),
+                ])
+              : field(_time,
+                  hint: eg(l.flowTimeHint),
                   error: timeBad ? l.flowBadTime : req(_time.text.isEmpty),
                   keyboard: TextInputType.datetime,
+                  suffix: Row(mainAxisSize: MainAxisSize.min, children: [
+                    IconButton(tooltip: l.entryPickTime, icon: const Icon(Icons.access_time), onPressed: _pickTime),
+                    TextButton(key: const ValueKey('timeNow'), onPressed: () => setState(_setNow), child: Text(l.now)),
+                    const SizedBox(width: Space.xs),
+                  ]),
                   onChanged: (_) => _resolve()),
-            ),
-            if (!docked)
-              IconButton(tooltip: l.entryPickTime, icon: const Icon(Icons.access_time), onPressed: _pickTime),
-            OutlinedButton.icon(onPressed: () => setState(_setNow), icon: const Icon(Icons.schedule, size: 16), label: Text(l.now)),
-          ]),
         ),
       ),
       if (_unsureTime != null && _unsureTime == _time.text)
@@ -786,13 +843,10 @@ class _BirthEntryState extends State<BirthEntry> {
           padding: const EdgeInsets.only(top: Space.m),
           child: Notice('${l.rectification}: ${l.rectificationPending}', tone: Tone.neutral),
         ),
-      // optional, for sending the report; after the birth data, which a save scrolls to (a horary chart has no client of its own)
-      if (_kind == 'natal') ...[
-        row(l.sendPhone, field(_phone, hint: l.sendPhoneHint, keyboard: TextInputType.phone,
-            error: _phoneBad ? l.sendPhoneBad : null, onChanged: (_) => setState(() {}))),
+      // optional, for sending the report by e-mail
+      if (_kind == 'natal')
         row(l.sendEmail, field(_email, keyboard: TextInputType.emailAddress,
             error: _emailBad ? l.sendEmailBad : null, onChanged: (_) => setState(() {}))),
-      ],
       Align(
         alignment: Alignment.centerLeft,
         child: TextButton(
@@ -810,7 +864,9 @@ class _BirthEntryState extends State<BirthEntry> {
               items: acc,
               onChanged: (v) => setState(() => _accuracy = v.isEmpty ? null : v),
             ),
-            InlineField(l.uncertaintyMin, field(_unc, error: _uncError(l), onChanged: (_) => setState(() {})), width: 90),
+            InlineField(l.uncertaintyMin,
+                field(_unc, keyboard: TextInputType.number, error: _uncError(l), onChanged: (_) => setState(() {})),
+                width: 90),
           ]),
         ),
         row(
@@ -820,7 +876,7 @@ class _BirthEntryState extends State<BirthEntry> {
             child: OptionChip<String>(
               label: '',
               value: _profile,
-              items: {for (final p in builtinProfiles) p.id: p.name},
+              items: {for (final p in builtinProfiles) p.id: profileName(l, p)},
               onChanged: (v) {
                 setState(() => _profile = v);
                 _emit();
@@ -828,9 +884,18 @@ class _BirthEntryState extends State<BirthEntry> {
             ),
           ),
         ),
-        row(l.folder, field(_folder)),
-        row(l.tags, field(_tags, hint: eg(l.tagsHint))),
-        row(l.notes, field(_notes, maxLines: 3)),
+        row(l.folder, Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          field(_folder, caps: TextCapitalization.sentences, onChanged: (_) => setState(() {})),
+          _suggest([...?widget.db?.folders()].where((f) => f != _folder.text.trim()), (f) => _folder.text = f),
+        ])),
+        row(l.tags, Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          field(_tags, hint: eg(l.tagsHint), onChanged: (_) => setState(() {})),
+          _suggest(
+            [...?widget.db?.tags()].where((t) => !_tagList.contains(t)),
+            (t) => _tags.text = [..._tagList, t].join(', '),
+          ),
+        ])),
+        row(l.notes, field(_notes, maxLines: 3, caps: TextCapitalization.sentences)),
       ],
     ];
 
@@ -839,11 +904,16 @@ class _BirthEntryState extends State<BirthEntry> {
       FilledButton(onPressed: _save, child: Text(docked && _old == null ? l.frameSaveOpen : l.save)),
       KeyCap(cmdLabel('S')),
     ]);
-    final buttons = Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.end, children: [
-      TextButton(onPressed: _cancel, child: Text(l.cancel)),
-      const SizedBox(width: Space.s),
-      save,
-    ]);
+    final buttons = !docked
+        ? SizedBox(
+            width: double.infinity,
+            child: FilledButton(key: const ValueKey('entrySave'), onPressed: _save, child: Text(l.save)),
+          )
+        : Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.end, children: [
+            TextButton(onPressed: _cancel, child: Text(l.cancel)),
+            const SizedBox(width: Space.s),
+            save,
+          ]);
 
     // the missing-fields notice beside the buttons on a wide page, in full above them when narrow (docked, phone)
     final footer = missing.isEmpty
@@ -852,7 +922,7 @@ class _BirthEntryState extends State<BirthEntry> {
         ? Row(children: [
             Expanded(child: Notice(l.missingFields(missing.join(', ')), tone: Tone.bad)),
             const SizedBox(width: Space.m),
-            buttons,
+            SizedBox(width: 200, child: buttons),
           ])
         // min: in the page's bottom bar a full-height column took the whole screen and hid the form
         : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -924,6 +994,8 @@ class _BirthEntryState extends State<BirthEntry> {
             },
             child: TextField(
               controller: _place,
+              textCapitalization: TextCapitalization.words,
+              textInputAction: TextInputAction.search,
               // on a phone the keyboard covers the lower half: scrolling to the caret keeps room for about four
               // matches under the field, so they show above the keyboard
               scrollPadding: EdgeInsets.fromLTRB(20, 20, 20, docked ? 20 : 260),
@@ -991,6 +1063,7 @@ class _BirthEntryState extends State<BirthEntry> {
       Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         TextField(
           controller: _placeHi,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(helperText: _placeHi.text.trim().isEmpty ? l.v102dPlaceHindiHelp : null),
           onChanged: (_) => setState(() {}),
         ),
@@ -1007,12 +1080,13 @@ class _BirthEntryState extends State<BirthEntry> {
   }
 
   Widget _manualPlace(L l, Widget Function(String, Widget) row,
-          Widget Function(TextEditingController, {String? hint, ValueChanged<String>? onChanged}) field,
+          Widget Function(TextEditingController, {String? hint, ValueChanged<String>? onChanged, TextInputType? keyboard})
+              field,
           String Function(String) eg) =>
       Column(children: [
         row(l.placeName, field(_place, onChanged: (_) => _resolve())),
-        row(l.latitude, field(_lat, hint: eg('18.52 (N +, S −)'), onChanged: (_) => _resolve())),
-        row(l.longitude, field(_lon, hint: eg('73.86 (E +, W −)'), onChanged: (_) => _resolve())),
+        row(l.latitude, field(_lat, hint: eg('18.52 (N +, S −)'), keyboard: _signedDecimal, onChanged: (_) => _resolve())),
+        row(l.longitude, field(_lon, hint: eg('73.86 (E +, W −)'), keyboard: _signedDecimal, onChanged: (_) => _resolve())),
         row(l.utcOffset, field(_offset, hint: eg('+05:30 / LMT'), onChanged: (_) => _resolve())),
       ]);
 
@@ -1119,6 +1193,38 @@ class _BirthEntryState extends State<BirthEntry> {
   bool get _rounded {
     final t = _local;
     return t != null && (t.minute % 15 == 0 && t.second == 0 || const ['B', 'C', 'DD'].contains(_accuracy));
+  }
+}
+
+const _signedDecimal = TextInputType.numberWithOptions(signed: true, decimal: true);
+
+/// Digits typed one after another at the end (or eight pasted) become a day-first date: "12031984" shows as
+/// "12-03-1984". A separator typed or an edit in the middle is left as typed.
+// shortcut: a year typed first without separators ("19840312") is dashed as a day too; the hint asks day first.
+class DateDashes extends TextInputFormatter {
+  const DateDashes();
+
+  static String _dashed(String digits) => [
+        digits.substring(0, digits.length.clamp(0, 2)),
+        if (digits.length > 2) digits.substring(2, digits.length.clamp(2, 4)),
+        if (digits.length > 4) digits.substring(4),
+      ].join('-');
+
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue old, TextEditingValue now) {
+    final t = now.text;
+    if (RegExp(r'^\d{8}$').hasMatch(t) && old.text.isEmpty) {
+      final out = _dashed(t);
+      return TextEditingValue(text: out, selection: TextSelection.collapsed(offset: out.length));
+    }
+    // one digit added at the end of what this formatter made (or of bare digits)
+    if (t.length != old.text.length + 1 || !t.startsWith(old.text) || !RegExp(r'\d$').hasMatch(t)) return now;
+    final digits = t.replaceAll('-', '');
+    if (!RegExp(r'^\d{3,8}$').hasMatch(digits) || _dashed(digits.substring(0, digits.length - 1)) != old.text) {
+      return now;
+    }
+    final out = _dashed(digits);
+    return TextEditingValue(text: out, selection: TextSelection.collapsed(offset: out.length));
   }
 }
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from the app icon master SVG; regenerate rather than edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="40.239" android:translateY="75.224" android:scaleX="0.05970" android:scaleY="-0.05970">
+        <path android:pathData="M142 268Q142 318 160.0 352.5Q178 387 229 423Q265 448 283.0 466.0Q301 484 307.5 500.5Q314 517 314 537Q314 568 290.5 585.0Q267 602 226 602Q184 602 142.5 589.0Q101 576 58 554L5 663Q54 690 111.0 707.0Q168 724 236 724Q341 724 398.5 676.0Q456 628 456 547Q456 486 427.0 444.0Q398 402 339 360Q308 338 291.0 321.5Q274 305 267.5 290.0Q261 275 261 254V232H142ZM121 70Q121 116 146.0 135.0Q171 154 208 154Q242 154 267.5 135.0Q293 116 293 70Q293 26 267.5 6.5Q242 -13 208 -13Q171 -13 146.0 6.5Q121 26 121 70Z"
+        android:fillColor="#9C4A00"/>
+    </group>
+</vector>

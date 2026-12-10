@@ -2,7 +2,24 @@
 /// ColorScheme built from it, sizes from [Space] and the TextTheme; never raw colours or font sizes.
 library;
 
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
+
+/// The system bars for a theme, edge to edge: transparent with no scrim (the app paints under them: the bottom bar's
+/// surface, or the page), icons dark on the light theme and light on the dark one. Without this the 3-button
+/// navigation bar kept a light scrim over the dark theme.
+SystemUiOverlayStyle systemBarsStyle(Brightness b) {
+  final icons = b == Brightness.dark ? Brightness.light : Brightness.dark;
+  return SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: icons,
+    statusBarBrightness: b, // iOS: the bar's background
+    systemStatusBarContrastEnforced: false,
+    systemNavigationBarColor: Colors.transparent,
+    systemNavigationBarIconBrightness: icons,
+    systemNavigationBarContrastEnforced: false,
+  );
+}
 
 /// light (default) | dark | contrast (high contrast, light) | system (follow the OS: light or dark).
 enum AppTheme { light, dark, contrast, system }
@@ -262,6 +279,7 @@ ThemeData buildTheme(Brightness b,
     appBarTheme: AppBarTheme(
       backgroundColor: t.panel, foregroundColor: t.text, elevation: 0, scrolledUnderElevation: 0,
       titleTextStyle: text.titleMedium, toolbarHeight: touch ? 56 : 44, shape: Border(bottom: hair),
+      systemOverlayStyle: systemBarsStyle(b),
     ),
     cardTheme: CardThemeData(
       color: t.panel, elevation: 0, margin: EdgeInsets.zero,

@@ -34,7 +34,8 @@ class AppSettings extends ChangeNotifier {
   T _get<T extends Enum>(String k, List<T> values, T def) =>
       values.where((v) => v.name == db.setting(k)).firstOrNull ?? def;
 
-  AppTheme get theme => _get('theme', AppTheme.values, AppTheme.light);
+  /// Default: as the phone (or computer) is set, light or dark.
+  AppTheme get theme => _get('theme', AppTheme.values, AppTheme.system);
   set theme(AppTheme v) => _set('theme', v.name);
 
   /// One global zoom, applied as a text scale.
@@ -91,6 +92,12 @@ class AppSettings extends ChangeNotifier {
   set homePlace(Place? p) => _set('home_place', p == null ? '' : jsonEncode({
         'id': p.id, 'name': p.name, 'admin1': p.admin1, 'country': p.country, 'lat': p.lat, 'lon': p.lon, 'tz': p.tz,
       }));
+
+  /// A first run starts in Hindi whatever the device language: the app is Hindi-first, and Indian phones mostly run
+  /// in English even for Hindi readers. The wizard's first step switches to English in one tap. Never over a choice.
+  void preferHindiOnFirstRun() {
+    if (!onboarded && language == null) db.setSetting('language', 'hi');
+  }
 
   /// The first-run wizard was finished or skipped.
   bool get onboarded => db.setting('onboarded') == '1';

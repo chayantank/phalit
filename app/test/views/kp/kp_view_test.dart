@@ -218,9 +218,7 @@ void main() {
     await settleAll(tester);
     // the question's event (no verdict before it is chosen)
     expect(find.text('qualified'), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('horaryEvent')));
-    await settleAll(tester);
-    await tester.tap(find.text('Marriage'));
+    await tester.tap(find.byKey(const ValueKey('event marriage')));
     await settleAll(tester);
     final c1 = row(tester, 0, 0); // the cusps come first
     expect(c1.sublist(1, 3), ['Le', '24°00′00″']);

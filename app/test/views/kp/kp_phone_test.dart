@@ -62,11 +62,11 @@ void main() {
     await t.enterText(find.widgetWithText(TextField, 'Horary number (1-249)'), '100');
     await t.enterText(find.widgetWithText(TextField, 'Question'), 'Job?');
     await settleAll(t);
-    await t.tap(find.byKey(const ValueKey('horaryEvent')));
+    // a common event is one tap (a chip), the rest through the picker sheet
+    await t.tap(find.byKey(const ValueKey('event service')));
     await settleAll(t);
-    await t.tap(find.text('Service'));
-    await settleAll(t);
-    expect(find.text('Event: Service'), findsOneWidget);
+    expect(t.widget<ChoiceChip>(find.byKey(const ValueKey('event service'))).selected, isTrue);
+    expect(find.byKey(const ValueKey('horaryAnswer')), findsOneWidget); // the answer, large, by the question
     expect(t.widgetList<EditableText>(find.byType(EditableText)).where((e) => e.focusNode.hasFocus), isEmpty);
   });
 }

@@ -271,10 +271,13 @@ Widget _chartPage(BuildContext context, Focused f, int n, {bool legend = true, V
   final p = f.natal.profile;
   final v = f.view;
   final lg = legend ? _legend(f, n) : null;
+  // the phone's pager (zoom): its tabs name the chart and the header carries lagna and settings, so only the Chalit
+  // note stays under it
   final caption = v == null
       ? const <String>[]
+      : zoom != null
+      ? [if (n == bhavaChalit) l.shellChalitCaption]
       : [
-          if (zoom != null) vargaName(t, n),
           if (n == bhavaChalit) l.shellChalitCaption,
           signDms(t, v.asc.lon, seconds: false),
           '${optionLabel(l, p.ayanamsa)} ${dms(v.ayanamsa, seconds: false)}',
@@ -434,8 +437,8 @@ class _ChartPagerState extends State<ChartPager> {
     String tab(int d) => d == bhavaChalit ? t.termAbbr('bhava_chalit') : 'D$d';
     return LayoutBuilder(
       builder: (context, box) {
-        // until a page is measured: a square of the width and two caption lines
-        final h = _heights[_page] ?? box.maxWidth + MediaQuery.textScalerOf(context).scale(64);
+        // until a page is measured: a square of the width and the legend line
+        final h = _heights[_page] ?? box.maxWidth + MediaQuery.textScalerOf(context).scale(32);
         return PanelFrame(
           key: const ValueKey('chartPager'),
           title: widget.f.chart.parent != null

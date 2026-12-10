@@ -1,8 +1,7 @@
-// Phone layout: stacked cards with ▾ / ⋮ (the chart card a pager) and the dasha card on the Chart tab, the native ⇄
+// Phone layout: stacked fixed cards (the chart card a pager) and the dasha card on the Chart tab, the native ⇄
 // transit pills, the floating time pill and its sheet, the Inspector as a draggable bottom sheet, the dasha card's
 // 48 dp buttons in a 360 dp title bar. Android touch density, the fake engine.
 import 'package:app/data/db.dart';
-import 'package:app/mobile/mobile_shell.dart';
 import 'package:app/settings/app_settings.dart';
 import 'package:app/shell/app.dart';
 import 'package:app/shell/inspector.dart';
@@ -54,45 +53,26 @@ Future<void> _done(WidgetTester t) async {
 void main() {
   setUpAll(() => RustLib.init(externalLibrary: ExternalLibrary.open('rust/target/release/librust_lib_app.dylib')));
 
-  testWidgets('Chart tab: chart, dasha, planets as cards, each with a ▾ picker; ⋮ removes and ▾ swaps a card', (t) async {
-    final saved = [...MobileShellState.cards];
-    addTearDown(() => MobileShellState.cards
-      ..clear()
-      ..addAll(saved));
+  testWidgets('Chart tab: chart, dasha, planets as fixed cards; no ▾ switcher (every view is in More)', (t) async {
     await _app(t);
     final card = find.byKey(const ValueKey('runningCard')); // the running dasha, no period list
     expect(card, findsOneWidget); // the dasha card under the chart
-    expect(find.byType(PanelHost), findsWidgets);
+    expect(find.byType(PanelHost), findsNothing);
+    expect(find.text('▾ '), findsNothing);
     expect(t.getRect(card).top, greaterThan(t.getRect(find.byType(ChartPager)).bottom));
-    // ⋮ of the dasha card: remove it
-    final menu = find.descendant(of: card, matching: find.byTooltip('Panel menu'));
-    await t.ensureVisible(menu); // under the chart pager and the planet strip
-    await _settle(t);
-    await _tap(t, menu);
-    await _tap(t, find.text('Remove pane'));
-    expect(card, findsNothing);
-    // ▾ of the planets card (now second): pick the running dasha back
     await t.scrollUntilVisible(find.byType(PositionsPanel), 200, scrollable: find.byType(Scrollable).first);
-    await _tap(t, find.descendant(of: find.byType(PositionsPanel), matching: find.text('▾ ')));
-    await t.scrollUntilVisible(find.text('Running dasha'), 100, scrollable: find.byType(Scrollable).last);
-    await t.ensureVisible(find.text('Running dasha'));
-    await _settle(t);
-    await _tap(t, find.text('Running dasha'));
-    await _settle(t);
-    expect(card, findsOneWidget);
-    expect(find.byType(PositionsPanel), findsNothing);
+    expect(find.byType(PositionsPanel), findsOneWidget);
     expect(t.takeException(), isNull);
     await _done(t);
   });
 
-  testWidgets('native ⇄ transit pills: the swap opens the transit chart, then comes back', (t) async {
+  testWidgets('header Transit chip: opens the transit chart, then comes back', (t) async {
     final ws = await _app(t);
-    final pills = find.byKey(const ValueKey('pills'));
-    expect(find.descendant(of: pills, matching: find.text('12-03-1984 06:40')), findsOneWidget);
-    await _tap(t, find.byTooltip('Switch between the birth chart and its transits'));
+    expect(find.textContaining('12-03-1984 06:40'), findsWidgets);
+    await _tap(t, find.byKey(const ValueKey('transitChip')));
     expect(ws.current!.rec.kind, 'transit');
     expect(find.byKey(const ValueKey('timePill')), findsOneWidget); // a transit chart follows the time cursor
-    await _tap(t, find.byTooltip('Switch between the birth chart and its transits'));
+    await _tap(t, find.byKey(const ValueKey('transitChip')));
     expect(ws.current!.rec.kind, 'natal');
     expect(ws.open.where((o) => o.rec.kind == 'transit'), hasLength(1)); // reused, not opened twice
     await _done(t);

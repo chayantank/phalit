@@ -2,9 +2,11 @@
 // chart database). The report builder does the sending and logs it (ChartDb.logReport).
 import 'package:material_ui/material_ui.dart';
 
+import '../clients/client_page.dart' show openClientPage;
 import '../data/db.dart';
 import '../l10n/app_localizations.dart';
 import '../platform/share.dart';
+import '../shell/workspace.dart' show WorkspaceState;
 import '../ui/ui.dart';
 
 /// How a report leaves the builder. [chat] and [copy] only help find the client in WhatsApp; nothing is sent.
@@ -22,6 +24,7 @@ Future<SendWay?> pickSendWay(BuildContext context, ChartRecord c) => showModalBo
   builder: (ctx) {
     final l = L.of(ctx);
     final phone = phoneOf(c);
+    final email = c.email?.isNotEmpty ?? false ? c.email : null;
     Widget tile(SendWay w, IconData icon, String title, [String? sub]) => ListTile(
       leading: Icon(icon),
       title: Text(title),
@@ -39,15 +42,15 @@ Future<SendWay?> pickSendWay(BuildContext context, ChartRecord c) => showModalBo
               child: Text(l.sendTitle, style: Theme.of(ctx).textTheme.titleMedium),
             ),
             if (shareInsteadOfSave) ...[
-              tile(SendWay.whatsapp, Icons.send, l.sendWhatsApp, l.sendHow),
+              tile(SendWay.whatsapp, Icons.send, l.sendWhatsApp, l.uxcSendHowShort),
               if (phone != null) ...[
                 tile(SendWay.copy, Icons.copy, l.sendCopyNumber, '$phone · ${l.sendHowNumber}'),
                 tile(SendWay.chat, Icons.chat_outlined, l.sendOpenChat, phone),
               ],
-              tile(SendWay.email, Icons.mail_outline, l.sendByEmail, c.email),
+              tile(SendWay.email, Icons.mail_outline, l.sendByEmail, email ?? l.uxcNoEmail),
               tile(SendWay.share, Icons.share, l.sendOtherApps),
             ] else ...[
-              tile(SendWay.email, Icons.mail_outline, l.sendByEmail, c.email),
+              tile(SendWay.email, Icons.mail_outline, l.sendByEmail, email ?? l.uxcNoEmail),
               tile(SendWay.save, Icons.save_alt, l.flowSavePdf),
               tile(SendWay.share, Icons.ios_share, l.reportShare),
             ],
@@ -102,22 +105,30 @@ class ClientDetails extends StatelessWidget {
   }
 }
 
-/// The chart's [ClientDetails] as a bottom sheet (the phone's chart menu).
-Future<void> showClientDetails(BuildContext context, ChartRecord c, ChartDb db, {VoidCallback? onResend}) =>
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (ctx) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.l),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('${L.of(ctx).sendClient} · ${c.name}', style: Theme.of(ctx).textTheme.titleMedium),
-            ClientDetails(c, db, onResend: onResend == null ? null : () {
-              Navigator.pop(ctx);
-              onResend();
-            }),
-          ]),
-        ),
+/// The client page for [c] (the phone's chart menu): a chart picked there opens in the workspace. Outside a workspace
+/// (no engine to hand), the [ClientDetails] sheet.
+Future<void> showClientDetails(BuildContext context, ChartRecord c, ChartDb db, {VoidCallback? onResend}) async {
+  final ws = context.findAncestorStateOfType<WorkspaceState>();
+  if (ws != null) {
+    final open = await openClientPage(context, c, db: db, engine: ws.engine, settings: ws.widget.settings);
+    if (open != null && ws.mounted) ws.openChart(open);
+    return;
+  }
+  await showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (ctx) => SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.l),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text('${L.of(ctx).sendClient} · ${c.name}', style: Theme.of(ctx).textTheme.titleMedium),
+          ClientDetails(c, db, onResend: onResend == null ? null : () {
+            Navigator.pop(ctx);
+            onResend();
+          }),
+        ]),
       ),
-    );
+    ),
+  );
+}

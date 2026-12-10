@@ -7361,6 +7361,347 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Display (text size, theme, language)'**
   String get v111Display;
+
+  /// First-run carousel: the left arrow, shows the previous choice
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get onb2Previous;
+
+  /// First-run carousel: the right arrow, shows the next choice
+  ///
+  /// In en, this message translates to:
+  /// **'Next choice'**
+  String get onb2NextChoice;
+
+  /// Home panchang strip: link to set the home place (shown until one is set)
+  ///
+  /// In en, this message translates to:
+  /// **'Choose place'**
+  String get onb2PickPlace;
+
+  /// Home today card: badge on Rahu kalam while it is running
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get home2Now;
+
+  /// Home tile: all clients (the chart database)
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get home2Clients;
+
+  /// Home tile: the chart for this moment at the home place
+  ///
+  /// In en, this message translates to:
+  /// **'Chart now'**
+  String get home2NowChart;
+
+  /// Home tile: back up the chart database
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get home2Backup;
+
+  /// Home tile: import charts (.jhd, CSV, .kundli.json)
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get home2Import;
+
+  /// Home: heading over the feature tiles
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get home2Tools;
+
+  /// Home: heading over the recently opened clients
+  ///
+  /// In en, this message translates to:
+  /// **'Recent clients'**
+  String get home2Recent;
+
+  /// Home: opens the full client list
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get home2SeeAll;
+
+  /// Home tile that needs a chart: title of the client picker
+  ///
+  /// In en, this message translates to:
+  /// **'{what}: pick a client'**
+  String home2PickFor(String what);
+
+  /// Home, no charts yet: welcome card title
+  ///
+  /// In en, this message translates to:
+  /// **'Make your first chart'**
+  String get home2FirstTitle;
+
+  /// Home, no charts yet: welcome card text
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name, birth date, time and place. Every chart you make is saved here for next time.'**
+  String get home2FirstBody;
+
+  /// Home, no charts yet: restore a .kundlidb backup
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from backup'**
+  String get home2Restore;
+
+  /// Home: long-press a recent client; the chart stays saved
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from recent'**
+  String get home2Remove;
+
+  /// Home: long-press a recent client
+  ///
+  /// In en, this message translates to:
+  /// **'Open chart'**
+  String get home2Open;
+
+  /// Home app bar: search button tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Search clients'**
+  String get home2Search;
+
+  /// Phone More tab: group of analysis views
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get home2GroupAnalysis;
+
+  /// Phone More tab: group of matching, panchang, transit chart
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get home2GroupTools;
+
+  /// Home today card: the hora running now
+  ///
+  /// In en, this message translates to:
+  /// **'Hora'**
+  String get home2Hora;
+
+  /// Phone More tab: opens the transit chart of this client
+  ///
+  /// In en, this message translates to:
+  /// **'Transit chart'**
+  String get home2TransitChart;
+
+  /// Client actions: phone the client
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get uxcCall;
+
+  /// Client actions: open the client's WhatsApp chat
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp chat'**
+  String get uxcWhatsApp;
+
+  /// Client actions: a new e-mail to the client
+  ///
+  /// In en, this message translates to:
+  /// **'Write e-mail'**
+  String get uxcEmail;
+
+  /// Client actions: make a report for the client
+  ///
+  /// In en, this message translates to:
+  /// **'New report'**
+  String get uxcNewReport;
+
+  /// Client actions: open the client's birth chart
+  ///
+  /// In en, this message translates to:
+  /// **'Open chart'**
+  String get uxcOpenChart;
+
+  /// Client page: no phone saved, opens the edit form
+  ///
+  /// In en, this message translates to:
+  /// **'Add mobile number'**
+  String get uxcAddPhone;
+
+  /// Client page: the running mahadasha–antardasha
+  ///
+  /// In en, this message translates to:
+  /// **'Running dasha'**
+  String get uxcRunningDasha;
+
+  /// Client page: the client's birth chart and horary questions
+  ///
+  /// In en, this message translates to:
+  /// **'Charts'**
+  String get uxcCharts;
+
+  /// Client page: the client's natal chart row
+  ///
+  /// In en, this message translates to:
+  /// **'Birth chart'**
+  String get uxcBirthChart;
+
+  /// Client page: phone and e-mail section
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get uxcContact;
+
+  /// Client page: age in years
+  ///
+  /// In en, this message translates to:
+  /// **'{n} years'**
+  String uxcAge(int n);
+
+  /// Snackbar after moving charts to the trash (Hindi: the same noun as the Move to trash button)
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 chart moved to the trash} other{{n} charts moved to the trash}}'**
+  String uxcTrashed(int n);
+
+  /// Call / WhatsApp / e-mail link not handled
+  ///
+  /// In en, this message translates to:
+  /// **'No app could open this'**
+  String get uxcOpenFailed;
+
+  /// Send sheet: the client has no e-mail
+  ///
+  /// In en, this message translates to:
+  /// **'No address saved: type it in the mail app'**
+  String get uxcNoEmail;
+
+  /// Send sheet: WhatsApp row subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'You pick the client\'s chat in WhatsApp'**
+  String get uxcSendHowShort;
+
+  /// First run on a phone: the step line above the progress bar
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of {total} · {name}'**
+  String uxcStep(int n, int total, String name);
+
+  /// Chart list: tap the initials to select a chart
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get uxcSelectMode;
+
+  /// Client row: the actions button
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get uxcMore;
+
+  /// Client page: no horary questions saved for the client
+  ///
+  /// In en, this message translates to:
+  /// **'No horary questions yet'**
+  String get uxcNoQuestions;
+
+  /// Chart header: the chip that shows this chart's transits at the time cursor (a check mark while on)
+  ///
+  /// In en, this message translates to:
+  /// **'Transit now'**
+  String get uxvTransitNow;
+
+  /// Matching score card: the score passes but an uncancelled dosha or Manglik dosha remains
+  ///
+  /// In en, this message translates to:
+  /// **'{score} of 36 (above 18), but a dosha stands'**
+  String uxvMatchDoshaStands(String score);
+
+  /// Horary answer banner: one line of reasoning; for/against are the signified supporting and negating houses
+  ///
+  /// In en, this message translates to:
+  /// **'Cusp {cusp} sub lord {lord}: for {support}; against {negate}'**
+  String uxvHoraryReason(
+    String cusp,
+    String lord,
+    String support,
+    String negate,
+  );
+
+  /// Horary: opens the full event list with search
+  ///
+  /// In en, this message translates to:
+  /// **'More…'**
+  String get uxvEventMore;
+
+  /// KP tab, short label (phone): the chart, significators and ruling planets
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get uxvKpTabChart;
+
+  /// KP tab, short label (phone): the cusp sub lords
+  ///
+  /// In en, this message translates to:
+  /// **'Cusps'**
+  String get uxvKpTabCusps;
+
+  /// KP tab, short label (phone): promise and timing
+  ///
+  /// In en, this message translates to:
+  /// **'Promise'**
+  String get uxvKpTabPromise;
+
+  /// KP tab, short label (phone): the KP change table (ephemeris)
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get uxvKpTabTable;
+
+  /// Dasha row menu (long-press): moves the app's time cursor to the period's start
+  ///
+  /// In en, this message translates to:
+  /// **'Set the time to this period\'s start ({date})'**
+  String uxvDashaGoStart(String date);
+
+  /// Snackbar after a dasha row moved the app's time cursor
+  ///
+  /// In en, this message translates to:
+  /// **'Time held at {date}'**
+  String uxvTimeHeld(String date);
+
+  /// Snackbar action: puts the time cursor back where it was
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get uxvUndo;
+
+  /// Chart header while the transit chart is shown
+  ///
+  /// In en, this message translates to:
+  /// **'Transit view'**
+  String get uxvTransitShown;
+
+  /// KP table header on a phone: the star lord column, short
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get uxvKpStarShort;
+
+  /// KP table header on a phone: the sub lord column, short
+  ///
+  /// In en, this message translates to:
+  /// **'Sub'**
+  String get uxvKpSubShort;
+
+  /// KP table header on a phone: the sub-sub lord column, short
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-sub'**
+  String get uxvKpSubSubShort;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -91,9 +91,11 @@ void main() {
         await t.pumpAndSettle();
         expect(ws.current!.focusVarga, bhavaChalit);
         final title = lang == 'hi' ? 'भाव चलित' : 'Bhava Chalit';
-        expect(find.textContaining(title), findsWidgets);
+        // a phone's page names the chart in its tab only; the chalit caption stays (how the planets are placed)
+        if (!phone) expect(find.textContaining(title), findsWidgets);
+        final caption = lang == 'hi' ? 'श्रीपति भाव' : 'Sripati bhava';
+        if (phone) expect(find.textContaining(caption), findsOneWidget);
         if (!phone) {
-          final caption = lang == 'hi' ? 'श्रीपति भाव' : 'Sripati bhava';
           expect(find.textContaining(caption), findsOneWidget);
           // the Positions column counts Sripati bhavas (the chart's override)
           expect(find.textContaining(lang == 'hi' ? 'भाव (श्रीपति)' : 'H (Sripati)'), findsOneWidget);

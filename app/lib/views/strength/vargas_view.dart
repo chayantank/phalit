@@ -243,7 +243,7 @@ class _VargasViewState extends State<VargasView> {
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SizedBox(width: cols * side + (cols - 1) * Space.m, child: SingleChildScrollView(child: grid)),
             const SizedBox(width: Space.m),
-            Expanded(child: ListView(padding: const EdgeInsets.only(bottom: Space.m), children: [focus])),
+            Expanded(child: ListView(padding: scrollPad(context, 0) + const EdgeInsets.only(bottom: Space.m), children: [focus])),
           ]),
         );
       });

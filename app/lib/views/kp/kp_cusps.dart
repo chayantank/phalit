@@ -43,23 +43,26 @@ class _KpCuspSubLordsState extends State<KpCuspSubLords> {
       title: l.kpCuspSubLordsTitle,
       padding: EdgeInsets.zero,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        DenseTable(
+        LayoutBuilder(builder: (context, box) => DenseTable(
           columns: [
-            Col(l.kpCusp),
-            Col(l.sign),
-            Col(l.degree, numeric: true, priority: 2),
-            lordCol(context, l.starLord),
-            lordCol(context, l.subLord),
-            lordCol(context, l.kpSubSubLord, priority: 1),
+            // a phone: the cusp number and the degree in the sign's column (one column fewer)
+            if (box.maxWidth < 560) signDegreeCol(context, t, l, house: true) else ...[
+              Col(l.kpCusp),
+              Col(l.sign),
+              Col(l.degree, numeric: true, priority: 2),
+            ],
+            lordCol(context, box.maxWidth < 560 ? l.uxvKpStarShort : l.starLord),
+            lordCol(context, box.maxWidth < 560 ? l.uxvKpSubShort : l.subLord),
+            lordCol(context, box.maxWidth < 560 ? l.uxvKpSubSubShort : l.kpSubSubLord, priority: 1),
             Col(l.kpSubLordSignifies, width: housesW),
           ],
           rows: [
             for (final p in c.cusps)
               DenseRow(
                 [
-                  '${p.house}',
-                  signText(t, p.sign),
-                  kdms(p.lon),
+                  if (box.maxWidth < 560)
+                    signOverDegree(context, t, p, house: true)
+                  else ...['${p.house}', signText(t, p.sign), kdms(p.lon)],
                   PlanetToken(p.starLord),
                   PlanetToken(p.subLord),
                   PlanetToken(p.subsubLord),
@@ -72,7 +75,7 @@ class _KpCuspSubLordsState extends State<KpCuspSubLords> {
                     '${t.planet(p.subsubLord)}; ${l.kpSubLordSignifies} ${signifies(p.subLord).join(', ')}',
               ),
           ],
-        ),
+        )),
         caption(context, l.kpCuspTapHint),
       ]),
     );

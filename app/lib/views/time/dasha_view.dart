@@ -5,6 +5,7 @@ library;
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -341,6 +342,17 @@ class _DashaViewState extends State<DashaView> {
             void toggle() => setState(() => open ? _open.remove(key) : _open.add(key));
             final level = t.dashaLevel(_levels[path.length]);
             final jump = widget.onCursor;
+            // the cursor moves the whole app: said in a snackbar with Undo; the start a minute in, so the period is the
+            // running one there (not the one ending at it)
+            void hold(double jd, String date) =>
+                holdTimeAt(context, jump!, to: dateOfJd(jd), from: widget.cursor, date: date);
+            void toStart() => hold(r.start.jd + 1 / 1440, ymd(r.start));
+            void toEnd() => hold(r.end.jd, ymd(r.end));
+            // touch: no icon pair on every row; a long-press opens the row's menu
+            void menu() => periodMenu(context, '$level ${lordName(t, r.lord)} · ${ymd(r.start)} – ${ymd(r.end)}', [
+              (Icons.first_page, l.timeSetToStart, toStart),
+              (Icons.last_page, l.timeSetToEnd, toEnd),
+            ]);
             rows.add(
               DenseRow(
                 [
@@ -354,18 +366,25 @@ class _DashaViewState extends State<DashaView> {
                   ),
                   if (compact) '${ymd(r.start)} – ${ymd(r.end)}' else ...[ymdhm(r.start), ymdhm(r.end), _length(l, r)],
                   running ? const NowMark() : '',
-                  if (jump != null && (_hover == key || running || tok.touch))
+                  if (jump != null && !tok.touch && (_hover == key || running))
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        _jump(context, l.timeSetToStart, Icons.first_page, () => jump(dateOfJd(r.start.jd))),
-                        _jump(context, l.timeSetToEnd, Icons.last_page, () => jump(dateOfJd(r.end.jd))),
+                        _jump(context, l.timeSetToStart, Icons.first_page, toStart),
+                        _jump(context, l.timeSetToEnd, Icons.last_page, toEnd),
                       ],
                     ),
                 ],
                 strong: running,
                 now: running,
-                onTap: r.hasSub ? toggle : null,
+                onTap: r.hasSub ? toggle : jump != null && tok.touch ? menu : null,
+                onLongPress: jump != null && tok.touch ? menu : null,
+                actions: jump == null
+                    ? null
+                    : {
+                        CustomSemanticsAction(label: l.timeSetToStart): toStart,
+                        CustomSemanticsAction(label: l.timeSetToEnd): toEnd,
+                      },
                 onHover: jump == null ? null : (h) => setState(() => _hover = h ? key : (_hover == key ? null : _hover)),
                 semanticLabel:
                     '$level ${lordName(t, r.lord)}, ${l.timeFromTo(ymdhm(r.start), ymdhm(r.end))}'
@@ -393,7 +412,7 @@ class _DashaViewState extends State<DashaView> {
                     Col(l.timeLength, numeric: true),
                   ],
                   Col('', width: cellWidth(context, [l.now.toLowerCase()])),
-                  if (widget.onCursor != null) Col('', width: 2 * tok.row + 2 * pad),
+                  if (widget.onCursor != null && !tok.touch) Col('', width: 2 * tok.row + 2 * pad),
                 ],
                 rows: rows,
               ),

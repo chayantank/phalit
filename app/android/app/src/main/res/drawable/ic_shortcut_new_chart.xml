@@ -2,15 +2,17 @@
 <!-- Generated from the app icon master SVG; regenerate rather than edit. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp" android:height="48dp"
-    android:viewportWidth="48" android:viewportHeight="48">
-    <path android:pathData="M2,24a22,22 0 1,0 44,0a22,22 0 1,0 -44,0z"
+    android:viewportWidth="72" android:viewportHeight="72">
+    <path android:pathData="M2,36a34,34 0 1,0 68,0a34,34 0 1,0 -68,0z"
         android:fillColor="#FFF6E8"/>
-    <path android:pathData="M11,11H31V31H11ZM21,11L31,21L21,31L11,21Z"
+    <path android:pathData="M14,14H50V50H14ZM32,14L50,32L32,50L14,32Z"
         android:strokeColor="#9C4A00"
-        android:strokeWidth="2"
+        android:strokeWidth="3.5"
         android:strokeLineJoin="round"/>
-    <path android:pathData="M24,32a8,8 0 1,0 16,0a8,8 0 1,0 -16,0z"
+    <path android:pathData="M37.5,50a12.5,12.5 0 1,0 25,0a12.5,12.5 0 1,0 -25,0z"
+        android:fillColor="#FFF6E8"/>
+    <path android:pathData="M40,50a10,10 0 1,0 20,0a10,10 0 1,0 -20,0z"
         android:fillColor="#9C4A00"/>
-    <path android:pathData="M31,27.5h2v3.5h3.5v2h-3.5v3.5h-2v-3.5h-3.5v-2h3.5z"
+    <path android:pathData="M48.6,44.5h2.8v4.1h4.1v2.8h-4.1v4.1h-2.8v-4.1h-4.1v-2.8h4.1z"
         android:fillColor="#FFF6E8"/>
 </vector>

@@ -4352,4 +4352,200 @@ class LHi extends L {
 
   @override
   String get v111Display => 'दिखावट (अक्षर, थीम, भाषा)';
+
+  @override
+  String get onb2Previous => 'पिछला';
+
+  @override
+  String get onb2NextChoice => 'अगला विकल्प';
+
+  @override
+  String get onb2PickPlace => 'स्थान चुनें';
+
+  @override
+  String get home2Now => 'अभी';
+
+  @override
+  String get home2Clients => 'ग्राहक';
+
+  @override
+  String get home2NowChart => 'अभी की कुंडली';
+
+  @override
+  String get home2Backup => 'बैकअप';
+
+  @override
+  String get home2Import => 'आयात';
+
+  @override
+  String get home2Tools => 'सुविधाएँ';
+
+  @override
+  String get home2Recent => 'हाल के ग्राहक';
+
+  @override
+  String get home2SeeAll => 'सभी देखें';
+
+  @override
+  String home2PickFor(String what) {
+    return '$what: ग्राहक चुनें';
+  }
+
+  @override
+  String get home2FirstTitle => 'पहली कुंडली बनाएँ';
+
+  @override
+  String get home2FirstBody =>
+      'नाम, जन्म तिथि, समय और स्थान भरें। हर कुंडली यहीं सहेजी जाती है, अगली बार के लिए।';
+
+  @override
+  String get home2Restore => 'बैकअप से लाएँ';
+
+  @override
+  String get home2Remove => 'हाल की सूची से हटाएँ';
+
+  @override
+  String get home2Open => 'कुंडली खोलें';
+
+  @override
+  String get home2Search => 'ग्राहक खोजें';
+
+  @override
+  String get home2GroupAnalysis => 'विश्लेषण';
+
+  @override
+  String get home2GroupTools => 'उपकरण';
+
+  @override
+  String get home2Hora => 'होरा';
+
+  @override
+  String get home2TransitChart => 'गोचर कुंडली';
+
+  @override
+  String get uxcCall => 'कॉल करें';
+
+  @override
+  String get uxcWhatsApp => 'WhatsApp चैट';
+
+  @override
+  String get uxcEmail => 'ई-मेल लिखें';
+
+  @override
+  String get uxcNewReport => 'नई रिपोर्ट';
+
+  @override
+  String get uxcOpenChart => 'कुंडली खोलें';
+
+  @override
+  String get uxcAddPhone => 'मोबाइल नंबर जोड़ें';
+
+  @override
+  String get uxcRunningDasha => 'चल रही दशा';
+
+  @override
+  String get uxcCharts => 'कुंडलियाँ';
+
+  @override
+  String get uxcBirthChart => 'जन्म कुंडली';
+
+  @override
+  String get uxcContact => 'संपर्क';
+
+  @override
+  String uxcAge(int n) {
+    return '$n वर्ष';
+  }
+
+  @override
+  String uxcTrashed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n कुंडलियाँ कूड़ेदान में भेजी गईं',
+      one: '1 कुंडली कूड़ेदान में भेजी गई',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get uxcOpenFailed => 'इसे खोलने वाला कोई ऐप नहीं मिला';
+
+  @override
+  String get uxcNoEmail => 'पता सहेजा नहीं है: ई-मेल ऐप में लिखें';
+
+  @override
+  String get uxcSendHowShort => 'WhatsApp में ग्राहक की चैट आपको चुननी होगी';
+
+  @override
+  String uxcStep(int n, int total, String name) {
+    return 'चरण $n / $total · $name';
+  }
+
+  @override
+  String get uxcSelectMode => 'चुनें';
+
+  @override
+  String get uxcMore => 'और विकल्प';
+
+  @override
+  String get uxcNoQuestions => 'अभी कोई प्रश्न नहीं';
+
+  @override
+  String get uxvTransitNow => 'अभी का गोचर';
+
+  @override
+  String uxvMatchDoshaStands(String score) {
+    return '36 में से $score (18 से अधिक), पर दोष बना है';
+  }
+
+  @override
+  String uxvHoraryReason(
+    String cusp,
+    String lord,
+    String support,
+    String negate,
+  ) {
+    return 'भाव $cusp का उप-स्वामी $lord: पक्ष में $support; विपक्ष में $negate';
+  }
+
+  @override
+  String get uxvEventMore => 'और…';
+
+  @override
+  String get uxvKpTabChart => 'कुंडली';
+
+  @override
+  String get uxvKpTabCusps => 'संधि';
+
+  @override
+  String get uxvKpTabPromise => 'वचन';
+
+  @override
+  String get uxvKpTabTable => 'सारणी';
+
+  @override
+  String uxvDashaGoStart(String date) {
+    return 'समय इस अवधि की शुरुआत पर करें ($date)';
+  }
+
+  @override
+  String uxvTimeHeld(String date) {
+    return 'समय $date पर रोका गया';
+  }
+
+  @override
+  String get uxvUndo => 'पूर्ववत करें';
+
+  @override
+  String get uxvTransitShown => 'गोचर दृश्य';
+
+  @override
+  String get uxvKpStarShort => 'नक्षत्र';
+
+  @override
+  String get uxvKpSubShort => 'उप';
+
+  @override
+  String get uxvKpSubSubShort => 'उप-उप';
 }

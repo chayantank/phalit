@@ -53,10 +53,10 @@ void main() {
     expect(find.text('Sun Antardasha'), findsOneWidget);
     final sun = subPeriods(subPeriods((lord: 'venus', start: rec.jdUt, end: rec.jdUt + 7305.0))[1]);
     expect(sun.first.lord, 'sun');
-    // the calendar button moves the cursor to the period's start
+    // the calendar button moves the cursor to the period's start (a minute in, so the period runs)
     await t.tap(find.byIcon(Icons.event_available_outlined).first);
     await t.pumpAndSettle();
-    expect(picked.single, utcFromJd(sun.first.start));
+    expect(picked.single, utcFromJd(sun.first.start + 1 / 1440));
     // the maha crumb goes back up
     await t.tap(find.text('Venus Mahadasha'));
     await t.pumpAndSettle();

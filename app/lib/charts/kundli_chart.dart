@@ -87,7 +87,8 @@ class _KundliChartState extends State<KundliChart> {
     final tokens = context.tokens;
     // The theme's text style carries the bundled fallbacks (Devanagari, the ↑ ↓ markers): lib/theme/theme.dart.
     final base = (Theme.of(context).textTheme.bodyMedium ?? const TextStyle()).copyWith(color: tokens.text);
-    final scaler = MediaQuery.textScalerOf(context);
+    // the chart's own zoom sizes it: large system text would drop degrees and overflow the houses (W12)
+    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15);
     final hindi = Localizations.maybeLocaleOf(context)?.languageCode == 'hi';
     final script = widget.script ?? chartLabelScript ?? (hindi ? ChartScript.devanagari : ChartScript.latin);
     final l = Localizations.of<L>(context, L); // null in a bare test host: English
@@ -163,7 +164,8 @@ class _KundliChartState extends State<KundliChart> {
           triggerMode: TooltipTriggerMode.tap,
           message: [
             for (final (b, overlay) in [...cell.hidden, ...cell.undegreed])
-              '${overlay ? 't' : ''}${b.label(script: script, degrees: true, style: widget.markerStyle)}'
+              '${overlay ? (script == ChartScript.devanagari ? 'गोचर ' : 'transit ') : ''}'
+                      '${b.label(script: script, degrees: true, style: widget.markerStyle)}'
                   .replaceAll('\u2060', ''),
           ].join('\n'),
           child: const SizedBox.expand(),
@@ -421,8 +423,9 @@ class _Labels {
   int split = 0;
 
   /// "Ju 0°08′ ↑c": abbreviation semibold in the planet colour (lagna 700 in the text colour), degree 0.62× muted,
-  /// markers 0.85× bold in the planet colour. Transits: the same sizes, italic, `transit` colour, prefixed "t".
-  /// Degrees and markers at least [degreeFloor]. The "+N" chip: accent, semibold.
+  /// markers 0.85× bold in the planet colour. Transits: the same sizes in the `transit` colour, the name underlined
+  /// (not colour alone; no Latin "t" in a Devanagari chart), degrees at least 11 px. Degrees and markers at least
+  /// [degreeFloor]. The "+N" chip: accent, semibold.
   TextSpan label(ChartBody b, bool overlay, double a) {
     if (identical(b.name, _more)) {
       return TextSpan(text: b.abbr, style: TextStyle(fontSize: a, fontWeight: FontWeight.w600, color: t.accent));
@@ -431,9 +434,18 @@ class _Labels {
     if (split > 0 && degree.isNotEmpty) degree = '\n${degree.substring(1)}'; // the line break replaces the thin space
     if (split > 1 && markers.isNotEmpty) markers = '\n${markers.substring(1)}';
     if (overlay) {
-      return TextSpan(style: TextStyle(fontStyle: FontStyle.italic, color: t.transit), children: [
-        TextSpan(text: 't$name', style: TextStyle(fontSize: a)),
-        if (degree.isNotEmpty) TextSpan(text: degree, style: TextStyle(fontSize: math.max(a * .62, degreeFloor))),
+      return TextSpan(style: TextStyle(color: t.transit), children: [
+        TextSpan(
+          text: name,
+          style: TextStyle(
+            fontSize: a,
+            fontWeight: FontWeight.w600,
+            decoration: TextDecoration.underline,
+            decorationColor: t.transit,
+          ),
+        ),
+        if (degree.isNotEmpty)
+          TextSpan(text: degree, style: TextStyle(fontSize: math.max(a * .62, math.max(degreeFloor, 11)))),
         if (markers.isNotEmpty) TextSpan(text: markers, style: TextStyle(fontSize: math.max(a * .85, degreeFloor))),
       ]);
     }

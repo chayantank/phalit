@@ -52,12 +52,19 @@ class _BrandingFieldsState extends State<BrandingFields> {
   }
 
   // one node, so a screen reader names the empty field by its label
-  Widget _text(String label, String value, void Function(String) save, {String? hint, TextInputType? type}) =>
+  // the keyboard for the field, the phone's own details offered (the astrologer's), Next to the following field
+  Widget _text(String label, String value, void Function(String) save,
+          {String? hint, TextInputType type = TextInputType.text, String? fill, bool last = false}) =>
       MergeSemantics(child: FormRow(
         label,
         TextFormField(
           initialValue: value,
           keyboardType: type,
+          autofillHints: [?fill],
+          textCapitalization: type == TextInputType.text || type == TextInputType.name
+              ? TextCapitalization.words
+              : TextCapitalization.none,
+          textInputAction: last ? TextInputAction.done : TextInputAction.next,
           decoration: InputDecoration(hintText: hint),
           onChanged: (v) {
             save(v.trim());
@@ -93,7 +100,7 @@ class _BrandingFieldsState extends State<BrandingFields> {
     final (logo, wordmark) = (s.practiceLogo, s.practiceWordmark);
     final initials = (latinInitials(s.practiceName), '');
     final fields = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _text(l.brandName, s.practiceName, (v) => s.practiceName = v),
+      _text(l.brandName, s.practiceName, (v) => s.practiceName = v, type: TextInputType.name, fill: AutofillHints.name),
       _text(l.brandTitle, s.practiceTitle, (v) => s.practiceTitle = v, hint: l.brandTitleHint),
       _text(l.brandNameHi, s.practiceNameHi, (v) => s.practiceNameHi = v),
       _text(l.brandTitleHi, s.practiceTitleHi, (v) => s.practiceTitleHi = v),
@@ -101,10 +108,13 @@ class _BrandingFieldsState extends State<BrandingFields> {
         padding: const EdgeInsets.only(bottom: Space.m),
         child: Text(l.brandHindiHelp, style: tt.labelSmall),
       ),
-      _text(l.brandPhone, s.practicePhone, (v) => s.practicePhone = v, type: TextInputType.phone),
-      _text(l.brandEmail, s.practiceEmail, (v) => s.practiceEmail = v, type: TextInputType.emailAddress),
-      _text(l.brandWebsite, s.practiceWebsite, (v) => s.practiceWebsite = v, type: TextInputType.url),
-      _text(l.brandAddress, s.practiceAddress, (v) => s.practiceAddress = v),
+      _text(l.brandPhone, s.practicePhone, (v) => s.practicePhone = v,
+          type: TextInputType.phone, fill: AutofillHints.telephoneNumber),
+      _text(l.brandEmail, s.practiceEmail, (v) => s.practiceEmail = v,
+          type: TextInputType.emailAddress, fill: AutofillHints.email),
+      _text(l.brandWebsite, s.practiceWebsite, (v) => s.practiceWebsite = v, type: TextInputType.url, fill: AutofillHints.url),
+      _text(l.brandAddress, s.practiceAddress, (v) => s.practiceAddress = v,
+          type: TextInputType.streetAddress, fill: AutofillHints.fullStreetAddress, last: true),
       _image(l.flowLogo, logo, l.flowNoLogo, l.flowLogoSet((logo.length / 1024).ceil()), l.flowChooseLogo,
           l.flowRemoveLogo, (b) => s.practiceLogo = b,
           preview: logo.isEmpty ? null : PracticeLogo(s, size: 32)),
@@ -143,32 +153,30 @@ class _BrandingFieldsState extends State<BrandingFields> {
         ),
       _image(l.brandSignature, s.practiceSignature, l.brandNoSignature, l.brandSignatureSet, l.brandChooseSignature,
           l.brandRemoveSignature, (b) => s.practiceSignature = b),
-      FormRow(
-        l.brandPreparedBy,
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: Switch(
-            value: s.preparedBy,
-            onChanged: (v) {
-              s.preparedBy = v;
-              _changed();
-            },
-          ),
-        ),
-      ),
-      FormRow(
-        l.brandDraftNotice,
-        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Switch(
-            value: s.draftNotice,
-            onChanged: (v) {
-              s.draftNotice = v;
-              _changed();
-            },
-          ),
-          Text(l.brandDraftNoticeHelp, style: Theme.of(context).textTheme.labelSmall),
-        ]),
-      ),
+      // label left, switch right
+      Material(
+        type: MaterialType.transparency, // on the panel's box: the ink shows
+        child: SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: Text(l.brandPreparedBy, style: tt.labelMedium),
+        value: s.preparedBy,
+        onChanged: (v) {
+          s.preparedBy = v;
+          _changed();
+        },
+      )),
+      Material(
+        type: MaterialType.transparency, // on the panel's box: the ink shows
+        child: SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: Text(l.brandDraftNotice, style: tt.labelMedium),
+        subtitle: Text(l.brandDraftNoticeHelp, style: tt.labelSmall),
+        value: s.draftNotice,
+        onChanged: (v) {
+          s.draftNotice = v;
+          _changed();
+        },
+      )),
       if (_error != null) Notice(_error!, tone: Tone.bad),
     ]);
     if (!widget.preview) return fields;

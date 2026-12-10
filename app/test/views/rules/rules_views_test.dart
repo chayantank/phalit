@@ -210,7 +210,10 @@ void main() {
     final verdict = find.textContaining('${MatchmakingView.pts(m.total)} of 36');
     expect(verdict, findsOneWidget);
     expect(t.widget<Text>(verdict).style!.fontSize, 15);
-    expect(find.descendant(of: find.byType(MatchmakingView), matching: find.byType(StatusTag)), findsOneWidget); // dashakoota pass/fail only
+    // the dashakoota pass/fail, and on the score card each dosha with whether it stands (this one is cancelled)
+    expect(find.descendant(of: find.byType(MatchmakingView), matching: find.byType(StatusTag)), findsNWidgets(2));
+    expect(find.descendant(of: find.byKey(const ValueKey('matchHero')), matching: find.text('Bhakoot dosha: cancelled')),
+        findsOneWidget);
     expect(t.getTopLeft(find.text('Varna')).dy, lessThan(t.getTopLeft(find.text('Bhakoot dosha')).dy));
     expect(m.kootas.fold<double>(0, (a, k) => a + k.points), m.total);
     expect(find.text('Bhakoot dosha'), findsOneWidget);

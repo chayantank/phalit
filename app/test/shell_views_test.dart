@@ -137,7 +137,10 @@ void main() {
     expect(ws.cursor, DateTime.utc(2026, 12, 8, 6, 30));
     expect(t.widget<DashaView>(find.byType(DashaView)).cursor, ws.cursor);
     expect(t.widget<TransitView>(find.byType(TransitView)).cursor, ws.cursor);
-    await t.tap(find.byTooltip('Set time to start').first); // first maha dasha's start
+    // touch: a long-press on the first maha dasha opens its menu; its start
+    await t.longPress(find.descendant(of: find.byType(DashaView), matching: find.bySemanticsLabel(RegExp('^Mahadasha '))).first);
+    await _settle(t);
+    await t.tap(find.text('Set time to start').last);
     await _settle(t);
     final start = t.widget<DashaView>(find.byType(DashaView)).cursor;
     expect(ws.cursor, start);

@@ -60,17 +60,22 @@ Future<void> _back(WidgetTester t) async {
   await t.pumpAndSettle();
 }
 
+/// From home, a client's chart (the recent list is under the tiles).
+Future<void> _client(WidgetTester t) async {
+  await t.scrollUntilVisible(find.text('Ramesh Kumar'), 200);
+  await _tap(t, find.text('Ramesh Kumar'));
+}
+
 void main() {
   setUpAll(() => RustLib.init(externalLibrary: ExternalLibrary.open('rust/target/release/librust_lib_app.dylib')));
 
-  testWidgets('phone: charts list → chart → view, back, cursor on a view page, 48 dp targets', (t) async {
+  testWidgets('phone: home → chart → view, back, cursor on a view page, 48 dp targets', (t) async {
     final (_, ws) = await _app(t, phone);
     expect(find.byType(MobileShell), findsOneWidget);
-    expect(find.text('Now · New Delhi'), findsOneWidget); // starts on the Now chart, not an empty list
-    await _back(t);
-    expect(find.text('Recently opened'), findsOneWidget);
+    expect(find.byKey(const ValueKey('homeNewChart')), findsOneWidget); // starts on home, not a chart
+    expect(find.byType(NavigationBar), findsNothing);
     await expectLater(t, meetsGuideline(androidTapTargetGuideline));
-    await _tap(t, find.text('Ramesh Kumar'));
+    await _client(t);
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.byKey(const ValueKey('runningCard')), findsOneWidget); // the dasha card on the Chart tab
 
@@ -95,7 +100,7 @@ void main() {
     await _back(t);
     expect(find.byKey(const ValueKey('runningCard')), findsOneWidget); // Back on a tab: the Chart tab first
     await _back(t);
-    expect(find.text('Open charts'), findsOneWidget); // the list; the chart stays open
+    expect(find.byKey(const ValueKey('homeNewChart')), findsOneWidget); // home; the chart stays open
     expect(ws.open, hasLength(2)); // the Now chart and Ramesh Kumar
 
     // the palette (and Alt+letter) open a view page on the phone too
@@ -105,14 +110,13 @@ void main() {
     expect(find.text('Yogas'), findsWidgets);
     await _back(t);
     await _back(t);
-    expect(find.text('Open charts'), findsOneWidget);
+    expect(find.byKey(const ValueKey('homeNewChart')), findsOneWidget);
     await _done(t);
   });
 
   testWidgets('phone: Back goes up the dasha levels, then to the Chart tab, then home', (t) async {
     await _app(t, phone);
-    await _back(t);
-    await _tap(t, find.text('Ramesh Kumar'));
+    await _client(t);
     await _tap(t, find.text('Dasha').last);
     expect(find.text('All mahadashas'), findsOneWidget);
     // into the running antar's pratyantars, then Back: antars, maha dashas, the Chart tab, home
@@ -127,14 +131,13 @@ void main() {
     await _back(t);
     expect(find.byKey(const ValueKey('runningCard')), findsOneWidget);
     await _back(t);
-    expect(find.text('Open charts'), findsOneWidget);
+    expect(find.byKey(const ValueKey('homeNewChart')), findsOneWidget);
     await _done(t);
   });
 
   testWidgets('phone: the time pill follows the clock until moved, then says frozen with one tap back to now', (t) async {
     final (_, ws) = await _app(t, phone);
-    await _back(t);
-    await _tap(t, find.text('Ramesh Kumar'));
+    await _client(t);
     await _tap(t, find.text('Transit').last);
     // docked under the page: nothing scrolls under it
     final pill = t.getRect(find.byKey(const ValueKey('timePill')));
@@ -155,9 +158,7 @@ void main() {
 
   testWidgets('phone: numbered KP horary from home, without a client: the Now chart\'s question tab', (t) async {
     await _app(t, phone);
-    await _back(t);
-    await _tap(t, find.byType(PopupMenuButton<VoidCallback>));
-    await _tap(t, find.text('KP horary (1–249)'));
+    await _tap(t, find.byKey(const ValueKey('tile_horary')));
     expect(find.text('Horary number (1-249)'), findsOneWidget);
     expect(find.byKey(const ValueKey('horaryEvent')), findsOneWidget);
     // its own page: titled with the moment's place, its list not "this chart's questions"
@@ -167,18 +168,15 @@ void main() {
     await _done(t);
   });
 
-  testWidgets('phone: Report on the chart\'s bar; More opens with Report, Readings, KP, Matchmaking, Panchang', (t) async {
+  testWidgets('phone: Report on the chart\'s bar; More is grouped tiles, readings first', (t) async {
     await _app(t, phone);
-    await _back(t);
-    await _tap(t, find.text('Ramesh Kumar'));
+    await _client(t);
     expect(find.byKey(const ValueKey('reportAction')), findsOneWidget);
     await _tap(t, find.text('More'));
-    final titles = [
-      for (final e in find.descendant(of: find.byType(ListTile), matching: find.byType(Text)).evaluate())
-        (e.widget as Text).data,
-    ];
-    expect(titles.take(5), ['Report', 'Readings', 'KP', 'Matchmaking', 'Panchang']);
-    expect(titles.where((x) => x == 'Report'), hasLength(1));
+    expect(find.text('Analysis'), findsOneWidget);
+    for (final k in ['readings', 'kp', 'horary', 'match', 'panchang']) {
+      expect(find.byKey(ValueKey('tile_$k')), findsOneWidget, reason: k);
+    }
     await _tap(t, find.text('Readings'));
     expect(find.byType(NavigationBar), findsNothing); // its own page
     expect(find.byType(PhalView), findsOneWidget);
@@ -193,10 +191,9 @@ void main() {
     final (s, _) = await _app(t, phone);
     expect(find.text('हि'), findsNothing);
     await _tap(t, find.descendant(of: find.byType(AppBar), matching: find.byIcon(Icons.more_vert)));
-    await _tap(t, find.text('Display (text size, theme, language)')); // the chart menu groups them in a sheet
-    await _tap(t, find.text('भाषा: हिन्दी'));
+    await _tap(t, find.text('भाषा: हिन्दी')); // home's ⋮
     expect(s.language, 'hi');
-    expect(find.text('कुंडली'), findsWidgets);
+    expect(find.text('सुविधाएँ'), findsWidgets);
     await _done(t);
 
     for (final lang in ['hi', 'en']) {

@@ -170,7 +170,7 @@ class _JaiminiViewState extends State<JaiminiView> {
             ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 left > 0 ? SizedBox(width: left, child: a) : Expanded(child: a), gap, Expanded(child: b)])
             : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [a, gap, b]);
-        return ListView(padding: const EdgeInsets.all(Space.m), children: [
+        return ListView(padding: scrollPad(context), children: [
           karakas,
           gap,
           pair(padaChart, Column(children: [padaTable, gap, lagnas]), 360),

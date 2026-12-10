@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/engine.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/ui.dart';
+import '../views/time/time_common.dart' show holdTimeAt, periodMenu;
 import 'panels.dart';
 
 /// Vimshottari lords in order and their years (BPHS 46.12-17).
@@ -62,8 +63,8 @@ String _date(Focused f, double jd) => dmy(atChart(f.engine, f.rec, jd).local);
 /// a bar of the pratyantar with the days left, then the antardashas of the maha dasha with the running one marked
 /// "now". A tap on an antar opens its pratyantars under a path (all maha dashas › maha › antar, each crumb a link;
 /// the first lists the maha dashas of the cycle, a tap on one its antars), and a button opens the running antar's.
-/// Now jumps to now, ‹ › to the other maha dashas; a row's calendar button (a screen reader's action) moves the time
-/// cursor to its start; a hero line selects the period for the Inspector. [DashaPanelState.up] is the phone's Back.
+/// Now jumps to now, ‹ › to the other maha dashas; a row's menu (a long-press on touch; a labelled button on desktop;
+/// a screen reader's action) moves the time cursor to its start, with a snackbar to undo it; a hero line selects the period for the Inspector. [DashaPanelState.up] is the phone's Back.
 class DashaPanel extends StatefulWidget {
   const DashaPanel(this.f, {super.key});
   final Focused f;
@@ -225,14 +226,21 @@ class DashaPanelState extends State<DashaPanel> {
             Col(l.shellStart, numeric: true),
             Col(l.shellEnd, numeric: true),
           ],
-          if (jump != null) Col('', width: tok.control),
+          // touch: no unlabelled icon on every row; the move is in the row's menu
+          if (jump != null && !tok.touch) Col('', width: tok.control),
           if (open != null) Col('', width: tok.row),
         ],
         rows: [
           for (final p in subs)
             () {
               final on = p.start <= now && now < p.end;
-              void go() => jump!(utcFromJd(p.start));
+              final label = l.uxvDashaGoStart(_date(f, p.start));
+              // a minute in: exactly at the boundary the period before would still be the running one ("0 days left")
+              void go() => holdTimeAt(context, jump!, to: utcFromJd(p.start + 1 / 1440), from: f.cursor,
+                  date: _date(f, p.start));
+              void menu() => periodMenu(context, '${t.planet(p.lord)} · ${_date(f, p.start)} – ${_date(f, p.end)}', [
+                (Icons.event_available_outlined, label, go),
+              ]);
               return DenseRow(
                 [
                   on ? '▸' : '',
@@ -250,9 +258,9 @@ class DashaPanelState extends State<DashaPanel> {
                     _date(f, p.start),
                     _date(f, p.end),
                   ],
-                  if (jump != null)
+                  if (jump != null && !tok.touch)
                     IconButton(
-                      tooltip: l.dashaGoToDate(_date(f, p.start)),
+                      tooltip: label,
                       onPressed: go,
                       icon: const Icon(Icons.event_available_outlined, size: 18),
                       constraints: BoxConstraints.tightFor(width: tok.control, height: tok.row),
@@ -265,8 +273,10 @@ class DashaPanelState extends State<DashaPanel> {
                 semanticLabel:
                     '${t.planet(p.lord)} ${_date(f, p.start)} – ${_date(f, p.end)}${on ? ', ${l.now}' : ''}'
                     '${open != null ? ', ${l.dashaTapToOpen(sub)}' : ''}',
-                onTap: open == null ? null : () => setState(() => open(p)),
-                actions: jump == null ? null : {CustomSemanticsAction(label: l.dashaGoToDate(_date(f, p.start))): go},
+                // a pratyantar row has nothing to open: a tap gives its menu too
+                onTap: open != null ? () => setState(() => open(p)) : jump != null && tok.touch ? menu : null,
+                onLongPress: jump != null && tok.touch ? menu : null,
+                actions: jump == null ? null : {CustomSemanticsAction(label: label): go},
               );
             }(),
         ],
