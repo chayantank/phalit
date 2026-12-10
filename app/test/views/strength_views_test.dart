@@ -2,7 +2,7 @@
 // Needs the host library: `cargo build` in app/rust. Debug, because ld-27106 (macOS 27) can leave the release dylib
 // unloadable ("mis-aligned LINKEDIT string pool": an odd indirect-symbol count). Expected values come from an independent reference implementation
 // for 2000-01-01 12:00 UT, 13.0 N 77.58 E.
-// SHOTS=1 also writes screenshots to ../docs/views_strength_*.png.
+// SHOTS=1 also writes screenshots to test/goldens/views_strength_*.png.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -49,7 +49,7 @@ Future<void> shot(WidgetTester t, String name) async {
     final b = _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final img = await b.toImage();
     final png = await img.toByteData(format: ui.ImageByteFormat.png);
-    File('../docs/views_strength_$name.png').writeAsBytesSync(png!.buffer.asUint8List());
+    File('test/goldens/views_strength_$name.png').writeAsBytesSync(png!.buffer.asUint8List());
   });
 }
 
@@ -69,11 +69,11 @@ void main() {
     await RustLib.init(externalLibrary: ExternalLibrary.open('rust/target/debug/librust_lib_app.dylib'));
   });
 
-  testWidgets('Vargas (G16): 4x4 grid with purposes, D2 as cells, legend, focus varga and table, keys', (t) async {
+  testWidgets('Vargas: 4x4 grid with purposes, D2 as cells, legend, focus varga and table, keys', (t) async {
     await pump(t, const VargasView(input: input));
     expect(find.byType(FilterChip), findsNothing); // no hide toggles over the charts
     expect(find.byType(ChartLegend), findsOneWidget);
-    // UX review r2 F-4: short tile titles never cut, the purpose as a caption under the chart, the long title on the
+    // short tile titles never cut, the purpose as a caption under the chart, the long title on the
     // focus panel; no dead gutter between the grid and the focus panel; thumbnails at least 160 px
     expect(find.text('D9 Navamsa: spouse'), findsOneWidget); // the focus panel
     expect(find.text('D9 · Navamsa'), findsOneWidget);
@@ -92,15 +92,15 @@ void main() {
     // the 4x4 grid: four tiles to a row
     final tops = {for (final e in find.textContaining(RegExp(r'^D\d+ ')).evaluate()) t.getTopLeft(find.byWidget(e.widget)).dy};
     expect(tops.length, 4 + 1); // four rows of tiles, plus the focus panel's title
-    // BPHS D2 and D30 give lords, not signs: drawn as one cell per lord; D2: Sun in the Moon's hora (vargas.py)
-    final lords = find.byTooltip('BPHS gives this varga as lords, not signs: one cell per lord, holding the bodies in its part');
+    // BPHS D2 and D30 give lords, not signs: drawn as one cell per lord; D2: Sun in the Moon's hora
+    final lords = find.byTooltip('Brihat Parashara Hora Shastra gives this varga as lords, not signs: one cell per lord, holding the bodies in its part');
     expect(lords, findsNWidgets(2));
     final moonCell = find.ancestor(of: find.descendant(of: lords.first, matching: find.text('Moon')), matching: find.byType(Column)).first;
     expect(find.descendant(of: moonCell, matching: find.textContaining('Su', findRichText: true)), findsOneWidget);
     // degrees only from 200 px up: the small D1 tile has none
     bool degrees(String title) => t.widgetList<KundliChart>(find.byType(KundliChart)).firstWhere((k) => k.data.title == title).showDegrees;
     expect(degrees('D1'), isFalse);
-    // D9 table: Moon in Pisces, lagna in Sagittarius (vargas.py)
+    // D9 table: Moon in Pisces, lagna in Sagittarius
     expect(find.text('Pisces'), findsWidgets);
     expect(find.text('Sagittarius'), findsWidgets);
     await shot(t, 'vargas_grid');
@@ -178,10 +178,10 @@ void main() {
     await t.scrollUntilVisible(find.text('Sc 9°30′43″'), 300, scrollable: listScroll); // hora lagna
     await t.drag(listScroll, const Offset(0, -3000));
     await t.pumpAndSettle();
-    expect(find.text('31-12-2083'), findsOneWidget); // chara dasha ends after 84 years (12 signs, jaimini.py)
+    expect(find.text('31-12-2083'), findsOneWidget); // chara dasha ends after 84 years (12 signs)
     expect(find.text('Aquarius'), findsWidgets); // UL (a12)
     expect(find.text('A1 (AL)'), findsOneWidget);
-    // F-14: the arudha chart at most 360 px, and it shows the karakas on a toggle; the karaka name is a tooltip
+    // the arudha chart at most 360 px, and it shows the karakas on a toggle; the karaka name is a tooltip
     final chart = find.byType(KundliChart);
     expect(t.getSize(chart).width, lessThanOrEqualTo(360));
     expect(find.text('Atmakaraka'), findsNothing); // the karaka's name is its tooltip, not a column

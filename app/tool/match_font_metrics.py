@@ -4,7 +4,7 @@
 Why: every text style has a fixed line height with even leading, so a label's baseline sits at
 (lineHeight - (asc + desc)) / 2 + asc of the font that drew it. Noto Sans Devanagari ships 896/-408 against
 Noto Sans 1069/-293, so a Devanagari-only label sat ~2 px higher than a Latin/digit label in the next cell or
-button (Hindi audit P0-3). Same metrics everywhere = one baseline. Glyph outlines are untouched; checked by
+button. Same metrics everywhere = one baseline. Glyph outlines are untouched; checked by
 test/ui/tokens_test.dart. Rerun after replacing any font in assets/fonts:  python3 tool/match_font_metrics.py
 """
 import pathlib

@@ -8,7 +8,7 @@ import '../l10n/glossary.g.dart';
 import '../l10n/terms.dart';
 
 // The one place dates, times, zones, spans and numbers are formatted. Digits stay Western
-// in both languages (decision 3). Times are wall clock with the zone named: the chart's zone for natal facts and
+// in both languages. Times are wall clock with the zone named: the chart's zone for natal facts and
 // periods ([atPlace]), the user's home zone for the time cursor ([atHome]); UT only where a screen asks for it.
 
 /// Degrees as 12°04′05″ (E5: prime and double prime). Truncated, not rounded, so a value never shows past a sign or
@@ -70,8 +70,7 @@ Wall atHome(DateTime utc) {
 String placeText(Terms t, String place) => t.hindi ? place.replaceFirst(RegExp(r',\s*[A-Z]{2}$'), '') : place;
 
 /// A stored "YYYY-MM-DDTHH:MM:SS" wall clock (birthLocal) as a DateTime to format. Lenient: an imported value
-/// without seconds or with a zone reads as its wall clock; an unreadable one as year 1, never a crash in build (code
-/// review r1b P1-6).
+/// without seconds or with a zone reads as its wall clock; an unreadable one as year 1, never a crash in build.
 DateTime naive(String local) {
   final d = DateTime.tryParse(local.length > 19 ? local.substring(0, 19) : local) ?? DateTime(1);
   return DateTime.utc(d.year, d.month, d.day, d.hour, d.minute, d.second);

@@ -5,7 +5,7 @@ import '../data/db_location.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/ui.dart';
 
-/// Start-up screen when the database file the user chose is gone (decision 9): never open an empty default
+/// Start-up screen when the database file the user chose is gone: never open an empty default
 /// silently. "Locate file" picks the moved file; "Use default" opens (or creates) the default one. [onChoose] gets
 /// the file to open; the caller remembers it and starts the app.
 class MissingDatabaseApp extends StatelessWidget {

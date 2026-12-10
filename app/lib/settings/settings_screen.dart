@@ -19,7 +19,7 @@ import 'licences.dart';
 import 'practice.dart';
 import 'profiles.dart';
 
-/// Settings (design 3.16): profiles, display, your data, keyboard, about.
+/// Settings: profiles, display, your data, keyboard, about.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.settings, required this.dbPath, this.engine});
   final AppSettings settings;
@@ -143,7 +143,7 @@ class SettingsScreen extends StatelessWidget {
                           seg(s.language ?? Localizations.localeOf(context).languageCode,
                               const {'en': 'English', 'hi': 'हिन्दी'}, (v) => s.language = v),
                         ),
-                        // spec §7: charts and tables can be Devanagari under an English UI, and the other way round
+                        // charts and tables can be Devanagari under an English UI, and the other way round
                         FormRow(
                           l.chartLabels,
                           seg(s.chartLabels ?? 'ui', {'ui': l.chartLabelsUi, 'en': l.chartLabelsEn, 'hi': l.chartLabelsHi},
@@ -227,7 +227,7 @@ class SettingsScreen extends StatelessWidget {
       );
 }
 
-/// The database file (decision 9): where it is, move it elsewhere (a copy; the old file is kept), or open another.
+/// The database file: where it is, move it elsewhere (a copy; the old file is kept), or open another.
 class DatabaseFileTile extends StatelessWidget {
   const DatabaseFileTile({super.key, required this.settings});
   final AppSettings settings;

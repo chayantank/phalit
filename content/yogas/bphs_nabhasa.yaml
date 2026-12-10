@@ -1,8 +1,8 @@
 # Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
 # Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
 - id: bphs_vajra
-  name: Vajra Yoga (BPHS reading)
-  name_hi: वज्र योग (BPHS पाठ)
+  name: Vajra Yoga (Brihat Parashara Hora Shastra reading)
+  name_hi: वज्र योग (बृहत् पाराशर होरा शास्त्र पाठ)
   category: nabhasa
   classical: true
   tier: primary
@@ -29,8 +29,8 @@
     तीनों चौथे और दसवें भाव में हों।'
   hi_status: draft
 - id: bphs_yava
-  name: Yava Yoga (BPHS reading)
-  name_hi: यव योग (BPHS पाठ)
+  name: Yava Yoga (Brihat Parashara Hora Shastra reading)
+  name_hi: यव योग (बृहत् पाराशर होरा शास्त्र पाठ)
   category: nabhasa
   classical: true
   tier: primary

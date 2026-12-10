@@ -28,7 +28,7 @@ void main() {
     testWidgets('$s transit overlay', (t) => golden(t, '${s}_transit', KundliChart(data: withTransits, style: style)));
   }
 
-  // The spec §6 mockup (design_spec.html "chartspec"): the 520 px Lagna panel with the legend in the title bar
+  // The reference layout: the 520 px Lagna panel with the legend in the title bar
   // and the settings caption under the chart, in every theme and both scripts.
   for (final (name, b, hc) in [('light', Brightness.light, false), ('dark', Brightness.dark, false), ('contrast', Brightness.light, true)]) {
     for (final hi in [false, true]) {

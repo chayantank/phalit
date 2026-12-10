@@ -86,7 +86,7 @@ Future<int> openImport(BuildContext context, ChartDb db, Engine engine, String p
   }
 }
 
-/// Import preview (design 4.2): every chart with its warnings, every bad record with its error; the user unticks what
+/// Import preview: every chart with its warnings, every bad record with its error; the user unticks what
 /// should not be saved. Charts already in the database (same name and birth time) start unticked. Pops the count saved.
 class ImportScreen extends StatefulWidget {
   const ImportScreen({super.key, required this.files, required this.db, required this.engine, required this.profileId});
@@ -112,14 +112,14 @@ class _ImportScreenState extends State<ImportScreen> {
 
   Future<void> _read() async {
     final (rows, notes) = await readImports(widget.engine, widget.files, L.of(context));
-    // one query each, not one per row (review P1: large imports froze the UI)
+    // one query each, not one per row (large imports froze the UI)
     final inDb = widget.db.duplicateKeys(), ids = widget.db.ids();
     final seen = <String>{};
     for (final r in rows) {
       final c = r.record;
       if (c == null) continue;
       final key = ChartDb.dupKey('${c['name']}', '${c['birth_local']}');
-      // the same id is the same chart, maybe edited since this file was written: never replaced unasked (review P0-5)
+      // the same id is the same chart, maybe edited since this file was written: never replaced unasked
       if (inDb.contains(key) || ids.contains(c['id'])) r.duplicate = true;
       if (!seen.add(key)) r.repeat = true;
       if (r.duplicate || r.repeat) r.take = false;
@@ -229,7 +229,7 @@ class _ImportScreenState extends State<ImportScreen> {
         ),
       );
       // every problem in words, next to the table: file notes, unreadable records, duplicates, engine warnings
-      // built lazily: a large import can have thousands (review P1)
+      // built lazily: a large import can have thousands
       final items = <Widget Function()>[
         for (final note in _notes) () => _gap(Notice(note, tone: Tone.neutral)),
         for (final r in rows) ...[

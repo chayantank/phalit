@@ -2,7 +2,7 @@
 # Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
 - id: dhana_13_4
   name: Dhana Yoga, 2nd and 11th lords (13.4)
-  name_hi: धनयोग, दूसरे और ग्यारहवें भाव के स्वामी (13.4)
+  name_hi: धनयोग, द्वितीयेश और एकादशेश (13.4)
   category: dhana
   classical: true
   tier: primary
@@ -26,7 +26,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '13.4'}
   text: Lords of the 2nd and 11th swap signs, or conjoin with the 2nd lord placed in an angle or trine.
-  text_hi: दूसरे और ग्यारहवें भाव के स्वामियों में राशि-परिवर्तन हो, या उनकी युति हो और दूसरे भाव का स्वामी केंद्र या त्रिकोण
+  text_hi: दूसरे और ग्यारहवें भाव के स्वामियों में राशि-परिवर्तन हो, या उनकी युति हो और द्वितीयेश केंद्र या त्रिकोण
     में हो।
   hi_status: draft
 - id: dhana_13_5
@@ -65,7 +65,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: '13.5'}
   text: Angular 2nd lord, plus either the 11th lord trine to it, or the 11th lord conjoined or aspected by both Jupiter and
     Venus.
-  text_hi: केंद्र में दूसरे भाव का स्वामी, साथ में या तो ग्यारहवें भाव का स्वामी उससे त्रिकोण में हो, या ग्यारहवें भाव के
+  text_hi: केंद्र में द्वितीयेश, साथ में या तो एकादशेश उससे त्रिकोण में हो, या ग्यारहवें भाव के
     स्वामी की गुरु और शुक्र दोनों से युति हो या उस पर दोनों की दृष्टि हो।
   hi_status: draft
 - id: dhana_41_2
@@ -123,7 +123,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '41.3'}
   text: Mercury own-sign in the 5th house together with Moon, Mars and Jupiter all in the 11th.
-  text_hi: पाँचवें भाव में स्वराशि का बुध, साथ में चन्द्र, मंगल और गुरु तीनों ग्यारहवें भाव में।
+  text_hi: पाँचवें भाव में स्वराशि का बुध, साथ में चंद्र, मंगल और गुरु तीनों ग्यारहवें भाव में।
   hi_status: draft
 - id: dhana_41_4
   name: Great wealth (41.4)
@@ -152,7 +152,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '41.4'}
   text: Sun own-sign (Leo) in the 5th house together with Saturn, Moon and Jupiter all in the 11th.
-  text_hi: पाँचवें भाव में स्वराशि (सिंह) का सूर्य, साथ में शनि, चन्द्र और गुरु तीनों ग्यारहवें भाव में।
+  text_hi: पाँचवें भाव में स्वराशि (सिंह) का सूर्य, साथ में शनि, चंद्र और गुरु तीनों ग्यारहवें भाव में।
   hi_status: draft
 - id: dhana_41_5
   name: Great wealth (41.5)
@@ -181,7 +181,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '41.5'}
   text: Saturn own-sign in the 5th house together with Sun and Moon both in the 11th.
-  text_hi: पाँचवें भाव में स्वराशि का शनि, साथ में सूर्य और चन्द्र दोनों ग्यारहवें भाव में।
+  text_hi: पाँचवें भाव में स्वराशि का शनि, साथ में सूर्य और चंद्र दोनों ग्यारहवें भाव में।
   hi_status: draft
 - id: dhana_41_6
   name: Great wealth (41.6)
@@ -265,7 +265,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '41.8'}
   text: Moon own-sign (Cancer) in the 5th house together with Saturn placed in the 11th.
-  text_hi: पाँचवें भाव में स्वराशि (कर्क) का चन्द्र, साथ में ग्यारहवें भाव में शनि।
+  text_hi: पाँचवें भाव में स्वराशि (कर्क) का चंद्र, साथ में ग्यारहवें भाव में शनि।
   hi_status: draft
 - id: dhana_41_9
   name: 'Wealth: Sun in own sign rising (41.9)'
@@ -306,7 +306,7 @@
   hi_status: draft
 - id: dhana_41_10
   name: 'Wealth: Moon in own sign rising (41.10)'
-  name_hi: 'धन: लग्न में स्वराशि का चन्द्र (41.10)'
+  name_hi: 'धन: लग्न में स्वराशि का चंद्र (41.10)'
   category: dhana
   classical: true
   tier: primary
@@ -339,7 +339,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '41.10'}
   text: Moon own-sign in lagna, with Mercury and Jupiter each either conjoining or aspecting it.
-  text_hi: लग्न में स्वराशि का चन्द्र, और बुध तथा गुरु में से प्रत्येक की उससे युति हो या उस पर दृष्टि हो।
+  text_hi: लग्न में स्वराशि का चंद्र, और बुध तथा गुरु में से प्रत्येक की उससे युति हो या उस पर दृष्टि हो।
   hi_status: draft
 - id: dhana_41_11
   name: 'Wealth: Mars in own sign rising (41.11)'

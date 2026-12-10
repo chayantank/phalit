@@ -282,6 +282,7 @@ abstract class RustLibApi extends BaseApi {
     required String ayanamsa,
     String? country,
     String? admin1,
+    required String hora,
   });
 
   Future<Uint8List> crateApiReportRenderReport({required ReportSpec spec});
@@ -1384,6 +1385,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     required String ayanamsa,
     String? country,
     String? admin1,
+    required String hora,
   }) {
     return handler.executeSync(
       SyncTask(
@@ -1401,6 +1403,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_String(ayanamsa, serializer);
           sse_encode_opt_String(country, serializer);
           sse_encode_opt_String(admin1, serializer);
+          sse_encode_String(hora, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 30)!;
         },
         codec: SseCodec(
@@ -1421,6 +1424,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           ayanamsa,
           country,
           admin1,
+          hora,
         ],
         apiImpl: this,
       ),
@@ -1442,6 +1446,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       "ayanamsa",
       "country",
       "admin1",
+      "hora",
     ],
   );
 
@@ -2297,12 +2302,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   KpEventInfo dco_decode_kp_event_info(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return KpEventInfo(
       id: dco_decode_String(arr[0]),
       secondary: dco_decode_bool(arr[1]),
       authors: dco_decode_list_String(arr[2]),
+      sensitive: dco_decode_bool(arr[3]),
     );
   }
 
@@ -3153,8 +3159,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ReportSpec dco_decode_report_spec(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 41)
-      throw Exception('unexpected arr length: expect 41 but see ${arr.length}');
+    if (arr.length != 42)
+      throw Exception('unexpected arr length: expect 42 but see ${arr.length}');
     return ReportSpec(
       model: dco_decode_String(arr[0]),
       pages: dco_decode_list_String(arr[1]),
@@ -3171,32 +3177,33 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       includeSensitive: dco_decode_bool(arr[12]),
       includeBroad: dco_decode_bool(arr[13]),
       phalFull: dco_decode_bool(arr[14]),
-      practiceName: dco_decode_String(arr[15]),
-      practiceTitle: dco_decode_String(arr[16]),
-      practiceNameHi: dco_decode_String(arr[17]),
-      practiceTitleHi: dco_decode_String(arr[18]),
-      practicePhone: dco_decode_String(arr[19]),
-      practiceEmail: dco_decode_String(arr[20]),
-      practiceWebsite: dco_decode_String(arr[21]),
-      practiceAddress: dco_decode_String(arr[22]),
-      practiceLogo: dco_decode_list_prim_u_8_strict(arr[23]),
-      practiceWordmark: dco_decode_list_prim_u_8_strict(arr[24]),
-      practiceSignature: dco_decode_list_prim_u_8_strict(arr[25]),
-      preparedBy: dco_decode_bool(arr[26]),
-      clientName: dco_decode_String(arr[27]),
-      birthLocal: dco_decode_String(arr[28]),
-      place: dco_decode_String(arr[29]),
-      sex: dco_decode_opt_String(arr[30]),
-      jdUt: dco_decode_f_64(arr[31]),
-      lat: dco_decode_f_64(arr[32]),
-      lon: dco_decode_f_64(arr[33]),
-      tz: dco_decode_opt_String(arr[34]),
-      offsetS: dco_decode_opt_box_autoadd_i_64(arr[35]),
-      ayanamsa: dco_decode_String(arr[36]),
-      trueNode: dco_decode_bool(arr[37]),
-      dashaYear: dco_decode_String(arr[38]),
-      nowJd: dco_decode_f_64(arr[39]),
-      generatedOn: dco_decode_String(arr[40]),
+      draftNotice: dco_decode_bool(arr[15]),
+      practiceName: dco_decode_String(arr[16]),
+      practiceTitle: dco_decode_String(arr[17]),
+      practiceNameHi: dco_decode_String(arr[18]),
+      practiceTitleHi: dco_decode_String(arr[19]),
+      practicePhone: dco_decode_String(arr[20]),
+      practiceEmail: dco_decode_String(arr[21]),
+      practiceWebsite: dco_decode_String(arr[22]),
+      practiceAddress: dco_decode_String(arr[23]),
+      practiceLogo: dco_decode_list_prim_u_8_strict(arr[24]),
+      practiceWordmark: dco_decode_list_prim_u_8_strict(arr[25]),
+      practiceSignature: dco_decode_list_prim_u_8_strict(arr[26]),
+      preparedBy: dco_decode_bool(arr[27]),
+      clientName: dco_decode_String(arr[28]),
+      birthLocal: dco_decode_String(arr[29]),
+      place: dco_decode_String(arr[30]),
+      sex: dco_decode_opt_String(arr[31]),
+      jdUt: dco_decode_f_64(arr[32]),
+      lat: dco_decode_f_64(arr[33]),
+      lon: dco_decode_f_64(arr[34]),
+      tz: dco_decode_opt_String(arr[35]),
+      offsetS: dco_decode_opt_box_autoadd_i_64(arr[36]),
+      ayanamsa: dco_decode_String(arr[37]),
+      trueNode: dco_decode_bool(arr[38]),
+      dashaYear: dco_decode_String(arr[39]),
+      nowJd: dco_decode_f_64(arr[40]),
+      generatedOn: dco_decode_String(arr[41]),
     );
   }
 
@@ -4071,10 +4078,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_id = sse_decode_String(deserializer);
     var var_secondary = sse_decode_bool(deserializer);
     var var_authors = sse_decode_list_String(deserializer);
+    var var_sensitive = sse_decode_bool(deserializer);
     return KpEventInfo(
       id: var_id,
       secondary: var_secondary,
       authors: var_authors,
+      sensitive: var_sensitive,
     );
   }
 
@@ -5381,6 +5390,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_includeSensitive = sse_decode_bool(deserializer);
     var var_includeBroad = sse_decode_bool(deserializer);
     var var_phalFull = sse_decode_bool(deserializer);
+    var var_draftNotice = sse_decode_bool(deserializer);
     var var_practiceName = sse_decode_String(deserializer);
     var var_practiceTitle = sse_decode_String(deserializer);
     var var_practiceNameHi = sse_decode_String(deserializer);
@@ -5423,6 +5433,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       includeSensitive: var_includeSensitive,
       includeBroad: var_includeBroad,
       phalFull: var_phalFull,
+      draftNotice: var_draftNotice,
       practiceName: var_practiceName,
       practiceTitle: var_practiceTitle,
       practiceNameHi: var_practiceNameHi,
@@ -6242,6 +6253,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.id, serializer);
     sse_encode_bool(self.secondary, serializer);
     sse_encode_list_String(self.authors, serializer);
+    sse_encode_bool(self.sensitive, serializer);
   }
 
   @protected
@@ -7317,6 +7329,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.includeSensitive, serializer);
     sse_encode_bool(self.includeBroad, serializer);
     sse_encode_bool(self.phalFull, serializer);
+    sse_encode_bool(self.draftNotice, serializer);
     sse_encode_String(self.practiceName, serializer);
     sse_encode_String(self.practiceTitle, serializer);
     sse_encode_String(self.practiceNameHi, serializer);

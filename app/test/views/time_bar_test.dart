@@ -1,4 +1,4 @@
-// Round 2 agent T: the time bar in the workspace, the rectification hints, the panchang's horas, moon
+// The time bar in the workspace, the rectification hints, the panchang's horas, moon
 // and balas, charts with a typed UTC offset, and the Now chart's header. Real Rust engine (release host build).
 import 'package:app/data/db.dart';
 import 'package:app/settings/app_settings.dart';
@@ -134,7 +134,7 @@ void main() {
   testWidgets('panchang: horas, moonrise and moonset, tara and chandra bala (en, hi)', (t) async {
     await show(t, PanchangView(lat: 13.0, lon: 77.58, tz: 'Asia/Kolkata', cursor: cursor, natalJd: chart.jdUt));
     final p = rs.panchang(lat: 13.0, lon: 77.58, tz: 'Asia/Kolkata', atJd: jdOf(cursor), sunrise: 'crc', month: 'amanta',
-        karana: 'brihat_samhita', abhijit: false, natalJd: chart.jdUt, ayanamsa: 'lahiri');
+        karana: 'brihat_samhita', abhijit: false, natalJd: chart.jdUt, ayanamsa: 'lahiri', hora: 'equal');
     expect(p.horas.first.id, 'moon'); // Monday: the first hora is the Moon's (MM vivaha 32)
     expect(find.bySemanticsLabel(RegExp(r'^1: Moon, 06:30 – ')), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp(r'^24: ')), findsOneWidget);

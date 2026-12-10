@@ -1,4 +1,4 @@
-/// Android hands files to the share sheet (decision 7: reports via the share sheet); desktop keeps its save dialogs.
+/// Android hands files to the share sheet (reports via the share sheet); desktop keeps its save dialogs.
 library;
 
 import 'package:file_picker/file_picker.dart';

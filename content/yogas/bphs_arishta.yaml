@@ -2,7 +2,7 @@
 # Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
 - id: arishta_9_3a
   name: 'Balarishta: Moon in a dusthana aspected by a malefic (9.3-6)'
-  name_hi: 'बालारिष्ट: दुःस्थान में चन्द्र पर पाप ग्रह की दृष्टि (9.3-6)'
+  name_hi: 'बालारिष्ट: दुःस्थान में चंद्र पर पाप ग्रह की दृष्टि (9.3-6)'
   category: arishta
   classical: true
   tier: primary
@@ -17,7 +17,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: 9.3-6}
   text: Moon in a dusthana under a natural malefic's aspect. Classical indicator of death in infancy; a benefic aspect stretches
     the span to roughly eight years.
-  text_hi: दुःस्थान में चन्द्र पर नैसर्गिक पाप ग्रह की दृष्टि। शैशव में मृत्यु का शास्त्रीय संकेत; शुभ ग्रह की दृष्टि होने
+  text_hi: दुःस्थान में चंद्र पर नैसर्गिक पाप ग्रह की दृष्टि। शैशव में मृत्यु का शास्त्रीय संकेत; शुभ ग्रह की दृष्टि होने
     पर आयु लगभग आठ वर्ष तक बढ़ जाती है।
   hi_status: draft
   note: to confirm
@@ -96,7 +96,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 9.7-11}
   text: Saturn and Mars both aspect lagna, while Sun and Moon each share Rahu's sign.
-  text_hi: शनि और मंगल दोनों की लग्न पर दृष्टि हो, जबकि सूर्य और चन्द्र में से प्रत्येक राहु के साथ एक ही राशि में हो।
+  text_hi: शनि और मंगल दोनों की लग्न पर दृष्टि हो, जबकि सूर्य और चंद्र में से प्रत्येक राहु के साथ एक ही राशि में हो।
   hi_status: draft
 - id: arishta_9_7b
   name: Balarishta (9.7-11, second)
@@ -124,7 +124,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 9.7-11}
   text: Saturn placed 10th, Moon 6th and Mars 7th from lagna.
-  text_hi: लग्न से दसवें भाव में शनि, छठे में चन्द्र और सातवें में मंगल।
+  text_hi: लग्न से दसवें भाव में शनि, छठे में चंद्र और सातवें में मंगल।
   hi_status: draft
 - id: arishta_9_7c
   name: Balarishta (9.7-11, third)
@@ -152,7 +152,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 9.7-11}
   text: Saturn placed in lagna, Moon in the 8th and Jupiter in the 3rd.
-  text_hi: लग्न में शनि, आठवें भाव में चन्द्र और तीसरे में गुरु।
+  text_hi: लग्न में शनि, आठवें भाव में चंद्र और तीसरे में गुरु।
   hi_status: draft
 - id: arishta_9_7d
   name: Balarishta (9.7-11, fourth)
@@ -216,7 +216,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: '9.12'}
   text: Moon in the 1st, 7th or 8th sharing a sign with a natural malefic, with no natural benefic conjoining or aspecting
     her.
-  text_hi: पहले, सातवें या आठवें भाव में चन्द्र किसी नैसर्गिक पाप ग्रह के साथ एक राशि में हो, और कोई नैसर्गिक शुभ ग्रह न उससे
+  text_hi: पहले, सातवें या आठवें भाव में चंद्र किसी नैसर्गिक पाप ग्रह के साथ एक राशि में हो, और कोई नैसर्गिक शुभ ग्रह न उससे
     युति करे न उस पर दृष्टि डाले।
   hi_status: draft
 - id: arishta_9_17
@@ -255,7 +255,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: '9.17'}
   text: Natural malefics tenant the 1st and 7th, a malefic accompanies the Moon, and no natural benefic conjoins or aspects
     her.
-  text_hi: नैसर्गिक पाप ग्रह पहले और सातवें भाव में हों, कोई पाप ग्रह चन्द्र के साथ हो, और कोई नैसर्गिक शुभ ग्रह न चन्द्र
+  text_hi: नैसर्गिक पाप ग्रह पहले और सातवें भाव में हों, कोई पाप ग्रह चंद्र के साथ हो, और कोई नैसर्गिक शुभ ग्रह न चंद्र
     से युति करे न उस पर दृष्टि डाले।
   hi_status: draft
 - id: arishta_9_19
@@ -286,7 +286,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '9.19'}
   text: Moon in lagna, 7th, 8th or 12th, flanked by natural malefics in the signs on either side of her.
-  text_hi: लग्न, सातवें, आठवें या बारहवें भाव में चन्द्र, जिसके दोनों ओर की राशियों में नैसर्गिक पाप ग्रह हों।
+  text_hi: लग्न, सातवें, आठवें या बारहवें भाव में चंद्र, जिसके दोनों ओर की राशियों में नैसर्गिक पाप ग्रह हों।
   hi_status: draft
 - id: arishta_9_20
   name: Balarishta with mother (9.20)
@@ -321,7 +321,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '9.20'}
   text: Moon in lagna flanked by natural malefics in the 2nd and 12th from her, plus a malefic in the 7th or 8th.
-  text_hi: लग्न में चन्द्र, जिससे दूसरे और बारहवें स्थान में नैसर्गिक पाप ग्रह हों, और साथ ही सातवें या आठवें भाव में कोई
+  text_hi: लग्न में चंद्र, जिससे दूसरे और बारहवें स्थान में नैसर्गिक पाप ग्रह हों, और साथ ही सातवें या आठवें भाव में कोई
     पाप ग्रह हो।
   hi_status: draft
 - id: arishta_9_21
@@ -397,6 +397,6 @@
   - {book: Brihat Parashara Hora Shastra, ref: 10.3-4}
   text: Jupiter in lagna, or the lagna lord in an angle; strength is not evaluated. Classically counters the infant-mortality
     indications.
-  text_hi: लग्न में गुरु, या लग्न का स्वामी केंद्र में; बल का मूल्यांकन नहीं किया जाता। शास्त्रीय रूप से यह शिशु-मृत्यु संकेतों
+  text_hi: लग्न में गुरु, या लग्नेश केंद्र में; बल का मूल्यांकन नहीं किया जाता। शास्त्रीय रूप से यह शिशु-मृत्यु संकेतों
     का प्रतिकार करता है।
   hi_status: draft

@@ -47,6 +47,7 @@ DATA = [
     ("Apache License 2.0", "", [APACHE]),
     ("Noto fonts (app)", "",["app/assets/fonts/OFL.txt"]),
     ("Noto fonts (PDF reports)", "", ["report_rs/fonts/OFL.txt"]),
+    ("Cargokit (build tooling, app/rust_builder/cargokit)", "", ["app/rust_builder/cargokit/LICENSE"]),
 ]
 
 

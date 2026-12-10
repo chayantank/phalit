@@ -1,5 +1,5 @@
 // Widget tests on real bridge output (sample_*.json, written by `cargo test -- --ignored dump_samples` in app/rust).
-// Goldens: `flutter test --update-goldens test/views/rules` writes docs/views_rules_*.png.
+// Goldens: `flutter test --update-goldens test/views/rules` writes test/goldens/views_rules_*.png.
 import 'dart:convert';
 import 'dart:io';
 
@@ -83,7 +83,7 @@ void main() {
     await t.pumpWidget(host(RulesBrowser(rules: rules)));
     final n = fired.length;
     expect(find.text('$n of $n shown'), findsOneWidget);
-    // UX review r2 F-10: the yogas first: two lists, search and Filters over them, chips closed, no developer counts
+    // the yogas first: two lists, search and Filters over them, chips closed, no developer counts
     expect(find.byType(FilterChip), findsNothing);
     expect(find.textContaining('Catalogue'), findsNothing);
     expect(t.getTopLeft(find.byType(RuleTile).first).dy, lessThan(200));
@@ -124,7 +124,7 @@ void main() {
     expect(find.text(r.text), findsOneWidget);
     // the reader's citation: short book and reference, no remark in parentheses
     expect(find.textContaining('${bookOf(r.sources.first)} ${refOf(r.sources.first)}'), findsWidgets);
-    // one tag at most per rule: "partial"; no scheme suffix in the titles (F-10)
+    // one tag at most per rule: "partial"; no scheme suffix in the titles
     expect(find.text('to confirm'), findsNothing);
     expect(find.text('unverified'), findsNothing);
     expect(find.descendant(of: find.byType(RuleTile), matching: find.byType(StatusTag)),
@@ -167,7 +167,7 @@ void main() {
     expect(hits, isNotEmpty);
     expect(hits.every((r) => r.status == RuleStatus.fired && r.planets.contains('jupiter')), isTrue);
     expect(find.text('Rules involving Jupiter'), findsOneWidget);
-    await expectLater(find.byType(RulesSidePanel), matchesGoldenFile('../../../../docs/views_rules_side_panel.png'));
+    await expectLater(find.byType(RulesSidePanel), matchesGoldenFile('../../goldens/views_rules_side_panel.png'));
     await t.pumpWidget(host(RulesSidePanel(rules: rules, house: 7), hindi: true));
     expect(find.text('भाव 7 से संबद्ध नियम'), findsOneWidget);
   });
@@ -178,7 +178,7 @@ void main() {
     await t.pumpWidget(host(MatchmakingView(match: m)));
     expect(find.text(MatchmakingView.pts(m.total)), findsOneWidget);
     expect(find.text('${MatchmakingView.pts(m.total)} / 36'), findsOneWidget);
-    // UX review r2 F-13: the verdict in words under the score, not a pill; the koota table under the score
+    // the verdict in words under the score, not a pill; the koota table under the score
     final verdict = find.textContaining('${MatchmakingView.pts(m.total)} of 36');
     expect(verdict, findsOneWidget);
     expect(t.widget<Text>(verdict).style!.fontSize, 15);
@@ -186,11 +186,11 @@ void main() {
     expect(t.getTopLeft(find.text('Varna')).dy, lessThan(t.getTopLeft(find.text('Bhakoot dosha')).dy));
     expect(m.kootas.fold<double>(0, (a, k) => a + k.points), m.total);
     expect(find.text('Bhakoot dosha'), findsOneWidget);
-    expect(find.text('cancelled: tara good both ways (MC 6.32)'), findsOneWidget);
+    expect(find.text('cancelled: tara good both ways (Muhurta Chintamani 6.32)'), findsOneWidget);
     expect(find.textContaining('Source: Muhurta Chintamani 6.21-34'), findsOneWidget); // one footnote, no source column
     expect(find.text('MC 6.23'), findsNothing);
     expect(find.text('7 of 10 agree (5 needed).'), findsOneWidget);
-    await expectLater(find.byType(MatchmakingView), matchesGoldenFile('../../../../docs/views_rules_matchmaking.png'));
+    await expectLater(find.byType(MatchmakingView), matchesGoldenFile('../../goldens/views_rules_matchmaking.png'));
   });
 
   testWidgets('matchmaking in Hindi: koota values and names from the glossary', (t) async {
@@ -202,7 +202,7 @@ void main() {
     expect(find.text('Bhakoot dosha'), findsNothing);
   });
 
-  test('titles leave the scheme to Source (F-10)', () {
+  test('titles leave the scheme to Source', () {
     final r = loadRules().first;
     RuleItem named(String n) => RuleItem(id: r.id, reading: false, name: n, nameHi: '', textHi: '', hiDraft: false,
         group: r.group, classical: true, primary: true, verified: true, sensitive: false, broad: false, partial: false,
@@ -226,13 +226,13 @@ void main() {
   testWidgets('screenshot: browser light and dark', (t) async {
     size(t, const Size(1100, 760));
     await t.pumpWidget(host(RulesBrowser(rules: rules)));
-    await expectLater(find.byType(RulesBrowser), matchesGoldenFile('../../../../docs/views_rules_browser.png'));
+    await expectLater(find.byType(RulesBrowser), matchesGoldenFile('../../goldens/views_rules_browser.png'));
     await t.pumpWidget(host(RulesBrowser(rules: rules), b: Brightness.dark));
     await t.pumpAndSettle();
-    await expectLater(find.byType(RulesBrowser), matchesGoldenFile('../../../../docs/views_rules_browser_dark.png'));
+    await expectLater(find.byType(RulesBrowser), matchesGoldenFile('../../goldens/views_rules_browser_dark.png'));
   });
 
-  testWidgets('review screenshots', skip: !shots, (t) async {
+  testWidgets('screenshots', skip: !shots, (t) async {
     final m = loadMatch();
     for (final (b, hi) in variants) {
       size(t, const Size(1440, 900));

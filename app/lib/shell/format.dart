@@ -3,7 +3,7 @@ import '../l10n/app_localizations.dart';
 
 const planetKeys = ['lagna', 'sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'];
 
-/// Two-letter planet abbreviation in the UI language (design 0.5).
+/// Two-letter planet abbreviation in the UI language.
 String abbr(L l, String planet) => l.planetAbbr.split(',')[planetKeys.indexOf(planet)];
 
 /// Short sign name in the UI language, 0 = Aries.

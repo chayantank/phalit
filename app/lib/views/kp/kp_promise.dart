@@ -44,23 +44,32 @@ class _KpPromisePanelState extends State<KpPromisePanel> {
   String? need; // null: the rule's own
   int years = 5;
   bool useRps = true;
+  late bool sensitive = events[event]!.sensitive; // sensitive events stay hidden unless asked for (or reopened)
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final t = Terms.of(context);
     final e = events[event]!;
+    final shown = events.values.where((x) => sensitive || !x.sensitive || x.id == event);
     final input = widget.input;
     final options = Wrap(spacing: Space.m, runSpacing: Space.s, crossAxisAlignment: WrapCrossAlignment.center, children: [
       OptionChip(
         label: l.kpEvent,
         value: event,
-        items: {for (final x in events.values) x.id: x.secondary ? '${l.kpEventName(x.id)} (${l.kpSecondary})' : l.kpEventName(x.id)},
+        items: {for (final x in shown) x.id: x.secondary ? '${l.kpEventName(x.id)} (${l.kpSecondary})' : l.kpEventName(x.id)},
         onChanged: (v) => setState(() {
           event = v;
           author = events[v]!.authors.first;
         }),
       ),
+      FilterChip(label: Text(l.rulesSensitive), selected: sensitive, onSelected: (v) => setState(() {
+        sensitive = v;
+        if (!v && e.sensitive) {
+          event = 'marriage';
+          author = events[event]!.authors.first;
+        }
+      })),
       OptionChip(label: l.kpAuthor, value: author, items: {for (final a in e.authors) a: authorLabels[a] ?? a},
           onChanged: (v) => setState(() => author = v)),
       OptionChip<String?>(label: l.kpNeedLabel, value: need, items: {null: l.kpNeedRule, 'any': l.kpNeedAny, 'all': l.kpNeedAll},

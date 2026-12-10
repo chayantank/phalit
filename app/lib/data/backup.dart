@@ -4,10 +4,10 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 import 'db.dart';
-import 'db_location.dart';
 
 /// Written into every backup. Keep in step with pubspec.yaml `version`.
 const appVersion = '1.0.0';
@@ -18,8 +18,8 @@ const keepDaily = 5;
 String _ymd(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
-/// `kundli-backup-2026-12-08.kundlidb`
-String backupFileName([DateTime? now]) => 'kundli-backup-${_ymd(now ?? DateTime.now())}.kundlidb';
+/// `phalit-backup-2026-12-08.kundlidb`
+String backupFileName([DateTime? now]) => 'phalit-backup-${_ymd(now ?? DateTime.now())}.kundlidb';
 
 /// A consistent copy of [db] at [path] (which must not exist), with a `kundli_backup` table naming the app and
 /// schema version it was made by.
@@ -185,7 +185,7 @@ const _tables = [
 
 /// Where the automatic copies live: `backups` in the app-support folder [support].
 Directory safetyDirIn(String support) => Directory('$support/backups');
-Future<Directory> safetyDir() async => safetyDirIn((await appSupportDir()).path);
+Future<Directory> safetyDir() async => safetyDirIn((await getApplicationSupportDirectory()).path);
 
 /// The automatic copies in [dir] (daily and before-restore), newest first.
 List<File> safetyCopies(Directory dir) {

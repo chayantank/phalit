@@ -82,8 +82,8 @@
   hi_status: draft
   note: to confirm
 - id: pravrajya_jupiter_ninth_saturn_aspect
-  name: Pravrajya with Raja Yoga (BJ 15.4, first)
-  name_hi: राजयोग सहित प्रव्रज्या (BJ 15.4, पहला)
+  name: Pravrajya with Raja Yoga (Brihat Jataka 15.4, first)
+  name_hi: राजयोग सहित प्रव्रज्या (बृहज्जातक 15.4, पहला)
   category: pravrajya
   classical: true
   tier: primary
@@ -114,13 +114,13 @@
   - {book: Brihat Parashara Hora Shastra, ref: '79.14'}
   text: Formed when Jupiter is in the 9th and Saturn aspects Jupiter, the Moon and the ascendant, alongside a Raja yoga elsewhere
     in the chart.
-  text_hi: जब गुरु नौवें भाव में हो और शनि गुरु, चन्द्र और लग्न पर दृष्टि डाले, साथ ही कुंडली में कहीं अन्य राजयोग भी हो,
+  text_hi: जब गुरु नौवें भाव में हो और शनि गुरु, चंद्र और लग्न पर दृष्टि डाले, साथ ही कुंडली में कहीं अन्य राजयोग भी हो,
     तब यह योग बनता है।
   hi_status: draft
   note: to confirm
 - id: pravrajya_saturn_ninth_unaspected
-  name: Pravrajya with Raja Yoga (BJ 15.4, second)
-  name_hi: राजयोग सहित प्रव्रज्या (BJ 15.4, दूसरा)
+  name: Pravrajya with Raja Yoga (Brihat Jataka 15.4, second)
+  name_hi: राजयोग सहित प्रव्रज्या (बृहज्जातक 15.4, दूसरा)
   category: pravrajya
   classical: true
   tier: primary

@@ -5,20 +5,36 @@
 
 use engine_rs::{self as core, dasha, rules};
 use serde::Serialize;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::sync::LazyLock;
 
 macro_rules! phal { ($($f:literal),*) => { [$(include_str!(concat!("../../content/phal/", $f))),*] } }
 /// In reading order (a placement's readings follow their file order).
-static FILES: [&str; 9] = phal!("lagna.yaml", "nakshatra.yaml", "graha_bhava.yaml", "graha_rashi.yaml", "bhava_karakatva.yaml",
-    "bhavesh.yaml", "dasha_maha.yaml", "dasha_antar.yaml", "gochar.yaml");
+static FILES: [&str; 9] = phal!(
+    "lagna.yaml",
+    "nakshatra.yaml",
+    "graha_bhava.yaml",
+    "graha_rashi.yaml",
+    "bhava_karakatva.yaml",
+    "bhavesh.yaml",
+    "dasha_maha.yaml",
+    "dasha_antar.yaml",
+    "gochar.yaml"
+);
 
 /// Every phal entry as JSON, in reading order.
 pub fn phal_rules() -> &'static [Value] {
-    static R: LazyLock<Vec<Value>> = LazyLock::new(|| FILES.iter().flat_map(|f| {
-        let docs = yaml_rust2::YamlLoader::load_from_str(f).expect("content/phal parses");
-        docs.iter().flat_map(|d| crate::model::to_json(d).as_array().cloned().unwrap_or_default()).collect::<Vec<_>>()
-    }).collect());
+    static R: LazyLock<Vec<Value>> = LazyLock::new(|| {
+        FILES
+            .iter()
+            .flat_map(|f| {
+                let docs = yaml_rust2::YamlLoader::load_from_str(f).expect("content/phal parses");
+                docs.iter()
+                    .flat_map(|d| crate::model::to_json(d).as_array().cloned().unwrap_or_default())
+                    .collect::<Vec<_>>()
+            })
+            .collect()
+    });
     &R
 }
 
@@ -45,7 +61,12 @@ pub struct Reading {
 impl Reading {
     /// Layout order: 0 general (neutral, mixed), 1 what supports (favourable), 2 what to watch (challenging), 3 timing.
     pub fn bucket(&self) -> u8 {
-        match self.tone.as_str() { "favourable" => 1, "challenging" => 2, "timing" => 3, _ => 0 }
+        match self.tone.as_str() {
+            "favourable" => 1,
+            "challenging" => 2,
+            "timing" => 3,
+            _ => 0,
+        }
     }
 }
 
@@ -85,23 +106,38 @@ pub struct Phal {
     pub not_computable: usize,
 }
 
-
 fn reading(r: &Value, (reason, reason_hi): (String, String)) -> Reading {
     let s = |k: &str| r[k].as_str().unwrap_or_default().to_string();
     let mut sources: Vec<String> = vec![];
-    let cite = |x: &Value| crate::citation(x["book"].as_str().unwrap_or_default(), x["ref"].as_str().unwrap_or_default());
+    let cite =
+        |x: &Value| crate::citation(x["book"].as_str().unwrap_or_default(), x["ref"].as_str().unwrap_or_default());
     for c in r["source"].as_array().into_iter().flatten().map(cite) {
-        if !sources.contains(&c) { sources.push(c) }
+        if !sources.contains(&c) {
+            sources.push(c)
+        }
     }
-    Reading { id: s("id"), topic: s("topic"), text: s("text"), text_hi: s("text_hi"), hi_draft: s("hi_status") != "reviewed",
-        sensitive: r["sensitive"].as_bool().unwrap_or(false), sources, tone: s("tone"), tier: s("tier"), reason, reason_hi }
+    Reading {
+        id: s("id"),
+        topic: s("topic"),
+        text: s("text"),
+        text_hi: s("text_hi"),
+        hi_draft: s("hi_status") != "reviewed",
+        sensitive: r["sensitive"].as_bool().unwrap_or(false),
+        sources,
+        tone: s("tone"),
+        tier: s("tier"),
+        reason,
+        reason_hi,
+    }
 }
 
 /// The readings of a chart. `periods`: its Vimshottari mahadashas with their antardashas (dasha::dasha_timeline, two
 /// levels); the running pair at `now_jd`, then the next `next` antardashas. `date` writes a period's dates.
 /// `gochar`: the ayanamsa and node (true_node) to read the transits at `now_jd` with; None leaves them out.
-pub fn phal(rc: &rules::RChart, periods: &[dasha::Period], now_jd: f64, next: usize, date: &dyn Fn(f64) -> String,
-    gochar: Option<(core::Ayanamsa, bool)>) -> Result<Phal, String> {
+pub fn phal(
+    rc: &rules::RChart, periods: &[dasha::Period], now_jd: f64, next: usize, date: &dyn Fn(f64) -> String,
+    gochar: Option<(core::Ayanamsa, bool)>,
+) -> Result<Phal, String> {
     let all = phal_rules();
     let mut e = rules::Engine::new(rc);
     let mut not_computable = 0;
@@ -113,7 +149,10 @@ pub fn phal(rc: &rules::RChart, periods: &[dasha::Period], now_jd: f64, next: us
         match e.eval(&c) {
             Ok(true) => Ok(Some(reading(r, reason(&mut e, &c, skip)))),
             Ok(false) => Ok(None),
-            Err(rules::E::NotComputable(_)) => { not_computable += 1; Ok(None) }
+            Err(rules::E::NotComputable(_)) => {
+                not_computable += 1;
+                Ok(None)
+            }
             Err(rules::E::Fail(m)) => Err(format!("{}: {m}", r["id"].as_str().unwrap_or_default())),
         }
     };
@@ -125,17 +164,38 @@ pub fn phal(rc: &rules::RChart, periods: &[dasha::Period], now_jd: f64, next: us
     // the Moon's nakshatra and pada (13 deg 20 min, 3 deg 20 min)
     let moon = rc.planets.iter().find(|x| x.0 == "moon").map(|x| x.1).ok_or("phal needs moon")?;
     let ml = core::lords(moon.sign as f64 * 30.0 + moon.deg);
-    let mut groups = vec![Group { kind: "lagna", sign: lagna as u8, house: 1, ..Default::default() },
-        Group { kind: "nakshatra", planet: "moon".into(), sign: moon.sign as u8, nakshatra: ml.nakshatra, pada: ml.pada, ..Default::default() }];
+    let mut groups = vec![
+        Group { kind: "lagna", sign: lagna as u8, house: 1, ..Default::default() },
+        Group {
+            kind: "nakshatra",
+            planet: "moon".into(),
+            sign: moon.sign as u8,
+            nakshatra: ml.nakshatra,
+            pada: ml.pada,
+            ..Default::default()
+        },
+    ];
     for p in core::PLANETS {
         let s = sign_of(p)?;
-        groups.push(Group { kind: "planet", planet: p.into(), house: house_of(s), sign: s as u8, ..Default::default() });
+        groups.push(Group {
+            kind: "planet",
+            planet: p.into(),
+            house: house_of(s),
+            sign: s as u8,
+            ..Default::default()
+        });
     }
     for h in 1..=12usize {
         let s = (lagna + h - 1) % 12;
         let lord = core::SIGN_LORDS[s];
-        groups.push(Group { kind: "house", planet: lord.into(), house: h as u8, sign: s as u8, lord_house: house_of(sign_of(lord)?),
-            ..Default::default() });
+        groups.push(Group {
+            kind: "house",
+            planet: lord.into(),
+            house: h as u8,
+            sign: s as u8,
+            lord_house: house_of(sign_of(lord)?),
+            ..Default::default()
+        });
     }
     // the natal groups by id: phal_lagna_*, phal_nk_*, phal_gb_<planet>_*, phal_gr_<planet>_*, phal_bk_<n>, phal_bh_<n>_*
     // (gochar entries are selected by the transits below, never by their condition)
@@ -164,39 +224,78 @@ pub fn phal(rc: &rules::RChart, periods: &[dasha::Period], now_jd: f64, next: us
 
     // dashas: the running mahadasha, its running antardasha, then the next ones (README "Selecting entries")
     let cur = dasha::current_periods(periods, now_jd);
-    let antars: Vec<(&dasha::Period, &dasha::Period)> = periods.iter().flat_map(|m| m.sub.iter().map(move |a| (m, a))).collect();
+    let antars: Vec<(&dasha::Period, &dasha::Period)> =
+        periods.iter().flat_map(|m| m.sub.iter().map(move |a| (m, a))).collect();
     let intro = |file_intro: &str| all.iter().find(|r| r["id"] == file_intro).map(|r| reading(r, Default::default()));
     let is = |r: &Value, k: &str, lord: &str| r[k] == lord || r[k] == "any";
     let topic_intro = |r: &Value| r["topic"] == "intro";
     if let Some(m) = cur.first() {
-        let mut g = Group { kind: "maha", planet: m.lord.into(), start_jd: m.start_jd, end_jd: m.end_jd, start: date(m.start_jd),
-            end: date(m.end_jd), intro: intro("phal_dm_intro"), ..Default::default() };
+        let mut g = Group {
+            kind: "maha",
+            planet: m.lord.into(),
+            start_jd: m.start_jd,
+            end_jd: m.end_jd,
+            start: date(m.start_jd),
+            end: date(m.end_jd),
+            intro: intro("phal_dm_intro"),
+            ..Default::default()
+        };
         // the lord's own readings before the general principles (maha: any)
-        let mut rs: Vec<&Value> = all.iter().filter(|r| r.get("maha").is_some() && r["antar"].is_null() && !topic_intro(r) && is(r, "maha", m.lord)).collect();
+        let mut rs: Vec<&Value> = all
+            .iter()
+            .filter(|r| r.get("maha").is_some() && r["antar"].is_null() && !topic_intro(r) && is(r, "maha", m.lord))
+            .collect();
         rs.sort_by_key(|r| r["maha"] == "any");
-        for r in rs { if let Some(x) = fire(r, m.lord, "", &[])? { g.readings.push(x) } }
+        for r in rs {
+            if let Some(x) = fire(r, m.lord, "", &[])? {
+                g.readings.push(x)
+            }
+        }
         groups.push(g);
     }
     if let Some(a) = cur.get(1) {
         let i = antars.iter().position(|x| std::ptr::eq(x.1, *a)).ok_or("antardasha not in the timeline")?;
         let mut shown: Vec<Value> = vec![];
         for (k, (m, a)) in antars[i..].iter().take(1 + next).enumerate() {
-            let mut g = Group { kind: "antar", planet: a.lord.into(), maha: m.lord.into(), start_jd: a.start_jd, end_jd: a.end_jd,
-                start: date(a.start_jd), end: date(a.end_jd), current: k == 0,
-                intro: if k == 0 { intro("phal_da_intro") } else { None }, ..Default::default() };
-            let mut rs: Vec<&Value> = all.iter().filter(|r| r["antar"].is_string() && !topic_intro(r) && is(r, "maha", m.lord) && is(r, "antar", a.lord)).collect();
+            let mut g = Group {
+                kind: "antar",
+                planet: a.lord.into(),
+                maha: m.lord.into(),
+                start_jd: a.start_jd,
+                end_jd: a.end_jd,
+                start: date(a.start_jd),
+                end: date(a.end_jd),
+                current: k == 0,
+                intro: if k == 0 { intro("phal_da_intro") } else { None },
+                ..Default::default()
+            };
+            let mut rs: Vec<&Value> = all
+                .iter()
+                .filter(|r| {
+                    r["antar"].is_string() && !topic_intro(r) && is(r, "maha", m.lord) && is(r, "antar", a.lord)
+                })
+                .collect();
             rs.sort_by_key(|r| (r["maha"] == "any", r["antar"] == "any"));
             for r in rs {
                 // a general principle (maha and antar: any) once, under the first antardasha it fires for
-                if shown.contains(&r["id"]) { continue }
-                if let Some(x) = fire(r, m.lord, a.lord, &[])? { g.readings.push(x); shown.push(r["id"].clone()) }
+                if shown.contains(&r["id"]) {
+                    continue;
+                }
+                if let Some(x) = fire(r, m.lord, a.lord, &[])? {
+                    g.readings.push(x);
+                    shown.push(r["id"].clone())
+                }
             }
             groups.push(g);
         }
     }
-    if let Some((aya, true_node)) = gochar { groups.extend(transit_groups(rc, now_jd, aya, true_node, date)?) }
+    if let Some((aya, true_node)) = gochar {
+        groups.extend(transit_groups(rc, now_jd, aya, true_node, date)?)
+    }
     // layout order: general, what supports, what to watch, timing; primary before secondary (stable: file order within)
-    for g in &mut groups { g.readings.sort_by_key(|r| (r.bucket(), r.tier == "secondary")) }
+    for g in &mut groups {
+        g.readings.sort_by_key(|r| (r.bucket(), r.tier == "secondary"))
+    }
     Ok(Phal { groups, not_computable })
 }
 
@@ -206,12 +305,15 @@ const GOCHAR_ORDER: [usize; 9] = [6, 7, 8, 4, 0, 1, 2, 3, 5];
 /// The gochar groups at `now_jd` (README "Gochar"): each graha's house from the natal Moon (transits.rs, BPHS
 /// ashtakavarga and PD vedha as the report's Transits page), its reading(s) by `planet` + `house_from_moon`, Sade Sati
 /// or dhaiya under Saturn, the vedha note once where a favourable transit is obstructed; the gochar intro on the first.
-fn transit_groups(rc: &rules::RChart, now_jd: f64, aya: core::Ayanamsa, true_node: bool, date: &dyn Fn(f64) -> String)
-    -> Result<Vec<Group>, String> {
+fn transit_groups(
+    rc: &rules::RChart, now_jd: f64, aya: core::Ayanamsa, true_node: bool, date: &dyn Fn(f64) -> String,
+) -> Result<Vec<Group>, String> {
     let all = phal_rules();
     let sign_of = |p: &str| rc.planets.iter().find(|x| x.0 == p).map(|x| x.1.sign).ok_or(format!("phal needs {p}"));
     let mut natal = [rc.lagna.ok_or("phal needs the lagna")?.sign; 8];
-    for (i, p) in core::PLANETS[..7].iter().enumerate() { natal[i] = sign_of(p)? }
+    for (i, p) in core::PLANETS[..7].iter().enumerate() {
+        natal[i] = sign_of(p)?
+    }
     let rows = core::transits::transits(&natal, now_jd, aya, true_node, "bphs", "pd")?;
     let houses: [u8; 9] = std::array::from_fn(|b| rows[b].g.house);
     let by_id = |i: &str| all.iter().find(|r| r["id"] == i).map(|r| reading(r, Default::default()));
@@ -222,9 +324,18 @@ fn transit_groups(rc: &rules::RChart, now_jd: f64, aya: core::Ayanamsa, true_nod
     for b in GOCHAR_ORDER {
         let (p, row, h) = (core::PLANETS[b], &rows[b], houses[b]);
         let end = core::transits::sign_exit(b, now_jd, aya, true_node, 1200.0, 1e-5)?;
-        let mut g = Group { kind: "gochar", planet: p.into(), house: h, sign: row.sign as u8, start_jd: now_jd, start: date(now_jd),
-            end_jd: end.unwrap_or(0.0), end: end.map(date).unwrap_or_default(),
-            intro: if groups.is_empty() { by_id("phal_go_intro") } else { None }, ..Default::default() };
+        let mut g = Group {
+            kind: "gochar",
+            planet: p.into(),
+            house: h,
+            sign: row.sign as u8,
+            start_jd: now_jd,
+            start: date(now_jd),
+            end_jd: end.unwrap_or(0.0),
+            end: end.map(date).unwrap_or_default(),
+            intro: if groups.is_empty() { by_id("phal_go_intro") } else { None },
+            ..Default::default()
+        };
         let (o, oh) = (ord(h as i64), ord_hi(h as i64));
         for r in all.iter().filter(|r| has(&r["planet"], json!(p)) && has(&r["house_from_moon"], json!(h))) {
             let rid = r["id"].as_str().unwrap_or_default();
@@ -232,8 +343,15 @@ fn transit_groups(rc: &rules::RChart, now_jd: f64, aya: core::Ayanamsa, true_nod
             let mut obstructed = false;
             if rid == format!("phal_go_{p}_{h}") {
                 let pe = PLANET_EN[b];
-                why = (format!("{}{} transits {}, the {o} from your Moon", pe[..1].to_uppercase(), &pe[1..], SIGN_EN[row.sign]),
-                       format!("{} का गोचर {} राशि में, आपकी चंद्र राशि से {oh} भाव में", PLANET_HI[b], SIGN_HI[row.sign]));
+                why = (
+                    format!(
+                        "{}{} transits {}, the {o} from your Moon",
+                        pe[..1].to_uppercase(),
+                        &pe[1..],
+                        SIGN_EN[row.sign]
+                    ),
+                    format!("{} का गोचर {} राशि में, आपकी चंद्र राशि से {oh} भाव में", PLANET_HI[b], SIGN_HI[row.sign]),
+                );
                 if let (true, Some(v)) = (row.g.status == "obstructed", row.g.vedha_house) {
                     let by = |hi: bool| and_list(&row.g.vedha_by.iter().map(|q| name(q, hi)).collect::<Vec<_>>(), hi);
                     why.0 += &format!("; obstructed by {} in the {} from your Moon (vedha)", by(false), ord(v as i64));
@@ -241,9 +359,15 @@ fn transit_groups(rc: &rules::RChart, now_jd: f64, aya: core::Ayanamsa, true_nod
                     obstructed = true;
                 }
             } else if rid == "phal_go_saturn_sadesati" {
-                let (en, hi) = match h { 12 => ("first", "पहली"), 1 => ("second", "दूसरी"), _ => ("last", "अंतिम") };
-                why = (format!("Saturn is in the {o} from your Moon, the {en} of the three signs of Sade Sati"),
-                       format!("शनि आपकी चंद्र राशि से {oh} भाव में, साढ़ेसाती की तीन राशियों में {hi}"));
+                let (en, hi) = match h {
+                    12 => ("first", "पहली"),
+                    1 => ("second", "दूसरी"),
+                    _ => ("last", "अंतिम"),
+                };
+                why = (
+                    format!("Saturn is in the {o} from your Moon, the {en} of the three signs of Sade Sati"),
+                    format!("शनि आपकी चंद्र राशि से {oh} भाव में, साढ़ेसाती की तीन राशियों में {hi}"),
+                );
             } else if rid == "phal_go_saturn_dhaiya" {
                 why = (format!("Saturn is in the {o} from your Moon"), format!("शनि आपकी चंद्र राशि से {oh} भाव में"));
             }
@@ -251,7 +375,10 @@ fn transit_groups(rc: &rules::RChart, now_jd: f64, aya: core::Ayanamsa, true_nod
             if obstructed {
                 // the good result is withheld: not under "What supports"
                 x.tone = "mixed".into();
-                if !vedha_said { g.readings.extend(by_id("phal_go_vedha")); vedha_said = true }
+                if !vedha_said {
+                    g.readings.extend(by_id("phal_go_vedha"));
+                    vedha_said = true
+                }
             }
             g.readings.push(x);
         }
@@ -259,7 +386,9 @@ fn transit_groups(rc: &rules::RChart, now_jd: f64, aya: core::Ayanamsa, true_nod
     }
     // PD 26.34 read as all the placements at once, as the engine reads it
     if core::transits::danger_26_34_all(&houses) {
-        if let Some(r) = all.iter().find(|r| r["id"] == "phal_go_danger_26_34_sens") { groups[0].readings.push(reading(r, Default::default())) }
+        if let Some(r) = all.iter().find(|r| r["id"] == "phal_go_danger_26_34_sens") {
+            groups[0].readings.push(reading(r, Default::default()))
+        }
     }
     Ok(groups)
 }
@@ -272,7 +401,11 @@ pub fn summarize(p: &mut Phal, n: usize) {
     for g in &mut p.groups {
         let before = g.readings.len();
         let mut seen = [0; 4];
-        g.readings.retain(|r| { let b = &mut seen[r.bucket() as usize]; *b += 1; *b <= n });
+        g.readings.retain(|r| {
+            let b = &mut seen[r.bucket() as usize];
+            *b += 1;
+            *b <= n
+        });
         g.more += before - g.readings.len();
     }
 }
@@ -281,47 +414,101 @@ pub fn summarize(p: &mut Phal, n: usize) {
 
 const PLANET_EN: [&str; 9] = ["the Sun", "the Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"];
 const PLANET_HI: [&str; 9] = ["सूर्य", "चंद्र", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "राहु", "केतु"];
-const SIGN_EN: [&str; 12] = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn",
-    "Aquarius", "Pisces"];
+const SIGN_EN: [&str; 12] = [
+    "Aries",
+    "Taurus",
+    "Gemini",
+    "Cancer",
+    "Leo",
+    "Virgo",
+    "Libra",
+    "Scorpio",
+    "Sagittarius",
+    "Capricorn",
+    "Aquarius",
+    "Pisces",
+];
 const SIGN_HI: [&str; 12] = ["मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"];
-const ORD_HI: [&str; 12] = ["प्रथम", "द्वितीय", "तृतीय", "चतुर्थ", "पंचम", "षष्ठ", "सप्तम", "अष्टम", "नवम", "दशम", "एकादश", "द्वादश"];
+const ORD_HI: [&str; 12] =
+    ["प्रथम", "द्वितीय", "तृतीय", "चतुर्थ", "पंचम", "षष्ठ", "सप्तम", "अष्टम", "नवम", "दशम", "एकादश", "द्वादश"];
 
-fn ord(n: i64) -> String { format!("{n}{}", match n { 1 => "st", 2 => "nd", 3 => "rd", _ => "th" }) }
-fn ord_hi(n: i64) -> &'static str { ORD_HI[(n - 1).rem_euclid(12) as usize] }
+fn ord(n: i64) -> String {
+    format!(
+        "{n}{}",
+        match n {
+            1 => "st",
+            2 => "nd",
+            3 => "rd",
+            _ => "th",
+        }
+    )
+}
+fn ord_hi(n: i64) -> &'static str {
+    ORD_HI[(n - 1).rem_euclid(12) as usize]
+}
 /// A planet, "lagna" or "house_N" as the subject of a fact.
 fn name(who: &str, hi: bool) -> String {
-    if let Some(i) = core::PLANETS.iter().position(|p| *p == who) { return (if hi { PLANET_HI } else { PLANET_EN })[i].into() }
+    if let Some(i) = core::PLANETS.iter().position(|p| *p == who) {
+        return (if hi { PLANET_HI } else { PLANET_EN })[i].into();
+    }
     if let Some(n) = who.strip_prefix("house_").and_then(|n| n.parse::<i64>().ok()) {
-        return if hi { format!("{} भाव", ord_hi(n)) } else { format!("the {} house", ord(n)) }
+        return if hi { format!("{} भाव", ord_hi(n)) } else { format!("the {} house", ord(n)) };
     }
     (if hi { "लग्न" } else { "the lagna" }).into()
 }
 fn and_list(xs: &[String], hi: bool) -> String {
-    match xs { [] => String::new(), [x] => x.clone(), [a @ .., z] => format!("{} {} {z}", a.join(", "), if hi { "और" } else { "and" }) }
+    match xs {
+        [] => String::new(),
+        [x] => x.clone(),
+        [a @ .., z] => format!("{} {} {z}", a.join(", "), if hi { "और" } else { "and" }),
+    }
 }
 
 /// One fact: its subject, its kind (to drop what the heading already says) and the predicate in en and hi.
 #[derive(Clone, PartialEq)]
-struct Fact { who: String, kind: &'static str, en: String, hi: String }
+struct Fact {
+    who: String,
+    kind: &'static str,
+    en: String,
+    hi: String,
+}
 
 /// Facts that make a true (lords-bound) condition true on this chart: every part of an `all`, the true branches of an
 /// `any`, and for a leaf (also under `not`) the chart's actual value, so a fact is never the condition's wording.
 fn explain(e: &mut rules::Engine, c: &Value, out: &mut Vec<Fact>) {
     let Some((k, a)) = c.as_object().filter(|m| m.len() == 1).and_then(|m| m.iter().next()) else { return };
     match k.as_str() {
-        "all" => for x in a.as_array().into_iter().flatten() { explain(e, x, out) },
-        "any" => for x in a.as_array().into_iter().flatten() { if e.eval(x) == Ok(true) { explain(e, x, out) } },
+        "all" => {
+            for x in a.as_array().into_iter().flatten() {
+                explain(e, x, out)
+            }
+        }
+        "any" => {
+            for x in a.as_array().into_iter().flatten() {
+                if e.eval(x) == Ok(true) {
+                    explain(e, x, out)
+                }
+            }
+        }
         "not" => {
             // a negated leaf: its actual value ("in the 11th house" for "not in the 6th, 8th or 12th"); nothing for more
             if let Some((k, a)) = a.as_object().filter(|m| m.len() == 1).and_then(|m| m.iter().next()) {
-                if !["all", "any", "not"].contains(&k.as_str()) { let _ = leaf(e, k, a, out); }
+                if !["all", "any", "not"].contains(&k.as_str()) {
+                    let _ = leaf(e, k, a, out);
+                }
             }
         }
-        "any_planet" => for q in e.planets(&a["planets"]).unwrap_or_default() {
-            let w = subst(&a["where"], &q);
-            if e.eval(&w) == Ok(true) { explain(e, &w, out) }
-        },
-        k => { let _ = leaf(e, k, a, out); }
+        "any_planet" => {
+            for q in e.planets(&a["planets"]).unwrap_or_default() {
+                let w = subst(&a["where"], &q);
+                if e.eval(&w) == Ok(true) {
+                    explain(e, &w, out)
+                }
+            }
+        }
+        k => {
+            let _ = leaf(e, k, a, out);
+        }
     }
 }
 
@@ -338,21 +525,41 @@ fn subst(c: &Value, p: &str) -> Value {
 /// The chart's facts for one primitive (content/phal README lists those in use). Others (in_set: which planet it is)
 /// give none.
 fn leaf(e: &mut rules::Engine, k: &str, a: &Value, out: &mut Vec<Fact>) -> Result<(), rules::E> {
-    let mut push = |who: &str, kind: &'static str, en: String, hi: String| { let f = Fact { who: who.into(), kind, en, hi }; if !out.contains(&f) { out.push(f) } };
-    let r = |e: &mut rules::Engine, v: &Value| -> Result<String, rules::E> { Ok(e.ref_(v)?.as_str().unwrap_or("lagna").to_string()) };
+    let mut push = |who: &str, kind: &'static str, en: String, hi: String| {
+        let f = Fact { who: who.into(), kind, en, hi };
+        if !out.contains(&f) {
+            out.push(f)
+        }
+    };
+    let r = |e: &mut rules::Engine, v: &Value| -> Result<String, rules::E> {
+        Ok(e.ref_(v)?.as_str().unwrap_or("lagna").to_string())
+    };
     let p = r(e, ["planet", "point", "target"].iter().map(|k| &a[k]).find(|v| !v.is_null()).unwrap_or(&Value::Null))?;
     let from = if a["from"].is_null() { "lagna".to_string() } else { r(e, &a["from"])? };
     let house = |e: &mut rules::Engine, p: &str, from: &str| -> Result<(&'static str, String, String), rules::E> {
         let h = e.house(p, from)?;
-        Ok(if from == "lagna" { ("house", format!("in the {} house", ord(h)), format!("{} भाव में", ord_hi(h))) }
-           else { ("house_from", format!("in the {} from {}", ord(h), name(from, false)), format!("{} से {} में", name(from, true), ord_hi(h))) })
+        Ok(if from == "lagna" {
+            ("house", format!("in the {} house", ord(h)), format!("{} भाव में", ord_hi(h)))
+        } else {
+            (
+                "house_from",
+                format!("in the {} from {}", ord(h), name(from, false)),
+                format!("{} से {} में", name(from, true), ord_hi(h)),
+            )
+        })
     };
     // the houses a planet rules, from the lagna
     let lordship = |e: &mut rules::Engine, p: &str| -> Result<(String, String), rules::E> {
         let mut hs = vec![];
-        for h in 1..=12 { if e.lord(h, "lagna")? == p { hs.push(h) } }
-        Ok((format!("lord of the {}", and_list(&hs.iter().map(|&h| ord(h)).collect::<Vec<_>>(), false)),
-            format!("{} भाव का स्वामी", and_list(&hs.iter().map(|&h| ord_hi(h).to_string()).collect::<Vec<_>>(), true))))
+        for h in 1..=12 {
+            if e.lord(h, "lagna")? == p {
+                hs.push(h)
+            }
+        }
+        Ok((
+            format!("lord of the {}", and_list(&hs.iter().map(|&h| ord(h)).collect::<Vec<_>>(), false)),
+            format!("{} भाव का स्वामी", and_list(&hs.iter().map(|&h| ord_hi(h).to_string()).collect::<Vec<_>>(), true)),
+        ))
     };
     // a planet list as the condition writes it: a set ("a natural malefic") or planets and lords ("Venus (the 10th lord)")
     let label = |e: &mut rules::Engine, spec: &Value, hits: &[String], hi: bool| -> String {
@@ -360,7 +567,9 @@ fn leaf(e: &mut rules::Engine, k: &str, a: &Value, out: &mut Vec<Fact>) -> Resul
             let mut xs = vec![];
             for x in l {
                 let (Some(s), Ok(q)) = (x.as_str(), r(e, x)) else { continue };
-                if !hits.is_empty() && !hits.contains(&q) { continue }
+                if !hits.is_empty() && !hits.contains(&q) {
+                    continue;
+                }
                 xs.push(match s.strip_prefix("lord_").and_then(|n| n.parse::<i64>().ok()) {
                     Some(n) if hi => format!("{} ({}ेश)", name(&q, true), ord_hi(n)),
                     Some(n) => format!("{} (the {} lord)", name(&q, false), ord(n)),
@@ -369,7 +578,9 @@ fn leaf(e: &mut rules::Engine, k: &str, a: &Value, out: &mut Vec<Fact>) -> Resul
             }
             return and_list(&xs, hi);
         }
-        if !hits.is_empty() { return and_list(&hits.iter().map(|q| name(q, hi)).collect::<Vec<_>>(), hi) }
+        if !hits.is_empty() {
+            return and_list(&hits.iter().map(|q| name(q, hi)).collect::<Vec<_>>(), hi);
+        }
         match (spec.as_str(), hi) {
             (Some("natural_malefics"), false) => "a natural malefic".into(),
             (Some("natural_malefics"), true) => "किसी पाप ग्रह".into(),
@@ -380,7 +591,10 @@ fn leaf(e: &mut rules::Engine, k: &str, a: &Value, out: &mut Vec<Fact>) -> Resul
         }
     };
     match k {
-        "house_of" if p != from => { let (kind, en, hi) = house(e, &p, &from)?; push(&p, kind, en, hi) }
+        "house_of" if p != from => {
+            let (kind, en, hi) = house(e, &p, &from)?;
+            push(&p, kind, en, hi)
+        }
         "lord_in" => {
             let l = e.lord(a["lord_of"].as_i64().unwrap_or(1), &from)?.to_string();
             let (en, hi) = lordship(e, &l)?;
@@ -388,13 +602,19 @@ fn leaf(e: &mut rules::Engine, k: &str, a: &Value, out: &mut Vec<Fact>) -> Resul
             let (kind, en, hi) = house(e, &l, &from)?;
             push(&l, kind, en, hi);
         }
-        "owns" => { let (en, hi) = lordship(e, &p)?; push(&p, "lord", en, hi) }
+        "owns" => {
+            let (en, hi) = lordship(e, &p)?;
+            push(&p, "lord", en, hi)
+        }
         "dignity" | "navamsa_dignity" => {
             let nav = k == "navamsa_dignity";
             let s = if nav { e.navamsa(&p)? } else { e.sign(&p)? };
             let d = e.dignities(&p, nav.then_some(s))?;
             let (se, sh) = (SIGN_EN[s], SIGN_HI[s]);
-            let (en, hi) = match ["exalted", "debilitated", "moolatrikona", "own", "friend", "enemy", "neutral"].into_iter().find(|x| d.contains(x)) {
+            let (en, hi) = match ["exalted", "debilitated", "moolatrikona", "own", "friend", "enemy", "neutral"]
+                .into_iter()
+                .find(|x| d.contains(x))
+            {
                 Some("exalted") => (format!("exalted in {se}"), format!("{sh} राशि में उच्च")),
                 Some("debilitated") => (format!("debilitated in {se}"), format!("{sh} राशि में नीच")),
                 Some("moolatrikona") => (format!("in its moolatrikona sign {se}"), format!("मूलत्रिकोण राशि {sh} में")),
@@ -404,7 +624,11 @@ fn leaf(e: &mut rules::Engine, k: &str, a: &Value, out: &mut Vec<Fact>) -> Resul
                 Some(_) => (format!("in {se}, a neutral sign"), format!("सम राशि {sh} में")),
                 None => (format!("in {se}"), format!("{sh} राशि में")),
             };
-            if nav { push(&p, "navamsa", format!("{en} in the navamsa"), format!("नवांश में {hi}")) } else { push(&p, "dignity", en, hi) }
+            if nav {
+                push(&p, "navamsa", format!("{en} in the navamsa"), format!("नवांश में {hi}"))
+            } else {
+                push(&p, "dignity", en, hi)
+            }
         }
         "joined" | "aspected_by" => {
             let spec = &a[if k == "joined" { "with" } else { "by" }];
@@ -413,8 +637,12 @@ fn leaf(e: &mut rules::Engine, k: &str, a: &Value, out: &mut Vec<Fact>) -> Resul
             let ts = e.sign(&p)?;
             let mut hits = vec![];
             for q in ps {
-                if q == p || hits.contains(&q) { continue }
-                if if k == "joined" { e.sign(&q)? == ts } else { e.aspected_signs(&q)?.contains(&ts) } { hits.push(q) }
+                if q == p || hits.contains(&q) {
+                    continue;
+                }
+                if if k == "joined" { e.sign(&q)? == ts } else { e.aspected_signs(&q)?.contains(&ts) } {
+                    hits.push(q)
+                }
             }
             let (le, lh) = (label(e, spec, &hits, false), label(e, spec, &hits, true));
             let (en, hi) = match (k, hits.is_empty()) {
@@ -429,12 +657,20 @@ fn leaf(e: &mut rules::Engine, k: &str, a: &Value, out: &mut Vec<Fact>) -> Resul
             let ss = e.signs(&a["signs"])?;
             let rs = e.ref_(&a["planets"])?;
             let mut ps = vec![];
-            for q in e.planets(&rs)? { let s = e.sign(&q)?; ps.push((q, s)) }
+            for q in e.planets(&rs)? {
+                let s = e.sign(&q)?;
+                ps.push((q, s))
+            }
             let any_in = ps.iter().any(|x| ss.contains(&x.1));
             for (q, s) in ps {
-                if any_in && !ss.contains(&s) { continue }
-                if q == "lagna" { push(&q, "sign", SIGN_EN[s].into(), format!("{} राशि का", SIGN_HI[s])) }
-                else { push(&q, "sign", format!("in {}", SIGN_EN[s]), format!("{} राशि में", SIGN_HI[s])) }
+                if any_in && !ss.contains(&s) {
+                    continue;
+                }
+                if q == "lagna" {
+                    push(&q, "sign", SIGN_EN[s].into(), format!("{} राशि का", SIGN_HI[s]))
+                } else {
+                    push(&q, "sign", format!("in {}", SIGN_EN[s]), format!("{} राशि में", SIGN_HI[s]))
+                }
             }
         }
         "degree_in_sign" => {
@@ -444,7 +680,11 @@ fn leaf(e: &mut rules::Engine, k: &str, a: &Value, out: &mut Vec<Fact>) -> Resul
         }
         "moon_phase" => {
             let waxing = (e.lon("moon")? - e.lon("sun")?).rem_euclid(360.0) < 180.0;
-            let (en, hi) = if waxing { ("waxing", "शुक्ल पक्ष का") } else { ("waning", "कृष्ण पक्ष का") };
+            let (en, hi) = if waxing {
+                ("waxing", "शुक्ल पक्ष का")
+            } else {
+                ("waning", "कृष्ण पक्ष का")
+            };
             push("moon", "phase", en.into(), hi.into())
         }
         "combust" | "strong" | "weak" => {
@@ -462,8 +702,12 @@ fn leaf(e: &mut rules::Engine, k: &str, a: &Value, out: &mut Vec<Fact>) -> Resul
             for i in ns(&a["a"]) {
                 for j in ns(&a["b"]) {
                     if i != j && e.eval(&serde_json::json!({"exchange": {"a": [i], "b": [j]}})) == Ok(true) {
-                        push("", "exchange", format!("the {} and {} lords have exchanged signs", ord(i), ord(j)),
-                            format!("{} और {} भाव के स्वामियों में राशि परिवर्तन", ord_hi(i), ord_hi(j)));
+                        push(
+                            "",
+                            "exchange",
+                            format!("the {} and {} lords have exchanged signs", ord(i), ord(j)),
+                            format!("{} और {} भाव के स्वामियों में राशि परिवर्तन", ord_hi(i), ord_hi(j)),
+                        );
                     }
                 }
             }
@@ -472,11 +716,15 @@ fn leaf(e: &mut rules::Engine, k: &str, a: &Value, out: &mut Vec<Fact>) -> Resul
             let hs = e.houses(&a["in"])?;
             let rs = e.ref_(&a["planets"])?;
             for q in e.planets(&rs)? {
-                if hs.contains(&e.house(&q, &from)?) { let (kind, en, hi) = house(e, &q, &from)?; push(&q, kind, en, hi) }
+                if hs.contains(&e.house(&q, &from)?) {
+                    let (kind, en, hi) = house(e, &q, &from)?;
+                    push(&q, kind, en, hi)
+                }
             }
         }
         "same_sign" => {
-            let ps: Vec<String> = a["planets"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)).collect();
+            let ps: Vec<String> =
+                a["planets"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)).collect();
             if let [p, rest @ ..] = ps.as_slice() {
                 let names = |hi| and_list(&rest.iter().map(|q| name(q, hi)).collect::<Vec<_>>(), hi);
                 push(p, "joined", format!("with {}", names(false)), format!("{} के साथ", names(true)));
@@ -497,11 +745,20 @@ fn reason(e: &mut rules::Engine, cond: &Value, skip: &[(&str, &str)]) -> (String
     let dig: Vec<String> = fs.iter().filter(|f| f.kind == "dignity").map(|f| f.who.clone()).collect();
     fs.retain(|f| !(f.kind == "sign" && dig.contains(&f.who)));
     let mut who: Vec<&str> = vec![];
-    for f in &fs { if !who.contains(&f.who.as_str()) { who.push(&f.who) } }
+    for f in &fs {
+        if !who.contains(&f.who.as_str()) {
+            who.push(&f.who)
+        }
+    }
     let (mut en, mut hi) = (vec![], vec![]);
     for w in who {
-        let (pe, ph): (Vec<&str>, Vec<&str>) = fs.iter().filter(|f| f.who == w).map(|f| (f.en.as_str(), f.hi.as_str())).unzip();
-        if w.is_empty() { en.push(pe.join("; ")); hi.push(ph.join("; ")); continue }
+        let (pe, ph): (Vec<&str>, Vec<&str>) =
+            fs.iter().filter(|f| f.who == w).map(|f| (f.en.as_str(), f.hi.as_str())).unzip();
+        if w.is_empty() {
+            en.push(pe.join("; "));
+            hi.push(ph.join("; "));
+            continue;
+        }
         en.push(format!("{} is {}", name(w, false), pe.join(", ")));
         hi.push(format!("{} {}", name(w, true), ph.join(", ")));
     }

@@ -57,7 +57,7 @@ DateTime? parseDate(String s) {
   return h < 24 && mi < 60 && sec < 60 ? (h, mi, sec) : null;
 }
 
-/// Quick entry (research 3.5): "Ramesh Kumar 12 Mar 1984 6:40 pm Pune" -> (name, date, time, place); name and place
+/// Quick entry: "Ramesh Kumar 12 Mar 1984 6:40 pm Pune" -> (name, date, time, place); name and place
 /// may be empty. Null unless a date directly followed by a time is found.
 (String, DateTime, (int, int, int), String)? parseQuickLine(String s) {
   final w = s.trim().split(RegExp(r'\s+'));
@@ -143,7 +143,7 @@ class _BirthEntryState extends State<BirthEntry> {
   final _quick = TextEditingController();
   bool _quickBad = false, _tried = false;
 
-  /// The place of the last chart saved in this session: offered as a chip on the next new chart (research 3.5).
+  /// The place of the last chart saved in this session: offered as a chip on the next new chart.
   static Place? _lastPlace;
 
   Engine get e => widget.engine;
@@ -382,7 +382,7 @@ class _BirthEntryState extends State<BirthEntry> {
         TextField(
           controller: c,
           focusNode: focus,
-          autofocus: docked && focus != null, // spec F2: ⌘N lands on Name
+          autofocus: docked && focus != null, // ⌘N lands on Name
           maxLines: maxLines,
           decoration: InputDecoration(hintText: docked ? hint : null, helperText: docked ? null : hint,
               helperMaxLines: 3, hintStyle: hintStyle, errorText: error, errorMaxLines: 3, prefixIcon: prefix,
@@ -734,7 +734,7 @@ class _BirthEntryState extends State<BirthEntry> {
     ];
   }
 
-  /// Spec F2: on edit, before saving, what the change does: "Lagna Li→Sc · Moon Rohini 2→3 · Dasha Me–Su→Me–Mo".
+  /// On edit, before saving, what the change does: "Lagna Li→Sc · Moon Rohini 2→3 · Dasha Me–Su→Me–Mo".
   Widget _diff(L l) {
     final old = _old, now = _record(l);
     if (old == null || now == null) return const SizedBox.shrink();

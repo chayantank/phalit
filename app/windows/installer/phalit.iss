@@ -1,5 +1,5 @@
 ; Inno Setup script for the Windows installer (built by .github/workflows/release.yml).
-; Local build:  iscc /DAppVersion=1.0.0 app\windows\installer\kundli.iss   (after `flutter build windows --release`)
+; Local build:  iscc /DAppVersion=1.0.0 app\windows\installer\phalit.iss   (after `flutter build windows --release`)
 #ifndef AppVersion
   #define AppVersion "0.0.0"
 #endif
@@ -7,10 +7,10 @@
 
 [Setup]
 ; Never change AppId: Windows uses it to find the installed app on upgrade/uninstall.
-AppId={{6C2E7B0A-3F4D-4E8B-9A51-2D7F0C1B8E43}
+AppId={{DFCFE7A0-08A2-4398-85EC-8F5AE3247B6A}
 AppName=Phalit
 AppVersion={#AppVersion}
-AppPublisher=org.kundli
+AppPublisher=io.github.chayantank
 DefaultDirName={autopf}\Phalit
 DefaultGroupName=Phalit
 DisableProgramGroupPage=yes
@@ -25,14 +25,10 @@ Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayIcon={app}\app.exe
+LicenseFile=..\..\..\LICENSE
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-
-[InstallDelete]
-; Shortcuts made before the app was renamed to Phalit (an upgrade keeps its install folder, AppId and app.exe).
-Type: files; Name: "{autoprograms}\Kundli.lnk"
-Type: files; Name: "{autodesktop}\Kundli.lnk"
 
 [Icons]
 Name: "{autoprograms}\Phalit"; Filename: "{app}\app.exe"

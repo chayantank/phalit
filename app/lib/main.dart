@@ -2,6 +2,7 @@ import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'data/backup.dart';
 import 'data/db.dart';
@@ -17,7 +18,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   registerLicences();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge); // Android: draw under transparent system bars
-  final support = (await appSupportDir()).path;
+  final support = (await getApplicationSupportDirectory()).path;
   ErrorLog.init(support);
   FlutterError.onError = (d) {
     ErrorLog.add(d.exception, d.stack);
@@ -28,7 +29,7 @@ Future<void> main() async {
     return true;
   };
   final engine = await Engine.start();
-  // One user-visible database file, Documents/Kundli/kundli.db unless moved in Settings > Data (decision 9).
+  // One user-visible database file, Documents/Phalit/phalit.db unless moved in Settings > Data.
   final (path, missing) = await databasePath();
   void start(String p) {
     final db = ChartDb.open(p);

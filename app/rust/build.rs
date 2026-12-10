@@ -7,10 +7,15 @@ fn main() {
     for kind in ["yogas", "interpretations"] {
         let dir = content.join(kind);
         println!("cargo:rerun-if-changed={}", dir.display());
-        let mut files: Vec<_> = fs::read_dir(&dir).unwrap().map(|e| e.unwrap().path())
-            .filter(|p| p.extension().is_some_and(|x| x == "yaml")).collect();
+        let mut files: Vec<_> = fs::read_dir(&dir)
+            .unwrap()
+            .map(|e| e.unwrap().path())
+            .filter(|p| p.extension().is_some_and(|x| x == "yaml"))
+            .collect();
         files.sort();
-        for f in files { out += &format!("    ({kind:?}, include_str!({:?})),\n", f.display().to_string()); }
+        for f in files {
+            out += &format!("    ({kind:?}, include_str!({:?})),\n", f.display().to_string());
+        }
     }
     let g = content.join("i18n/glossary.yaml");
     println!("cargo:rerun-if-changed={}", g.display());

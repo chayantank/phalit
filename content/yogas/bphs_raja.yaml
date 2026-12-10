@@ -1,8 +1,8 @@
 # Hindi fields (name_hi, text_hi) are DRAFT translations of our English text, not yet reviewed by an astrologer.
 # Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
 - id: bphs_raja_34_11
-  name: Raja Yoga, kendra and kona lords (BPHS 34.11-12)
-  name_hi: राजयोग, केंद्र और त्रिकोण के स्वामी (BPHS 34.11-12)
+  name: Raja Yoga, kendra and kona lords (Brihat Parashara Hora Shastra 34.11-12)
+  name_hi: राजयोग, केंद्र और त्रिकोण के स्वामी (बृहत् पाराशर होरा शास्त्र 34.11-12)
   category: raja
   classical: true
   tier: primary
@@ -146,7 +146,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '34.17'}
   text: Rahu or Ketu in an angle, sharing a sign with or aspected by the lord of the 1st, 4th, 5th, 7th, 9th or 10th.
-  text_hi: केंद्र में राहु या केतु, जो पहले, चौथे, पाँचवें, सातवें, नौवें या दसवें भाव के स्वामी के साथ एक राशि में हो या
+  text_hi: केंद्र में राहु या केतु, जो पहले, चौथे, पाँचवें, सातवें, नवमेश या दशमेश के साथ एक राशि में हो या
     उसकी दृष्टि में हो।
   hi_status: draft
 - id: raja_39_17
@@ -231,7 +231,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '39.18'}
   text: Moon, Jupiter, Venus or Mercury placed in the 2nd house in its exaltation sign.
-  text_hi: चन्द्र, गुरु, शुक्र या बुध दूसरे भाव में अपनी उच्च राशि में स्थित हो।
+  text_hi: चंद्र, गुरु, शुक्र या बुध दूसरे भाव में अपनी उच्च राशि में स्थित हो।
   hi_status: draft
 - id: raja_39_19
   name: Raja Yoga (39.19)
@@ -425,7 +425,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '39.19'}
   text: Debilitated planets occupy each of the 3rd, 6th and 8th, while an own-sign or exalted lagna lord aspects the lagna.
-  text_hi: तीसरे, छठे और आठवें, प्रत्येक भाव में नीच ग्रह हों, जबकि स्वराशि या उच्च का लग्न का स्वामी लग्न पर दृष्टि डाले।
+  text_hi: तीसरे, छठे और आठवें, प्रत्येक भाव में नीच ग्रह हों, जबकि स्वराशि या उच्च का लग्नेश लग्न पर दृष्टि डाले।
   hi_status: draft
 - id: raja_39_20
   name: Raja Yoga (39.20)
@@ -459,7 +459,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: '39.20'}
   text: Lords of the 6th, 8th and 12th each stand debilitated or in an enemy sign, and an own-sign or exalted lagna lord aspects
     lagna; combustion is not evaluated.
-  text_hi: छठे, आठवें और बारहवें भाव के स्वामी प्रत्येक नीच या शत्रु राशि में हों, और स्वराशि या उच्च का लग्न का स्वामी लग्न
+  text_hi: छठे, अष्टमेश और द्वादशेश प्रत्येक नीच या शत्रु राशि में हों, और स्वराशि या उच्च का लग्नेश लग्न
     पर दृष्टि डाले; अस्त होने का मूल्यांकन नहीं किया जाता।
   hi_status: draft
 - id: raja_39_21
@@ -485,7 +485,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '39.21'}
   text: Either an own-sign or exalted 10th lord aspects lagna, or Jupiter, Venus and Mercury all occupy angles.
-  text_hi: या तो स्वराशि या उच्च का दसवें भाव का स्वामी लग्न पर दृष्टि डाले, या गुरु, शुक्र और बुध तीनों केंद्रों में हों।
+  text_hi: या तो स्वराशि या उच्च का दशमेश लग्न पर दृष्टि डाले, या गुरु, शुक्र और बुध तीनों केंद्रों में हों।
   hi_status: draft
 - id: raja_39_28
   name: Raja Yoga (39.28)
@@ -715,7 +715,7 @@
   hi_status: draft
 - id: raja_39_33
   name: Raja Yoga, 5th and 9th lords (39.33-34)
-  name_hi: राजयोग, पाँचवें और नौवें भाव के स्वामी (39.33-34)
+  name_hi: राजयोग, पंचमेश और नवमेश (39.33-34)
   category: raja
   classical: true
   tier: primary
@@ -757,7 +757,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '39.35'}
   text: Lords of the 4th and 10th swap signs, and between them they aspect both the 5th lord and the 9th lord.
-  text_hi: चौथे और दसवें भाव के स्वामियों में राशि-परिवर्तन हो, और दोनों मिलकर पाँचवें भाव के स्वामी तथा नौवें भाव के स्वामी,
+  text_hi: चौथे और दसवें भाव के स्वामियों में राशि-परिवर्तन हो, और दोनों मिलकर पंचमेश तथा नवमेश,
     दोनों पर दृष्टि डालें।
   hi_status: draft
 - id: raja_39_36
@@ -840,7 +840,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '39.38'}
   text: 5th lord placed in lagna, 4th or 10th, sharing that sign with either the 9th lord or the lagna lord.
-  text_hi: पाँचवें भाव का स्वामी लग्न, चौथे या दसवें भाव में हो, और उसी राशि में नौवें भाव का स्वामी या लग्न का स्वामी भी
+  text_hi: पंचमेश लग्न, चौथे या दसवें भाव में हो, और उसी राशि में नवमेश या लग्नेश भी
     हो।
   hi_status: draft
 - id: raja_39_39
@@ -872,7 +872,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '39.39'}
   text: Jupiter in own sign in the 9th, conjoined with Venus or with the 5th lord.
-  text_hi: नौवें भाव में स्वराशि का गुरु, जिसकी शुक्र से या पाँचवें भाव के स्वामी से युति हो।
+  text_hi: नौवें भाव में स्वराशि का गुरु, जिसकी शुक्र से या पंचमेश से युति हो।
   hi_status: draft
 - id: raja_39_44
   name: Raja Yoga (39.44)
@@ -1023,5 +1023,5 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '40.13'}
   text: Lords of the 1st and 10th swap signs.
-  text_hi: पहले और दसवें भाव के स्वामी परस्पर राशि परिवर्तन करें।
+  text_hi: लग्नेश और दशमेश परस्पर राशि परिवर्तन करें।
   hi_status: draft

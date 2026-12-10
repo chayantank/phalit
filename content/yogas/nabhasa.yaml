@@ -630,7 +630,7 @@
   hi_status: draft
 - id: ardha_chandra
   name: Ardha Chandra Yoga
-  name_hi: अर्धचन्द्र योग
+  name_hi: अर्धचंद्र योग
   category: nabhasa
   classical: true
   tier: primary

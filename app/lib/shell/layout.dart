@@ -1,4 +1,4 @@
-/// Layout presets (decision 1): rows of columns of panes, each column a share of its row's width with its views
+/// Layout presets: rows of columns of panes, each column a share of its row's width with its views
 /// stacked. The user edits them (add, remove, move, resize, pick a pane's view); each preset is saved in the
 /// database's settings table and can be reset.
 library;
@@ -36,7 +36,7 @@ enum ViewId {
 const classicViews = 13;
 
 /// A column of a layout: its views top to bottom, its share of its row's width, and its row (0 = the top row,
-/// which takes the height the rows below leave; a lower row is as high as a 10-row table, spec 4.1).
+/// which takes the height the rows below leave; a lower row is as high as a 10-row table).
 class PaneCol {
   PaneCol(this.views, [this.flex = 1, this.row = 0]);
   final List<ViewId> views;
@@ -46,7 +46,7 @@ class PaneCol {
   Map<String, Object> toJson() => {'v': [for (final v in views) v.name], 'f': flex, if (row > 0) 'r': row};
 }
 
-/// Spec 4.1, the Indian first screen: Lagna | D9 | running dasha at 40 : 24 : 36 over the planet table (A + B) and
+/// The Indian first screen: Lagna | D9 | running dasha at 40 : 24 : 36 over the planet table (A + B) and
 /// the Avakhada / Panchang / Birth tabs (C).
 List<PaneCol> defaultLayout(Preset p) => switch (p) {
       Preset.natal => [
@@ -171,8 +171,8 @@ class PaneGrid extends StatelessWidget {
           ]);
         }
 
-        // lower rows fit a 10-row table, taking it from the charts above: Rahu and Ketu must show at 1280x800 (UX review
-        // r2 F-1); only in a very short window do they give way, so the top row keeps 40 % of the height
+        // lower rows fit a 10-row table, taking it from the charts above: Rahu and Ketu must show at 1280x800;
+        // only in a very short window do they give way, so the top row keeps 40 % of the height
         final lower = (c.maxHeight - 2 * Space.m) * 0.6 / (keys.length - 1).clamp(1, 9);
         return Padding(
           padding: const EdgeInsets.all(Space.m),

@@ -72,10 +72,6 @@ class LHi extends L {
   String get chartDatabase => 'कुंडली संग्रह';
 
   @override
-  String get chartPlaceholder =>
-      'कुंडली (अस्थायी पाठ: लग्न से भाव, संपूर्ण राशि)';
-
-  @override
   String get chooseReading => 'यह घड़ी समय यहाँ अस्पष्ट है: एक विकल्प चुनें।';
 
   @override
@@ -931,7 +927,7 @@ class LHi extends L {
   String get kpAuthor => 'लेखक';
 
   @override
-  String get kpChartTitle => 'केपी कुंडली (प्लासिडस भाव)';
+  String get kpChartTitle => 'के.पी. कुंडली (प्लेसिडस भाव)';
 
   @override
   String get kpComponent => 'घटक';
@@ -953,7 +949,7 @@ class LHi extends L {
   }
 
   @override
-  String get kpCuspsPlacidus => 'भाव मध्य (प्लासिडस)';
+  String get kpCuspsPlacidus => 'भाव आरंभ (प्लेसिडस)';
 
   @override
   String kpDayLord(String sunrise) {
@@ -994,7 +990,6 @@ class LHi extends L {
       'second_marriage': 'दूसरा विवाह',
       'journey': 'यात्रा',
       'love': 'प्रेम',
-      'child_gender': 'संतान का लिंग',
       'children_count': 'संतान की संख्या',
       'abortion': 'गर्भपात',
       'lottery_speculation': 'लॉटरी, सट्टा',
@@ -1061,7 +1056,7 @@ class LHi extends L {
 
   @override
   String get kpExperimentalTip =>
-      'परीक्षण में केवल विवाह विश्वसनीय मिला (वचन 88%, समय 69%)।';
+      'प्रायोगिक: ये नियम मार्गदर्शन हैं और इनसे मिला समय अनुमानित है। भरोसा करने से पहले कुंडली से जाँच लें।';
 
   @override
   String get kpFrom => 'से';
@@ -1278,7 +1273,7 @@ class LHi extends L {
 
   @override
   String kpUsesProfile(String ayanamsa) {
-    return 'के.पी. नवीन $ayanamsa · प्लेसिडस · मध्यम राहु';
+    return 'के.पी. न्यू $ayanamsa · प्लेसिडस · मध्यम राहु';
   }
 
   @override
@@ -1530,10 +1525,11 @@ class LHi extends L {
   }
 
   @override
-  String get rulesManglik => 'मांगलिक (BPHS 80.47)';
+  String get rulesManglik => 'मांगलिक (बृहत् पाराशर होरा शास्त्र 80.47)';
 
   @override
-  String get rulesManglikBoth => 'दोनों में है: निरस्त (BPHS 80.49)';
+  String get rulesManglikBoth =>
+      'दोनों में है: निरस्त (बृहत् पाराशर होरा शास्त्र 80.49)';
 
   @override
   String get rulesManglikNeither => 'किसी में नहीं';
@@ -1593,7 +1589,7 @@ class LHi extends L {
       'इस कुंडली में उपस्थित कोई नियम इससे संबद्ध नहीं।';
 
   @override
-  String get rulesNotAuspicious => 'अशुभ (18 या कम)';
+  String get rulesNotAuspicious => 'अनुकूल नहीं (18 या कम)';
 
   @override
   String get rulesNotCancelled => 'निरस्त नहीं';
@@ -1603,19 +1599,19 @@ class LHi extends L {
 
   @override
   String get rulesNoteAuspiciousPada =>
-      'एक ही नक्षत्र और राशि, भिन्न पाद: शुभ (MC 6.36)';
+      'एक ही नक्षत्र और राशि, भिन्न पाद: शुभ (मुहूर्त चिंतामणि 6.36)';
 
   @override
   String get rulesNoteBhakootNadi =>
-      'भकूट दोष निरस्त नहीं हो सकता: एक ही नाड़ी (MC 6.32)';
+      'भकूट दोष निरस्त नहीं हो सकता: एक ही नाड़ी (मुहूर्त चिंतामणि 6.32)';
 
   @override
   String get rulesNoteCondemnedPada =>
-      'एक ही नक्षत्र, राशि और पाद: वर्जित (MM विवाह 6)';
+      'एक ही नक्षत्र, राशि और पाद: वर्जित (मुहूर्त मार्तण्ड, विवाह 6)';
 
   @override
   String get rulesNoteTara1019 =>
-      'अशुभ भकूट के साथ 10वाँ/19वाँ नक्षत्र वर्जित (MC 6.24 पर PD)';
+      'अशुभ भकूट के साथ 10वाँ/19वाँ नक्षत्र वर्जित (मुहूर्त चिंतामणि 6.24 पर पीयूषधारा टीका)';
 
   @override
   String get rulesPartial => 'आंशिक जाँच';
@@ -1813,7 +1809,7 @@ class LHi extends L {
   String get strengthDig => 'दिग्';
 
   @override
-  String get strengthDignity => 'गरिमा';
+  String get strengthDignity => 'ग्रह का बल / स्थिति';
 
   @override
   String get strengthDoubleSunAyana => 'सूर्य का अयन बल दुगुना';
@@ -1834,13 +1830,13 @@ class LHi extends L {
   String get strengthGrade => 'श्रेणी';
 
   @override
-  String get strengthGradeAdv => 'प्रति';
+  String get strengthGradeAdv => 'प्रतिकूल';
 
   @override
-  String get strengthGradeFav => 'अनु';
+  String get strengthGradeFav => 'अनुकूल';
 
   @override
-  String get strengthGradeMed => 'मध्य';
+  String get strengthGradeMed => 'मध्यम';
 
   @override
   String get strengthGrahaPinda => 'ग्रह पिंड';
@@ -2029,7 +2025,7 @@ class LHi extends L {
 
   @override
   String get strengthSavNote =>
-      'श्रेणी: अनु(कूल) > 30, मध्य 25-30, प्रति(कूल) < 25 (सर्वाष्टक, BPHS 72.3-5)। सर्वाष्टक में लग्न की पंक्ति नहीं जुड़ती।';
+      'श्रेणी: अनुकूल > 30, मध्यम 25-30, प्रतिकूल < 25 (सर्वाष्टक, बृहत् पाराशर होरा शास्त्र 72.3-5)। सर्वाष्टक में लग्न की पंक्ति नहीं जुड़ती।';
 
   @override
   String get strengthSevenRahuOnTie => '7, बराबरी पर राहु';
@@ -2039,7 +2035,7 @@ class LHi extends L {
 
   @override
   String get strengthShadbalaNote =>
-      'विरूप; 60 विरूप = 1 रूप। आवश्यक न्यूनतम BPHS 27.32-33 से।';
+      'विरूप; 60 विरूप = 1 रूप। आवश्यक न्यूनतम बृहत् पाराशर होरा शास्त्र 27.32-33 से।';
 
   @override
   String get strengthShadvarga => 'षड्वर्ग';
@@ -2109,7 +2105,7 @@ class LHi extends L {
       'बदलने के लिए वर्ग संख्या लिखें या बायाँ/दायाँ तीर दबाएँ।';
 
   @override
-  String get strengthVerdict => 'बली?';
+  String get strengthVerdict => 'निर्णय';
 
   @override
   String get strengthVerse => 'श्लोक';
@@ -2347,7 +2343,7 @@ class LHi extends L {
 
   @override
   String get timeSaturnConvention =>
-      'यह प्रचलित परंपरा है, शास्त्रीय नियम नहीं।';
+      'नाम और समूह प्रचलित हैं; भावों के फल शास्त्रीय हैं (फलदीपिका 26)।';
 
   @override
   String get timeSaturnFromMoon => 'चंद्र से शनि';
@@ -2599,7 +2595,7 @@ class LHi extends L {
 
   @override
   String get shellSourceEphemeris =>
-      'Swiss Ephemeris (निरयण, प्रोफ़ाइल का अयनांश); नक्षत्र और उप स्वामी: KP तालिका';
+      'Swiss Ephemeris (निरयण, प्रोफ़ाइल का अयनांश); नक्षत्र और उप स्वामी: के.पी. तालिका';
 
   @override
   String get shellStart => 'आरंभ';
@@ -2637,7 +2633,7 @@ class LHi extends L {
   String get shellYearSidereal => 'नाक्षत्र वर्ष (365.25636 दिन)';
 
   @override
-  String get shellAyanamsaKpNew => 'के.पी. नवीन';
+  String get shellAyanamsaKpNew => 'के.पी. न्यू';
 
   @override
   String get shellAyanamsaKpOld => 'के.पी. पुरातन';
@@ -2923,7 +2919,7 @@ class LHi extends L {
 
   @override
   String get shellKpFixed =>
-      'KP प्लेसिडस भाव और अपना अयनांश लेता है: KP नया, जब तक KP दृश्य की सेटिंग्स में न बदला जाए';
+      'के.पी. प्लेसिडस भाव और अपना अयनांश लेता है: के.पी. न्यू, जब तक के.पी. दृश्य की सेटिंग्स में न बदला जाए';
 
   @override
   String get flowRepeated => 'दोहराव';
@@ -2940,7 +2936,7 @@ class LHi extends L {
     String _temp0 = intl.Intl.selectLogic(id, {
       'brief': 'ग्राहक सारांश',
       'technical': 'पूर्ण तकनीकी',
-      'kp': 'केपी',
+      'kp': 'के.पी.',
       'match': 'मिलान',
       'traditional': 'पारंपरिक कुंडली',
       'other': '$id',
@@ -2968,7 +2964,7 @@ class LHi extends L {
       'ashtakavarga': 'अष्टकवर्ग',
       'dasha_current': 'वर्तमान दशा',
       'dasha_table': 'विंशोत्तरी (2 स्तर)',
-      'kp': 'केपी भाव संधि और कारक',
+      'kp': 'के.पी. भाव संधि और कारक',
       'transit': 'आज का गोचर',
       'yogas_key': 'प्रमुख योग',
       'yogas': 'सभी योग, स्रोत सहित',
@@ -3111,7 +3107,7 @@ class LHi extends L {
 
   @override
   String get strengthLordCells =>
-      'BPHS में यह वर्ग राशि नहीं, स्वामी देता है: हर स्वामी का एक खाना, उसके भाग वाले ग्रह उसमें';
+      'बृहत् पाराशर होरा शास्त्र में यह वर्ग राशि नहीं, स्वामी देता है: हर स्वामी का एक खाना, उसके भाग वाले ग्रह उसमें';
 
   @override
   String get timeDashaTimeline => 'दशा समयरेखा';
@@ -3139,7 +3135,7 @@ class LHi extends L {
   String get stepLagnaRashi => 'लग्न राशि';
 
   @override
-  String get stepMoonNakshatra => 'चन्द्र नक्षत्र';
+  String get stepMoonNakshatra => 'चंद्र नक्षत्र';
 
   @override
   String stepIngress(String planet) {
@@ -3201,7 +3197,7 @@ class LHi extends L {
 
   @override
   String get rectifyHintsNote =>
-      'जन्म समय के पास लग्न, नवांश लग्न, चन्द्र पद और अन्तर्दशा कब बदलते हैं। किसी पर जाकर कुण्डली देखें; समय तभी सहेजा जाता है जब आप \"समय सहेजें\" दबाएँ।';
+      'जन्म समय के पास लग्न, नवांश लग्न, चंद्र पद और अंतर्दशा कब बदलते हैं। किसी पर जाकर कुंडली देखें; समय तभी सहेजा जाता है जब आप \"समय सहेजें\" दबाएँ।';
 
   @override
   String get rectifyWindow => 'अवधि';
@@ -3224,8 +3220,8 @@ class LHi extends L {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'lagna_sign': 'लग्न',
       'd9_lagna': 'नवांश लग्न',
-      'moon_pada': 'चन्द्र पद',
-      'antardasha': 'अन्तर्दशा',
+      'moon_pada': 'चंद्र पद',
+      'antardasha': 'अंतर्दशा',
       'other': '$kind',
     });
     return '$_temp0';
@@ -3247,10 +3243,10 @@ class LHi extends L {
   String get timeHoraLord => 'स्वामी';
 
   @override
-  String get timeMoonrise => 'चन्द्रोदय';
+  String get timeMoonrise => 'चंद्रोदय';
 
   @override
-  String get timeMoonset => 'चन्द्रास्त';
+  String get timeMoonset => 'चंद्रास्त';
 
   @override
   String get timeNoneThatDay => 'इस दिन नहीं';
@@ -3259,7 +3255,7 @@ class LHi extends L {
   String get timeTaraBala => 'तारा बल';
 
   @override
-  String get timeChandraBala => 'चन्द्र बल';
+  String get timeChandraBala => 'चंद्र बल';
 
   @override
   String timeTaraName(String name) {
@@ -3296,12 +3292,12 @@ class LHi extends L {
 
   @override
   String timeChandraValue(String house, String verdict) {
-    return 'जन्म चन्द्र से भाव $house: $verdict';
+    return 'जन्म चंद्र से भाव $house: $verdict';
   }
 
   @override
   String get timeBalaNote =>
-      'समय पर तारा और चन्द्र बल, जन्म चन्द्र से लाहिड़ी पर गिने (मुहूर्त चिन्तामणि 4.1, 4.11-12; वेध नहीं लगाया)।';
+      'समय पर तारा और चंद्र बल, जन्म चंद्र से लाहिड़ी पर गिने (मुहूर्त चिन्तामणि 4.1, 4.11-12; वेध नहीं लगाया)।';
 
   @override
   String get kpStrong => 'बलवान';
@@ -3317,7 +3313,7 @@ class LHi extends L {
   String get kpByPlanet => 'ग्रह अनुसार';
 
   @override
-  String get kpKsk => 'KSK (कृष्णमूर्ति)';
+  String get kpKsk => 'केएसके (कृष्णमूर्ति)';
 
   @override
   String get uxAColNl => 'नक्षत्रेश';
@@ -3363,7 +3359,7 @@ class LHi extends L {
   String get uxBLastUsed => 'अंतिम उपयोग';
 
   @override
-  String get uxBMoreColumns => 'लग्न, चन्द्र और दशा स्तम्भ';
+  String get uxBMoreColumns => 'लग्न, चंद्र और दशा स्तम्भ';
 
   @override
   String get uxBStepMoves => 'चरण से बदले';
@@ -3680,7 +3676,7 @@ class LHi extends L {
   String get kpTabCuspSubLords => 'भाव संधि उप स्वामी';
 
   @override
-  String get kpTabEphemeris => 'केपी परिवर्तन सारणी';
+  String get kpTabEphemeris => 'के.पी. परिवर्तन सारणी';
 
   @override
   String get kpCuspSubLordsTitle => 'भाव संधि के उप स्वामी और उनके कारक भाव';
@@ -3804,7 +3800,7 @@ class LHi extends L {
 
   @override
   String rulesPhalAntar(String planet, String maha, String from, String to) {
-    return '$maha महादशा में $planet अन्तर्दशा · $from – $to';
+    return '$maha महादशा में $planet अंतर्दशा · $from – $to';
   }
 
   @override
@@ -3812,7 +3808,7 @@ class LHi extends L {
 
   @override
   String get rulesPhalDraft =>
-      'फलादेश का हिन्दी अनुवाद प्रारूप है; ज्योतिषी द्वारा समीक्षा शेष है।';
+      'फलादेश का हिन्दी अनुवाद अंग्रेज़ी पाठ का प्रारूप है; ज्योतिषी द्वारा समीक्षा शेष है।';
 
   @override
   String rulesPhalHouse(String n) {
@@ -3862,10 +3858,11 @@ class LHi extends L {
   }
 
   @override
-  String get rulesPhalNext => 'आगामी अन्तर्दशाएँ';
+  String get rulesPhalNext => 'आगामी अंतर्दशाएँ';
 
   @override
-  String get rulesPhalNone => 'हमारे ग्रंथों का कोई फल यहाँ लागू नहीं होता।';
+  String get rulesPhalNone =>
+      'यहाँ प्रयुक्त शास्त्रीय ग्रंथों का कोई फल यहाँ लागू नहीं होता।';
 
   @override
   String rulesPhalPlanetIn(String planet, String house, String sign) {
@@ -3917,4 +3914,31 @@ class LHi extends L {
   String rulesPhalGochar(String planet, String date) {
     return '$planet · $date तक';
   }
+
+  @override
+  String get brandDraftNotice => 'रिपोर्ट में प्रारूप-अनुवाद की सूचना छापें';
+
+  @override
+  String get brandDraftNoticeHelp =>
+      'हिन्दी फलादेश और योग पाठ प्रारूप अनुवाद हैं। ऐप में यह हमेशा दिखता है; रिपोर्ट में तभी छपता है जब यह चालू हो।';
+
+  @override
+  String get timeHoraMethod => 'होरा';
+
+  @override
+  String get timeHoraEqual => 'समान';
+
+  @override
+  String get timeHoraKala => 'काल होरा (उदित क्रांतिवृत्त से)';
+
+  @override
+  String get timeHoraEqualNote =>
+      'समान होरा: सूर्योदय से सूर्यास्त और सूर्यास्त से अगले सूर्योदय तक, प्रत्येक के 12 भाग; पहली होरा वार स्वामी की। यह पंचांगों की प्रचलित परंपरा है; इसका कोई शास्त्रीय श्लोक नहीं मिला।';
+
+  @override
+  String get timeHoraKalaNote =>
+      'उदित क्रांतिवृत्त से काल होरा: लग्न के सूर्य से हर 15° और आगे जाने पर नई होरा (मुहूर्त मार्तण्ड, विवाह 32; मुहूर्त चिंतामणि 1.55 की पीयूषधारा टीका में उद्धृत विवाह वृंदावन)।';
+
+  @override
+  String get bookMuhurtaChintamani => 'मुहूर्त चिंतामणि';
 }

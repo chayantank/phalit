@@ -200,12 +200,12 @@
 // Hindi yoga texts are drafts: said once above the list; per yoga only when the list mixes drafts and reviewed ones
 #let yoga-note = {
   let drafts = d.yogas.filter(y => y.draft).len()
-  if drafts > 0 { block(text(size: 8pt, fill: luma(100), L("draft_note"))) }
+  if drafts > 0 and d.spec.draft_notice { block(text(size: 8pt, fill: luma(100), L("draft_note"))) }
 }
 
 #let yoga-flags(y) = {
   let f = ()
-  if y.draft and d.yogas.any(x => not x.draft) { f.push(L("draft_mark")) }
+  if d.spec.draft_notice and y.draft and d.yogas.any(x => not x.draft) { f.push(L("draft_mark")) }
   if y.english { f.push(L("english_mark")) }
   if y.sensitive { f.push(L("sensitive")) }
   if y.broad { f.push(L("broad")) }

@@ -61,7 +61,7 @@ void main() {
     expect(buildTheme(Brightness.light, hindi: true).textTheme.bodyMedium!.fontSize,
         greaterThan(th.textTheme.bodyMedium!.fontSize!));
     final touch = buildTheme(Brightness.light, touch: true).extension<Tokens>()!;
-    expect((touch.row, touch.control), (44, 48)); // decision K
+    expect((touch.row, touch.control), (44, 48)); // touch targets 48, rows 44
     // planet colours off (Display setting): every graha in the text colour
     final plain = buildTheme(Brightness.light, planetColours: false).extension<Tokens>()!;
     expect(plain.planet('jupiter'), Tokens.light.text);

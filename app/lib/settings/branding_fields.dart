@@ -154,6 +154,19 @@ class _BrandingFieldsState extends State<BrandingFields> {
           ),
         ),
       ),
+      FormRow(
+        l.brandDraftNotice,
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Switch(
+            value: s.draftNotice,
+            onChanged: (v) {
+              s.draftNotice = v;
+              _changed();
+            },
+          ),
+          Text(l.brandDraftNoticeHelp, style: Theme.of(context).textTheme.labelSmall),
+        ]),
+      ),
       if (_error != null) Notice(_error!, tone: Tone.bad),
     ]);
     if (!widget.preview) return fields;

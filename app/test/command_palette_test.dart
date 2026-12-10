@@ -23,7 +23,7 @@ void main() {
         return opened.removeLast();
       }
 
-      for (final q in ['significator', 'house signif', 'ruling planets', 'cusps', 'Placidus', 'कारक', 'शासक ग्रह', 'भाव मध्य']) {
+      for (final q in ['significator', 'house signif', 'ruling planets', 'cusps', 'Placidus', 'कारक', 'शासक ग्रह', 'भाव आरंभ']) {
         expect(hit(q), 'kp', reason: q);
       }
       for (final q in ['dasha timeline', 'timeline', 'दशा समयरेखा']) {

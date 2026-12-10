@@ -9,4 +9,5 @@ Flutter/pub packages' licences). In short:
 - Place data © GeoNames (geonames.org), CC BY 4.0.
 - tzdata (IANA time zone database): public domain.
 - Noto fonts: SIL Open Font License 1.1.
+- Cargokit (app/rust_builder/cargokit, builds the Rust library for Flutter) © 2022 Matej Knopp: MIT or Apache-2.0.
 - Typst and the other Rust crates: Apache-2.0 / MIT / BSD and similar permissive licences.

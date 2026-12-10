@@ -141,7 +141,7 @@ void main() {
     expect(now.placeFor(hindi: true), 'पुणे, महाराष्ट्र');
   });
 
-  test('saveAll is one transaction; duplicate keys and ids in one query each (review P1)', () {
+  test('saveAll is one transaction; duplicate keys and ids in one query each', () {
     final db = ChartDb.memory();
     final a = sampleChart(), b = sampleChart(name: 'Priya Sharma');
     final bad = ChartRecord.fromJson({...sampleChart(name: 'Bad').toJson(), 'jd_ut': double.nan}); // stored as NULL: NOT NULL fails
@@ -153,7 +153,7 @@ void main() {
     expect(db.db.select("SELECT 1 FROM sqlite_master WHERE name = 'charts_birth'"), isNotEmpty);
   });
 
-  test('a file from a newer app version is refused, not rewritten (review P2)', () {
+  test('a file from a newer app version is refused, not rewritten', () {
     final dir = Directory.systemTemp.createTempSync('kundli_db');
     addTearDown(() => dir.deleteSync(recursive: true));
     sqlite3.open('${dir.path}/new.db')

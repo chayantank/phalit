@@ -27,7 +27,7 @@ enum _Tab { facts, strength, aspects, hits, yogas }
 /// Planets whose transits the Hits tab follows: those whose ingresses the engine's transit view lists.
 const _slow = ['mars', 'jupiter', 'saturn', 'rahu', 'ketu'];
 
-/// Design 3.18, spec §4.4: the selected planet, house or dasha period. The tabs Facts · Strength · Aspects · Hits ·
+/// The selected planet, house or dasha period. The tabs Facts · Strength · Aspects · Hits ·
 /// Yogas in one row that scrolls sideways (a house or a dasha period has the tabs that apply), its name (a planet in its
 /// colour with ℞ / c) and value, the tab, and the source as a footer under every tab.
 class Inspector extends StatefulWidget {

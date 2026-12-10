@@ -38,7 +38,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '42.2'}
   text: Exchange of signs between lagna lord and 12th lord, with the 2nd or 7th lord conjoining or aspecting the 12th lord.
-  text_hi: लग्न के स्वामी और बारहवें भाव के स्वामी में राशि-परिवर्तन, साथ में दूसरे या सातवें भाव के स्वामी की बारहवें भाव
+  text_hi: लग्नेश और द्वादशेश में राशि-परिवर्तन, साथ में द्वितीयेश या सप्तमेश की बारहवें भाव
     के स्वामी से युति या उस पर दृष्टि।
   hi_status: draft
 - id: daridra_42_3
@@ -79,7 +79,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '42.3'}
   text: Exchange of signs between lagna lord and 6th lord, with the 2nd or 7th lord conjoining or aspecting the 6th lord.
-  text_hi: लग्न के स्वामी और छठे भाव के स्वामी में राशि-परिवर्तन, साथ में दूसरे या सातवें भाव के स्वामी की छठे भाव के स्वामी
+  text_hi: लग्नेश और षष्ठेश में राशि-परिवर्तन, साथ में द्वितीयेश या सप्तमेश की षष्ठेश
     से युति या उस पर दृष्टि।
   hi_status: draft
 - id: daridra_42_4
@@ -107,7 +107,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '42.4'}
   text: Ketu occupies lagna or shares the Moon's sign, while the lagna lord is placed in the 8th.
-  text_hi: केतु लग्न में हो या चन्द्र के साथ एक ही राशि में हो, जबकि लग्न का स्वामी आठवें भाव में हो।
+  text_hi: केतु लग्न में हो या चंद्र के साथ एक ही राशि में हो, जबकि लग्नेश आठवें भाव में हो।
   hi_status: draft
 - id: daridra_42_5
   name: Penury (42.5)
@@ -133,7 +133,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '42.5'}
   text: Lagna lord in a dusthana accompanied by a natural malefic, with the 2nd lord debilitated or in an enemy sign.
-  text_hi: लग्न का स्वामी दुःस्थान में किसी नैसर्गिक पाप ग्रह के साथ हो, और दूसरे भाव का स्वामी नीच या शत्रु राशि में हो।
+  text_hi: लग्नेश दुःस्थान में किसी नैसर्गिक पाप ग्रह के साथ हो, और द्वितीयेश नीच या शत्रु राशि में हो।
   hi_status: draft
 - id: daridra_42_6
   name: Penury (42.6)
@@ -160,7 +160,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '42.6'}
   text: Lagna lord conjoins the 6th, 8th or 12th lord or Saturn, and receives no natural benefic aspect.
-  text_hi: लग्न के स्वामी की छठे, आठवें या बारहवें भाव के स्वामी से या शनि से युति हो, और उस पर किसी नैसर्गिक शुभ ग्रह की
+  text_hi: लग्नेश की छठे, अष्टमेश या द्वादशेश से या शनि से युति हो, और उस पर किसी नैसर्गिक शुभ ग्रह की
     दृष्टि न हो।
   hi_status: draft
 - id: daridra_42_7
@@ -195,7 +195,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: '42.7'}
   - {book: Brihat Parashara Hora Shastra, ref: 44.2-5}
   text: Lord of the 5th in the 6th and lord of the 9th in the 12th, each aspected by a maraka lord (2nd or 7th).
-  text_hi: पाँचवें भाव का स्वामी छठे में और नौवें भाव का स्वामी बारहवें में, और प्रत्येक पर किसी मारक स्वामी (दूसरे या सातवें
+  text_hi: पंचमेश छठे में और नवमेश बारहवें में, और प्रत्येक पर किसी मारक स्वामी (दूसरे या सातवें
     भाव के स्वामी) की दृष्टि हो।
   hi_status: draft
 - id: daridra_42_16a
@@ -310,5 +310,5 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 13.6-7}
   text: Lords of the 2nd and 11th both fall in dusthanas, and a natural malefic tenants the 2nd.
-  text_hi: दूसरे और ग्यारहवें भाव के स्वामी दोनों दुःस्थानों में हों, और दूसरे भाव में कोई नैसर्गिक पाप ग्रह हो।
+  text_hi: द्वितीयेश और एकादशेश दोनों दुःस्थानों में हों, और दूसरे भाव में कोई नैसर्गिक पाप ग्रह हो।
   hi_status: draft

@@ -115,7 +115,7 @@ void main() {
     expect((s.partner?.name, s.partner?.sex), ('Priya Sharma', 'female'));
   });
 
-  testWidgets('the PDF uses the chart\'s own options and its typed zone (review P0-3, P0-4)', (t) async {
+  testWidgets('the PDF uses the chart\'s own options and its typed zone', (t) async {
     final c = sampleChart()
       ..overrides = {'ayanamsa': 'kp_new', 'node': 'true', 'year': 'savana'};
     final manual = ChartRecord.fromJson({...c.toJson(), 'tz_zone': 'manual', 'utc_offset_s': 20700});
@@ -126,7 +126,7 @@ void main() {
   });
 
   testWidgets('preview: says it is rendering (no Preview button to press), fit width by default, fit page, ⌘+ zoom, '
-      'thumbnails in a strip below the page (UX review r2 F-17)', (t) async {
+      'thumbnails in a strip below the page', (t) async {
     t.view.physicalSize = const Size(1440, 900);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
@@ -158,8 +158,8 @@ void main() {
     expect(width(), panel.width * 1.25);
   });
 
-  testWidgets('page list: the report\'s pages first and draggable, the others under Basics / Charts / Timing / Detailed '
-      '(UX review r2 F-17)', (t) async {
+  testWidgets('page list: the report\'s pages first and draggable, the others under Basics / Charts / Timing / Detailed',
+      (t) async {
     final e = await _open(t, AppSettings(ChartDb.memory()), sampleChart(), size: const Size(1440, 2400));
     expect(FakeEngine().reportModels().last.pages.toSet(), pageGroups.values.expand((x) => x).toSet(),
         reason: 'every page has a group');
@@ -194,16 +194,30 @@ void main() {
     expect(find.byTooltip('Theme'), findsNothing);
   });
 
-  test('file names: no path or reserved characters (review P2)', () {
+  test('file names: no path or reserved characters', () {
     expect(safeFileName('Ram S/O Shyam'), 'Ram S_O Shyam');
     expect(safeFileName('../a:b*?"<>|'), '__a_b______');
     expect(safeFileName('..secret'), '_secret');
   });
 
+  test('print command: the PDF path never becomes PowerShell code', () {
+    for (final name in ['Ram Kumar (copy)', r'A$env:X', 'a; Remove-Item x', 'a`b', r"$(calc) 'q'", 'R & S']) {
+      final path = 'C:\\Temp\\${safeFileName(name)}.pdf';
+      final (cmd, args, env) = printCommand(TargetPlatform.windows, path);
+      expect(cmd, 'powershell');
+      expect(args.last, r'Start-Process -LiteralPath $env:PHALIT_PDF -Verb Print');
+      expect(args.any((a) => a.contains(safeFileName(name))), isFalse, reason: name);
+      expect(env, {'PHALIT_PDF': path});
+      for (final p in [TargetPlatform.macOS, TargetPlatform.linux]) {
+        expect(printCommand(p, path).$2, [path]); // one argument, no shell
+      }
+    }
+  });
+
   ReportSpec realSpec(ChartRecord c, String lang, {String model = 'technical', List<String>? pages}) => ReportSpec(
       model: model, pages: pages ?? ['birth', 'charts', 'positions_lords', 'dasha_table', 'kp', 'yogas', 'provenance'],
       paper: 'a4', theme: 'plain', bw: false, father: '', mother: '', gotra: '', lang: lang, chartStyle: 'north',
-      serif: false, includeSensitive: false, includeBroad: false, phalFull: true,
+      serif: false, includeSensitive: false, includeBroad: false, phalFull: true, draftNotice: false,
       practiceName: '', practiceTitle: '', practiceNameHi: '', practiceTitleHi: '', practicePhone: '', practiceEmail: '',
       practiceWebsite: '', practiceAddress: '', practiceLogo: Uint8List(0), practiceWordmark: Uint8List(0), practiceSignature: Uint8List(0),
       preparedBy: false, clientName: c.name,
@@ -230,7 +244,7 @@ void main() {
       }
     });
 
-    test('PDF dasha dates equal the screen dates: chart zone, DD-MM-YYYY (desktop audit P1-4)', () async {
+    test('PDF dasha dates equal the screen dates: chart zone, DD-MM-YYYY', () async {
       final c = sampleChart(), e = Engine();
       final d = (jsonDecode(await rep.reportData(spec: realSpec(c, 'hi'))) as Map)['dashas'] as Map;
       final periods = [for (final m in d['periods'] as List) ...[m as Map, ...(m['sub'] as List).cast<Map>()]];

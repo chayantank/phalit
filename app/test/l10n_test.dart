@@ -39,7 +39,7 @@ void main() {
     expect(hi.draft(G.rashi, 'aries'), isTrue);
   });
 
-  test("every engine nakshatra, tithi, yoga, karana, vara and masa spelling has a Hindi name (Hindi audit P0-2)", () {
+  test("every engine nakshatra, tithi, yoga, karana, vara and masa spelling has a Hindi name", () {
     const hi = Terms(hindi: true);
     // the engine's own name lists, read from its source so a new spelling there fails here
     List<String> names(String file, String constName) {

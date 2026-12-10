@@ -3,13 +3,21 @@
 use crate::*;
 
 pub const KINDS: [&str; 4] = ["lagna_sign", "d9_lagna", "moon_pada", "antardasha"];
-const STEP: f64 = 1.0 / 1440.0; // shortcut: as rectification.py, 1-minute sampling
+const STEP: f64 = 1.0 / 1440.0; // shortcut: 1-minute sampling; a change shorter than a minute can be missed
 
 #[derive(Clone, Debug, PartialEq)]
-pub enum Val { N(i64), L(&'static str) }
+pub enum Val {
+    N(i64),
+    L(&'static str),
+}
 
 #[derive(Clone, Debug)]
-pub struct Event { pub kind: &'static str, pub jd: f64, pub from: Val, pub to: Val }
+pub struct Event {
+    pub kind: &'static str,
+    pub jd: f64,
+    pub from: Val,
+    pub to: Val,
+}
 
 /// Sidereal lagna at jd as `chart` gives it (true-equinox ascendant to mean-equinox sidereal); lock held.
 fn asc(jd: f64, lat: f64, lon: f64, aya: Ayanamsa) -> Result<f64, String> {
@@ -23,11 +31,15 @@ fn asc(jd: f64, lat: f64, lon: f64, aya: Ayanamsa) -> Result<f64, String> {
 fn state(jd: f64, lat: f64, lon: f64, aya: Ayanamsa) -> Result<[Val; 4], String> {
     let asc = asc(jd, lat, lon, aya)?;
     let moon = transits::sid_lon(1, jd, aya)?;
-    Ok([Val::N(pyfloordiv(asc, 30.0) as i64), Val::N(vargas::varga(asc, 9, "bphs")?.sign.unwrap() as i64),
-        Val::N((moon * 3.0 / 10.0) as i64), Val::L(lords(moon).sub_lord)])
+    Ok([
+        Val::N(pyfloordiv(asc, 30.0) as i64),
+        Val::N(vargas::varga(asc, 9, "bphs")?.sign.unwrap() as i64),
+        Val::N((moon * 3.0 / 10.0) as i64),
+        Val::L(lords(moon).sub_lord),
+    ])
 }
 
-/// Every change of a KINDS factor within jd +- window_minutes, sorted by time (rectification.py `boundary_scan`).
+/// Every change of a KINDS factor within jd +- window_minutes, sorted by time.
 pub fn boundary_scan(jd: f64, lat: f64, lon: f64, window_minutes: f64, aya: Ayanamsa) -> Result<Vec<Event>, String> {
     let _g = swe_lock();
     let n = window_minutes as i64;
@@ -37,16 +49,22 @@ pub fn boundary_scan(jd: f64, lat: f64, lon: f64, window_minutes: f64, aya: Ayan
     for k in 1..ts.len() {
         let (s0, s1) = (&states[k - 1], &states[k]);
         for i in 0..4 {
-            if s0[i] == s1[i] { continue; }
+            if s0[i] == s1[i] {
+                continue;
+            }
             let (mut lo, mut hi) = (ts[k - 1], ts[k]);
             for _ in 0..30 {
                 let mid = (lo + hi) / 2.0;
-                if state(mid, lat, lon, aya)?[i] == s0[i] { lo = mid } else { hi = mid }
+                if state(mid, lat, lon, aya)?[i] == s0[i] {
+                    lo = mid
+                } else {
+                    hi = mid
+                }
             }
             out.push(Event { kind: KINDS[i], jd: hi, from: s0[i].clone(), to: s1[i].clone() });
         }
     }
-    out.sort_by(|a, b| a.jd.total_cmp(&b.jd)); // stable, as Python's sorted
+    out.sort_by(|a, b| a.jd.total_cmp(&b.jd)); // stable sort: ties keep their order
     Ok(out)
 }
 
@@ -58,7 +76,9 @@ pub fn boundary_scan(jd: f64, lat: f64, lon: f64, window_minutes: f64, aya: Ayan
 /// - nakshatra (of the Moon, 13 deg 20') and sign:N (the sign of PLANETS[N]); positions as `chart` (mean node).
 /// shortcut: bodies that turn retrograde are sampled every 0.5 day (as transits::next_ingress), so a sign change undone
 /// within half a day is missed; sample finer if stations on a sign edge ever matter.
-pub fn next_boundary(kind: &str, jd: f64, back: bool, lat: f64, lon: f64, aya: Ayanamsa) -> Result<Option<f64>, String> {
+pub fn next_boundary(
+    kind: &str, jd: f64, back: bool, lat: f64, lon: f64, aya: Ayanamsa,
+) -> Result<Option<f64>, String> {
     let body = match kind.strip_prefix("sign:") {
         Some(b) => Some(b.parse::<usize>().ok().filter(|&b| b < 9).ok_or("sign:N needs N in 0-8")?),
         None => None,
@@ -92,7 +112,11 @@ pub fn next_boundary(kind: &str, jd: f64, back: bool, lat: f64, lon: f64, aya: A
             let (mut lo, mut hi) = if back { (next, t) } else { (t, next) };
             while hi - lo > 1e-8 {
                 let mid = (lo + hi) / 2.0;
-                if (value(mid)? == v0) != back { lo = mid } else { hi = mid }
+                if (value(mid)? == v0) != back {
+                    lo = mid
+                } else {
+                    hi = mid
+                }
             }
             return Ok(Some(hi + 1e-7));
         }
@@ -109,7 +133,9 @@ mod tests {
     const LON: f64 = 77.58;
     const JD: f64 = 2451545.0; // 2000-01-01 12:00 UT
 
-    fn next(kind: &str, jd: f64, back: bool) -> f64 { next_boundary(kind, jd, back, LAT, LON, Ayanamsa::Lahiri).unwrap().unwrap() }
+    fn next(kind: &str, jd: f64, back: bool) -> f64 {
+        next_boundary(kind, jd, back, LAT, LON, Ayanamsa::Lahiri).unwrap().unwrap()
+    }
 
     #[test]
     fn lagna_steps_match_boundary_scan() {
@@ -127,7 +153,9 @@ mod tests {
     fn tithi_and_nakshatra_match_the_panchang() {
         // independent: the panchang's segment ends (panchang::cross, 40 bisections); its nakshatra is Lahiri from
         // SEFLG_SIDEREAL, the chart's from mean-equinox longitudes minus the ayanamsa: equal to well under a second
-        let p = panchang::panchang(2000, 1, 1, LAT, LON, 5.5, "crc", "brihat_samhita", false, "amanta", Ayanamsa::Lahiri).unwrap();
+        let p =
+            panchang::panchang(2000, 1, 1, LAT, LON, 5.5, "crc", "brihat_samhita", false, "amanta", Ayanamsa::Lahiri)
+                .unwrap();
         let t = next("tithi", p.sunrise, false);
         assert!((t - p.tithi[0].end).abs() < 2e-7, "{} {}", t, p.tithi[0].end);
         let n = next("nakshatra", p.sunrise, false);
@@ -138,12 +166,14 @@ mod tests {
     fn sun_ingress_matches_next_ingress() {
         // independent: transits::next_ingress (0.5-day steps, bisection to 1e-7)
         let sign = (transits::sidereal_lon(0, JD, Ayanamsa::Lahiri).unwrap() / 30.0) as usize;
-        let want = transits::next_ingress(0, (sign + 1) % 12, JD, Ayanamsa::Lahiri, false, 40.0, 1e-9).unwrap().unwrap();
+        let want =
+            transits::next_ingress(0, (sign + 1) % 12, JD, Ayanamsa::Lahiri, false, 40.0, 1e-9).unwrap().unwrap();
         assert!((next("sign:0", JD, false) - want).abs() < 2e-7);
         // Saturn: a slow body that turns retrograde
         let sat = (transits::sidereal_lon(6, JD, Ayanamsa::Lahiri).unwrap() / 30.0) as usize;
         let s = next("sign:6", JD, false);
-        let want = [(sat + 1) % 12, (sat + 11) % 12].iter()
+        let want = [(sat + 1) % 12, (sat + 11) % 12]
+            .iter()
             .filter_map(|&g| transits::next_ingress(6, g, JD, Ayanamsa::Lahiri, false, 1100.0, 1e-9).unwrap())
             .fold(f64::MAX, f64::min);
         assert!((s - want).abs() < 2e-7, "{s} {want}");

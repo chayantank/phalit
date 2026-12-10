@@ -22,7 +22,7 @@
     यात्रा और सक्रिय, प्रतिस्पर्धी जीवन इसके अनुकूल है तथा साहस स्वाभाविक रहता है। धन स्थिर रूप से जमा होने के बजाय उतार-चढ़ाव
     दिखा सकता है; आवेग और जल्दी क्रोध पर संयम रखना चाहिए।
   hi_status: draft
-  note: BJ 18.1 gives only modest wealth; Raman lists wealth with variable fortune. BJ excludes the exact exaltation degree,
+  note: Brihat Jataka 18.1 gives only modest wealth; Raman lists wealth with variable fortune. Brihat Jataka excludes the exact exaltation degree,
     which has its own entry (phal_gr_sun_aries_deep).
 - id: phal_gr_sun_aries_deep
   topic: wealth
@@ -117,7 +117,7 @@
     उसका कार्य-जीवन अधिकतर दूसरों की सेवा में और थकाने वाली यात्राओं में बीतता है; धन आता-जाता रहता है और संतोष आसानी से नहीं
     मिलता। पाचन और जीवन-शक्ति का ध्यान रखें; ज्योतिष जैसे सूक्ष्म विषयों में रुचि प्रायः रहती है।
   hi_status: draft
-  note: 'BJ 18.2: lacking wealth; Raman: wealthy but unhappy and in poor health. Fortune depends on the rest of the chart.'
+  note: 'Brihat Jataka 18.2: lacking wealth; Raman: wealthy but unhappy and in poor health. Fortune depends on the rest of the chart.'
 - id: phal_gr_sun_leo
   topic: personality
   tier: primary
@@ -140,7 +140,7 @@
     विचारों वाला, उदार और लोकहित में रुचि रखने वाला होता है और अपने क्षेत्र में प्रायः प्रसिद्ध होता है। खुले प्रकृति-स्थल
     और एकांत उसे प्रिय होते हैं। सावधानी यह है कि हठ विवेक पर हावी न हो; दूसरों की सलाह सुनना लाभ देता है।
   hi_status: draft
-  note: BJ 18.2 calls the native strong but unwise; Raman describes a capable, generous and famous person. The text follows
+  note: Brihat Jataka 18.2 calls the native strong but unwise; Raman describes a capable, generous and famous person. The text follows
     the strength and independence both share.
 - id: phal_gr_sun_virgo
   topic: education
@@ -230,7 +230,7 @@
     और रमन शल्य-चिकित्सा व सैन्य योग्यता से जोड़ते हैं, इसलिए रक्षा, शल्य-चिकित्सा, रसायन या जोखिम वाले तकनीकी क्षेत्र अनुकूल
     हैं। कमजोरी है जल्दबाज़ी, कठोरता और हठ; सोच-समझकर कदम उठाने से धन और संबंध दोनों सुरक्षित रहते हैं।
   hi_status: draft
-  note: BJ 18.3 says earnings come through work with poisons; another reading (translator's note) says the earnings slip away.
+  note: Brihat Jataka 18.3 says earnings come through work with poisons; another reading (translator's note) says the earnings slip away.
 - id: phal_gr_sun_sagittarius
   topic: status
   tier: primary
@@ -384,7 +384,7 @@
     देता है। मित्र उसे निष्ठावान पाते हैं और लोग सामान्यतः उसे पसंद करते हैं। भूख और सुख-सुविधा की चाह प्रबल रहती है, कफ या
     सर्दी-जुकाम परेशान कर सकते हैं। शास्त्रों के अनुसार आरंभिक कठिनाई के बाद मध्य आयु से जीवन अधिक सुखी होता है।
   hi_status: draft
-  note: BJ 17.2 also mentions periods of separation from kin, wealth and sons, and daughters in the family; Raman omits this.
+  note: Brihat Jataka 17.2 also mentions periods of separation from kin, wealth and sons, and daughters in the family; Raman omits this.
 - id: phal_gr_moon_gemini
   topic: education
   tier: primary
@@ -452,7 +452,7 @@
     रहती है और माता से गहरा लगाव होता है। पहाड़ और खुले स्थान उसे भाते हैं। क्रोध कमज़ोर पक्ष है: छोटी बातें देर तक मन में
     रहती हैं, और तनाव से चिंता, पेट या दाँत की तकलीफ़ हो सकती है। शांत दिनचर्या और नियमित भोजन सहायक हैं।'
   hi_status: draft
-  note: BJ 17.5 and Raman also mention few sons and dislike of (or by) women; omitted from the client text.
+  note: Brihat Jataka 17.5 and Raman also mention few sons and dislike of (or by) women; omitted from the client text.
 - id: phal_gr_moon_virgo
   topic: education
   tier: primary
@@ -475,7 +475,7 @@
     नृत्य, चित्रकला और लेखन जैसी कलाएँ सहज आती हैं, साथ में विद्या और ज्योतिष में रुचि भी। सुख-सुविधा प्रायः मिलती है, कभी
     दूसरों की संपत्ति के माध्यम से या जन्मस्थान से दूर रहकर।
   hi_status: draft
-  note: 'BJ 17.6 and Raman: many daughters and few sons; omitted from the client text.'
+  note: 'Brihat Jataka 17.6 and Raman: many daughters and few sons; omitted from the client text.'
 - id: phal_gr_moon_libra
   topic: wealth
   tier: primary
@@ -521,7 +521,7 @@
     होता है और प्रायः सत्ता से जुड़े लोगों का सम्मान पाता है; रमन धन भी बताते हैं। बचपन कुछ कठिन हो सकता है। खुलापन और मन
     की गाँठें छोड़ना विकास के मुख्य क्षेत्र हैं।
   hi_status: draft
-  note: 'BJ 17.8: not straightforward, hides faults; Raman''s list has both ''frank'' and ''simulator''.'
+  note: 'Brihat Jataka 17.8: not straightforward, hides faults; Raman''s list has both ''frank'' and ''simulator''.'
 - id: phal_gr_moon_scorpio_sens
   topic: family
   tier: primary
@@ -587,7 +587,7 @@
     है। काम की गति धीमी हो सकती है, ठंडा वातावरण अनुकूल नहीं रहता और यात्राएँ अधिक होती हैं। शास्त्र हिसाबी या कठोर स्वभाव
     और दिखावे की धार्मिकता से सावधान करते हैं; सच्ची उदारता इस स्थिति को संतुलित करती है।
   hi_status: draft
-  note: BJ 17.10 and Raman also speak of low morals and stinginess; omitted from the client text.
+  note: Brihat Jataka 17.10 and Raman also speak of low morals and stinginess; omitted from the client text.
 - id: phal_gr_moon_aquarius
   topic: personality
   tier: primary
@@ -610,7 +610,7 @@
     तेज़ी से चढ़ता-उतरता है। रमन अंतर्ज्ञानी, कलात्मक और कूटनीतिक मन देखते हैं जिसमें रहस्य-विद्या या उपचार की ओर झुकाव हो;
     फूलों और सुगंध का शौक़ शास्त्रीय संकेत है। सुनने की क्षमता का ध्यान रखें।
   hi_status: draft
-  note: 'Strong disagreement: BJ 17.11 describes wrongful acts and interest in others'' partners and property (see phal_gr_moon_aquarius_sens);
+  note: 'Strong disagreement: Brihat Jataka 17.11 describes wrongful acts and interest in others'' partners and property (see phal_gr_moon_aquarius_sens);
     Raman calls the native pure-minded and intuitive.'
 - id: phal_gr_moon_aquarius_sens
   topic: personality
@@ -678,7 +678,7 @@
   text_hi: 'इस दृष्टि से बृहज्जातक के अनुसार अधिकार या नेतृत्व के पद तक पहुँचने का फल मिलता है। चंद्रमा और दृष्टि डालने
     वाला ग्रह दोनों बलवान हों तो फल पूर्ण होता है।'
   hi_status: draft
-  note: 'BJ 19.9: aspect results are full, partial or small as the Moon is vargottama, in her own navamsa or elsewhere (navamsa
+  note: 'Brihat Jataka 19.9: aspect results are full, partial or small as the Moon is vargottama, in her own navamsa or elsewhere (navamsa
     scaling not encoded).'
 - id: phal_gr_moon_aries_asp_mercury
   topic: education
@@ -2115,7 +2115,7 @@
     या सेना का नेतृत्व, व्यापार में सफलता और अच्छी आय बताते हैं, साथ में बहुत भ्रमण। कटने-जलने के निशान आम हैं, और निकट संबंधों
     में लड़ाकू, कठोर रवैये को नरम करना चाहिए।
   hi_status: draft
-  note: BJ 18.5 also lists thieving tendencies and indulgence; Raman does not.
+  note: Brihat Jataka 18.5 also lists thieving tendencies and indulgence; Raman does not.
 - id: phal_gr_mars_taurus
   topic: personality
   tier: primary
@@ -2138,7 +2138,7 @@
     जातक भावुक और जल्दबाज़ होकर भी परीक्षा के समय डरपोक निकल सकता है और मित्रों की सलाह कम मानता है। जीवनसाथी का निर्णयों
     पर गहरा प्रभाव रहता है। धैर्य और शुभचिंतकों की बात सुनना फल सुधारता है।
   hi_status: draft
-  note: BJ 18.5 also attributes attraction to others' spouses (Taurus and Libra); omitted from the client text.
+  note: Brihat Jataka 18.5 also attributes attraction to others' spouses (Taurus and Libra); omitted from the client text.
 - id: phal_gr_mars_gemini
   topic: personality
   tier: primary
@@ -2205,7 +2205,7 @@
     और कम आयु में लेखन की शुरुआत देखते हैं, साथ में गणित, ज्योतिष या गूढ़ विद्या में रुचि। बृहज्जातक कठोर फल बताता है: कठिनाइयाँ
     और घूमते-फिरते बाहर का जीवन। तनाव से चिंता और पेट की गड़बड़ी हो सकती है।'
   hi_status: draft
-  note: 'Disagreement: BJ 18.7 gives poverty and few spouses and children; Raman gives success and generosity.'
+  note: 'Disagreement: Brihat Jataka 18.7 gives poverty and few spouses and children; Raman gives success and generosity.'
 - id: phal_gr_mars_virgo
   topic: career
   tier: primary
@@ -2252,7 +2252,7 @@
     परिश्रम से कमाता है और परिवार की चिंता करता है। बृहज्जातक जीवनसाथी के गहरे प्रभाव, सजने-सँवरने और जादू या मनोरंजन की कला
     का उल्लेख करता है। प्रशंसा से जल्दी प्रभावित होना या संबंधों में धोखा खाना, और कुछ डींग, सावधानी के विषय हैं।'
   hi_status: draft
-  note: BJ groups Libra with Taurus (influence of women, attraction to others' spouses, timidity); Raman's Libra list is far
+  note: Brihat Jataka groups Libra with Taurus (influence of women, attraction to others' spouses, timidity); Raman's Libra list is far
     more positive (self-earned wealth, love of family).
 - id: phal_gr_mars_scorpio
   topic: career
@@ -2313,7 +2313,7 @@
   source:
   - {book: 'Brihat Jataka', ref: '18.7'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 128}
-  text: Both Brihat Jataka and Raman link Mars in Sagittarius (BJ also Pisces) with few children. Check the 5th house, its
+  text: Both Brihat Jataka and Raman link Mars in Sagittarius (Brihat Jataka also Pisces) with few children. Check the 5th house, its
     lord and Jupiter before saying anything about progeny.
   text_hi: बृहज्जातक और रमन दोनों धनु के मंगल (बृहज्जातक में मीन भी) को कम संतान से जोड़ते हैं। संतान के बारे में कुछ कहने
     से पहले पंचम भाव, उसके स्वामी और गुरु का विचार करें।
@@ -2377,7 +2377,7 @@
   source:
   - {book: 'Brihat Jataka', ref: '18.7'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 128}
-  text: Brihat Jataka and Raman both describe Mars in Aquarius with poverty, unhappiness and untruthful speech, and BJ adds
+  text: Brihat Jataka and Raman both describe Mars in Aquarius with poverty, unhappiness and untruthful speech, and Brihat Jataka adds
     lasting grief. Weigh Mars's aspects and the 2nd and 11th houses before mentioning this.
   text_hi: बृहज्जातक और रमन दोनों कुंभ के मंगल को दरिद्रता, दुख और असत्य वाणी से जोड़ते हैं, और बृहज्जातक स्थायी शोक भी कहता
     है। इसे कहने से पहले मंगल पर दृष्टियों और द्वितीय व एकादश भाव का विचार करें।
@@ -2404,7 +2404,7 @@
     रमन भावुक, बेचैन और निष्ठावान स्वभाव बताते हैं जिसे प्रेम में उतार-चढ़ाव मिलते हैं, साथ में कुछ आलस्य भी। विरोधी अनेक
     होते हैं, इसलिए कूटनीति आवश्यक है, और पाचन का ध्यान रखें।
   hi_status: draft
-  note: Both texts also give few children for this placement (see phal_gr_mars_sagittarius_sens for the shared BJ verse).
+  note: Both texts also give few children for this placement (see phal_gr_mars_sagittarius_sens for the shared Brihat Jataka verse).
 - id: phal_gr_mercury_aries
   topic: wealth
   tier: primary
@@ -2470,7 +2470,7 @@
     शिक्षक या सलाहकार, उदार और गुरुजनों व बड़ों का आदर करने वाला होता है, और उसका परिवार बड़ा होता है। रमन धन, अच्छा पद और
     प्रभावशाली मित्र जोड़ते हैं। सुख और दिखावे का शौक़ विवेक पर हावी न हो।
   hi_status: draft
-  note: BJ 18.8 says 'many wives and sons'; the text keeps only 'a large family'.
+  note: Brihat Jataka 18.8 says 'many wives and sons'; the text keeps only 'a large family'.
 - id: phal_gr_mercury_gemini
   topic: education
   tier: primary
@@ -2690,7 +2690,7 @@
     है। शास्त्रों के अनुसार जातक प्रायः दूसरों के लिए काम करता है, अक्सर पारिश्रमिक से अधिक मेहनत करता है, और ऋण से सावधान
     रहना चाहिए। बेचैनी या शक्की स्वभाव प्रगति रोक सकते हैं; उचित अनुबंध और सावधान बजट इसका उपाय हैं।
   hi_status: draft
-  note: BJ 18.11 also says poor; Raman says economical, a debtor.
+  note: Brihat Jataka 18.11 also says poor; Raman says economical, a debtor.
 - id: phal_gr_mercury_aquarius
   topic: career
   tier: primary
@@ -2713,7 +2713,7 @@
     से सावधानी। रमन स्पष्टवादी, मिलनसार विद्वान देखते हैं जो तेज़ी से आगे बढ़कर प्रसिद्ध हो सकता है, यद्यपि झगड़ालू और कम
     बलवान। नियमित स्वास्थ्य-आदतें और निष्पक्ष व्यवहार अच्छे फल को सहारा देते हैं।'
   hi_status: draft
-  note: 'Disagreement: BJ 18.11 (poor, works for others, in debt) vs Raman (famous scholar, rapid rise).'
+  note: 'Disagreement: Brihat Jataka 18.11 (poor, works for others, in debt) vs Raman (famous scholar, rapid rise).'
 - id: phal_gr_mercury_pisces
   topic: career
   tier: primary
@@ -2758,7 +2758,7 @@
     धन, नेतृत्व के पद, योग्य सहायक, यश और अनेक संतानों के साथ सुखी विवाह का वचन देते हैं। विवेक और शिष्टता इन वरदानों को सुरक्षित
     रखते हैं।
   hi_status: draft
-  note: BJ 18.12 says 'many wives'; the text keeps a happy marriage.
+  note: Brihat Jataka 18.12 says 'many wives'; the text keeps a happy marriage.
 - id: phal_gr_jupiter_taurus
   topic: family
   tier: primary
@@ -2914,7 +2914,7 @@
     संयत हैं और गंभीर, स्वाभिमानी, कड़े मानदंड वाले जातक का वर्णन करते हैं जिसके स्वास्थ्य और संतोष पर ध्यान देना होता है
     और जो जीवनसाथी से बहुत प्रभावित रहता है। जातक की नैतिकता और संयम तय करते हैं कि कौन-सा फल प्रबल होगा।'
   hi_status: draft
-  note: 'Disagreement: BJ 18.12 (as Aries: commander, rich, happy with spouse) vs Raman (weak constitution, unhappy life).'
+  note: 'Disagreement: Brihat Jataka 18.12 (as Aries: commander, rich, happy with spouse) vs Raman (weak constitution, unhappy life).'
 - id: phal_gr_jupiter_sagittarius
   topic: status
   tier: primary
@@ -2982,7 +2982,7 @@
     पास घर-संपत्ति होती है और धन चक्र की तरह घटता-बढ़ता है। रमन विद्वान, करुणामय और दार्शनिक मानवतावादी देखते हैं, जो लोकप्रिय
     होते हुए भी कभी विवादास्पद या उदास रहता है और बहुत धनी नहीं होता। दाँतों का ध्यान रखें।'
   hi_status: draft
-  note: BJ 18.13 refers to its Moon-in-Cancer verse (17.4); Raman says 'not rich'.
+  note: Brihat Jataka 18.13 refers to its Moon-in-Cancer verse (17.4); Raman says 'not rich'.
 - id: phal_gr_jupiter_pisces
   topic: status
   tier: primary
@@ -3111,7 +3111,7 @@
     प्रभावशाली नियोक्ता के लिए काम करके संपन्न होता है। रमन सम्मान, तर्क और न्यायप्रियता जोड़ते हैं पर बताते हैं कि जातक जल्दी
     भरोसा कर लेता है। भौतिकवादी झुकाव को गहरे मूल्यों से संतुलित करें।
   hi_status: draft
-  note: Raman also lists 'dual marriage'; BJ 18.15 does not.
+  note: Raman also lists 'dual marriage'; Brihat Jataka 18.15 does not.
 - id: phal_gr_venus_cancer
   topic: personality
   tier: primary
@@ -3176,7 +3176,7 @@
     और स्वाभिमानी होता है, उसमें श्रेष्ठता का भाव रहता है, पर विरोधी उसे आसानी से पराजित नहीं कर पाते। अहंकार और जल्दबाज़ी
     में निष्कर्ष निकालना ऐसे दोष हैं जिन पर ध्यान रखें।
   hi_status: draft
-  note: BJ 18.16 also gives very few sons; omitted from the client text.
+  note: Brihat Jataka 18.16 also gives very few sons; omitted from the client text.
 - id: phal_gr_venus_virgo
   topic: career
   tier: primary
@@ -3307,7 +3307,7 @@
     प्रभावित रहता है और प्रेम में अविवेकी निर्णय ले सकता है। रमन डींग और कम बलवान शरीर की चेतावनी देते हैं। संबंध सावधानी
     से चुनना और वचन निभाना स्थिरता लाता है।
   hi_status: draft
-  note: BJ 18.15 and Raman also speak of low company in love; omitted from the client text.
+  note: Brihat Jataka 18.15 and Raman also speak of low company in love; omitted from the client text.
 - id: phal_gr_venus_aquarius
   topic: personality
   tier: primary
@@ -3330,7 +3330,7 @@
     का वर्णन करते हैं जो प्रेम में निष्ठावान पर कुछ संकोची होता है। बृहज्जातक जोड़ता है कि जीवनसाथी का जातक पर गहरा प्रभाव
     रहता है।
   hi_status: draft
-  note: 'Disagreement: BJ 18.15 groups Aquarius with Capricorn (fond of low company); Raman calls the native chaste.'
+  note: 'Disagreement: Brihat Jataka 18.15 groups Aquarius with Capricorn (fond of low company); Raman calls the native chaste.'
 - id: phal_gr_venus_pisces
   topic: wealth
   tier: primary
@@ -3565,7 +3565,7 @@
     में, संभवतः प्रमुख अधिकारी के रूप में, भूमिका बताता है। रमन झगड़ालू, संकीर्ण दृष्टि और नाज़ुक स्वास्थ्य की चेतावनी देते
     हैं। दूसरों के साथ धैर्य और शरीर की नियमित देखभाल बेहतर फल लाते हैं।
   hi_status: draft
-  note: BJ 18.17 also gives poverty and no sons for Gemini and Virgo (see phal_gr_saturn_gemini_sens).
+  note: Brihat Jataka 18.17 also gives poverty and no sons for Gemini and Virgo (see phal_gr_saturn_gemini_sens).
 - id: phal_gr_saturn_libra
   topic: status
   tier: primary
@@ -3652,7 +3652,7 @@
     वह किसी नगर, इकाई या संस्था का प्रमुख हो सकता है। रमन यश, निष्ठा और सामान्यतः सुखी जीवन जोड़ते हैं, यद्यपि जीवनसाथी से
     कुछ खिंचाव रहता है। नियमित, कर्तव्यनिष्ठ परिश्रम का अच्छा फल मिलता है।'
   hi_status: draft
-  note: BJ 18.19 also promises a good end of life (Sagittarius and Pisces); omitted from the client text.
+  note: Brihat Jataka 18.19 also promises a good end of life (Sagittarius and Pisces); omitted from the client text.
 - id: phal_gr_saturn_capricorn
   topic: wealth
   tier: primary
@@ -3675,7 +3675,7 @@
     परिश्रम से कमाया जाता है। रमन बुद्धि, विवेक, घर में सामंजस्य और जीवनसाथी के परिवार से सहयोग जोड़ते हैं। शक, उदासी और व्यक्तिगत
     स्वच्छता या आँखों की उपेक्षा सावधानी के विषय हैं।
   hi_status: draft
-  note: BJ 18.19 also mentions involvement with others' spouses and property (Capricorn and Aquarius); omitted.
+  note: Brihat Jataka 18.19 also mentions involvement with others' spouses and property (Capricorn and Aquarius); omitted.
 - id: phal_gr_saturn_aquarius
   topic: wealth
   tier: primary
@@ -3742,7 +3742,7 @@
     मेष राशि का राहु कैसा फल देगा यह मुख्यतः मंगल के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
     है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_rahu_taurus
   topic: personality
@@ -3767,7 +3767,7 @@
     वृषभ राशि का राहु कैसा फल देगा यह मुख्यतः शुक्र के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
     है। पराशर वृषभ को राहु की उच्च राशि बताते हैं और इसे राहु की दशा में समृद्धि और मान-सम्मान से जोड़ते हैं।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_rahu_gemini
   topic: personality
@@ -3792,7 +3792,7 @@
     मिथुन राशि का राहु कैसा फल देगा यह मुख्यतः बुध के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
     है। पराशर मिथुन को राहु की मूलत्रिकोण राशि बताते हैं, जो शुभ स्थिति है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_rahu_cancer
   topic: personality
@@ -3816,7 +3816,7 @@
     इसलिए कर्क राशि का राहु कैसा फल देगा यह मुख्यतः चंद्रमा के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान
     फल देता है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_rahu_leo
   topic: personality
@@ -3840,7 +3840,7 @@
     सिंह राशि का राहु कैसा फल देगा यह मुख्यतः सूर्य के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
     है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_rahu_virgo
   topic: personality
@@ -3865,7 +3865,7 @@
     कन्या राशि का राहु कैसा फल देगा यह मुख्यतः बुध के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
     है। पराशर द्वारा उद्धृत कुछ ऋषि कन्या को राहु की स्वराशि मानते हैं।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_rahu_libra
   topic: personality
@@ -3889,7 +3889,7 @@
     तुला राशि का राहु कैसा फल देगा यह मुख्यतः शुक्र के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
     है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_rahu_scorpio
   topic: personality
@@ -3913,7 +3913,7 @@
     वृश्चिक राशि का राहु कैसा फल देगा यह मुख्यतः मंगल के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल
     देता है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_rahu_sagittarius
   topic: personality
@@ -3937,7 +3937,7 @@
     धनु राशि का राहु कैसा फल देगा यह मुख्यतः गुरु के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
     है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_rahu_capricorn
   topic: personality
@@ -3961,7 +3961,7 @@
     मकर राशि का राहु कैसा फल देगा यह मुख्यतः शनि के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
     है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_rahu_aquarius
   topic: personality
@@ -3986,7 +3986,7 @@
     कुंभ राशि का राहु कैसा फल देगा यह मुख्यतः शनि के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
     है। पराशर कुंभ को राहु की स्वराशि बताते हैं, जो सहायक स्थिति है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_rahu_pisces
   topic: personality
@@ -4010,7 +4010,7 @@
     मीन राशि का राहु कैसा फल देगा यह मुख्यतः गुरु के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार राहु शनि के समान फल देता
     है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_ketu_aries
   topic: personality
@@ -4034,7 +4034,7 @@
     मेष राशि का केतु कैसा फल देगा यह मुख्यतः मंगल के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
     है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_ketu_taurus
   topic: personality
@@ -4058,7 +4058,7 @@
     वृषभ राशि का केतु कैसा फल देगा यह मुख्यतः शुक्र के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल
     देता है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_ketu_gemini
   topic: personality
@@ -4082,7 +4082,7 @@
     मिथुन राशि का केतु कैसा फल देगा यह मुख्यतः बुध के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
     है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_ketu_cancer
   topic: personality
@@ -4106,7 +4106,7 @@
     इसलिए कर्क राशि का केतु कैसा फल देगा यह मुख्यतः चंद्रमा के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के
     समान फल देता है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_ketu_leo
   topic: personality
@@ -4130,7 +4130,7 @@
     सिंह राशि का केतु कैसा फल देगा यह मुख्यतः सूर्य के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल
     देता है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_ketu_virgo
   topic: personality
@@ -4154,7 +4154,7 @@
     कन्या राशि का केतु कैसा फल देगा यह मुख्यतः बुध के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
     है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_ketu_libra
   topic: personality
@@ -4178,7 +4178,7 @@
     तुला राशि का केतु कैसा फल देगा यह मुख्यतः शुक्र के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल
     देता है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_ketu_scorpio
   topic: personality
@@ -4203,7 +4203,7 @@
     वृश्चिक राशि का केतु कैसा फल देगा यह मुख्यतः मंगल के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल
     देता है। पराशर वृश्चिक को केतु की उच्च और स्वराशि दोनों बताते हैं, जो केतु की दशा में समृद्धि से जुड़ी है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_ketu_sagittarius
   topic: personality
@@ -4228,7 +4228,7 @@
     धनु राशि का केतु कैसा फल देगा यह मुख्यतः गुरु के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
     है। पराशर धनु को केतु की मूलत्रिकोण राशि बताते हैं, जो शुभ स्थिति है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_ketu_capricorn
   topic: personality
@@ -4252,7 +4252,7 @@
     मकर राशि का केतु कैसा फल देगा यह मुख्यतः शनि के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
     है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_ketu_aquarius
   topic: personality
@@ -4276,7 +4276,7 @@
     कुंभ राशि का केतु कैसा फल देगा यह मुख्यतः शनि के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
     है।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.
 - id: phal_gr_ketu_pisces
   topic: personality
@@ -4301,5 +4301,5 @@
     मीन राशि का केतु कैसा फल देगा यह मुख्यतः गुरु के बल और स्थिति पर निर्भर है। फलदीपिका के अनुसार केतु मंगल के समान फल देता
     है। पराशर द्वारा उद्धृत कुछ ऋषि मीन को केतु की स्वराशि मानते हैं।
   hi_status: draft
-  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). BPHS 47.34-39 gives node dignities
+  note: No classical per-sign verse; reading follows Raman's rule (results of the sign lord). Brihat Parashara Hora Shastra 47.34-39 gives node dignities
     in a dasha context only.

@@ -1,4 +1,4 @@
-// UI Round 1b: the chart at 1280x800, the rail collapse (⌘B), the 2-line header with "More", digit
+// The desktop frame: the chart at 1280x800, the rail collapse (⌘B), the 2-line header with "More", digit
 // keys on the varga panel, keys after a focused field goes away, the Inspector overlay, KP chips, the Recent list.
 import 'dart:io';
 

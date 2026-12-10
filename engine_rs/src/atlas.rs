@@ -8,8 +8,8 @@
 use rusqlite::{Connection, OpenFlags, Row};
 use std::collections::HashMap;
 use std::sync::OnceLock;
-use unicode_properties::{GeneralCategoryGroup as G, UnicodeGeneralCategory};
 use unicode_normalization::{char::canonical_combining_class, UnicodeNormalization};
+use unicode_properties::{GeneralCategoryGroup as G, UnicodeGeneralCategory};
 
 pub const TZDATA_VERSION: &str = "2026.6";
 static TZBLOB: &[u8] = include_bytes!("../vendor/tzdata/tzdata.bin");
@@ -112,7 +112,11 @@ impl After {
                     s += diff
                 }
                 let isdst = if s < e { s <= ts && ts < e } else { !(e <= ts && ts < s) };
-                if isdst { dst } else { std }
+                if isdst {
+                    dst
+                } else {
+                    std
+                }
             }
         }
     }
@@ -157,7 +161,10 @@ impl Zone {
             return (&self.before, false);
         }
         if n == 0 || ts > tu[n - 1] {
-            let (tti, mut fold) = match &self.after { After::Fixed(t) => (t, false), a => a.info_fromutc(ts, year(ts)) };
+            let (tti, mut fold) = match &self.after {
+                After::Fixed(t) => (t, false),
+                a => a.info_fromutc(ts, year(ts)),
+            };
             if n > 0 {
                 let prev = if n == 1 { &self.before } else { &self.ttis[n - 2] };
                 let diff = prev.off - tti.off;
@@ -166,14 +173,19 @@ impl Zone {
             return (tti, fold);
         }
         let idx = tu.partition_point(|&x| x <= ts);
-        let (prev, tti) = if idx >= 2 { (&self.ttis[idx - 2], &self.ttis[idx - 1]) } else { (&self.before, &self.ttis[0]) };
+        let (prev, tti) =
+            if idx >= 2 { (&self.ttis[idx - 2], &self.ttis[idx - 1]) } else { (&self.before, &self.ttis[0]) };
         (tti, prev.off - tti.off > ts - tu[idx - 1])
     }
 }
 
 fn be(b: &[u8], i: usize, n: usize) -> i64 {
     let v = b[i..i + n].iter().fold(0u64, |a, &x| a << 8 | x as u64);
-    if n == 4 { v as u32 as i32 as i64 } else { v as i64 }
+    if n == 4 {
+        v as u32 as i32 as i64
+    } else {
+        v as i64
+    }
 }
 
 fn parse_tzif(b: &[u8]) -> Zone {
@@ -192,7 +204,9 @@ fn parse_tzif(b: &[u8]) -> Zone {
     p += 6 * typecnt;
     let chars = &b[p..p + charcnt];
     p += charcnt + isut + isstd + leap * 12;
-    let abbr = |i: usize| String::from_utf8_lossy(&chars[i..i + chars[i..].iter().position(|&x| x == 0).unwrap()]).into_owned();
+    let abbr = |i: usize| {
+        String::from_utf8_lossy(&chars[i..i + chars[i..].iter().position(|&x| x == 0).unwrap()]).into_owned()
+    };
     let tt: Vec<Tti> = types.iter().map(|&(off, _, a)| Tti { off, abbr: abbr(a) }).collect();
     assert_eq!(b[p], b'\n');
     let footer = std::str::from_utf8(&b[p + 1..p + 1 + b[p + 1..].iter().position(|&x| x == b'\n').unwrap()]).unwrap();
@@ -205,7 +219,11 @@ fn parse_tzif(b: &[u8]) -> Zone {
     }
     let ttis: Vec<Tti> = idx.iter().map(|&i| tt[i].clone()).collect();
     let before = types.iter().position(|t| !t.1).map(|i| tt[i].clone()).unwrap_or_else(|| ttis[0].clone());
-    let after = if footer.is_empty() { After::Fixed(ttis.last().unwrap_or(tt.last().unwrap()).clone()) } else { parse_posix(footer) };
+    let after = if footer.is_empty() {
+        After::Fixed(ttis.last().unwrap_or(tt.last().unwrap()).clone())
+    } else {
+        parse_posix(footer)
+    };
     Zone { trans_utc, trans_local, ttis, before, after }
 }
 
@@ -257,21 +275,33 @@ fn posix_hms(s: &str, i: &mut usize) -> i64 {
             t += posix_num(s, i) * unit;
         }
     }
-    if neg { -t } else { t }
+    if neg {
+        -t
+    } else {
+        t
+    }
 }
 
 fn posix_day(s: &str, i: &mut usize) -> DayRule {
     let b = s.as_bytes();
     *i += 1; // ','
     let kind = if b[*i] == b'M' {
-        let mut n = || { *i += 1; posix_num(s, i) }; // skips 'M' and each '.'
+        let mut n = || {
+            *i += 1;
+            posix_num(s, i)
+        }; // skips 'M' and each '.'
         (n(), n(), n())
     } else {
         let julian = (b[*i] == b'J') as i64;
         *i += julian as usize;
         (0, posix_num(s, i), julian)
     };
-    let time = if *i < b.len() && b[*i] == b'/' { *i += 1; posix_hms(s, i) } else { 7200 };
+    let time = if *i < b.len() && b[*i] == b'/' {
+        *i += 1;
+        posix_hms(s, i)
+    } else {
+        7200
+    };
     DayRule { kind, time }
 }
 
@@ -334,22 +364,79 @@ pub fn norm(s: &str) -> String {
     out
 }
 
-const CONS: [(char, &str); 35] = [('क', "k"), ('ख', "kh"), ('ग', "g"), ('घ', "gh"), ('ङ', "n"), ('च', "ch"), ('छ', "chh"),
-    ('ज', "j"), ('झ', "jh"), ('ञ', "n"), ('ट', "t"), ('ठ', "th"), ('ड', "d"), ('ढ', "dh"), ('ण', "n"), ('त', "t"), ('थ', "th"),
-    ('द', "d"), ('ध', "dh"), ('न', "n"), ('प', "p"), ('फ', "ph"), ('ब', "b"), ('भ', "bh"), ('म', "m"), ('य', "y"), ('र', "r"),
-    ('ल', "l"), ('व', "v"), ('श', "sh"), ('ष', "sh"), ('स', "s"), ('ह', "h"), ('ळ', "l"), ('\0', "")];
+const CONS: [(char, &str); 35] = [
+    ('क', "k"),
+    ('ख', "kh"),
+    ('ग', "g"),
+    ('घ', "gh"),
+    ('ङ', "n"),
+    ('च', "ch"),
+    ('छ', "chh"),
+    ('ज', "j"),
+    ('झ', "jh"),
+    ('ञ', "n"),
+    ('ट', "t"),
+    ('ठ', "th"),
+    ('ड', "d"),
+    ('ढ', "dh"),
+    ('ण', "n"),
+    ('त', "t"),
+    ('थ', "th"),
+    ('द', "d"),
+    ('ध', "dh"),
+    ('न', "n"),
+    ('प', "p"),
+    ('फ', "ph"),
+    ('ब', "b"),
+    ('भ', "bh"),
+    ('म', "m"),
+    ('य', "y"),
+    ('र', "r"),
+    ('ल', "l"),
+    ('व', "v"),
+    ('श', "sh"),
+    ('ष', "sh"),
+    ('स', "s"),
+    ('ह', "h"),
+    ('ळ', "l"),
+    ('\0', ""),
+];
 const NUKTA: [(char, &str); 7] = [('क', "q"), ('ख', "kh"), ('ग', "g"), ('ज', "z"), ('ड', "r"), ('ढ', "rh"), ('फ', "f")];
-const VOWEL: [(char, &str); 12] = [('अ', "a"), ('आ', "a"), ('इ', "i"), ('ई', "i"), ('उ', "u"), ('ऊ', "u"), ('ऋ', "ri"),
-    ('ए', "e"), ('ऐ', "ai"), ('ओ', "o"), ('औ', "au"), ('ऑ', "o")];
-const SIGN: [(char, &str); 12] = [('ा', "a"), ('ि', "i"), ('ी', "i"), ('ु', "u"), ('ू', "u"), ('ृ', "ri"), ('े', "e"),
-    ('ै', "ai"), ('ो', "o"), ('ौ', "au"), ('ॉ', "o"), ('ॅ', "e")];
+const VOWEL: [(char, &str); 12] = [
+    ('अ', "a"),
+    ('आ', "a"),
+    ('इ', "i"),
+    ('ई', "i"),
+    ('उ', "u"),
+    ('ऊ', "u"),
+    ('ऋ', "ri"),
+    ('ए', "e"),
+    ('ऐ', "ai"),
+    ('ओ', "o"),
+    ('औ', "au"),
+    ('ऑ', "o"),
+];
+const SIGN: [(char, &str); 12] = [
+    ('ा', "a"),
+    ('ि', "i"),
+    ('ी', "i"),
+    ('ु', "u"),
+    ('ू', "u"),
+    ('ृ', "ri"),
+    ('े', "e"),
+    ('ै', "ai"),
+    ('ो', "o"),
+    ('ौ', "au"),
+    ('ॉ', "o"),
+    ('ॅ', "e"),
+];
 
 fn look(t: &[(char, &'static str)], c: Option<char>) -> Option<&'static str> {
     c.and_then(|c| t.iter().find(|x| x.0 == c && c != '\0').map(|x| x.1))
 }
 
 /// Devanagari -> Latin search keys, so जयपुर finds Jaipur when the atlas has no Devanagari name for a place
-/// (Python deva_latin). Two readings: the inherent a dropped at word ends, and also between VC_CV (Hindi schwa
+/// (`deva_latin` in tools/atlas.py). Two readings: the inherent a dropped at word ends, and also between VC_CV (Hindi schwa
 /// deletion, right to left). shortcut: a rough reading for search only; a real transliterator if users report misses.
 pub fn deva_latin(s: &str) -> Vec<String> {
     let s: Vec<char> = s.nfc().collect();
@@ -387,7 +474,8 @@ pub fn deva_latin(s: &str) -> Vec<String> {
             syl[j].0 = (if labial { "m" } else { "n" }).into();
         }
     }
-    let letter = |j: usize| syl.get(j).is_some_and(|x| x.0.chars().next().is_some_and(char::is_alphabetic) || !x.1.is_empty());
+    let letter =
+        |j: usize| syl.get(j).is_some_and(|x| x.0.chars().next().is_some_and(char::is_alphabetic) || !x.1.is_empty());
     let mut out: Vec<String> = vec![];
     for medial in [false, true] {
         let mut vs: Vec<&str> = syl.iter().map(|x| x.1).collect();
@@ -395,7 +483,8 @@ pub fn deva_latin(s: &str) -> Vec<String> {
             if !syl[j].2 {
                 continue;
             }
-            if !letter(j + 1) || (medial && !vs[j - 1].is_empty() && !syl[j + 1].0.is_empty() && !vs[j + 1].is_empty()) {
+            if !letter(j + 1) || (medial && !vs[j - 1].is_empty() && !syl[j + 1].0.is_empty() && !vs[j + 1].is_empty())
+            {
                 vs[j] = "";
             }
         }
@@ -427,9 +516,21 @@ pub struct Atlas(Connection);
 const COLS: &str = "p.id, p.name, p.admin1, p.admin2, p.country, p.lat, p.lon, p.elevation, p.population, p.tz, p.name_hi, p.admin1_hi";
 
 fn place_row(r: &Row, matched: bool) -> rusqlite::Result<Place> {
-    Ok(Place { id: r.get(0)?, name: r.get(1)?, admin1: r.get(2)?, admin2: r.get(3)?, country: r.get(4)?, lat: r.get(5)?,
-               lon: r.get(6)?, elevation: r.get(7)?, population: r.get(8)?, tz: r.get(9)?, name_hi: r.get(10)?,
-               admin1_hi: r.get(11)?, matched: if matched { r.get(13)? } else { None } })
+    Ok(Place {
+        id: r.get(0)?,
+        name: r.get(1)?,
+        admin1: r.get(2)?,
+        admin2: r.get(3)?,
+        country: r.get(4)?,
+        lat: r.get(5)?,
+        lon: r.get(6)?,
+        elevation: r.get(7)?,
+        population: r.get(8)?,
+        tz: r.get(9)?,
+        name_hi: r.get(10)?,
+        admin1_hi: r.get(11)?,
+        matched: if matched { r.get(13)? } else { None },
+    })
 }
 
 impl Atlas {
@@ -444,10 +545,13 @@ impl Atlas {
         if keys.is_empty() {
             return Ok(vec![]);
         }
-        // same SQL as Python, so SQLite resolves ties (rank, and which label is "matched") the same way
-        let sql = format!("SELECT {COLS}, min(length(n.label)) AS _len, n.label AS matched FROM name n JOIN place p ON p.id = n.id \
+        // same SQL as tools/atlas.py, so SQLite resolves ties (rank, and which label is "matched") the same way
+        let sql = format!(
+            "SELECT {COLS}, min(length(n.label)) AS _len, n.label AS matched FROM name n JOIN place p ON p.id = n.id \
             WHERE ({}){} GROUP BY p.id ORDER BY p.population DESC, length(p.name) LIMIT ?",
-            vec!["n.key >= ? AND n.key < ?"; keys.len()].join(" OR "), if country.is_some() { " AND p.country = ?" } else { "" });
+            vec!["n.key >= ? AND n.key < ?"; keys.len()].join(" OR "),
+            if country.is_some() { " AND p.country = ?" } else { "" }
+        );
         let mut args: Vec<rusqlite::types::Value> = vec![];
         for k in keys {
             let hi = format!("{k}\u{10ffff}");
@@ -490,27 +594,34 @@ pub fn rules() -> &'static [Rule] {
         use yaml_rust2::{Yaml, YamlLoader};
         let doc = &YamlLoader::load_from_str(OVERRIDES).expect("overrides yaml")[0];
         let strs = |y: &Yaml| y.as_vec().map(|v| v.iter().map(|x| x.as_str().unwrap().to_string()).collect::<Vec<_>>());
-        let date = |y: &Yaml| y.as_str().map(|s| {
-            let p: Vec<i64> = s.split('-').map(|x| x.parse().expect("from/to: YYYY-MM-DD")).collect();
-            naive(p[0], p[1], p[2], 0, 0, 0)
-        });
+        let date = |y: &Yaml| {
+            y.as_str().map(|s| {
+                let p: Vec<i64> = s.split('-').map(|x| x.parse().expect("from/to: YYYY-MM-DD")).collect();
+                naive(p[0], p[1], p[2], 0, 0, 0)
+            })
+        };
         let f = |y: &Yaml| y.as_f64().or(y.as_i64().map(|v| v as f64)).unwrap();
-        doc["rules"].as_vec().unwrap().iter().map(|r| {
-            let g = &r["region"];
-            Rule {
-                id: r["id"].as_str().unwrap().into(),
-                countries: strs(&g["countries"]),
-                admin1: strs(&g["admin1"]),
-                exclude_admin1: strs(&g["exclude_admin1"]).unwrap_or_default(),
-                center: g["center"].as_vec().map(|c| (f(&c[0]), f(&c[1]), f(&g["radius_km"]))),
-                from: date(&r["from"]),
-                to: date(&r["to"]),
-                offset: r["offset"].as_str().unwrap().into(),
-                zone_name: r["zone_name"].as_str().unwrap().into(),
-                default: r["default"].as_bool().unwrap_or(false),
-                warning: r["warning"].as_str().unwrap().into(),
-            }
-        }).collect()
+        doc["rules"]
+            .as_vec()
+            .unwrap()
+            .iter()
+            .map(|r| {
+                let g = &r["region"];
+                Rule {
+                    id: r["id"].as_str().unwrap().into(),
+                    countries: strs(&g["countries"]),
+                    admin1: strs(&g["admin1"]),
+                    exclude_admin1: strs(&g["exclude_admin1"]).unwrap_or_default(),
+                    center: g["center"].as_vec().map(|c| (f(&c[0]), f(&c[1]), f(&g["radius_km"]))),
+                    from: date(&r["from"]),
+                    to: date(&r["to"]),
+                    offset: r["offset"].as_str().unwrap().into(),
+                    zone_name: r["zone_name"].as_str().unwrap().into(),
+                    default: r["default"].as_bool().unwrap_or(false),
+                    warning: r["warning"].as_str().unwrap().into(),
+                }
+            })
+            .collect()
     })
 }
 
@@ -520,7 +631,9 @@ fn km(lat1: f64, lon1: f64, lat2: f64, lon2: f64) -> f64 {
 }
 
 fn in_region(p: &Place, r: &Rule) -> bool {
-    let has = |list: &Option<Vec<String>>, v: &Option<String>| list.as_ref().is_none_or(|l| v.as_ref().is_some_and(|v| l.contains(v)));
+    let has = |list: &Option<Vec<String>>, v: &Option<String>| {
+        list.as_ref().is_none_or(|l| v.as_ref().is_some_and(|v| l.contains(v)))
+    };
     has(&r.countries, &p.country)
         && has(&r.admin1, &p.admin1)
         && !p.admin1.as_ref().is_some_and(|a| r.exclude_admin1.contains(a))
@@ -529,13 +642,20 @@ fn in_region(p: &Place, r: &Rule) -> bool {
 
 /// Override rules whose region holds the place and whose [from, to) holds the local clock time.
 pub fn matching_rules(p: &Place, local: i64) -> Vec<&'static Rule> {
-    rules().iter().filter(|r| in_region(p, r) && r.from.is_none_or(|f| local >= f) && r.to.is_none_or(|t| local < t)).collect()
+    rules()
+        .iter()
+        .filter(|r| in_region(p, r) && r.from.is_none_or(|f| local >= f) && r.to.is_none_or(|t| local < t))
+        .collect()
 }
 
 /// Rule boundaries (clock changes) within 3 h: the exact switch hour is rarely recorded.
 fn near_boundary(p: &Place, local: i64) -> Vec<(i64, &'static Rule)> {
-    rules().iter().filter(|r| in_region(p, r))
-        .flat_map(|r| [r.from, r.to].into_iter().flatten().filter(move |&w| (w - local).abs() <= 3 * 3600).map(move |w| (w, r)))
+    rules()
+        .iter()
+        .filter(|r| in_region(p, r))
+        .flat_map(|r| {
+            [r.from, r.to].into_iter().flatten().filter(move |&w| (w - local).abs() <= 3 * 3600).map(move |w| (w, r))
+        })
         .collect()
 }
 
@@ -560,7 +680,10 @@ fn parse_offset(v: Override, p: &Place) -> Result<i64, String> {
         Override::Text(s) => s,
     };
     let b = s.as_bytes();
-    let ok = matches!(b.len(), 6 | 9) && (b[0] == b'+' || b[0] == b'-') && b[3] == b':' && (b.len() == 6 || b[6] == b':')
+    let ok = matches!(b.len(), 6 | 9)
+        && (b[0] == b'+' || b[0] == b'-')
+        && b[3] == b':'
+        && (b.len() == 6 || b[6] == b':')
         && [1, 2, 4, 5, 7, 8].iter().all(|&i| i >= b.len() || b[i].is_ascii_digit());
     if !ok {
         return Err(format!("bad offset {s:?}"));
@@ -616,12 +739,25 @@ fn cand(local: i64, offset: i64, zone_name: String, source_rule: String) -> Read
 }
 
 fn rule_cand(local: i64, r: &Rule, p: &Place) -> Reading {
-    cand(local, parse_offset(Override::Text(&r.offset), p).expect("rule offset"), r.zone_name.clone(), format!("override:{}", r.id))
+    cand(
+        local,
+        parse_offset(Override::Text(&r.offset), p).expect("rule offset"),
+        r.zone_name.clone(),
+        format!("override:{}", r.id),
+    )
 }
 
 fn done(c: Reading, warnings: Vec<String>, alternatives: Vec<Reading>, status: &'static str) -> ToUt {
-    ToUt { jd_ut: Some(c.jd_ut), utc: Some(c.utc), offset: Some(c.offset), zone_name: c.zone_name, source_rule: c.source_rule,
-           warnings, alternatives, status }
+    ToUt {
+        jd_ut: Some(c.jd_ut),
+        utc: Some(c.utc),
+        offset: Some(c.offset),
+        zone_name: c.zone_name,
+        source_rule: c.source_rule,
+        warnings,
+        alternatives,
+        status,
+    }
 }
 
 /// IANA reading(s) of a wall-clock time: one, or two at a DST fold/gap.
@@ -652,18 +788,24 @@ fn iana_candidates(local: i64, p: &Place) -> Result<(Vec<Reading>, &'static str)
 /// Wall-clock birth time at a place -> UT. See tools/atlas.py to_ut.
 pub fn to_ut(local: i64, p: &Place, ovr: Option<Override>) -> Result<ToUt, String> {
     if let Some(o) = ovr {
-        let rule = match o { Override::Text(s) => rules().iter().find(|r| r.id == s), _ => None };
+        let rule = match o {
+            Override::Text(s) => rules().iter().find(|r| r.id == s),
+            _ => None,
+        };
         let c = match (rule, o) {
             (Some(r), _) => rule_cand(local, r, p),
-            (None, Override::Text("LMT")) => cand(local, lmt_offset(p.lon), "LMT (place longitude)".into(), "manual:LMT".into()),
+            (None, Override::Text("LMT")) => {
+                cand(local, lmt_offset(p.lon), "LMT (place longitude)".into(), "manual:LMT".into())
+            }
             _ => {
                 let off = parse_offset(o, p)?;
                 cand(local, off, format!("UTC{}", fmt_offset(off)), "manual:offset".into())
             }
         };
         let warnings = match rule {
-            Some(r) if !matching_rules(p, local).iter().any(|m| m.id == r.id) =>
-                vec![format!("Rule {} does not normally apply to this place/date; used because requested.", r.id)],
+            Some(r) if !matching_rules(p, local).iter().any(|m| m.id == r.id) => {
+                vec![format!("Rule {} does not normally apply to this place/date; used because requested.", r.id)]
+            }
             _ => vec![],
         };
         return Ok(done(c, warnings, vec![], "manual"));
@@ -674,28 +816,46 @@ pub fn to_ut(local: i64, p: &Place, ovr: Option<Override>) -> Result<ToUt, Strin
     let matched = matching_rules(p, local);
     let has_default = matched.iter().any(|r| r.default);
     let near = near_boundary(p, local);
-    let near_cands: Vec<Reading> = near.iter().filter(|(_, r)| !matched.iter().any(|m| m.id == r.id))
-        .map(|(_, r)| rule_cand(local, r, p)).collect();
+    let near_cands: Vec<Reading> = near
+        .iter()
+        .filter(|(_, r)| !matched.iter().any(|m| m.id == r.id))
+        .map(|(_, r)| rule_cand(local, r, p))
+        .collect();
     if (status == "ambiguous" || status == "nonexistent") && !has_default {
-        let what = if status == "ambiguous" { "occurs twice (clocks were set back)" }
-                   else { "never occurred on the clock (clocks were set forward)" };
+        let what = if status == "ambiguous" {
+            "occurs twice (clocks were set back)"
+        } else {
+            "never occurred on the clock (clocks were set forward)"
+        };
         warnings.push(format!("{} {what} in {}; choose one of the alternatives.", fmt_minute(local), p.tz));
         warnings.extend(matched.iter().map(|r| r.warning.clone()));
         let offs: Vec<i64> = cands.iter().map(|c| c.offset).collect();
         let mut alternatives = cands;
         alternatives.extend(near_cands.into_iter().filter(|c| !offs.contains(&c.offset)));
-        return Ok(ToUt { jd_ut: None, utc: None, offset: None, zone_name: p.tz.clone(), source_rule: format!("iana:{}", p.tz),
-                         warnings, alternatives, status });
+        return Ok(ToUt {
+            jd_ut: None,
+            utc: None,
+            offset: None,
+            zone_name: p.tz.clone(),
+            source_rule: format!("iana:{}", p.tz),
+            warnings,
+            alternatives,
+            status,
+        });
     }
     if status == "lmt" {
-        warnings.push("Before standard time here: using local mean time of the place's longitude; \
-                       the alternative is the IANA zone city's LMT.".into());
+        warnings.push(
+            "Before standard time here: using local mean time of the place's longitude; \
+                       the alternative is the IANA zone city's LMT."
+                .into(),
+        );
     }
     let mut it = cands.into_iter();
     let (mut primary, mut alts): (Reading, Vec<Reading>) = (it.next().unwrap(), it.collect());
     for r in &matched {
         let c = rule_cand(local, r, p);
-        if r.default { // later (more specific) default rules win
+        if r.default {
+            // later (more specific) default rules win
             alts.insert(0, std::mem::replace(&mut primary, c));
         } else {
             alts.push(c);
@@ -704,12 +864,25 @@ pub fn to_ut(local: i64, p: &Place, ovr: Option<Override>) -> Result<ToUt, Strin
     }
     alts.extend(near_cands);
     for (when, r) in &near {
-        warnings.push(format!("Within 3 h of a clock change at {} ({}); the exact hour of the switch is not well recorded, \
-                               so check the alternatives.", fmt_minute(*when), r.id));
+        warnings.push(format!(
+            "Within 3 h of a clock change at {} ({}); the exact hour of the switch is not well recorded, \
+                               so check the alternatives.",
+            fmt_minute(*when),
+            r.id
+        ));
     }
     let mut seen = vec![primary.offset];
-    let uniq: Vec<Reading> = alts.into_iter().filter(|a| !seen.contains(&a.offset) && { seen.push(a.offset); true }).collect();
-    if (!uniq.is_empty() && status == "ok") || status == "ambiguous" || status == "nonexistent" { // a default rule settled the gap/fold
+    let uniq: Vec<Reading> = alts
+        .into_iter()
+        .filter(|a| {
+            !seen.contains(&a.offset) && {
+                seen.push(a.offset);
+                true
+            }
+        })
+        .collect();
+    if (!uniq.is_empty() && status == "ok") || status == "ambiguous" || status == "nonexistent" {
+        // a default rule settled the gap/fold
         status = "uncertain";
     }
     Ok(done(primary, warnings, uniq, status))
@@ -733,10 +906,21 @@ pub struct FromUt {
 /// UTC (naive seconds; see utc_from_jd) -> local wall-clock time at the place, applying the same default rules
 /// as to_ut, so from_ut(to_ut(t)) gives t back.
 pub fn from_ut(utc: i64, p: &Place, ovr: Option<Override>) -> Result<FromUt, String> {
-    let lr = |off: i64, zone_name: String, source_rule: String| LocalReading { local: utc + off, offset: off, zone_name, source_rule };
+    let lr = |off: i64, zone_name: String, source_rule: String| LocalReading {
+        local: utc + off,
+        offset: off,
+        zone_name,
+        source_rule,
+    };
     if let Some(o) = ovr {
-        let rule = match o { Override::Text(s) => rules().iter().find(|r| r.id == s), _ => None };
-        let off = match rule { Some(r) => parse_offset(Override::Text(&r.offset), p)?, None => parse_offset(o, p)? };
+        let rule = match o {
+            Override::Text(s) => rules().iter().find(|r| r.id == s),
+            _ => None,
+        };
+        let off = match rule {
+            Some(r) => parse_offset(Override::Text(&r.offset), p)?,
+            None => parse_offset(o, p)?,
+        };
         let name = rule.map_or_else(|| format!("UTC{}", fmt_offset(off)), |r| r.zone_name.clone());
         return Ok(FromUt { reading: lr(off, name, "manual".into()), warnings: vec![], alternatives: vec![] });
     }
@@ -768,8 +952,21 @@ mod tests {
     use super::*;
 
     fn place(id: i64, admin1: &str, country: &str, lat: f64, lon: f64, tz: &str) -> Place {
-        Place { id, name: String::new(), admin1: Some(admin1.into()), admin2: None, country: Some(country.into()), lat, lon,
-                elevation: None, population: 0, tz: tz.into(), matched: None, name_hi: None, admin1_hi: None }
+        Place {
+            id,
+            name: String::new(),
+            admin1: Some(admin1.into()),
+            admin2: None,
+            country: Some(country.into()),
+            lat,
+            lon,
+            elevation: None,
+            population: 0,
+            tz: tz.into(),
+            matched: None,
+            name_hi: None,
+            admin1_hi: None,
+        }
     }
     const H: i64 = 3600;
 
@@ -792,11 +989,18 @@ mod tests {
         let r = to_ut(naive(2023, 3, 12, 2, 30, 0), &ny, None).unwrap(); // after the last transition: POSIX rule
         assert_eq!((r.status, r.alternatives.len()), ("nonexistent", 2));
         let r = to_ut(naive(2045, 11, 5, 1, 30, 0), &ny, None).unwrap();
-        assert_eq!((r.status, r.alternatives.iter().map(|a| a.offset).collect::<Vec<_>>()), ("ambiguous", vec![-4 * H, -5 * H]));
+        assert_eq!(
+            (r.status, r.alternatives.iter().map(|a| a.offset).collect::<Vec<_>>()),
+            ("ambiguous", vec![-4 * H, -5 * H])
+        );
         assert_eq!(to_ut(naive(1883, 11, 18, 12, 1, 0), &ny, None).unwrap().status, "ambiguous"); // LMT fold
         let r = to_ut(naive(1984, 8, 15, 10, 30, 0), &delhi, None).unwrap();
         assert!((r.jd_ut.unwrap() - (2445927.5 + 5.0 / 24.0)).abs() < 1e-9);
-        for (p, t) in [(&mumbai, naive(1930, 5, 5, 5, 55, 0)), (&kolkata, naive(1940, 1, 1, 23, 59, 0)), (&ny, naive(2023, 7, 1, 12, 0, 0))] {
+        for (p, t) in [
+            (&mumbai, naive(1930, 5, 5, 5, 55, 0)),
+            (&kolkata, naive(1940, 1, 1, 23, 59, 0)),
+            (&ny, naive(2023, 7, 1, 12, 0, 0)),
+        ] {
             let r = to_ut(t, p, None).unwrap();
             assert_eq!(from_ut(utc_from_jd(r.jd_ut.unwrap()), p, None).unwrap().reading.local, t);
         }
@@ -809,13 +1013,17 @@ mod tests {
 
     #[test]
     fn search_if_db_present() {
-        let path = std::env::var("ATLAS_DB").unwrap_or(concat!(env!("CARGO_MANIFEST_DIR"), "/../data/geo/places_ship.sqlite").into());
+        let path = std::env::var("ATLAS_DB")
+            .unwrap_or(concat!(env!("CARGO_MANIFEST_DIR"), "/../data/geo/places_ship.sqlite").into());
         let Ok(a) = Atlas::open(&path) else { return };
         let Ok(hits) = a.search("Bombay", Some("in"), 10) else { return }; // no DB in a fresh checkout
         assert_eq!((hits[0].id, hits[0].matched.as_deref()), (1275339, Some("Bombay")));
         assert_eq!(a.resolve(1275339).unwrap().unwrap().admin1.as_deref(), Some("Maharashtra"));
         let jaipur = &a.search("जयपुर", None, 5).unwrap()[0];
-        assert_eq!((jaipur.id, jaipur.name_hi.as_deref(), jaipur.admin1_hi.as_deref()), (1269515, Some("जयपुर"), Some("राजस्थान")));
+        assert_eq!(
+            (jaipur.id, jaipur.name_hi.as_deref(), jaipur.admin1_hi.as_deref()),
+            (1269515, Some("जयपुर"), Some("राजस्थान"))
+        );
         assert_eq!(a.search("जयपु", Some("IN"), 1).unwrap()[0].id, 1269515); // typing: a prefix finds it
         assert!(a.search("लंदन", None, 3).unwrap().iter().any(|p| p.name == "London"));
     }

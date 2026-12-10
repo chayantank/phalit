@@ -104,7 +104,7 @@ Widget pane(L l, ViewId v, Focused f, ChartDb db, {Widget Function()? compare}) 
   _ => views(l, db)[v.index].$2(f),
 };
 
-/// Decision 6: the settings each chart shows and one key changes, with the values a key cycles through.
+/// The settings each chart shows and one key changes, with the values a key cycles through.
 const _options = {
   Act.ayanamsa: ('ayanamsa', ['lahiri', 'kp_new', 'kp_old', 'raman']),
   Act.node: ('node', ['mean', 'true']),
@@ -191,7 +191,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
   @override
   void initState() {
     super.initState();
-    openNow(); // spec G10: never an empty start
+    openNow(); // never an empty start
     FocusManager.instance.addListener(_keepKeys);
   }
 
@@ -220,7 +220,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
         open[i].rec = c;
         focus = i;
       } else {
-        open.add(OpenChart(c)..style = widget.settings.chartStyle); // daily-flow hook: default style (decision 5)
+        open.add(OpenChart(c)..style = widget.settings.chartStyle); // daily-flow hook: default style
         focus = open.length - 1;
       }
       selected = null;
@@ -268,7 +268,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     tz: r.tzZone,
   );
 
-  /// Spec G10 / P1-21: the chart for now at the home place, at once; F2 turns it into a saved chart.
+  /// The chart for now at the home place, at once; F2 turns it into a saved chart.
   void openNow() {
     final i = open.indexWhere((o) => o.rec.kind == 'now');
     void go() {
@@ -285,7 +285,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     mounted ? setState(go) : go();
   }
 
-  /// The natal charts open now, for F8 after a restart (research 3.4).
+  /// The natal charts open now, for F8 after a restart.
   void _saveSession() => db.setSetting(
     'session',
     [
@@ -300,7 +300,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     setState(() => cursor = utc.toUtc());
   }
 
-  /// Saves a chart's profile and settings (decision 6), unless it is the Now chart (it lives only in the window): only
+  /// Saves a chart's profile and settings, unless it is the Now chart (it lives only in the window): only
   /// those two onto the stored record, so a stale open copy never writes back over edits made in the database or an
   /// import, nor un-trashes a chart.
   void _persist(ChartRecord r) {
@@ -583,7 +583,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     );
   }
 
-  /// One setting of the focused chart, for this chart only and saved with it (decision 6).
+  /// One setting of the focused chart, for this chart only and saved with it.
   void setOption(Act a, String value) {
     final c = current?.parent ?? current;
     if (c == null || form != null) return;
@@ -638,8 +638,8 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     ChartStyle.east => l.styleEast,
   };
 
-  /// A varga key or command: the varga panel (the D9 panel) shows D[n]; the Lagna chart never changes (desktop
-  /// audit N-P1-1). A layout without a varga panel shows it in its chart panel.
+  /// A varga key or command: the varga panel (the D9 panel) shows D[n]; the Lagna chart never changes.
+  /// A layout without a varga panel shows it in its chart panel.
   void showVarga(int n) {
     final c = current;
     if (c == null) return;
@@ -924,8 +924,8 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
   Widget build(BuildContext context) {
     final w = MediaQuery.sizeOf(context).width;
     final c = current;
-    // rebuilt when a screen over the workspace closes, so the rail lists what it changed (import, database: audit
-    // N-P1-5)
+    // rebuilt when a screen over the workspace closes, so the rail lists what it changed (import,
+    // database)
     final onTop = ModalRoute.isCurrentOf(context) ?? true;
     if (onTop && !_onTop) _reload();
     _onTop = onTop;
@@ -1087,7 +1087,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
         timeBar(l),
       ],
     );
-    // spec F2: the Now chart behind a new form is greyed until the form gives a complete chart
+    // the Now chart behind a new form is greyed until the form gives a complete chart
     if (preview && !formValid) content = Opacity(opacity: 0.45, child: IgnorePointer(child: content));
     return Scaffold(
       backgroundColor: tok.canvas,
@@ -1208,7 +1208,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
 
   // ------------------------------------------------------------------ chrome
 
-  /// A labelled button; its name and key in the tooltip (UX review r2 F-8: no key caps in the chrome, except the
+  /// A labelled button; its name and key in the tooltip (no key caps in the chrome, except the
   /// search pill's [cap]).
   Widget _button(
     IconData icon,
@@ -1243,7 +1243,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     ),
   );
 
-  /// Spec §4.0 rail: brand and search; birth data of the focused chart (✎ F2); open charts with derived ones nested;
+  /// The rail: brand and search; birth data of the focused chart (✎ F2); open charts with derived ones nested;
   /// recent charts; the database and settings. While a form is open the rail holds the form (300 px).
   Widget _rail(L l) {
     final tok = context.tokens;
@@ -1431,7 +1431,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
                         focus = i;
                         selected = null;
                       }),
-                      // UX review r2 F-21: a 32 px avatar with the initials; an icon for the Now and derived charts
+                      // a 32 px avatar with the initials; an icon for the Now and derived charts
                       child: Container(
                         height: 40,
                         alignment: Alignment.center,
@@ -1580,8 +1580,8 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
   }
 
   /// A header chip: the setting's value only, its name, key and [lock] reason in the tooltip and
-  /// Semantics. [lock]: a view on screen computes with a fixed value of this setting (KP; the Lahiri views, whose
-  /// banner this replaces: F-9).
+  /// Semantics. [lock]: a view on screen computes with a fixed value of this setting (KP; the Lahiri views, which
+  /// say so here instead of in a banner).
   Widget _chip(StripItem i, {String? lock}) {
     final t = context.tokens;
     final tt = Theme.of(context).textTheme;
@@ -1796,9 +1796,9 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     );
   }
 
-  /// Spec §4.0 chart header. Line 1: name, sex and accuracy, and the birth line when the rail does not show it (UX
-  /// review r2 F-8). Line 2: the running dasha and the settings chips. Right: Edit, Transit, Report, Present, ⚙.
-  /// Below 860 px of window height all of it is one row, the birth line in the name's tooltip (F-1: room for the
+  /// Chart header. Line 1: name, sex and accuracy, and the birth line when the rail does not show it.
+  /// Line 2: the running dasha and the settings chips. Right: Edit, Transit, Report, Present, ⚙.
+  /// Below 860 px of window height all of it is one row, the birth line in the name's tooltip (room for the
   /// panels' bottom row).
   Widget _header(L l, Focused f, {bool preview = false}) {
     final tok = context.tokens;

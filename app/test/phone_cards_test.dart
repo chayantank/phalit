@@ -60,7 +60,7 @@ void main() {
       ..clear()
       ..addAll(saved));
     await _app(t);
-    final card = find.byKey(const ValueKey('runningCard')); // the running dasha, no period list (F-3)
+    final card = find.byKey(const ValueKey('runningCard')); // the running dasha, no period list
     expect(card, findsOneWidget); // the dasha card under the chart
     expect(find.byType(PanelHost), findsWidgets);
     expect(t.getRect(card).top, greaterThan(t.getRect(find.byType(ChartPanel)).bottom));

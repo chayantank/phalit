@@ -309,7 +309,7 @@ mixin TimeCursor<T extends StatefulWidget> on State<T> {
       ),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (r != null)
-          // spec F6: the yellow "Rectifying" banner
+          // the yellow "Rectifying" banner
           Container(
             color: tok.warnBg,
             padding: const EdgeInsets.symmetric(horizontal: Space.m),

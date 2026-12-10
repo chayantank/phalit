@@ -183,7 +183,7 @@ void main() {
     final s = _settings('en', true);
     expect(utf8.decode(s.practiceLogoOrMonogram()), contains('>DJ</text>'));
     s.monogramStyle = MonogramStyle.disc;
-    // Latin initials only, even with a Hindi name set (owner decision)
+    // Latin initials only, even with a Hindi name set
     expect(utf8.decode(s.practiceLogoOrMonogram()), monogramSvg(MonogramStyle.disc, 'DJ', ''));
     s.practiceLogo = Uint8List.fromList([1]);
     expect(s.practiceLogoOrMonogram().toList(), [1], reason: 'an uploaded logo wins');

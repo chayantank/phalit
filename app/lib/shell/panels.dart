@@ -23,8 +23,8 @@ class OpenChart {
   ChartRecord rec;
   final OpenChart? parent;
   int varga = 9; // the second chart
-  int focusVarga = 1; // the focus chart: number keys (research 3.4)
-  ChartStyle style = ChartStyle.north; // F2 / N / S / E keys (design 0.5)
+  int focusVarga = 1; // the focus chart: number keys
+  ChartStyle style = ChartStyle.north; // F2 / N / S / E keys
 }
 
 /// What the Inspector shows: a body ('lagna', 'sun' ...), a house 1-12, or a running dasha level (0 maha ...).
@@ -44,8 +44,7 @@ class Focused {
   }) : profile = _profile(chart) {
     final r = chart.rec;
     final jd = chart.parent != null ? jdFromUtc(cursor) : r.jdUt;
-    // every rebuild makes a Focused per open chart (rail, header, panels): the same inputs compute once (code review
-    // r1b P1-12)
+    // every rebuild makes a Focused per open chart (rail, header, panels): the same inputs compute once
     final key = (engine, jd, r.lat, r.lon, profile.ayanamsa, profile.trueNode, jdFromUtc(cursor), profile.year);
     try {
       view = _views[key] ??= engine.compute(
@@ -483,7 +482,7 @@ Map<String, String> dignities(Focused f) {
 }
 
 /// D1 chart markers per row of [f] (lagna first, empty): ℞ (not the nodes), combust, exalted / debilitated, own sign
-/// (own or moolatrikona), vargottama (the same sign in D9). Spec §6, decision G.
+/// (own or moolatrikona), vargottama (the same sign in D9).
 List<Set<BodyState>> chartMarks(Focused f) {
   final rows = f.rows;
   final dig = dignities(f);
@@ -591,7 +590,7 @@ class PositionsPanel extends StatelessWidget {
   }
 }
 
-/// The natal D1 with the transits at the time cursor in its houses (spec §4.2 Transit: one chart, transit labels
+/// The natal D1 with the transits at the time cursor in its houses (one chart, transit labels
 /// italic and prefixed t), and the cursor's moment under it.
 class TransitChartPanel extends StatelessWidget {
   const TransitChartPanel(this.f, {super.key});

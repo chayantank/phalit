@@ -250,7 +250,7 @@
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIV p. 66 item 27}
   text: 'Balarishta pattern with the Moon at its mrityubhaga degree in a kendra or the 8th: points to health risk during infancy.'
-  text_hi: 'केंद्र या आठवें भाव में मृत्युभाग अंश पर स्थित चन्द्र के साथ बालारिष्ट संयोग: शैशवावस्था में स्वास्थ्य-जोखिम की
+  text_hi: 'केंद्र या आठवें भाव में मृत्युभाग अंश पर स्थित चंद्र के साथ बालारिष्ट संयोग: शैशवावस्था में स्वास्थ्य-जोखिम की
     ओर संकेत करता है।'
   hi_status: draft
 - id: raman_balarishta_cancel_jupiter_lagna
@@ -892,7 +892,7 @@
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 80}
   text: For a Cancer ascendant, Mars placed in a trikona or the 10th alongside the Moon or Jupiter confers renown.
-  text_hi: कर्क लग्न के लिए त्रिकोण या दसवें भाव में चन्द्र या गुरु के साथ स्थित मंगल ख्याति प्रदान करता है।
+  text_hi: कर्क लग्न के लिए त्रिकोण या दसवें भाव में चंद्र या गुरु के साथ स्थित मंगल ख्याति प्रदान करता है।
   hi_status: draft
 - id: raman_leo_venus_jupiter_no_rajayoga
   topic: status
@@ -1862,8 +1862,8 @@
         min: 1
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 95}
-  text: Indicates progeny with certainty.
-  text_hi: निश्चित रूप से संतान का संकेत देता है।
+  text: A strong indication of progeny.
+  text_hi: संतान का प्रबल संकेत देता है।
   hi_status: draft
   note: to confirm
 - id: raman_h5_hemmed_jupiter_malefic
@@ -2453,8 +2453,8 @@
     - joined: {point: lord_8, with: natural_malefics, min: 1}
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
-  text: Classical indicator of a short life span.
-  text_hi: अल्प आयु का शास्त्रीय संकेत।
+  text: A traditional indicator of a short life span given by Raman.
+  text_hi: रमन द्वारा बताया गया अल्प आयु का पारंपरिक संकेत।
   hi_status: draft
 - id: raman_h8_lords_1_8_in_6
   topic: longevity
@@ -2474,8 +2474,8 @@
         in: [6]
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
-  text: Classical indicator of a short life span.
-  text_hi: अल्प आयु का शास्त्रीय संकेत।
+  text: A traditional indicator of a short life span given by Raman.
+  text_hi: रमन द्वारा बताया गया अल्प आयु का पारंपरिक संकेत।
   hi_status: draft
 - id: raman_h8_lords_1_8_together_good_house
   topic: longevity
@@ -2494,8 +2494,8 @@
         in: [1, 2, 4, 5, 7, 9, 10, 11]
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
-  text: Classical indicator of a long life span.
-  text_hi: दीर्घ आयु का शास्त्रीय संकेत।
+  text: A traditional indicator of a long life span given by Raman.
+  text_hi: रमन द्वारा बताया गया दीर्घ आयु का पारंपरिक संकेत।
   hi_status: draft
 - id: raman_h8_all_malefics_8th
   topic: longevity
@@ -2512,8 +2512,8 @@
       min: 3
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
-  text: Classical indicator of a short life span.
-  text_hi: अल्प आयु का शास्त्रीय संकेत।
+  text: A traditional indicator of a short life span given by Raman.
+  text_hi: रमन द्वारा बताया गया अल्प आयु का पारंपरिक संकेत।
   hi_status: draft
 - id: raman_h8_benefics_kendras_lord1_benefic_jupiter
   topic: longevity
@@ -2531,8 +2531,8 @@
         min: 1
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
-  text: Classical indicator of a long life span.
-  text_hi: दीर्घ आयु का शास्त्रीय संकेत।
+  text: A traditional indicator of a long life span given by Raman.
+  text_hi: रमन द्वारा बताया गया दीर्घ आयु का पारंपरिक संकेत।
   hi_status: draft
 - id: raman_h8_lords_1_8_10_saturn_kendra
   topic: longevity
@@ -2547,8 +2547,8 @@
     - house_of: {planet: saturn, from: lagna, in: kendra}
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 99}
-  text: Classical indicator of a long life span.
-  text_hi: दीर्घ आयु का शास्त्रीय संकेत।
+  text: A traditional indicator of a long life span given by Raman.
+  text_hi: रमन द्वारा बताया गया दीर्घ आयु का पारंपरिक संकेत।
   hi_status: draft
 - id: raman_h8_benefics_aspect_8th
   topic: wealth
@@ -3770,8 +3770,8 @@
     - aspected_by: {target: house_8, by: natural_malefics, min: 1}
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 12}
-  text: In a woman's chart, a classical indication of widowhood.
-  text_hi: स्त्री की कुंडली में, वैधव्य का शास्त्रीय संकेत।
+  text: In a woman's chart, a traditional indication of widowhood given by Raman.
+  text_hi: स्त्री की कुंडली में, रमन द्वारा बताया गया वैधव्य का पारंपरिक संकेत।
   hi_status: draft
 - id: raman_female_lord7_saturn_mars_aspect
   topic: marriage
@@ -3792,8 +3792,8 @@
         min: 1
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 13}
-  text: In a woman's chart, a classical indication of widowhood.
-  text_hi: स्त्री की कुंडली में, वैधव्य का शास्त्रीय संकेत।
+  text: In a woman's chart, a traditional indication of widowhood given by Raman.
+  text_hi: स्त्री की कुंडली में, रमन द्वारा बताया गया वैधव्य का पारंपरिक संकेत।
   hi_status: draft
 - id: raman_female_rahu_moon_8
   topic: marriage
@@ -3812,8 +3812,8 @@
     - aspected_by: {target: house_8, by: natural_malefics, min: 1}
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 14}
-  text: In a woman's chart, a classical indication of widowhood.
-  text_hi: स्त्री की कुंडली में, वैधव्य का शास्त्रीय संकेत।
+  text: In a woman's chart, a traditional indication of widowhood given by Raman.
+  text_hi: स्त्री की कुंडली में, रमन द्वारा बताया गया वैधव्य का पारंपरिक संकेत।
   hi_status: draft
 - id: raman_female_lords_1_8_in_12
   topic: marriage
@@ -3835,8 +3835,8 @@
     - aspected_by: {target: house_8, by: natural_malefics, min: 1}
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 229 item 16}
-  text: In a woman's chart, a classical indication of widowhood.
-  text_hi: स्त्री की कुंडली में, वैधव्य का शास्त्रीय संकेत।
+  text: In a woman's chart, a traditional indication of widowhood given by Raman.
+  text_hi: स्त्री की कुंडली में, रमन द्वारा बताया गया वैधव्य का पारंपरिक संकेत।
   hi_status: draft
 - id: raman_female_7th_hemmed
   topic: marriage
@@ -3861,8 +3861,8 @@
     - aspected_by: {target: house_7, by: natural_benefics, max: 0}
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 229 item 17}
-  text: In a woman's chart, a classical indication of widowhood.
-  text_hi: स्त्री की कुंडली में, वैधव्य का शास्त्रीय संकेत।
+  text: In a woman's chart, a traditional indication of widowhood given by Raman.
+  text_hi: स्त्री की कुंडली में, रमन द्वारा बताया गया वैधव्य का पारंपरिक संकेत।
   hi_status: draft
 - id: raman_sun_in_1
   topic: personality
@@ -4134,7 +4134,7 @@
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
   text: Points to comfort, learning and domestic happiness; risk to the mother when malefics conjoin the Moon.
-  text_hi: सुख, विद्या और गृह-सुख की ओर संकेत करता है; पाप ग्रह चन्द्र से युति करें तो माता के लिए संकट।
+  text_hi: सुख, विद्या और गृह-सुख की ओर संकेत करता है; पाप ग्रह चंद्र से युति करें तो माता के लिए संकट।
   hi_status: draft
   note: to confirm
 - id: raman_moon_in_5
@@ -5155,7 +5155,7 @@
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 120}
   text: Points to unhappiness and sudden losses; risk to the mother when the Moon conjoins.
-  text_hi: दुःख और आकस्मिक हानियों की ओर संकेत करता है; चन्द्र की युति हो तो माता के लिए संकट।
+  text_hi: दुःख और आकस्मिक हानियों की ओर संकेत करता है; चंद्र की युति हो तो माता के लिए संकट।
   hi_status: draft
   note: to confirm
 - id: raman_saturn_in_5

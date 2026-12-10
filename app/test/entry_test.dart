@@ -93,7 +93,7 @@ void main() {
     await t.pump();
     await t.tap(find.text('go'));
     await t.pumpAndSettle();
-    expect(find.text('Pune, Maharashtra'), findsNothing); // desktop audit P1-8: not silently pre-filled
+    expect(find.text('Pune, Maharashtra'), findsNothing); // not silently pre-filled
     await t.tap(find.text('Same as last: Pune, Maharashtra'));
     await t.pumpAndSettle();
     expect(find.text('Pune, Maharashtra'), findsOneWidget);

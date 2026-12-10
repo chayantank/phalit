@@ -1,4 +1,4 @@
-/// Dashas (design 3.7): system picker, a tree drillable to 5 levels with the running period marked at the time
+/// Dashas: system picker, a tree drillable to 5 levels with the running period marked at the time
 /// cursor, and jumps to a period's start or end.
 library;
 
@@ -219,7 +219,7 @@ class _DashaViewState extends State<DashaView> {
       }),
     );
     final second = _secondCard(context, l, t, prepared);
-    // Spec §4.2 Dasha: tree 44 % | timeline over the second system; stacked in narrow panes and on phones.
+    // tree 44 % | timeline over the second system; stacked in narrow panes and on phones.
     return LayoutBuilder(
       builder: (context, c) {
         if (c.maxWidth >= 900) {

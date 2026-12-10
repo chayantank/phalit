@@ -12,7 +12,7 @@ import 'package:flutter/widgets.dart';
 
 import 'glossary.g.dart';
 
-/// Decision 3: English names ("Jupiter") or Sanskrit names ("Guru") in the English UI. The Hindi UI always uses the
+/// English names ("Jupiter") or Sanskrit names ("Guru") in the English UI. The Hindi UI always uses the
 /// Hindi (Devanagari) names.
 enum Names { english, sanskrit }
 

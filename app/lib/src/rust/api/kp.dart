@@ -221,14 +221,19 @@ class KpEventInfo {
   /// "ksk" first when KSK defines the event, then secondary authors.
   final List<String> authors;
 
+  /// Death, self-harm, abortion, violence and the like (kp_events::SENSITIVE): hidden unless the user asks.
+  final bool sensitive;
+
   const KpEventInfo({
     required this.id,
     required this.secondary,
     required this.authors,
+    required this.sensitive,
   });
 
   @override
-  int get hashCode => id.hashCode ^ secondary.hashCode ^ authors.hashCode;
+  int get hashCode =>
+      id.hashCode ^ secondary.hashCode ^ authors.hashCode ^ sensitive.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -237,7 +242,8 @@ class KpEventInfo {
           runtimeType == other.runtimeType &&
           id == other.id &&
           secondary == other.secondary &&
-          authors == other.authors;
+          authors == other.authors &&
+          sensitive == other.sensitive;
 }
 
 class KpHouseSignificators {
@@ -274,7 +280,7 @@ class KpInput {
   /// Include KSK's level 5 (conjoined or aspecting).
   final bool level5;
 
-  /// "kp_new" (default), "kp_old" or "lahiri" (KP_SOURCES §1: the KP variants with a recovered formula, and Lahiri).
+  /// "kp_new" (default), "kp_old" or "lahiri" (the KP variants with a published formula, and Lahiri).
   final String ayanamsa;
   final bool trueNode;
 

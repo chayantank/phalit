@@ -1,7 +1,8 @@
 name: release
 
 # A tag vX.Y.Z builds the Windows installer, the macOS app (zip) and the Android APK, then drafts a GitHub release
-# with install notes and a SHA256SUMS file. The builds are unsigned; the README explains how to open them.
+# with install notes, a SHA256SUMS file and build provenance attestations. The Windows and macOS builds are unsigned
+# (the README explains how to open them); the APK is signed with the release key from the repository secrets.
 on:
   push:
     tags: ['v*']
@@ -24,17 +25,23 @@ jobs:
     outputs:
       name: ${{ steps.v.outputs.name }}
       tag: ${{ steps.v.outputs.tag }}
+      source_tag: ${{ steps.v.outputs.source_tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: v
         run: |
+          pubspec="$(sed -n 's/^version: *\([0-9.]*\).*/\1/p' app/pubspec.yaml)"
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             name="${GITHUB_REF_NAME#v}"
             [[ "$name" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::tag must be vX.Y.Z, got $GITHUB_REF_NAME"; exit 1; }
+            [[ "$name" == "$pubspec" ]] || { echo "::error::tag $GITHUB_REF_NAME does not match pubspec.yaml version $pubspec"; exit 1; }
+            grep -q "^const appVersion = '$name';" app/lib/data/backup.dart \
+              || { echo "::error::appVersion in app/lib/data/backup.dart is not $name"; exit 1; }
             tag="$GITHUB_REF_NAME"
+            echo "source_tag=$tag" >> "$GITHUB_OUTPUT"   # the About page links to this tag's source
           else
             # Manual run: pubspec version + run number; the draft's tag is only created if the draft is published.
-            name="$(sed -n 's/^version: *\([0-9.]*\).*/\1/p' app/pubspec.yaml)-dev.${GITHUB_RUN_NUMBER}"
+            name="$pubspec-dev.${GITHUB_RUN_NUMBER}"
             tag="v$name"
           fi
           echo "name=$name" >> "$GITHUB_OUTPUT"
@@ -61,14 +68,15 @@ jobs:
           cache: true
           pub-cache: true
       # Fat LTO (the Cargo.toml release profile) on purpose: these are the shipped binaries.
-      - run: flutter build windows --release --build-name "$env:VERSION" --build-number ${{ github.run_number }}
+      - run: flutter build windows --release --build-name "$env:VERSION" --build-number ${{ github.run_number }} --dart-define=PHALIT_TAG=${{ needs.version.outputs.source_tag }}
         working-directory: app
       # Flutter does not bundle the MSVC runtime; ship it next to the app so it starts on a clean PC.
       - run: Copy-Item C:\Windows\System32\msvcp140.dll, C:\Windows\System32\vcruntime140.dll, C:\Windows\System32\vcruntime140_1.dll app\build\windows\x64\runner\Release\
       - name: Build installer
         run: |
+          # a pinned Inno Setup, whatever the runner image has
+          choco install innosetup --version=6.7.1 -y --no-progress --force --allow-downgrade; if ($LASTEXITCODE) { exit 1 }
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; if ($LASTEXITCODE) { exit 1 } }
           $script = Get-ChildItem app\windows\installer\*.iss | Select-Object -First 1
           & $iscc "/DAppVersion=$env:VERSION" $script.FullName
           if ($LASTEXITCODE) { exit 1 }
@@ -90,7 +98,7 @@ jobs:
       VERSION: ${{ needs.version.outputs.name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add --toolchain stable aarch64-apple-darwin x86_64-apple-darwin
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           cache-targets: false
@@ -101,7 +109,7 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
           pub-cache: true
-      - run: flutter build macos --release --build-name "$VERSION" --build-number ${{ github.run_number }}
+      - run: flutter build macos --release --build-name "$VERSION" --build-number ${{ github.run_number }} --dart-define=PHALIT_TAG=${{ needs.version.outputs.source_tag }}
         working-directory: app
       - name: Zip the app
         run: |
@@ -140,11 +148,35 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
           pub-cache: true
-      # arm64 only: each extra ABI is another fat-LTO Rust build. Signed with the debug key (no secrets here).
+      # The release key from the repository secrets; app/android/app/build.gradle.kts reads ANDROID_KEYSTORE_PATH and
+      # the passwords. A tag build without them fails; a manual run falls back to the debug key.
+      - name: Release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [[ -z "$KEYSTORE_BASE64" || -z "$ANDROID_KEYSTORE_PASSWORD" || -z "$ANDROID_KEY_ALIAS" || -z "$ANDROID_KEY_PASSWORD" ]]; then
+            if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+              echo "::error::release signing secrets missing (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD)"
+              exit 1
+            fi
+            echo "::warning::signing secrets missing: this manual build is signed with the debug key"
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+      # arm64 only: each extra ABI is another fat-LTO Rust build.
       - name: Build APK
         working-directory: app
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          flutter build apk --release --target-platform android-arm64 --build-name "$VERSION" --build-number ${{ github.run_number }}
+          flutter build apk --release --target-platform android-arm64 --build-name "$VERSION" --build-number ${{ github.run_number }} --dart-define=PHALIT_TAG=${{ needs.version.outputs.source_tag }}
+          rm -f "$RUNNER_TEMP/release.jks"
           mkdir -p ../dist
           cp build/app/outputs/flutter-apk/app-release.apk "../dist/phalit-$VERSION-android-arm64.apk"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -160,11 +192,16 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      id-token: write       # build provenance attestations
+      attestations: write
     steps:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           path: dist
           merge-multiple: true
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
       - name: Checksums and notes
         env:
           VERSION: ${{ needs.version.outputs.name }}
@@ -185,7 +222,8 @@ jobs:
 
           ## Install
 
-          These builds are **not code-signed**, so your system warns you the first time:
+          The Windows and macOS builds are **not code-signed**, so your system warns you the first time. The Android
+          APK is signed with the project's release key but does not come from an app store:
 
           - **Windows:** if SmartScreen says "Windows protected your PC", select **More info**, then **Run anyway**.
           - **macOS:** unzip, move the app to Applications, then right-click it and choose **Open**, and **Open** again.
@@ -195,7 +233,8 @@ jobs:
           ## Verify
 
           Check each file against \`SHA256SUMS\` before opening it, for example \`shasum -a 256 -c SHA256SUMS --ignore-missing\`
-          on macOS or \`Get-FileHash <file> -Algorithm SHA256\` in Windows PowerShell. See the README for details.
+          on macOS or \`Get-FileHash <file> -Algorithm SHA256\` in Windows PowerShell. Each file also has a build
+          provenance attestation: \`gh attestation verify <file> --repo $GITHUB_REPOSITORY\`. See the README for details.
 
           ## Checksums (SHA-256)
 

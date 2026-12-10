@@ -258,7 +258,7 @@
     let of(kind) = groups.filter(g => g.kind == kind)
     section(L("phal"))
     note(L("phal_intro"))
-    if lang == "hi" and groups.any(g => g.readings.any(r => r.hi_draft)) { linebreak(); note(L("phal_draft_note")) }
+    if lang == "hi" and d.spec.draft_notice and groups.any(g => g.readings.any(r => r.hi_draft)) { linebreak(); note(L("phal_draft_note")) }
     set par(justify: lang == "en")
     for g in of("lagna") { sub(L("phal_lagna_sec")); head(L("phal_lagna").replace("{sign}", rashi(g.sign))); body(g) }
     for g in of("nakshatra") { sub(L("phal_nak_sec")); head(L("phal_nak").replace("{nak}", nak(g.nakshatra)).replace("{pada}", str(g.pada))); body(g) }

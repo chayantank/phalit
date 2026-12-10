@@ -398,8 +398,8 @@
   - {book: 'Brihat Samhita', ref: '103.7'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXXIV p. 255'}
   text: >-
-    Expenses rise, friendships can sour and low fevers or fatigue are described. Varahamihira adds that honest, well-
-    conducted effort still bears fruit now, while shortcuts do not. Budget carefully and keep relationships smooth. The
+    Expenses rise, friendships can sour and low fevers or fatigue are described. Varahamihira adds that honest, well-conducted
+    effort still bears fruit now, while shortcuts do not. Budget carefully and keep relationships smooth. The
     Sun stays about a month in each sign, and many ashtakavarga points in the sign soften the result.
   text_hi: >-
     खर्च बढ़ते हैं, मित्रता में खटास आ सकती है और हल्का ज्वर या थकान बताई गई है। वराहमिहिर कहते हैं कि इस समय ईमानदार और
@@ -2406,14 +2406,14 @@
   - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
   - {book: 'Phaladeepika', ref: '26.13 (Mars, as Raman directs)'}
   text: >-
-    A heated, restless phase with low mood and distance from relatives; impulsive actions are best avoided. Ketu's
-    house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
-    Phaladeepika counts the nodes' good houses like the Sun's. The nodes stay about eighteen months in a sign, and many
-    ashtakavarga points in the sign soften the result.
+    A heated, restless phase with low mood and distance from relatives; impulsive actions are best avoided. The
+    nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign soften the result.
   text_hi: >-
-    गरम, बेचैन समय, मन उदास और संबंधियों से दूरी; आवेग में कार्य करने से बचें। केतु के भाववार फल फलदीपिका या बृहत्संहिता
-    में नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है।
-    राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+    गरम, बेचैन समय, मन उदास और संबंधियों से दूरी; आवेग में कार्य करने से बचें। राहु-केतु एक राशि में लगभग अठारह
+    महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  note: >-
+    Ketu's house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
+    Phaladeepika counts the nodes' good houses like the Sun's.
   hi_status: draft
 
 - id: phal_go_ketu_2
@@ -2428,14 +2428,14 @@
   - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
   - {book: 'Phaladeepika', ref: '26.13 (Mars, as Raman directs)'}
   text: >-
-    Harsh words, worry and money going out; speech and valuables need guarding. Ketu's house-by-house results are not
-    given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good
-    houses like the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign
-    soften the result.
+    Harsh words, worry and money going out; speech and valuables need guarding. The nodes stay about eighteen months
+    in a sign, and many ashtakavarga points in the sign soften the result.
   text_hi: >-
-    कठोर वाणी, चिंता और धन का बाहर जाना; वाणी और क़ीमती वस्तुओं की रक्षा करें। केतु के भाववार फल फलदीपिका या बृहत्संहिता
-    में नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है।
-    राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+    कठोर वाणी, चिंता और धन का बाहर जाना; वाणी और क़ीमती वस्तुओं की रक्षा करें। राहु-केतु एक राशि में लगभग अठारह
+    महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  note: >-
+    Ketu's house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
+    Phaladeepika counts the nodes' good houses like the Sun's.
   hi_status: draft
 
 - id: phal_go_ketu_3
@@ -2450,13 +2450,12 @@
   - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
   - {book: 'Phaladeepika', ref: '26.13 (Mars, as Raman directs)'}
   text: >-
-    Courage, success in undertakings and gains are indicated. Ketu's house-by-house results are not given in
-    Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good houses like
-    the Sun's. The nodes stay about eighteen months in a sign.
+    Courage, success in undertakings and gains are indicated. The nodes stay about eighteen months in a sign.
   text_hi: >-
-    साहस, कार्यों में सफलता और लाभ के संकेत हैं। केतु के भाववार फल फलदीपिका या बृहत्संहिता में नहीं दिए गए; रमन केतु को
-    मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है। राहु-केतु एक राशि में लगभग अठारह
-    महीने रहते हैं।
+    साहस, कार्यों में सफलता और लाभ के संकेत हैं। राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं।
+  note: >-
+    Ketu's house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
+    Phaladeepika counts the nodes' good houses like the Sun's.
   hi_status: draft
 
 - id: phal_go_ketu_4
@@ -2471,15 +2470,14 @@
   - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
   - {book: 'Phaladeepika', ref: '26.13 (Mars, as Raman directs)'}
   text: >-
-    Unsettled comfort at home and digestive upsets; family matters need patience. Ketu's house-by-house results are not
-    given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good
-    houses like the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign
-    soften the result.
+    Unsettled comfort at home and digestive upsets; family matters need patience. The nodes stay about eighteen
+    months in a sign, and many ashtakavarga points in the sign soften the result.
   text_hi: >-
-    घरेलू सुख में अस्थिरता और पाचन की गड़बड़ी; पारिवारिक मामलों में धैर्य चाहिए। केतु के भाववार फल फलदीपिका या
-    बृहत्संहिता में नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह
-    गिनती है। राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते
-    हैं।
+    घरेलू सुख में अस्थिरता और पाचन की गड़बड़ी; पारिवारिक मामलों में धैर्य चाहिए। राहु-केतु एक राशि में लगभग अठारह
+    महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  note: >-
+    Ketu's house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
+    Phaladeepika counts the nodes' good houses like the Sun's.
   hi_status: draft
 
 - id: phal_go_ketu_5
@@ -2494,14 +2492,14 @@
   - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
   - {book: 'Phaladeepika', ref: '26.14 (Mars, as Raman directs)'}
   text: >-
-    Worry over children and quarrels with relatives; decisions should not be rushed. Ketu's house-by-house results are
-    not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good
-    houses like the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign
-    soften the result.
+    Worry over children and quarrels with relatives; decisions should not be rushed. The nodes stay about eighteen
+    months in a sign, and many ashtakavarga points in the sign soften the result.
   text_hi: >-
-    संतान की चिंता और संबंधियों से कलह; निर्णय जल्दबाज़ी में न लें। केतु के भाववार फल फलदीपिका या बृहत्संहिता में नहीं
-    दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है। राहु-केतु एक
-    राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+    संतान की चिंता और संबंधियों से कलह; निर्णय जल्दबाज़ी में न लें। राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं,
+    और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  note: >-
+    Ketu's house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
+    Phaladeepika counts the nodes' good houses like the Sun's.
   hi_status: draft
 
 - id: phal_go_ketu_6
@@ -2516,13 +2514,13 @@
   - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
   - {book: 'Phaladeepika', ref: '26.14 (Mars, as Raman directs)'}
   text: >-
-    Disputes end, rivals withdraw and health improves. Ketu's house-by-house results are not given in Phaladeepika or
-    Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good houses like the Sun's. The
-    nodes stay about eighteen months in a sign.
+    Disputes end, rivals withdraw and health improves. The nodes stay about eighteen months in a sign.
   text_hi: >-
-    विवाद समाप्त होते हैं, शत्रु पीछे हटते हैं और स्वास्थ्य सुधरता है। केतु के भाववार फल फलदीपिका या बृहत्संहिता में
-    नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है।
-    राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं।
+    विवाद समाप्त होते हैं, शत्रु पीछे हटते हैं और स्वास्थ्य सुधरता है। राहु-केतु एक राशि में लगभग अठारह महीने रहते
+    हैं।
+  note: >-
+    Ketu's house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
+    Phaladeepika counts the nodes' good houses like the Sun's.
   hi_status: draft
 
 - id: phal_go_ketu_7
@@ -2537,14 +2535,14 @@
   - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
   - {book: 'Phaladeepika', ref: '26.15 (Mars, as Raman directs)'}
   text: >-
-    Misunderstandings with the partner and digestive upsets; small disagreements should not be allowed to grow. Ketu's
-    house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
-    Phaladeepika counts the nodes' good houses like the Sun's. The nodes stay about eighteen months in a sign, and many
-    ashtakavarga points in the sign soften the result.
+    Misunderstandings with the partner and digestive upsets; small disagreements should not be allowed to grow. The
+    nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign soften the result.
   text_hi: >-
-    साझेदार से ग़लतफ़हमियाँ और पाचन की गड़बड़ी; छोटे मतभेदों को बढ़ने न दें। केतु के भाववार फल फलदीपिका या बृहत्संहिता
-    में नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है।
-    राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+    साझेदार से ग़लतफ़हमियाँ और पाचन की गड़बड़ी; छोटे मतभेदों को बढ़ने न दें। राहु-केतु एक राशि में लगभग अठारह महीने
+    रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  note: >-
+    Ketu's house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
+    Phaladeepika counts the nodes' good houses like the Sun's.
   hi_status: draft
 
 - id: phal_go_ketu_8
@@ -2559,14 +2557,14 @@
   - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
   - {book: 'Phaladeepika', ref: '26.15 (Mars, as Raman directs)'}
   text: >-
-    A draining phase with money going out; physical and financial risks are best avoided. Ketu's house-by-house results
-    are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes'
-    good houses like the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign
-    soften the result.
+    A draining phase with money going out; physical and financial risks are best avoided. The nodes stay about
+    eighteen months in a sign, and many ashtakavarga points in the sign soften the result.
   text_hi: >-
-    थका देने वाला समय, धन का बाहर जाना; शारीरिक और आर्थिक जोखिम से बचें। केतु के भाववार फल फलदीपिका या बृहत्संहिता में
-    नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है।
-    राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+    थका देने वाला समय, धन का बाहर जाना; शारीरिक और आर्थिक जोखिम से बचें। राहु-केतु एक राशि में लगभग अठारह महीने रहते
+    हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  note: >-
+    Ketu's house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
+    Phaladeepika counts the nodes' good houses like the Sun's.
   hi_status: draft
 
 - id: phal_go_ketu_9
@@ -2581,14 +2579,14 @@
   - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
   - {book: 'Phaladeepika', ref: '26.15 (Mars, as Raman directs)'}
   text: >-
-    Loss of face and weariness; rest and avoiding conflict with elders help. Ketu's house-by-house results are not given
-    in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good houses like
-    the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign soften the
-    result.
+    Loss of face and weariness; rest and avoiding conflict with elders help. The nodes stay about eighteen months in
+    a sign, and many ashtakavarga points in the sign soften the result.
   text_hi: >-
-    मान-हानि और थकान; विश्राम और बड़ों से टकराव न करना सहायक है। केतु के भाववार फल फलदीपिका या बृहत्संहिता में नहीं दिए
-    गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है। राहु-केतु एक राशि
-    में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+    मान-हानि और थकान; विश्राम और बड़ों से टकराव न करना सहायक है। राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और
+    उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  note: >-
+    Ketu's house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
+    Phaladeepika counts the nodes' good houses like the Sun's.
   hi_status: draft
 
 - id: phal_go_ketu_10
@@ -2603,18 +2601,17 @@
   - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
   - {book: 'Phaladeepika', ref: '26.16 (Mars, as Raman directs)'}
   text: >-
-    The readings differ: good by Phaladeepika's count of the nodes' houses, but Mars here is not. Ketu's house-by-house
-    results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the
-    nodes' good houses like the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in
-    the sign soften the result.
+    A mixed phase: the result depends on the rest of the chart. The nodes stay about eighteen months in a sign, and
+    many ashtakavarga points in the sign soften the result.
   text_hi: >-
-    फल अलग-अलग हैं: फलदीपिका की छाया ग्रहों की गणना से शुभ, पर यहाँ मंगल शुभ नहीं। केतु के भाववार फल फलदीपिका या
-    बृहत्संहिता में नहीं दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह
-    गिनती है। राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते
-    हैं।
-  hi_status: draft
+    मिला-जुला समय: फल कुंडली की बाकी स्थिति पर निर्भर है। राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं, और उस
+    राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
   note: >-
-    PD 26.2 counts the 10th good for the nodes (like the Sun); PD 26.16 gives Mars in the 10th as adverse (Raman: good).
+    The readings differ: good by Phaladeepika's count of the nodes' houses, but Mars here is not. Ketu's house-by-house
+    results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika
+    counts the nodes' good houses like the Sun's. PD 26.2 counts the 10th good for the nodes (like the Sun); PD
+    26.16 gives Mars in the 10th as adverse (Raman: good).
+  hi_status: draft
 
 - id: phal_go_ketu_11
   topic: transit
@@ -2628,13 +2625,12 @@
   - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
   - {book: 'Phaladeepika', ref: '26.16 (Mars, as Raman directs)'}
   text: >-
-    Financial gains, health and success in contests are indicated. Ketu's house-by-house results are not given in
-    Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good houses like
-    the Sun's. The nodes stay about eighteen months in a sign.
+    Financial gains, health and success in contests are indicated. The nodes stay about eighteen months in a sign.
   text_hi: >-
-    आर्थिक लाभ, स्वास्थ्य और प्रतियोगिताओं में सफलता के संकेत हैं। केतु के भाववार फल फलदीपिका या बृहत्संहिता में नहीं
-    दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है। राहु-केतु एक
-    राशि में लगभग अठारह महीने रहते हैं।
+    आर्थिक लाभ, स्वास्थ्य और प्रतियोगिताओं में सफलता के संकेत हैं। राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं।
+  note: >-
+    Ketu's house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
+    Phaladeepika counts the nodes' good houses like the Sun's.
   hi_status: draft
 
 - id: phal_go_ketu_12
@@ -2649,14 +2645,14 @@
   - {book: 'Phaladeepika', ref: '26.2 (nodes'' good houses)'}
   - {book: 'Phaladeepika', ref: '26.16 (Mars, as Raman directs)'}
   text: >-
-    Rising expenses and heat-related complaints; spending needs control. Ketu's house-by-house results are not given in
-    Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while Phaladeepika counts the nodes' good houses like
-    the Sun's. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign soften the
-    result.
+    Rising expenses and heat-related complaints; spending needs control. The nodes stay about eighteen months in a
+    sign, and many ashtakavarga points in the sign soften the result.
   text_hi: >-
-    बढ़ते खर्च और गर्मी से जुड़ी शिकायतें; खर्च पर नियंत्रण चाहिए। केतु के भाववार फल फलदीपिका या बृहत्संहिता में नहीं
-    दिए गए; रमन केतु को मंगल की तरह पढ़ते हैं, जबकि फलदीपिका छाया ग्रहों के शुभ भाव सूर्य की तरह गिनती है। राहु-केतु एक
-    राशि में लगभग अठारह महीने रहते हैं, और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+    बढ़ते खर्च और गर्मी से जुड़ी शिकायतें; खर्च पर नियंत्रण चाहिए। राहु-केतु एक राशि में लगभग अठारह महीने रहते हैं,
+    और उस राशि में अष्टकवर्ग के अधिक बिंदु फल को नरम करते हैं।
+  note: >-
+    Ketu's house-by-house results are not given in Phaladeepika or Brihat Samhita; Raman reads Ketu like Mars, while
+    Phaladeepika counts the nodes' good houses like the Sun's.
   hi_status: draft
 
 # ---------------- Saturn: Sade Sati and dhaiya
@@ -2755,4 +2751,4 @@
   hi_status: draft
   note: >-
     Sastri: 'if all the conditions exist'; the Sanskrit reads as separate placements. transits.yaml danger_houses_26_34
-    reports both readings (ASSUMPTION there). The integrator picks the same reading.
+    reports both readings (ASSUMPTION there). This rule takes Sastri's reading: all eight placements at once.

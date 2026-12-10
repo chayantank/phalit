@@ -67,6 +67,10 @@ pub const BOOKS: &[&str] = &[
     "M.K. Viswanath, Basics of Nakshatra Padhathi",
 ];
 
+/// Events about death, self-harm, abortion, violence or a relationship outside marriage: hidden until the user asks.
+pub const SENSITIVE: &[&str] = &["danger_to_life", "accident", "suicide", "abortion", "assault", "divorce_separation",
+    "illicit_relation", "extramarital"];
+
 pub const EVENTS: &[Event] = &[
     Event { name: "marriage", cusp: Some(7), support: Some("marriage"), negate: Some("marriage_denial"), secondary: false, cusp_lords: false, needs_planet: None, options: &[
         Opt { author: "as2", cusp: Some(7), support: &[N(2), N(7), N(11)], negate: &[N(1), N(6), N(10), N(12)], need: "any", refs: "p. 14, 15, 16" },
@@ -234,11 +238,6 @@ pub const EVENTS: &[Event] = &[
         Opt { author: "progeny_romance", cusp: Some(7), support: &[N(5), N(11)], negate: &[], need: "all", refs: "pp. 32-33 (art. 'Love Marriage')" },
         Opt { author: "naik", cusp: Some(5), support: &[N(3), N(9), N(5), N(11)], negate: &[], need: "all", refs: "p. 52" },
         Opt { author: "prabhaker", cusp: Some(5), support: &[N(5), N(7), N(11)], negate: &[], need: "all", refs: "case 17, p. 120" },
-    ] },
-    Event { name: "child_gender", cusp: None, support: None, negate: None, secondary: true, cusp_lords: false, needs_planet: None, options: &[
-        Opt { author: "as3", cusp: Some(5), support: &[N(2), N(5), N(11)], negate: &[], need: "any", refs: "p. 83-84" },
-        Opt { author: "progeny_romance", cusp: Some(5), support: &[N(2), N(5), N(11)], negate: &[], need: "any", refs: "pp. 154-157 (art. 'Child of Desired Sex (Natal)')" },
-        Opt { author: "prabhaker", cusp: Some(5), support: &[N(5)], negate: &[], need: "any", refs: "case 11, pp. 106-107; case 21, pp. 126-127" },
     ] },
     Event { name: "children_count", cusp: None, support: None, negate: None, secondary: true, cusp_lords: false, needs_planet: None, options: &[
         Opt { author: "naik", cusp: Some(5), support: &[N(2), N(5), N(7), N(11)], negate: &[], need: "all", refs: "p. 43" },

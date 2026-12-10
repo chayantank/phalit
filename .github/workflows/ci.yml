@@ -16,13 +16,26 @@ permissions:
 env:
   FLUTTER_VERSION: 3.50.1
 
+# Rust jobs that run cargo directly use the toolchain pinned in rust-toolchain.toml (`rustup toolchain install` reads
+# it). App builds go through Cargokit, which builds with the stable channel.
 jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install
+      - run: |
+          for m in engine_rs report_rs app/rust; do
+            cargo fmt --check --manifest-path "$m/Cargo.toml" || exit 1
+          done
+
   engine-test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: engine_rs
@@ -35,11 +48,23 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: report_rs
       - run: cargo test --release --manifest-path report_rs/Cargo.toml
+
+  # The Flutter bridge crate: its API and the rules and matching results against recorded reference values.
+  bridge-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: app/rust
+      - run: cargo test --manifest-path app/rust/Cargo.toml
 
   analyze:
     runs-on: ubuntu-latest
@@ -54,6 +79,60 @@ jobs:
           pub-cache: true
       - run: flutter pub get && flutter analyze
         working-directory: app
+
+  # The widget tests load the host Rust library as a macOS dylib, so they run on macOS. Golden images are made on
+  # one machine and fonts render slightly differently elsewhere: PHALIT_GOLDENS=skip keeps every test and every
+  # other check, and skips only the pixel comparison (app/test/flutter_test_config.dart).
+  flutter-test:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: app/rust
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+          pub-cache: true
+      - name: Host library (release and debug)
+        working-directory: app/rust
+        env:
+          CARGO_PROFILE_RELEASE_STRIP: 'false'
+          CARGO_PROFILE_RELEASE_LTO: thin
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: 16
+        run: |
+          cargo build --release
+          python3 align_strtab.py target/release/librust_lib_app.dylib
+          cargo build
+      - run: flutter pub get && flutter test
+        working-directory: app
+        env:
+          PHALIT_GOLDENS: skip
+
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-targets: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+          pub-cache: true
+      - run: flutter build macos --release
+        working-directory: app
+        env:
+          CARGO_PROFILE_RELEASE_LTO: thin
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: 16
 
   windows:
     runs-on: windows-latest

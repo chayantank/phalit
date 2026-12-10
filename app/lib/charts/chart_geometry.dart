@@ -120,7 +120,7 @@ final _north = [
 ];
 
 // ---------------------------------------------------------------- South
-// 4x4 ring, Pisces top-left, Aries next to it, signs clockwise (same table as the spike in main.dart).
+// 4x4 ring, Pisces top-left, Aries next to it, signs clockwise.
 
 /// (row, col) of each sign, Aries = 0.
 const southCells = [

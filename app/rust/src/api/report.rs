@@ -27,6 +27,8 @@ pub struct ReportSpec {
     pub include_broad: bool,
     /// Readings page: every reading (true) or the summary (false, the client brief's default).
     pub phal_full: bool,
+    /// Print the Hindi draft-translation notice (the app's setting; off by default).
+    pub draft_notice: bool,
     /// The practice (letterhead, running header and footer); blank fields never print. `_hi`: for Hindi reports.
     pub practice_name: String,
     pub practice_title: String,
@@ -89,8 +91,11 @@ pub struct ReportModel {
 #[flutter_rust_bridge::frb(sync)]
 pub fn report_models() -> Vec<ReportModel> {
     let s = |v: &[&str]| v.iter().map(|p| p.to_string()).collect();
-    report_rs::MODELS.iter().map(|(id, pages)| ReportModel { id: id.to_string(), pages: s(pages) })
-        .chain(std::iter::once(ReportModel { id: "all".into(), pages: s(&report_rs::PAGES) })).collect()
+    report_rs::MODELS
+        .iter()
+        .map(|(id, pages)| ReportModel { id: id.to_string(), pages: s(pages) })
+        .chain(std::iter::once(ReportModel { id: "all".into(), pages: s(&report_rs::PAGES) }))
+        .collect()
 }
 
 /// The report as PDF bytes (save, print or share them).
@@ -117,17 +122,55 @@ pub fn report_data(spec: ReportSpec) -> Result<String, String> {
 
 fn build(s: ReportSpec) -> Result<report_rs::Report, String> {
     report_rs::build(report_rs::Spec {
-        model: s.model, pages: s.pages, paper: s.paper, theme: s.theme, bw: s.bw, father: s.father, mother: s.mother,
+        model: s.model,
+        pages: s.pages,
+        paper: s.paper,
+        theme: s.theme,
+        bw: s.bw,
+        father: s.father,
+        mother: s.mother,
         gotra: s.gotra,
-        partner: s.partner.map(|p| report_rs::Partner { name: p.name, birth_local: p.birth_local, place: p.place, sex: p.sex,
-            jd_ut: p.jd_ut, lat: p.lat, lon: p.lon }),
-        lang: s.lang, chart_style: s.chart_style, serif: s.serif, include_sensitive: s.include_sensitive,
-        include_broad: s.include_broad, phal_full: s.phal_full, practice_name: s.practice_name, practice_title: s.practice_title,
-        practice_name_hi: s.practice_name_hi, practice_title_hi: s.practice_title_hi, practice_phone: s.practice_phone,
-        practice_email: s.practice_email, practice_website: s.practice_website, practice_address: s.practice_address,
-        practice_logo: s.practice_logo, practice_wordmark: s.practice_wordmark, practice_signature: s.practice_signature, prepared_by: s.prepared_by,
-        client_name: s.client_name, birth_local: s.birth_local, place: s.place,
-        sex: s.sex, jd_ut: s.jd_ut, lat: s.lat, lon: s.lon, tz: s.tz, offset_s: s.offset_s, ayanamsa: s.ayanamsa,
-        true_node: s.true_node, dasha_year: s.dasha_year, now_jd: s.now_jd, generated_on: s.generated_on,
+        partner: s.partner.map(|p| report_rs::Partner {
+            name: p.name,
+            birth_local: p.birth_local,
+            place: p.place,
+            sex: p.sex,
+            jd_ut: p.jd_ut,
+            lat: p.lat,
+            lon: p.lon,
+        }),
+        lang: s.lang,
+        chart_style: s.chart_style,
+        serif: s.serif,
+        include_sensitive: s.include_sensitive,
+        include_broad: s.include_broad,
+        phal_full: s.phal_full,
+        draft_notice: s.draft_notice,
+        practice_name: s.practice_name,
+        practice_title: s.practice_title,
+        practice_name_hi: s.practice_name_hi,
+        practice_title_hi: s.practice_title_hi,
+        practice_phone: s.practice_phone,
+        practice_email: s.practice_email,
+        practice_website: s.practice_website,
+        practice_address: s.practice_address,
+        practice_logo: s.practice_logo,
+        practice_wordmark: s.practice_wordmark,
+        practice_signature: s.practice_signature,
+        prepared_by: s.prepared_by,
+        client_name: s.client_name,
+        birth_local: s.birth_local,
+        place: s.place,
+        sex: s.sex,
+        jd_ut: s.jd_ut,
+        lat: s.lat,
+        lon: s.lon,
+        tz: s.tz,
+        offset_s: s.offset_s,
+        ayanamsa: s.ayanamsa,
+        true_node: s.true_node,
+        dasha_year: s.dasha_year,
+        now_jd: s.now_jd,
+        generated_on: s.generated_on,
     })
 }

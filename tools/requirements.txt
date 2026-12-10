@@ -1,0 +1,4 @@
+# Python packages for tools/atlas.py (and tools/ephe.py). python3 -m pip install -r tools/requirements.txt
+pyswisseph==2.10.3.2
+PyYAML==6.0.4
+tzdata==2026.6

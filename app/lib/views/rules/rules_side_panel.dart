@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'rule_tile.dart';
 import 'rules_browser.dart' show englishOnlyNotice;
 
-/// Contextual panel (decision 14): the rules present in the chart that involve a planet (engine id, e.g. "mars")
+/// Contextual panel: the rules present in the chart that involve a planet (engine id, e.g. "mars")
 /// and/or a house from the lagna (1-12). For the shell to open from a chart tap ([ChartHit]).
 /// "Involves" = the condition names the planet (or it is the lagna lord of a house the condition names) or the house.
 class RulesSidePanel extends StatelessWidget {

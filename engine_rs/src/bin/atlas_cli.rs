@@ -22,10 +22,21 @@ fn place_json(p: &Place) -> Value {
 
 fn place(v: &Value) -> Place {
     let s = |k: &str| v[k].as_str().map(String::from);
-    Place { id: v["id"].as_i64().unwrap_or(0), name: s("name").unwrap_or_default(), admin1: s("admin1"), admin2: s("admin2"),
-            country: s("country"), lat: v["lat"].as_f64().unwrap(), lon: v["lon"].as_f64().unwrap(),
-            elevation: v["elevation"].as_i64(), population: v["population"].as_i64().unwrap_or(0), tz: s("tz").unwrap(), matched: None,
-            name_hi: s("name_hi"), admin1_hi: s("admin1_hi") }
+    Place {
+        id: v["id"].as_i64().unwrap_or(0),
+        name: s("name").unwrap_or_default(),
+        admin1: s("admin1"),
+        admin2: s("admin2"),
+        country: s("country"),
+        lat: v["lat"].as_f64().unwrap(),
+        lon: v["lon"].as_f64().unwrap(),
+        elevation: v["elevation"].as_i64(),
+        population: v["population"].as_i64().unwrap_or(0),
+        tz: s("tz").unwrap(),
+        matched: None,
+        name_hi: s("name_hi"),
+        admin1_hi: s("admin1_hi"),
+    }
 }
 
 fn reading(r: &Reading) -> Value {

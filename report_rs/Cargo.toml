@@ -2,6 +2,7 @@
 name = "report_rs"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.92"
 license = "AGPL-3.0-or-later"
 description = "Report PDFs: Typst (Apache-2.0) embedded, bundled Noto fonts (OFL)"
 

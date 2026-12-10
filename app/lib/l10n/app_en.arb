@@ -26,10 +26,6 @@
   "changeProfile": "Change profile of this chart",
   "chart": "Chart",
   "chartDatabase": "Chart database",
-  "chartPlaceholder": "chart (text placeholder: houses from the lagna, whole sign)",
-  "@chartPlaceholder": {
-    "description": "REVIEW"
-  },
   "chooseReading": "This clock time is ambiguous here: choose one reading.",
   "close": "Close",
   "closeChart": "Close chart",
@@ -532,7 +528,7 @@
     }
   },
   "kpEvent": "Event",
-  "kpEventName": "{id, select, marriage{Marriage} service{Service} promotion{Promotion} business{Business} retirement{Retirement} transfer{Transfer} children{Children} education{Education} higher_studies_abroad{Higher studies abroad} property_purchase{Property purchase} vehicle{Vehicle} foreign_travel{Foreign travel} litigation_competition{Litigation, competition} money_gain{Money gain} borrowing{Borrowing} debt_repayment{Debt repayment} disease{Disease} recovery{Recovery} imprisonment{Imprisonment} politics{Politics} pension{Pension} danger_to_life{Danger to life} accident{Accident} suicide{Suicide} foreign_settlement{Foreign settlement} second_marriage{Second marriage} journey{Journey} love{Love} child_gender{Child gender} children_count{Number of children} abortion{Abortion} lottery_speculation{Lottery, speculation} divorce_separation{Divorce, separation} multiple_marriage{Multiple marriages} widow_marriage{Widow remarriage} inheritance{Inheritance} cheating{Cheating} raid{Raid} timing{Timing} horary{Horary} reunion{Reunion} tenant{Tenant} lost_property{Lost property} missing_person{Missing person} residence_change{Change of residence} marital_happiness{Marital happiness} surgery{Surgery} pilgrimage{Pilgrimage} vehicle_sale{Vehicle sale} adoption{Adoption} hospitalisation{Hospitalisation} child_health{Child health} delivery{Delivery (childbirth)} assault{Assault} meetings{Meetings} lost_document{Lost document} travel{Travel} sports{Sports} spiritual{Spiritual} status{Status} illicit_relation{Illicit relation} enemies{Enemies} residence{Residence} theft{Theft} misc{Miscellaneous} general_promise{General promise} significators{Significators} horary_general{Horary (general)} retrograde{Retrograde planets} marital_harmony{Marital harmony} extramarital{Extramarital relation} gain_through_spouse{Gain through spouse} popularity{Popularity} lost_article{Lost article} delay{Delay} suspension{Suspension} return_home{Return home} property_sale{Property sale} eyesight{Eyesight} publication{Publication} spirituality{Spirituality} news{News} other{{id}}}",
+  "kpEventName": "{id, select, marriage{Marriage} service{Service} promotion{Promotion} business{Business} retirement{Retirement} transfer{Transfer} children{Children} education{Education} higher_studies_abroad{Higher studies abroad} property_purchase{Property purchase} vehicle{Vehicle} foreign_travel{Foreign travel} litigation_competition{Litigation, competition} money_gain{Money gain} borrowing{Borrowing} debt_repayment{Debt repayment} disease{Disease} recovery{Recovery} imprisonment{Imprisonment} politics{Politics} pension{Pension} danger_to_life{Danger to life} accident{Accident} suicide{Suicide} foreign_settlement{Foreign settlement} second_marriage{Second marriage} journey{Journey} love{Love} children_count{Number of children} abortion{Abortion} lottery_speculation{Lottery, speculation} divorce_separation{Divorce, separation} multiple_marriage{Multiple marriages} widow_marriage{Widow remarriage} inheritance{Inheritance} cheating{Cheating} raid{Raid} timing{Timing} horary{Horary} reunion{Reunion} tenant{Tenant} lost_property{Lost property} missing_person{Missing person} residence_change{Change of residence} marital_happiness{Marital happiness} surgery{Surgery} pilgrimage{Pilgrimage} vehicle_sale{Vehicle sale} adoption{Adoption} hospitalisation{Hospitalisation} child_health{Child health} delivery{Delivery (childbirth)} assault{Assault} meetings{Meetings} lost_document{Lost document} travel{Travel} sports{Sports} spiritual{Spiritual} status{Status} illicit_relation{Illicit relation} enemies{Enemies} residence{Residence} theft{Theft} misc{Miscellaneous} general_promise{General promise} significators{Significators} horary_general{Horary (general)} retrograde{Retrograde planets} marital_harmony{Marital harmony} extramarital{Extramarital relation} gain_through_spouse{Gain through spouse} popularity{Popularity} lost_article{Lost article} delay{Delay} suspension{Suspension} return_home{Return home} property_sale{Property sale} eyesight{Eyesight} publication{Publication} spirituality{Spirituality} news{News} other{{id}}}",
   "@kpEventName": {
     "placeholders": {
       "id": {
@@ -542,7 +538,7 @@
   },
   "kpEventSignificators": "Event significators",
   "kpExperimental": "experimental",
-  "kpExperimentalTip": "Validation found only marriage reliable (promise 88%, timing 69%).",
+  "kpExperimentalTip": "Experimental: these rules are a guide, and the timing they give is approximate. Check against the chart before relying on it.",
   "kpFrom": "From",
   "kpHorary": "Horary",
   "kpHoraryChart": "Horary chart, number {n}",
@@ -743,7 +739,7 @@
     }
   },
   "rulesDoshas": "Doshas and cancellations",
-  "rulesEnglishOnly": "Hindi rule names and texts are draft translations of our English, not yet reviewed by an astrologer.",
+  "rulesEnglishOnly": "Hindi rule names and texts are draft translations of the English, not yet reviewed by an astrologer.",
   "rulesFail": "fail",
   "rulesFault": "fault",
   "rulesFaultIgnored": "fault (ignored: sign lords friendly or signs 7th apart)",
@@ -798,8 +794,8 @@
       }
     }
   },
-  "rulesManglik": "Manglik (BPHS 80.47)",
-  "rulesManglikBoth": "both have it: cancelled (BPHS 80.49)",
+  "rulesManglik": "Manglik (Brihat Parashara Hora Shastra 80.47)",
+  "rulesManglikBoth": "both have it: cancelled (Brihat Parashara Hora Shastra 80.49)",
   "rulesManglikNeither": "neither has it",
   "rulesManglikNo": "no (Mars in house {house})",
   "@rulesManglikNo": {
@@ -850,10 +846,10 @@
   "rulesNotAuspicious": "not auspicious (18 or less)",
   "rulesNotCancelled": "not cancelled",
   "rulesNotPresent": "not present",
-  "rulesNoteAuspiciousPada": "Same star and sign, different pada: auspicious (MC 6.36)",
-  "rulesNoteBhakootNadi": "Bhakoot dosha cannot be cancelled: same nadi (MC 6.32)",
-  "rulesNoteCondemnedPada": "Same star, sign and pada: condemned (MM vivaha 6)",
-  "rulesNoteTara1019": "10th/19th star with a bad bhakoot is forbidden (PD on MC 6.24)",
+  "rulesNoteAuspiciousPada": "Same star and sign, different pada: auspicious (Muhurta Chintamani 6.36)",
+  "rulesNoteBhakootNadi": "Bhakoot dosha cannot be cancelled: same nadi (Muhurta Chintamani 6.32)",
+  "rulesNoteCondemnedPada": "Same star, sign and pada: condemned (Muhurta Martanda, vivaha 6)",
+  "rulesNoteTara1019": "10th/19th star with a bad bhakoot is forbidden (Piyushadhara commentary on Muhurta Chintamani 6.24)",
   "rulesPartial": "partly checked",
   "rulesPass": "pass",
   "rulesPoints": "Points",
@@ -972,9 +968,9 @@
   "strengthFromAries": "From Aries",
   "strengthGhatikaLagna": "Ghatika lagna",
   "strengthGrade": "Grade",
-  "strengthGradeAdv": "adv",
-  "strengthGradeFav": "fav",
-  "strengthGradeMed": "med",
+  "strengthGradeAdv": "adverse",
+  "strengthGradeFav": "favourable",
+  "strengthGradeMed": "medium",
   "strengthGrahaPinda": "Graha pinda",
   "strengthHoraLagna": "Hora lagna",
   "strengthHouse": "House",
@@ -1043,10 +1039,10 @@
   "strengthRupas": "Rupas",
   "strengthSaptavargaja": "Saptavargaja",
   "strengthSavChart": "SAV chart (bindus per sign)",
-  "strengthSavNote": "Grade: fav(ourable) > 30, med(ium) 25-30, adv(erse) < 25 (SAV, BPHS 72.3-5). SAV excludes the lagna row.",
+  "strengthSavNote": "Grade: favourable > 30, medium 25-30, adverse < 25 (SAV, Brihat Parashara Hora Shastra 72.3-5). SAV excludes the lagna row.",
   "strengthSevenRahuOnTie": "7, Rahu on a tie",
   "strengthShadbala": "Shadbala",
-  "strengthShadbalaNote": "Virupas; 60 virupas = 1 rupa. Required minimum from BPHS 27.32-33.",
+  "strengthShadbalaNote": "Virupas; 60 virupas = 1 rupa. Required minimum from Brihat Parashara Hora Shastra 27.32-33.",
   "strengthShadvarga": "Shadvarga",
   "strengthShodasavarga": "Shodasavarga",
   "strengthShow": "Show",
@@ -1069,7 +1065,7 @@
   "strengthUpapadaA12": "12th pada",
   "strengthUpapadaOddEven": "Odd/even lagna",
   "strengthVargaKeys": "Type a varga number, or use Left/Right arrow, to switch.",
-  "strengthVerdict": "Strong?",
+  "strengthVerdict": "Verdict",
   "strengthVerse": "Verse",
   "strengthVimshopaka": "Vimshopaka",
   "strengthVimshopakaNote": "Vimshopaka bala out of 20.",
@@ -1235,7 +1231,7 @@
       }
     }
   },
-  "timeSaturnConvention": "A popular convention, not a classical rule.",
+  "timeSaturnConvention": "The names and groupings are popular; the house results are classical (Phaladeepika 26).",
   "timeSaturnFromMoon": "Saturn from the Moon",
   "timeSav": "SAV",
   "timeSegKhanda": "khanda",
@@ -1247,7 +1243,7 @@
   "timeStart": "Start",
   "timeStartRule": "Start",
   "timeSunriseAstronomical": "Astronomical (upper limb)",
-  "timeSunriseCrc": "CRC (disc centre, refraction)",
+  "timeSunriseCrc": "Calendar Reform Committee (disc centre, refraction)",
   "timeSunriseHindu": "Hindu (disc centre)",
   "timeSystem": "System",
   "timeTithi": "Tithi",
@@ -1633,7 +1629,7 @@
   "mobileSwapCharts": "Switch between the birth chart and its transits",
   "kpRpNow": "Ruling planets for now",
   "kpTabOverview": "Chart, significators and ruling planets",
-  "strengthLordCells": "BPHS gives this varga as lords, not signs: one cell per lord, holding the bodies in its part",
+  "strengthLordCells": "Brihat Parashara Hora Shastra gives this varga as lords, not signs: one cell per lord, holding the bodies in its part",
   "timeDashaTimeline": "Dasha timeline",
   "timeSecondSystem": "Second system",
   "timeTimelineHint": "Click a date to move the time cursor there; the transit chart follows it.",
@@ -2112,7 +2108,7 @@
     }
   },
   "rulesPhalDasha": "Running periods",
-  "rulesPhalDraft": "Hindi readings are draft translations of our English, not yet reviewed by an astrologer.",
+  "rulesPhalDraft": "Hindi readings are draft translations of the English, not yet reviewed by an astrologer.",
   "rulesPhalHouse": "{n, select, 1{1st house} 2{2nd house} 3{3rd house} 4{4th house} 5{5th house} 6{6th house} 7{7th house} 8{8th house} 9{9th house} 10{10th house} 11{11th house} 12{12th house} other{{n}}}",
   "@rulesPhalHouse": {
     "placeholders": {
@@ -2163,7 +2159,7 @@
     }
   },
   "rulesPhalNext": "Coming antardashas",
-  "rulesPhalNone": "No reading from our texts applies here.",
+  "rulesPhalNone": "No reading from the classical texts used here applies.",
   "rulesPhalPlanetIn": "{planet} in the {house}, in {sign}",
   "@rulesPhalPlanetIn": {
     "placeholders": {
@@ -2217,5 +2213,13 @@
         "type": "String"
       }
     }
-  }
+  },
+  "brandDraftNotice": "Print draft-translation notice on reports",
+  "brandDraftNoticeHelp": "Hindi readings and yoga texts are draft translations. The app always marks them; reports say so only when this is on.",
+  "timeHoraMethod": "Horas",
+  "timeHoraEqual": "Equal",
+  "timeHoraKala": "Kala hora (by the rising ecliptic)",
+  "timeHoraEqualNote": "Equal horas: sunrise to sunset and sunset to the next sunrise, each divided into 12, the first hora the day lord’s. This is the almanac convention; no classical verse for it was found.",
+  "timeHoraKalaNote": "Kala horas by the rising ecliptic: a new hora each time the lagna moves 15° further from the Sun (Muhurta Martanda, vivaha 32; Vivaha Vrindavana, quoted in the Piyushadhara on Muhurta Chintamani 1.55).",
+  "bookMuhurtaChintamani": "Muhurta Chintamani"
 }

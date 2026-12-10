@@ -30,7 +30,7 @@ void main() {
     ));
   }
 
-  Future<void> shot(String name) => expectLater(find.byType(KpView), matchesGoldenFile('../../../../docs/views_kp_$name.png'));
+  Future<void> shot(String name) => expectLater(find.byType(KpView), matchesGoldenFile('../../goldens/views_kp_$name.png'));
 
   // a cell as text: planet tokens as English abbreviations, strong ones with ●; – for an empty level
   String txt(Object c) => switch (c) {
@@ -50,17 +50,17 @@ void main() {
   List<String> row(WidgetTester t, int i, int r) => [for (final c in cells(t, i, r)) txt(c)];
 
   // the first tab's tables, in order: house significators, cusps, planets, houses signified by each planet
-  testWidgets('one screen: ruling planets, house significators, cusps and planets (owner, G14)', (tester) async {
+  testWidgets('one screen: ruling planets, house significators, cusps and planets', (tester) async {
     await pump(tester, 0);
     expect(find.text('Chart, significators and ruling planets'), findsOneWidget);
     // ruling planets at the cursor, Saturn rejected as retrograde
-    // the answer first, large, in full names (UX review 2)
+    // the answer first, large, in full names
     expect(find.descendant(of: find.byType(KpRulingHero), matching: find.text('Mars · Jupiter · Moon · Rahu · Ketu', findRichText: true)),
         findsOneWidget);
     expect(find.text('Rejected: Sa: Retrograde'), findsOneWidget);
     expect(find.text('Day lord (sunrise: CRC)'), findsOneWidget);
     expect(find.text('Moon star lord'), findsOneWidget);
-    // the settings as one line; ⚙ opens them, the fixed ones as locked chips (UX review 2)
+    // the settings as one line; ⚙ opens them, the fixed ones as locked chips
     expect(find.textContaining(RegExp(r'^KP New 23°46′.* · Placidus · Node mean · RP order KSK$')), findsOneWidget);
     expect(find.byType(LockedChip), findsNothing);
     await tester.tap(find.byIcon(Icons.settings_outlined));
@@ -102,7 +102,7 @@ void main() {
     }
   });
 
-  testWidgets('house significators: level headers, planet tokens, strong marker, legend (owner)', (tester) async {
+  testWidgets('house significators: level headers, planet tokens, strong marker, legend', (tester) async {
     await pump(tester, 0);
     // the levels named in the headers, the footnote legend gone, the strong marker explained instead
     for (final h in ["1 · In occupants' stars", '2 · Occupants', "3 · In lord's star", '4 · Lord']) {
@@ -245,7 +245,7 @@ void main() {
     expect(find.byType(TextField), findsOneWidget); // the horary number
   });
 
-  testWidgets('review screenshots', skip: !shots, (tester) async {
+  testWidgets('screenshots', skip: !shots, (tester) async {
     for (final (b, hi) in variants) {
       for (final (i, name) in [(0, 'overview'), (2, 'promise'), (3, 'horary')]) {
         await pump(tester, i, b: b, hindi: hi, s: const Size(1440, 900));

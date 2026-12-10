@@ -70,7 +70,7 @@ void main() {
     }
   });
 
-  test('South: Pisces top-left, Aries next, signs clockwise (matches the spike table)', () {
+  test('South: Pisces top-left, Aries next, signs clockwise', () {
     expect(cellAt(ChartStyle.south, const Offset(.1, .1)).index, 11);
     expect(cellAt(ChartStyle.south, const Offset(.35, .1)).index, 0);
     expect(cellAt(ChartStyle.south, const Offset(.9, .1)).index, 2);

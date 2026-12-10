@@ -56,7 +56,7 @@ Conditions use the ordinary condition language of `engine_rs/src/rules.rs` (cont
 and nothing new, except two placeholder planet names:
 - `maha_lord` = the mahadasha lord, `antar_lord` = the antardasha lord.
 
-**Binding (to be implemented by the integrator):** before evaluating, replace every string value equal to `maha_lord` /
+**Binding (done by the engine):** before evaluating, replace every string value equal to `maha_lord` /
 `antar_lord` anywhere in the condition (including inside lists such as `with: [antar_lord]`) by the planet name
 (`sun` ... `ketu`), then call `Engine(core, chart).eval(condition)` on the natal chart. After substitution every
 condition is a normal condition; all were evaluated this way on 300 random charts for every relevant planet binding.
@@ -122,7 +122,7 @@ nakshatra primitive, so `condition` is built from existing ones: `sign_count` (M
 (min inclusive, max exclusive) over the star's 13 deg 20 min span, with an `any` of two parts for the stars that cross a
 sign boundary. Checked against floor(lon / 13.333) on 20,000 random Moon longitudes; the bounds are the doubles nearest k/3, so
 the Aries boundaries agree with engine_rs `lords` exactly (report_rs tests; elsewhere only last-bit float edges differ).
-The integrator may instead match `nakshatra:` against the computed janma nakshatra; both select the same entry.
+An implementation may instead match `nakshatra:` against the computed janma nakshatra; both select the same entry.
 - `tone`: favourable (17), mixed (8), challenging (2: Ardra, Ashlesha). `_sens` companions (same condition, `tone:
   challenging`, `sensitive: true`) carry the classical moral statements (other people's partners, theft, cruelty) for
   Bharani, Krittika, Rohini, Ardra, Ashlesha, Hasta, Chitra, Jyeshtha.
@@ -146,8 +146,8 @@ Each entry is selected by the **current transit**: gochar entries have no `condi
 professional mode). **Vedha:** if the entry has `vedha: V` and any planet other than P is in house V at the same time
 (the seven planets only; Sun-Saturn and Moon-Mercury never obstruct each other), the favourable result is withheld:
 show the entry as obstructed, with `phal_go_vedha`. The same tables, Raman's variant cells and the reverse vedha are in
-`content/reference/transits.yaml` (engine_rs transits.rs already computes them), so the integrator
-can take `vedha` from either. Rule entries (`planet: null`) are general text for the transit page: `phal_go_intro`,
+`content/reference/transits.yaml` (engine_rs transits.rs already computes them), so `vedha`
+can be taken from either. Rule entries (`planet: null`) are general text for the transit page: `phal_go_intro`,
 `phal_go_vedha`, `phal_go_strength` (PD 26.30-32), `phal_go_ashtakavarga` (PD 26.41), `phal_go_sign_part` (PD 26.25),
 `phal_go_remedies` (BS 103.47-48).
 - `phal_go_saturn_sadesati` (`house_from_moon: [12, 1, 2]`) and `phal_go_saturn_dhaiya` (`[4, 8]`) explain the popular

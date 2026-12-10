@@ -78,7 +78,7 @@
   hi_status: draft
 - id: bj_raja_exalted_one_rising_moon_cancer
   name: 'Raja Yoga: one or two exalted, one rising, Moon in Cancer'
-  name_hi: 'राजयोग: एक या दो उच्च, एक लग्न में, चन्द्र कर्क में'
+  name_hi: 'राजयोग: एक या दो उच्च, एक लग्न में, चंद्र कर्क में'
   category: raja
   classical: true
   tier: primary
@@ -133,12 +133,12 @@
   - {book: Brihat Jataka, ref: '11.2'}
   text: Formed when only one or two of Mars, Saturn, the Sun and Jupiter are exalted, an exalted one occupies the ascendant,
     and the Moon is in Cancer.
-  text_hi: जब मंगल, शनि, सूर्य और गुरु में से केवल एक या दो उच्च हों, कोई उच्च ग्रह लग्न में हो, और चन्द्र कर्क में हो, तब
+  text_hi: जब मंगल, शनि, सूर्य और गुरु में से केवल एक या दो उच्च हों, कोई उच्च ग्रह लग्न में हो, और चंद्र कर्क में हो, तब
     यह योग बनता है।
   hi_status: draft
 - id: bj_raja_vargottama_aspected
   name: 'Raja Yoga: vargottama lagna or Moon aspected by four planets'
-  name_hi: 'राजयोग: वर्गोत्तम लग्न या चन्द्र पर चार ग्रहों की दृष्टि'
+  name_hi: 'राजयोग: वर्गोत्तम लग्न या चंद्र पर चार ग्रहों की दृष्टि'
   category: raja
   classical: true
   tier: primary
@@ -163,12 +163,12 @@
   - {book: Brihat Jataka, ref: '11.3'}
   - {book: Brihat Parashara Hora Shastra, ref: 39.42 (Moon branch only)}
   text: Formed when the ascendant or the Moon is vargottama and receives aspects from at least four of the six non-lunar planets.
-  text_hi: जब लग्न या चन्द्र वर्गोत्तम हो और चन्द्र के अतिरिक्त छह ग्रहों में से कम से कम चार की दृष्टि उस पर हो, तब यह योग
+  text_hi: जब लग्न या चंद्र वर्गोत्तम हो और चंद्र के अतिरिक्त छह ग्रहों में से कम से कम चार की दृष्टि उस पर हो, तब यह योग
     बनता है।
   hi_status: draft
 - id: bj_raja_11_4a
-  name: Raja Yoga (BJ 11.4, first)
-  name_hi: राजयोग (BJ 11.4, पहला)
+  name: Raja Yoga (Brihat Jataka 11.4, first)
+  name_hi: राजयोग (बृहज्जातक 11.4, पहला)
   category: raja
   classical: true
   tier: primary
@@ -209,12 +209,12 @@
   - {book: Brihat Jataka, ref: '11.4'}
   text: 'A specific placement: the Sun in Aries, the Moon in Taurus, Mercury in Gemini, Jupiter in Leo, Mars in Scorpio, Saturn
     in Aquarius; rising sign Aries, Taurus or Aquarius.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: सूर्य मेष में, चन्द्र वृषभ में, बुध मिथुन में, गुरु सिंह में, मंगल वृश्चिक में, शनि कुंभ
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: सूर्य मेष में, चंद्र वृषभ में, बुध मिथुन में, गुरु सिंह में, मंगल वृश्चिक में, शनि कुंभ
     में; लग्न मेष, वृषभ या कुंभ।'
   hi_status: draft
 - id: bj_raja_11_4b
-  name: Raja Yoga (BJ 11.4, second)
-  name_hi: राजयोग (BJ 11.4, दूसरा)
+  name: Raja Yoga (Brihat Jataka 11.4, second)
+  name_hi: राजयोग (बृहज्जातक 11.4, दूसरा)
   category: raja
   classical: true
   tier: primary
@@ -259,12 +259,12 @@
   - {book: Brihat Jataka, ref: '11.4'}
   text: 'A specific placement: Mars Aries, Moon Taurus, Sun with Mercury in Virgo, Jupiter Cancer, Venus with Saturn in Libra,
     the ascendant being Libra or Taurus.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मंगल मेष में, चन्द्र वृषभ में, सूर्य बुध के साथ कन्या में, गुरु कर्क में, शुक्र शनि के
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मंगल मेष में, चंद्र वृषभ में, सूर्य बुध के साथ कन्या में, गुरु कर्क में, शुक्र शनि के
     साथ तुला में, और लग्न तुला या वृषभ।'
   hi_status: draft
 - id: bj_raja_11_5a
-  name: Raja Yoga (BJ 11.5, first)
-  name_hi: राजयोग (BJ 11.5, पहला)
+  name: Raja Yoga (Brihat Jataka 11.5, first)
+  name_hi: राजयोग (बृहज्जातक 11.5, पहला)
   category: raja
   classical: true
   tier: primary
@@ -296,11 +296,11 @@
   source:
   - {book: Brihat Jataka, ref: '11.5'}
   text: 'A specific placement: Capricorn ascendant occupied by Mars and Saturn, with the Sun and Moon together in Sagittarius.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मकर लग्न जिसमें मंगल और शनि हों, तथा सूर्य और चन्द्र एक साथ धनु में।'
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मकर लग्न जिसमें मंगल और शनि हों, तथा सूर्य और चंद्र एक साथ धनु में।'
   hi_status: draft
 - id: bj_raja_11_5b
-  name: Raja Yoga (BJ 11.5, second)
-  name_hi: राजयोग (BJ 11.5, दूसरा)
+  name: Raja Yoga (Brihat Jataka 11.5, second)
+  name_hi: राजयोग (बृहज्जातक 11.5, दूसरा)
   category: raja
   classical: true
   tier: primary
@@ -328,11 +328,11 @@
   source:
   - {book: Brihat Jataka, ref: '11.5'}
   text: 'A specific placement: Capricorn ascendant occupied by the Moon and Mars, with the Sun in Sagittarius.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मकर लग्न जिसमें चन्द्र और मंगल हों, तथा सूर्य धनु में।'
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मकर लग्न जिसमें चंद्र और मंगल हों, तथा सूर्य धनु में।'
   hi_status: draft
 - id: bj_raja_11_5c
-  name: Raja Yoga (BJ 11.5, third)
-  name_hi: राजयोग (BJ 11.5, तीसरा)
+  name: Raja Yoga (Brihat Jataka 11.5, third)
+  name_hi: राजयोग (बृहज्जातक 11.5, तीसरा)
   category: raja
   classical: true
   tier: primary
@@ -364,11 +364,11 @@
   source:
   - {book: Brihat Jataka, ref: '11.5'}
   text: 'A specific placement: Aries ascendant with the Sun in it, the Moon and Saturn together in Libra, and Jupiter in Sagittarius.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मेष लग्न जिसमें सूर्य हो, चन्द्र और शनि एक साथ तुला में, और गुरु धनु में।'
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मेष लग्न जिसमें सूर्य हो, चंद्र और शनि एक साथ तुला में, और गुरु धनु में।'
   hi_status: draft
 - id: bj_raja_11_6a
-  name: Raja Yoga (BJ 11.6, first)
-  name_hi: राजयोग (BJ 11.6, पहला)
+  name: Raja Yoga (Brihat Jataka 11.6, first)
+  name_hi: राजयोग (बृहज्जातक 11.6, पहला)
   category: raja
   classical: true
   tier: primary
@@ -400,11 +400,11 @@
   source:
   - {book: Brihat Jataka, ref: '11.6'}
   text: 'A specific placement: Taurus ascendant with the Moon in it, the Sun in Leo, Jupiter in Scorpio and Saturn in Aquarius.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: वृषभ लग्न जिसमें चन्द्र हो, सूर्य सिंह में, गुरु वृश्चिक में और शनि कुंभ में।'
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: वृषभ लग्न जिसमें चंद्र हो, सूर्य सिंह में, गुरु वृश्चिक में और शनि कुंभ में।'
   hi_status: draft
 - id: bj_raja_11_6b
-  name: Raja Yoga (BJ 11.6, second)
-  name_hi: राजयोग (BJ 11.6, दूसरा)
+  name: Raja Yoga (Brihat Jataka 11.6, second)
+  name_hi: राजयोग (बृहज्जातक 11.6, दूसरा)
   category: raja
   classical: true
   tier: primary
@@ -441,12 +441,12 @@
   - {book: Brihat Jataka, ref: '11.6'}
   text: 'A specific placement: Capricorn ascendant with Saturn in it, the Moon in the 3rd, Mars in the 6th, Mercury in the
     9th and Jupiter in the 12th.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मकर लग्न जिसमें शनि हो, चन्द्र तीसरे भाव में, मंगल छठे में, बुध नौवें में और गुरु बारहवें
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मकर लग्न जिसमें शनि हो, चंद्र तीसरे भाव में, मंगल छठे में, बुध नौवें में और गुरु बारहवें
     में।'
   hi_status: draft
 - id: bj_raja_11_7a
-  name: Raja Yoga (BJ 11.7, first)
-  name_hi: राजयोग (BJ 11.7, पहला)
+  name: Raja Yoga (Brihat Jataka 11.7, first)
+  name_hi: राजयोग (बृहज्जातक 11.7, पहला)
   category: raja
   classical: true
   tier: primary
@@ -490,12 +490,12 @@
   - {book: Brihat Jataka, ref: '11.7'}
   text: 'A specific placement: Jupiter and the Moon in Sagittarius, Mars in Capricorn, plus either a Pisces ascendant holding
     Venus or a Virgo ascendant holding Mercury.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: गुरु और चन्द्र धनु में, मंगल मकर में, और साथ में या तो मीन लग्न जिसमें शुक्र हो, या कन्या
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: गुरु और चंद्र धनु में, मंगल मकर में, और साथ में या तो मीन लग्न जिसमें शुक्र हो, या कन्या
     लग्न जिसमें बुध हो।'
   hi_status: draft
 - id: bj_raja_11_7b
-  name: Raja Yoga (BJ 11.7, second)
-  name_hi: राजयोग (BJ 11.7, दूसरा)
+  name: Raja Yoga (Brihat Jataka 11.7, second)
+  name_hi: राजयोग (बृहज्जातक 11.7, दूसरा)
   category: raja
   classical: true
   tier: primary
@@ -536,12 +536,12 @@
   - {book: Brihat Jataka, ref: '11.7'}
   text: 'A specific placement: Virgo ascendant with Mercury in it, Mars and Saturn in the 5th, and the Moon, Jupiter and Venus
     in the 4th.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: कन्या लग्न जिसमें बुध हो, मंगल और शनि पाँचवें भाव में, तथा चन्द्र, गुरु और शुक्र चौथे
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: कन्या लग्न जिसमें बुध हो, मंगल और शनि पाँचवें भाव में, तथा चंद्र, गुरु और शुक्र चौथे
     भाव में।'
   hi_status: draft
 - id: bj_raja_11_8a
-  name: Raja Yoga (BJ 11.8, first)
-  name_hi: राजयोग (BJ 11.8, पहला)
+  name: Raja Yoga (Brihat Jataka 11.8, first)
+  name_hi: राजयोग (बृहज्जातक 11.8, पहला)
   category: raja
   classical: true
   tier: primary
@@ -573,11 +573,11 @@
   source:
   - {book: Brihat Jataka, ref: '11.8'}
   text: 'A specific placement: Pisces ascendant with the Moon in it, the Sun in Leo, Mars in Capricorn and Saturn in Aquarius.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मीन लग्न जिसमें चन्द्र हो, सूर्य सिंह में, मंगल मकर में और शनि कुंभ में।'
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मीन लग्न जिसमें चंद्र हो, सूर्य सिंह में, मंगल मकर में और शनि कुंभ में।'
   hi_status: draft
 - id: bj_raja_11_8b
-  name: Raja Yoga (BJ 11.8, second)
-  name_hi: राजयोग (BJ 11.8, दूसरा)
+  name: Raja Yoga (Brihat Jataka 11.8, second)
+  name_hi: राजयोग (बृहज्जातक 11.8, दूसरा)
   category: raja
   classical: true
   tier: primary
@@ -604,8 +604,8 @@
   text_hi: 'एक विशिष्ट ग्रह-स्थिति: मंगल मेष में, गुरु कर्क में, और लग्न इन दोनों में से किसी एक राशि में।'
   hi_status: draft
 - id: bj_raja_11_9
-  name: Raja Yoga (BJ 11.9)
-  name_hi: राजयोग (BJ 11.9)
+  name: Raja Yoga (Brihat Jataka 11.9)
+  name_hi: राजयोग (बृहज्जातक 11.9)
   category: raja
   classical: true
   tier: primary
@@ -642,12 +642,12 @@
   - {book: Brihat Jataka, ref: '11.9'}
   text: 'A specific placement: Cancer ascendant with Jupiter in it, the Sun in Aries, and the Moon, Mercury and Venus in Taurus,
     the 11th.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: कर्क लग्न जिसमें गुरु हो, सूर्य मेष में, और चन्द्र, बुध और शुक्र वृषभ में, अर्थात ग्यारहवें
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: कर्क लग्न जिसमें गुरु हो, सूर्य मेष में, और चंद्र, बुध और शुक्र वृषभ में, अर्थात ग्यारहवें
     भाव में।'
   hi_status: draft
 - id: bj_raja_11_10
-  name: Raja Yoga (BJ 11.10)
-  name_hi: राजयोग (BJ 11.10)
+  name: Raja Yoga (Brihat Jataka 11.10)
+  name_hi: राजयोग (बृहज्जातक 11.10)
   category: raja
   classical: true
   tier: primary
@@ -688,12 +688,12 @@
   - {book: Brihat Jataka, ref: '11.10'}
   text: 'A specific placement: Capricorn ascendant with Saturn in it, Mars Aries, Mercury Gemini, Moon Cancer, Sun Leo, Venus
     Libra.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मकर लग्न जिसमें शनि हो, मंगल मेष में, बुध मिथुन में, चन्द्र कर्क में, सूर्य सिंह में,
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मकर लग्न जिसमें शनि हो, मंगल मेष में, बुध मिथुन में, चंद्र कर्क में, सूर्य सिंह में,
     शुक्र तुला में।'
   hi_status: draft
 - id: bj_raja_11_11
-  name: Raja Yoga (BJ 11.11)
-  name_hi: राजयोग (BJ 11.11)
+  name: Raja Yoga (Brihat Jataka 11.11)
+  name_hi: राजयोग (बृहज्जातक 11.11)
   category: raja
   classical: true
   tier: primary
@@ -734,7 +734,7 @@
   - {book: Brihat Jataka, ref: '11.11'}
   text: 'A specific placement: Virgo ascendant with Mercury in it, Venus in Gemini, Jupiter and the Moon in Pisces, Saturn
     and Mars in Capricorn.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: कन्या लग्न जिसमें बुध हो, शुक्र मिथुन में, गुरु और चन्द्र मीन में, शनि और मंगल मकर में।'
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: कन्या लग्न जिसमें बुध हो, शुक्र मिथुन में, गुरु और चंद्र मीन में, शनि और मंगल मकर में।'
   hi_status: draft
 - id: bj_raja_13_three
   name: 'Raja Yoga: three strong planets exalted or in moolatrikona'
@@ -783,8 +783,8 @@
   hi_status: draft
   note: to confirm
 - id: bj_raja_11_14
-  name: Raja Yoga (BJ 11.14)
-  name_hi: राजयोग (BJ 11.14)
+  name: Raja Yoga (Brihat Jataka 11.14)
+  name_hi: राजयोग (बृहज्जातक 11.14)
   category: raja
   classical: true
   tier: primary
@@ -821,11 +821,11 @@
   - {book: Brihat Jataka, ref: '11.14'}
   text: 'A specific placement: Aries ascendant with the Sun and Moon in it, Jupiter in Sagittarius, Mars in Capricorn and
     Saturn in Aquarius.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मेष लग्न जिसमें सूर्य और चन्द्र हों, गुरु धनु में, मंगल मकर में और शनि कुंभ में।'
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: मेष लग्न जिसमें सूर्य और चंद्र हों, गुरु धनु में, मंगल मकर में और शनि कुंभ में।'
   hi_status: draft
 - id: bj_raja_11_15
-  name: Raja Yoga (BJ 11.15)
-  name_hi: राजयोग (BJ 11.15)
+  name: Raja Yoga (Brihat Jataka 11.15)
+  name_hi: राजयोग (बृहज्जातक 11.15)
   category: raja
   classical: true
   tier: primary
@@ -854,12 +854,12 @@
   - {book: Brihat Jataka, ref: '11.15'}
   text: Formed when Venus holds the 4th in its own sign, the Moon is in the 9th, and Sun, Mars, Mercury, Jupiter and Saturn
     all fall in the 1st, 3rd or 11th.
-  text_hi: जब शुक्र स्वराशि में होकर चौथे भाव में हो, चन्द्र नौवें भाव में हो, और सूर्य, मंगल, बुध, गुरु और शनि सभी पहले,
+  text_hi: जब शुक्र स्वराशि में होकर चौथे भाव में हो, चंद्र नौवें भाव में हो, और सूर्य, मंगल, बुध, गुरु और शनि सभी पहले,
     तीसरे या ग्यारहवें भाव में हों, तब यह योग बनता है।
   hi_status: draft
 - id: bj_raja_11_16
-  name: Raja Yoga (BJ 11.16)
-  name_hi: राजयोग (BJ 11.16)
+  name: Raja Yoga (Brihat Jataka 11.16)
+  name_hi: राजयोग (बृहज्जातक 11.16)
   category: raja
   classical: true
   tier: primary
@@ -896,8 +896,8 @@
   hi_status: draft
   note: to confirm
 - id: bj_raja_11_17a
-  name: Raja Yoga (BJ 11.17, first)
-  name_hi: राजयोग (BJ 11.17, पहला)
+  name: Raja Yoga (Brihat Jataka 11.17, first)
+  name_hi: राजयोग (बृहज्जातक 11.17, पहला)
   category: raja
   classical: true
   tier: primary
@@ -931,12 +931,12 @@
   - {book: Brihat Jataka, ref: '11.17'}
   text: 'A specific placement: Taurus ascendant with the Moon in it, Jupiter in the 2nd, Saturn in the 6th, and the Sun, Mars,
     Mercury and Venus together in the 11th.'
-  text_hi: 'एक विशिष्ट ग्रह-स्थिति: वृषभ लग्न जिसमें चन्द्र हो, गुरु दूसरे भाव में, शनि छठे में, और सूर्य, मंगल, बुध और शुक्र
+  text_hi: 'एक विशिष्ट ग्रह-स्थिति: वृषभ लग्न जिसमें चंद्र हो, गुरु दूसरे भाव में, शनि छठे में, और सूर्य, मंगल, बुध और शुक्र
     एक साथ ग्यारहवें भाव में।'
   hi_status: draft
 - id: bj_raja_11_17b
-  name: Raja Yoga (BJ 11.17, second)
-  name_hi: राजयोग (BJ 11.17, दूसरा)
+  name: Raja Yoga (Brihat Jataka 11.17, second)
+  name_hi: राजयोग (बृहज्जातक 11.17, दूसरा)
   category: raja
   classical: true
   tier: primary
@@ -970,12 +970,12 @@
   - {book: Brihat Jataka, ref: '11.17'}
   text: Formed, whatever the rising sign, when Saturn occupies the ascendant, Jupiter the 4th, the Sun and Moon the 10th,
     and Mars, Mercury and Venus the 11th.
-  text_hi: लग्न कोई भी हो, जब शनि लग्न में, गुरु चौथे भाव में, सूर्य और चन्द्र दसवें में, तथा मंगल, बुध और शुक्र ग्यारहवें
+  text_hi: लग्न कोई भी हो, जब शनि लग्न में, गुरु चौथे भाव में, सूर्य और चंद्र दसवें में, तथा मंगल, बुध और शुक्र ग्यारहवें
     भाव में हों, तब यह योग बनता है।
   hi_status: draft
 - id: bj_raja_11_18a
-  name: Raja Yoga (BJ 11.18, first)
-  name_hi: राजयोग (BJ 11.18, पहला)
+  name: Raja Yoga (Brihat Jataka 11.18, first)
+  name_hi: राजयोग (बृहज्जातक 11.18, पहला)
   category: raja
   classical: true
   tier: primary
@@ -1016,12 +1016,12 @@
   - {book: Brihat Jataka, ref: '11.18'}
   text: Formed when Jupiter occupies the ascendant, Mars and Mercury the 2nd, the Sun and Venus the 4th, the Moon the 10th
     and Saturn the 11th.
-  text_hi: जब गुरु लग्न में, मंगल और बुध दूसरे भाव में, सूर्य और शुक्र चौथे में, चन्द्र दसवें में और शनि ग्यारहवें भाव में
+  text_hi: जब गुरु लग्न में, मंगल और बुध दूसरे भाव में, सूर्य और शुक्र चौथे में, चंद्र दसवें में और शनि ग्यारहवें भाव में
     हो, तब यह योग बनता है।
   hi_status: draft
 - id: bj_raja_11_18b
-  name: Raja Yoga (BJ 11.18, second)
-  name_hi: राजयोग (BJ 11.18, दूसरा)
+  name: Raja Yoga (Brihat Jataka 11.18, second)
+  name_hi: राजयोग (बृहज्जातक 11.18, दूसरा)
   category: raja
   classical: true
   tier: primary
@@ -1062,12 +1062,12 @@
   - {book: Brihat Jataka, ref: '11.18'}
   text: Formed when Saturn and Mars occupy the ascendant, the Moon the 4th, Jupiter the 7th, Venus the 9th, the Sun the 10th
     and Mercury the 11th.
-  text_hi: जब शनि और मंगल लग्न में, चन्द्र चौथे भाव में, गुरु सातवें में, शुक्र नौवें में, सूर्य दसवें में और बुध ग्यारहवें
+  text_hi: जब शनि और मंगल लग्न में, चंद्र चौथे भाव में, गुरु सातवें में, शुक्र नौवें में, सूर्य दसवें में और बुध ग्यारहवें
     भाव में हो, तब यह योग बनता है।
   hi_status: draft
 - id: bj_bhogi_11_20
-  name: Bhogi Yoga (BJ 11.20, first half)
-  name_hi: भोगी योग (BJ 11.20, पूर्वार्ध)
+  name: Bhogi Yoga (Brihat Jataka 11.20, first half)
+  name_hi: भोगी योग (बृहज्जातक 11.20, पूर्वार्ध)
   category: raja
   classical: true
   tier: primary

@@ -35,7 +35,7 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 110}
   text: Either Rahu, Mars and Saturn all occupy the ascendant, or the ascendant lord sits in the 5th with Rahu and at least
     one other malefic.
-  text_hi: या तो राहु, मंगल और शनि तीनों लग्न में हों, या लग्न का स्वामी पाँचवें भाव में राहु और कम से कम एक अन्य पाप ग्रह
+  text_hi: या तो राहु, मंगल और शनि तीनों लग्न में हों, या लग्नेश पाँचवें भाव में राहु और कम से कम एक अन्य पाप ग्रह
     के साथ हो।
   hi_status: draft
 - id: daridra_raman
@@ -54,7 +54,7 @@
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 110}
   text: Formed by a sign exchange between the ascendant lord and the 12th lord.
-  text_hi: लग्न के स्वामी और बारहवें भाव के स्वामी के बीच राशि परिवर्तन से यह योग बनता है।
+  text_hi: लग्नेश और द्वादशेश के बीच राशि परिवर्तन से यह योग बनता है।
   hi_status: draft
 - id: asatyavadi
   name: Asatyavadi Yoga
@@ -73,11 +73,11 @@
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 110}
   text: The 2nd lord is placed in Capricorn or Aquarius, so that Saturn is its dispositor.
-  text_hi: दूसरे भाव का स्वामी मकर या कुंभ में हो, जिससे शनि उसकी राशि का स्वामी हो।
+  text_hi: द्वितीयेश मकर या कुंभ में हो, जिससे शनि उसकी राशि का स्वामी हो।
   hi_status: draft
 - id: dhana_raman_2_9_11
   name: Dhana Yoga (Raman, 2nd and 9th lords in the 11th)
-  name_hi: धनयोग (रमन, दूसरे और नौवें भाव के स्वामी ग्यारहवें में)
+  name_hi: धनयोग (रमन, द्वितीयेश और नवमेश ग्यारहवें में)
   category: dhana
   classical: true
   tier: secondary
@@ -105,7 +105,7 @@
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 111}
   text: The 2nd lord, the 9th lord, the Moon and Jupiter all gather in the 11th house.
-  text_hi: दूसरे भाव का स्वामी, नौवें भाव का स्वामी, चन्द्र और गुरु सभी ग्यारहवें भाव में एकत्र हों।
+  text_hi: द्वितीयेश, नवमेश, चंद्र और गुरु सभी ग्यारहवें भाव में एकत्र हों।
   hi_status: draft
 - id: raman_rajayoga_gemini
   name: 'Raja Yoga for Gemini lagna: Venus with Mercury'
@@ -203,7 +203,7 @@
   hi_status: draft
 - id: raman_rajayoga_libra
   name: 'Raja Yoga for Libra lagna: Moon with Mercury'
-  name_hi: 'तुला लग्न के लिए राजयोग: चन्द्र बुध के साथ'
+  name_hi: 'तुला लग्न के लिए राजयोग: चंद्र बुध के साथ'
   category: raja
   classical: true
   tier: secondary
@@ -221,11 +221,11 @@
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 80}
   text: For a Libra ascendant, the Moon and Mercury occupy the same sign.
-  text_hi: तुला लग्न में चन्द्र और बुध एक ही राशि में हों।
+  text_hi: तुला लग्न में चंद्र और बुध एक ही राशि में हों।
   hi_status: draft
 - id: raman_rajayoga_scorpio
   name: 'Raja Yoga for Scorpio lagna: Sun with Moon'
-  name_hi: 'वृश्चिक लग्न के लिए राजयोग: सूर्य चन्द्र के साथ'
+  name_hi: 'वृश्चिक लग्न के लिए राजयोग: सूर्य चंद्र के साथ'
   category: raja
   classical: true
   tier: secondary
@@ -244,7 +244,7 @@
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 80}
   text: For a Scorpio ascendant, the Sun and Moon share a sign; their relationship is tested here as conjunction.
-  text_hi: वृश्चिक लग्न में सूर्य और चन्द्र एक ही राशि में हों; यहाँ उनके संबंध को युति के रूप में परखा जाता है।
+  text_hi: वृश्चिक लग्न में सूर्य और चंद्र एक ही राशि में हों; यहाँ उनके संबंध को युति के रूप में परखा जाता है।
   hi_status: draft
 - id: raman_rajayoga_sagittarius
   name: 'Raja Yoga for Sagittarius lagna: Sun with Mars'
@@ -314,7 +314,7 @@
   hi_status: draft
 - id: raman_rajayoga_pisces
   name: 'Raja Yoga for Pisces lagna: Mars with the Moon or Jupiter'
-  name_hi: 'मीन लग्न के लिए राजयोग: मंगल चन्द्र या गुरु के साथ'
+  name_hi: 'मीन लग्न के लिए राजयोग: मंगल चंद्र या गुरु के साथ'
   category: raja
   classical: true
   tier: secondary
@@ -335,11 +335,11 @@
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XVII p. 81}
   text: For a Pisces ascendant, Mars shares a sign with either the Moon or Jupiter.
-  text_hi: मीन लग्न में मंगल चन्द्र या गुरु के साथ एक ही राशि में हो।
+  text_hi: मीन लग्न में मंगल चंद्र या गुरु के साथ एक ही राशि में हो।
   hi_status: draft
 - id: raman_female_raja_6
   name: 'Raja Yoga (female chart): Jupiter 1st, Moon 7th, Venus 10th'
-  name_hi: 'राजयोग (स्त्री कुंडली): गुरु पहले, चन्द्र सातवें, शुक्र दसवें भाव में'
+  name_hi: 'राजयोग (स्त्री कुंडली): गुरु पहले, चंद्र सातवें, शुक्र दसवें भाव में'
   category: raja
   classical: true
   tier: secondary
@@ -365,7 +365,7 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 6}
   text: In a female chart, Jupiter rises in the ascendant, the Moon holds the 7th and Venus the 10th; read as prosperity coming
     through the marriage.
-  text_hi: स्त्री कुंडली में गुरु लग्न में उदित हो, चन्द्र सातवें भाव में और शुक्र दसवें भाव में हो; इसे विवाह के माध्यम से
+  text_hi: स्त्री कुंडली में गुरु लग्न में उदित हो, चंद्र सातवें भाव में और शुक्र दसवें भाव में हो; इसे विवाह के माध्यम से
     आने वाली समृद्धि के रूप में पढ़ा जाता है।
   hi_status: draft
 - id: raman_female_raja_8
@@ -416,7 +416,7 @@
   hi_status: draft
 - id: raman_female_raja_10
   name: 'Raja Yoga (female chart): Gemini rising with waxing Moon'
-  name_hi: 'राजयोग (स्त्री कुंडली): मिथुन लग्न में बढ़ता चन्द्र'
+  name_hi: 'राजयोग (स्त्री कुंडली): मिथुन लग्न में बढ़ता चंद्र'
   category: raja
   classical: true
   tier: secondary
@@ -443,7 +443,7 @@
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXX p. 228 item 10}
   text: In a female chart, a Gemini ascendant holds a waxing Moon, with Mercury in the 10th house and the Sun in the 11th.
-  text_hi: स्त्री कुंडली में मिथुन लग्न में बढ़ता चन्द्र हो, बुध दसवें भाव में और सूर्य ग्यारहवें भाव में हो।
+  text_hi: स्त्री कुंडली में मिथुन लग्न में बढ़ता चंद्र हो, बुध दसवें भाव में और सूर्य ग्यारहवें भाव में हो।
   hi_status: draft
 - id: raman_female_raja_11
   name: 'Raja Yoga (female chart): Sun 3rd, Saturn 6th'

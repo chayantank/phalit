@@ -257,7 +257,7 @@ class ChartLayout {
   /// Degrees are drawn only on charts at least this wide; they stay in Semantics and the tap result.
   static const degreeMinSide = 260.0;
 
-  /// Spec §6, with u = chart side / 100: abbreviation 4.2u clamped to 12–24 px (Devanagari 1.08×), times the
+  /// With u = chart side / 100: abbreviation 4.2u clamped to 12–24 px (Devanagari 1.08×), times the
   /// text scale.
   static double labelSize(double side, TextScaler scaler, ChartScript script) =>
       scaler.scale((side * .042).clamp(12.0, 24.0)) * (script == ChartScript.devanagari ? 1.08 : 1);
@@ -296,7 +296,7 @@ class ChartLayout {
       labels.keep = uniform;
       cells = _cells(data, style, script, labels, uniform, px, pxRect, innerSide, baseStyle, tokens, textScaler, ringed);
     }
-    // labels drawn at the floor in a small chart may run past its edge: kept inside the square, 2 px in (F-4)
+    // labels drawn at the floor in a small chart may run past its edge: kept inside the square, 2 px in
     final square = Rect.fromLTWH(0, 0, side, side).deflate(2);
     for (final c in cells) {
       if (c.texts.isEmpty) continue;
@@ -345,7 +345,7 @@ class ChartLayout {
         labels.fit(cell, [for (final b in overlay) (b, true)], [cell.ringBox!], a0, stack: false);
       }
       if (g.numberAt != null) {
-        // spec §6: 11 px or 2.6u, whichever is larger, muted
+        // 11 px or 2.6u, whichever is larger, muted
         final tp = TextPainter(
           text: TextSpan(
             text: '${sign + 1}',
@@ -397,12 +397,12 @@ class _Labels {
   double floor;
   final double degreeFloor;
 
-  /// The chart's one label size: a house tries it without degrees before shrinking below it (F-20); 0 for none.
+  /// The chart's one label size: a house tries it without degrees before shrinking below it; 0 for none.
   double keep = 0;
 
   /// "Ju 0°08′ ↑c": abbreviation semibold in the planet colour (lagna 700 in the text colour), degree 0.62× muted,
-  /// markers 0.85× bold in the planet colour. Transits: the same sizes, italic, `transit` colour, prefixed "t" (UX
-  /// review r2 F-20). Degrees and markers at least [degreeFloor]. The "+N" chip: accent, semibold.
+  /// markers 0.85× bold in the planet colour. Transits: the same sizes, italic, `transit` colour, prefixed "t".
+  /// Degrees and markers at least [degreeFloor]. The "+N" chip: accent, semibold.
   TextSpan label(ChartBody b, bool overlay, double a) {
     if (identical(b.name, _more)) {
       return TextSpan(text: b.abbr, style: TextStyle(fontSize: a, fontWeight: FontWeight.w600, color: t.accent));
@@ -429,7 +429,7 @@ class _Labels {
   /// Marks the "+N" chip's body (its name is this very string).
   static const _more = '+N chip';
 
-  /// Spec §6 crowding, never below [floor]: [stack] puts one body per line, up to 4 in one column, 5+ in two, text
+  /// Crowding, never below [floor]: [stack] puts one body per line, up to 4 in one column, 5+ in two, text
   /// shrinking to 0.8×; then more columns down to the floor; then without degrees; then the first labels and a "+N"
   /// chip for the rest. Otherwise (the outer ring) the labels flow and wrap between bodies, with the same fallbacks.
   void fit(LaidCell cell, List<(ChartBody, bool)> labels, List<Rect> boxes, double a0, {required bool stack}) {
@@ -458,7 +458,7 @@ class _Labels {
         }
       }
       // a chart too small for its labels at the floor: drawn at the floor anyway, in the largest box; one column in a
-      // tall box (the side triangles of a small North chart, F-4)
+      // tall box (the side triangles of a small North chart)
       final box = _largest(boxes);
       cell.size = math.min(cell.size ?? floor, floor);
       _put(cell, labels, _columns(labels, floor, box.height > box.width ? 1 : math.min(2, labels.length), double.infinity)!,
@@ -566,7 +566,7 @@ class _ChartPainter extends CustomPainter {
   final String? hovered;
   final bool aspects;
 
-  /// Spec §6: the hovered planet's label outlined in its colour; with [aspects], its drishti lines from the label's
+  /// The hovered planet's label outlined in its colour; with [aspects], its drishti lines from the label's
   /// centre to the aspected houses' centres, 1.5 px in the planet colour at 70 %, with 4 px arrowheads.
   void _hover(Canvas canvas) {
     for (final c in layout.cells) {
@@ -603,7 +603,7 @@ class _ChartPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // spec §6: the chartField, 1 px lineStrong house lines (>= 3:1), a 1.5 px frame
+    // the chartField, 1 px lineStrong house lines (>= 3:1), a 1.5 px frame
     canvas.drawRect(layout.inner, Paint()..color = t.chartField);
     final line = Paint()
       ..style = PaintingStyle.stroke

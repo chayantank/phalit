@@ -20,10 +20,6 @@
   "changeProfile": "इस कुंडली की प्रोफ़ाइल बदलें",
   "chart": "कुंडली",
   "chartDatabase": "कुंडली संग्रह",
-  "chartPlaceholder": "कुंडली (अस्थायी पाठ: लग्न से भाव, संपूर्ण राशि)",
-  "@chartPlaceholder": {
-    "description": "REVIEW: Hindi wording to be checked by a reviewer"
-  },
   "chooseReading": "यह घड़ी समय यहाँ अस्पष्ट है: एक विकल्प चुनें।",
   "close": "बंद करें",
   "closeChart": "कुंडली बंद करें",
@@ -335,7 +331,7 @@
   "kpAspectSign": "राशि से",
   "kpAspects": "दृष्टि",
   "kpAuthor": "लेखक",
-  "kpChartTitle": "केपी कुंडली (प्लासिडस भाव)",
+  "kpChartTitle": "के.पी. कुंडली (प्लेसिडस भाव)",
   "kpComponent": "घटक",
   "kpCusp": "भाव",
   "kpCuspN": "भाव {n}",
@@ -344,13 +340,13 @@
     "description": "REVIEW: KP term in Hindi"
   },
   "kpCuspSubLordValue": "भाव {cusp}: {sub}, {star} के नक्षत्र में",
-  "kpCuspsPlacidus": "भाव मध्य (प्लासिडस)",
+  "kpCuspsPlacidus": "भाव आरंभ (प्लेसिडस)",
   "@kpCuspsPlacidus": {
     "description": "REVIEW: cusp = भाव मध्य / भाव संधि?"
   },
   "kpDayLord": "वार स्वामी (सूर्योदय: {sunrise})",
   "kpEvent": "घटना",
-  "kpEventName": "{id, select, marriage{विवाह} service{नौकरी} promotion{पदोन्नति} business{व्यापार} retirement{सेवानिवृत्ति} transfer{स्थानांतरण} children{संतान} education{शिक्षा} higher_studies_abroad{विदेश में उच्च शिक्षा} property_purchase{संपत्ति क्रय} vehicle{वाहन} foreign_travel{विदेश यात्रा} litigation_competition{मुकदमा, प्रतियोगिता} money_gain{धन लाभ} borrowing{ऋण लेना} debt_repayment{ऋण चुकाना} disease{रोग} recovery{स्वास्थ्य लाभ} imprisonment{कारावास} politics{राजनीति} pension{पेंशन} danger_to_life{प्राण संकट} accident{दुर्घटना} suicide{आत्महत्या} foreign_settlement{विदेश में बसना} second_marriage{दूसरा विवाह} journey{यात्रा} love{प्रेम} child_gender{संतान का लिंग} children_count{संतान की संख्या} abortion{गर्भपात} lottery_speculation{लॉटरी, सट्टा} divorce_separation{तलाक, अलगाव} multiple_marriage{अनेक विवाह} widow_marriage{विधवा विवाह} inheritance{विरासत} cheating{धोखा} raid{छापा} timing{समय निर्धारण} horary{प्रश्न} reunion{पुनर्मिलन} tenant{किरायेदार} lost_property{खोई संपत्ति} missing_person{लापता व्यक्ति} residence_change{निवास परिवर्तन} marital_happiness{वैवाहिक सुख} surgery{शल्य चिकित्सा} pilgrimage{तीर्थयात्रा} vehicle_sale{वाहन विक्रय} adoption{गोद लेना} hospitalisation{अस्पताल में भर्ती} child_health{संतान का स्वास्थ्य} delivery{प्रसव} assault{हमला} meetings{भेंट} lost_document{खोया दस्तावेज़} travel{यात्रा (सामान्य)} sports{खेल} spiritual{आध्यात्मिक} status{प्रतिष्ठा} illicit_relation{अवैध संबंध} enemies{शत्रु} residence{निवास} theft{चोरी} misc{विविध} general_promise{सामान्य वचन} significators{कारक} horary_general{प्रश्न (सामान्य)} retrograde{वक्री ग्रह} marital_harmony{वैवाहिक सामंजस्य} extramarital{विवाहेतर संबंध} gain_through_spouse{जीवनसाथी से लाभ} popularity{लोकप्रियता} lost_article{खोई वस्तु} delay{विलंब} suspension{निलंबन} return_home{घर वापसी} property_sale{संपत्ति विक्रय} eyesight{दृष्टि (नेत्र)} publication{प्रकाशन} spirituality{आध्यात्मिकता} news{समाचार} other{{id}}}",
+  "kpEventName": "{id, select, marriage{विवाह} service{नौकरी} promotion{पदोन्नति} business{व्यापार} retirement{सेवानिवृत्ति} transfer{स्थानांतरण} children{संतान} education{शिक्षा} higher_studies_abroad{विदेश में उच्च शिक्षा} property_purchase{संपत्ति क्रय} vehicle{वाहन} foreign_travel{विदेश यात्रा} litigation_competition{मुकदमा, प्रतियोगिता} money_gain{धन लाभ} borrowing{ऋण लेना} debt_repayment{ऋण चुकाना} disease{रोग} recovery{स्वास्थ्य लाभ} imprisonment{कारावास} politics{राजनीति} pension{पेंशन} danger_to_life{प्राण संकट} accident{दुर्घटना} suicide{आत्महत्या} foreign_settlement{विदेश में बसना} second_marriage{दूसरा विवाह} journey{यात्रा} love{प्रेम} children_count{संतान की संख्या} abortion{गर्भपात} lottery_speculation{लॉटरी, सट्टा} divorce_separation{तलाक, अलगाव} multiple_marriage{अनेक विवाह} widow_marriage{विधवा विवाह} inheritance{विरासत} cheating{धोखा} raid{छापा} timing{समय निर्धारण} horary{प्रश्न} reunion{पुनर्मिलन} tenant{किरायेदार} lost_property{खोई संपत्ति} missing_person{लापता व्यक्ति} residence_change{निवास परिवर्तन} marital_happiness{वैवाहिक सुख} surgery{शल्य चिकित्सा} pilgrimage{तीर्थयात्रा} vehicle_sale{वाहन विक्रय} adoption{गोद लेना} hospitalisation{अस्पताल में भर्ती} child_health{संतान का स्वास्थ्य} delivery{प्रसव} assault{हमला} meetings{भेंट} lost_document{खोया दस्तावेज़} travel{यात्रा (सामान्य)} sports{खेल} spiritual{आध्यात्मिक} status{प्रतिष्ठा} illicit_relation{अवैध संबंध} enemies{शत्रु} residence{निवास} theft{चोरी} misc{विविध} general_promise{सामान्य वचन} significators{कारक} horary_general{प्रश्न (सामान्य)} retrograde{वक्री ग्रह} marital_harmony{वैवाहिक सामंजस्य} extramarital{विवाहेतर संबंध} gain_through_spouse{जीवनसाथी से लाभ} popularity{लोकप्रियता} lost_article{खोई वस्तु} delay{विलंब} suspension{निलंबन} return_home{घर वापसी} property_sale{संपत्ति विक्रय} eyesight{दृष्टि (नेत्र)} publication{प्रकाशन} spirituality{आध्यात्मिकता} news{समाचार} other{{id}}}",
   "@kpEventName": {
     "description": "REVIEW: KP event names, all drafts"
   },
@@ -359,7 +355,7 @@
     "description": "REVIEW: significator = कारक?"
   },
   "kpExperimental": "प्रायोगिक",
-  "kpExperimentalTip": "परीक्षण में केवल विवाह विश्वसनीय मिला (वचन 88%, समय 69%)।",
+  "kpExperimentalTip": "प्रायोगिक: ये नियम मार्गदर्शन हैं और इनसे मिला समय अनुमानित है। भरोसा करने से पहले कुंडली से जाँच लें।",
   "kpFrom": "से",
   "kpHorary": "प्रश्न",
   "kpHoraryChart": "प्रश्न कुंडली, संख्या {n}",
@@ -443,7 +439,7 @@
   "kpTimingFrom": "{date} से समय निर्धारण",
   "kpTo": "समाप्ति",
   "kpToConfirm": "पुष्टि शेष",
-  "kpUsesProfile": "के.पी. नवीन {ayanamsa} · प्लेसिडस · मध्यम राहु",
+  "kpUsesProfile": "के.पी. न्यू {ayanamsa} · प्लेसिडस · मध्यम राहु",
   "kpVerdict": "निर्णय",
   "kpVerdictNo": "नहीं",
   "kpVerdictQualified": "सशर्त",
@@ -501,8 +497,8 @@
   "@rulesKootaValue": {
     "description": "REVIEW: yoni animal names (Sanskrit forms)"
   },
-  "rulesManglik": "मांगलिक (BPHS 80.47)",
-  "rulesManglikBoth": "दोनों में है: निरस्त (BPHS 80.49)",
+  "rulesManglik": "मांगलिक (बृहत् पाराशर होरा शास्त्र 80.47)",
+  "rulesManglikBoth": "दोनों में है: निरस्त (बृहत् पाराशर होरा शास्त्र 80.49)",
   "rulesManglikNeither": "किसी में नहीं",
   "rulesManglikNo": "नहीं (मंगल भाव {house} में)",
   "rulesManglikNoMars": "कुंडली में मंगल नहीं",
@@ -525,13 +521,13 @@
   },
   "rulesNone": "कोई नहीं।",
   "rulesNoneInvolve": "इस कुंडली में उपस्थित कोई नियम इससे संबद्ध नहीं।",
-  "rulesNotAuspicious": "अशुभ (18 या कम)",
+  "rulesNotAuspicious": "अनुकूल नहीं (18 या कम)",
   "rulesNotCancelled": "निरस्त नहीं",
   "rulesNotPresent": "अनुपस्थित",
-  "rulesNoteAuspiciousPada": "एक ही नक्षत्र और राशि, भिन्न पाद: शुभ (MC 6.36)",
-  "rulesNoteBhakootNadi": "भकूट दोष निरस्त नहीं हो सकता: एक ही नाड़ी (MC 6.32)",
-  "rulesNoteCondemnedPada": "एक ही नक्षत्र, राशि और पाद: वर्जित (MM विवाह 6)",
-  "rulesNoteTara1019": "अशुभ भकूट के साथ 10वाँ/19वाँ नक्षत्र वर्जित (MC 6.24 पर PD)",
+  "rulesNoteAuspiciousPada": "एक ही नक्षत्र और राशि, भिन्न पाद: शुभ (मुहूर्त चिंतामणि 6.36)",
+  "rulesNoteBhakootNadi": "भकूट दोष निरस्त नहीं हो सकता: एक ही नाड़ी (मुहूर्त चिंतामणि 6.32)",
+  "rulesNoteCondemnedPada": "एक ही नक्षत्र, राशि और पाद: वर्जित (मुहूर्त मार्तण्ड, विवाह 6)",
+  "rulesNoteTara1019": "अशुभ भकूट के साथ 10वाँ/19वाँ नक्षत्र वर्जित (मुहूर्त चिंतामणि 6.24 पर पीयूषधारा टीका)",
   "rulesPartial": "आंशिक जाँच",
   "@rulesPartial": {
     "description": "REVIEW: partial encoding"
@@ -604,7 +600,7 @@
   "strengthDay": "दिन",
   "strengthDeclination": "क्रांति",
   "strengthDig": "दिग्",
-  "strengthDignity": "गरिमा",
+  "strengthDignity": "ग्रह का बल / स्थिति",
   "@strengthDignity": {
     "description": "REVIEW: गरिमा for dignity; अवस्था or बल-स्थिति are alternatives"
   },
@@ -617,15 +613,15 @@
   "strengthFromAries": "मेष से",
   "strengthGhatikaLagna": "घटिका लग्न",
   "strengthGrade": "श्रेणी",
-  "strengthGradeAdv": "प्रति",
+  "strengthGradeAdv": "प्रतिकूल",
   "@strengthGradeAdv": {
     "description": "REVIEW: abbreviation of प्रतिकूल; check it reads well in the grade row"
   },
-  "strengthGradeFav": "अनु",
+  "strengthGradeFav": "अनुकूल",
   "@strengthGradeFav": {
     "description": "REVIEW: abbreviation of अनुकूल"
   },
-  "strengthGradeMed": "मध्य",
+  "strengthGradeMed": "मध्यम",
   "strengthGrahaPinda": "ग्रह पिंड",
   "strengthHoraLagna": "होरा लग्न",
   "strengthHouse": "भाव",
@@ -687,10 +683,10 @@
   "strengthRupas": "रूप",
   "strengthSaptavargaja": "सप्तवर्गज",
   "strengthSavChart": "सर्वाष्टक कुंडली (प्रति राशि बिंदु)",
-  "strengthSavNote": "श्रेणी: अनु(कूल) > 30, मध्य 25-30, प्रति(कूल) < 25 (सर्वाष्टक, BPHS 72.3-5)। सर्वाष्टक में लग्न की पंक्ति नहीं जुड़ती।",
+  "strengthSavNote": "श्रेणी: अनुकूल > 30, मध्यम 25-30, प्रतिकूल < 25 (सर्वाष्टक, बृहत् पाराशर होरा शास्त्र 72.3-5)। सर्वाष्टक में लग्न की पंक्ति नहीं जुड़ती।",
   "strengthSevenRahuOnTie": "7, बराबरी पर राहु",
   "strengthShadbala": "षड्बल",
-  "strengthShadbalaNote": "विरूप; 60 विरूप = 1 रूप। आवश्यक न्यूनतम BPHS 27.32-33 से।",
+  "strengthShadbalaNote": "विरूप; 60 विरूप = 1 रूप। आवश्यक न्यूनतम बृहत् पाराशर होरा शास्त्र 27.32-33 से।",
   "strengthShadvarga": "षड्वर्ग",
   "strengthShodasavarga": "षोडशवर्ग",
   "strengthShow": "दिखाएँ",
@@ -713,7 +709,7 @@
   "strengthUpapadaA12": "12वाँ पद",
   "strengthUpapadaOddEven": "विषम/सम लग्न",
   "strengthVargaKeys": "बदलने के लिए वर्ग संख्या लिखें या बायाँ/दायाँ तीर दबाएँ।",
-  "strengthVerdict": "बली?",
+  "strengthVerdict": "निर्णय",
   "strengthVerse": "श्लोक",
   "strengthVimshopaka": "विंशोपक",
   "strengthVimshopakaNote": "विंशोपक बल 20 में से।",
@@ -795,7 +791,7 @@
   "timeSadeSatiNo": "नहीं",
   "timeSamvatsara": "संवत्सर",
   "timeSamvatsaraValue": "{name}, शक {saka} गत",
-  "timeSaturnConvention": "यह प्रचलित परंपरा है, शास्त्रीय नियम नहीं।",
+  "timeSaturnConvention": "नाम और समूह प्रचलित हैं; भावों के फल शास्त्रीय हैं (फलदीपिका 26)।",
   "timeSaturnFromMoon": "चंद्र से शनि",
   "timeSav": "सर्वाष्टक",
   "timeSegKhanda": "खंड",
@@ -911,7 +907,7 @@
   "shellRulesPresent": "मौजूद नियम",
   "shellRunningDasha": "वर्तमान दशा",
   "shellSource": "स्रोत",
-  "shellSourceEphemeris": "Swiss Ephemeris (निरयण, प्रोफ़ाइल का अयनांश); नक्षत्र और उप स्वामी: KP तालिका",
+  "shellSourceEphemeris": "Swiss Ephemeris (निरयण, प्रोफ़ाइल का अयनांश); नक्षत्र और उप स्वामी: के.पी. तालिका",
   "@shellSourceEphemeris": {
     "description": "REVIEW: technical source line"
   },
@@ -959,7 +955,7 @@
   "@themeContrast": {
     "description": "REVIEW: कंट्रास्ट is widely understood"
   },
-  "shellAyanamsaKpNew": "के.पी. नवीन",
+  "shellAyanamsaKpNew": "के.पी. न्यू",
   "shellAyanamsaKpOld": "के.पी. पुरातन",
   "shellAyanamsaLahiri": "लाहिड़ी",
   "shellAyanamsaRaman": "रमन",
@@ -1056,13 +1052,13 @@
   "uiPrevious": "पिछला",
   "matchPickPartner": "साथी की कुंडली चुनें या नई बनाएँ: 36 गुणों का अष्टकूट मिलान, दोष और मांगलिक यहाँ दिखेंगे।",
   "shellToggleRail": "साइडबार दिखाएँ या छिपाएँ",
-  "shellKpFixed": "KP प्लेसिडस भाव और अपना अयनांश लेता है: KP नया, जब तक KP दृश्य की सेटिंग्स में न बदला जाए",
+  "shellKpFixed": "के.पी. प्लेसिडस भाव और अपना अयनांश लेता है: के.पी. न्यू, जब तक के.पी. दृश्य की सेटिंग्स में न बदला जाए",
   "flowRepeated": "दोहराव",
   "flowRepeatedInImport": "इस आयात में पहले भी है (वही नाम और जन्म समय); अचयनित",
   "flowSharePdf": "PDF शेयर करें",
-  "reportModel": "{id, select, brief{ग्राहक सारांश} technical{पूर्ण तकनीकी} kp{केपी} match{मिलान} traditional{पारंपरिक कुंडली} other{{id}}}",
+  "reportModel": "{id, select, brief{ग्राहक सारांश} technical{पूर्ण तकनीकी} kp{के.पी.} match{मिलान} traditional{पारंपरिक कुंडली} other{{id}}}",
   "reportModelLabel": "मॉडल",
-  "reportPage": "{id, select, cover{मुखपृष्ठ} birth{जन्म विवरण} charts{लग्न + नवांश} chandra{चंद्र कुंडली} bhava_chalit{भाव चलित} positions{ग्रह स्पष्ट} positions_lords{ग्रह स्पष्ट, स्वामी सहित} avakhada{अवकहड़ा चक्र} panchang{जन्म समय पंचांग} vargas{षोडशवर्ग (16)} shadbala{षड्बल} ashtakavarga{अष्टकवर्ग} dasha_current{वर्तमान दशा} dasha_table{विंशोत्तरी (2 स्तर)} kp{केपी भाव संधि और कारक} transit{आज का गोचर} yogas_key{प्रमुख योग} yogas{सभी योग, स्रोत सहित} phal{फलादेश} match{मिलान (अष्टकूट)} notes{टिप्पणी} provenance{गणना का विवरण} other{{id}}}",
+  "reportPage": "{id, select, cover{मुखपृष्ठ} birth{जन्म विवरण} charts{लग्न + नवांश} chandra{चंद्र कुंडली} bhava_chalit{भाव चलित} positions{ग्रह स्पष्ट} positions_lords{ग्रह स्पष्ट, स्वामी सहित} avakhada{अवकहड़ा चक्र} panchang{जन्म समय पंचांग} vargas{षोडशवर्ग (16)} shadbala{षड्बल} ashtakavarga{अष्टकवर्ग} dasha_current{वर्तमान दशा} dasha_table{विंशोत्तरी (2 स्तर)} kp{के.पी. भाव संधि और कारक} transit{आज का गोचर} yogas_key{प्रमुख योग} yogas{सभी योग, स्रोत सहित} phal{फलादेश} match{मिलान (अष्टकूट)} notes{टिप्पणी} provenance{गणना का विवरण} other{{id}}}",
   "reportPages": "पृष्ठ",
   "reportPaper": "कागज़",
   "reportPaperName": "{id, select, a4{A4} us_letter{लेटर} a5{A5} other{{id}}}",
@@ -1102,7 +1098,7 @@
   "mobileSwapCharts": "जन्म कुंडली और उसके गोचर के बीच बदलें",
   "kpRpNow": "अभी के शासक ग्रह",
   "kpTabOverview": "कुंडली, कारक और शासक ग्रह",
-  "strengthLordCells": "BPHS में यह वर्ग राशि नहीं, स्वामी देता है: हर स्वामी का एक खाना, उसके भाग वाले ग्रह उसमें",
+  "strengthLordCells": "बृहत् पाराशर होरा शास्त्र में यह वर्ग राशि नहीं, स्वामी देता है: हर स्वामी का एक खाना, उसके भाग वाले ग्रह उसमें",
   "timeDashaTimeline": "दशा समयरेखा",
   "timeSecondSystem": "दूसरी पद्धति",
   "timeTimelineHint": "समय-सूचक वहाँ ले जाने के लिए किसी तिथि पर क्लिक करें; गोचर कुंडली उसके साथ चलती है।",
@@ -1111,7 +1107,7 @@
   "step1w": "1 सप्ताह",
   "stepLagnaNavamsa": "लग्न नवांश",
   "stepLagnaRashi": "लग्न राशि",
-  "stepMoonNakshatra": "चन्द्र नक्षत्र",
+  "stepMoonNakshatra": "चंद्र नक्षत्र",
   "stepIngress": "{planet} राशि प्रवेश",
   "stepDasha": "दशा परिवर्तन",
   "stepNone": "3 वर्ष में ऐसा कोई परिवर्तन नहीं",
@@ -1130,7 +1126,7 @@
   "rectifyDiscard": "छोड़ें",
   "rectifyHints": "संकेत",
   "rectifyHintsTitle": "जन्म समय शोधन संकेत",
-  "rectifyHintsNote": "जन्म समय के पास लग्न, नवांश लग्न, चन्द्र पद और अन्तर्दशा कब बदलते हैं। किसी पर जाकर कुण्डली देखें; समय तभी सहेजा जाता है जब आप \"समय सहेजें\" दबाएँ।",
+  "rectifyHintsNote": "जन्म समय के पास लग्न, नवांश लग्न, चंद्र पद और अंतर्दशा कब बदलते हैं। किसी पर जाकर कुंडली देखें; समय तभी सहेजा जाता है जब आप \"समय सहेजें\" दबाएँ।",
   "@rectifyHintsNote": {
     "description": "REVIEW: tara names (MC 4.12) / rectification wording"
   },
@@ -1138,30 +1134,30 @@
   "rectifyWindowValue": "±{n} मिनट",
   "rectifyNone": "±{n} मिनट में कोई परिवर्तन नहीं",
   "rectifyStepTo": "वहाँ जाएँ",
-  "rectifyKind": "{kind, select, lagna_sign{लग्न} d9_lagna{नवांश लग्न} moon_pada{चन्द्र पद} antardasha{अन्तर्दशा} other{{kind}}}",
+  "rectifyKind": "{kind, select, lagna_sign{लग्न} d9_lagna{नवांश लग्न} moon_pada{चंद्र पद} antardasha{अंतर्दशा} other{{kind}}}",
   "rectifyFactor": "घटक",
   "rectifyChange": "परिवर्तन",
   "rectifyAt": "समय",
   "timeHoras": "होरा",
   "timeHoraLord": "स्वामी",
-  "timeMoonrise": "चन्द्रोदय",
-  "timeMoonset": "चन्द्रास्त",
+  "timeMoonrise": "चंद्रोदय",
+  "timeMoonset": "चंद्रास्त",
   "timeNoneThatDay": "इस दिन नहीं",
   "timeTaraBala": "तारा बल",
-  "timeChandraBala": "चन्द्र बल",
+  "timeChandraBala": "चंद्र बल",
   "timeTaraName": "{name, select, janma{जन्म} sampat{सम्पत्} vipat{विपत्} kshema{क्षेम} pratyari{प्रत्यरि} sadhaka{साधक} vadha{वध} maitra{मैत्र} atimaitra{अतिमैत्र} other{{name}}}",
   "@timeTaraName": {
     "description": "REVIEW: tara names (MC 4.12) / rectification wording"
   },
   "timeBalaVerdict": "{v, select, good{शुभ} bad{अशुभ} mixed{मिश्र} other{{v}}}",
   "timeTaraValue": "{name} (9 में {n}, आवृत्ति {round}): {verdict}",
-  "timeChandraValue": "जन्म चन्द्र से भाव {house}: {verdict}",
-  "timeBalaNote": "समय पर तारा और चन्द्र बल, जन्म चन्द्र से लाहिड़ी पर गिने (मुहूर्त चिन्तामणि 4.1, 4.11-12; वेध नहीं लगाया)।",
+  "timeChandraValue": "जन्म चंद्र से भाव {house}: {verdict}",
+  "timeBalaNote": "समय पर तारा और चंद्र बल, जन्म चंद्र से लाहिड़ी पर गिने (मुहूर्त चिन्तामणि 4.1, 4.11-12; वेध नहीं लगाया)।",
   "kpStrong": "बलवान",
   "kpStrongLegend": "गाढ़ा और ● = बलवान: इसके नक्षत्र में कोई ग्रह नहीं। – = इस स्तर पर कोई नहीं।",
   "kpByHouse": "भाव अनुसार",
   "kpByPlanet": "ग्रह अनुसार",
-  "kpKsk": "KSK (कृष्णमूर्ति)",
+  "kpKsk": "केएसके (कृष्णमूर्ति)",
   "uxAColNl": "नक्षत्रेश",
   "@uxAColNl": {
     "description": "REVIEW: nakshatra lord header, spelled out instead of न.स्वा."
@@ -1183,7 +1179,7 @@
   "uxBGroupViews": "दृश्य",
   "uxBJustNow": "अभी",
   "uxBLastUsed": "अंतिम उपयोग",
-  "uxBMoreColumns": "लग्न, चन्द्र और दशा स्तम्भ",
+  "uxBMoreColumns": "लग्न, चंद्र और दशा स्तम्भ",
   "uxBStepMoves": "चरण से बदले",
   "@uxBStepMoves": {
     "description": "REVIEW: time bar dropdown label: what the step buttons move"
@@ -1414,7 +1410,7 @@
   "@kpTabCuspSubLords": {
     "description": "REVIEW: draft translation (KP round)"
   },
-  "kpTabEphemeris": "केपी परिवर्तन सारणी",
+  "kpTabEphemeris": "के.पी. परिवर्तन सारणी",
   "@kpTabEphemeris": {
     "description": "REVIEW: draft translation (KP round)"
   },
@@ -1553,7 +1549,7 @@
   "@rulesPhal": {
     "description": "REVIEW: draft translation (phal readings view)"
   },
-  "rulesPhalAntar": "{maha} महादशा में {planet} अन्तर्दशा · {from} – {to}",
+  "rulesPhalAntar": "{maha} महादशा में {planet} अंतर्दशा · {from} – {to}",
   "@rulesPhalAntar": {
     "description": "REVIEW: draft translation (phal readings view)"
   },
@@ -1561,7 +1557,7 @@
   "@rulesPhalDasha": {
     "description": "REVIEW: draft translation (phal readings view)"
   },
-  "rulesPhalDraft": "फलादेश का हिन्दी अनुवाद प्रारूप है; ज्योतिषी द्वारा समीक्षा शेष है।",
+  "rulesPhalDraft": "फलादेश का हिन्दी अनुवाद अंग्रेज़ी पाठ का प्रारूप है; ज्योतिषी द्वारा समीक्षा शेष है।",
   "@rulesPhalDraft": {
     "description": "REVIEW: draft translation (phal readings view)"
   },
@@ -1589,11 +1585,11 @@
   "@rulesPhalMaha": {
     "description": "REVIEW: draft translation (phal readings view)"
   },
-  "rulesPhalNext": "आगामी अन्तर्दशाएँ",
+  "rulesPhalNext": "आगामी अंतर्दशाएँ",
   "@rulesPhalNext": {
     "description": "REVIEW: draft translation (phal readings view)"
   },
-  "rulesPhalNone": "हमारे ग्रंथों का कोई फल यहाँ लागू नहीं होता।",
+  "rulesPhalNone": "यहाँ प्रयुक्त शास्त्रीय ग्रंथों का कोई फल यहाँ लागू नहीं होता।",
   "@rulesPhalNone": {
     "description": "REVIEW: draft translation (phal readings view)"
   },
@@ -1652,5 +1648,13 @@
   "rulesPhalGochar": "{planet} · {date} तक",
   "@rulesPhalGochar": {
     "description": "REVIEW: draft translation (phal readings view)"
-  }
+  },
+  "brandDraftNotice": "रिपोर्ट में प्रारूप-अनुवाद की सूचना छापें",
+  "brandDraftNoticeHelp": "हिन्दी फलादेश और योग पाठ प्रारूप अनुवाद हैं। ऐप में यह हमेशा दिखता है; रिपोर्ट में तभी छपता है जब यह चालू हो।",
+  "timeHoraMethod": "होरा",
+  "timeHoraEqual": "समान",
+  "timeHoraKala": "काल होरा (उदित क्रांतिवृत्त से)",
+  "timeHoraEqualNote": "समान होरा: सूर्योदय से सूर्यास्त और सूर्यास्त से अगले सूर्योदय तक, प्रत्येक के 12 भाग; पहली होरा वार स्वामी की। यह पंचांगों की प्रचलित परंपरा है; इसका कोई शास्त्रीय श्लोक नहीं मिला।",
+  "timeHoraKalaNote": "उदित क्रांतिवृत्त से काल होरा: लग्न के सूर्य से हर 15° और आगे जाने पर नई होरा (मुहूर्त मार्तण्ड, विवाह 32; मुहूर्त चिंतामणि 1.55 की पीयूषधारा टीका में उद्धृत विवाह वृंदावन)।",
+  "bookMuhurtaChintamani": "मुहूर्त चिंतामणि"
 }

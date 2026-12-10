@@ -33,7 +33,7 @@ void main() {
       ..save(_chart('Bimal Sampleson'))
       ..setSetting('astrologer_name', 'Old Name');
     final b = '${tmp.path}/${backupFileName(DateTime(2026, 12, 8))}';
-    expect(b, endsWith('kundli-backup-2026-12-08.kundlidb'));
+    expect(b, endsWith('phalit-backup-2026-12-08.kundlidb'));
     writeBackup(db, b);
     final info = inspectBackup(b);
     expect((info.charts, info.appVersion, info.schemaVersion), (2, appVersion, ChartDb.schemaVersion));

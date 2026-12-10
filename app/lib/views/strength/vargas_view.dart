@@ -174,7 +174,7 @@ class _VargasViewState extends State<VargasView> {
   }
 
   /// Wide: the grid (4 or 3 to a row, tiles at least [minTile], up to 64 %, fitted to the height when it can be) beside
-  /// the focus varga and its table, which takes the rest of the width (no dead gutter, F-4).
+  /// the focus varga and its table, which takes the rest of the width (no dead gutter).
   /// Narrow: the grid two (or more) to a row, then the focus varga (a tap scrolls to it).
   static const minTile = 180.0;
 

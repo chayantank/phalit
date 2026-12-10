@@ -494,7 +494,7 @@ class MobileShellState extends State<MobileShell> {
     );
   }
 
-  /// The Chart tab's dasha card (F-3): the running maha, antar and pratyantar in full names, no period list scrolling
+  /// The Chart tab's dasha card: the running maha, antar and pratyantar in full names, no period list scrolling
   /// inside the page; "All periods" opens the Dasha tab. Each line wraps whole at large text.
   Widget _runningCard(L l, Focused f) {
     final d = f.natal.view?.dasha ?? const [];
@@ -566,10 +566,10 @@ class MobileShellState extends State<MobileShell> {
   );
 
   /// Tablet Chart tab: the summary, D1 and D9 side by side, the tables in tabs below.
-  /// In landscape the tables stand beside the charts instead: below them they would get two rows (spec §9.2 draws
-  /// a 56 px header; ours is the app bar plus the summary line). The charts take their own height (a square of the
-  /// width, the caption under it), centred in landscape, so no blank opens under them (F-16). KP is not a tab: its
-  /// own sub-tabs would make a third tab level (F-2); it is under More.
+  /// In landscape the tables stand beside the charts instead: below them they would get two rows (the header
+  /// is the app bar plus the summary line). The charts take their own height (a square of the
+  /// width, the caption under it), centred in landscape, so no blank opens under them. KP is not a tab: its
+  /// own sub-tabs would make a third tab level; it is under More.
   Widget _tabletChart(BuildContext context, Focused f) {
     final l = L.of(context);
     const tabs = [ViewId.positions, ViewId.running, ViewId.facts, ViewId.transitPositions];
@@ -653,7 +653,7 @@ class MobileShellState extends State<MobileShell> {
           f,
           build(f),
           f.chart.parent != null || _cursorViews.contains(i),
-          // KP shows its own fixed ayanamsa, houses and node: the chart's chips above it would contradict them (F-2)
+          // KP shows its own fixed ayanamsa, houses and node: the chart's chips above it would contradict them
           strip: i != ViewId.kp.index,
           tall: MediaQuery.orientationOf(context) == Orientation.landscape,
         ),
@@ -783,8 +783,8 @@ class MobileShellState extends State<MobileShell> {
     ),
   );
 
-  /// Decision 6 on the phone: the settings chips in one line that scrolls sideways; a tap opens a sheet.
-  /// A fade and › at the right edge while more chips are off screen (F-26).
+  /// On the phone, the settings chips in one line that scrolls sideways; a tap opens a sheet.
+  /// A fade and › at the right edge while more chips are off screen.
   Widget _strip(L l, Focused f) =>
       Material(color: context.tokens.sunken, child: _MoreRight(ws.settingsChips(f, phone: true)));
 
@@ -955,7 +955,7 @@ class MobileShellState extends State<MobileShell> {
 double _pillBand(BuildContext context) =>
     2 * Space.l + math.max(context.tokens.control, MediaQuery.textScalerOf(context).scale(38));
 
-/// The Dasha tab (F-3): it opens with the running period as the second visible row, and that row is never under the
+/// The Dasha tab: it opens with the running period as the second visible row, and that row is never under the
 /// time pill ([band] stays clear for it). As a [page] (large text, landscape) it scrolls as one: the panel grows by
 /// whatever its own lists would scroll, so nothing scrolls inside the page.
 class _DashaTab extends StatefulWidget {

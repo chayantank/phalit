@@ -55,12 +55,12 @@ void main() {
   });
   tearDown(() => hoveredPlanet.value = null);
 
-  test('F-5: one dasha chain format, en dashes', () {
+  test('one dasha chain format, en dashes', () {
     expect(dashaChain(['mercury', 'sun', 'venus'], const Terms()), 'Me–Su–Ve');
     expect(dashaChain(['mercury', 'sun'], const Terms(hindi: true)), 'बु–सू');
   });
 
-  testWidgets('F-5/F-12: PlanetCell carries ℞ / c (Hindi व / अ), none on the nodes; tables measure it; it hovers', variant: _mac,
+  testWidgets('PlanetCell carries ℞ / c (Hindi व / अ), none on the nodes; tables measure it; it hovers', variant: _mac,
       (t) async {
     await t.pumpWidget(_app(DenseTable(
       columns: const [Col('Pl'), Col('Sign')],
@@ -122,7 +122,7 @@ void main() {
     expect(find.text('r0'), findsNothing);
   });
 
-  testWidgets('F-1: at 1280x800 the planet table shows all ten rows, Rahu and Ketu included', variant: _mac, (t) async {
+  testWidgets('at 1280x800 the planet table shows all ten rows, Rahu and Ketu included', variant: _mac, (t) async {
     await _natal(t, const Size(1280, 800));
     final panel = t.getRect(find.byType(PositionsPanel));
     for (final abbr in ['As', 'Ra', 'Ke']) {
@@ -130,7 +130,7 @@ void main() {
     }
   });
 
-  testWidgets('F-6: no R / C columns; ℞ in the Pl cell; dignity is a plain word, blank for the nodes', variant: _mac, (t) async {
+  testWidgets('no R / C columns; ℞ in the Pl cell; dignity is a plain word, blank for the nodes', variant: _mac, (t) async {
     await _natal(t, const Size(1440, 900));
     expect(_in<PositionsPanel>(find.text('R')), findsNothing);
     expect(_in<PositionsPanel>(find.text('C')), findsNothing);
@@ -139,7 +139,7 @@ void main() {
     expect(_in<PositionsPanel>(find.text('—')), findsNothing);
   });
 
-  testWidgets('F-7: Hindi tables spell signs out and head the lords नक्षत्रेश / उप-स्वामी', variant: _mac, (t) async {
+  testWidgets('Hindi tables spell signs out and head the lords नक्षत्रेश / उप-स्वामी', variant: _mac, (t) async {
     await _natal(t, const Size(1440, 900), lang: 'hi');
     expect(_in<PositionsPanel>(find.text('नक्षत्रेश')), findsOneWidget);
     expect(_in<PositionsPanel>(find.text('उप-स्वामी')), findsOneWidget);
@@ -147,7 +147,7 @@ void main() {
     expect(_in<PositionsPanel>(find.text('कुंभ')), findsWidgets); // the lagna 312°: Aquarius in full
   });
 
-  testWidgets('F-15: Inspector title is the name with markers, tabs in one row without Source, source as a footer', variant: _mac,
+  testWidgets('Inspector title is the name with markers, tabs in one row without Source, source as a footer', variant: _mac,
       (t) async {
     final ws = await _natal(t, const Size(1700, 1000));
     ws.select((planet: 'saturn', house: null, dasha: null));
@@ -163,7 +163,7 @@ void main() {
     expect(ys, hasLength(1)); // one row
   });
 
-  testWidgets('F-19: at 200 % text the dasha hero puts the dates on their own line, unclipped', variant: _mac,
+  testWidgets('at 200 % text the dasha hero puts the dates on their own line, unclipped', variant: _mac,
       (t) async {
     final rec = sampleChart();
     final f = Focused(OpenChart(rec), FakeEngine(), utcFromJd(rec.jdUt + 100));
@@ -188,7 +188,7 @@ void main() {
     expect(find.textContaining(' / '), findsNothing);
   });
 
-  testWidgets('F-16: Avakhada has the Moon sign and nakshatra, two columns from 360 px', variant: _mac, (t) async {
+  testWidgets('Avakhada has the Moon sign and nakshatra, two columns from 360 px', variant: _mac, (t) async {
     await _natal(t, const Size(1440, 900));
     expect(find.text('Sign (Moon)'), findsOneWidget);
     expect(t.getCenter(find.text('Varna')).dx, lessThan(t.getCenter(find.text('Yunja')).dx));

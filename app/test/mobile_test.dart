@@ -134,7 +134,7 @@ void main() {
     await _done(t);
   });
 
-  // spec §9.2: D1 and D9 side by side, the tables in tabs (beside them in landscape, below in portrait)
+  // D1 and D9 side by side, the tables in tabs (beside them in landscape, below in portrait)
   for (final size in [tablet, const Size(1024, 768), const Size(800, 1280)]) {
     testWidgets('tablet ${size.width.round()}x${size.height.round()}: D1 and D9 side by side over tabbed tables',
         (t) async {

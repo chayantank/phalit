@@ -19,7 +19,7 @@ void main() {
     expect(e.search('जयपु').first.id, jaipur.id); // while typing
     expect(e.search('लंदन').map((p) => p.name), contains('London')); // no Hindi tag, a Devanagari alternate name
     expect(e.resolve(jaipur.id)!.nameHi, 'जयपुर');
-    // a place stored in Devanagari reads in English in the English UI, with or without its id (UX r2 F-25)
+    // a place stored in Devanagari reads in English in the English UI, with or without its id
     final r = ChartRecord(name: 'x', birthLocal: '1990-07-21T14:35:00', placeName: 'जयपुर, राजस्थान, IN',
         lat: jaipur.lat, lon: jaipur.lon, tzZone: 'Asia/Kolkata', utcOffsetS: 19800, jdUt: 2448094.0,
         profileId: 'parashari_lahiri');

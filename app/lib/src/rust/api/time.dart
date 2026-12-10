@@ -107,7 +107,7 @@ Future<TransitView> transits({
 
 /// Panchang of the civil date at the place on which `at_jd` falls. sunrise: crc | hindu | astronomical;
 /// month: amanta | purnimanta; karana: brihat_samhita | surya_siddhanta; ayanamsa: the chart's (lahiri | raman |
-/// kp_new | kp_old). country/admin1: as TimeChart.
+/// kp_new | kp_old). country/admin1: as TimeChart. hora: equal | kala (engine_rs::panchang::horas).
 PanchangView panchang({
   required double lat,
   required double lon,
@@ -121,6 +121,7 @@ PanchangView panchang({
   required String ayanamsa,
   String? country,
   String? admin1,
+  required String hora,
 }) => RustLib.instance.api.crateApiTimePanchang(
   lat: lat,
   lon: lon,
@@ -134,6 +135,7 @@ PanchangView panchang({
   ayanamsa: ayanamsa,
   country: country,
   admin1: admin1,
+  hora: hora,
 );
 
 /// One change near the birth time. kind: lagna_sign | d9_lagna (from/to: sign ids) | moon_pada (from/to: 0-107,
@@ -380,7 +382,7 @@ class PanchangView {
   final List<DayPart> dayEighths;
   final List<DayPart> nightEighths;
 
-  /// The 24 kala horas from sunrise (MM vivaha 32): id = the hora lord.
+  /// The 24 horas from sunrise by the `hora` method: id = the hora lord.
   final List<DayPart> horas;
 
   /// On the civil date; None when the Moon does not rise or set that day.

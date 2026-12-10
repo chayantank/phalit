@@ -189,7 +189,7 @@
   text_hi: 'लघु पाराशरी के अनुसार संबंधित योगकारक (केंद्र और त्रिकोण दोनों के स्वामी) की अंतर्दशा में महादशानाथ, भले
     पापी हो, अपने बल के अनुपात में राजयोग का फल देता है: पदोन्नति, सम्मान और लाभ का समय।'
   hi_status: draft
-  note: Exchange not encoded (partial). The maha == antar case (own sub-period) is excluded by the joined/aspect test only partly; integrators may skip it.
+  note: Exchange not encoded (partial). The maha == antar case (own sub-period) is excluded by the joined/aspect test only partly, so it can still fire there.
 
 - id: phal_da_any_maraka_maha_malefic_antar
   maha: any
@@ -255,7 +255,7 @@
     यात्राओं के साथ। सूर्य शुभ स्थिति में हो तो लाभ और सम्मान मिलता है; निर्बल हो तो वरिष्ठों से मतभेद, गर्मी से जुड़ी शिकायतें
     और पिता की चिंता रहती है। अन्य स्थितियों में फल मध्यम रहता है।
   hi_status: draft
-  note: PD 21.3 also names possible loss of the father; Raman adds anxiety and travel. BPHS makes the outcome depend on placement,
+  note: Phaladeepika 21.3 also names possible loss of the father; Raman adds anxiety and travel. Brihat Parashara Hora Shastra makes the outcome depend on placement,
     PD and Raman read the period as mixed.
 - id: phal_da_sun_sun_good
   maha: sun
@@ -296,7 +296,7 @@
   text_hi: 'यह अंतर्दशा कठिन रहती है: योजनाओं में रुकावट, वरिष्ठों से संबंधों में सावधानी की आवश्यकता और शरीर को विश्राम
     की ज़रूरत। टकराव के बजाय धैर्य और सीमित लक्ष्य बेहतर हैं।'
   hi_status: draft
-  note: BPHS says 'an inauspicious Bhava or Rasi'; read here as 6/8/12 and an enemy sign.
+  note: Brihat Parashara Hora Shastra says 'an inauspicious Bhava or Rasi'; read here as 6/8/12 and an enemy sign.
 - id: phal_da_sun_sun_maraka
   maha: sun
   antar: sun
@@ -309,7 +309,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.1-3'}
-  text: 'BPHS treats this sub-period as a maraka phase, a testing time for health and vitality. It advises caution,
+  text: 'Brihat Parashara Hora Shastra treats this sub-period as a maraka phase, a testing time for health and vitality. It advises caution,
     timely medical attention and the remedial worship it names (Mrityunjaya japa or worship of the Sun).'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा को मारक काल, यानी स्वास्थ्य और जीवन-शक्ति की दृष्टि से परीक्षा का समय मानता है।
     सावधानी, समय पर चिकित्सा और बताए गए उपाय (महामृत्युंजय जप या सूर्य उपासना) करने चाहिए।'
@@ -326,7 +326,7 @@
   - {book: 'Phaladeepika', ref: '21.4'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 144}
   text: 'The Moon''s sub-period in the Sun mahadasha concerns home, property, family events and public goodwill. Phaladeepika
-    reads it as an end to earlier troubles, with gains, building or farming work and new friendships. BPHS ties the outcome
+    reads it as an end to earlier troubles, with gains, building or farming work and new friendships. Brihat Parashara Hora Shastra ties the outcome
     to the Moon''s strength: a strong, well-placed Moon brings celebrations and acquisitions, a weak or afflicted one brings
     worry and strain at home.'
   text_hi: 'सूर्य की महादशा में चंद्र की अंतर्दशा घर, संपत्ति, पारिवारिक आयोजनों और जनसमर्थन से जुड़ी है। फलदीपिका इसे पुराने
@@ -396,7 +396,7 @@
   text_hi: 'यह अंतर्दशा अस्थिर रह सकती है: जीवनसाथी या संतान की चिंता, कार्यों में बाधा, विवाद, अधिकारियों से तनाव,
     धन-हानि और अनचाही यात्राएँ। विश्राम और मानसिक संतुलन पर ध्यान दें।'
   hi_status: draft
-  note: BPHS 52.7-10 also lists danger from water, confinement and urinary complaints; PD 21.4 adds illness if the Moon is
+  note: Brihat Parashara Hora Shastra 52.7-10 also lists danger from water, confinement and urinary complaints; Phaladeepika 21.4 adds illness if the Moon is
     afflicted. Kept out of the client text.
 - id: phal_da_sun_moon_maraka
   maha: sun
@@ -410,7 +410,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.13-14'}
-  text: 'BPHS counts this sub-period, a maraka phase, among the sensitive ones for health and longevity. Care, medical
+  text: 'Brihat Parashara Hora Shastra counts this sub-period, a maraka phase, among the sensitive ones for health and longevity. Care, medical
     attention and the remedy it names (charity of a white cow or buffalo) are advised.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा को मारक काल मानकर स्वास्थ्य व आयु की दृष्टि से संवेदनशील बताता है। सावधानी,
     चिकित्सा और बताया गया उपाय (श्वेत गाय या भैंस का दान) करना चाहिए।'
@@ -426,14 +426,14 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.15-22'}
   - {book: 'Phaladeepika', ref: '21.5'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 145}
-  text: Mars in the Sun mahadasha brings energy, competition and matters of land, siblings and property. BPHS gives good results
+  text: Mars in the Sun mahadasha brings energy, competition and matters of land, siblings and property. Brihat Parashara Hora Shastra gives good results
     when Mars is dignified and well placed, and trouble when it is weak or afflicted. Phaladeepika reads the period cautiously,
     with loss of position, opponents and friction with relatives. Raman sees a mix of gains and quarrels.
   text_hi: सूर्य की महादशा में मंगल की अंतर्दशा ऊर्जा, प्रतिस्पर्धा तथा भूमि, भाई-बहन और संपत्ति के विषय लाती है। बृहत् पाराशर
     बली व शुभ स्थित मंगल से शुभ फल और निर्बल या पीड़ित मंगल से कष्ट बताता है। फलदीपिका इसे सावधानी का समय मानती है, जिसमें
     पद-हानि, विरोधी और परिजनों से मतभेद हैं। रमन लाभ और कलह दोनों बताते हैं।
   hi_status: draft
-  note: 'Disagreement: BPHS is conditional; PD 21.5 is wholly adverse (illness, wounds, loss of position).'
+  note: 'Disagreement: Brihat Parashara Hora Shastra is conditional; Phaladeepika 21.5 is wholly adverse (illness, wounds, loss of position).'
 - id: phal_da_sun_mars_good
   maha: sun
   antar: mars
@@ -492,7 +492,7 @@
   text_hi: 'इस अंतर्दशा में कठोर स्वभाव, मानसिक तनाव, भाइयों से विवाद, कार्यों में बाधा और अधिकारियों की अप्रसन्नता से
     धन-हानि हो सकती है। वाणी और विवादों में संयम रखें।'
   hi_status: draft
-  note: BPHS 52.19-20 also lists confinement and loss of kin; omitted from the client text. 'Without dignity and strength'
+  note: Brihat Parashara Hora Shastra 52.19-20 also lists confinement and loss of kin; omitted from the client text. 'Without dignity and strength'
     is not encoded (no strength primitive).
 - id: phal_da_sun_mars_maraka
   maha: sun
@@ -506,7 +506,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.21-22'}
-  text: 'BPHS warns of illness of body and mind in this sub-period. It promises recovery, longer life and success
+  text: 'Brihat Parashara Hora Shastra warns of illness of body and mind in this sub-period. It promises recovery, longer life and success
     through the remedies it names (Vedic recitation, japa and the gift of a bull).'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में शारीरिक और मानसिक रोग की चेतावनी देता है। बताए गए उपायों (वेद-पाठ, जप और
     वृषोत्सर्ग) से स्वास्थ्य-लाभ, दीर्घायु और सफलता का आश्वासन है।'
@@ -523,13 +523,13 @@
   - {book: 'Phaladeepika', ref: '21.6'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 145}
   text: 'Rahu''s sub-period in the Sun mahadasha is usually demanding: new rivals, unexpected expenses, restlessness and headaches
-    or eye strain are the common themes. BPHS lets Rahu''s placement change the picture: from good houses, or with benefics
+    or eye strain are the common themes. Brihat Parashara Hora Shastra lets Rahu''s placement change the picture: from good houses, or with benefics
     or a yogakaraka, recognition and family happiness can follow after a difficult opening.'
   text_hi: 'सूर्य की महादशा में राहु की अंतर्दशा प्रायः कठिन रहती है: नए विरोधी, अचानक खर्च, बेचैनी और सिरदर्द या आँखों पर
     दबाव सामान्य विषय हैं। बृहत् पाराशर के अनुसार राहु की स्थिति फल बदलती है: शुभ भावों में, या शुभ ग्रह अथवा योगकारक के साथ
     होने पर कठिन आरंभ के बाद सम्मान और पारिवारिक सुख मिल सकता है।'
   hi_status: draft
-  note: PD 21.6 and Raman are wholly adverse; BPHS gives favourable cases.
+  note: Phaladeepika 21.6 and Raman are wholly adverse; Brihat Parashara Hora Shastra gives favourable cases.
 - id: phal_da_sun_rahu_timing
   maha: sun
   antar: rahu
@@ -542,13 +542,13 @@
     house_of: {planet: antar_lord, from: lagna, in: [1, 4, 5, 7, 9, 10]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.23-26'}
-  text: 'BPHS describes a two-stage sub-period: roughly the first two months bring expense, worry and strain on the
+  text: 'Brihat Parashara Hora Shastra describes a two-stage sub-period: roughly the first two months bring expense, worry and strain on the
     family; after that the mood lifts, with comfort, better health, contentment and favour from those in power,
     especially if Rahu is with benefics.'
   text_hi: 'बृहत् पाराशर दो चरण बताता है: लगभग पहले दो महीने खर्च, चिंता और परिवार पर दबाव लाते हैं; उसके बाद सुख, अच्छा
     स्वास्थ्य, संतोष और सत्ता से अनुग्रह मिलता है, विशेषकर जब राहु शुभ ग्रहों के साथ हो।'
   hi_status: draft
-  note: BPHS adds danger from thieves and snakes in the first two months; omitted from the client text. The benefic navamsa
+  note: Brihat Parashara Hora Shastra adds danger from thieves and snakes in the first two months; omitted from the client text. The benefic navamsa
     alternative is not encoded.
 - id: phal_da_sun_rahu_good
   maha: sun
@@ -569,7 +569,7 @@
   text_hi: 'यह अंतर्दशा फलदायी रहती है: अधिकारियों से सम्मान, भाग्य में सुधार, बढ़ती प्रतिष्ठा और परिवार में सुख, यद्यपि
     जीवनसाथी या संतान को लेकर छोटी चिंताएँ रह सकती हैं।'
   hi_status: draft
-  note: BPHS also allows Rahu joined a yogakaraka or 'auspiciously placed from the Dasha lord'; not encoded.
+  note: Brihat Parashara Hora Shastra also allows Rahu joined a yogakaraka or 'auspiciously placed from the Dasha lord'; not encoded.
 - id: phal_da_sun_rahu_bad
   maha: sun
   antar: rahu
@@ -587,7 +587,7 @@
   text_hi: 'यह सावधानी की अंतर्दशा है: पद-हानि, संपत्ति व सामान पर संकट और पाचन या सामान्य स्वास्थ्य की शिकायतें बताई गई
     हैं। जोखिम भरे कार्यों से बचें और कागज़ात व सुरक्षा व्यवस्थित रखें।'
   hi_status: draft
-  note: BPHS 52.27-29 also names confinement, snakes and wounds; 'weak' Rahu is not encoded.
+  note: Brihat Parashara Hora Shastra 52.27-29 also names confinement, snakes and wounds; 'weak' Rahu is not encoded.
 - id: phal_da_sun_rahu_maraka
   maha: sun
   antar: rahu
@@ -602,7 +602,7 @@
     - joined: {point: antar_lord, with: [lord_2, lord_7], min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.30-31'}
-  text: 'BPHS lists this sub-period among the sensitive ones for life and health. It prescribes worship of Durga, japa
+  text: 'Brihat Parashara Hora Shastra lists this sub-period among the sensitive ones for life and health. It prescribes worship of Durga, japa
     and charity (a black cow or buffalo) for protection.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा को जीवन व स्वास्थ्य की दृष्टि से संवेदनशील मानता है। रक्षा के लिए दुर्गा उपासना, जप
     और दान (काली गाय या भैंस) बताए गए हैं।'
@@ -619,13 +619,13 @@
   - {book: 'Phaladeepika', ref: '21.7'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 145}
   text: Jupiter's sub-period in the Sun mahadasha is generally constructive. All three sources point to success over rivals,
-    money from several directions, devotion, respect for teachers and elders, and good company. BPHS adds marriage, children
+    money from several directions, devotion, respect for teachers and elders, and good company. Brihat Parashara Hora Shastra adds marriage, children
     and favour from authority when Jupiter is strong, and family worries when it is afflicted.
   text_hi: सूर्य की महादशा में गुरु की अंतर्दशा सामान्यतः रचनात्मक रहती है। तीनों स्रोत विरोधियों पर विजय, कई स्रोतों से धन,
     भक्ति, गुरुजनों व बड़ों का सम्मान और अच्छी संगति बताते हैं। बृहत् पाराशर बली गुरु से विवाह, संतान और सत्ता का अनुग्रह,
     तथा पीड़ित गुरु से पारिवारिक चिंताएँ बताता है।
   hi_status: draft
-  note: PD 21.7 also mentions ear complaints.
+  note: Phaladeepika 21.7 also mentions ear complaints.
 - id: phal_da_sun_jupiter_good
   maha: sun
   antar: jupiter
@@ -677,7 +677,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.37-39'}
   text: 'The period''s results are dampened: strain for spouse and children, bodily aches, displeasure of superiors,
-    unmet goals, losses and mental worry. BPHS suggests charity of gold and worship of one''s chosen deity.'
+    unmet goals, losses and mental worry. Brihat Parashara Hora Shastra suggests charity of gold and worship of one''s chosen deity.'
   text_hi: 'फल मंद पड़ते हैं: जीवनसाथी और संतान को कष्ट, शरीर में पीड़ा, वरिष्ठों की अप्रसन्नता, लक्ष्य अधूरे, हानि और
     मानसिक चिंता। बृहत् पाराशर स्वर्ण-दान और इष्टदेव की पूजा बताता है।'
   hi_status: draft
@@ -693,13 +693,13 @@
   - {book: 'Phaladeepika', ref: '21.8'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 145}
   text: 'Saturn''s sub-period in the Sun mahadasha joins two mutually hostile planets, and the sources mostly read it as heavy:
-    expenses, separation from family members, strain with elders and sluggish health. BPHS describes a loss of friends at
+    expenses, separation from family members, strain with elders and sluggish health. Brihat Parashara Hora Shastra describes a loss of friends at
     the start, better times in the middle and difficulty at the end, with real gains possible if Saturn is well placed.'
   text_hi: 'सूर्य की महादशा में शनि की अंतर्दशा दो परस्पर शत्रु ग्रहों का मेल है, और स्रोत इसे प्रायः भारी मानते हैं: खर्च,
     परिजनों से दूरी, बड़ों से तनाव और स्वास्थ्य में शिथिलता। बृहत् पाराशर आरंभ में मित्रों से दूरी, मध्य में अच्छा समय और
     अंत में कठिनाई बताता है; शनि शुभ स्थित हो तो वास्तविक लाभ संभव है।'
   hi_status: draft
-  note: PD 21.8 and Raman are adverse; BPHS gives favourable placements.
+  note: Phaladeepika 21.8 and Raman are adverse; Brihat Parashara Hora Shastra gives favourable placements.
 - id: phal_da_sun_saturn_good
   maha: sun
   antar: saturn
@@ -741,7 +741,7 @@
   text_hi: 'इस अंतर्दशा में दर्द, ज्वर और पाचन की परेशानी, कार्यों में हानि, कलह और साझी संपत्ति पर विवाद हो सकते हैं।
     नीच शनि से माता-पिता से दूरी और भटकाव भी जुड़ते हैं। दान और महामृत्युंजय जप उपाय बताए गए हैं।'
   hi_status: draft
-  note: BPHS 52.43-44 also lists confinement; omitted from the client text.
+  note: Brihat Parashara Hora Shastra 52.43-44 also lists confinement; omitted from the client text.
 - id: phal_da_sun_saturn_maraka
   maha: sun
   antar: saturn
@@ -754,7 +754,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.45-47'}
-  text: 'BPHS treats this sub-period as a maraka phase and warns that it is sensitive for longevity. It recommends
+  text: 'Brihat Parashara Hora Shastra treats this sub-period as a maraka phase and warns that it is sensitive for longevity. It recommends
     Mrityunjaya japa and the gift of a black cow, buffalo or goat, and promises relief and later gains.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा को मारक काल मानकर आयु की दृष्टि से संवेदनशील बताता है। महामृत्युंजय जप और काली गाय,
     भैंस या बकरी का दान करने से राहत और बाद में लाभ का आश्वासन है।'
@@ -770,14 +770,14 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.48-57'}
   - {book: 'Phaladeepika', ref: '21.9'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 145}
-  text: Mercury's sub-period in the Sun mahadasha concerns learning, communication, trade and reputation. BPHS is favourable
+  text: Mercury's sub-period in the Sun mahadasha concerns learning, communication, trade and reputation. Brihat Parashara Hora Shastra is favourable
     when Mercury is in a kendra, trikona or joined the 9th lord, with honours, pious work and wealth. Phaladeepika is cautious
     and stresses skin and digestive complaints and loss of land. Raman sees gains in money and education alongside worry.
   text_hi: सूर्य की महादशा में बुध की अंतर्दशा शिक्षा, संवाद, व्यापार और प्रतिष्ठा से जुड़ी है। बुध केंद्र, त्रिकोण में या
     नवमेश से युक्त हो तो बृहत् पाराशर सम्मान, धर्म-कर्म और धन बताता है। फलदीपिका सावधान करती है और त्वचा व पाचन की शिकायतें
     और भूमि-हानि बताती है। रमन धन व शिक्षा में लाभ के साथ चिंता भी बताते हैं।
   hi_status: draft
-  note: 'Disagreement: PD 21.9 is wholly adverse (skin eruptions, jaundice and other complaints); BPHS is conditional.'
+  note: 'Disagreement: Phaladeepika 21.9 is wholly adverse (skin eruptions, jaundice and other complaints); Brihat Parashara Hora Shastra is conditional.'
 - id: phal_da_sun_mercury_good
   maha: sun
   antar: mercury
@@ -847,7 +847,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.54-57'}
-  text: 'BPHS expects bodily pain and bouts of fever in this sub-period. It recommends reciting the Vishnu Sahasranama
+  text: 'Brihat Parashara Hora Shastra expects bodily pain and bouts of fever in this sub-period. It recommends reciting the Vishnu Sahasranama
     and giving grain and a silver image in charity.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में शारीरिक पीड़ा और ज्वर की आशंका बताता है। विष्णु सहस्रनाम का पाठ और अन्न तथा
     चाँदी की प्रतिमा का दान उपाय हैं।'
@@ -864,7 +864,7 @@
   - {book: 'Phaladeepika', ref: '21.10'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 146}
   text: 'Ketu''s sub-period in the Sun mahadasha is read by all three sources as a trying stretch: bodily discomfort, mental
-    unease, money leaking away, friction with kin and pressure from authority. BPHS makes an exception for Ketu in the 3rd,
+    unease, money leaking away, friction with kin and pressure from authority. Brihat Parashara Hora Shastra makes an exception for Ketu in the 3rd,
     6th, 10th or 11th, where it gives friends, family happiness and renown.'
   text_hi: 'सूर्य की महादशा में केतु की अंतर्दशा को तीनों स्रोत कठिन समय मानते हैं: शारीरिक असुविधा, मानसिक बेचैनी, धन का
     क्षय, परिजनों से मतभेद और अधिकारियों का दबाव। बृहत् पाराशर केतु के तृतीय, षष्ठ, दशम या एकादश में होने पर अपवाद बताता है,
@@ -899,12 +899,12 @@
     joined: {point: antar_lord, with: [lord_1], min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.58-59'}
-  text: 'BPHS describes the sub-period in three phases: some happiness at the start, strain in the middle, and sad news
+  text: 'Brihat Parashara Hora Shastra describes the sub-period in three phases: some happiness at the start, strain in the middle, and sad news
     concerning someone close towards the end. The pattern describes the order of events rather than their exact form.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा के तीन चरण बताता है: आरंभ में कुछ सुख, मध्य में तनाव, और अंत में किसी निकट व्यक्ति
     से जुड़ा दुखद समाचार। यह क्रम घटनाओं के समय-क्रम का संकेत है, उनके सटीक स्वरूप का नहीं।'
   hi_status: draft
-  note: BPHS reads 'receipt of the news of death at the end'.
+  note: Brihat Parashara Hora Shastra reads 'receipt of the news of death at the end'.
 - id: phal_da_sun_ketu_bad
   maha: sun
   antar: ketu
@@ -923,7 +923,7 @@
   text_hi: 'इस अंतर्दशा में दाँत या मूत्र संबंधी शिकायतें, पद, मित्र और धन की हानि, विदेश यात्रा, विरोधियों से कष्ट और
     पिता के स्वास्थ्य की चिंता रह सकती है। धन और स्वास्थ्य में संयमित दृष्टिकोण रखें।'
   hi_status: draft
-  note: BPHS 52.60-61 names the father's death; softened in the client text, see the sensitive entries.
+  note: Brihat Parashara Hora Shastra 52.60-61 names the father's death; softened in the client text, see the sensitive entries.
 - id: phal_da_sun_ketu_maraka
   maha: sun
   antar: ketu
@@ -936,12 +936,12 @@
     house_of: {planet: antar_lord, from: lagna, in: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.62-64'}
-  text: 'BPHS marks this sub-period as a maraka phase, sensitive for longevity. It prescribes the Durga Saptashati (Shat
+  text: 'Brihat Parashara Hora Shastra marks this sub-period as a maraka phase, sensitive for longevity. It prescribes the Durga Saptashati (Shat
     Chandi) recitation and the gift of a goat.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा को मारक काल मानकर आयु के लिए संवेदनशील बताता है। दुर्गा सप्तशती (शत चंडी) पाठ और
     बकरी का दान उपाय हैं।'
   hi_status: draft
-  note: BPHS says 'Lord of Dhan or Yuvati (or in those Bhavas)'; Ketu owns no sign in core.yaml, so only the placement is
+  note: Brihat Parashara Hora Shastra says 'Lord of Dhan or Yuvati (or in those Bhavas)'; Ketu owns no sign in core.yaml, so only the placement is
     encoded.
 - id: phal_da_sun_venus_general
   maha: sun
@@ -955,13 +955,13 @@
   - {book: 'Phaladeepika', ref: '21.11'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 146}
   text: Venus in the Sun mahadasha brings marriage, comforts, jewellery, vehicles and social pleasures into focus, since Venus
-    is the significator of these. BPHS is generous when Venus is well placed. Phaladeepika stresses domestic and agricultural
+    is the significator of these. Brihat Parashara Hora Shastra is generous when Venus is well placed. Phaladeepika stresses domestic and agricultural
     losses and strain for spouse and children. Raman sees gains and a possible marriage, with some fatigue.
   text_hi: सूर्य की महादशा में शुक्र की अंतर्दशा विवाह, सुख-सुविधा, आभूषण, वाहन और सामाजिक आनंद को सामने लाती है, क्योंकि
     शुक्र इनका कारक है। शुक्र शुभ स्थित हो तो बृहत् पाराशर उदार फल बताता है। फलदीपिका घरेलू व कृषि हानि और जीवनसाथी व संतान
     के कष्ट पर ज़ोर देती है। रमन लाभ और संभावित विवाह के साथ कुछ थकान बताते हैं।
   hi_status: draft
-  note: 'Disagreement: PD 21.11 is wholly adverse; BPHS conditional; Raman mixed.'
+  note: 'Disagreement: Phaladeepika 21.11 is wholly adverse; Brihat Parashara Hora Shastra conditional; Raman mixed.'
 - id: phal_da_sun_venus_good
   maha: sun
   antar: venus
@@ -1012,7 +1012,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.69-73'}
-  text: 'BPHS expects bodily pain and illness in this sub-period, and recommends Mrityunjaya and Rudra japa and the gift
+  text: 'Brihat Parashara Hora Shastra expects bodily pain and illness in this sub-period, and recommends Mrityunjaya and Rudra japa and the gift
     of a tawny cow or buffalo.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में शारीरिक पीड़ा और रोग की आशंका बताता है, और महामृत्युंजय व रुद्र जप तथा कपिला
     गाय या भैंस का दान उपाय बताता है।'
@@ -1029,7 +1029,7 @@
     joined: {point: antar_lord, with: [lord_6, lord_8], min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.69-73'}
-  text: 'BPHS lists this sub-period among those sensitive for life and health, and prescribes the same remedies
+  text: 'Brihat Parashara Hora Shastra lists this sub-period among those sensitive for life and health, and prescribes the same remedies
     (Mrityunjaya and Rudra japa, charity).'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा को जीवन व स्वास्थ्य के लिए संवेदनशील मानता है और वही उपाय (महामृत्युंजय व रुद्र जप,
     दान) बताता है।'
@@ -1049,12 +1049,12 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 147}
   text: 'The Moon''s own sub-period opens the Moon mahadasha and centres on mind, mother, home and emotional life. Phaladeepika
     and Raman read it warmly: new clothes, the company of learned people, a contented mother, domestic pleasures and possibly
-    a child. BPHS agrees when the Moon is strong, but warns of worry and losses when it is weak or afflicted.'
+    a child. Brihat Parashara Hora Shastra agrees when the Moon is strong, but warns of worry and losses when it is weak or afflicted.'
   text_hi: 'चंद्र की महादशा में चंद्र की अंतर्दशा मन, माता, घर और भावनात्मक जीवन पर केंद्रित रहती है। फलदीपिका और रमन इसे
     सुखद मानते हैं: नए वस्त्र, विद्वानों की संगति, माता की प्रसन्नता, घरेलू सुख और संभवतः संतान। बृहत् पाराशर बली चंद्र में
     यही कहता है, पर निर्बल या पीड़ित चंद्र से चिंता और हानि की चेतावनी देता है।'
   hi_status: draft
-  note: PD 21.12 specifies the birth of a daughter.
+  note: Phaladeepika 21.12 specifies the birth of a daughter.
 - id: phal_da_moon_moon_good
   maha: moon
   antar: moon
@@ -1094,7 +1094,7 @@
   text_hi: 'इस अंतर्दशा में धन या पद की हानि, आलस्य, उदासी, अधिकारियों से मतभेद, माता की चिंता और परिजनों से दूरी हो
     सकती है। विश्राम, नियमित दिनचर्या और भावनात्मक सहारा सहायक हैं।'
   hi_status: draft
-  note: BPHS 53.3-6 also lists confinement; omitted from the client text.
+  note: Brihat Parashara Hora Shastra 53.3-6 also lists confinement; omitted from the client text.
 - id: phal_da_moon_moon_maraka
   maha: moon
   antar: moon
@@ -1109,7 +1109,7 @@
     - joined: {point: antar_lord, with: [lord_8, lord_12], min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.3-6'}
-  text: 'BPHS warns of bodily pain and treats the sub-period as sensitive for longevity. The remedy given is the gift of
+  text: 'Brihat Parashara Hora Shastra warns of bodily pain and treats the sub-period as sensitive for longevity. The remedy given is the gift of
     a tawny cow or buffalo.'
   text_hi: 'बृहत् पाराशर शारीरिक पीड़ा की चेतावनी देता है और इस अंतर्दशा को आयु के लिए संवेदनशील मानता है। उपाय: कपिला
     गाय या भैंस का दान।'
@@ -1126,14 +1126,14 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.7-12'}
   - {book: 'Phaladeepika', ref: '21.13'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 147}
-  text: 'Mars in the Moon mahadasha raises energy and also heat in relationships. BPHS gives success, business profit and
+  text: 'Mars in the Moon mahadasha raises energy and also heat in relationships. Brihat Parashara Hora Shastra gives success, business profit and
     farm or property gains when Mars is well placed. Phaladeepika and Raman lean adverse: anxiety, disputes with friends or
     spouse, opponents and money spent faster than it comes. The outcome depends heavily on Mars''s position.'
   text_hi: 'चंद्र की महादशा में मंगल की अंतर्दशा ऊर्जा बढ़ाती है और संबंधों में गर्मी भी। मंगल शुभ स्थित हो तो बृहत् पाराशर
     सफलता, व्यापार में लाभ और कृषि या संपत्ति में वृद्धि बताता है। फलदीपिका और रमन प्रतिकूल पक्ष पर हैं: चिंता, मित्रों या
     जीवनसाथी से विवाद, विरोधी और आय से अधिक व्यय। फल मंगल की स्थिति पर बहुत निर्भर है।'
   hi_status: draft
-  note: 'Disagreement: PD 21.13 is wholly adverse (bile and blood complaints, loss of wealth and honour); BPHS is conditional.'
+  note: 'Disagreement: Phaladeepika 21.13 is wholly adverse (bile and blood complaints, loss of wealth and honour); Brihat Parashara Hora Shastra is conditional.'
 - id: phal_da_moon_mars_good
   maha: moon
   antar: mars
@@ -1189,7 +1189,7 @@
   - {book: 'Phaladeepika', ref: '21.14'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 148}
   text: Rahu in the Moon mahadasha (the Moon's eclipser) tends to unsettle the mind. Criticism, new opponents, worry about
-    relatives, mood swings and trouble from food or drink are the common themes in Phaladeepika and Raman. BPHS allows real
+    relatives, mood swings and trouble from food or drink are the common themes in Phaladeepika and Raman. Brihat Parashara Hora Shastra allows real
     success when Rahu is in the 3rd, 6th, 10th or 11th or aspected by benefics.
   text_hi: चंद्र की महादशा में राहु की अंतर्दशा (चंद्र का ग्रहणकर्ता) मन को अस्थिर करती है। फलदीपिका और रमन के अनुसार आलोचना,
     नए विरोधी, परिजनों की चिंता, मनोदशा में उतार-चढ़ाव और खान-पान से कष्ट सामान्य विषय हैं। राहु तृतीय, षष्ठ, दशम या एकादश
@@ -1213,7 +1213,7 @@
   text_hi: 'बृहत् पाराशर का पाठ आरंभ में शुभ और बाद में कठिन चरण बताता है: सत्ता का दबाव, संपत्ति और पशुधन पर संकट,
     मित्रों व परिजनों से दूरी, प्रतिष्ठा पर आँच और चिंता। संपत्ति और प्रतिष्ठा की रक्षा करें।'
   hi_status: draft
-  note: 'Unusual reading: elsewhere a kendra/trikona Rahu is favourable. BPHS 53.19-21 gives pilgrimage and charity for Rahu
+  note: 'Unusual reading: elsewhere a kendra/trikona Rahu is favourable. Brihat Parashara Hora Shastra 53.19-21 gives pilgrimage and charity for Rahu
     in a kendra or trikona from the Moon. The verse also mentions thieves and snakes here.'
 - id: phal_da_moon_rahu_good
   maha: moon
@@ -1229,7 +1229,7 @@
     - house_of: {planet: antar_lord, from: lagna, in: upachaya}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.15-16'}
-  text: 'The sub-period gives success in ventures and gains of vehicles and clothing through people in authority. BPHS
+  text: 'The sub-period gives success in ventures and gains of vehicles and clothing through people in authority. Brihat Parashara Hora Shastra
     points to the south-west as a helpful direction. Efforts made through official channels pay off.'
   text_hi: 'इस अंतर्दशा में कार्यों में सफलता और सत्ता से वाहन व वस्त्र की प्राप्ति होती है। बृहत् पाराशर नैऋत्य
     (दक्षिण-पश्चिम) दिशा को सहायक बताता है। सरकारी माध्यमों से किए प्रयास फलदायी होते हैं।'
@@ -1269,7 +1269,7 @@
   text_hi: 'यह अंतर्दशा कठिन रह सकती है: पद-हानि, मानसिक कष्ट, जीवनसाथी व संतान की चिंता और सत्ताधारियों से परेशानी।
     स्वास्थ्य और व्यक्तिगत सुरक्षा पर ध्यान दें।'
   hi_status: draft
-  note: BPHS also names disease, scorpions and snakes; 'weak' Rahu is not encoded.
+  note: Brihat Parashara Hora Shastra also names disease, scorpions and snakes; 'weak' Rahu is not encoded.
 - id: phal_da_moon_rahu_health
   maha: moon
   antar: rahu
@@ -1282,7 +1282,7 @@
     house_of: {planet: antar_lord, from: lagna, in: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.19-21'}
-  text: 'BPHS expects bodily troubles in this sub-period. It recommends Rahu japa and the gift of a goat.'
+  text: 'Brihat Parashara Hora Shastra expects bodily troubles in this sub-period. It recommends Rahu japa and the gift of a goat.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में शारीरिक कष्ट बताता है। राहु जप और बकरी का दान उपाय हैं।'
   hi_status: draft
 - id: phal_da_moon_jupiter_general
@@ -1297,7 +1297,7 @@
   - {book: 'Phaladeepika', ref: '21.15'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 148}
   text: Jupiter in the Moon mahadasha is one of the more agreeable combinations. All sources describe generosity, a happy
-    mood, new clothes and ornaments, friends, honours from those in power and growth of property. BPHS adds that an afflicted
+    mood, new clothes and ornaments, friends, honours from those in power and growth of property. Brihat Parashara Hora Shastra adds that an afflicted
     Jupiter can bring quarrels and worries over children or teachers, and that a weak Jupiter may start well and end with
     strain.
   text_hi: चंद्र की महादशा में गुरु की अंतर्दशा अधिक सुखद योगों में है। सभी स्रोत उदारता, प्रसन्न मन, नए वस्त्र-आभूषण, मित्र,
@@ -1363,7 +1363,7 @@
   text_hi: 'इस अंतर्दशा में कलह, संतान व गुरुजनों की चिंता, पद-हानि और घर, वाहन या भूमि पर तनाव हो सकता है। साधारण भोजन
     और घर से दूर रहना संभव है; अंतर्दशा का आरंभ अंत से बेहतर रहता है।'
   hi_status: draft
-  note: Combust Jupiter (53.25) is not encoded (no combustion primitive). BPHS 53.25 also speaks of the 'destruction' of preceptor
+  note: Combust Jupiter (53.25) is not encoded (no combustion primitive). Brihat Parashara Hora Shastra 53.25 also speaks of the 'destruction' of preceptor
     and children; softened here.
 - id: phal_da_moon_jupiter_maraka
   maha: moon
@@ -1377,7 +1377,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.29-31'}
-  text: 'BPHS treats this sub-period as a maraka phase, sensitive for longevity. Recitation of the Shiva Sahasranama and
+  text: 'Brihat Parashara Hora Shastra treats this sub-period as a maraka phase, sensitive for longevity. Recitation of the Shiva Sahasranama and
     a gift of gold are the remedies given.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा को मारक काल मानकर आयु के लिए संवेदनशील बताता है। शिव सहस्रनाम का पाठ और स्वर्ण-दान
     उपाय हैं।'
@@ -1394,14 +1394,14 @@
   - {book: 'Phaladeepika', ref: '21.16'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 148}
   text: 'Saturn in the Moon mahadasha is the heaviest sub-period of this cycle in Phaladeepika and Raman: health strain in
-    the family, emotional distance, quarrels and loss. BPHS is more balanced. A well-placed Saturn gives children, friends,
+    the family, emotional distance, quarrels and loss. Brihat Parashara Hora Shastra is more balanced. A well-placed Saturn gives children, friends,
     property and business profit through working people, while an ill-placed one brings opposition and pilgrimages taken in
     hardship.'
   text_hi: 'चंद्र की महादशा में शनि की अंतर्दशा फलदीपिका और रमन के अनुसार इस दशा की सबसे भारी अंतर्दशा है: परिवार में स्वास्थ्य-तनाव,
     भावनात्मक दूरी, कलह और हानि। बृहत् पाराशर अधिक संतुलित है: शुभ स्थित शनि संतान, मित्र, संपत्ति और श्रमिक वर्ग के सहयोग
     से व्यापार-लाभ देता है, जबकि अशुभ स्थित शनि विरोध और कष्ट में तीर्थयात्रा।'
   hi_status: draft
-  note: PD 21.16 ends with 'a great calamity or loss of life' unconditionally; BPHS has no death clause for this pair. Not
+  note: Phaladeepika 21.16 ends with 'a great calamity or loss of life' unconditionally; Brihat Parashara Hora Shastra has no death clause for this pair. Not
     carried as an entry because no condition is given.
 - id: phal_da_moon_saturn_good
   maha: moon
@@ -1458,7 +1458,7 @@
     - dignity: {planet: antar_lord, in: [debilitated]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.35'}
-  text: 'The sub-period can bring trouble from many quarters and from opponents. BPHS adds pilgrimages and bathing in
+  text: 'The sub-period can bring trouble from many quarters and from opponents. Brihat Parashara Hora Shastra adds pilgrimages and bathing in
     holy rivers, often undertaken as a way through hardship.'
   text_hi: 'इस अंतर्दशा में अनेक लोगों और विरोधियों से कष्ट हो सकता है। बृहत् पाराशर तीर्थयात्रा और पवित्र नदियों में
     स्नान भी बताता है, जो प्रायः कठिनाई से उबरने का मार्ग बनते हैं।'
@@ -1475,7 +1475,7 @@
     house_of: {planet: antar_lord, from: lagna, in: [2, 7, 8]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.36-38'}
-  text: 'BPHS expects physical strain in this sub-period. Mrityunjaya japa and the gift of a black cow or buffalo are
+  text: 'Brihat Parashara Hora Shastra expects physical strain in this sub-period. Mrityunjaya japa and the gift of a black cow or buffalo are
     the remedies named.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में शारीरिक कष्ट बताता है। महामृत्युंजय जप और काली गाय या भैंस का दान उपाय हैं।'
   hi_status: draft
@@ -1491,7 +1491,7 @@
   - {book: 'Phaladeepika', ref: '21.17'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 148}
   text: 'Mercury in the Moon mahadasha is favourable in all three sources: wealth, vehicles, ornaments, clear thinking, learning,
-    good company and settled disputes. BPHS adds marriage and religious functions when Mercury is well placed from the Moon.
+    good company and settled disputes. Brihat Parashara Hora Shastra adds marriage and religious functions when Mercury is well placed from the Moon.
     It warns of family strain and physical fatigue if Mercury is in the 6th, 8th or 12th from the Moon or debilitated.'
   text_hi: 'चंद्र की महादशा में बुध की अंतर्दशा तीनों स्रोतों में शुभ है: धन, वाहन, आभूषण, स्पष्ट चिंतन, विद्या, अच्छी संगति
     और विवादों का निपटारा। बुध चंद्र से शुभ स्थित हो तो बृहत् पाराशर विवाह और धार्मिक आयोजन भी बताता है। बुध चंद्र से षष्ठ,
@@ -1553,7 +1553,7 @@
     children.'
   text_hi: 'इस अंतर्दशा में शारीरिक पीड़ा, कृषि या संपत्ति की आय में हानि और जीवनसाथी व संतान की चिंता हो सकती है।'
   hi_status: draft
-  note: BPHS 53.44 also lists confinement; omitted from the client text.
+  note: Brihat Parashara Hora Shastra 53.44 also lists confinement; omitted from the client text.
 - id: phal_da_moon_mercury_health
   maha: moon
   antar: mercury
@@ -1566,7 +1566,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.44-46'}
-  text: 'BPHS warns of feverish spells in this sub-period, and recommends the Vishnu Sahasranama and the gift of a
+  text: 'Brihat Parashara Hora Shastra warns of feverish spells in this sub-period, and recommends the Vishnu Sahasranama and the gift of a
     goat.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में ज्वर की आशंका बताता है और विष्णु सहस्रनाम तथा बकरी का दान उपाय बताता है।'
   hi_status: draft
@@ -1582,7 +1582,7 @@
   - {book: 'Phaladeepika', ref: '21.18'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 148}
   text: 'Ketu in the Moon mahadasha is unsettling for the mind in Phaladeepika and Raman: loss of composure, money and support,
-    trouble for dependants, and public criticism. BPHS allows a better outcome if Ketu is well placed, with wealth and religious
+    trouble for dependants, and public criticism. Brihat Parashara Hora Shastra allows a better outcome if Ketu is well placed, with wealth and religious
     inclination after some early expense.'
   text_hi: 'चंद्र की महादशा में केतु की अंतर्दशा फलदीपिका और रमन के अनुसार मन को अस्थिर करती है: संयम, धन और सहयोग की हानि,
     आश्रितों को कष्ट और सार्वजनिक आलोचना। केतु शुभ स्थित हो तो बृहत् पाराशर आरंभिक खर्च के बाद धन और धार्मिक रुचि बताता है।'
@@ -1637,7 +1637,7 @@
     - aspected_by: {target: antar_lord, by: [sun, mars, saturn], min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.50-52'}
-  text: 'Opponents and quarrels can put obstacles in the way of ventures in this sub-period. BPHS prescribes Mrityunjaya
+  text: 'Opponents and quarrels can put obstacles in the way of ventures in this sub-period. Brihat Parashara Hora Shastra prescribes Mrityunjaya
     japa for relief. Patience and avoiding needless disputes reduce the friction.'
   text_hi: 'इस अंतर्दशा में विरोधियों और कलह के कारण कार्यों में बाधाएँ आ सकती हैं। राहत के लिए बृहत् पाराशर
     महामृत्युंजय जप बताता है। धैर्य और अनावश्यक विवादों से बचना घर्षण को कम करता है।'
@@ -1656,10 +1656,10 @@
     house_of: {planet: antar_lord, from: lagna, in: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.50-52'}
-  text: 'BPHS expects the body to be under strain in this sub-period. Health checks and Mrityunjaya japa are advised.'
+  text: 'Brihat Parashara Hora Shastra expects the body to be under strain in this sub-period. Health checks and Mrityunjaya japa are advised.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में शरीर पर दबाव बताता है। स्वास्थ्य-जाँच और महामृत्युंजय जप करें।'
   hi_status: draft
-  note: 'BPHS: ''danger of affliction of the body with diseases''.'
+  note: 'Brihat Parashara Hora Shastra: ''danger of affliction of the body with diseases''.'
 - id: phal_da_moon_venus_general
   maha: moon
   antar: venus
@@ -1672,7 +1672,7 @@
   - {book: 'Phaladeepika', ref: '21.19'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 149}
   text: 'Venus in the Moon mahadasha favours comfort, trade, vehicles, jewellery, agriculture and family growth: children,
-    friends, livestock and grain in Phaladeepika, and gains through the spouse and good works in Raman. BPHS adds land, a
+    friends, livestock and grain in Phaladeepika, and gains through the spouse and good works in Raman. Brihat Parashara Hora Shastra adds land, a
     new house and happiness at home when Venus is strong, and serious caution when it is in the 6th, 8th or 12th from the
     Moon.'
   text_hi: 'चंद्र की महादशा में शुक्र की अंतर्दशा सुख, व्यापार, वाहन, आभूषण, कृषि और परिवार-वृद्धि के अनुकूल है: फलदीपिका
@@ -1756,12 +1756,12 @@
     house_of: {planet: antar_lord, from: maha_lord, in: [6, 8, 12]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.62'}
-  text: 'BPHS reads this as a hard sub-period: living far from home, sorrow and risk to life and property. Caution in
+  text: 'Brihat Parashara Hora Shastra reads this as a hard sub-period: living far from home, sorrow and risk to life and property. Caution in
     travel and in safeguarding belongings is advised.'
   text_hi: 'बृहत् पाराशर इसे कठिन अंतर्दशा मानता है: घर से दूर रहना, शोक और जीवन व संपत्ति पर संकट। यात्रा और सामान की
     सुरक्षा में सावधानी रखें।'
   hi_status: draft
-  note: BPHS 53.62 lists death, thieves and snakes.
+  note: Brihat Parashara Hora Shastra 53.62 lists death, thieves and snakes.
 - id: phal_da_moon_venus_maraka
   maha: moon
   antar: venus
@@ -1774,7 +1774,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.63-64'}
-  text: 'BPHS treats this sub-period as a maraka phase, sensitive for longevity. Rudra japa and the gift of a white cow
+  text: 'Brihat Parashara Hora Shastra treats this sub-period as a maraka phase, sensitive for longevity. Rudra japa and the gift of a white cow
     and silver are the remedies given.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा को मारक काल मानकर आयु के लिए संवेदनशील बताता है। रुद्र जप और श्वेत गाय व चाँदी का
     दान उपाय हैं।'
@@ -1791,7 +1791,7 @@
   - {book: 'Phaladeepika', ref: '21.20'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 149}
   text: The Sun's sub-period closes the Moon mahadasha. Phaladeepika reads it as honour from authority, courage, recovery
-    from earlier complaints and the decline of rivals, with some bile or wind trouble. BPHS gives recovery of lost position
+    from earlier complaints and the decline of rivals, with some bile or wind trouble. Brihat Parashara Hora Shastra gives recovery of lost position
     and wealth when the Sun is well placed, and fever or lethargy near the end.
   text_hi: सूर्य की अंतर्दशा चंद्र महादशा का समापन करती है। फलदीपिका इसे सत्ता से सम्मान, साहस, पुरानी शिकायतों से मुक्ति
     और विरोधियों के पतन का समय मानती है, कुछ पित्त या वात विकार के साथ। सूर्य शुभ स्थित हो तो बृहत् पाराशर खोया पद और धन वापस
@@ -1833,7 +1833,7 @@
   text_hi: 'इस अंतर्दशा में अधिकारियों से परेशानी, सामान पर संकट, ज्वर और विदेश-यात्रा में कठिनाई हो सकती है। शिव उपासना
     उपाय बताया गया है।'
   hi_status: draft
-  note: BPHS 53.68 also names thieves and snakes.
+  note: Brihat Parashara Hora Shastra 53.68 also names thieves and snakes.
 - id: phal_da_moon_sun_health
   maha: moon
   antar: sun
@@ -1846,7 +1846,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.68-70'}
-  text: 'BPHS expects bouts of fever in this sub-period and recommends worship of Shiva. Avoid overexertion and heat,
+  text: 'Brihat Parashara Hora Shastra expects bouts of fever in this sub-period and recommends worship of Shiva. Avoid overexertion and heat,
     rest at the first sign of fever and keep the remedy as a regular practice through these months.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में ज्वर की आशंका बताता है और शिव उपासना का उपाय देता है। अधिक परिश्रम और गर्मी से
     बचें, ज्वर के पहले लक्षण पर विश्राम करें और इन महीनों में उपाय नियमित रखें।'
@@ -1866,7 +1866,7 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 150}
   text: The Mars sub-period opens the Mars mahadasha. It brings drive, competition and dealings in land, litigation and property.
     Phaladeepika and Raman stress heat, quarrels with siblings and trouble from rivals or authority, though money can come
-    through land or disputes. BPHS gives wealth, recovery of lost position and a son when Mars is well placed.
+    through land or disputes. Brihat Parashara Hora Shastra gives wealth, recovery of lost position and a son when Mars is well placed.
   text_hi: 'मंगल की अंतर्दशा मंगल महादशा का आरंभ करती है: ऊर्जा, प्रतिस्पर्धा और भूमि, मुकदमे व संपत्ति के मामले। फलदीपिका
     और रमन गर्मी, भाई-बहनों से कलह और विरोधियों या सत्ता से कष्ट पर ज़ोर देते हैं, यद्यपि भूमि या विवादों से धन आ सकता है।
     मंगल शुभ स्थित हो तो बृहत् पाराशर धन, खोए पद की वापसी और पुत्र-प्राप्ति बताता है।'
@@ -1912,7 +1912,7 @@
   text_hi: 'इस अंतर्दशा में शरीर की देखभाल आवश्यक है: कटने-छिलने, मूत्र संबंधी शिकायतों और सत्ता से कष्ट का वर्णन है।
     अनावश्यक जोखिम, धारदार औज़ारों और टकराव से बचें।'
   hi_status: draft
-  note: BPHS 54.5 names wounds and snakes.
+  note: Brihat Parashara Hora Shastra 54.5 names wounds and snakes.
 - id: phal_da_mars_mars_health
   maha: mars
   antar: mars
@@ -1925,7 +1925,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.6-8'}
-  text: 'BPHS expects mental distress and bodily pain in this sub-period. Rudra japa and the gift of a red bull are said
+  text: 'Brihat Parashara Hora Shastra expects mental distress and bodily pain in this sub-period. Rudra japa and the gift of a red bull are said
     to restore health and bring gains.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में मानसिक कष्ट और शारीरिक पीड़ा बताता है। रुद्र जप और लाल बैल का दान स्वास्थ्य और
     लाभ लौटाता है।'
@@ -1943,12 +1943,12 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 150}
   text: 'Rahu in the Mars mahadasha combines two forceful influences. Phaladeepika and Raman read it as a period of hazards:
     trouble from rivals and authorities, digestive or head complaints, worry for elders, and changes of residence or travel.
-    BPHS allows a bright outcome when Rahu is dignified and well placed with benefics: recognition, property, profit and pilgrimage.'
+    Brihat Parashara Hora Shastra allows a bright outcome when Rahu is dignified and well placed with benefics: recognition, property, profit and pilgrimage.'
   text_hi: 'मंगल की महादशा में राहु की अंतर्दशा दो प्रबल प्रभावों का मेल है। फलदीपिका और रमन इसे जोखिम का समय मानते हैं: विरोधियों
     व अधिकारियों से कष्ट, पेट या सिर की शिकायतें, बड़ों की चिंता, और निवास-परिवर्तन या यात्रा। राहु बली हो और शुभ ग्रहों के
     साथ शुभ भाव में हो तो बृहत् पाराशर सम्मान, संपत्ति, लाभ और तीर्थयात्रा बताता है।'
   hi_status: draft
-  note: PD 21.22 and Raman are wholly adverse (weapons, poison, peril to life); BPHS conditional.
+  note: Phaladeepika 21.22 and Raman are wholly adverse (weapons, poison, peril to life); Brihat Parashara Hora Shastra conditional.
 - id: phal_da_mars_rahu_good
   maha: mars
   antar: rahu
@@ -1989,11 +1989,11 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.11-14'}
   text: 'This is a sub-period for caution: harm to livestock or possessions, bile and wind complaints and legal or
-    official trouble are described. BPHS prescribes Naga puja, feeding Brahmins and Mrityunjaya japa.'
+    official trouble are described. Brihat Parashara Hora Shastra prescribes Naga puja, feeding Brahmins and Mrityunjaya japa.'
   text_hi: 'यह सावधानी की अंतर्दशा है: पशुधन या सामान की हानि, पित्त व वात विकार और कानूनी या सरकारी परेशानी का वर्णन
     है। बृहत् पाराशर नाग पूजा, ब्राह्मण-भोजन और महामृत्युंजय जप बताता है।'
   hi_status: draft
-  note: BPHS 54.11-14 also lists snakes, wounds and confinement; omitted from the client text.
+  note: Brihat Parashara Hora Shastra 54.11-14 also lists snakes, wounds and confinement; omitted from the client text.
 - id: phal_da_mars_rahu_second
   maha: mars
   antar: rahu
@@ -2006,7 +2006,7 @@
     house_of: {planet: antar_lord, from: lagna, in: [2]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.11-14'}
-  text: 'BPHS expects a drain on savings in this sub-period. Keep a margin, avoid speculative commitments and watch
+  text: 'Brihat Parashara Hora Shastra expects a drain on savings in this sub-period. Keep a margin, avoid speculative commitments and watch
     family finances.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में संचित धन के क्षय की आशंका बताता है। बचत रखें, सट्टे जैसे जोखिम से बचें और
     पारिवारिक वित्त पर ध्यान दें।'
@@ -2023,7 +2023,7 @@
     house_of: {planet: antar_lord, from: lagna, in: [7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.11-14'}
-  text: 'BPHS singles out this sub-period as a serious danger to life. It advises Naga puja, feeding Brahmins and
+  text: 'Brihat Parashara Hora Shastra singles out this sub-period as a serious danger to life. It advises Naga puja, feeding Brahmins and
     Mrityunjaya japa as measures that support longevity.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में जीवन पर गंभीर संकट बताता है। दीर्घायु के लिए नाग पूजा, ब्राह्मण-भोजन और
     महामृत्युंजय जप करने का निर्देश है।'
@@ -2041,7 +2041,7 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 151}
   text: Jupiter in the Mars mahadasha is broadly favourable. Phaladeepika speaks of devotion, pilgrimage, good deeds, hospitality,
     new children and friends, with ear or phlegm complaints. Raman sees the end of earlier misfortune, with favour from superiors,
-    celebrations and good reputation. BPHS adds property, honours and family happiness when Jupiter is well placed.
+    celebrations and good reputation. Brihat Parashara Hora Shastra adds property, honours and family happiness when Jupiter is well placed.
   text_hi: मंगल की महादशा में गुरु की अंतर्दशा सामान्यतः शुभ है। फलदीपिका भक्ति, तीर्थयात्रा, पुण्य-कर्म, अतिथि-सत्कार, नई
     संतान और मित्र बताती है, कान या कफ की शिकायत के साथ। रमन पिछले कष्टों का अंत, वरिष्ठों का अनुग्रह, उत्सव और सुयश बताते
     हैं। गुरु शुभ स्थित हो तो बृहत् पाराशर संपत्ति, सम्मान और पारिवारिक सुख भी जोड़ता है।
@@ -2065,7 +2065,7 @@
   text_hi: 'इस अंतर्दशा में यश, सत्ता से सम्मान, धन-धान्य की वृद्धि, गृह-सुख, संपत्ति और जीवनसाथी व संतान से आनंद मिलता
     है। सम्मान और पारिवारिक कुशलता साथ-साथ बढ़ते हैं।'
   hi_status: draft
-  note: BPHS 54.16 speaks of exalted or own navamsa; encoded with rasi dignity, navamsa not used.
+  note: Brihat Parashara Hora Shastra 54.16 speaks of exalted or own navamsa; encoded with rasi dignity, navamsa not used.
 - id: phal_da_mars_jupiter_good_from_maha
   maha: mars
   antar: jupiter
@@ -2102,11 +2102,11 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.20-22'}
   text: 'The sub-period can bring risk to belongings, the displeasure of superiors, bile complaints, unsettling fears,
-    and the loss of helpers or distance from siblings. BPHS recommends recitation of the Shiva Sahasranama.'
+    and the loss of helpers or distance from siblings. Brihat Parashara Hora Shastra recommends recitation of the Shiva Sahasranama.'
   text_hi: 'इस अंतर्दशा में सामान पर संकट, वरिष्ठों की अप्रसन्नता, पित्त विकार, अकारण भय, और सहायकों की हानि या
     भाई-बहनों से दूरी हो सकती है। बृहत् पाराशर शिव सहस्रनाम के पाठ का उपाय देता है।'
   hi_status: draft
-  note: BPHS 54.20 also names thieves, snakes and 'oppression by goblins'; omitted.
+  note: Brihat Parashara Hora Shastra 54.20 also names thieves, snakes and 'oppression by goblins'; omitted.
 - id: phal_da_mars_jupiter_maraka
   maha: mars
   antar: jupiter
@@ -2119,7 +2119,7 @@
     owns: {planet: antar_lord, houses: [2]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.20-22'}
-  text: 'BPHS warns of fever and treats this sub-period as sensitive for longevity. Recitation of the Shiva Sahasranama
+  text: 'Brihat Parashara Hora Shastra warns of fever and treats this sub-period as sensitive for longevity. Recitation of the Shiva Sahasranama
     is the remedy given.'
   text_hi: 'बृहत् पाराशर ज्वर की चेतावनी देता है और इस अंतर्दशा को आयु के लिए संवेदनशील मानता है। शिव सहस्रनाम का पाठ
     उपाय है।'
@@ -2137,7 +2137,7 @@
   - {book: 'Phaladeepika', ref: '21.24'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 151}
   text: 'Saturn in the Mars mahadasha joins two malefics, and Phaladeepika and Raman read it as one of the harder sub-periods:
-    repeated trouble for the family, losses, disputes, litigation and anxiety. BPHS allows recognition, wealth and family
+    repeated trouble for the family, losses, disputes, litigation and anxiety. Brihat Parashara Hora Shastra allows recognition, wealth and family
     growth if Saturn is dignified, in a kendra or trikona, or with benefics or the lagna lord, and notes that results tend
     to arrive on Saturdays.'
   text_hi: 'मंगल की महादशा में शनि की अंतर्दशा दो पाप ग्रहों का मेल है, और फलदीपिका व रमन इसे कठिन अंतर्दशाओं में गिनते हैं:
@@ -2161,11 +2161,11 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.23-25'}
   text: 'The sub-period brings recognition from authority, a growing reputation, wealth and grain, happiness through
-    children and grandchildren, and more livestock. BPHS adds that such results tend to show on Saturdays.'
+    children and grandchildren, and more livestock. Brihat Parashara Hora Shastra adds that such results tend to show on Saturdays.'
   text_hi: 'इस अंतर्दशा में सत्ता से सम्मान, बढ़ता यश, धन-धान्य, संतान व पौत्रों से सुख और पशुधन की वृद्धि होती है।
     बृहत् पाराशर के अनुसार ऐसे फल प्रायः शनिवार को प्रकट होते हैं।'
   hi_status: draft
-  note: 'BPHS''s exalted/own navamsa read as rasi dignity. Timing: results ''on Saturdays in the month of Sani'' (54.25).'
+  note: 'Brihat Parashara Hora Shastra''s exalted/own navamsa read as rasi dignity. Timing: results ''on Saturdays in the month of Sani'' (54.25).'
 - id: phal_da_mars_saturn_bad
   maha: mars
   antar: saturn
@@ -2185,7 +2185,7 @@
   text_hi: 'इस अंतर्दशा में विदेशी या दूरस्थ अधिकारियों से परेशानी, धन-हानि, कमज़ोर उपज और स्वास्थ्य पर दबाव रह सकता है।
     सतर्क निर्णय लें।'
   hi_status: draft
-  note: BPHS 54.26 also names confinement and disease.
+  note: Brihat Parashara Hora Shastra 54.26 also names confinement and disease.
 - id: phal_da_mars_saturn_from_maha
   maha: mars
   antar: saturn
@@ -2198,7 +2198,7 @@
     house_of: {planet: antar_lord, from: maha_lord, in: [1, 4, 5, 7, 10, 11]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.30-32'}
-  text: 'Unusually for a placement that is otherwise counted as good, BPHS reads this sub-period as unsettling: journeys
+  text: 'Unusually for a placement that is otherwise counted as good, Brihat Parashara Hora Shastra reads this sub-period as unsettling: journeys
     abroad, damage to reputation, rash acts, loss on selling land, loss of position and defeat in contests. Avoid hasty
     sales and disputes.'
   text_hi: 'सामान्यतः शुभ मानी जाने वाली इस स्थिति को बृहत् पाराशर यहाँ असामान्य रूप से अस्थिर करने वाला मानता है: विदेश
@@ -2221,7 +2221,7 @@
     - joined: {point: antar_lord, with: natural_malefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.33-35'}
-  text: 'BPHS treats this as a grave sub-period: risk to life, trouble from authorities, opponents and even family
+  text: 'Brihat Parashara Hora Shastra treats this as a grave sub-period: risk to life, trouble from authorities, opponents and even family
     members, and rheumatic pain. Mrityunjaya worship is the remedy named.'
   text_hi: 'बृहत् पाराशर इसे गंभीर अंतर्दशा मानता है: जीवन पर संकट, अधिकारियों, विरोधियों और परिजनों तक से कष्ट, और
     वात-पीड़ा। महामृत्युंजय उपासना उपाय है।'
@@ -2240,7 +2240,7 @@
     - joined: {point: antar_lord, with: natural_malefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.27-29'}
-  text: 'BPHS warns of a sub-period with danger to life, official punishment, family dissension, loss of siblings or
+  text: 'Brihat Parashara Hora Shastra warns of a sub-period with danger to life, official punishment, family dissension, loss of siblings or
     livestock, and distress for spouse and children.'
   text_hi: 'बृहत् पाराशर जीवन पर संकट, सरकारी दंड, पारिवारिक कलह, भाई-बहनों या पशुधन की हानि और जीवनसाथी व संतान के कष्ट
     वाली अंतर्दशा की चेतावनी देता है।'
@@ -2258,13 +2258,13 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 151}
   text: Mercury in the Mars mahadasha brings intellect and commerce into a combative period. Phaladeepika is cautious, with
     fear of rivals, theft and losses of property. Raman sees learning, trade gains and perhaps marriage, alongside slander
-    and worry. BPHS gives honours, diplomacy and success when Mercury is well placed, and quarrels and harsh speech when it
+    and worry. Brihat Parashara Hora Shastra gives honours, diplomacy and success when Mercury is well placed, and quarrels and harsh speech when it
     is afflicted or conjunct Mars.
   text_hi: 'मंगल की महादशा में बुध की अंतर्दशा संघर्षपूर्ण समय में बुद्धि और व्यापार लाती है। फलदीपिका सावधान करती है: विरोधियों
     का भय, चोरी और संपत्ति-हानि। रमन विद्या, व्यापार-लाभ और संभवतः विवाह के साथ निंदा और चिंता बताते हैं। बुध शुभ स्थित हो
     तो बृहत् पाराशर सम्मान, कूटनीति और सफलता, और पीड़ित या मंगल से युक्त हो तो कलह और कटु वाणी बताता है।'
   hi_status: draft
-  note: 'Disagreement: PD 21.25 wholly adverse; BPHS conditional; Raman mixed.'
+  note: 'Disagreement: Phaladeepika 21.25 wholly adverse; Brihat Parashara Hora Shastra conditional; Raman mixed.'
 - id: phal_da_mars_mercury_good
   maha: mars
   antar: mercury
@@ -2343,7 +2343,7 @@
   text_hi: 'इस अंतर्दशा में धन-हानि, परिजनों से दूरी, जीवनसाथी व संतान की चिंता, कटु वचन, अपयश और अकारण कलह हो सकती है।
     यात्रा में विशेष सावधानी रखें।'
   hi_status: draft
-  note: BPHS 54.38 also names heart complaints and confinement; combust Mercury not encoded.
+  note: Brihat Parashara Hora Shastra 54.38 also names heart complaints and confinement; combust Mercury not encoded.
 - id: phal_da_mars_mercury_health
   maha: mars
   antar: mercury
@@ -2356,7 +2356,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.46-47'}
-  text: 'BPHS warns of a possibly serious illness in this sub-period. It recommends the Vishnu Sahasranama and the gift
+  text: 'Brihat Parashara Hora Shastra warns of a possibly serious illness in this sub-period. It recommends the Vishnu Sahasranama and the gift
     of a horse.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में गंभीर रोग की संभावना बताता है। विष्णु सहस्रनाम और अश्व-दान उपाय हैं।'
   hi_status: draft
@@ -2372,13 +2372,13 @@
   - {book: 'Phaladeepika', ref: '21.26'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 151}
   text: Ketu in the Mars mahadasha joins two fiery influences. Phaladeepika and Raman read it as a time of sudden hazards,
-    quarrels, trouble from low company and possible departure from one's homeland. BPHS allows real gains if Ketu is in a
+    quarrels, trouble from low company and possible departure from one's homeland. Brihat Parashara Hora Shastra allows real gains if Ketu is in a
     good house or with benefics, and royal-yoga results if it joins a yogakaraka.
   text_hi: मंगल की महादशा में केतु की अंतर्दशा दो उग्र प्रभावों का मेल है। फलदीपिका और रमन इसे अचानक संकट, कलह, निम्न संगति
     से कष्ट और संभवतः स्वदेश छोड़ने का समय मानते हैं। केतु शुभ भाव में या शुभ ग्रहों के साथ हो तो बृहत् पाराशर वास्तविक लाभ,
     और योगकारक से युक्त हो तो राजयोग जैसा फल बताता है।
   hi_status: draft
-  note: PD 21.26 names the death of the native or of the wife unconditionally; BPHS has no such clause here. Not carried as
+  note: Phaladeepika 21.26 names the death of the native or of the wife unconditionally; Brihat Parashara Hora Shastra has no such clause here. Not carried as
     an entry.
 - id: phal_da_mars_ketu_good
   maha: mars
@@ -2418,12 +2418,12 @@
         - owns: {planet: $p, houses: [5, 9]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.50-51'}
-  text: 'BPHS says Ketu then acts as a yogakaraka itself: the birth of a son, rising reputation and prosperity, gains
+  text: 'Brihat Parashara Hora Shastra says Ketu then acts as a yogakaraka itself: the birth of a son, rising reputation and prosperity, gains
     through employees, high command, friendship with those in power, and religious rites.'
   text_hi: 'बृहत् पाराशर के अनुसार तब केतु स्वयं योगकारक बन जाता है: पुत्र-प्राप्ति, बढ़ता यश व समृद्धि, कर्मचारियों से
     लाभ, उच्च पद, सत्ताधारियों से मित्रता और धार्मिक अनुष्ठान।'
   hi_status: draft
-  note: 'BPHS''s own gloss: Ketu is a yogakaraka if conjunct the lord of a kendra and a trikona. Kendra read as 4/7/10 and
+  note: 'Brihat Parashara Hora Shastra''s own gloss: Ketu is a yogakaraka if conjunct the lord of a kendra and a trikona. Kendra read as 4/7/10 and
     trikona as 5/9 (lagna excluded). ''Endowed with strength'' not encoded.'
 - id: phal_da_mars_ketu_bad
   maha: mars
@@ -2442,7 +2442,7 @@
   text_hi: 'इस अंतर्दशा में कलह, दाँतों की परेशानी, ज्वर या पाचन विकार, सामान पर संकट और जीवनसाथी व संतान को कष्ट हो
     सकता है। शांत और सावधान दिनचर्या सहायक है।'
   hi_status: draft
-  note: BPHS 54.52 also lists dysentery and leprosy; omitted from the client text.
+  note: Brihat Parashara Hora Shastra 54.52 also lists dysentery and leprosy; omitted from the client text.
 - id: phal_da_mars_ketu_health
   maha: mars
   antar: ketu
@@ -2455,7 +2455,7 @@
     house_of: {planet: antar_lord, from: lagna, in: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.52-54'}
-  text: 'BPHS expects illness, disgrace, mental distress and loss of money in this sub-period. Medical vigilance, care
+  text: 'Brihat Parashara Hora Shastra expects illness, disgrace, mental distress and loss of money in this sub-period. Medical vigilance, care
     with money and guarding one''s reputation are advised for these months.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में रोग, अपमान, मानसिक कष्ट और धन-हानि बताता है। इन महीनों में स्वास्थ्य के प्रति
     सतर्कता, धन में सावधानी और प्रतिष्ठा की रक्षा की सलाह है।'
@@ -2473,13 +2473,13 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 151}
   text: 'Venus in the Mars mahadasha brings comfort, romance and property into an active period. Raman reads it warmly: property,
     money, domestic happiness and festivities. Phaladeepika is adverse, with setbacks in contests, living abroad, theft and
-    the loss of servants. BPHS gives luxuries and a high position when Venus is well placed and family discord when it is
+    the loss of servants. Brihat Parashara Hora Shastra gives luxuries and a high position when Venus is well placed and family discord when it is
     afflicted.'
   text_hi: 'मंगल की महादशा में शुक्र की अंतर्दशा सक्रिय समय में सुख, प्रेम और संपत्ति लाती है। रमन इसे शुभ मानते हैं: संपत्ति,
     धन, गृह-सुख और उत्सव। फलदीपिका प्रतिकूल है: प्रतिस्पर्धा में हार, विदेश-वास, चोरी और सेवकों की हानि। शुक्र शुभ स्थित हो
     तो बृहत् पाराशर विलास और उच्च पद, और पीड़ित हो तो पारिवारिक कलह बताता है।'
   hi_status: draft
-  note: 'Disagreement: PD 21.27 adverse; Raman favourable; BPHS conditional.'
+  note: 'Disagreement: Phaladeepika 21.27 adverse; Raman favourable; Brihat Parashara Hora Shastra conditional.'
 - id: phal_da_mars_venus_good
   maha: mars
   antar: venus
@@ -2555,7 +2555,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.63'}
-  text: 'BPHS expects bodily aches in this sub-period and recommends the gift of a cow or buffalo to restore health.'
+  text: 'Brihat Parashara Hora Shastra expects bodily aches in this sub-period and recommends the gift of a cow or buffalo to restore health.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में शारीरिक पीड़ा बताता है और स्वास्थ्य-लाभ के लिए गाय या भैंस के दान का उपाय देता
     है।'
   hi_status: draft
@@ -2572,7 +2572,7 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 152}
   text: The Sun's sub-period in the Mars mahadasha joins two friendly, fiery planets. Phaladeepika gives honour from authority,
     fame through courage, more helpers and wealth, and livelihood won through bold effort. Raman adds gains and a good name
-    with friction with elders. BPHS gives vehicles, reputation and profit when the Sun is well placed.
+    with friction with elders. Brihat Parashara Hora Shastra gives vehicles, reputation and profit when the Sun is well placed.
   text_hi: मंगल की महादशा में सूर्य की अंतर्दशा दो मित्र, उग्र ग्रहों का मेल है। फलदीपिका सत्ता से सम्मान, साहस से यश, सहायकों
     और धन की वृद्धि तथा साहसिक प्रयास से आजीविका बताती है। रमन लाभ और सुयश के साथ बड़ों से मतभेद बताते हैं। सूर्य शुभ स्थित
     हो तो बृहत् पाराशर वाहन, यश और लाभ बताता है।
@@ -2616,7 +2616,7 @@
   text_hi: 'इस अंतर्दशा में शारीरिक कष्ट, चिंता, कार्यों में बाधा, सिरदर्द, ज्वर और पाचन विकार हो सकते हैं। संतुलित गति
     से काम करें और अति-श्रम से बचें।'
   hi_status: draft
-  note: BPHS 54.67 also names dysentery.
+  note: Brihat Parashara Hora Shastra 54.67 also names dysentery.
 - id: phal_da_mars_sun_health
   maha: mars
   antar: sun
@@ -2629,7 +2629,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.68-69'}
-  text: 'BPHS warns of fever, danger from snakes or poison, and worry for a son in this sub-period. Worship of the Sun
+  text: 'Brihat Parashara Hora Shastra warns of fever, danger from snakes or poison, and worry for a son in this sub-period. Worship of the Sun
     is the remedy given.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा में ज्वर, सर्प या विष से भय और पुत्र की चिंता बताता है। सूर्य उपासना उपाय है।'
   hi_status: draft
@@ -2646,7 +2646,7 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 152}
   text: 'The Moon''s sub-period closes the Mars mahadasha and is generally rewarding: wealth, children, freedom from opponents,
     clothing and jewellery in Phaladeepika, and profit and home improvements in Raman, with some bile or spleen trouble and
-    worry for elders. BPHS ties the size of the gains to the Moon''s strength and to whether it is waxing.'
+    worry for elders. Brihat Parashara Hora Shastra ties the size of the gains to the Moon''s strength and to whether it is waxing.'
   text_hi: 'मंगल की महादशा का समापन चंद्र की अंतर्दशा से होता है, जो सामान्यतः लाभकारी है: फलदीपिका में धन, संतान, विरोधियों
     से मुक्ति, वस्त्र व आभूषण, और रमन में लाभ व घर में सुधार, साथ में कुछ पित्त या तिल्ली की परेशानी और बड़ों की चिंता। बृहत्
     पाराशर लाभ की मात्रा को चंद्र के बल और शुक्ल पक्ष से जोड़ता है।'
@@ -2684,7 +2684,7 @@
       in: [waning]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.70-73'}
-  text: 'BPHS notes that the Moon''s good results in this sub-period come in full only from a waxing Moon; here they
+  text: 'Brihat Parashara Hora Shastra notes that the Moon''s good results in this sub-period come in full only from a waxing Moon; here they
     arrive in reduced measure.'
   text_hi: 'बृहत् पाराशर के अनुसार इस अंतर्दशा में चंद्र के शुभ फल पूर्ण रूप से केवल शुक्ल पक्ष का चंद्र देता है; यहाँ
     वे कम मात्रा में मिलते हैं।'
@@ -2709,7 +2709,7 @@
   text_hi: 'इस अंतर्दशा में जीवनसाथी व संतान को कष्ट, भूमि, धन और पशुधन की हानि और संघर्ष का वातावरण रह सकता है। संपत्ति
     की रक्षा करें और घर में शांति बनाए रखें।'
   hi_status: draft
-  note: The Moon has no natural enemies in core.yaml, so 'enemy' never fires. BPHS 54.74 also lists death among these results;
+  note: The Moon has no natural enemies in core.yaml, so 'enemy' never fires. Brihat Parashara Hora Shastra 54.74 also lists death among these results;
     see the sensitive entry.
 - id: phal_da_mars_moon_severe
   maha: mars
@@ -2726,7 +2726,7 @@
     - house_of: {planet: antar_lord, from: maha_lord, in: [6, 8, 12]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.74-76'}
-  text: 'BPHS includes risk to life among the results of this sub-period. It is a time for caution, with the worship of
+  text: 'Brihat Parashara Hora Shastra includes risk to life among the results of this sub-period. It is a time for caution, with the worship of
     Durga and Lakshmi as remedies.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा के फलों में जीवन पर संकट भी गिनता है। यह सावधानी का समय है; दुर्गा और लक्ष्मी
     उपासना उपाय हैं।'
@@ -2743,7 +2743,7 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.74-76'}
-  text: 'BPHS treats this sub-period as sensitive for longevity (a maraka lordship), with bodily distress and mental
+  text: 'Brihat Parashara Hora Shastra treats this sub-period as sensitive for longevity (a maraka lordship), with bodily distress and mental
     strain. Recitation of the mantras of Durga and Lakshmi is the remedy given.'
   text_hi: 'बृहत् पाराशर इस अंतर्दशा को आयु के लिए संवेदनशील (मारक) मानता है, जिसमें शारीरिक कष्ट और मानसिक तनाव होता
     है। दुर्गा और लक्ष्मी के मंत्रों का जप उपाय है।'
@@ -2764,7 +2764,7 @@
     ref: '21.30'
   - book: 'B.V. Raman, Hindu Predictive Astrology'
     ref: ch. XXIV p. 153
-  text: 'Rahu''s own sub-period opens the eighteen-year Rahu cycle and sets its tone. BPHS reads it both ways: well placed,
+  text: 'Rahu''s own sub-period opens the eighteen-year Rahu cycle and sets its tone. Brihat Parashara Hora Shastra reads it both ways: well placed,
     it brings ambitions met, support from people in power, growth of property and contentment at home; badly placed, it stirs
     anxiety, friction with officials and strain within the family. Phaladeepika and Raman stress the unsettled side, so a
     steady, cautious approach to new ventures serves best.'
@@ -2773,7 +2773,7 @@
     संतोष मिलता है; अशुभ स्थिति में चिंता, अधिकारियों से टकराव और परिवार में तनाव रहता है। फलदीपिका और रमन अस्थिर पक्ष पर
     अधिक बल देते हैं, इसलिए नए कार्यों में धैर्य और सावधानी उचित है।'
   hi_status: draft
-  note: PD 21.30 and Raman p.153 give only adverse results for this sub-period; BPHS gives both sides by placement.
+  note: Phaladeepika 21.30 and Raman p.153 give only adverse results for this sub-period; Brihat Parashara Hora Shastra gives both sides by placement.
 - id: phal_da_rahu_rahu_good
   maha: rahu
   antar: rahu
@@ -2810,7 +2810,7 @@
   text_hi: 'यह अंतर्दशा पद-प्रतिष्ठा में उन्नति, लक्ष्यों के लिए उत्साह और शासन-सत्ता से अच्छे संबंध देती है। पारिवारिक
     जीवन संतोषजनक रहता है और संपत्ति बढ़ती है।'
   hi_status: draft
-  note: BPHS also allows Rahu joined by an exalted yogakaraka; that alternative is not encoded.
+  note: Brihat Parashara Hora Shastra also allows Rahu joined by an exalted yogakaraka; that alternative is not encoded.
 - id: phal_da_rahu_rahu_bad
   maha: rahu
   antar: rahu
@@ -2861,14 +2861,14 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: '55.7'
-  text: 'BPHS warns of physical strain during this sub-period. Health deserves steady attention, and the text recommends
+  text: 'Brihat Parashara Hora Shastra warns of physical strain during this sub-period. Health deserves steady attention, and the text recommends
     propitiating Rahu and giving in charity the things associated with him. Read it as a reminder to keep up routine
     check-ups, rest and moderate habits during these months, not as a cause for alarm.'
   text_hi: 'पराशर इस अंतर्दशा में शारीरिक कष्ट की चेतावनी देते हैं। स्वास्थ्य पर लगातार ध्यान रखें; ग्रंथ राहु के
     मंत्र-जप और राहु से संबंधित वस्तुओं के दान का उपाय बताता है। इसे घबराहट का कारण नहीं, बल्कि इन महीनों में नियमित
     जाँच, पर्याप्त विश्राम और संयमित दिनचर्या की याद दिलाने वाला संकेत मानें।'
   hi_status: draft
-  note: BPHS says "lord of the 2nd or 7th"; the nodes own no sign in core.yaml, so placement in the 2nd or 7th is used, as
+  note: Brihat Parashara Hora Shastra says "lord of the 2nd or 7th"; the nodes own no sign in core.yaml, so placement in the 2nd or 7th is used, as
     the parenthesis in BPHS 52.62-64 and 56.37-38 allows.
 - id: phal_da_rahu_jupiter_general
   maha: rahu
@@ -2955,13 +2955,13 @@
   - book: Brihat Parashara Hora Shastra
     ref: 55.15-17
   text: 'Counted from Rahu, Jupiter supports gains in land and livestock, good food and comfort, and a turn towards
-    charity and religious duty. BPHS judges every sub-period both from the lagna and from the major-period lord, so this
+    charity and religious duty. Brihat Parashara Hora Shastra judges every sub-period both from the lagna and from the major-period lord, so this
     adds to whatever the lagna-based reading shows.'
   text_hi: 'राहु से गिनने पर गुरु की यह स्थिति भूमि और पशुधन का लाभ, अच्छा भोजन व सुख-सुविधा तथा दान-धर्म की ओर झुकाव
     देती है। पराशर हर अंतर्दशा को लग्न से और महादशानाथ से, दोनों दृष्टियों से परखते हैं; अतः यह लग्न-आधारित फल में और
     शुभता जोड़ती है।'
   hi_status: draft
-  note: BPHS also asks that the planet be "endowed with strength"; strength is not encoded (no reliable primitive).
+  note: Brihat Parashara Hora Shastra also asks that the planet be "endowed with strength"; strength is not encoded (no reliable primitive).
 - id: phal_da_rahu_jupiter_bad
   maha: rahu
   antar: jupiter
@@ -3025,7 +3025,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 55.18-20
-  text: 'BPHS counts this sub-period among those that test longevity, the classical maraka principle. It is a signal for
+  text: 'Brihat Parashara Hora Shastra counts this sub-period among those that test longevity, the classical maraka principle. It is a signal for
     health vigilance rather than a prediction; the text prescribes the worship of Shiva as the remedy.'
   text_hi: 'पराशर इस अंतर्दशा को आयु की दृष्टि से संवेदनशील (मारक) मानते हैं। इसे भविष्यवाणी नहीं, स्वास्थ्य के प्रति
     सजगता का संकेत समझें; ग्रंथ शिव-पूजन का उपाय बताता है।'
@@ -3126,7 +3126,7 @@
   - book: Brihat Parashara Hora Shastra
     ref: 55.27-29
   text: 'The period can bring opposition from subordinates, rivals and authority, disputes over shared property and
-    strain in family life, sometimes with travel abroad and poor meals. BPHS notes an unexpected gain of ornaments even
+    strain in family life, sometimes with travel abroad and poor meals. Brihat Parashara Hora Shastra notes an unexpected gain of ornaments even
     here.'
   text_hi: 'इस अंतर्दशा में अधीनस्थों, विरोधियों और अधिकारियों से विरोध, साझी संपत्ति पर विवाद और पारिवारिक तनाव हो सकता
     है; कभी विदेश-यात्रा और साधारण भोजन भी। पराशर कहते हैं कि ऐसे में भी आभूषणों का अचानक लाभ हो सकता है।'
@@ -3149,7 +3149,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 55.27-29
-  text: 'BPHS treats this sub-period as a maraka phase that needs care for health and longevity. The text advises
+  text: 'Brihat Parashara Hora Shastra treats this sub-period as a maraka phase that needs care for health and longevity. The text advises
     gifting a black cow or she-buffalo as the remedy; regular check-ups and avoiding needless risk are the practical
     counterparts.'
   text_hi: 'पराशर इस अंतर्दशा को मारक काल मानते हैं, जिसमें स्वास्थ्य और आयु के प्रति सावधानी चाहिए। ग्रंथ काली गाय या
@@ -3205,12 +3205,12 @@
   - book: Brihat Parashara Hora Shastra
     ref: 55.30-33
   text: 'This sub-period can bring raja-yoga-like results: profit in trade, comforts at home, vehicles, a marriage or
-    other celebration, and recognition from authority. BPHS notes that such favour tends to arrive particularly on
+    other celebration, and recognition from authority. Brihat Parashara Hora Shastra notes that such favour tends to arrive particularly on
     Wednesdays.'
   text_hi: 'यह अंतर्दशा राजयोग जैसे फल दे सकती है: व्यापार में लाभ, घर में सुख, वाहन, विवाह या अन्य उत्सव और शासन से
     मान्यता। पराशर के अनुसार ऐसी कृपा विशेषकर बुधवार को मिलती है।'
   hi_status: draft
-  note: BPHS also asks that the planet be "endowed with strength"; strength is not encoded (no reliable primitive).
+  note: Brihat Parashara Hora Shastra also asks that the planet be "endowed with strength"; strength is not encoded (no reliable primitive).
 - id: phal_da_rahu_mercury_good_dasha_lord
   maha: rahu
   antar: mercury
@@ -3236,7 +3236,7 @@
   - book: Brihat Parashara Hora Shastra
     ref: 55.34-35
   text: 'Counted from Rahu, Mercury supports good health, fulfilment of wishes, interest in scripture and history,
-    marriage, charity and a generous attitude to others. BPHS judges every sub-period both from the lagna and from the
+    marriage, charity and a generous attitude to others. Brihat Parashara Hora Shastra judges every sub-period both from the lagna and from the
     major-period lord, so this adds to whatever the lagna-based reading shows.'
   text_hi: 'राहु से गिनने पर बुध की यह स्थिति अच्छा स्वास्थ्य, इच्छापूर्ति, पुराण और इतिहास-श्रवण में रुचि, विवाह, दान
     और दूसरों के प्रति उदारता देती है। पराशर हर अंतर्दशा को लग्न से और महादशानाथ से, दोनों दृष्टियों से परखते हैं; अतः
@@ -3291,7 +3291,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: '55.39'
-  text: 'BPHS lists this sub-period as a maraka phase with a risk to longevity. It should be read only together with the
+  text: 'Brihat Parashara Hora Shastra lists this sub-period as a maraka phase with a risk to longevity. It should be read only together with the
     chart''s overall life-span indications; the remedy prescribed is recitation of the Vishnu Sahasranama.'
   text_hi: 'पराशर इस अंतर्दशा को आयु के लिए जोखिम वाला मारक काल बताते हैं। इसे कुंडली के समग्र आयु-संकेतों के साथ ही
     पढ़ें; ग्रंथ विष्णु सहस्रनाम के पाठ का उपाय बताता है।'
@@ -3362,7 +3362,7 @@
   text_hi: 'यह अंतर्दशा सहायक बन जाती है: सुख-भोग, धन-लाभ, शासन से मान्यता और किसी प्रिय इच्छा की पूर्ति। लग्नेश के साथ
     युति से धन-लाभ विशेष रूप से निश्चित बताया गया है।'
   hi_status: draft
-  note: BPHS distinguishes a general relation with the lagna lord from conjunction; only conjunction is encoded.
+  note: Brihat Parashara Hora Shastra distinguishes a general relation with the lagna lord from conjunction; only conjunction is encoded.
 - id: phal_da_rahu_ketu_bad
   maha: rahu
   antar: ketu
@@ -3391,13 +3391,13 @@
   - book: Brihat Parashara Hora Shastra
     ref: 55.43-45
   text: 'This sub-period can bring physical strain, mental tension, distance from parents and discord with relatives.
-    Extra care with personal safety and travel is advised. The heavier items BPHS lists for this case are kept for the
+    Extra care with personal safety and travel is advised. The heavier items Brihat Parashara Hora Shastra lists for this case are kept for the
     practitioner, not the client text.'
   text_hi: 'इस अंतर्दशा में शारीरिक कष्ट, मानसिक तनाव, माता-पिता से दूरी और संबंधियों से मनमुटाव हो सकता है। व्यक्तिगत
     सुरक्षा और यात्रा में विशेष सावधानी रखें। इस स्थिति के लिए पराशर द्वारा बताए गए कठोर फल ज्योतिषी के विवेक के लिए रखे
     गए हैं।'
   hi_status: draft
-  note: BPHS 55.43-45 adds "without strength" for the 8th/12th case; strength is not encoded.
+  note: Brihat Parashara Hora Shastra 55.43-45 adds "without strength" for the 8th/12th case; strength is not encoded.
 - id: phal_da_rahu_ketu_health
   maha: rahu
   antar: ketu
@@ -3417,14 +3417,14 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 55.43-45
-  text: 'BPHS warns of bodily discomfort in this sub-period. Health needs attention, and the text recommends gifting a
+  text: 'Brihat Parashara Hora Shastra warns of bodily discomfort in this sub-period. Health needs attention, and the text recommends gifting a
     goat as the remedy. Read it as a reminder to keep up routine check-ups, rest and moderate habits during these
     months, not as a cause for alarm.'
   text_hi: 'पराशर इस अंतर्दशा में शारीरिक कष्ट की चेतावनी देते हैं। स्वास्थ्य पर ध्यान दें; ग्रंथ बकरी-दान का उपाय बताता
     है। इसे घबराहट का कारण नहीं, बल्कि इन महीनों में नियमित जाँच, पर्याप्त विश्राम और संयमित दिनचर्या की याद दिलाने वाला
     संकेत मानें।'
   hi_status: draft
-  note: BPHS says "lord of the 2nd or 7th"; the nodes own no sign in core.yaml, so placement in the 2nd or 7th is used, as
+  note: Brihat Parashara Hora Shastra says "lord of the 2nd or 7th"; the nodes own no sign in core.yaml, so placement in the 2nd or 7th is used, as
     the parenthesis in BPHS 52.62-64 and 56.37-38 allows.
 - id: phal_da_rahu_venus_general
   maha: rahu
@@ -3511,7 +3511,7 @@
   - book: Brihat Parashara Hora Shastra
     ref: 55.54-55
   text: 'Counted from Rahu, Venus favours the pleasures of music, perfume and comfort, and brings a long-wished object
-    within reach. BPHS judges every sub-period both from the lagna and from the major-period lord, so this adds to
+    within reach. Brihat Parashara Hora Shastra judges every sub-period both from the lagna and from the major-period lord, so this adds to
     whatever the lagna-based reading shows.'
   text_hi: 'राहु से गिनने पर शुक्र की यह स्थिति संगीत, सुगंध और सुख-सुविधा का आनंद देती है और कोई लंबे समय से चाही वस्तु
     प्राप्त कराती है। पराशर हर अंतर्दशा को लग्न से और महादशानाथ से, दोनों दृष्टियों से परखते हैं; अतः यह लग्न-आधारित फल
@@ -3602,7 +3602,7 @@
     ref: 55.51-53
   - book: Brihat Parashara Hora Shastra
     ref: 55.56-59
-  text: 'BPHS describes a harsher version of this period for an afflicted Venus, above all one joined with malefics in
+  text: 'Brihat Parashara Hora Shastra describes a harsher version of this period for an afflicted Venus, above all one joined with malefics in
     the 6th, 8th or 12th from Rahu: penalties from authority, a risk of confinement, blood and urinary disorders, and in
     the worst case a threat to the life of the native or of an employer. These are classical worst-case statements to be
     weighed against the whole chart.'
@@ -3630,7 +3630,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 55.56-59
-  text: 'BPHS links this sub-period with distress to spouse and children and a maraka risk to the native''s own
+  text: 'Brihat Parashara Hora Shastra links this sub-period with distress to spouse and children and a maraka risk to the native''s own
     longevity. Treat it as a call for vigilance; the remedies given are the worship of Durga and Lakshmi.'
   text_hi: 'पराशर इस अंतर्दशा में जीवनसाथी व संतान को कष्ट और जातक की आयु के लिए मारक जोखिम बताते हैं। इसे सजगता का
     संकेत मानें; उपाय के रूप में दुर्गा और लक्ष्मी की उपासना बताई गई है।'
@@ -3722,7 +3722,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 55.62-63
-  text: 'BPHS promises more here: support from government, foreign travel, high office, fine possessions and the
+  text: 'Brihat Parashara Hora Shastra promises more here: support from government, foreign travel, high office, fine possessions and the
     fulfilment of ambitions, along with happiness through children. The Sun''s link with the lord of the 1st, 2nd or
     10th lets it carry that lord''s good significations into the period.'
   text_hi: 'पराशर यहाँ इससे भी अधिक फल बताते हैं: शासन का सहयोग, विदेश-यात्रा, उच्च पद, उत्तम वस्तुएँ, महत्वाकांक्षाओं
@@ -3754,7 +3754,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: '55.66'
-  text: 'Counted from Rahu, the Sun brings all-round well-being and honour from authorities in foreign places. BPHS
+  text: 'Counted from Rahu, the Sun brings all-round well-being and honour from authorities in foreign places. Brihat Parashara Hora Shastra
     judges every sub-period both from the lagna and from the major-period lord, so this adds to whatever the lagna-based
     reading shows.'
   text_hi: 'राहु से गिनने पर सूर्य की यह स्थिति सर्वांगीण कल्याण और विदेश में शासन-सत्ता से सम्मान देती है। पराशर हर
@@ -3809,7 +3809,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: '55.67'
-  text: 'BPHS warns of a serious illness in this sub-period. Read it as a call for health vigilance and timely care; the
+  text: 'Brihat Parashara Hora Shastra warns of a serious illness in this sub-period. Read it as a call for health vigilance and timely care; the
     remedy given is worship of the Sun. Its timing should be checked against the other longevity indications of the
     chart before anything is said to the client.'
   text_hi: 'पराशर इस अंतर्दशा में गंभीर रोग की चेतावनी देते हैं। इसे स्वास्थ्य के प्रति सजगता और समय पर उपचार का संकेत
@@ -3907,7 +3907,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 55.71-72
-  text: 'Counted from Rahu, the Moon favours prosperity, success all round, a growing reputation and devotion. BPHS
+  text: 'Counted from Rahu, the Moon favours prosperity, success all round, a growing reputation and devotion. Brihat Parashara Hora Shastra
     judges every sub-period both from the lagna and from the major-period lord, so this adds to whatever the lagna-based
     reading shows.'
   text_hi: 'राहु से गिनने पर चंद्र की यह स्थिति लक्ष्मी-कृपा, सर्वत्र सफलता, बढ़ती प्रतिष्ठा और भक्ति देती है। पराशर हर
@@ -3939,7 +3939,7 @@
   text_hi: 'इस अंतर्दशा में घर और खेती या व्यापार में अशांति, यात्रा में जोखिम और पेट की गड़बड़ी हो सकती है, निर्बल
     चंद्र के साथ और अधिक। सुरक्षा और नियमित दिनचर्या सहायक हैं। भावनात्मक स्थिरता और नियमित भोजन व्यावहारिक बचाव हैं।'
   hi_status: draft
-  note: BPHS adds "bereft of strength"; not encoded.
+  note: Brihat Parashara Hora Shastra adds "bereft of strength"; not encoded.
 - id: phal_da_rahu_moon_maraka
   maha: rahu
   antar: moon
@@ -3958,7 +3958,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 55.73-75
-  text: 'BPHS lists a threat to longevity in this sub-period for a Moon ruling the 2nd house (the printed verse also
+  text: 'Brihat Parashara Hora Shastra lists a threat to longevity in this sub-period for a Moon ruling the 2nd house (the printed verse also
     names the 12th). It is a maraka signal for caution, not a verdict; the text recommends gifting a white cow or
     she-buffalo.'
   text_hi: 'द्वितीय भाव के स्वामी चंद्र के लिए (मुद्रित श्लोक में द्वादश भाव भी है) पराशर इस अंतर्दशा में आयु पर संकट
@@ -4054,7 +4054,7 @@
   - book: Brihat Parashara Hora Shastra
     ref: 55.78-79
   text: 'Counted from Rahu, Mars brings access to people in authority, the well-being of children and employer, a
-    command or leadership role, enthusiasm and gains through relatives. BPHS judges every sub-period both from the lagna
+    command or leadership role, enthusiasm and gains through relatives. Brihat Parashara Hora Shastra judges every sub-period both from the lagna
     and from the major-period lord, so this adds to whatever the lagna-based reading shows.'
   text_hi: 'राहु से गिनने पर मंगल की यह स्थिति शासन-सत्ता तक पहुँच, संतान और स्वामी का कल्याण, नेतृत्व या सेनापति जैसा
     पद, उत्साह और संबंधियों से लाभ देती है। पराशर हर अंतर्दशा को लग्न से और महादशानाथ से, दोनों दृष्टियों से परखते हैं;
@@ -4108,7 +4108,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: '55.83'
-  text: 'BPHS associates this sub-period with lethargy and a maraka threat to longevity. It calls for caution rather
+  text: 'Brihat Parashara Hora Shastra associates this sub-period with lethargy and a maraka threat to longevity. It calls for caution rather
     than alarm; the remedy given is gifting a cow or a bull. Its timing should be checked against the other longevity
     indications of the chart before anything is said to the client.'
   text_hi: 'पराशर इस अंतर्दशा में आलस्य और आयु पर मारक संकट बताते हैं। यह भय नहीं, सावधानी का संकेत है; उपाय के रूप में
@@ -4228,7 +4228,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 56.4-5
-  text: 'BPHS adds a risk of premature death to the adverse reading of this sub-period. This is a classical worst-case
+  text: 'Brihat Parashara Hora Shastra adds a risk of premature death to the adverse reading of this sub-period. This is a classical worst-case
     statement and must be judged against the chart''s overall longevity, never read on its own.'
   text_hi: 'पराशर इस अंतर्दशा के अशुभ फलों में अकाल मृत्यु का भय भी जोड़ते हैं। यह शास्त्रीय चरम कथन है; इसे कभी अकेले न
     पढ़ें, कुंडली की समग्र आयु के साथ ही तौलें।'
@@ -4251,7 +4251,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 56.6-7
-  text: 'BPHS notes physical discomfort in this sub-period. The remedy it advises is Rudra japa and recitation of the
+  text: 'Brihat Parashara Hora Shastra notes physical discomfort in this sub-period. The remedy it advises is Rudra japa and recitation of the
     Shiva Sahasranama. Read it as a reminder to keep up routine check-ups, rest and moderate habits during these months,
     not as a cause for alarm.'
   text_hi: 'पराशर इस अंतर्दशा में शारीरिक कष्ट बताते हैं। उपाय के रूप में रुद्र-जप और शिव सहस्रनाम का पाठ बताया गया है।
@@ -4310,11 +4310,11 @@
   - book: Brihat Parashara Hora Shastra
     ref: 56.8-11
   text: 'The sub-period can bring gains of position, wealth, vehicles and livestock, happiness through children and
-    friends, and favour from authority; BPHS mentions journeys westward and rewards received from people in power.'
+    friends, and favour from authority; Brihat Parashara Hora Shastra mentions journeys westward and rewards received from people in power.'
   text_hi: 'यह अंतर्दशा पद, धन, वाहन और पशुधन का लाभ, संतान व मित्रों से सुख और शासन की कृपा दे सकती है; पराशर पश्चिम
     दिशा की यात्रा और सत्ता-पक्ष से पुरस्कार का भी उल्लेख करते हैं।'
   hi_status: draft
-  note: BPHS also asks that the planet be "endowed with strength"; strength is not encoded (no reliable primitive).
+  note: Brihat Parashara Hora Shastra also asks that the planet be "endowed with strength"; strength is not encoded (no reliable primitive).
 - id: phal_da_jupiter_saturn_good_dasha_lord
   maha: jupiter
   antar: saturn
@@ -4341,7 +4341,7 @@
   - book: Brihat Parashara Hora Shastra
     ref: '56.15'
   text: 'Counted from Jupiter, Saturn brings gains of land, a house and livestock, the birth of a child, and even gains
-    that come through former opponents. BPHS judges every sub-period both from the lagna and from the major-period lord,
+    that come through former opponents. Brihat Parashara Hora Shastra judges every sub-period both from the lagna and from the major-period lord,
     so this adds to whatever the lagna-based reading shows.'
   text_hi: 'गुरु से गिनने पर शनि की यह स्थिति भूमि, घर और पशुधन का लाभ, संतान-प्राप्ति और पुराने विरोधियों के माध्यम से
     भी लाभ देती है। पराशर हर अंतर्दशा को लग्न से और महादशानाथ से, दोनों दृष्टियों से परखते हैं; अतः यह लग्न-आधारित फल
@@ -4409,7 +4409,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 56.18-19
-  text: 'BPHS treats this sub-period as a maraka phase that tests longevity. It calls for health vigilance; the remedies
+  text: 'Brihat Parashara Hora Shastra treats this sub-period as a maraka phase that tests longevity. It calls for health vigilance; the remedies
     given are recitation of the Vishnu Sahasranama and gifting a black cow or she-buffalo.'
   text_hi: 'पराशर इस अंतर्दशा को आयु की परीक्षा लेने वाला मारक काल मानते हैं। स्वास्थ्य के प्रति सजग रहें; उपाय के रूप
     में विष्णु सहस्रनाम का पाठ और काली गाय या भैंस का दान बताया गया है।'
@@ -4437,7 +4437,7 @@
     दूसरा भक्ति और लाभ से पूर्णतः शुभ फल बताता है; रमन शुभ मत के साथ हैं। बुध की संगति और मंगल की दृष्टि तय करती है कि फल
     किस ओर झुकेगा।'
   hi_status: draft
-  note: PD 21.41 itself gives two opinions (adverse and favourable); BPHS decides by placement.
+  note: Phaladeepika 21.41 itself gives two opinions (adverse and favourable); Brihat Parashara Hora Shastra decides by placement.
 - id: phal_da_jupiter_mercury_good
   maha: jupiter
   antar: mercury
@@ -4501,7 +4501,7 @@
   - book: Brihat Parashara Hora Shastra
     ref: 56.23-24
   text: 'Counted from Jupiter, Mercury brings gains in one''s own locality, happiness with parents, and vehicles or
-    favours received through authority. BPHS judges every sub-period both from the lagna and from the major-period lord,
+    favours received through authority. Brihat Parashara Hora Shastra judges every sub-period both from the lagna and from the major-period lord,
     so this adds to whatever the lagna-based reading shows.'
   text_hi: 'गुरु से गिनने पर बुध की यह स्थिति अपने ही क्षेत्र में धन-लाभ, माता-पिता से सुख और शासन की कृपा से वाहन आदि
     देती है। पराशर हर अंतर्दशा को लग्न से और महादशानाथ से, दोनों दृष्टियों से परखते हैं; अतः यह लग्न-आधारित फल में और
@@ -4573,7 +4573,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: '56.29'
-  text: 'BPHS divides this sub-period: comforts, money and vehicles at the start, then financial loss and physical
+  text: 'Brihat Parashara Hora Shastra divides this sub-period: comforts, money and vehicles at the start, then financial loss and physical
     strain towards the end. Make good use of the early gains and keep reserves for later.'
   text_hi: 'पराशर इस अंतर्दशा को दो भागों में बाँटते हैं: आरंभ में सुख, धन और वाहन, अंत की ओर धन-हानि और शारीरिक कष्ट।
     आरंभिक लाभ का सदुपयोग करें और आगे के लिए बचत रखें।'
@@ -4603,7 +4603,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 56.27-28
-  text: 'BPHS describes groundless distress, anger, losses in business and livestock, and a threat to longevity in this
+  text: 'Brihat Parashara Hora Shastra describes groundless distress, anger, losses in business and livestock, and a threat to longevity in this
     sub-period. This is a classical worst-case statement to be weighed with the whole chart.'
   text_hi: 'पराशर इस अंतर्दशा में अकारण कष्ट, क्रोध, व्यापार और पशुधन की हानि तथा आयु पर संकट बताते हैं। यह शास्त्रीय
     चरम कथन है, जिसे पूरी कुंडली के साथ तौलना चाहिए।'
@@ -4626,7 +4626,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 56.30-31
-  text: 'BPHS treats this sub-period as a maraka phase with a risk to longevity. The remedy it calls most effective is
+  text: 'Brihat Parashara Hora Shastra treats this sub-period as a maraka phase with a risk to longevity. The remedy it calls most effective is
     recitation of the Vishnu Sahasranama. Its timing should be checked against the other longevity indications of the
     chart before anything is said to the client.'
   text_hi: 'पराशर इस अंतर्दशा को आयु के लिए जोखिम वाला मारक काल मानते हैं। उपाय के रूप में विष्णु सहस्रनाम का पाठ सबसे
@@ -4704,8 +4704,8 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 56.35-36
-  text: 'Counted from Jupiter, Ketu brings, says BPHS, favour from authority, success in chosen fields, business
-    profits, vehicles and gifts received from foreign dignitaries. BPHS judges every sub-period both from the lagna and
+  text: 'Counted from Jupiter, Ketu brings, says Brihat Parashara Hora Shastra, favour from authority, success in chosen fields, business
+    profits, vehicles and gifts received from foreign dignitaries. Brihat Parashara Hora Shastra judges every sub-period both from the lagna and
     from the major-period lord, so this adds to whatever the lagna-based reading shows.'
   text_hi: 'गुरु से गिनने पर केतु की यह स्थिति, पराशर के अनुसार, शासन की कृपा, इच्छित क्षेत्रों में सफलता, व्यापार में
     लाभ, वाहन और विदेशी प्रतिष्ठित व्यक्तियों से उपहार देती है। पराशर हर अंतर्दशा को लग्न से और महादशानाथ से, दोनों
@@ -4743,7 +4743,7 @@
     सकता है। अधिकारियों से विवाद से बचें। परिवार के बड़ों के साथ धैर्य और धन के मामले में रूढ़िवादी दृष्टिकोण तनाव को
     सीमित करते हैं।'
   hi_status: draft
-  note: BPHS 56.33-34 also lists confinement and illness; kept out of this client-facing text.
+  note: Brihat Parashara Hora Shastra 56.33-34 also lists confinement and illness; kept out of this client-facing text.
 - id: phal_da_jupiter_ketu_health
   maha: jupiter
   antar: ketu
@@ -4763,13 +4763,13 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 56.37-38
-  text: 'BPHS notes physical discomfort during this sub-period and prescribes Mrityunjaya japa as the remedy. Read it as
+  text: 'Brihat Parashara Hora Shastra notes physical discomfort during this sub-period and prescribes Mrityunjaya japa as the remedy. Read it as
     a reminder to keep up routine check-ups, rest and moderate habits during these months, not as a cause for alarm.'
   text_hi: 'पराशर इस अंतर्दशा में शारीरिक कष्ट बताते हैं और उपाय के रूप में महामृत्युंजय जप का विधान करते हैं। इसे
     घबराहट का कारण नहीं, बल्कि इन महीनों में नियमित जाँच, पर्याप्त विश्राम और संयमित दिनचर्या की याद दिलाने वाला संकेत
     मानें।'
   hi_status: draft
-  note: BPHS says "lord of the 2nd or 7th"; the nodes own no sign in core.yaml, so placement in the 2nd or 7th is used, as
+  note: Brihat Parashara Hora Shastra says "lord of the 2nd or 7th"; the nodes own no sign in core.yaml, so placement in the 2nd or 7th is used, as
     the parenthesis in BPHS 52.62-64 and 56.37-38 allows.
 - id: phal_da_jupiter_venus_general
   maha: jupiter
@@ -4858,7 +4858,7 @@
   - book: Brihat Parashara Hora Shastra
     ref: 56.45-47
   text: 'Counted from Jupiter, Venus brings wealth, marital happiness, meetings with people in power, growth of the
-    family, vehicles, music, learned company and support given to relatives. BPHS judges every sub-period both from the
+    family, vehicles, music, learned company and support given to relatives. Brihat Parashara Hora Shastra judges every sub-period both from the
     lagna and from the major-period lord, so this adds to whatever the lagna-based reading shows.'
   text_hi: 'गुरु से गिनने पर शुक्र की यह स्थिति धन, दांपत्य-सुख, सत्ता-पक्ष से भेंट, परिवार-वृद्धि, वाहन, संगीत,
     विद्वानों का साथ और संबंधियों की सहायता का अवसर देती है। पराशर हर अंतर्दशा को लग्न से और महादशानाथ से, दोनों
@@ -4925,7 +4925,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 56.48-50
-  text: 'BPHS links this sub-period with financial loss, friction with the spouse and a maraka risk to longevity. The
+  text: 'Brihat Parashara Hora Shastra links this sub-period with financial loss, friction with the spouse and a maraka risk to longevity. The
     remedy given is gifting a tawny cow or a she-buffalo. Its timing should be checked against the other longevity
     indications of the chart before anything is said to the client.'
   text_hi: 'पराशर इस अंतर्दशा में धन-हानि, जीवनसाथी से मनमुटाव और आयु पर मारक जोखिम बताते हैं। उपाय के रूप में कपिला गाय
@@ -4991,7 +4991,7 @@
   text_hi: 'यह अंतर्दशा धन, सम्मान, सुख-सुविधा और उत्तम वस्तुएँ, संतान-प्राप्ति, शासन से अच्छे संबंध और कार्यों में
     सफलता दे सकती है।'
   hi_status: draft
-  note: BPHS also asks that the planet be "endowed with strength"; strength is not encoded (no reliable primitive).
+  note: Brihat Parashara Hora Shastra also asks that the planet be "endowed with strength"; strength is not encoded (no reliable primitive).
 - id: phal_da_jupiter_sun_bad
   maha: jupiter
   antar: sun
@@ -5043,7 +5043,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 56.56-57
-  text: 'BPHS notes physical discomfort in this sub-period. The remedy it advises is recitation of the Aditya Hridaya.
+  text: 'Brihat Parashara Hora Shastra notes physical discomfort in this sub-period. The remedy it advises is recitation of the Aditya Hridaya.
     Read it as a reminder to keep up routine check-ups, rest and moderate habits during these months, not as a cause for
     alarm.'
   text_hi: 'पराशर इस अंतर्दशा में शारीरिक कष्ट बताते हैं। उपाय के रूप में आदित्य हृदय स्तोत्र का पाठ बताया गया है। इसे
@@ -5106,7 +5106,7 @@
   text_hi: 'यह अंतर्दशा शासन से सम्मान, समृद्धि, जीवनसाथी व संतान से सुख, अच्छा भोजन, सत्कर्मों से यश और धार्मिक-दान
     कार्य दे सकती है।'
   hi_status: draft
-  note: BPHS adds that the Moon should be full, strong and well placed from Jupiter; those clauses are not encoded.
+  note: Brihat Parashara Hora Shastra adds that the Moon should be full, strong and well placed from Jupiter; those clauses are not encoded.
 - id: phal_da_jupiter_moon_bad
   maha: jupiter
   antar: moon
@@ -5147,7 +5147,7 @@
   text_hi: 'इस अंतर्दशा में धन-हानि, संबंधियों से दूरी, विदेश-यात्रा, शासन या चोरों से परेशानी, साझी संपत्ति पर विवाद और
     माता या मामा की चिंता हो सकती है।'
   hi_status: draft
-  note: BPHS says "weak"; read here as a waning Moon.
+  note: Brihat Parashara Hora Shastra says "weak"; read here as a waning Moon.
 - id: phal_da_jupiter_moon_health
   maha: jupiter
   antar: moon
@@ -5166,7 +5166,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: '56.64'
-  text: 'BPHS notes physical discomfort in this sub-period. The remedy it gives is recitation of the Durga Saptashati.
+  text: 'Brihat Parashara Hora Shastra notes physical discomfort in this sub-period. The remedy it gives is recitation of the Durga Saptashati.
     Read it as a reminder to keep up routine check-ups, rest and moderate habits during these months, not as a cause for
     alarm.'
   text_hi: 'पराशर इस अंतर्दशा में शारीरिक कष्ट बताते हैं। उपाय के रूप में दुर्गा सप्तशती का पाठ बताया गया है। इसे घबराहट
@@ -5194,7 +5194,7 @@
     और पारिवारिक उत्सव देता है। फलदीपिका भूमि और प्रभाव के लाभ के साथ किसी बड़े को थोड़ा कष्ट या नेत्र-पीड़ा बताती है; रमन
     अधिक कठोर हैं और हानि, विवाद व बेचैनी बताते हैं। अतः फल मंगल की गरिमा और गुरु से उसकी दूरी पर बहुत निर्भर करते हैं।
   hi_status: draft
-  note: Raman p.158 reads this sub-period as mostly adverse; BPHS and PD 21.46 are mixed to favourable.
+  note: Raman p.158 reads this sub-period as mostly adverse; Brihat Parashara Hora Shastra and Phaladeepika 21.46 are mixed to favourable.
 - id: phal_da_jupiter_mars_good
   maha: jupiter
   antar: mars
@@ -5294,7 +5294,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 56.69-71
-  text: 'The sub-period can bring loss of money and of a dwelling, and strain to the eyes. BPHS says the trouble is
+  text: 'The sub-period can bring loss of money and of a dwelling, and strain to the eyes. Brihat Parashara Hora Shastra says the trouble is
     sharpest at the start and eases later in the sub-period.'
   text_hi: 'इस अंतर्दशा में धन और निवास की हानि तथा नेत्र-कष्ट हो सकता है। पराशर के अनुसार कष्ट आरंभ में अधिक रहता है और
     बाद में कम होता है।'
@@ -5317,7 +5317,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 56.69-71
-  text: 'BPHS notes physical discomfort and mental strain in this sub-period. The remedy given is gifting a bull. Read
+  text: 'Brihat Parashara Hora Shastra notes physical discomfort and mental strain in this sub-period. The remedy given is gifting a bull. Read
     it as a reminder to keep up routine check-ups, rest and moderate habits during these months, not as a cause for
     alarm.'
   text_hi: 'पराशर इस अंतर्दशा में शारीरिक कष्ट और मानसिक तनाव बताते हैं। उपाय के रूप में बैल का दान बताया गया है। इसे
@@ -5346,7 +5346,7 @@
     विदेशी व्यक्तियों से संपर्क, यात्रा और तीर्थ देता है; अन्यथा घरेलू परेशानी, झगड़े और चिंता। फलदीपिका और रमन इसे अधिकतर
     कठिन मानते हैं: संबंधियों से कष्ट, शासन से परेशानी और धन-हानि; अतः धन और साझेदारी में सावधानी रखें।'
   hi_status: draft
-  note: PD 21.47 and Raman p.158 give only adverse results; BPHS gives both sides by placement.
+  note: Phaladeepika 21.47 and Raman p.158 give only adverse results; Brihat Parashara Hora Shastra gives both sides by placement.
 - id: phal_da_jupiter_rahu_good
   maha: jupiter
   antar: rahu
@@ -5390,13 +5390,13 @@
   - book: Brihat Parashara Hora Shastra
     ref: 47.34-39
   text: 'The sub-period can bring gains in its first five months, local influence or leadership, meetings with foreign
-    dignitaries, family well-being, long journeys and pilgrimage. (BPHS gives Rahu''s exaltation, own and moolatrikona
+    dignitaries, family well-being, long journeys and pilgrimage. (Brihat Parashara Hora Shastra gives Rahu''s exaltation, own and moolatrikona
     signs as Taurus, Aquarius and Gemini.)'
   text_hi: 'यह अंतर्दशा पहले पाँच महीनों में धन-लाभ, स्थानीय प्रभाव या नेतृत्व, विदेशी प्रतिष्ठित व्यक्तियों से भेंट,
     परिवार में कुशलता, दूर की यात्राएँ और तीर्थ-स्नान दे सकती है। (पराशर के अनुसार राहु की उच्च, स्व और मूलत्रिकोण
     राशियाँ वृषभ, कुंभ और मिथुन हैं।)'
   hi_status: draft
-  note: Rahu's signs follow BPHS 47.34-39 (some sages give Virgo as own sign; not used). The "aspected by a kendra lord" alternative
+  note: Rahu's signs follow Brihat Parashara Hora Shastra 47.34-39 (some sages give Virgo as own sign; not used). The "aspected by a kendra lord" alternative
     is not encoded.
 - id: phal_da_jupiter_rahu_bad
   maha: jupiter
@@ -5446,7 +5446,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 56.79-80
-  text: 'BPHS notes physical discomfort in this sub-period; the advised remedies are Mrityunjaya japa and gifting a
+  text: 'Brihat Parashara Hora Shastra notes physical discomfort in this sub-period; the advised remedies are Mrityunjaya japa and gifting a
     goat. Read it as a reminder to keep up routine check-ups, rest and moderate habits during these months, not as a
     cause for alarm.'
   text_hi: 'पराशर इस अंतर्दशा में शारीरिक कष्ट बताते हैं; उपाय के रूप में महामृत्युंजय जप और बकरी-दान बताया गया है। इसे
@@ -5478,7 +5478,7 @@
     साथ आलस्य और दर्द का मिश्रित चित्र देती है, जबकि रमन इसे भारी और कष्टपूर्ण मानते हैं। कौन-सा चित्र प्रबल होगा, यह शनि
     के बल पर निर्भर है।
   hi_status: draft
-  note: Raman p.159 reads this sub-period as almost wholly adverse; BPHS gives both sides by placement.
+  note: Raman p.159 reads this sub-period as almost wholly adverse; Brihat Parashara Hora Shastra gives both sides by placement.
 - id: phal_da_saturn_saturn_good
   maha: saturn
   antar: saturn
@@ -5577,7 +5577,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 57.6-7
-  text: 'BPHS treats this sub-period as a maraka phase with a risk to longevity. It is a signal for care, not a verdict;
+  text: 'Brihat Parashara Hora Shastra treats this sub-period as a maraka phase with a risk to longevity. It is a signal for care, not a verdict;
     the text promises Shiva''s protection through Mrityunjaya japa. Its timing should be checked against the other
     longevity indications of the chart before anything is said to the client.'
   text_hi: 'पराशर इस अंतर्दशा को आयु के लिए जोखिम वाला मारक काल मानते हैं। यह निर्णय नहीं, सावधानी का संकेत है; ग्रंथ
@@ -5670,7 +5670,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 57.12-13
-  text: 'BPHS divides this sub-period: gains, wealth and even local leadership early on, then health strain, failed
+  text: 'Brihat Parashara Hora Shastra divides this sub-period: gains, wealth and even local leadership early on, then health strain, failed
     efforts and anxiety in the middle and later parts. Secure early gains and avoid overextension.'
   text_hi: 'पराशर इस अंतर्दशा को बाँटते हैं: आरंभ में लाभ, धन और स्थानीय नेतृत्व तक, फिर मध्य और अंत में स्वास्थ्य पर
     दबाव, प्रयासों में असफलता और चिंता। आरंभिक लाभ को सुरक्षित रखें और अति-विस्तार से बचें।'
@@ -5695,7 +5695,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 57.14-15
-  text: 'BPHS notes physical discomfort in this sub-period. The remedies given are recitation of the Vishnu Sahasranama
+  text: 'Brihat Parashara Hora Shastra notes physical discomfort in this sub-period. The remedies given are recitation of the Vishnu Sahasranama
     and gifts of grain. Read it as a reminder to keep up routine check-ups, rest and moderate habits during these
     months, not as a cause for alarm.'
   text_hi: 'पराशर इस अंतर्दशा में शारीरिक कष्ट बताते हैं। उपाय के रूप में विष्णु सहस्रनाम का पाठ और अन्न-दान बताया गया
@@ -5716,7 +5716,7 @@
     ref: '21.50'
   - book: 'B.V. Raman, Hindu Predictive Astrology'
     ref: ch. XXIV p. 160
-  text: Ketu's sub-period in Saturn's major period is regarded as one of the harder combinations. BPHS says it tends to bring
+  text: Ketu's sub-period in Saturn's major period is regarded as one of the harder combinations. Brihat Parashara Hora Shastra says it tends to bring
     loss of position, worry and travel away from home even when Ketu is well placed, and Phaladeepika and Raman agree, listing
     quarrels at home, friction with unscrupulous people and unsettling dreams. A link between Ketu and the lagna lord, or
     a good position from Saturn, softens it.
@@ -5822,7 +5822,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 57.20-21
-  text: 'BPHS also lists a threat to longevity, wounds and dysentery-like complaints in this sub-period. This is a
+  text: 'Brihat Parashara Hora Shastra also lists a threat to longevity, wounds and dysentery-like complaints in this sub-period. This is a
     classical worst-case statement to be judged with the whole chart.'
   text_hi: 'पराशर इस अंतर्दशा में आयु पर संकट, घाव और अतिसार जैसे रोग भी बताते हैं। यह शास्त्रीय चरम कथन है, जिसे पूरी
     कुंडली के साथ परखना चाहिए।'
@@ -5846,7 +5846,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 57.22-23
-  text: 'BPHS notes physical discomfort in this sub-period and recommends gifting a goat as the remedy. Read it as a
+  text: 'Brihat Parashara Hora Shastra notes physical discomfort in this sub-period and recommends gifting a goat as the remedy. Read it as a
     reminder to keep up routine check-ups, rest and moderate habits during these months, not as a cause for alarm.'
   text_hi: 'पराशर इस अंतर्दशा में शारीरिक कष्ट बताते हैं और उपाय के रूप में बकरी-दान का सुझाव देते हैं। इसे घबराहट का
     कारण नहीं, बल्कि इन महीनों में नियमित जाँच, पर्याप्त विश्राम और संयमित दिनचर्या की याद दिलाने वाला संकेत मानें।'
@@ -5909,7 +5909,7 @@
   - book: Brihat Parashara Hora Shastra
     ref: 57.24-27
   text: 'This sub-period can bring a marriage or a child, wealth, good health, family well-being, honours and fine
-    possessions. BPHS adds that a favourable transit of Jupiter or Saturn at the time heightens fortune.'
+    possessions. Brihat Parashara Hora Shastra adds that a favourable transit of Jupiter or Saturn at the time heightens fortune.'
   text_hi: 'यह अंतर्दशा विवाह या संतान, धन, अच्छा स्वास्थ्य, परिवार में कुशलता, सम्मान और उत्तम वस्तुएँ दे सकती है।
     पराशर जोड़ते हैं कि उस समय गुरु या शनि का शुभ गोचर भाग्य को और बढ़ाता है।'
   hi_status: draft
@@ -5938,7 +5938,7 @@
   - book: Brihat Parashara Hora Shastra
     ref: 57.30-31
   text: 'Counted from Saturn, Venus brings fulfilment of ambitions through those in power, charity and religious rites,
-    interest in study, poetry and philosophy, and happiness with spouse and children. BPHS judges every sub-period both
+    interest in study, poetry and philosophy, and happiness with spouse and children. Brihat Parashara Hora Shastra judges every sub-period both
     from the lagna and from the major-period lord, so this adds to whatever the lagna-based reading shows.'
   text_hi: 'शनि से गिनने पर शुक्र की यह स्थिति शासन की कृपा से महत्वाकांक्षाओं की पूर्ति, दान और धार्मिक अनुष्ठान,
     शास्त्र, काव्य और वेदांत में रुचि तथा जीवनसाथी व संतान से सुख देती है। पराशर हर अंतर्दशा को लग्न से और महादशानाथ से,
@@ -6002,7 +6002,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 57.35-36
-  text: 'BPHS notes physical discomfort in this sub-period. The remedies given are recitation of the Durga Saptashati
+  text: 'Brihat Parashara Hora Shastra notes physical discomfort in this sub-period. The remedies given are recitation of the Durga Saptashati
     and gifting a cow or a she-buffalo. Read it as a reminder to keep up routine check-ups, rest and moderate habits
     during these months, not as a cause for alarm.'
   text_hi: 'पराशर इस अंतर्दशा में शारीरिक कष्ट बताते हैं। उपाय के रूप में दुर्गा सप्तशती का पाठ और गाय या भैंस का दान
@@ -6045,7 +6045,7 @@
   - book: 'B.V. Raman, Hindu Predictive Astrology'
     ref: ch. XXIV p. 160
   text: The Sun's sub-period in Saturn's major period joins father and son, who are enemies, and is usually the most strained
-    part of the Saturn cycle. BPHS allows good relations with an employer and family well-being when the Sun is strong, but
+    part of the Saturn cycle. Brihat Parashara Hora Shastra allows good relations with an employer and family well-being when the Sun is strong, but
     Phaladeepika and Raman describe opposition from rivals, worry for elders and family, eye and stomach complaints and heavy
     anxiety. Caution, rest and humility towards authority are advised.
   text_hi: शनि महादशा में सूर्य की अंतर्दशा पिता-पुत्र रूपी दो शत्रु ग्रहों का मेल है और प्रायः शनि-काल का सबसे तनावपूर्ण
@@ -6053,7 +6053,7 @@
     से संघर्ष, बड़ों और परिवार की चिंता, नेत्र और पेट की तकलीफ़ तथा भारी चिंता बताते हैं। सावधानी, विश्राम और शासन के प्रति
     विनम्रता उचित है।
   hi_status: draft
-  note: PD 21.52 and Raman p.160 read this sub-period as adverse (both include grave items); BPHS allows good results for
+  note: Phaladeepika 21.52 and Raman p.160 read this sub-period as adverse (both include grave items); Brihat Parashara Hora Shastra allows good results for
     a strong Sun.
 - id: phal_da_saturn_sun_good
   maha: saturn
@@ -6152,7 +6152,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: '57.42'
-  text: 'BPHS notes physical discomfort in this sub-period; worship of the Sun is the remedy it gives. Read it as a
+  text: 'Brihat Parashara Hora Shastra notes physical discomfort in this sub-period; worship of the Sun is the remedy it gives. Read it as a
     reminder to keep up routine check-ups, rest and moderate habits during these months, not as a cause for alarm.'
   text_hi: 'पराशर इस अंतर्दशा में शारीरिक कष्ट बताते हैं; उपाय के रूप में सूर्य-उपासना बताई गई है। इसे घबराहट का कारण
     नहीं, बल्कि इन महीनों में नियमित जाँच, पर्याप्त विश्राम और संयमित दिनचर्या की याद दिलाने वाला संकेत मानें।'
@@ -6180,7 +6180,7 @@
     और वियोग देता है। फलदीपिका और रमन कठिन पक्ष की ओर झुकते हैं: पारिवारिक विवाद, धन की चिंता और मन का भारीपन; अतः भावनात्मक
     देखभाल आवश्यक है।'
   hi_status: draft
-  note: PD 21.53 includes grave items for this sub-period; BPHS is mixed.
+  note: Phaladeepika 21.53 includes grave items for this sub-period; Brihat Parashara Hora Shastra is mixed.
 - id: phal_da_saturn_moon_good
   maha: saturn
   antar: moon
@@ -6249,7 +6249,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 57.49-50
-  text: 'Expect comfortable living, good clothes and the goodwill of relatives, parents, spouse and employer. BPHS
+  text: 'Expect comfortable living, good clothes and the goodwill of relatives, parents, spouse and employer. Brihat Parashara Hora Shastra
     judges every sub-period both from the lagna and from the major-period lord, so this placement adds to whatever the
     lagna-based reading shows.'
   text_hi: 'सुखी जीवन, अच्छे वस्त्र और संबंधियों, माता-पिता, जीवनसाथी व स्वामी का स्नेह मिलता है। पराशर हर अंतर्दशा को
@@ -6317,7 +6317,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 57.53-54
-  text: 'BPHS notes lethargy and physical discomfort in this sub-period. The remedies given are havan and gifts of
+  text: 'Brihat Parashara Hora Shastra notes lethargy and physical discomfort in this sub-period. The remedies given are havan and gifts of
     jaggery, ghee, curd-rice and a cow or she-buffalo. Read it as a reminder to keep up routine check-ups, rest and
     moderate habits during these months, not as a cause for alarm.'
   text_hi: 'पराशर इस अंतर्दशा में आलस्य और शारीरिक कष्ट बताते हैं। उपाय के रूप में हवन और गुड़, घी, दही-चावल तथा गाय या
@@ -6338,7 +6338,7 @@
     ref: '21.54'
   - book: 'B.V. Raman, Hindu Predictive Astrology'
     ref: ch. XXIV p. 161
-  text: Mars's sub-period in Saturn's major period joins two hard planets and is usually demanding. If Mars is strong, BPHS
+  text: Mars's sub-period in Saturn's major period joins two hard planets and is usually demanding. If Mars is strong, Brihat Parashara Hora Shastra
     promises enjoyment, wealth, authority, property and a new house from the very start; otherwise it brings losses, quarrels
     with partners and relatives, needless spending and distress to father or brothers. Phaladeepika and Raman read it mainly
     as difficult, so risk-taking and confrontation should be avoided.
@@ -6445,7 +6445,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 57.61-62
-  text: 'BPHS warns of great distress, dependence on others and a threat to longevity in this sub-period. Treat it as a
+  text: 'Brihat Parashara Hora Shastra warns of great distress, dependence on others and a threat to longevity in this sub-period. Treat it as a
     maraka signal for caution; havan and gifting a bull are the remedies given.'
   text_hi: 'पराशर इस अंतर्दशा में बड़ा कष्ट, दूसरों पर निर्भरता और आयु पर संकट बताते हैं। इसे सावधानी का मारक संकेत
     मानें; उपाय के रूप में हवन और बैल का दान बताया गया है।'
@@ -6525,7 +6525,7 @@
   text_hi: 'यह अंतर्दशा आरंभ में सुख, लाभ, खेती या व्यापार की आय में वृद्धि, भक्ति और तीर्थयात्रा देती है, और मध्य भाग
     में शासन व मित्रों से अच्छे संबंध।'
   hi_status: draft
-  note: Rahu exalted Taurus, own Aquarius per BPHS 47.34-39. Association with a yogakaraka is not encoded.
+  note: Rahu exalted Taurus, own Aquarius per Brihat Parashara Hora Shastra 47.34-39. Association with a yogakaraka is not encoded.
 - id: phal_da_saturn_rahu_good_signs
   maha: saturn
   antar: rahu
@@ -6550,7 +6550,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: '57.68'
-  text: 'BPHS adds a sign rule for Rahu: it brings prosperity, prestige, good relations with authority and fine clothes
+  text: 'Brihat Parashara Hora Shastra adds a sign rule for Rahu: it brings prosperity, prestige, good relations with authority and fine clothes
     during this sub-period. This rule is given in addition to the house-based readings and can offset part of the usual
     difficulty of this sub-period.'
   text_hi: 'पराशर राहु के लिए एक राशि-नियम जोड़ते हैं: इस अंतर्दशा में समृद्धि, प्रतिष्ठा, शासन से अच्छे संबंध और
@@ -6596,7 +6596,7 @@
   text_hi: 'यह अंतर्दशा झगड़े, मानसिक व शारीरिक तनाव, संतान और निकट संबंधियों से मनमुटाव, अनावश्यक खर्च, शासन से परेशानी
     और घर से दूर यात्रा की ओर ले जाती है। साधनों की बचत और धैर्य उचित है।'
   hi_status: draft
-  note: 'BPHS: "if Rahu is not in his exaltation or any other auspicious position". "Auspicious position" is read here as
+  note: 'Brihat Parashara Hora Shastra: "if Rahu is not in his exaltation or any other auspicious position". "Auspicious position" is read here as
     exaltation/own sign or a kendra, trikona or the 11th from the lagna; this reading is ours, to confirm.'
 - id: phal_da_saturn_rahu_health
   maha: saturn
@@ -6617,7 +6617,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 57.69-70
-  text: 'BPHS notes physical discomfort in this sub-period; the remedies given are Mrityunjaya japa and gifting a goat.
+  text: 'Brihat Parashara Hora Shastra notes physical discomfort in this sub-period; the remedies given are Mrityunjaya japa and gifting a goat.
     Read it as a reminder to keep up routine check-ups, rest and moderate habits during these months, not as a cause for
     alarm.'
   text_hi: 'पराशर इस अंतर्दशा में शारीरिक कष्ट बताते हैं; उपाय के रूप में महामृत्युंजय जप और बकरी-दान बताया गया है। इसे
@@ -6712,7 +6712,7 @@
   - book: Brihat Parashara Hora Shastra
     ref: 57.76-78
   text: 'Expect prosperity, happiness for the spouse, gains through authority, good food and clothing,
-    religious-mindedness, renown, study of scripture and generous giving. BPHS judges every sub-period both from the
+    religious-mindedness, renown, study of scripture and generous giving. Brihat Parashara Hora Shastra judges every sub-period both from the
     lagna and from the major-period lord, so this placement adds to whatever the lagna-based reading shows.'
   text_hi: 'समृद्धि, जीवनसाथी को सुख, शासन से लाभ, अच्छा भोजन-वस्त्र, धार्मिक वृत्ति, यश, वेद-वेदांत में रुचि और उदार
     दान का योग बनता है। पराशर हर अंतर्दशा को लग्न से और महादशानाथ से, दोनों दृष्टियों से परखते हैं; अतः यह स्थिति
@@ -6791,7 +6791,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 57.74-75
-  text: 'BPHS adds the loss of near relatives and serious illness to the adverse reading of this sub-period. This is a
+  text: 'Brihat Parashara Hora Shastra adds the loss of near relatives and serious illness to the adverse reading of this sub-period. This is a
     classical worst-case statement to be weighed against the whole chart.'
   text_hi: 'पराशर इस अंतर्दशा के अशुभ फलों में निकट संबंधियों की मृत्यु और गंभीर रोग भी जोड़ते हैं। यह शास्त्रीय चरम कथन
     है, जिसे पूरी कुंडली के साथ तौलना चाहिए।'
@@ -6814,7 +6814,7 @@
   source:
   - book: Brihat Parashara Hora Shastra
     ref: 57.81-82
-  text: 'BPHS treats this sub-period as a maraka phase, with distress and a risk to the life of the native or a family
+  text: 'Brihat Parashara Hora Shastra treats this sub-period as a maraka phase, with distress and a risk to the life of the native or a family
     member. It calls for care and remedial practice, which the text gives as recitation of the Shiva Sahasranama and a
     gift of gold.'
   text_hi: 'पराशर इस अंतर्दशा को मारक काल मानते हैं, जिसमें कष्ट और जातक या परिवार के किसी सदस्य के जीवन पर जोखिम बताया
@@ -6863,7 +6863,7 @@
     जीवनसाथी, संतान व माता-पिता के साथ पारिवारिक जीवन सुखद रहता है। अध्ययन, परीक्षा, प्रकाशन और व्यापार के लिए अच्छा समय
     है।'
   hi_status: draft
-  note: "BPHS says 'exalted or otherwise well placed'; 'well placed' is read as own sign or kendra/trikona from the lagna."
+  note: "Brihat Parashara Hora Shastra says 'exalted or otherwise well placed'; 'well placed' is read as own sign or kendra/trikona from the lagna."
 - id: phal_da_mercury_mercury_bad
   maha: mercury
   antar: mercury
@@ -6920,10 +6920,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.6-12'}
   - {book: 'Phaladeepika', ref: '21.58'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 163'}
-  text: "Ketu's sub-period within Mercury's major period is generally an unsettled phase: Phaladeepika and Raman both describe worry, quarrels, perplexity and loss of property or vehicles. BPHS makes the outcome depend on Ketu's placement and company, so a well-associated Ketu can still bring fitness, family warmth and honours. Read it together with the conditions below."
+  text: "Ketu's sub-period within Mercury's major period is generally an unsettled phase: Phaladeepika and Raman both describe worry, quarrels, perplexity and loss of property or vehicles. Brihat Parashara Hora Shastra makes the outcome depend on Ketu's placement and company, so a well-associated Ketu can still bring fitness, family warmth and honours. Read it together with the conditions below."
   text_hi: "बुध महादशा में केतु की अंतर्दशा सामान्यतः अस्थिरता का समय है: फलदीपिका और रमन दोनों चिंता, कलह, उलझन और संपत्ति या वाहन की हानि बताते हैं। बृहत् पाराशर होरा शास्त्र फल को केतु की स्थिति और संगति पर निर्भर मानता है, इसलिए शुभ संगति वाला केतु स्वास्थ्य, पारिवारिक स्नेह और सम्मान भी दे सकता है। इसे नीचे दी गई शर्तों के साथ पढ़ें।"
   hi_status: draft
-  note: "PD 21.58 and Raman give only adverse results; BPHS 58.6-11 is conditional (good with benefics or the lagna lord). Majority view = mixed, leaning difficult."
+  note: "Phaladeepika 21.58 and Raman give only adverse results; Brihat Parashara Hora Shastra 58.6-11 is conditional (good with benefics or the lagna lord). Majority view = mixed, leaning difficult."
 - id: phal_da_mercury_ketu_good
   maha: mercury
   antar: ketu
@@ -7006,14 +7006,14 @@
       in: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.12'}
-  text: 'BPHS links this sub-period with bodily strain through Ketu''s tie to a maraka house. Treat it as a time for
+  text: 'Brihat Parashara Hora Shastra links this sub-period with bodily strain through Ketu''s tie to a maraka house. Treat it as a time for
     health care and moderation; the remedy given is a charitable gift (traditionally a goat). Read it only with the
     whole chart: such statements are signals for caution, not fixed outcomes.'
   text_hi: 'मारक भाव से केतु के संबंध के कारण बृहत् पाराशर होरा शास्त्र इस अंतर्दशा में शारीरिक कष्ट बताता है। इसे
     स्वास्थ्य की देखभाल और संयम का समय मानें; बताया गया उपाय दान (परंपरा से बकरी का दान) है। इसे पूरी कुंडली के साथ ही
     पढ़ें: ऐसे कथन सावधानी के संकेत हैं, निश्चित परिणाम नहीं।'
   hi_status: draft
-  note: "BPHS says 'lord of the 2nd or 7th'; nodes own no sign in core.yaml, so this is encoded as Ketu placed in the 2nd or 7th."
+  note: "Brihat Parashara Hora Shastra says 'lord of the 2nd or 7th'; nodes own no sign in core.yaml, so this is encoded as Ketu placed in the 2nd or 7th."
 - id: phal_da_mercury_venus_general
   maha: mercury
   antar: venus
@@ -7073,7 +7073,7 @@
   text_hi: 'विशेषकर शुक्र निर्बल हो तो इस अंतर्दशा में हृदय पर दबाव, प्रतिष्ठा को ठेस, ज्वर या पाचन संबंधी तकलीफ,
     संबंधियों से दूरी और सामान्य बेचैनी हो सकती है। नियमित दिनचर्या और स्वास्थ्य पर ध्यान सहायक है।'
   hi_status: draft
-  note: "BPHS adds 'weak'; strength is not encoded (only the house from the dasha lord)."
+  note: "Brihat Parashara Hora Shastra adds 'weak'; strength is not encoded (only the house from the dasha lord)."
 - id: phal_da_mercury_venus_maraka
   maha: mercury
   antar: venus
@@ -7088,7 +7088,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.18-19'}
-  text: 'BPHS counts this sub-period of a maraka Venus among those that test the native''s vitality. Caution with health
+  text: 'Brihat Parashara Hora Shastra counts this sub-period of a maraka Venus among those that test the native''s vitality. Caution with health
     and travel is advised; the remedy named is recitation of Durga mantras. Read it only with the whole chart: such
     statements are signals for caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक शुक्र की इस अंतर्दशा को जातक की जीवन-शक्ति की परीक्षा का समय मानता है।
@@ -7106,10 +7106,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.20-24'}
   - {book: 'Phaladeepika', ref: '21.60'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 163'}
-  text: "The Sun's sub-period in Mercury's major period links intellect with authority. Phaladeepika is positive (valuables, good food, honour from rulers), while Raman stresses headaches, tension with superiors and family worries alongside gains. BPHS resolves it by placement: a dignified Sun brings fortune through those in power, a badly placed one brings anxiety and friction."
+  text: "The Sun's sub-period in Mercury's major period links intellect with authority. Phaladeepika is positive (valuables, good food, honour from rulers), while Raman stresses headaches, tension with superiors and family worries alongside gains. Brihat Parashara Hora Shastra resolves it by placement: a dignified Sun brings fortune through those in power, a badly placed one brings anxiety and friction."
   text_hi: "बुध महादशा में सूर्य की अंतर्दशा बुद्धि को सत्ता से जोड़ती है। फलदीपिका इसे शुभ मानती है (मूल्यवान वस्तुएँ, अच्छा भोजन, शासक से सम्मान), जबकि रमन लाभ के साथ सिरदर्द, उच्चाधिकारियों से तनाव और पारिवारिक चिंता बताते हैं। बृहत् पाराशर होरा शास्त्र स्थिति से निर्णय करता है: बली सूर्य सत्ता से भाग्य देता है, अशुभ स्थित सूर्य चिंता और टकराव।"
   hi_status: draft
-  note: "PD 21.60 favourable, Raman mostly adverse; BPHS conditional."
+  note: "Phaladeepika 21.60 favourable, Raman mostly adverse; Brihat Parashara Hora Shastra conditional."
 - id: phal_da_mercury_sun_good
   maha: mercury
   antar: sun
@@ -7134,7 +7134,7 @@
   text_hi: 'सत्ताधारियों की कृपा से भाग्योदय और मित्रों का सहयोग मिलता है। ऐसे सूर्य पर मंगल की दृष्टि हो तो भूमि-लाभ,
     और लग्नेश की दृष्टि हो तो सुख-सुविधा में वृद्धि होती है।'
   hi_status: draft
-  note: "BPHS also counts an exalted or own navamsa; navamsa dignity is not encoded."
+  note: "Brihat Parashara Hora Shastra also counts an exalted or own navamsa; navamsa dignity is not encoded."
 - id: phal_da_mercury_sun_bad
   maha: mercury
   antar: sun
@@ -7179,7 +7179,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.25'}
-  text: 'BPHS warns that this sub-period of a maraka Sun can be critical for health. Treat it as a phase for medical
+  text: 'Brihat Parashara Hora Shastra warns that this sub-period of a maraka Sun can be critical for health. Treat it as a phase for medical
     care and caution; worship of the Sun is the remedy given. Read it only with the whole chart: such statements are
     signals for caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र चेतावनी देता है कि मारक सूर्य की यह अंतर्दशा स्वास्थ्य के लिए संवेदनशील हो सकती
@@ -7197,10 +7197,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.26-33'}
   - {book: 'Phaladeepika', ref: '21.61'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 163'}
-  text: "The Moon's sub-period in Mercury's major period is mixed in the texts. Phaladeepika is harsh (head, eye and skin complaints), Raman mixes gains through women, agriculture and trade with health and domestic troubles, while BPHS promises marriage, a child, a new house and cultural pleasures when the Moon is strong. The Moon's dignity and house decide which side prevails."
+  text: "The Moon's sub-period in Mercury's major period is mixed in the texts. Phaladeepika is harsh (head, eye and skin complaints), Raman mixes gains through women, agriculture and trade with health and domestic troubles, while Brihat Parashara Hora Shastra promises marriage, a child, a new house and cultural pleasures when the Moon is strong. The Moon's dignity and house decide which side prevails."
   text_hi: "बुध महादशा में चंद्र की अंतर्दशा का फल ग्रंथों में मिश्रित है। फलदीपिका कठोर है (सिर, नेत्र और त्वचा की तकलीफ), रमन स्त्रियों, कृषि और व्यापार से लाभ के साथ स्वास्थ्य व घरेलू परेशानियाँ बताते हैं, जबकि बृहत् पाराशर होरा शास्त्र बली चंद्र होने पर विवाह, संतान, नया घर और कला-सुख देता है। चंद्र की गरिमा और भाव निर्णायक हैं।"
   hi_status: draft
-  note: "PD 21.61 adverse; BPHS conditional and strongly positive when the Moon is well placed; Raman mixed."
+  note: "Phaladeepika 21.61 adverse; Brihat Parashara Hora Shastra conditional and strongly positive when the Moon is well placed; Raman mixed."
 - id: phal_da_mercury_moon_good
   maha: mercury
   antar: moon
@@ -7293,7 +7293,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.34-35'}
-  text: 'BPHS associates this sub-period of a maraka Moon with bodily strain. Health care is advised; the remedy given
+  text: 'Brihat Parashara Hora Shastra associates this sub-period of a maraka Moon with bodily strain. Health care is advised; the remedy given
     is recitation of Durga mantras and a gift of clothes, said to restore comfort and extend vitality.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक चंद्र की इस अंतर्दशा में शारीरिक कष्ट बताता है। स्वास्थ्य का ध्यान रखें; उपाय
     के रूप में दुर्गा मंत्रों का जप और वस्त्र-दान बताया गया है, जिससे सुख लौटता और आयु पुष्ट होती है।'
@@ -7309,10 +7309,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.36-46'}
   - {book: 'Phaladeepika', ref: '21.62'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 163'}
-  text: "Mars' sub-period in Mercury's major period sets energy against reason. Phaladeepika and Raman lean adverse (fire, eye trouble, loss of position, quarrels), though Raman also allows fame through good deeds. BPHS ties good results (property, family happiness, a child, recovery of lost status) to a dignified or well-associated Mars and difficulties to an afflicted one."
+  text: "Mars' sub-period in Mercury's major period sets energy against reason. Phaladeepika and Raman lean adverse (fire, eye trouble, loss of position, quarrels), though Raman also allows fame through good deeds. Brihat Parashara Hora Shastra ties good results (property, family happiness, a child, recovery of lost status) to a dignified or well-associated Mars and difficulties to an afflicted one."
   text_hi: "बुध महादशा में मंगल की अंतर्दशा ऊर्जा और विवेक का संघर्ष है। फलदीपिका और रमन प्रतिकूल फल की ओर झुकते हैं (अग्नि, नेत्र कष्ट, पद-हानि, कलह), यद्यपि रमन सत्कर्म से यश भी मानते हैं। बृहत् पाराशर होरा शास्त्र शुभ फल (संपत्ति, पारिवारिक सुख, संतान, खोई प्रतिष्ठा की वापसी) को बली या शुभ संगति वाले मंगल से और कठिनाइयों को पीड़ित मंगल से जोड़ता है।"
   hi_status: draft
-  note: "PD 21.62 adverse; BPHS conditional."
+  note: "Phaladeepika 21.62 adverse; Brihat Parashara Hora Shastra conditional."
 - id: phal_da_mercury_mars_good
   maha: mercury
   antar: mars
@@ -7395,7 +7395,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.45-46'}
-  text: 'BPHS lists this sub-period of a maraka Mars among those dangerous to life. Care with health, vehicles and sharp
+  text: 'Brihat Parashara Hora Shastra lists this sub-period of a maraka Mars among those dangerous to life. Care with health, vehicles and sharp
     tools is advised; the remedies named are Mrityunjaya japa and the gift of a cow. Read it only with the whole chart:
     such statements are signals for caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक मंगल की इस अंतर्दशा को आयु के लिए संकटपूर्ण मानता है। स्वास्थ्य, वाहन और
@@ -7413,10 +7413,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.47-55'}
   - {book: 'Phaladeepika', ref: '21.63'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 164'}
-  text: "Rahu's sub-period in Mercury's major period is uneven. Phaladeepika and Raman expect loss of standing, unusual expenses, headaches and disputes over property, with some new earnings. BPHS holds that a well-placed Rahu brings respect, wealth and pilgrimage after a difficult start, so placement decides the balance."
+  text: "Rahu's sub-period in Mercury's major period is uneven. Phaladeepika and Raman expect loss of standing, unusual expenses, headaches and disputes over property, with some new earnings. Brihat Parashara Hora Shastra holds that a well-placed Rahu brings respect, wealth and pilgrimage after a difficult start, so placement decides the balance."
   text_hi: "बुध महादशा में राहु की अंतर्दशा असमान रहती है। फलदीपिका और रमन प्रतिष्ठा में कमी, असामान्य खर्च, सिरदर्द और संपत्ति विवाद के साथ कुछ नई आय बताते हैं। बृहत् पाराशर होरा शास्त्र के अनुसार शुभ स्थित राहु कठिन आरंभ के बाद सम्मान, धन और तीर्थयात्रा देता है, अतः स्थिति ही संतुलन तय करती है।"
   hi_status: draft
-  note: "PD 21.63 adverse; Raman mixed; BPHS conditional."
+  note: "Phaladeepika 21.63 adverse; Raman mixed; Brihat Parashara Hora Shastra conditional."
 - id: phal_da_mercury_rahu_good
   maha: mercury
   antar: rahu
@@ -7485,7 +7485,7 @@
       in: [2, 6]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.54-55'}
-  text: 'BPHS warns of danger to life in this sub-period. Treat it as a phase for medical vigilance and caution; the
+  text: 'Brihat Parashara Hora Shastra warns of danger to life in this sub-period. Treat it as a phase for medical vigilance and caution; the
     remedies given are Durga and Lakshmi mantras and charity. Read it only with the whole chart: such statements are
     signals for caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र इस अंतर्दशा में आयु-संकट की चेतावनी देता है। इसे चिकित्सकीय सतर्कता और सावधानी का
@@ -7504,7 +7504,7 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.56-66'}
   - {book: 'Phaladeepika', ref: '21.64'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 164'}
-  text: "Jupiter's sub-period in Mercury's major period is mainly supportive. Phaladeepika speaks of good health, victory over opponents and honour from rulers, and Raman of land, trade gains, good credit and marriage or a child, with some friction with elders. BPHS adds religious discourses and celebrations, reserving trouble for a debilitated or afflicted Jupiter."
+  text: "Jupiter's sub-period in Mercury's major period is mainly supportive. Phaladeepika speaks of good health, victory over opponents and honour from rulers, and Raman of land, trade gains, good credit and marriage or a child, with some friction with elders. Brihat Parashara Hora Shastra adds religious discourses and celebrations, reserving trouble for a debilitated or afflicted Jupiter."
   text_hi: "बुध महादशा में गुरु की अंतर्दशा मुख्यतः सहायक है। फलदीपिका रोग-मुक्ति, विरोधियों पर विजय और शासकों से सम्मान बताती है, तथा रमन भूमि, व्यापार-लाभ, साख और विवाह या संतान, साथ ही बड़ों से कुछ मनमुटाव। बृहत् पाराशर होरा शास्त्र धार्मिक प्रवचन और उत्सव जोड़ता है, और कष्ट केवल नीच या पीड़ित गुरु के लिए बताता है।"
   hi_status: draft
 - id: phal_da_mercury_jupiter_good
@@ -7585,7 +7585,7 @@
   text_hi: 'इस अंतर्दशा में अधिकारियों व संबंधियों से विवाद, धन और भूमि की हानि तथा बड़ों की चिंता हो सकती है। बुध से
     षष्ठ, अष्टम या द्वादश में निर्बल गुरु जीवनसाथी से तनाव और व्याकुलता भी जोड़ता है।'
   hi_status: draft
-  note: "BPHS also names combustion, which is not encoded (no combust primitive). 'Saturn and Mars' read as both."
+  note: "Brihat Parashara Hora Shastra also names combustion, which is not encoded (no combust primitive). 'Saturn and Mars' read as both."
 - id: phal_da_mercury_jupiter_maraka
   maha: mercury
   antar: jupiter
@@ -7605,7 +7605,7 @@
         in: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.65-66'}
-  text: 'Through Jupiter''s link with a maraka house, BPHS associates this sub-period with bodily strain. Health care is
+  text: 'Through Jupiter''s link with a maraka house, Brihat Parashara Hora Shastra associates this sub-period with bodily strain. Health care is
     advised; the remedies given are recitation of the Shiva Sahasranama and a gift of a cow and gold. Read it only with
     the whole chart: such statements are signals for caution, not fixed outcomes.'
   text_hi: 'मारक भाव से गुरु के संबंध के कारण बृहत् पाराशर होरा शास्त्र इस अंतर्दशा में शारीरिक कष्ट बताता है। स्वास्थ्य
@@ -7623,10 +7623,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.67-72'}
   - {book: 'Phaladeepika', ref: '21.65'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 164'}
-  text: "Saturn's sub-period in Mercury's major period is described as heavy by Phaladeepika and Raman: setbacks in business, loss of money and merit, worries about relatives and windy or chronic complaints. BPHS is kinder when Saturn is dignified or well placed, promising family stability, status and pilgrimages. Expect slow, effortful progress and plan accordingly."
+  text: "Saturn's sub-period in Mercury's major period is described as heavy by Phaladeepika and Raman: setbacks in business, loss of money and merit, worries about relatives and windy or chronic complaints. Brihat Parashara Hora Shastra is kinder when Saturn is dignified or well placed, promising family stability, status and pilgrimages. Expect slow, effortful progress and plan accordingly."
   text_hi: "बुध महादशा में शनि की अंतर्दशा को फलदीपिका और रमन भारी बताते हैं: व्यापार में रुकावट, धन व पुण्य की हानि, संबंधियों की चिंता और वात या पुरानी तकलीफें। बृहत् पाराशर होरा शास्त्र शनि के बली या शुभ स्थित होने पर पारिवारिक स्थिरता, पद और तीर्थयात्रा का वचन देता है। धीमी, परिश्रमपूर्ण प्रगति की अपेक्षा रखकर योजना बनाएँ।"
   hi_status: draft
-  note: "PD 21.65 and Raman adverse; BPHS conditional (good when dignified)."
+  note: "Phaladeepika 21.65 and Raman adverse; Brihat Parashara Hora Shastra conditional (good when dignified)."
 - id: phal_da_mercury_saturn_good
   maha: mercury
   antar: saturn
@@ -7685,7 +7685,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '58.71-72'}
-  text: 'BPHS places this sub-period of a maraka Saturn among those dangerous to life. Medical vigilance is advised; the
+  text: 'Brihat Parashara Hora Shastra places this sub-period of a maraka Saturn among those dangerous to life. Medical vigilance is advised; the
     remedies named are Mrityunjaya japa and charity (a black cow or buffalo). Read it only with the whole chart: such
     statements are signals for caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक शनि की इस अंतर्दशा को आयु के लिए संकटपूर्ण मानता है। चिकित्सकीय सतर्कता रखें;
@@ -7705,10 +7705,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.1-6'}
   - {book: 'Phaladeepika', ref: '21.66'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 166'}
-  text: "Ketu's own sub-period opens the Ketu major period on an uneasy note. Phaladeepika and Raman describe quarrels, misunderstandings with friends, harsh words, feverish heat and drains on money, with worry about spouse and children. BPHS allows recognition, land and family happiness when Ketu is well placed, though even then with some mental unrest."
+  text: "Ketu's own sub-period opens the Ketu major period on an uneasy note. Phaladeepika and Raman describe quarrels, misunderstandings with friends, harsh words, feverish heat and drains on money, with worry about spouse and children. Brihat Parashara Hora Shastra allows recognition, land and family happiness when Ketu is well placed, though even then with some mental unrest."
   text_hi: "केतु की महादशा में केतु की ही अंतर्दशा असहज शुरुआत देती है। फलदीपिका और रमन कलह, मित्रों से गलतफहमी, कटु वचन, ज्वर जैसी गर्मी और धन-व्यय के साथ जीवनसाथी व संतान की चिंता बताते हैं। बृहत् पाराशर होरा शास्त्र शुभ स्थित केतु होने पर सम्मान, भूमि और पारिवारिक सुख भी देता है, यद्यपि तब भी मन में कुछ अशांति रहती है।"
   hi_status: draft
-  note: "PD 21.66 and Raman adverse; BPHS conditional."
+  note: "Phaladeepika 21.66 and Raman adverse; Brihat Parashara Hora Shastra conditional."
 - id: phal_da_ketu_ketu_good
   maha: ketu
   antar: ketu
@@ -7760,7 +7760,7 @@
   text_hi: 'इस अंतर्दशा में हृदय पर दबाव, प्रतिष्ठा को ठेस, धन और वस्तुओं की हानि, जीवनसाथी व संतान की चिंता और मन की
     अस्थिरता हो सकती है। सादगी और सावधानी सहायक हैं।'
   hi_status: draft
-  note: "BPHS adds 'with a combust planet' for the 8th/12th case; combustion is not encoded. Nodes have no dignities in core.yaml; BPHS 47.34-39 is used: Ketu exalted in Scorpio, own sign Scorpio (some: Pisces), debilitated in Taurus."
+  note: "Brihat Parashara Hora Shastra adds 'with a combust planet' for the 8th/12th case; combustion is not encoded. Nodes have no dignities in core.yaml; Brihat Parashara Hora Shastra 47.34-39 is used: Ketu exalted in Scorpio, own sign Scorpio (some: Pisces), debilitated in Taurus."
 - id: phal_da_ketu_ketu_maraka
   maha: ketu
   antar: ketu
@@ -7781,7 +7781,7 @@
         min: 1
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.5-6'}
-  text: 'Through Ketu''s tie to the maraka houses, BPHS warns of health troubles, severe distress and separation from
+  text: 'Through Ketu''s tie to the maraka houses, Brihat Parashara Hora Shastra warns of health troubles, severe distress and separation from
     relatives in this sub-period. Medical care and steadiness are advised; Durga Saptashati and Mrityunjaya japa are the
     remedies named.'
   text_hi: 'मारक भावों से केतु के संबंध के कारण बृहत् पाराशर होरा शास्त्र इस अंतर्दशा में स्वास्थ्य कष्ट, गंभीर परेशानी
@@ -7799,10 +7799,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.7-15'}
   - {book: 'Phaladeepika', ref: '21.67'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 166'}
-  text: "Venus' sub-period in Ketu's major period is mixed. Phaladeepika speaks of disagreements with learned people and the spouse, the birth of a daughter and humiliation; Raman of wealth, a child and success followed by family health worries. BPHS ties the good side (favour, comforts, vehicles, pilgrimage, regained position) to a dignified Venus or one linked with the 9th and 10th lords."
+  text: "Venus' sub-period in Ketu's major period is mixed. Phaladeepika speaks of disagreements with learned people and the spouse, the birth of a daughter and humiliation; Raman of wealth, a child and success followed by family health worries. Brihat Parashara Hora Shastra ties the good side (favour, comforts, vehicles, pilgrimage, regained position) to a dignified Venus or one linked with the 9th and 10th lords."
   text_hi: "केतु महादशा में शुक्र की अंतर्दशा मिश्रित है। फलदीपिका विद्वानों व जीवनसाथी से मतभेद, पुत्री-जन्म और अपमान बताती है; रमन धन, संतान और सफलता के बाद परिवार के स्वास्थ्य की चिंता। बृहत् पाराशर होरा शास्त्र शुभ पक्ष (कृपा, सुख-सुविधा, वाहन, तीर्थयात्रा, खोया पद) को बली शुक्र या नवमेश-दशमेश से जुड़े शुक्र से जोड़ता है।"
   hi_status: draft
-  note: "PD 21.67 adverse; Raman good then adverse; BPHS conditional."
+  note: "Phaladeepika 21.67 adverse; Raman good then adverse; Brihat Parashara Hora Shastra conditional."
 - id: phal_da_ketu_venus_good
   maha: ketu
   antar: venus
@@ -7883,7 +7883,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.15'}
-  text: 'BPHS links this sub-period of a maraka Venus with bodily strain and mental distress. Care with health is
+  text: 'Brihat Parashara Hora Shastra links this sub-period of a maraka Venus with bodily strain and mental distress. Care with health is
     advised; the remedies named are Durga Path and the gift of a cow or buffalo. Read it only with the whole chart: such
     statements are signals for caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक शुक्र की इस अंतर्दशा को शारीरिक कष्ट और मानसिक क्लेश से जोड़ता है। स्वास्थ्य
@@ -7901,7 +7901,7 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.16-24'}
   - {book: 'Phaladeepika', ref: '21.68'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 166'}
-  text: "The Sun's sub-period in Ketu's major period tends to be demanding. Phaladeepika mentions loss of an elder, fevers, friction with relatives and gain through foreign travel; Raman speaks of disappointment, obstacles and long journeys with increased knowledge. BPHS gives wealth, favour and fulfilment of wishes only to a dignified or benefic-supported Sun."
+  text: "The Sun's sub-period in Ketu's major period tends to be demanding. Phaladeepika mentions loss of an elder, fevers, friction with relatives and gain through foreign travel; Raman speaks of disappointment, obstacles and long journeys with increased knowledge. Brihat Parashara Hora Shastra gives wealth, favour and fulfilment of wishes only to a dignified or benefic-supported Sun."
   text_hi: "केतु महादशा में सूर्य की अंतर्दशा प्रायः कठिन रहती है। फलदीपिका किसी बड़े का वियोग, ज्वर, संबंधियों से मनमुटाव और विदेश-यात्रा से लाभ बताती है; रमन निराशा, बाधाएँ और ज्ञान-वृद्धि के साथ लंबी यात्राएँ। बृहत् पाराशर होरा शास्त्र धन, कृपा और इच्छापूर्ति केवल बली या शुभ ग्रहों से समर्थित सूर्य को देता है।"
   hi_status: draft
 - id: phal_da_ketu_sun_good
@@ -7980,7 +7980,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.22-24'}
-  text: 'BPHS warns that this sub-period of a maraka Sun can be critical for health. Medical vigilance is advised; the
+  text: 'Brihat Parashara Hora Shastra warns that this sub-period of a maraka Sun can be critical for health. Medical vigilance is advised; the
     remedy named is the gift of a cow and gold. Read it only with the whole chart: such statements are signals for
     caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र चेतावनी देता है कि मारक सूर्य की यह अंतर्दशा स्वास्थ्य के लिए संवेदनशील हो सकती
@@ -7998,7 +7998,7 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.25-36'}
   - {book: 'Phaladeepika', ref: '21.69'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 166'}
-  text: "The Moon's sub-period in Ketu's major period brings swings of fortune. Phaladeepika speaks of windfalls alongside unexpected losses and some sorrow concerning children; Raman of gains mixed with disputes and mental distress. BPHS gives home, land, vehicles, business success and family happiness to a strong Moon, especially a waxing one."
+  text: "The Moon's sub-period in Ketu's major period brings swings of fortune. Phaladeepika speaks of windfalls alongside unexpected losses and some sorrow concerning children; Raman of gains mixed with disputes and mental distress. Brihat Parashara Hora Shastra gives home, land, vehicles, business success and family happiness to a strong Moon, especially a waxing one."
   text_hi: "केतु महादशा में चंद्र की अंतर्दशा में भाग्य के उतार-चढ़ाव आते हैं। फलदीपिका अचानक लाभ के साथ अप्रत्याशित हानि और संतान संबंधी कुछ दुःख बताती है; रमन लाभ के साथ विवाद और मानसिक क्लेश। बृहत् पाराशर होरा शास्त्र बली, विशेषकर शुक्ल पक्ष के चंद्र को घर, भूमि, वाहन, व्यापार में सफलता और पारिवारिक सुख देता है।"
   hi_status: draft
 - id: phal_da_ketu_moon_good
@@ -8077,7 +8077,7 @@
       houses: [2, 7, 8]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.34-36'}
-  text: 'BPHS warns of danger to life in this sub-period. Treat it as a time for medical vigilance; the remedies named
+  text: 'Brihat Parashara Hora Shastra warns of danger to life in this sub-period. Treat it as a time for medical vigilance; the remedies named
     are Moon mantras and charity of the Moon''s articles. Read it only with the whole chart: such statements are signals
     for caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र इस अंतर्दशा में आयु-संकट की चेतावनी देता है। इसे चिकित्सकीय सतर्कता का समय मानें;
@@ -8095,10 +8095,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.37-44'}
   - {book: 'Phaladeepika', ref: '21.70'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 166-167'}
-  text: "Mars' sub-period in Ketu's major period, two fiery malefics together, is read as contentious. Phaladeepika and Raman describe family quarrels, trouble from opponents and rulers, and risk from fire or theft. BPHS gives land, gardens, wealth and recognition when Mars is dignified, benefic-aspected or linked to the 9th or 10th lord."
+  text: "Mars' sub-period in Ketu's major period, two fiery malefics together, is read as contentious. Phaladeepika and Raman describe family quarrels, trouble from opponents and rulers, and risk from fire or theft. Brihat Parashara Hora Shastra gives land, gardens, wealth and recognition when Mars is dignified, benefic-aspected or linked to the 9th or 10th lord."
   text_hi: "केतु महादशा में मंगल की अंतर्दशा, दो उग्र पाप ग्रहों का मेल, विवादपूर्ण मानी जाती है। फलदीपिका और रमन पारिवारिक कलह, विरोधियों व शासकों से परेशानी, और अग्नि या चोरी का भय बताते हैं। बृहत् पाराशर होरा शास्त्र मंगल के बली, शुभ-दृष्ट या नवमेश-दशमेश से जुड़े होने पर भूमि, बाग, धन और सम्मान देता है।"
   hi_status: draft
-  note: "PD 21.70 and Raman adverse; BPHS conditional."
+  note: "Phaladeepika 21.70 and Raman adverse; Brihat Parashara Hora Shastra conditional."
 - id: phal_da_ketu_mars_good
   maha: ketu
   antar: mars
@@ -8151,7 +8151,7 @@
   text_hi: 'इस अंतर्दशा में विदेश-यात्रा में जोखिम, व्यर्थ परेशानी, अधिकारियों से टकराव, कलह और मधुमेह या मूत्र संबंधी
     तकलीफ हो सकती है, यद्यपि कुछ शुभ अवसर भी आते हैं। टकराव और जोखिम भरी यात्राओं से बचें।'
   hi_status: draft
-  note: "BPHS 59.41 also mentions danger of death on a foreign journey; that clause is kept for the maraka entry only."
+  note: "Brihat Parashara Hora Shastra 59.41 also mentions danger of death on a foreign journey; that clause is kept for the maraka entry only."
 - id: phal_da_ketu_mars_maraka
   maha: ketu
   antar: mars
@@ -8166,7 +8166,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.43-44'}
-  text: 'BPHS lists high fever, toxic exposure, distress to the spouse and danger to life for this sub-period of a
+  text: 'Brihat Parashara Hora Shastra lists high fever, toxic exposure, distress to the spouse and danger to life for this sub-period of a
     maraka Mars. Medical vigilance is advised; the remedy named is the gift of a bull, said to bring back comfort and
     property.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक मंगल की इस अंतर्दशा में तेज़ ज्वर, विष-भय, जीवनसाथी को कष्ट और आयु-संकट बताता
@@ -8183,10 +8183,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.45-50'}
   - {book: 'Phaladeepika', ref: '21.71'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 167'}
-  text: "Rahu's sub-period in Ketu's major period brings the two nodes together and is usually turbulent. Phaladeepika and Raman speak of quarrels, trouble from rulers, thieves and fire, and loss of land or standing. BPHS allows gains of wealth, grain and land, often through foreign or unconventional patrons, when Rahu is well placed, after a difficult start."
+  text: "Rahu's sub-period in Ketu's major period brings the two nodes together and is usually turbulent. Phaladeepika and Raman speak of quarrels, trouble from rulers, thieves and fire, and loss of land or standing. Brihat Parashara Hora Shastra allows gains of wealth, grain and land, often through foreign or unconventional patrons, when Rahu is well placed, after a difficult start."
   text_hi: "केतु महादशा में राहु की अंतर्दशा दोनों छाया ग्रहों को साथ लाती है और प्रायः उथल-पुथल वाली होती है। फलदीपिका और रमन कलह, शासकों, चोरों और अग्नि से परेशानी, तथा भूमि या प्रतिष्ठा की हानि बताते हैं। बृहत् पाराशर होरा शास्त्र शुभ स्थित राहु को कठिन आरंभ के बाद धन, अन्न और भूमि का लाभ देता है, प्रायः विदेशी या अपरंपरागत संरक्षकों से।"
   hi_status: draft
-  note: "PD 21.71 and Raman adverse; BPHS conditional."
+  note: "Phaladeepika 21.71 and Raman adverse; Brihat Parashara Hora Shastra conditional."
 - id: phal_da_ketu_rahu_good
   maha: ketu
   antar: rahu
@@ -8212,7 +8212,7 @@
   text_hi: 'धन, अन्न, संपत्ति और भूमि बढ़ती है, प्रायः विदेशी पृष्ठभूमि के संरक्षकों से। आरंभ में कुछ परेशानी हो सकती
     है, पर शेष अंतर्दशा अच्छी रहती है।'
   hi_status: draft
-  note: "Rahu's 'friendly sign' is not defined in core.yaml and is not encoded. Rahu exalted Taurus, own Aquarius (BPHS 47.34-39)."
+  note: "Rahu's 'friendly sign' is not defined in core.yaml and is not encoded. Rahu exalted Taurus, own Aquarius (Brihat Parashara Hora Shastra 47.34-39)."
 - id: phal_da_ketu_rahu_bad
   maha: ketu
   antar: rahu
@@ -8250,7 +8250,7 @@
       in: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.48-50'}
-  text: 'BPHS warns of distress and danger in this sub-period, Rahu standing in a maraka place. Health care and caution
+  text: 'Brihat Parashara Hora Shastra warns of distress and danger in this sub-period, Rahu standing in a maraka place. Health care and caution
     are advised; the remedy named is recitation of the Durga Saptashati. Read it only with the whole chart: such
     statements are signals for caution, not fixed outcomes.'
   text_hi: 'मारक स्थान में राहु के कारण बृहत् पाराशर होरा शास्त्र इस अंतर्दशा में कष्ट और संकट की चेतावनी देता है।
@@ -8268,7 +8268,7 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.51-60'}
   - {book: 'Phaladeepika', ref: '21.72'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 167'}
-  text: "Jupiter's sub-period is the brightest part of Ketu's major period. Phaladeepika promises a worthy child, devotion, income from land or gifts and honour from rulers; Raman adds freedom from complaints, profitable dealings and marriage for the unmarried. BPHS agrees when Jupiter is dignified or allied with the lagna, 9th or 10th lord, and warns that a badly placed Jupiter starts well but turns adverse."
+  text: "Jupiter's sub-period is the brightest part of Ketu's major period. Phaladeepika promises a worthy child, devotion, income from land or gifts and honour from rulers; Raman adds freedom from complaints, profitable dealings and marriage for the unmarried. Brihat Parashara Hora Shastra agrees when Jupiter is dignified or allied with the lagna, 9th or 10th lord, and warns that a badly placed Jupiter starts well but turns adverse."
   text_hi: "केतु महादशा में गुरु की अंतर्दशा सबसे उज्ज्वल भाग है। फलदीपिका योग्य संतान, भक्ति, भूमि या उपहार से आय और शासकों से सम्मान बताती है; रमन कष्टों से मुक्ति, लाभदायक सौदे और अविवाहितों का विवाह जोड़ते हैं। बृहत् पाराशर होरा शास्त्र बली या लग्नेश, नवमेश, दशमेश से जुड़े गुरु के लिए सहमत है, और चेताता है कि अशुभ स्थित गुरु अच्छी शुरुआत के बाद प्रतिकूल हो जाता है।"
   hi_status: draft
 - id: phal_da_ketu_jupiter_good
@@ -8347,7 +8347,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.59-60'}
-  text: 'BPHS warns of danger to life in this sub-period of a maraka Jupiter. Medical vigilance is advised; the remedies
+  text: 'Brihat Parashara Hora Shastra warns of danger to life in this sub-period of a maraka Jupiter. Medical vigilance is advised; the remedies
     named are Mrityunjaya japa and recitation of the Shiva Sahasranama. Read it only with the whole chart: such
     statements are signals for caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक गुरु की इस अंतर्दशा में आयु-संकट की चेतावनी देता है। चिकित्सकीय सतर्कता रखें;
@@ -8365,10 +8365,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.61-68'}
   - {book: 'Phaladeepika', ref: '21.73'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 167'}
-  text: "Saturn's sub-period in Ketu's major period is one of the harder combinations. Phaladeepika speaks of trouble with servants and others, quarrels, loss of money and position; Raman of losses, change of residence and anxiety over a partner. BPHS still allows success, comfortable travel and favour from employers when Saturn is dignified or with benefics in good houses."
+  text: "Saturn's sub-period in Ketu's major period is one of the harder combinations. Phaladeepika speaks of trouble with servants and others, quarrels, loss of money and position; Raman of losses, change of residence and anxiety over a partner. Brihat Parashara Hora Shastra still allows success, comfortable travel and favour from employers when Saturn is dignified or with benefics in good houses."
   text_hi: "केतु महादशा में शनि की अंतर्दशा कठिन संयोगों में से है। फलदीपिका सेवकों व अन्य लोगों से परेशानी, कलह, धन और पद की हानि बताती है; रमन हानि, निवास-परिवर्तन और साथी की चिंता। बृहत् पाराशर होरा शास्त्र फिर भी शनि के बली होने या शुभ भावों में शुभ ग्रहों के साथ होने पर सफलता, सुखद यात्रा और नियोक्ता की कृपा देता है।"
   hi_status: draft
-  note: "PD 21.73 and Raman adverse; BPHS conditional."
+  note: "Phaladeepika 21.73 and Raman adverse; Brihat Parashara Hora Shastra conditional."
 - id: phal_da_ketu_saturn_good
   maha: ketu
   antar: saturn
@@ -8452,7 +8452,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.67-68'}
-  text: 'BPHS warns of danger to life in this sub-period of a maraka Saturn and, in the afflicted case, of loss of a
+  text: 'Brihat Parashara Hora Shastra warns of danger to life in this sub-period of a maraka Saturn and, in the afflicted case, of loss of a
     parent. Medical vigilance is advised; the remedies named are a sesame homa and the gift of a black cow or buffalo.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक शनि की इस अंतर्दशा में आयु-संकट और पीड़ित स्थिति में माता-पिता के वियोग की
     चेतावनी देता है। चिकित्सकीय सतर्कता रखें; बताए गए उपाय तिल से हवन और काली गाय या भैंस का दान हैं।'
@@ -8468,7 +8468,7 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.69-79'}
   - {book: 'Phaladeepika', ref: '21.74'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 167'}
-  text: "Mercury's sub-period closes Ketu's major period on a largely constructive note. Phaladeepika speaks of a worthy child, appreciation from a wealthy patron and money from land, with some trouble from opponents; Raman of good company and gains from knowledge alongside worry about children. BPHS adds celebrations and learning when Mercury is well placed."
+  text: "Mercury's sub-period closes Ketu's major period on a largely constructive note. Phaladeepika speaks of a worthy child, appreciation from a wealthy patron and money from land, with some trouble from opponents; Raman of good company and gains from knowledge alongside worry about children. Brihat Parashara Hora Shastra adds celebrations and learning when Mercury is well placed."
   text_hi: "बुध की अंतर्दशा केतु महादशा को प्रायः रचनात्मक ढंग से समाप्त करती है। फलदीपिका योग्य संतान, धनी संरक्षक से सराहना और भूमि से धन, साथ ही विरोधियों से कुछ परेशानी बताती है; रमन अच्छी संगति और ज्ञान से लाभ के साथ संतान की चिंता। बृहत् पाराशर होरा शास्त्र शुभ स्थित बुध के लिए उत्सव और विद्या जोड़ता है।"
   hi_status: draft
 - id: phal_da_ketu_mercury_good
@@ -8554,7 +8554,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.77-79'}
-  text: 'BPHS warns of danger to life in this sub-period of a maraka Mercury. Medical vigilance is advised; the remedy
+  text: 'Brihat Parashara Hora Shastra warns of danger to life in this sub-period of a maraka Mercury. Medical vigilance is advised; the remedy
     named is recitation of the Vishnu Sahasranama. Read it only with the whole chart: such statements are signals for
     caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक बुध की इस अंतर्दशा में आयु-संकट की चेतावनी देता है। चिकित्सकीय सतर्कता रखें;
@@ -8574,7 +8574,7 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.1-11'}
   - {book: 'Phaladeepika', ref: '21.75'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 169'}
-  text: "Venus' own sub-period opens its long major period with comfort and enjoyment. Phaladeepika lists clothes, ornaments, vehicles, perfumes and wealth through those in authority; Raman adds plentiful money, good helpers, fame and children. BPHS agrees for a strong, well-placed Venus and warns that a Venus afflicted in the 6th, 8th or 12th turns this into friction and family worry."
+  text: "Venus' own sub-period opens its long major period with comfort and enjoyment. Phaladeepika lists clothes, ornaments, vehicles, perfumes and wealth through those in authority; Raman adds plentiful money, good helpers, fame and children. Brihat Parashara Hora Shastra agrees for a strong, well-placed Venus and warns that a Venus afflicted in the 6th, 8th or 12th turns this into friction and family worry."
   text_hi: "शुक्र की महादशा में शुक्र की ही अंतर्दशा सुख और भोग से शुरुआत करती है। फलदीपिका वस्त्र, आभूषण, वाहन, सुगंध और सत्ताधारियों से धन बताती है; रमन प्रचुर धन, अच्छे सहायक, यश और संतान जोड़ते हैं। बृहत् पाराशर होरा शास्त्र बली और शुभ स्थित शुक्र के लिए सहमत है, और चेताता है कि षष्ठ, अष्टम या द्वादश में पीड़ित शुक्र इसे कलह और पारिवारिक चिंता में बदल देता है।"
   hi_status: draft
 - id: phal_da_venus_venus_good
@@ -8610,7 +8610,7 @@
   text_hi: 'यह अंतर्दशा धन, सम्मान, नया घर, अच्छा भोजन, सुखी जीवनसाथी व संतान, वाहन, आभूषण और व्यापार में सफलता देती है,
     पश्चिम दिशा की यात्रा से लाभ भी। तृतीय, षष्ठ या एकादश में शुभ ग्रहों का साथ हो तो परिवार और आय और बढ़ते हैं।'
   hi_status: draft
-  note: "BPHS also names an exalted/own or friendly navamsa and requires strength; neither is encoded."
+  note: "Brihat Parashara Hora Shastra also names an exalted/own or friendly navamsa and requires strength; neither is encoded."
 - id: phal_da_venus_venus_bad
   maha: venus
   antar: venus
@@ -8649,7 +8649,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.11'}
-  text: 'BPHS warns of danger to life in this sub-period of a maraka Venus. Medical vigilance is advised; the remedies
+  text: 'Brihat Parashara Hora Shastra warns of danger to life in this sub-period of a maraka Venus. Medical vigilance is advised; the remedies
     named are Durga Path and the gift of a cow. Read it only with the whole chart: such statements are signals for
     caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक शुक्र की इस अंतर्दशा में आयु-संकट की चेतावनी देता है। चिकित्सकीय सतर्कता
@@ -8667,10 +8667,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.12-20'}
   - {book: 'Phaladeepika', ref: '21.76'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 169'}
-  text: "The Sun's sub-period in Venus' major period sets two natural enemies together. Phaladeepika and Raman describe anxiety, trouble from elders and authorities, family disputes and eye, head or stomach complaints. BPHS keeps the door open: a dignified or well-placed Sun brings status, family happiness and better fortune, while an ill-placed one brings stress and family strain."
+  text: "The Sun's sub-period in Venus' major period sets two natural enemies together. Phaladeepika and Raman describe anxiety, trouble from elders and authorities, family disputes and eye, head or stomach complaints. Brihat Parashara Hora Shastra keeps the door open: a dignified or well-placed Sun brings status, family happiness and better fortune, while an ill-placed one brings stress and family strain."
   text_hi: "शुक्र महादशा में सूर्य की अंतर्दशा दो नैसर्गिक शत्रुओं को साथ लाती है। फलदीपिका और रमन चिंता, बड़ों व अधिकारियों से परेशानी, पारिवारिक विवाद और नेत्र, सिर या पेट की तकलीफ बताते हैं। बृहत् पाराशर होरा शास्त्र विकल्प खुला रखता है: बली या शुभ स्थित सूर्य पद, पारिवारिक सुख और भाग्य-वृद्धि देता है, अशुभ स्थित सूर्य तनाव और पारिवारिक दबाव।"
   hi_status: draft
-  note: "BPHS 60.12 says agony and royal wrath if the Sun is anywhere other than exaltation or debilitation; the translator flags the verse as corrupt. Not encoded. PD 21.76 and Raman adverse."
+  note: "Brihat Parashara Hora Shastra 60.12 says agony and royal wrath if the Sun is anywhere other than exaltation or debilitation; the translator flags the verse as corrupt. Not encoded. Phaladeepika 21.76 and Raman adverse."
 - id: phal_da_venus_sun_good
   maha: venus
   antar: sun
@@ -8738,7 +8738,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.19-20'}
-  text: 'With the Sun as a maraka lord, BPHS says the planets'' adverse influence comes to the fore in this sub-period,
+  text: 'With the Sun as a maraka lord, Brihat Parashara Hora Shastra says the planets'' adverse influence comes to the fore in this sub-period,
     a sign to watch health closely. Worship of the Sun is the remedy given. Read it only with the whole chart: such
     statements are signals for caution, not fixed outcomes.'
   text_hi: 'मारक स्वामी सूर्य की इस अंतर्दशा में, बृहत् पाराशर होरा शास्त्र के अनुसार, ग्रहों का अशुभ प्रभाव प्रकट होता
@@ -8756,10 +8756,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.21-29'}
   - {book: 'Phaladeepika', ref: '21.77'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 169'}
-  text: "The Moon's sub-period in Venus' major period is mixed. Phaladeepika stresses health troubles and money loss; Raman mixes gains from women, education, money and children with domestic friction early on. BPHS gives wealth, vehicles, family happiness, cultured company and business profits to a dignified or well-associated Moon, with good health at the start and strain toward the end."
+  text: "The Moon's sub-period in Venus' major period is mixed. Phaladeepika stresses health troubles and money loss; Raman mixes gains from women, education, money and children with domestic friction early on. Brihat Parashara Hora Shastra gives wealth, vehicles, family happiness, cultured company and business profits to a dignified or well-associated Moon, with good health at the start and strain toward the end."
   text_hi: "शुक्र महादशा में चंद्र की अंतर्दशा मिश्रित है। फलदीपिका स्वास्थ्य कष्ट और धन-हानि पर बल देती है; रमन स्त्रियों, शिक्षा, धन और संतान से लाभ के साथ आरंभ में घरेलू कलह बताते हैं। बृहत् पाराशर होरा शास्त्र बली या शुभ संगति वाले चंद्र को धन, वाहन, पारिवारिक सुख, सुसंस्कृत संगति और व्यापार-लाभ देता है, आरंभ में स्वास्थ्य अच्छा और अंत में कुछ कष्ट।"
   hi_status: draft
-  note: "PD 21.77 adverse; Raman mixed; BPHS conditional. BPHS gives no maraka clause for this pair."
+  note: "Phaladeepika 21.77 adverse; Raman mixed; Brihat Parashara Hora Shastra conditional. Brihat Parashara Hora Shastra gives no maraka clause for this pair."
 - id: phal_da_venus_moon_good
   maha: venus
   antar: moon
@@ -8823,7 +8823,7 @@
   text_hi: 'इस अंतर्दशा में धन-हानि, भय, शारीरिक कष्ट, अधिकारियों की अप्रसन्नता, घर से दूर यात्रा, जीवनसाथी व संतान की
     चिंता और संबंधियों से दूरी हो सकती है।'
   hi_status: draft
-  note: "BPHS also names a combust Moon; combustion is not encoded."
+  note: "Brihat Parashara Hora Shastra also names a combust Moon; combustion is not encoded."
 - id: phal_da_venus_mars_general
   maha: venus
   antar: mars
@@ -8835,7 +8835,7 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.30-35'}
   - {book: 'Phaladeepika', ref: '21.78'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 169'}
-  text: "Mars' sub-period in Venus' major period combines desire with drive. Phaladeepika speaks of gold, copper and land along with blood or bile complaints and possible loss of a post; Raman of income, marriage and property alongside overexertion and pleasure-seeking. BPHS ties property, ornaments and fulfilled wishes to a well-placed Mars and expenses and disputes to a badly placed one."
+  text: "Mars' sub-period in Venus' major period combines desire with drive. Phaladeepika speaks of gold, copper and land along with blood or bile complaints and possible loss of a post; Raman of income, marriage and property alongside overexertion and pleasure-seeking. Brihat Parashara Hora Shastra ties property, ornaments and fulfilled wishes to a well-placed Mars and expenses and disputes to a badly placed one."
   text_hi: "शुक्र महादशा में मंगल की अंतर्दशा इच्छा और ऊर्जा को जोड़ती है। फलदीपिका स्वर्ण, ताँबा और भूमि के साथ रक्त या पित्त की तकलीफ और पद-हानि की संभावना बताती है; रमन आय, विवाह और संपत्ति के साथ अति-परिश्रम और भोग-प्रवृत्ति। बृहत् पाराशर होरा शास्त्र संपत्ति, आभूषण और इच्छापूर्ति को शुभ स्थित मंगल से और व्यय व विवाद को अशुभ स्थित मंगल से जोड़ता है।"
   hi_status: draft
 - id: phal_da_venus_mars_good
@@ -8903,7 +8903,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.35'}
-  text: 'BPHS links this sub-period of a maraka Mars with bodily strain, setbacks at work and loss of land or property.
+  text: 'Brihat Parashara Hora Shastra links this sub-period of a maraka Mars with bodily strain, setbacks at work and loss of land or property.
     Health care and caution in commitments are advised. Read it only with the whole chart: such statements are signals
     for caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक मंगल की इस अंतर्दशा को शारीरिक कष्ट, कार्य में बाधा और भूमि या संपत्ति की
@@ -8921,7 +8921,7 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.36-44'}
   - {book: 'Phaladeepika', ref: '21.79'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 170'}
-  text: "Rahu's sub-period in Venus' major period is ambitious and unsettled. Phaladeepika mixes a treasure, a child and good news with risk from fire and theft; Raman speaks of seclusion, a change of surroundings, recovery of lost property and friction among relatives. BPHS gives enjoyment, gains, successful travel and victory over rivals to a well-placed Rahu, with the best results early and health care needed toward the end."
+  text: "Rahu's sub-period in Venus' major period is ambitious and unsettled. Phaladeepika mixes a treasure, a child and good news with risk from fire and theft; Raman speaks of seclusion, a change of surroundings, recovery of lost property and friction among relatives. Brihat Parashara Hora Shastra gives enjoyment, gains, successful travel and victory over rivals to a well-placed Rahu, with the best results early and health care needed toward the end."
   text_hi: "शुक्र महादशा में राहु की अंतर्दशा महत्वाकांक्षी और अस्थिर होती है। फलदीपिका निधि, संतान और शुभ समाचार के साथ अग्नि और चोरी का भय बताती है; रमन एकांत, परिवेश-परिवर्तन, खोई संपत्ति की वापसी और संबंधियों में मनमुटाव। बृहत् पाराशर होरा शास्त्र शुभ स्थित राहु को भोग, लाभ, सफल यात्रा और प्रतिद्वंद्वियों पर विजय देता है, सबसे अच्छे फल आरंभ में और अंत में स्वास्थ्य पर ध्यान आवश्यक।"
   hi_status: draft
 - id: phal_da_venus_rahu_good
@@ -8990,14 +8990,14 @@
       in: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.42-44'}
-  text: 'BPHS links this sub-period with bodily strain through Rahu''s tie to a maraka house. Health care is advised;
+  text: 'Brihat Parashara Hora Shastra links this sub-period with bodily strain through Rahu''s tie to a maraka house. Health care is advised;
     Mrityunjaya japa is the remedy named. Read it only with the whole chart: such statements are signals for caution,
     not fixed outcomes.'
   text_hi: 'मारक भाव से राहु के संबंध के कारण बृहत् पाराशर होरा शास्त्र इस अंतर्दशा में शारीरिक कष्ट बताता है। स्वास्थ्य
     का ध्यान रखें; बताया गया उपाय महामृत्युंजय जप है। इसे पूरी कुंडली के साथ ही पढ़ें: ऐसे कथन सावधानी के संकेत हैं,
     निश्चित परिणाम नहीं।'
   hi_status: draft
-  note: "BPHS says 'lord of the 2nd or 7th'; nodes own no sign in core.yaml, so this is encoded as Rahu placed in the 2nd or 7th."
+  note: "Brihat Parashara Hora Shastra says 'lord of the 2nd or 7th'; nodes own no sign in core.yaml, so this is encoded as Rahu placed in the 2nd or 7th."
 - id: phal_da_venus_jupiter_general
   maha: venus
   antar: jupiter
@@ -9009,7 +9009,7 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.45-51'}
   - {book: 'Phaladeepika', ref: '21.80'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 170'}
-  text: "Jupiter's sub-period in Venus' major period, two benefics who are natural rivals, is still read favourably by all three sources. Phaladeepika speaks of religious duties, family enjoyment and authority; Raman of a settled livelihood, professional gains, fame and marriage, with some family worry late on. BPHS adds recovery of lost standing, study and a child when Jupiter is well placed."
+  text: "Jupiter's sub-period in Venus' major period, two benefics who are natural rivals, is still read favourably by all three sources. Phaladeepika speaks of religious duties, family enjoyment and authority; Raman of a settled livelihood, professional gains, fame and marriage, with some family worry late on. Brihat Parashara Hora Shastra adds recovery of lost standing, study and a child when Jupiter is well placed."
   text_hi: "शुक्र महादशा में गुरु की अंतर्दशा, दो शुभ पर नैसर्गिक प्रतिद्वंद्वी ग्रह, फिर भी तीनों ग्रंथों में शुभ मानी गई है। फलदीपिका धार्मिक कर्तव्य, पारिवारिक सुख और अधिकार बताती है; रमन स्थिर आजीविका, व्यावसायिक लाभ, यश और विवाह, अंत में कुछ पारिवारिक चिंता के साथ। बृहत् पाराशर होरा शास्त्र शुभ स्थित गुरु के लिए खोई प्रतिष्ठा की वापसी, अध्ययन और संतान जोड़ता है।"
   hi_status: draft
 - id: phal_da_venus_jupiter_good
@@ -9076,7 +9076,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.51'}
-  text: 'BPHS links this sub-period of a maraka Jupiter with bodily strain. Health care is advised; Mrityunjaya japa is
+  text: 'Brihat Parashara Hora Shastra links this sub-period of a maraka Jupiter with bodily strain. Health care is advised; Mrityunjaya japa is
     the remedy named. Read it only with the whole chart: such statements are signals for caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक गुरु की इस अंतर्दशा में शारीरिक कष्ट बताता है। स्वास्थ्य का ध्यान रखें; बताया
     गया उपाय महामृत्युंजय जप है। इसे पूरी कुंडली के साथ ही पढ़ें: ऐसे कथन सावधानी के संकेत हैं, निश्चित परिणाम नहीं।'
@@ -9092,7 +9092,7 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.52-59'}
   - {book: 'Phaladeepika', ref: '21.81'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 170'}
-  text: "Saturn's sub-period in Venus' major period joins two mutual friends. Phaladeepika is favourable (honour from authorities, wealth, comforts), and Raman mixes gains of land and the end of opposition with chronic aches and fatigue. BPHS gives honour and enjoyment to a dignified Saturn and expenses and early difficulties to a debilitated or badly placed one. Laghu Parashari singles out this pair as one that can reverse expectations."
+  text: "Saturn's sub-period in Venus' major period joins two mutual friends. Phaladeepika is favourable (honour from authorities, wealth, comforts), and Raman mixes gains of land and the end of opposition with chronic aches and fatigue. Brihat Parashara Hora Shastra gives honour and enjoyment to a dignified Saturn and expenses and early difficulties to a debilitated or badly placed one. Laghu Parashari singles out this pair as one that can reverse expectations."
   text_hi: "शुक्र महादशा में शनि की अंतर्दशा दो परस्पर मित्र ग्रहों का मेल है। फलदीपिका इसे शुभ मानती है (अधिकारियों से सम्मान, धन, सुख-सुविधा), और रमन भूमि-लाभ व विरोध की समाप्ति के साथ पुराने दर्द और थकान बताते हैं। बृहत् पाराशर होरा शास्त्र बली शनि को सम्मान व भोग और नीच या अशुभ स्थित शनि को व्यय व आरंभिक कठिनाइयाँ देता है। लघु पाराशरी इस युग्म को अपेक्षा के विपरीत फल देने वाला बताती है।"
   hi_status: draft
 - id: phal_da_venus_saturn_good
@@ -9119,7 +9119,7 @@
   text_hi: 'यह अंतर्दशा भोग, मित्रों व संबंधियों का आगमन, सत्ताधारियों से सम्मान और अधिकार, पुत्री-जन्म और तीर्थयात्राएँ
     देती है।'
   hi_status: draft
-  note: "BPHS also names Saturn in its own navamsa; not encoded."
+  note: "Brihat Parashara Hora Shastra also names Saturn in its own navamsa; not encoded."
 - id: phal_da_venus_saturn_bad
   maha: venus
   antar: saturn
@@ -9150,7 +9150,7 @@
     के आरंभ में माता-पिता, जीवनसाथी व संतान की चिंता, घर से दूर जाना, कार्य में बाधा और संपत्ति की हानि दे सकता है।
     सोच-समझकर बजट बनाएँ और प्रतिबद्धताएँ धीरे बढ़ाएँ।'
   hi_status: draft
-  note: "BPHS lists the 11th (from the lagna and from Venus) among the adverse places for Saturn here, unusual for an upachaya; kept as printed."
+  note: "Brihat Parashara Hora Shastra lists the 11th (from the lagna and from Venus) among the adverse places for Saturn here, unusual for an upachaya; kept as printed."
 - id: phal_da_venus_saturn_reversal
   maha: venus
   antar: saturn
@@ -9178,7 +9178,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.57-59'}
-  text: 'BPHS links this sub-period of a maraka Saturn with bodily strain. Health care is advised; the remedies named
+  text: 'Brihat Parashara Hora Shastra links this sub-period of a maraka Saturn with bodily strain. Health care is advised; the remedies named
     are a sesame homa, Mrityunjaya japa and Durga Saptashati. Read it only with the whole chart: such statements are
     signals for caution, not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक शनि की इस अंतर्दशा में शारीरिक कष्ट बताता है। स्वास्थ्य का ध्यान रखें; बताए
@@ -9196,7 +9196,7 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.60-66'}
   - {book: 'Phaladeepika', ref: '21.82'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 170'}
-  text: "Mercury's sub-period in Venus' major period, two friends together, is generally productive. Phaladeepika speaks of happiness from children, power, fame and victory over rivals, with some bilious complaints; Raman of learning, success in litigation, music, wealth and favour. BPHS adds fortune, a child, court success and literary company when Mercury is well placed."
+  text: "Mercury's sub-period in Venus' major period, two friends together, is generally productive. Phaladeepika speaks of happiness from children, power, fame and victory over rivals, with some bilious complaints; Raman of learning, success in litigation, music, wealth and favour. Brihat Parashara Hora Shastra adds fortune, a child, court success and literary company when Mercury is well placed."
   text_hi: "शुक्र महादशा में बुध की अंतर्दशा, दो मित्र ग्रहों का मेल, सामान्यतः फलदायी होती है। फलदीपिका संतान-सुख, शक्ति, यश और प्रतिद्वंद्वियों पर विजय के साथ कुछ पित्त-विकार बताती है; रमन विद्या, मुकदमे में सफलता, संगीत, धन और कृपा। बृहत् पाराशर होरा शास्त्र शुभ स्थित बुध के लिए भाग्योदय, संतान, न्यायालय में सफलता और साहित्यिक संगति जोड़ता है।"
   hi_status: draft
 - id: phal_da_venus_mercury_good
@@ -9249,7 +9249,7 @@
   text_hi: 'इस अंतर्दशा में कष्ट, दूसरों के घर में रहना और व्यापार में हानि हो सकती है। आरंभ ठीक, मध्य सामान्य और अंत
     में ज्वर जैसी तकलीफ रहती है।'
   hi_status: draft
-  note: "BPHS also names a weak Mercury; strength not encoded. Mercury and Venus are never more than three signs apart, so the 6th/8th branch cannot fire; only the 12th can."
+  note: "Brihat Parashara Hora Shastra also names a weak Mercury; strength not encoded. Mercury and Venus are never more than three signs apart, so the 6th/8th branch cannot fire; only the 12th can."
 - id: phal_da_venus_mercury_maraka
   maha: venus
   antar: mercury
@@ -9264,7 +9264,7 @@
       houses: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.66'}
-  text: 'BPHS links this sub-period of a maraka Mercury with bodily strain. Health care is advised; the remedy named is
+  text: 'Brihat Parashara Hora Shastra links this sub-period of a maraka Mercury with bodily strain. Health care is advised; the remedy named is
     recitation of the Vishnu Sahasranama. Read it only with the whole chart: such statements are signals for caution,
     not fixed outcomes.'
   text_hi: 'बृहत् पाराशर होरा शास्त्र मारक बुध की इस अंतर्दशा में शारीरिक कष्ट बताता है। स्वास्थ्य का ध्यान रखें; बताया
@@ -9282,10 +9282,10 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.67-74'}
   - {book: 'Phaladeepika', ref: '21.83'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 170-171'}
-  text: "Ketu's sub-period closes Venus' major period and is generally read as difficult. Phaladeepika and Raman describe loss of happiness, trouble with family members, losses and some bodily complaint, with Raman allowing happiness at the very end. BPHS is more hopeful for a dignified Ketu or one linked with a yogakaraka: gains from the start and success at the end."
+  text: "Ketu's sub-period closes Venus' major period and is generally read as difficult. Phaladeepika and Raman describe loss of happiness, trouble with family members, losses and some bodily complaint, with Raman allowing happiness at the very end. Brihat Parashara Hora Shastra is more hopeful for a dignified Ketu or one linked with a yogakaraka: gains from the start and success at the end."
   text_hi: "केतु की अंतर्दशा शुक्र महादशा को समाप्त करती है और सामान्यतः कठिन मानी जाती है। फलदीपिका और रमन सुख में कमी, परिवारजनों से परेशानी, हानि और कुछ शारीरिक कष्ट बताते हैं, रमन बिल्कुल अंत में सुख मानते हैं। बृहत् पाराशर होरा शास्त्र बली या योगकारक से जुड़े केतु के लिए अधिक आशावान है: आरंभ से लाभ और अंत में सफलता।"
   hi_status: draft
-  note: "PD 21.83 and Raman adverse; BPHS conditional."
+  note: "Phaladeepika 21.83 and Raman adverse; Brihat Parashara Hora Shastra conditional."
 - id: phal_da_venus_ketu_good
   maha: venus
   antar: ketu
@@ -9321,7 +9321,7 @@
   text_hi: 'यह अंतर्दशा आरंभ से ही अच्छा भोजन, व्यवसाय में बड़ा लाभ और संपत्ति-वृद्धि देती है, मध्य में सामान्य और
     कभी-कभी चिंताजनक फल, और अंत में प्रतिद्वंद्वियों पर निर्णायक विजय।'
   hi_status: draft
-  note: "Ketu exalted and own in Scorpio (BPHS 47.34-39; some give Pisces as own, not encoded). BPHS also names directional (positional) strength, which the translation says is undefined for Ketu; not encoded."
+  note: "Ketu exalted and own in Scorpio (Brihat Parashara Hora Shastra 47.34-39; some give Pisces as own, not encoded). Brihat Parashara Hora Shastra also names directional (positional) strength, which the translation says is undefined for Ketu; not encoded."
 - id: phal_da_venus_ketu_bad
   maha: venus
   antar: ketu
@@ -9359,11 +9359,11 @@
       in: [2, 7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.73-74'}
-  text: 'BPHS links this sub-period with bodily strain through Ketu''s tie to a maraka house. Health care is advised;
+  text: 'Brihat Parashara Hora Shastra links this sub-period with bodily strain through Ketu''s tie to a maraka house. Health care is advised;
     the remedies named are Mrityunjaya japa, the gift of a goat, and propitiation of Venus. Read it only with the whole
     chart: such statements are signals for caution, not fixed outcomes.'
   text_hi: 'मारक भाव से केतु के संबंध के कारण बृहत् पाराशर होरा शास्त्र इस अंतर्दशा में शारीरिक कष्ट बताता है। स्वास्थ्य
     का ध्यान रखें; बताए गए उपाय महामृत्युंजय जप, बकरी का दान और शुक्र की शांति हैं। इसे पूरी कुंडली के साथ ही पढ़ें: ऐसे
     कथन सावधानी के संकेत हैं, निश्चित परिणाम नहीं।'
   hi_status: draft
-  note: "BPHS says 'lord of the 2nd or 7th'; nodes own no sign in core.yaml, so this is encoded as Ketu placed in the 2nd or 7th."
+  note: "Brihat Parashara Hora Shastra says 'lord of the 2nd or 7th'; nodes own no sign in core.yaml, so this is encoded as Ketu placed in the 2nd or 7th."

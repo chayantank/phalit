@@ -2,7 +2,7 @@
 # Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
 - id: trigraha_sun_moon_mars
   name: Sun-Moon-Mars conjunction (trigraha)
-  name_hi: सूर्य-चन्द्र-मंगल युति (त्रिग्रह)
+  name_hi: सूर्य-चंद्र-मंगल युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -22,12 +22,12 @@
   - {book: Saravali, ref: '16.1'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 79 (4.1)}
   text: Forms when Sun, Moon and Mars share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब सूर्य, चन्द्र और मंगल एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब
+  text_hi: जब सूर्य, चंद्र और मंगल एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब
     यह योग बनता है।
   hi_status: draft
 - id: trigraha_sun_moon_mercury
   name: Sun-Moon-Mercury conjunction (trigraha)
-  name_hi: सूर्य-चन्द्र-बुध युति (त्रिग्रह)
+  name_hi: सूर्य-चंद्र-बुध युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -47,12 +47,12 @@
   - {book: Saravali, ref: '16.2'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 79 (4.2)}
   text: Forms when Sun, Moon and Mercury share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब सूर्य, चन्द्र और बुध एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
+  text_hi: जब सूर्य, चंद्र और बुध एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
     योग बनता है।
   hi_status: draft
 - id: trigraha_sun_moon_jupiter
   name: Sun-Moon-Jupiter conjunction (trigraha)
-  name_hi: सूर्य-चन्द्र-गुरु युति (त्रिग्रह)
+  name_hi: सूर्य-चंद्र-गुरु युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -72,12 +72,12 @@
   - {book: Saravali, ref: '16.3'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 79 (4.3)}
   text: Forms when Sun, Moon and Jupiter share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब सूर्य, चन्द्र और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब
+  text_hi: जब सूर्य, चंद्र और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब
     यह योग बनता है।
   hi_status: draft
 - id: trigraha_sun_moon_venus
   name: Sun-Moon-Venus conjunction (trigraha)
-  name_hi: सूर्य-चन्द्र-शुक्र युति (त्रिग्रह)
+  name_hi: सूर्य-चंद्र-शुक्र युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -97,12 +97,12 @@
   - {book: Saravali, ref: '16.4'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 80 (4.4)}
   text: Forms when Sun, Moon and Venus share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब सूर्य, चन्द्र और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब
+  text_hi: जब सूर्य, चंद्र और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब
     यह योग बनता है।
   hi_status: draft
 - id: trigraha_sun_moon_saturn
   name: Sun-Moon-Saturn conjunction (trigraha)
-  name_hi: सूर्य-चन्द्र-शनि युति (त्रिग्रह)
+  name_hi: सूर्य-चंद्र-शनि युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -122,7 +122,7 @@
   - {book: Saravali, ref: '16.5'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 80 (4.5)}
   text: Forms when Sun, Moon and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब सूर्य, चन्द्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
+  text_hi: जब सूर्य, चंद्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
     योग बनता है।
   hi_status: draft
 - id: trigraha_sun_mars_mercury
@@ -377,7 +377,7 @@
   hi_status: draft
 - id: trigraha_moon_mars_mercury
   name: Moon-Mars-Mercury conjunction (trigraha)
-  name_hi: चन्द्र-मंगल-बुध युति (त्रिग्रह)
+  name_hi: चंद्र-मंगल-बुध युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -397,12 +397,12 @@
   - {book: Saravali, ref: '16.16'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 82 (4.16)}
   text: Forms when Moon, Mars and Mercury share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब चन्द्र, मंगल और बुध एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
+  text_hi: जब चंद्र, मंगल और बुध एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
     योग बनता है।
   hi_status: draft
 - id: trigraha_moon_mars_jupiter
   name: Moon-Mars-Jupiter conjunction (trigraha)
-  name_hi: चन्द्र-मंगल-गुरु युति (त्रिग्रह)
+  name_hi: चंद्र-मंगल-गुरु युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -422,12 +422,12 @@
   - {book: Saravali, ref: '16.17'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 83 (4.17)}
   text: Forms when Moon, Mars and Jupiter share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब चन्द्र, मंगल और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
+  text_hi: जब चंद्र, मंगल और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
     योग बनता है।
   hi_status: draft
 - id: trigraha_moon_mars_venus
   name: Moon-Mars-Venus conjunction (trigraha)
-  name_hi: चन्द्र-मंगल-शुक्र युति (त्रिग्रह)
+  name_hi: चंद्र-मंगल-शुक्र युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -447,12 +447,12 @@
   - {book: Saravali, ref: '16.18'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 83 (4.18)}
   text: Forms when Moon, Mars and Venus share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब चन्द्र, मंगल और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब
+  text_hi: जब चंद्र, मंगल और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब
     यह योग बनता है।
   hi_status: draft
 - id: trigraha_moon_mars_saturn
   name: Moon-Mars-Saturn conjunction (trigraha)
-  name_hi: चन्द्र-मंगल-शनि युति (त्रिग्रह)
+  name_hi: चंद्र-मंगल-शनि युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -472,12 +472,12 @@
   - {book: Saravali, ref: '16.19'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 83 (4.19)}
   text: Forms when Moon, Mars and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब चन्द्र, मंगल और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
+  text_hi: जब चंद्र, मंगल और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
     योग बनता है।
   hi_status: draft
 - id: trigraha_moon_mercury_jupiter
   name: Moon-Mercury-Jupiter conjunction (trigraha)
-  name_hi: चन्द्र-बुध-गुरु युति (त्रिग्रह)
+  name_hi: चंद्र-बुध-गुरु युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -498,12 +498,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 83 (4.20)}
   text: Forms when Moon, Mercury and Jupiter share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब चन्द्र, बुध और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
+  text_hi: जब चंद्र, बुध और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
     योग बनता है।
   hi_status: draft
 - id: trigraha_moon_mercury_venus
   name: Moon-Mercury-Venus conjunction (trigraha)
-  name_hi: चन्द्र-बुध-शुक्र युति (त्रिग्रह)
+  name_hi: चंद्र-बुध-शुक्र युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -523,12 +523,12 @@
   - {book: Saravali, ref: '16.21'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 84 (4.21)}
   text: Forms when Moon, Mercury and Venus share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब चन्द्र, बुध और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
+  text_hi: जब चंद्र, बुध और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
     योग बनता है।
   hi_status: draft
 - id: trigraha_moon_mercury_saturn
   name: Moon-Mercury-Saturn conjunction (trigraha)
-  name_hi: चन्द्र-बुध-शनि युति (त्रिग्रह)
+  name_hi: चंद्र-बुध-शनि युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -548,12 +548,12 @@
   - {book: Saravali, ref: '16.22'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 84 (4.22)}
   text: Forms when Moon, Mercury and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब चन्द्र, बुध और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
+  text_hi: जब चंद्र, बुध और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
     योग बनता है।
   hi_status: draft
 - id: trigraha_moon_jupiter_venus
   name: Moon-Jupiter-Venus conjunction (trigraha)
-  name_hi: चन्द्र-गुरु-शुक्र युति (त्रिग्रह)
+  name_hi: चंद्र-गुरु-शुक्र युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -573,12 +573,12 @@
   - {book: Saravali, ref: '16.23'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 84 (4.23)}
   text: Forms when Moon, Jupiter and Venus share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब चन्द्र, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब
+  text_hi: जब चंद्र, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब
     यह योग बनता है।
   hi_status: draft
 - id: trigraha_moon_jupiter_saturn
   name: Moon-Jupiter-Saturn conjunction (trigraha)
-  name_hi: चन्द्र-गुरु-शनि युति (त्रिग्रह)
+  name_hi: चंद्र-गुरु-शनि युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -598,12 +598,12 @@
   - {book: Saravali, ref: '16.24'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 84 (4.24)}
   text: Forms when Moon, Jupiter and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब चन्द्र, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
+  text_hi: जब चंद्र, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
     योग बनता है।
   hi_status: draft
 - id: trigraha_moon_venus_saturn
   name: Moon-Venus-Saturn conjunction (trigraha)
-  name_hi: चन्द्र-शुक्र-शनि युति (त्रिग्रह)
+  name_hi: चंद्र-शुक्र-शनि युति (त्रिग्रह)
   category: trigraha
   classical: true
   tier: primary
@@ -623,7 +623,7 @@
   - {book: Saravali, ref: '16.25'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 84 (4.25)}
   text: Forms when Moon, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed there.
-  text_hi: जब चन्द्र, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
+  text_hi: जब चंद्र, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो, तब यह
     योग बनता है।
   hi_status: draft
 - id: trigraha_mars_mercury_jupiter
@@ -883,7 +883,7 @@
   hi_status: draft
 - id: chaturgraha_sun_moon_mars_mercury
   name: Sun-Moon-Mars-Mercury conjunction (chaturgraha)
-  name_hi: सूर्य-चन्द्र-मंगल-बुध युति (चतुर्ग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-बुध युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -904,12 +904,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 87 (5.1)}
   text: Forms when Sun, Moon, Mars and Mercury share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब सूर्य, चन्द्र, मंगल और बुध एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब सूर्य, चंद्र, मंगल और बुध एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_sun_moon_mars_jupiter
   name: Sun-Moon-Mars-Jupiter conjunction (chaturgraha)
-  name_hi: सूर्य-चन्द्र-मंगल-गुरु युति (चतुर्ग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-गुरु युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -930,12 +930,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 87 (5.2)}
   text: Forms when Sun, Moon, Mars and Jupiter share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब सूर्य, चन्द्र, मंगल और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब सूर्य, चंद्र, मंगल और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_sun_moon_mars_venus
   name: Sun-Moon-Mars-Venus conjunction (chaturgraha)
-  name_hi: सूर्य-चन्द्र-मंगल-शुक्र युति (चतुर्ग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-शुक्र युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -956,12 +956,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 87 (5.3)}
   text: Forms when Sun, Moon, Mars and Venus share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब सूर्य, चन्द्र, मंगल और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न
+  text_hi: जब सूर्य, चंद्र, मंगल और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न
     हो, तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_sun_moon_mars_saturn
   name: Sun-Moon-Mars-Saturn conjunction (chaturgraha)
-  name_hi: सूर्य-चन्द्र-मंगल-शनि युति (चतुर्ग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-शनि युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -982,12 +982,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 87 (5.4)}
   text: Forms when Sun, Moon, Mars and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब सूर्य, चन्द्र, मंगल और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब सूर्य, चंद्र, मंगल और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_sun_moon_mercury_jupiter
   name: Sun-Moon-Mercury-Jupiter conjunction (chaturgraha)
-  name_hi: सूर्य-चन्द्र-बुध-गुरु युति (चतुर्ग्रह)
+  name_hi: सूर्य-चंद्र-बुध-गुरु युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1008,12 +1008,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 87 (5.5)}
   text: Forms when Sun, Moon, Mercury and Jupiter share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब सूर्य, चन्द्र, बुध और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब सूर्य, चंद्र, बुध और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_sun_moon_mercury_venus
   name: Sun-Moon-Mercury-Venus conjunction (chaturgraha)
-  name_hi: सूर्य-चन्द्र-बुध-शुक्र युति (चतुर्ग्रह)
+  name_hi: सूर्य-चंद्र-बुध-शुक्र युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1034,12 +1034,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 87 (5.6)}
   text: Forms when Sun, Moon, Mercury and Venus share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब सूर्य, चन्द्र, बुध और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब सूर्य, चंद्र, बुध और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_sun_moon_mercury_saturn
   name: Sun-Moon-Mercury-Saturn conjunction (chaturgraha)
-  name_hi: सूर्य-चन्द्र-बुध-शनि युति (चतुर्ग्रह)
+  name_hi: सूर्य-चंद्र-बुध-शनि युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1060,12 +1060,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 88 (5.7)}
   text: Forms when Sun, Moon, Mercury and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब सूर्य, चन्द्र, बुध और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब सूर्य, चंद्र, बुध और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_sun_moon_jupiter_venus
   name: Sun-Moon-Jupiter-Venus conjunction (chaturgraha)
-  name_hi: सूर्य-चन्द्र-गुरु-शुक्र युति (चतुर्ग्रह)
+  name_hi: सूर्य-चंद्र-गुरु-शुक्र युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1086,12 +1086,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 88 (5.8)}
   text: Forms when Sun, Moon, Jupiter and Venus share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब सूर्य, चन्द्र, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न
+  text_hi: जब सूर्य, चंद्र, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न
     हो, तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_sun_moon_jupiter_saturn
   name: Sun-Moon-Jupiter-Saturn conjunction (chaturgraha)
-  name_hi: सूर्य-चन्द्र-गुरु-शनि युति (चतुर्ग्रह)
+  name_hi: सूर्य-चंद्र-गुरु-शनि युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1112,12 +1112,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 88 (5.9)}
   text: Forms when Sun, Moon, Jupiter and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब सूर्य, चन्द्र, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब सूर्य, चंद्र, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_sun_moon_venus_saturn
   name: Sun-Moon-Venus-Saturn conjunction (chaturgraha)
-  name_hi: सूर्य-चन्द्र-शुक्र-शनि युति (चतुर्ग्रह)
+  name_hi: सूर्य-चंद्र-शुक्र-शनि युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1138,7 +1138,7 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 88 (5.10)}
   text: Forms when Sun, Moon, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब सूर्य, चन्द्र, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब सूर्य, चंद्र, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_sun_mars_mercury_jupiter
@@ -1403,7 +1403,7 @@
   hi_status: draft
 - id: chaturgraha_moon_mars_mercury_jupiter
   name: Moon-Mars-Mercury-Jupiter conjunction (chaturgraha)
-  name_hi: चन्द्र-मंगल-बुध-गुरु युति (चतुर्ग्रह)
+  name_hi: चंद्र-मंगल-बुध-गुरु युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1424,12 +1424,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 90 (5.21)}
   text: Forms when Moon, Mars, Mercury and Jupiter share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब चन्द्र, मंगल, बुध और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब चंद्र, मंगल, बुध और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_moon_mars_mercury_venus
   name: Moon-Mars-Mercury-Venus conjunction (chaturgraha)
-  name_hi: चन्द्र-मंगल-बुध-शुक्र युति (चतुर्ग्रह)
+  name_hi: चंद्र-मंगल-बुध-शुक्र युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1450,12 +1450,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 90 (5.22)}
   text: Forms when Moon, Mars, Mercury and Venus share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब चन्द्र, मंगल, बुध और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब चंद्र, मंगल, बुध और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_moon_mars_mercury_saturn
   name: Moon-Mars-Mercury-Saturn conjunction (chaturgraha)
-  name_hi: चन्द्र-मंगल-बुध-शनि युति (चतुर्ग्रह)
+  name_hi: चंद्र-मंगल-बुध-शनि युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1476,12 +1476,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 90 (5.23)}
   text: Forms when Moon, Mars, Mercury and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब चन्द्र, मंगल, बुध और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब चंद्र, मंगल, बुध और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_moon_mars_jupiter_venus
   name: Moon-Mars-Jupiter-Venus conjunction (chaturgraha)
-  name_hi: चन्द्र-मंगल-गुरु-शुक्र युति (चतुर्ग्रह)
+  name_hi: चंद्र-मंगल-गुरु-शुक्र युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1502,12 +1502,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 90 (5.24)}
   text: Forms when Moon, Mars, Jupiter and Venus share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब चन्द्र, मंगल, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब चंद्र, मंगल, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_moon_mars_jupiter_saturn
   name: Moon-Mars-Jupiter-Saturn conjunction (chaturgraha)
-  name_hi: चन्द्र-मंगल-गुरु-शनि युति (चतुर्ग्रह)
+  name_hi: चंद्र-मंगल-गुरु-शनि युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1528,12 +1528,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 90 (5.25)}
   text: Forms when Moon, Mars, Jupiter and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब चन्द्र, मंगल, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब चंद्र, मंगल, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_moon_mars_venus_saturn
   name: Moon-Mars-Venus-Saturn conjunction (chaturgraha)
-  name_hi: चन्द्र-मंगल-शुक्र-शनि युति (चतुर्ग्रह)
+  name_hi: चंद्र-मंगल-शुक्र-शनि युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1554,12 +1554,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 90 (5.26)}
   text: Forms when Moon, Mars, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब चन्द्र, मंगल, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब चंद्र, मंगल, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_moon_mercury_jupiter_venus
   name: Moon-Mercury-Jupiter-Venus conjunction (chaturgraha)
-  name_hi: चन्द्र-बुध-गुरु-शुक्र युति (चतुर्ग्रह)
+  name_hi: चंद्र-बुध-गुरु-शुक्र युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1580,12 +1580,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 90 (5.27)}
   text: Forms when Moon, Mercury, Jupiter and Venus share a single sign and none of the remaining Sun-to-Saturn grahas is
     placed there.
-  text_hi: जब चन्द्र, बुध, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब चंद्र, बुध, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_moon_mercury_jupiter_saturn
   name: Moon-Mercury-Jupiter-Saturn conjunction (chaturgraha)
-  name_hi: चन्द्र-बुध-गुरु-शनि युति (चतुर्ग्रह)
+  name_hi: चंद्र-बुध-गुरु-शनि युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1606,12 +1606,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 90 (5.28)}
   text: Forms when Moon, Mercury, Jupiter and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is
     placed there.
-  text_hi: जब चन्द्र, बुध, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब चंद्र, बुध, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_moon_mercury_venus_saturn
   name: Moon-Mercury-Venus-Saturn conjunction (chaturgraha)
-  name_hi: चन्द्र-बुध-शुक्र-शनि युति (चतुर्ग्रह)
+  name_hi: चंद्र-बुध-शुक्र-शनि युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1632,12 +1632,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 91 (5.29)}
   text: Forms when Moon, Mercury, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब चन्द्र, बुध, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब चंद्र, बुध, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_moon_jupiter_venus_saturn
   name: Moon-Jupiter-Venus-Saturn conjunction (chaturgraha)
-  name_hi: चन्द्र-गुरु-शुक्र-शनि युति (चतुर्ग्रह)
+  name_hi: चंद्र-गुरु-शुक्र-शनि युति (चतुर्ग्रह)
   category: chaturgraha
   classical: true
   tier: primary
@@ -1658,7 +1658,7 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 91 (5.30)}
   text: Forms when Moon, Jupiter, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is placed
     there.
-  text_hi: जब चन्द्र, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
+  text_hi: जब चंद्र, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित न हो,
     तब यह योग बनता है।
   hi_status: draft
 - id: chaturgraha_mars_mercury_jupiter_venus
@@ -1793,7 +1793,7 @@
   hi_status: draft
 - id: panchagraha_sun_moon_mars_mercury_jupiter
   name: Sun-Moon-Mars-Mercury-Jupiter conjunction (panchagraha)
-  name_hi: सूर्य-चन्द्र-मंगल-बुध-गुरु युति (पंचग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-बुध-गुरु युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -1814,12 +1814,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 92 (6.1)}
   text: Forms when Sun, Moon, Mars, Mercury and Jupiter share a single sign and none of the remaining Sun-to-Saturn grahas
     is placed there.
-  text_hi: जब सूर्य, चन्द्र, मंगल, बुध और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब सूर्य, चंद्र, मंगल, बुध और गुरु एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_sun_moon_mars_mercury_venus
   name: Sun-Moon-Mars-Mercury-Venus conjunction (panchagraha)
-  name_hi: सूर्य-चन्द्र-मंगल-बुध-शुक्र युति (पंचग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-बुध-शुक्र युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -1840,12 +1840,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 92 (6.2)}
   text: Forms when Sun, Moon, Mars, Mercury and Venus share a single sign and none of the remaining Sun-to-Saturn grahas is
     placed there.
-  text_hi: जब सूर्य, चन्द्र, मंगल, बुध और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब सूर्य, चंद्र, मंगल, बुध और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_sun_moon_mars_mercury_saturn
   name: Sun-Moon-Mars-Mercury-Saturn conjunction (panchagraha)
-  name_hi: सूर्य-चन्द्र-मंगल-बुध-शनि युति (पंचग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-बुध-शनि युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -1866,12 +1866,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 92 (6.3)}
   text: Forms when Sun, Moon, Mars, Mercury and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas
     is placed there.
-  text_hi: जब सूर्य, चन्द्र, मंगल, बुध और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब सूर्य, चंद्र, मंगल, बुध और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_sun_moon_mars_jupiter_venus
   name: Sun-Moon-Mars-Jupiter-Venus conjunction (panchagraha)
-  name_hi: सूर्य-चन्द्र-मंगल-गुरु-शुक्र युति (पंचग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-गुरु-शुक्र युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -1892,12 +1892,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 92 (6.4)}
   text: Forms when Sun, Moon, Mars, Jupiter and Venus share a single sign and none of the remaining Sun-to-Saturn grahas is
     placed there.
-  text_hi: जब सूर्य, चन्द्र, मंगल, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब सूर्य, चंद्र, मंगल, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_sun_moon_mars_jupiter_saturn
   name: Sun-Moon-Mars-Jupiter-Saturn conjunction (panchagraha)
-  name_hi: सूर्य-चन्द्र-मंगल-गुरु-शनि युति (पंचग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-गुरु-शनि युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -1918,12 +1918,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 92 (6.5)}
   text: Forms when Sun, Moon, Mars, Jupiter and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas
     is placed there.
-  text_hi: जब सूर्य, चन्द्र, मंगल, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब सूर्य, चंद्र, मंगल, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_sun_moon_mars_venus_saturn
   name: Sun-Moon-Mars-Venus-Saturn conjunction (panchagraha)
-  name_hi: सूर्य-चन्द्र-मंगल-शुक्र-शनि युति (पंचग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-शुक्र-शनि युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -1944,12 +1944,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 92 (6.6)}
   text: Forms when Sun, Moon, Mars, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas is
     placed there.
-  text_hi: जब सूर्य, चन्द्र, मंगल, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब सूर्य, चंद्र, मंगल, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_sun_moon_mercury_jupiter_venus
   name: Sun-Moon-Mercury-Jupiter-Venus conjunction (panchagraha)
-  name_hi: सूर्य-चन्द्र-बुध-गुरु-शुक्र युति (पंचग्रह)
+  name_hi: सूर्य-चंद्र-बुध-गुरु-शुक्र युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -1970,12 +1970,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 92 (6.7)}
   text: Forms when Sun, Moon, Mercury, Jupiter and Venus share a single sign and none of the remaining Sun-to-Saturn grahas
     is placed there.
-  text_hi: जब सूर्य, चन्द्र, बुध, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब सूर्य, चंद्र, बुध, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_sun_moon_mercury_jupiter_saturn
   name: Sun-Moon-Mercury-Jupiter-Saturn conjunction (panchagraha)
-  name_hi: सूर्य-चन्द्र-बुध-गुरु-शनि युति (पंचग्रह)
+  name_hi: सूर्य-चंद्र-बुध-गुरु-शनि युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -1996,12 +1996,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 92 (6.8)}
   text: Forms when Sun, Moon, Mercury, Jupiter and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas
     is placed there.
-  text_hi: जब सूर्य, चन्द्र, बुध, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब सूर्य, चंद्र, बुध, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_sun_moon_mercury_venus_saturn
   name: Sun-Moon-Mercury-Venus-Saturn conjunction (panchagraha)
-  name_hi: सूर्य-चन्द्र-बुध-शुक्र-शनि युति (पंचग्रह)
+  name_hi: सूर्य-चंद्र-बुध-शुक्र-शनि युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -2022,12 +2022,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 93 (6.9)}
   text: Forms when Sun, Moon, Mercury, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas
     is placed there.
-  text_hi: जब सूर्य, चन्द्र, बुध, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब सूर्य, चंद्र, बुध, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_sun_moon_jupiter_venus_saturn
   name: Sun-Moon-Jupiter-Venus-Saturn conjunction (panchagraha)
-  name_hi: सूर्य-चन्द्र-गुरु-शुक्र-शनि युति (पंचग्रह)
+  name_hi: सूर्य-चंद्र-गुरु-शुक्र-शनि युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -2048,7 +2048,7 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 93 (6.10)}
   text: Forms when Sun, Moon, Jupiter, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas
     is placed there.
-  text_hi: जब सूर्य, चन्द्र, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब सूर्य, चंद्र, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_sun_mars_mercury_jupiter_venus
@@ -2183,7 +2183,7 @@
   hi_status: draft
 - id: panchagraha_moon_mars_mercury_jupiter_venus
   name: Moon-Mars-Mercury-Jupiter-Venus conjunction (panchagraha)
-  name_hi: चन्द्र-मंगल-बुध-गुरु-शुक्र युति (पंचग्रह)
+  name_hi: चंद्र-मंगल-बुध-गुरु-शुक्र युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -2204,12 +2204,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 93 (6.16)}
   text: Forms when Moon, Mars, Mercury, Jupiter and Venus share a single sign and none of the remaining Sun-to-Saturn grahas
     is placed there.
-  text_hi: जब चन्द्र, मंगल, बुध, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब चंद्र, मंगल, बुध, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_moon_mars_mercury_jupiter_saturn
   name: Moon-Mars-Mercury-Jupiter-Saturn conjunction (panchagraha)
-  name_hi: चन्द्र-मंगल-बुध-गुरु-शनि युति (पंचग्रह)
+  name_hi: चंद्र-मंगल-बुध-गुरु-शनि युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -2230,12 +2230,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 94 (6.17)}
   text: Forms when Moon, Mars, Mercury, Jupiter and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas
     is placed there.
-  text_hi: जब चन्द्र, मंगल, बुध, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब चंद्र, मंगल, बुध, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_moon_mars_mercury_venus_saturn
   name: Moon-Mars-Mercury-Venus-Saturn conjunction (panchagraha)
-  name_hi: चन्द्र-मंगल-बुध-शुक्र-शनि युति (पंचग्रह)
+  name_hi: चंद्र-मंगल-बुध-शुक्र-शनि युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -2256,12 +2256,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 94 (6.18)}
   text: Forms when Moon, Mars, Mercury, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas
     is placed there.
-  text_hi: जब चन्द्र, मंगल, बुध, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब चंद्र, मंगल, बुध, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_moon_mars_jupiter_venus_saturn
   name: Moon-Mars-Jupiter-Venus-Saturn conjunction (panchagraha)
-  name_hi: चन्द्र-मंगल-गुरु-शुक्र-शनि युति (पंचग्रह)
+  name_hi: चंद्र-मंगल-गुरु-शुक्र-शनि युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -2282,12 +2282,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 94 (6.19)}
   text: Forms when Moon, Mars, Jupiter, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas
     is placed there.
-  text_hi: जब चन्द्र, मंगल, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब चंद्र, मंगल, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: panchagraha_moon_mercury_jupiter_venus_saturn
   name: Moon-Mercury-Jupiter-Venus-Saturn conjunction (panchagraha)
-  name_hi: चन्द्र-बुध-गुरु-शुक्र-शनि युति (पंचग्रह)
+  name_hi: चंद्र-बुध-गुरु-शुक्र-शनि युति (पंचग्रह)
   category: panchagraha
   classical: true
   tier: primary
@@ -2308,12 +2308,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 94 (6.20)}
   text: Forms when Moon, Mercury, Jupiter, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas
     is placed there.
-  text_hi: जब चन्द्र, बुध, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
+  text_hi: जब चंद्र, बुध, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ स्थित
     न हो, तब यह योग बनता है।
   hi_status: draft
 - id: shadgraha_sun_moon_mars_mercury_jupiter_venus
   name: Sun-Moon-Mars-Mercury-Jupiter-Venus conjunction (shadgraha)
-  name_hi: सूर्य-चन्द्र-मंगल-बुध-गुरु-शुक्र युति (षड्ग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-बुध-गुरु-शुक्र युति (षड्ग्रह)
   category: shadgraha
   classical: true
   tier: primary
@@ -2334,12 +2334,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 94 (7.1)}
   text: Forms when Sun, Moon, Mars, Mercury, Jupiter and Venus share a single sign and none of the remaining Sun-to-Saturn
     grahas is placed there.
-  text_hi: जब सूर्य, चन्द्र, मंगल, बुध, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ
+  text_hi: जब सूर्य, चंद्र, मंगल, बुध, गुरु और शुक्र एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ
     स्थित न हो, तब यह योग बनता है।
   hi_status: draft
 - id: shadgraha_sun_moon_mars_mercury_jupiter_saturn
   name: Sun-Moon-Mars-Mercury-Jupiter-Saturn conjunction (shadgraha)
-  name_hi: सूर्य-चन्द्र-मंगल-बुध-गुरु-शनि युति (षड्ग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-बुध-गुरु-शनि युति (षड्ग्रह)
   category: shadgraha
   classical: true
   tier: primary
@@ -2360,12 +2360,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 94 (7.2)}
   text: Forms when Sun, Moon, Mars, Mercury, Jupiter and Saturn share a single sign and none of the remaining Sun-to-Saturn
     grahas is placed there.
-  text_hi: जब सूर्य, चन्द्र, मंगल, बुध, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ
+  text_hi: जब सूर्य, चंद्र, मंगल, बुध, गुरु और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ
     स्थित न हो, तब यह योग बनता है।
   hi_status: draft
 - id: shadgraha_sun_moon_mars_mercury_venus_saturn
   name: Sun-Moon-Mars-Mercury-Venus-Saturn conjunction (shadgraha)
-  name_hi: सूर्य-चन्द्र-मंगल-बुध-शुक्र-शनि युति (षड्ग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-बुध-शुक्र-शनि युति (षड्ग्रह)
   category: shadgraha
   classical: true
   tier: primary
@@ -2386,12 +2386,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 95 (7.3)}
   text: Forms when Sun, Moon, Mars, Mercury, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn
     grahas is placed there.
-  text_hi: जब सूर्य, चन्द्र, मंगल, बुध, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ
+  text_hi: जब सूर्य, चंद्र, मंगल, बुध, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ
     स्थित न हो, तब यह योग बनता है।
   hi_status: draft
 - id: shadgraha_sun_moon_mars_jupiter_venus_saturn
   name: Sun-Moon-Mars-Jupiter-Venus-Saturn conjunction (shadgraha)
-  name_hi: सूर्य-चन्द्र-मंगल-गुरु-शुक्र-शनि युति (षड्ग्रह)
+  name_hi: सूर्य-चंद्र-मंगल-गुरु-शुक्र-शनि युति (षड्ग्रह)
   category: shadgraha
   classical: true
   tier: primary
@@ -2412,12 +2412,12 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 95 (7.4)}
   text: Forms when Sun, Moon, Mars, Jupiter, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn
     grahas is placed there.
-  text_hi: जब सूर्य, चन्द्र, मंगल, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ
+  text_hi: जब सूर्य, चंद्र, मंगल, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ
     स्थित न हो, तब यह योग बनता है।
   hi_status: draft
 - id: shadgraha_sun_moon_mercury_jupiter_venus_saturn
   name: Sun-Moon-Mercury-Jupiter-Venus-Saturn conjunction (shadgraha)
-  name_hi: सूर्य-चन्द्र-बुध-गुरु-शुक्र-शनि युति (षड्ग्रह)
+  name_hi: सूर्य-चंद्र-बुध-गुरु-शुक्र-शनि युति (षड्ग्रह)
   category: shadgraha
   classical: true
   tier: primary
@@ -2438,7 +2438,7 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 95 (7.5)}
   text: Forms when Sun, Moon, Mercury, Jupiter, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn
     grahas is placed there.
-  text_hi: जब सूर्य, चन्द्र, बुध, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ
+  text_hi: जब सूर्य, चंद्र, बुध, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ
     स्थित न हो, तब यह योग बनता है।
   hi_status: draft
 - id: shadgraha_sun_mars_mercury_jupiter_venus_saturn
@@ -2469,7 +2469,7 @@
   hi_status: draft
 - id: shadgraha_moon_mars_mercury_jupiter_venus_saturn
   name: Moon-Mars-Mercury-Jupiter-Venus-Saturn conjunction (shadgraha)
-  name_hi: चन्द्र-मंगल-बुध-गुरु-शुक्र-शनि युति (षड्ग्रह)
+  name_hi: चंद्र-मंगल-बुध-गुरु-शुक्र-शनि युति (षड्ग्रह)
   category: shadgraha
   classical: true
   tier: primary
@@ -2490,6 +2490,6 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 95 (7.7)}
   text: Forms when Moon, Mars, Mercury, Jupiter, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn
     grahas is placed there.
-  text_hi: जब चन्द्र, मंगल, बुध, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ
+  text_hi: जब चंद्र, मंगल, बुध, गुरु, शुक्र और शनि एक ही राशि में हों और सूर्य से शनि तक के शेष ग्रहों में से कोई भी वहाँ
     स्थित न हो, तब यह योग बनता है।
   hi_status: draft

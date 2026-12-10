@@ -61,7 +61,7 @@ Widget ashtakavargaView(Focused f) => AshtakavargaView(key: _key('akv', f.natal)
 Widget jaiminiView(Focused f) => JaiminiView(key: _key('jaimini', f.natal), input: _input(f.natal));
 
 /// KP: Placidus always, its own ayanamsa choice (KP New by default), the node from the chart's profile. Horary
-/// questions are judged at the home place (KSK: the judging astrologer's latitude, KP_SOURCES §7), else the chart's,
+/// questions are judged at the home place (KSK: the judging astrologer's latitude), else the chart's,
 /// and logged per chart in [db].
 Widget kpView(Focused f, [ChartDb? db]) {
   final r = f.natal.rec;
@@ -102,7 +102,7 @@ Widget withRules(Focused f, Widget Function(List<RuleItem>) build) {
       sex: switch (n.rec.sex) { 'm' => 'male', 'f' => 'female', _ => null },
       karakaScheme: '${n.profile.options['karakas']}', upapadaRule: 'a12', ayanamsa: n.profile.ayanamsa,
       trueNode: n.profile.trueNode);
-  // keyed by chart: a switch never shows the previous chart's rules while the new ones compute (review P1-7)
+  // keyed by chart: a switch never shows the previous chart's rules while the new ones compute
   return Slow<List<RuleItem>>(key: ValueKey('rules ${n.rec.id}'), args: ('rules', b, o), call: () => chartRules(birth: b, options: o), builder: build);
 }
 

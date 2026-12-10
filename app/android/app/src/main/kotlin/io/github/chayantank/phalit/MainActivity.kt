@@ -1,4 +1,4 @@
-package org.kundli.app
+package io.github.chayantank.phalit
 
 import io.flutter.embedding.android.FlutterActivity
 

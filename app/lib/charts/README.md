@@ -34,9 +34,9 @@ KundliChart(
   chart uses, for the panel title; `ChartCaption` is the settings line under the chart.
 - **Size**: u = side / 100. Abbreviation 4.2u clamped to 12–24 px (Devanagari 1.08×) times the `MediaQuery`
   text scale; sign numbers max(11 px, 2.6u), muted; degrees only on charts ≥ 260 px.
-- **One size per chart** (UX review r2 F-20): a crowded house first drops its degrees at the chart's size; the
+- **One size per chart**: a crowded house first drops its degrees at the chart's size; the
   chart then takes the size the most crowded house needs, at least 12 px, and only a house that cannot fit even
-  that shrinks further. Labels are kept inside the chart square, 2 px in (small varga thumbnails, F-4).
+  that shrinks further. Labels are kept inside the chart square, 2 px in (small varga thumbnails).
 - **Crowding**: up to 4 bodies in one column, 5+ in two. Each cell has a family of candidate boxes inside its
   polygon; the block shrinks to 0.8× in the base column count, then may use up to 4 columns while shrinking
   further. A cell that would go below 8.5 px with degrees drops its degrees (they stay in Semantics and the
@@ -62,7 +62,7 @@ fonts through `test/flutter_test_config.dart`.
 | Style | Fixed | Layout |
 |---|---|---|
 | North | houses | Square with both diagonals and the inner diamond. House 1 is the top diamond. Houses run counter-clockwise: 2 is the top-left triangle and 4 the left diamond. Each house shows its sign number (1 = Aries) near its inner corner. |
-| South | signs | 4×4 ring. Pisces top-left, Aries next to it, signs clockwise. Same table as the spike in `lib/main.dart` (`southCells`). The lagna cell is marked. |
+| South | signs | 4×4 ring. Pisces top-left, Aries next to it, signs clockwise. Same table as `southCells` in `chart_geometry.dart`. The lagna cell is marked. |
 | East | signs | 3×3 frame. Aries top-centre, signs anti-clockwise. Each corner square is split by a diagonal from the outer corner into two signs: Taurus is the top-left upper triangle, Gemini the top-left lower, Cancer the left-centre cell, and so on to Pisces in the top-right upper triangle. The centre holds the title. |
 
 Sources:
@@ -73,9 +73,9 @@ Sources:
 - onlinejyotish.com chart style guide: https://www.onlinejyotish.com/horo/kundali-chart-styles-help.php.
   East is a "square 3×3 frame with divided corner cells … sign-fixed with Aries in the top-centre cell".
   The same page gives an **Odia variant with Aries bottom-centre**, which is not implemented.
-- (Secondary, seen only in search excerpts) Sri Deva Sthanam, "Hindu astrology, a summary": https://sanskrit.org/hindu-astrology-a-summary/. The
+- (Secondary) Sri Deva Sthanam, "Hindu astrology, a summary": https://sanskrit.org/hindu-astrology-a-summary/. The
   Bengali chart is read counter-clockwise and the South Indian chart clockwise.
-- (Secondary, seen only in search excerpts) Banglapedia, "Horoscope": https://en.banglapedia.org/index.php/Horoscope. In Bengal, Aries is always
+- (Secondary) Banglapedia, "Horoscope": https://en.banglapedia.org/index.php/Horoscope. In Bengal, Aries is always
   on top and the lagna moves.
 
 `test/charts/chart_geometry_test.dart` checks these placements. The sign order around each chart is

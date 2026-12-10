@@ -54,7 +54,7 @@ final withTransits = ChartData(
   ],
 );
 
-/// The design spec's §6 sample (its test native, "Asha Verma"): Libra lagna, four bodies in Cancer, two transits.
+/// The reference sample chart (a made-up native, "Asha Verma"): Libra lagna, four bodies in Cancer, two transits.
 const specChart = ChartData(
   ascendantSign: 6,
   ascendantDegree: 29.7153,

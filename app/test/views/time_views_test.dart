@@ -2,7 +2,7 @@
 //   CARGO_PROFILE_RELEASE_STRIP=false cargo build --release   (Xcode 27 strip corrupts the dylib)
 // Expected values come from an independent reference implementation for
 // 2000-01-01 12:00 UT, 13.0 N 77.58 E, Lahiri, Asia/Kolkata, time cursor 2026-12-07 12:00 IST.
-// Renders: `flutter test --update-goldens test/views` writes docs/views_time_*.png.
+// Renders: `flutter test --update-goldens test/views` writes test/goldens/views_time_*.png.
 import 'dart:io';
 
 import 'package:app/l10n/app_localizations.dart';
@@ -59,7 +59,7 @@ void main() {
   testWidgets('dasha: Vimshottari tree, now path and balance', (t) async {
     DateTime? jumped;
     await show(t, DashaView(chart: chart, cursor: cursor, onCursor: (d) => jumped = d), size: const Size(1400, 900));
-    // UX review r2 F-11: one line over the tree; running rows on the now background with "now"; one length format;
+    // one line over the tree; running rows on the now background with "now"; one length format;
     // the jump buttons on the running and the hovered rows only; Saura named, its days in the tooltip
     expect(find.text('Balance at birth: Rahu 0 y 8 m 17 d · Time zone IST'), findsOneWidget);
     expect(find.text('Sa › Su › Ra › Sa › Ju'), findsNothing);
@@ -74,7 +74,7 @@ void main() {
     expect(find.bySemanticsLabel('Mahadasha Rahu, 19-09-1982 10:32 to 18-09-2000 19:10, collapsed'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('^Mahadasha Saturn, 18-09-2016 16:11 to 19-09-2035 06:37, ')), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp(r'^Mahadasha Saturn, .* running now, expanded$')), findsOneWidget);
-    await expectLater(find.byType(DashaView), matchesGoldenFile('../../../docs/views_time_dasha.png'));
+    await expectLater(find.byType(DashaView), matchesGoldenFile('../goldens/views_time_dasha.png'));
     final mouse = await t.createGesture(kind: PointerDeviceKind.mouse);
     await mouse.addPointer(location: Offset.zero);
     addTearDown(mouse.removePointer);
@@ -89,7 +89,7 @@ void main() {
     expect(find.bySemanticsLabel('Prana Jupiter, 07-12-2026 08:36 to 08-12-2026 10:58, running now'), findsOneWidget);
   });
 
-  testWidgets('dasha timeline (G15): a row per lord, now line, events, a click moves the cursor', (t) async {
+  testWidgets('dasha timeline: a row per lord, now line, events, a click moves the cursor', (t) async {
     DateTime? picked;
     await show(t, DashaView(chart: chart, cursor: cursor, onCursor: (d) => picked = d,
         events: [(DateTime.utc(2015, 2, 14), 'Marriage')]), size: const Size(1400, 900));
@@ -101,7 +101,7 @@ void main() {
     expect(find.descendant(of: tl, matching: find.bySemanticsLabel(RegExp(r'^Rahu, 19-09-1982 to 18-09-2000$'))),
         findsOneWidget);
     expect(find.descendant(of: tl, matching: find.byType(NowMark)), findsOneWidget);
-    // F-11: the decade axis over the bars, the lord inside a wide bar
+    // the decade axis over the bars, the lord inside a wide bar
     expect(t.getTopLeft(find.descendant(of: tl, matching: find.text('2000'))).dy,
         lessThan(t.getTopLeft(find.descendant(of: tl, matching: find.text('Ra')).first).dy));
     expect(find.descendant(of: find.byTooltip(RegExp(r'^Rahu: 19-09-1982')), matching: find.text('Ra')), findsOneWidget);
@@ -142,8 +142,8 @@ void main() {
 
   testWidgets('dasha: other systems and compact phone table', (t) async {
     await show(t, DashaView(chart: chart, cursor: cursor, system: 'yogini'), size: const Size(400, 800));
-    expect(text('30-01-1998 – 30-01-2000'), findsOneWidget); // Yogini: Sun first (Python 1998-01-30 06:01 IST)
-    await expectLater(find.byType(DashaView), matchesGoldenFile('../../../docs/views_time_dasha_phone.png'));
+    expect(text('30-01-1998 – 30-01-2000'), findsOneWidget); // Yogini: Sun first (reference: 1998-01-30 06:01 IST)
+    await expectLater(find.byType(DashaView), matchesGoldenFile('../goldens/views_time_dasha_phone.png'));
     await show(t, DashaView(key: const ValueKey('kc'), chart: chart, cursor: cursor, system: 'kalachakra'));
     expect(text('Ashwini group, pada 4, full span 86 years'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp(r'^Mahadasha Cancer, ')), findsOneWidget); // a sign as the lord
@@ -157,8 +157,8 @@ void main() {
   testWidgets('transits: positions, verdicts, Saturn, ingresses', (t) async {
     await show(t, TransitView(chart: chart, cursor: cursor));
     expect(find.bySemanticsLabel(RegExp(r'^Saturn Retrograde, Pisces 13°42′,')), findsOneWidget); // Saturn 343.7078
-    expect(find.text('Sa ℞'), findsOneWidget); // F-5, F-12: ℞ in the planet cell
-    expect(find.byType(StatusTag), findsNWidgets(3)); // F-29: verdicts are words, only the Saturn card has tags
+    expect(find.text('Sa ℞'), findsOneWidget); // ℞ in the planet cell
+    expect(find.byType(StatusTag), findsNWidgets(3)); // verdicts are words, only the Saturn card has tags
     expect(find.bySemanticsLabel(RegExp(r'^Mars, Leo 9°54′,')), findsOneWidget); // Mars 129.9048
     expect(find.text('Vishakha 4'), findsOneWidget); // Moon 211.404; glossary label, not the engine's "Visakha"
     expect(find.text('house 5, clear'), findsNWidgets(2)); // Mars and Mercury: vedha place 5, nobody there
@@ -175,7 +175,7 @@ void main() {
     expect([for (final r in v.rows) r.sav], [30, 30, 34, 30, 34, 29, 29, 21, 26]);
     expect([for (final r in v.rows) r.bindus], [4, 3, 3, 8, 6, 5, 4, null, null]);
     expect(v.rows[6].houseFromLagna, 10);
-    await expectLater(find.byType(TransitView), matchesGoldenFile('../../../docs/views_time_transits.png'));
+    await expectLater(find.byType(TransitView), matchesGoldenFile('../goldens/views_time_transits.png'));
   });
 
   testWidgets('panchang: limbs, sunrise and kalas in local time', (t) async {
@@ -195,10 +195,10 @@ void main() {
     expect(text('Karttika, Amanta'), findsOneWidget);
     expect(text('Parabhava, Saka 1948 expired'), findsOneWidget);
     expect(find.bySemanticsLabel('Rahu kalam: 07:55 – 09:20'), findsOneWidget);
-    // Python 12:10:59.6 truncates to 12:10; the engine's wall clock rounds to the second
+    // the reference time 12:10:59.6 truncates to 12:10; the engine's wall clock rounds to the second
     expect(find.bySemanticsLabel('Yamagandam: 10:45 – 12:11'), findsOneWidget);
     expect(find.bySemanticsLabel('Gulika kalam: 13:36 – 15:01'), findsOneWidget);
-    await expectLater(find.byType(PanchangView), matchesGoldenFile('../../../docs/views_time_panchang.png'));
+    await expectLater(find.byType(PanchangView), matchesGoldenFile('../goldens/views_time_panchang.png'));
   });
 
   testWidgets('Hindi: names from the glossary, no English left', (t) async {
@@ -207,7 +207,7 @@ void main() {
     expect(find.bySemanticsLabel('तिथि: चतुर्दशी, कृष्ण पक्ष – 08-12-2026 04:13'), findsOneWidget);
     expect(text('कार्तिक'), findsOneWidget);
     expect(latinWords(t), isEmpty);
-    await expectLater(find.byType(PanchangView), matchesGoldenFile('../../../docs/views_time_panchang_hi.png'));
+    await expectLater(find.byType(PanchangView), matchesGoldenFile('../goldens/views_time_panchang_hi.png'));
     await show(t, DashaView(chart: chart, cursor: cursor), hindi: true);
     expect(latinWords(t), isEmpty);
     await show(t, DashaView(key: const ValueKey('kc'), chart: chart, cursor: cursor, system: 'kalachakra'), hindi: true);

@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 /// [chartPhal]): the lagna, each planet in its house and sign, each house with its lord, the running dasha and the next
 /// antardashas, then the transits from the natal Moon at the time cursor; the Moon's nakshatra after the lagna. Under each heading: the general reading, then what supports, what to watch (with a fixed word when the
 /// texts give both), then timing; a conditional reading first says which chart facts make it apply. Sensitive readings
-/// are shown by default with a chip to hide them, as in the rules browser (decision 11).
+/// are shown by default with a chip to hide them, as in the rules browser.
 class PhalView extends StatefulWidget {
   const PhalView({super.key, required this.groups, required this.date});
   final List<PhalGroup> groups;

@@ -62,7 +62,7 @@ void main() {
           ]),
         ));
         if (touch) {
-          // decision K: 48 dp targets, 44 dp rows on touch
+          // 48 dp targets, 44 dp rows on touch
           expect(t.getSize(find.byType(FilledButton).first).height, greaterThanOrEqualTo(48));
           expect(t.getSize(find.byType(IconButton).first).height, greaterThanOrEqualTo(48));
           expect(t.getSize(find.byType(SegmentedButton<int>).first).height, greaterThanOrEqualTo(48));

@@ -6,7 +6,7 @@ import '../settings/profiles.dart';
 import '../ui/ui.dart';
 import 'panels.dart';
 
-/// Compare (design 3.17, research 3.6): the focused chart A beside B, another open chart or the same chart under
+/// Compare: the focused chart A beside B, another open chart or the same chart under
 /// another profile. Both follow the shell's time cursor. Side by side, or B's planets in A's houses (bi-wheel);
 /// a table of positions and the running dasha, rows that differ in bold, "differences only" hides the rest.
 class ComparePane extends StatefulWidget {

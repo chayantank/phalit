@@ -69,7 +69,7 @@ class _KpViewState extends State<KpView> {
 
   /// The KP settings: houses (locked), node (the chart profile's) and the seven the user picks.
   List<Widget> settings(L l, String aya, void Function(VoidCallback) set) => [
-    // KP_SOURCES §1: KP New (Balachandran) and KP Old (Lang) are the KP formulas we have; Lahiri for those who use it
+    // KP New (Balachandran) and KP Old (Lang) are the KP ayanamsas with a published formula; Lahiri for those who use it
     OptionChip(label: '${l.ayanamsa} $aya', value: ayanamsa, items: ayanamsas(l), onChanged: (v) => set(() => ayanamsa = v)),
     LockedChip('${l.houses} ${l.shellHousesPlacidus}'),
     LockedChip('${l.node} ${nodeName(l)}', tip: l.kpNodeFromProfile),
@@ -87,7 +87,7 @@ class _KpViewState extends State<KpView> {
 
   Widget hero(L l, String aya, {double? jd, double? lat, double? lon}) {
     final now = widget.onCursor;
-    // UX review 2 (F-2): the chips folded into one muted line; ⚙ opens them all
+    // the chips folded into one muted line; ⚙ opens them all
     final line = [
       '${ayanamsas(l)[ayanamsa]} $aya', l.shellHousesPlacidus, '${l.node} ${nodeName(l)}',
       '${l.kpRpOrder} ${rpOrder == 'ksk' ? l.kpKsk : l.kpPopular}', if (level5) l.kpLevel5Toggle,
@@ -143,7 +143,7 @@ class _KpViewState extends State<KpView> {
   void saveHorary(double jd) {
     final v = verdict;
     final q = questionText.text.trim();
-    // design 3.11: a horary chart in the folder Horary; name and folder are stored data (English), not UI text
+    // a horary chart in the folder Horary; name and folder are stored data (English), not UI text
     final c = ChartRecord.fromJson(widget.horaryRecord!(jd).toJson()
       ..['name'] = 'Horary $horary${q.isEmpty ? '' : ': $q'}'
       ..['folder'] = 'Horary');

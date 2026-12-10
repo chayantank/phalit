@@ -16,7 +16,7 @@
       houses_b: [5, 9]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '34.13'}
-  - {book: Laghu Parashari, ref: ''}
+  - {book: Laghu Parashari, ref: 'v.20 (ch.3)'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 99}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIII p. 60; ch. XVI p. 75; ch. XVII pp. 79-81}
   - {book: Brihat Parashara Hora Shastra (Mishra numbering), ref: '32.13, 32.30-31 (34.13, 34.33-34 in Santhanam''s numbering)'}
@@ -39,7 +39,7 @@
       kinds: [conjunction, mutual_aspect, exchange]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 41.28 (general form); 34.11-12 differs}
-  - {book: Laghu Parashari, ref: ''}
+  - {book: Laghu Parashari, ref: 'v.14-15 (ch.3)'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 100}
   text: An angle lord and a trine lord are conjunct, in mutual aspect, or in sign exchange.
   text_hi: किसी केंद्र का स्वामी और किसी त्रिकोण का स्वामी युति में हों, परस्पर दृष्टि में हों, या राशि परिवर्तन में हों।
@@ -57,10 +57,9 @@
   condition:
     lord_in: {lord_of: 6, from: lagna, in: dusthana}
   source:
-  - {book: Uttara Kalamrita, ref: ''}
   - {book: Phaladeepika, ref: 6.57 (effects 6.63; lord branch only)}
   text: Lord of the 6th placed in a dusthana (6th, 8th or 12th).
-  text_hi: छठे भाव का स्वामी किसी दुःस्थान (छठा, आठवाँ या बारहवाँ भाव) में स्थित हो।
+  text_hi: षष्ठेश किसी दुःस्थान (छठा, आठवाँ या बारहवाँ भाव) में स्थित हो।
   hi_status: draft
 - id: sarala
   name: Sarala Yoga (Viparita Raja)
@@ -75,10 +74,9 @@
   condition:
     lord_in: {lord_of: 8, from: lagna, in: dusthana}
   source:
-  - {book: Uttara Kalamrita, ref: ''}
   - {book: Phaladeepika, ref: 6.57 (effects 6.65; lord branch only)}
   text: Lord of the 8th placed in a dusthana (6th, 8th or 12th).
-  text_hi: आठवें भाव का स्वामी किसी दुःस्थान (छठा, आठवाँ या बारहवाँ भाव) में स्थित हो।
+  text_hi: अष्टमेश किसी दुःस्थान (छठा, आठवाँ या बारहवाँ भाव) में स्थित हो।
   hi_status: draft
 - id: vimala
   name: Vimala Yoga (Viparita Raja)
@@ -93,10 +91,9 @@
   condition:
     lord_in: {lord_of: 12, from: lagna, in: dusthana}
   source:
-  - {book: Uttara Kalamrita, ref: ''}
   - {book: Phaladeepika, ref: 6.57 (effects 6.69; lord branch only)}
   text: Lord of the 12th placed in a dusthana (6th, 8th or 12th).
-  text_hi: बारहवें भाव का स्वामी किसी दुःस्थान (छठा, आठवाँ या बारहवाँ भाव) में स्थित हो।
+  text_hi: द्वादशेश किसी दुःस्थान (छठा, आठवाँ या बारहवाँ भाव) में स्थित हो।
   hi_status: draft
 - id: maha_parivartana
   name: Maha Parivartana Yoga
@@ -134,7 +131,7 @@
   - {book: Phaladeepika, ref: '6.32 (effects 6.33; 66 exchanges: 30 Dainya, 8 Khala, 28 Maha)'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 234}
   text: Lord of the 3rd swaps signs with a lord of any house other than the 6th, 8th or 12th.
-  text_hi: तीसरे भाव का स्वामी छठे, आठवें या बारहवें को छोड़कर किसी अन्य भाव के स्वामी से राशि परिवर्तन करे।
+  text_hi: तृतीयेश छठे, आठवें या बारहवें को छोड़कर किसी अन्य भाव के स्वामी से राशि परिवर्तन करे।
   hi_status: draft
 - id: dainya_parivartana
   name: Dainya Parivartana Yoga
@@ -176,7 +173,6 @@
         planet: jupiter
         in: [own, exalted, friend]
   source:
-  - {book: Jataka Parijata, ref: ''}
   - {book: Phaladeepika, ref: 6.26 (effects 6.27); PD adds Jupiter's strength (variant 1)}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 230}
   text: Jupiter, Venus and Mercury all in angles, trines or the 2nd, with Jupiter in own, exalted or friendly sign.

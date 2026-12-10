@@ -4,7 +4,7 @@ import 'package:app/l10n/terms.dart';
 import 'package:app/settings/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// G21: chart labels in their own language, apart from the UI language.
+/// Chart labels in their own language, apart from the UI language.
 void main() {
   tearDown(() => AppSettings(ChartDb.memory())); // back to "as the UI" for the other tests
 

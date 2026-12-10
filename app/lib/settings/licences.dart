@@ -1,9 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// Where the app's source is published (AGPL-3.0 §13: users get the corresponding source).
-// shortcut: the repository is private until release; make it public (or change this URL) before sharing the app.
-const sourceCodeUrl = 'https://github.com/chayantank/phalit';
+/// Where the app's source is published (AGPL-3.0 §6: whoever receives the app can get the corresponding source).
+/// Release builds pass their tag (`--dart-define=PHALIT_TAG=v1.2.3`) and link to that exact source; other builds
+/// link to the repository.
+const sourceCodeUrl = _tag == '' ? _repo : '$_repo/tree/$_tag';
+const _repo = 'https://github.com/chayantank/phalit';
+const _tag = String.fromEnvironment('PHALIT_TAG');
 
 /// Puts the Rust crates', data and fonts' licences (assets/licenses/third_party_notices.txt, written by
 /// tools/third_party_notices.py) into LicenseRegistry, so showLicensePage lists them next to the pub packages.

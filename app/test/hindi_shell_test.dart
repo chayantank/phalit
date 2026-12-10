@@ -1,5 +1,5 @@
 // Hindi UI on the workspace (every preset, Inspector, settings strip): no English left beyond proper names and
-// technical codes; the command palette finds Roman, Hindi and short codes (P1-9).
+// technical codes; the command palette finds Roman, Hindi and short codes.
 import 'package:app/data/db.dart';
 import 'package:app/settings/app_settings.dart';
 import 'package:app/shell/app.dart';

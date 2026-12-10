@@ -69,7 +69,7 @@ void main() {
     expect(find.byIcon(Icons.chevron_right), findsNothing);
   });
 
-  testWidgets('touch: a sideways drag comes to rest with a whole column at the frozen column (spec 9.1)', (t) async {
+  testWidgets('touch: a sideways drag comes to rest with a whole column at the frozen column', (t) async {
     await t.pumpWidget(MaterialApp(
       theme: buildTheme(Brightness.light, touch: true),
       home: Scaffold(

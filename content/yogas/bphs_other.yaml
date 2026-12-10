@@ -115,8 +115,8 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 108 (first form only; lagna-lord strength)}
   text: Jupiter falls in an angle from the 4th lord, or an own-sign or exalted 4th lord conjoins the 10th lord; lagna lord
     strength is not evaluated.
-  text_hi: चौथे भाव के स्वामी से केंद्र में गुरु हो, या स्वराशि या उच्च का चौथे भाव का स्वामी दसवें भाव के स्वामी से युति
-    करे; लग्न के स्वामी के बल का मूल्यांकन नहीं किया जाता।
+  text_hi: चतुर्थेश से केंद्र में गुरु हो, या स्वराशि या उच्च का चतुर्थेश दशमेश से युति
+    करे; लग्नेश के बल का मूल्यांकन नहीं किया जाता।
   hi_status: draft
 - id: chamara
   name: Chamara Yoga
@@ -163,7 +163,7 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 116}
   text: An exalted lagna lord in an angle receiving Jupiter's aspect, or a pair of natural benefics sharing one of lagna,
     7th, 9th or 10th.
-  text_hi: केंद्र में स्थित उच्च का लग्न का स्वामी जिस पर गुरु की दृष्टि हो, या दो नैसर्गिक शुभ ग्रह एक साथ लग्न, सातवें,
+  text_hi: केंद्र में स्थित उच्च का लग्नेश जिस पर गुरु की दृष्टि हो, या दो नैसर्गिक शुभ ग्रह एक साथ लग्न, सातवें,
     नौवें या दसवें भाव में से किसी एक में।
   hi_status: draft
 - id: shankha
@@ -191,8 +191,8 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 229}
   text: Lords of the 5th and 6th sit in mutual angles, or lagna and 10th lords both occupy movable signs; lagna lord and 9th
     lord strength are not evaluated.
-  text_hi: पाँचवें और छठे भाव के स्वामी परस्पर केंद्र में हों, या लग्न और दसवें भाव के स्वामी दोनों चर राशियों में हों; लग्न
-    के स्वामी और नौवें भाव के स्वामी के बल का मूल्यांकन नहीं किया जाता।
+  text_hi: पंचमेश और षष्ठेश परस्पर केंद्र में हों, या लग्नेश और दशमेश दोनों चर राशियों में हों; लग्न
+    के स्वामी और नवमेश के बल का मूल्यांकन नहीं किया जाता।
   hi_status: draft
 - id: bheri
   name: Bheri Yoga
@@ -235,8 +235,8 @@
   - {book: Brihat Parashara Hora Shastra, ref: 36.15-16}
   text: Planets tenant all of the 12th, 1st, 2nd and 7th, or Venus, Jupiter and the lagna lord all occupy angles; 9th lord
     strength is not evaluated.
-  text_hi: बारहवें, पहले, दूसरे और सातवें, सभी भावों में ग्रह हों, या शुक्र, गुरु और लग्न का स्वामी तीनों केंद्रों में हों;
-    नौवें भाव के स्वामी के बल का मूल्यांकन नहीं किया जाता।
+  text_hi: बारहवें, पहले, दूसरे और सातवें, सभी भावों में ग्रह हों, या शुक्र, गुरु और लग्नेश तीनों केंद्रों में हों;
+    नवमेश के बल का मूल्यांकन नहीं किया जाता।
   hi_status: draft
 - id: shrinatha
   name: Shrinatha Yoga
@@ -263,7 +263,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '36.18'}
   text: Lord of the 7th placed in the 10th, with an exalted 10th lord sharing its sign with the 9th lord.
-  text_hi: सातवें भाव का स्वामी दसवें भाव में हो, और उच्च का दसवें भाव का स्वामी नौवें भाव के स्वामी के साथ एक ही राशि में
+  text_hi: सप्तमेश दसवें भाव में हो, और उच्च का दशमेश नवमेश के साथ एक ही राशि में
     हो।
   hi_status: draft
 - id: sharada
@@ -306,8 +306,8 @@
   - {book: Brihat Parashara Hora Shastra, ref: 36.19-20}
   text: Either 10th lord in 5th, Mercury angular and the Sun in Leo; or, with Mars placed 11th, Jupiter or Mercury occupies
     the 5th or 9th counted from the Moon. Sun's strength is not evaluated.
-  text_hi: या तो दसवें भाव का स्वामी पाँचवें में, बुध केंद्र में और सूर्य सिंह में; या, मंगल के ग्यारहवें भाव में होने पर,
-    गुरु या बुध चन्द्र से गिनने पर पाँचवें या नौवें स्थान में। सूर्य के बल का मूल्यांकन नहीं किया जाता।
+  text_hi: या तो दशमेश पाँचवें में, बुध केंद्र में और सूर्य सिंह में; या, मंगल के ग्यारहवें भाव में होने पर,
+    गुरु या बुध चंद्र से गिनने पर पाँचवें या नौवें स्थान में। सूर्य के बल का मूल्यांकन नहीं किया जाता।
   hi_status: draft
 - id: matsya
   name: Matsya Yoga
@@ -380,7 +380,7 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 227}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 109}
   text: Lords of the 2nd and 9th swap signs while the lagna lord occupies an angle or trine.
-  text_hi: दूसरे और नौवें भाव के स्वामियों में राशि-परिवर्तन हो, जबकि लग्न का स्वामी केंद्र या त्रिकोण में हो।
+  text_hi: दूसरे और नौवें भाव के स्वामियों में राशि-परिवर्तन हो, जबकि लग्नेश केंद्र या त्रिकोण में हो।
   hi_status: draft
 - id: kurma
   name: Kurma Yoga
@@ -584,7 +584,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 36.27-28}
   text: Lord of the 9th in an angle and in its own, moolatrikona or exaltation sign; lagna lord strength is not evaluated.
-  text_hi: नौवें भाव का स्वामी केंद्र में और अपनी स्वराशि, मूलत्रिकोण या उच्च राशि में; लग्न के स्वामी के बल का मूल्यांकन
+  text_hi: नवमेश केंद्र में और अपनी स्वराशि, मूलत्रिकोण या उच्च राशि में; लग्नेश के बल का मूल्यांकन
     नहीं किया जाता।
   hi_status: draft
 - id: kusuma
@@ -616,7 +616,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 36.29-30}
   text: Lagna in a fixed sign, Venus in an angle, Moon in a trine accompanied by a natural benefic, and Saturn in the 10th.
-  text_hi: स्थिर राशि में लग्न, केंद्र में शुक्र, त्रिकोण में किसी नैसर्गिक शुभ ग्रह के साथ चन्द्र, और दसवें भाव में शनि।
+  text_hi: स्थिर राशि में लग्न, केंद्र में शुक्र, त्रिकोण में किसी नैसर्गिक शुभ ग्रह के साथ चंद्र, और दसवें भाव में शनि।
   hi_status: draft
 - id: kalanidhi
   name: Kalanidhi Yoga
@@ -671,7 +671,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 36.35-36}
   text: Counting from the 2nd lord, natural benefics occupy each of the 2nd, 8th and 12th signs.
-  text_hi: दूसरे भाव के स्वामी से गिनने पर, दूसरी, आठवीं और बारहवीं, प्रत्येक राशि में नैसर्गिक शुभ ग्रह हों।
+  text_hi: द्वितीयेश से गिनने पर, दूसरी, आठवीं और बारहवीं, प्रत्येक राशि में नैसर्गिक शुभ ग्रह हों।
   hi_status: draft
 - id: hara
   name: Hara Yoga
@@ -702,7 +702,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 36.35-36}
   text: Counting from the 7th lord, natural benefics occupy each of the 4th, 8th and 9th signs.
-  text_hi: सातवें भाव के स्वामी से गिनने पर, चौथी, आठवीं और नौवीं, प्रत्येक राशि में नैसर्गिक शुभ ग्रह हों।
+  text_hi: सप्तमेश से गिनने पर, चौथी, आठवीं और नौवीं, प्रत्येक राशि में नैसर्गिक शुभ ग्रह हों।
   hi_status: draft
 - id: brahma
   name: Brahma Yoga
@@ -733,7 +733,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 36.35-36}
   text: Counting from the lagna lord, natural benefics occupy each of the 4th, 10th and 11th signs.
-  text_hi: लग्न के स्वामी से गिनने पर, चौथी, दसवीं और ग्यारहवीं, प्रत्येक राशि में नैसर्गिक शुभ ग्रह हों।
+  text_hi: लग्नेश से गिनने पर, चौथी, दसवीं और ग्यारहवीं, प्रत्येक राशि में नैसर्गिक शुभ ग्रह हों।
   hi_status: draft
 - id: lagnadhi
   name: Lagnadhi Yoga

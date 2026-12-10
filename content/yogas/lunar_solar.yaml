@@ -26,10 +26,10 @@
   - {book: Phaladeepika, ref: '6.5 (planets other than the Sun; nodes not mentioned, tara grahas kept: ASSUMPTION, to confirm)'}
   - {book: Brihat Parashara Hora Shastra, ref: 37.7-10}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 192}
-  text: Formed when the 2nd from the Moon holds at least one planet from Mars to Saturn and the 12th from it holds none; BJ
+  text: Formed when the 2nd from the Moon holds at least one planet from Mars to Saturn and the 12th from it holds none; Brihat Jataka
     treats this, Anapha and Durudhura as mutually exclusive.
-  text_hi: तब बनता है जब चन्द्र से दूसरे स्थान में मंगल से शनि तक का कम से कम एक ग्रह हो और उससे बारहवें स्थान में कोई न हो;
-    BJ इसे, अनफा और दुरुधरा को परस्पर अनन्य मानता है।
+  text_hi: तब बनता है जब चंद्र से दूसरे स्थान में मंगल से शनि तक का कम से कम एक ग्रह हो और उससे बारहवें स्थान में कोई न हो;
+    बृहज्जातक के अनुसार इस योग, अनफा और दुरुधरा में से एक ही बन सकता है, दो एक साथ नहीं।
   hi_status: draft
 - id: anapha
   name: Anapha Yoga
@@ -58,7 +58,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: 37.7-10}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 193}
   text: Formed when the 12th from the Moon holds at least one planet from Mars to Saturn and the 2nd from it holds none.
-  text_hi: तब बनता है जब चन्द्र से बारहवें स्थान में मंगल से शनि तक का कम से कम एक ग्रह हो और उससे दूसरे स्थान में कोई न हो।
+  text_hi: तब बनता है जब चंद्र से बारहवें स्थान में मंगल से शनि तक का कम से कम एक ग्रह हो और उससे दूसरे स्थान में कोई न हो।
   hi_status: draft
 - id: durudhara
   name: Durudhara Yoga
@@ -88,7 +88,7 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 195}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 108 (no. 11; does not limit to tara grahas)}
   text: Formed when the 2nd and the 12th from the Moon each hold at least one planet from Mars to Saturn.
-  text_hi: तब बनता है जब चन्द्र से दूसरे और बारहवें, प्रत्येक स्थान में मंगल से शनि तक का कम से कम एक ग्रह हो।
+  text_hi: तब बनता है जब चंद्र से दूसरे और बारहवें, प्रत्येक स्थान में मंगल से शनि तक का कम से कम एक ग्रह हो।
   hi_status: draft
 - id: kemadruma
   name: Kemadruma Yoga
@@ -113,7 +113,7 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XX pp. 109-110 (no. 21; base rule, no cancellation given)'}
   text: Formed when neither the 2nd nor the 12th from the Moon holds any planet from Mars to Saturn, so the Moon lacks flanking
     support.
-  text_hi: तब बनता है जब चन्द्र से न दूसरे और न बारहवें स्थान में मंगल से शनि तक का कोई ग्रह हो, जिससे चन्द्र को दोनों ओर
+  text_hi: तब बनता है जब चंद्र से न दूसरे और न बारहवें स्थान में मंगल से शनि तक का कोई ग्रह हो, जिससे चंद्र को दोनों ओर
     से सहारा नहीं मिलता।
   hi_status: draft
 - id: kemadruma_bhanga
@@ -143,9 +143,9 @@
   source:
   - {book: Brihat Jataka, ref: '13.3'}
   - {book: Brihat Parashara Hora Shastra, ref: 37.11-13 (built into definition; matches Rao variant)}
-  text: Kemadruma is cancelled if the Moon is angular from the ascendant or conjoined in sign by another planet; BJ cites
+  text: Kemadruma is cancelled if the Moon is angular from the ascendant or conjoined in sign by another planet; Brihat Jataka cites
     this only as other authorities' opinion (Garga, Parasara per Iyer).
-  text_hi: केमद्रुम भंग हो जाता है यदि चन्द्र लग्न से केंद्र में हो या उसी राशि में किसी अन्य ग्रह से युत हो; BJ इसे केवल
+  text_hi: केमद्रुम भंग हो जाता है यदि चंद्र लग्न से केंद्र में हो या उसी राशि में किसी अन्य ग्रह से युत हो; बृहज्जातक इसे केवल
     अन्य आचार्यों के मत के रूप में उद्धृत करता है (Iyer के अनुसार गर्ग, पराशर)।
   hi_status: draft
 - id: adhi
@@ -168,7 +168,7 @@
   - {book: Phaladeepika, ref: '6.42 (effects 6.43; Moon form; also from the lagna, variant)'}
   - {book: Brihat Parashara Hora Shastra, ref: '37.5'}
   text: Formed when Mercury, Jupiter and Venus are distributed in any way among the 6th, 7th and 8th counted from the Moon.
-  text_hi: तब बनता है जब बुध, गुरु और शुक्र चन्द्र से गिने गए छठे, सातवें और आठवें स्थानों में किसी भी प्रकार बँटे हों।
+  text_hi: तब बनता है जब बुध, गुरु और शुक्र चंद्र से गिने गए छठे, सातवें और आठवें स्थानों में किसी भी प्रकार बँटे हों।
   hi_status: draft
 - id: gajakesari
   name: Gaja Kesari Yoga
@@ -201,15 +201,14 @@
           in: [debilitated, enemy]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 36.3-4 (stricter; lagna or Moon)}
-  - {book: Saravali, ref: lunar yogas}
   text: Formed when Jupiter is angular from the ascendant or the Moon, conjoined with or aspected by Mercury or Venus, and
-    neither debilitated nor in a hostile sign (BPHS 36.3-4).
-  text_hi: तब बनता है जब गुरु लग्न या चन्द्र से केंद्र में हो, बुध या शुक्र से युत या दृष्ट हो, और न नीच हो न शत्रु राशि में
-    (BPHS 36.3-4)।
+    neither debilitated nor in a hostile sign (Brihat Parashara Hora Shastra 36.3-4).
+  text_hi: तब बनता है जब गुरु लग्न या चंद्र से केंद्र में हो, बुध या शुक्र से युत या दृष्ट हो, और न नीच हो न शत्रु राशि में
+    (बृहत् पाराशर होरा शास्त्र 36.3-4)।
   hi_status: draft
 - id: chandra_mangala
   name: Chandra Mangala Yoga
-  name_hi: चन्द्र-मंगल योग
+  name_hi: चंद्र-मंगल योग
   category: chandra
   classical: false
   tier: secondary
@@ -222,7 +221,7 @@
   source:
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 200}
   text: Formed by the Moon and Mars occupying one sign together.
-  text_hi: चन्द्र और मंगल के एक साथ एक ही राशि में होने से बनता है।
+  text_hi: चंद्र और मंगल के एक साथ एक ही राशि में होने से बनता है।
   hi_status: draft
 - id: amala
   name: Amala Yoga
@@ -260,9 +259,9 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 36.5-6 (benefic alone in the 10th)}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 207}
-  text: Formed when the 10th from either the ascendant or the Moon contains one or more natural benefics and no malefic (BPHS
+  text: Formed when the 10th from either the ascendant or the Moon contains one or more natural benefics and no malefic (Brihat Parashara Hora Shastra
     36.5-6).
-  text_hi: तब बनता है जब लग्न या चन्द्र से दसवें स्थान में एक या अधिक नैसर्गिक शुभ ग्रह हों और कोई पाप ग्रह न हो (BPHS 36.5-6)।
+  text_hi: तब बनता है जब लग्न या चंद्र से दसवें स्थान में एक या अधिक नैसर्गिक शुभ ग्रह हों और कोई पाप ग्रह न हो (बृहत् पाराशर होरा शास्त्र 36.5-6)।
   hi_status: draft
 - id: vesi
   name: Vesi Yoga
@@ -286,7 +285,7 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 188}
   - {book: Saravali, ref: '14.1'}
   text: Formed when at least one planet from Mars to Saturn, the Moon excluded, occupies the sign after the Sun.
-  text_hi: तब बनता है जब चन्द्र को छोड़कर मंगल से शनि तक का कम से कम एक ग्रह सूर्य से अगली राशि में हो।
+  text_hi: तब बनता है जब चंद्र को छोड़कर मंगल से शनि तक का कम से कम एक ग्रह सूर्य से अगली राशि में हो।
   hi_status: draft
 - id: vasi
   name: Vasi Yoga
@@ -311,7 +310,7 @@
   - {book: Saravali, ref: '14.1'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XX p. 109 (no. 13; does not limit to tara grahas)}
   text: Formed when at least one planet from Mars to Saturn, the Moon excluded, occupies the sign before the Sun.
-  text_hi: तब बनता है जब चन्द्र को छोड़कर मंगल से शनि तक का कम से कम एक ग्रह सूर्य से पिछली राशि में हो।
+  text_hi: तब बनता है जब चंद्र को छोड़कर मंगल से शनि तक का कम से कम एक ग्रह सूर्य से पिछली राशि में हो।
   hi_status: draft
 - id: ubhayachari
   name: Ubhayachari Yoga
@@ -358,7 +357,6 @@
     same_sign:
       planets: [sun, mercury]
   source:
-  - {book: Popular modern usage, ref: ''}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 224}
   text: Formed by the Sun and Mercury occupying one sign. Since Mercury always stays close to the Sun this is frequent, and
     many authors count it only with Mercury free of combustion.

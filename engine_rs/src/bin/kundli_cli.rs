@@ -8,8 +8,12 @@ fn lords_json(l: &Lords) -> Value {
            "star": l.star_lord, "sub": l.sub_lord, "subsub": l.subsub_lord})
 }
 
-fn f(q: &Value, k: &str) -> f64 { q[k].as_f64().unwrap_or_else(|| panic!("missing number {k}")) }
-fn s<'a>(q: &'a Value, k: &str) -> &'a str { q[k].as_str().unwrap_or_else(|| panic!("missing string {k}")) }
+fn f(q: &Value, k: &str) -> f64 {
+    q[k].as_f64().unwrap_or_else(|| panic!("missing number {k}"))
+}
+fn s<'a>(q: &'a Value, k: &str) -> &'a str {
+    q[k].as_str().unwrap_or_else(|| panic!("missing string {k}"))
+}
 fn lons7(v: &Value) -> [f64; 7] {
     let a: Vec<f64> = v.as_array().expect("lons: 7 numbers").iter().map(|x| x.as_f64().unwrap()).collect();
     a.try_into().expect("lons: 7 numbers")
@@ -21,22 +25,41 @@ fn year(q: &Value) -> Result<dasha::Year, String> {
 
 fn flat(ps: &[dasha::Period], out: &mut Vec<Value>) {
     for p in ps {
-        out.push(json!([p.level, p.lord, p.years, p.start_jd, p.end_jd, dasha::date_str(p.start_jd), dasha::date_str(p.end_jd)]));
+        out.push(json!([
+            p.level,
+            p.lord,
+            p.years,
+            p.start_jd,
+            p.end_jd,
+            dasha::date_str(p.start_jd),
+            dasha::date_str(p.end_jd)
+        ]));
         flat(&p.sub, out);
     }
 }
 
 fn spans(v: &[dasha::Span]) -> Vec<Value> {
-    v.iter().map(|x| json!([x.key, x.years, x.start_jd, x.end_jd, dasha::date_str(x.start_jd), dasha::date_str(x.end_jd)])).collect()
+    v.iter()
+        .map(|x| json!([x.key, x.years, x.start_jd, x.end_jd, dasha::date_str(x.start_jd), dasha::date_str(x.end_jd)]))
+        .collect()
 }
 
 /// {lagna: [sign, deg], planets: [[name, sign, deg], ...]}
 fn schart(v: &Value) -> jaimini::SChart {
-    let pos = |a: &Value, i: usize| jaimini::Pos { sign: a[i].as_u64().unwrap() as usize, deg: a[i + 1].as_f64().unwrap() };
-    jaimini::SChart { lagna: pos(&v["lagna"], 0), planets: v["planets"].as_array().unwrap().iter().map(|p| {
-        let n = p[0].as_str().unwrap();
-        (*PLANETS.iter().find(|x| **x == n).expect("planet name"), pos(p, 1))
-    }).collect() }
+    let pos =
+        |a: &Value, i: usize| jaimini::Pos { sign: a[i].as_u64().unwrap() as usize, deg: a[i + 1].as_f64().unwrap() };
+    jaimini::SChart {
+        lagna: pos(&v["lagna"], 0),
+        planets: v["planets"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|p| {
+                let n = p[0].as_str().unwrap();
+                (*PLANETS.iter().find(|x| **x == n).expect("planet name"), pos(p, 1))
+            })
+            .collect(),
+    }
 }
 
 fn op(q: &Value) -> Result<Value, String> {
@@ -46,18 +69,34 @@ fn op(q: &Value) -> Result<Value, String> {
             json!({"sign": v.sign, "lord": v.lord, "part": v.part})
         }
         "vimshopaka" => {
-            let sch: Vec<(u32, String)> = q["schemes"].as_object().map_or(vec![], |m|
-                m.iter().map(|(k, v)| (k.parse().unwrap(), v.as_str().unwrap().to_string())).collect());
+            let sch: Vec<(u32, String)> = q["schemes"].as_object().map_or(vec![], |m| {
+                m.iter().map(|(k, v)| (k.parse().unwrap(), v.as_str().unwrap().to_string())).collect()
+            });
             let sch: Vec<(u32, &str)> = sch.iter().map(|(n, x)| (*n, x.as_str())).collect();
             json!(vargas::vimshopaka(s(q, "planet"), &lons7(&q["lons"]), s(q, "scheme"), &sch)?)
         }
         "panchang" => {
-            let p = panchang::panchang(q["y"].as_i64().unwrap() as i32, q["m"].as_i64().unwrap() as i32,
-                q["d"].as_i64().unwrap() as i32, f(q, "lat"), f(q, "lon"), f(q, "tz"), s(q, "sunrise"),
-                s(q, "karana_scheme"), q["abhijit"].as_bool().unwrap(), s(q, "month_scheme"),
-                Ayanamsa::parse(q["aya"].as_str().unwrap_or("lahiri")).ok_or("aya")?)?;
-            let seg = |v: &Vec<panchang::Segment>| v.iter().map(|x| json!({"number": x.number, "name": x.name,
-                "start": x.start, "end": x.end})).collect::<Vec<_>>();
+            let p = panchang::panchang(
+                q["y"].as_i64().unwrap() as i32,
+                q["m"].as_i64().unwrap() as i32,
+                q["d"].as_i64().unwrap() as i32,
+                f(q, "lat"),
+                f(q, "lon"),
+                f(q, "tz"),
+                s(q, "sunrise"),
+                s(q, "karana_scheme"),
+                q["abhijit"].as_bool().unwrap(),
+                s(q, "month_scheme"),
+                Ayanamsa::parse(q["aya"].as_str().unwrap_or("lahiri")).ok_or("aya")?,
+            )?;
+            let seg = |v: &Vec<panchang::Segment>| {
+                v.iter()
+                    .map(|x| {
+                        json!({"number": x.number, "name": x.name,
+                "start": x.start, "end": x.end})
+                    })
+                    .collect::<Vec<_>>()
+            };
             let lm = &p.lunar_month;
             json!({"sunrise": p.sunrise, "sunset": p.sunset, "next_sunrise": p.next_sunrise,
                 "vara": {"number": p.vara.0, "name": p.vara.1, "lord": p.vara.2},
@@ -68,15 +107,28 @@ fn op(q: &Value) -> Result<Value, String> {
                 "samvatsara": {"number": p.samvatsara.0, "name": p.samvatsara.1, "saka_expired": p.samvatsara.2}})
         }
         "dasha" => {
-            let t = dasha::dasha_timeline(f(q, "moon_lon"), f(q, "birth_jd"), s(q, "system"), q["levels"].as_u64().unwrap() as usize,
-                                          &year(q)?, s(q, "balance"), q["sid_mode"].as_i64().unwrap_or(1) as i32)?;
+            let t = dasha::dasha_timeline(
+                f(q, "moon_lon"),
+                f(q, "birth_jd"),
+                s(q, "system"),
+                q["levels"].as_u64().unwrap() as usize,
+                &year(q)?,
+                s(q, "balance"),
+                q["sid_mode"].as_i64().unwrap_or(1) as i32,
+            )?;
             let mut out = vec![];
             flat(&t.periods, &mut out);
             let cur: Vec<&str> = dasha::current_periods(&t.periods, f(q, "now")).iter().map(|p| p.lord).collect();
             json!({"lord_at_birth": t.lord_at_birth, "balance_years": t.balance_years, "periods": out, "current": cur})
         }
         "kalachakra" => {
-            let k = dasha::kalachakra(f(q, "moon_lon"), f(q, "birth_jd"), &year(q)?, s(q, "balance"), q["sid_mode"].as_i64().unwrap_or(1) as i32)?;
+            let k = dasha::kalachakra(
+                f(q, "moon_lon"),
+                f(q, "birth_jd"),
+                &year(q)?,
+                s(q, "balance"),
+                q["sid_mode"].as_i64().unwrap_or(1) as i32,
+            )?;
             json!({"type": k.kind, "pada": k.pada, "purna_ayu": k.purna_ayu, "expired": k.expired, "periods": spans(&k.periods)})
         }
         "kala" => {
@@ -84,8 +136,14 @@ fn op(q: &Value) -> Result<Value, String> {
             json!({"segment": k.segment, "ghatis": k.ghatis, "unit_years": k.unit_years, "periods": spans(&k.periods)})
         }
         "chakra" => {
-            let (seg, p) = dasha::chakra_dasha(f(q, "birth_jd"), f(q, "lat"), f(q, "lon"), q["lagna_sign"].as_u64().unwrap() as usize,
-                                               q["lagna_lord_sign"].as_u64().unwrap() as usize, &year(q)?)?;
+            let (seg, p) = dasha::chakra_dasha(
+                f(q, "birth_jd"),
+                f(q, "lat"),
+                f(q, "lon"),
+                q["lagna_sign"].as_u64().unwrap() as usize,
+                q["lagna_lord_sign"].as_u64().unwrap() as usize,
+                &year(q)?,
+            )?;
             json!({"segment": seg, "periods": spans(&p)})
         }
         "ashtakavarga" => {
@@ -101,12 +159,21 @@ fn op(q: &Value) -> Result<Value, String> {
                    "sav_grades": sv.iter().map(|&x| ashtakavarga::sav_grade(x)).collect::<Vec<_>>(),
                    "verdicts": (0..=8).map(ashtakavarga::bindu_verdict).collect::<Vec<_>>()})
         }
-        "chart_signs" => json!(ashtakavarga::chart_signs(f(q, "jd_ut"), f(q, "lat"), f(q, "lon"), Ayanamsa::parse(s(q, "aya")).unwrap())?),
+        "chart_signs" => json!(ashtakavarga::chart_signs(
+            f(q, "jd_ut"),
+            f(q, "lat"),
+            f(q, "lon"),
+            Ayanamsa::parse(s(q, "aya")).unwrap()
+        )?),
         "shadbala" => {
             use shadbala as sb;
             let c = sb::chart_from_ephemeris(f(q, "jd"), f(q, "lat"), f(q, "lon"), s(q, "cheshta"))?;
-            let o = sb::Options { paksha_rule: s(q, "paksha_rule"), ayana_method: s(q, "ayana_method"),
-                                  double_sun_ayana: q["double_sun_ayana"].as_bool().unwrap(), cheshta_override: &[] };
+            let o = sb::Options {
+                paksha_rule: s(q, "paksha_rule"),
+                ayana_method: s(q, "ayana_method"),
+                double_sun_ayana: q["double_sun_ayana"].as_bool().unwrap(),
+                cheshta_override: &[],
+            };
             let st = sb::shadbala(&c, &o);
             let totals: [f64; 7] = std::array::from_fn(|p| st[p].total);
             let period = sb::birth_period(c.jd, c.sunrise, c.sunset, c.next_sunrise);
@@ -142,9 +209,24 @@ fn op(q: &Value) -> Result<Value, String> {
             rps.truncate(q["n_rps"].as_u64().unwrap() as usize);
             let mut tim = vec![];
             for e in q["timing_events"].as_array().unwrap() {
-                let (sig, w) = kp::timing(&c, e.as_str().unwrap(), f(q, "from"), f(q, "to"), 3, &rps, None,
-                                          &dasha::Year::parse("saura")?, author, false, nr, mode)?;
-                tim.push(json!([sig, w.iter().map(|x| json!([x.lords, x.start_jd, x.end_jd, x.rp_hits])).collect::<Vec<_>>()]));
+                let (sig, w) = kp::timing(
+                    &c,
+                    e.as_str().unwrap(),
+                    f(q, "from"),
+                    f(q, "to"),
+                    3,
+                    &rps,
+                    None,
+                    &dasha::Year::parse("saura")?,
+                    author,
+                    false,
+                    nr,
+                    mode,
+                )?;
+                tim.push(json!([
+                    sig,
+                    w.iter().map(|x| json!([x.lords, x.start_jd, x.end_jd, x.rp_hits])).collect::<Vec<_>>()
+                ]));
             }
             let hc = kp::horary_cusps(q["number"].as_u64().unwrap() as usize, f(q, "jd"), f(q, "lat"), aya)?;
             json!({
@@ -180,7 +262,9 @@ fn op(q: &Value) -> Result<Value, String> {
         }
         "match" => {
             let m = matchmaking::match_charts(&schart(&q["groom"]), &schart(&q["bride"]));
-            let mj = |x: &matchmaking::Manglik| json!([x.house, x.in_houses, x.benefic_relief, x.present, x.variant_english_no_lagna]);
+            let mj = |x: &matchmaking::Manglik| {
+                json!([x.house, x.in_houses, x.benefic_relief, x.present, x.variant_english_no_lagna])
+            };
             let mo = |x: &matchmaking::Moon| json!([x.sign, x.nak, x.pada, x.navamsa]);
             let e = &m.exceptions;
             json!({"moon": [mo(&m.groom), mo(&m.bride)], "kootas": m.kootas, "total": m.total, "auspicious": m.auspicious,
@@ -191,26 +275,41 @@ fn op(q: &Value) -> Result<Value, String> {
         "rules" => {
             let c = rules::RChart::from_json(&q["chart"])?;
             let mut e = rules::Engine::new(&c);
-            let each: Vec<&str> = q["conditions"].as_array().unwrap().iter().map(|x| match e.eval(x) {
-                Ok(true) => "T", Ok(false) => "F", Err(rules::E::NotComputable(_)) => "NC", Err(rules::E::Fail(_)) => "ERR" }).collect();
+            let each: Vec<&str> = q["conditions"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|x| match e.eval(x) {
+                    Ok(true) => "T",
+                    Ok(false) => "F",
+                    Err(rules::E::NotComputable(_)) => "NC",
+                    Err(rules::E::Fail(_)) => "ERR",
+                })
+                .collect();
             let fy = rules::find_yogas(&c, q["yogas"].as_array().unwrap())
                 .map(|(f, s)| (f, s.into_iter().map(|x| x.0).collect::<Vec<_>>()));
             json!({"each": each, "find": fy.as_ref().ok(), "find_error": fy.err()})
         }
         "boundary_scan" => {
             let aya = Ayanamsa::parse(s(q, "aya")).ok_or("aya")?;
-            let v = |x: &rectification::Val| match x { rectification::Val::N(n) => json!(n), rectification::Val::L(l) => json!(l) };
-            json!(rectification::boundary_scan(f(q, "jd"), f(q, "lat"), f(q, "lon"), f(q, "window"), aya)?.iter()
-                .map(|e| json!({"kind": e.kind, "jd": e.jd, "from": v(&e.from), "to": v(&e.to)})).collect::<Vec<_>>())
+            let v = |x: &rectification::Val| match x {
+                rectification::Val::N(n) => json!(n),
+                rectification::Val::L(l) => json!(l),
+            };
+            json!(rectification::boundary_scan(f(q, "jd"), f(q, "lat"), f(q, "lon"), f(q, "window"), aya)?
+                .iter()
+                .map(|e| json!({"kind": e.kind, "jd": e.jd, "from": v(&e.from), "to": v(&e.to)}))
+                .collect::<Vec<_>>())
         }
         "muhurta" => {
-            let (y, m, d) = (q["y"].as_i64().unwrap() as i32, q["m"].as_i64().unwrap() as i32, q["d"].as_i64().unwrap() as i32);
+            let (y, m, d) =
+                (q["y"].as_i64().unwrap() as i32, q["m"].as_i64().unwrap() as i32, q["d"].as_i64().unwrap() as i32);
             let sid = q["sid_mode"].as_i64().unwrap() as i32;
             let (tara, name, round, verdict) = panchang::tara_bala(f(q, "jd"), f(q, "natal_moon"), sid)?;
             let (house, good) = panchang::chandra_bala(f(q, "jd"), f(q, "natal_moon"), sid)?;
             let (rise, set) = panchang::moon_events(y, m, d, f(q, "lat"), f(q, "lon"), f(q, "tz"))?;
             json!({"tara": {"tara": tara, "name": name, "round": round, "verdict": verdict}, "chandra": {"house": house, "good": good},
-                   "horas": panchang::horas(y, m, d, f(q, "lat"), f(q, "lon"), f(q, "tz"), s(q, "sunrise"))?,
+                   "horas": panchang::horas(y, m, d, f(q, "lat"), f(q, "lon"), f(q, "tz"), s(q, "sunrise"), "kala")?,
                    "moon": {"moonrise": rise, "moonset": set}})
         }
         o => return Err(format!("unknown op {o}")),

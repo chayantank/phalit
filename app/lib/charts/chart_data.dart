@@ -27,7 +27,7 @@ const bodyNames = {
 /// Devanagari short forms, from the glossary (content/i18n/glossary.yaml): grahas and the lagna.
 final devanagariAbbr = {
   for (final t in [...glossary['grahas']!.values, glossary['chart_terms']!['lagna']!]) t.$4!: t.$5!,
-  'Gk': 'गु०', 'Md': 'मा', // upagrahas have no abbreviation in the glossary yet (review)
+  'Gk': 'गु०', 'Md': 'मा', // upagrahas have no abbreviation in the glossary yet
 };
 
 /// Glossary graha id of a two-letter abbreviation ('Ju' -> 'jupiter'), for `Tokens.planet`.
@@ -40,7 +40,7 @@ enum BodyState { retrograde, combust, exalted, debilitated, vargottama, ownSign 
 /// suffix (`SaR`). The other markers are the same in all three.
 enum MarkerStyle { glyphs, minusPrefix, rSuffix }
 
-/// Spec §6 / decision G.
+/// Latin chart markers: retrograde, combust, exalted, debilitated, own sign, vargottama.
 const latinMarkers = {
   BodyState.retrograde: '℞', BodyState.combust: 'c', BodyState.exalted: '↑',
   BodyState.debilitated: '↓', BodyState.vargottama: '◦', BodyState.ownSign: '□',

@@ -31,7 +31,7 @@
 //! Sign checks: Los Angeles 118.145667/34.031333 -> 118.2428 W, 34.0522 N (GeoNames 118.2437 W, 34.0522 N); Bangalore
 //! -77.35/12.59 -> 77.583 E, 12.983 N; Sydney -151.12558/-33.52128 -> 151.2093 E, 33.8688 S; zones: IST -5.30,
 //! PST 8.0, AEDT -11.0 with flag 1 (std -10, DST -11).
-//! Fixtures: `Test Native A` (CRLF, float noise "14.199999999999999", full 18 lines), `west_lon_1926` (west positive),
+//! Fixtures: `Sample Native` (CRLF, float noise "10.449999999999999", full 18 lines), `west_lon_1926` (west positive),
 //! `south_lat_dst_1985` (south negative, DST flag set), `lmt_1901_minimal` (7 lines, zone with fractional minutes),
 //! `war_time_1944` (file says IST, Calcutta clocks were on +06:30), `dst_flag_mismatch_1946` (flag says summer time,
 //! zone is standard), `latin1_west` (Latin-1 place name), `bad_minutes` (minutes 75: rejected).
@@ -47,13 +47,15 @@
 //!   blank = the atlas reading for the place (an error if the clock time is ambiguous there).
 //! - gender: m/male/f/female/blank; notes: free text; tags: separated by `;`.
 
-use crate::atlas::{days_from_civil, civil_from_days, fmt_offset, jd_from_utc, lmt_offset, to_ut, ymdhms, Atlas, Place, Reading};
+use crate::atlas::{
+    civil_from_days, days_from_civil, fmt_offset, jd_from_utc, lmt_offset, to_ut, ymdhms, Atlas, Place, Reading,
+};
 
 pub const JHD_MAX_BYTES: usize = 16 * 1024;
 pub const CSV_MAX_BYTES: usize = 8 * 1024 * 1024;
 pub const CSV_MAX_ROWS: usize = 50_000;
 
-/// One chart in the shape of the app's chart record (design 4.1). `tz_label`/`tz_source_rule`/`utc_offset_s` form
+/// One chart in the shape of the app's chart record (ChartRecord in app/lib/data/db.dart). `tz_label`/`tz_source_rule`/`utc_offset_s` form
 /// `tz_choice`. `warnings`: what the user should check before saving (shown in the import preview).
 #[derive(Clone, Debug, PartialEq)]
 pub struct ImportedChart {
@@ -170,7 +172,8 @@ fn sexa(v: f64, what: &str, max: f64) -> Result<f64, String> {
 
 /// Within ~30 km (0.27 degree of latitude, and of longitude scaled by cos(lat)).
 fn near(p: &Place, lat: f64, lon: f64) -> bool {
-    (p.lat - lat).abs() < 0.27 && ((p.lon - lon + 540.0).rem_euclid(360.0) - 180.0).abs() * lat.to_radians().cos() < 0.27
+    (p.lat - lat).abs() < 0.27
+        && ((p.lon - lon + 540.0).rem_euclid(360.0) - 180.0).abs() * lat.to_radians().cos() < 0.27
 }
 
 fn label(p: &Place) -> String {
@@ -178,18 +181,28 @@ fn label(p: &Place) -> String {
 }
 
 /// Atlas place for a source place name: the one near the given coordinates, else (no coordinates) the biggest match.
-fn lookup(atlas: Option<&Atlas>, place: &str, coords: Option<(f64, f64)>) -> Result<(Option<Place>, Vec<String>), String> {
+fn lookup(
+    atlas: Option<&Atlas>, place: &str, coords: Option<(f64, f64)>,
+) -> Result<(Option<Place>, Vec<String>), String> {
     let key = place.split(',').next().unwrap_or("").trim();
     let Some(db) = atlas.filter(|_| !key.is_empty()) else { return Ok((None, vec![])) };
     let hits = db.search(key, None, 20).map_err(|e| format!("atlas: {e}"))?;
     Ok(match coords {
         Some((lat, lon)) => match hits.into_iter().find(|p| near(p, lat, lon)) {
             Some(p) => (Some(p), vec![]),
-            None => (None, vec![format!("No atlas place named {key:?} lies within 30 km of the coordinates; kept the coordinates.")]),
+            None => (
+                None,
+                vec![format!(
+                    "No atlas place named {key:?} lies within 30 km of the coordinates; kept the coordinates."
+                )],
+            ),
         },
         None => match hits.into_iter().next() {
             Some(p) => {
-                let w = format!("Place {place:?} was matched by name only to {} (the most populous match); check it.", label(&p));
+                let w = format!(
+                    "Place {place:?} was matched by name only to {} (the most populous match); check it.",
+                    label(&p)
+                );
                 (Some(p), vec![w])
             }
             None => return Err(format!("place {place:?} is not in the atlas; give lat and lon")),
@@ -199,7 +212,9 @@ fn lookup(atlas: Option<&Atlas>, place: &str, coords: Option<(f64, f64)>) -> Res
 
 /// Choose the time-zone reading (prefer the imported offset, compare it with the atlas) and build the chart.
 fn finish(r: Raw, place: Option<Place>, mut w: Vec<String>) -> Result<ImportedChart, String> {
-    let (lat, lon) = r.coords.or(place.as_ref().map(|p| (p.lat, p.lon)))
+    let (lat, lon) = r
+        .coords
+        .or(place.as_ref().map(|p| (p.lat, p.lon)))
         .ok_or("no coordinates: give lat and lon, or a place the atlas knows")?;
     let atlas_place = place.clone();
     let mut place = place;
@@ -211,13 +226,37 @@ fn finish(r: Raw, place: Option<Place>, mut w: Vec<String>) -> Result<ImportedCh
                 }
                 p.tz = z.clone();
             }
-            None => place = Some(Place { id: 0, name: r.place.clone(), admin1: None, admin2: None, country: None, lat, lon,
-                                         elevation: None, population: 0, tz: z.clone(), matched: None, name_hi: None, admin1_hi: None }),
+            None => {
+                place = Some(Place {
+                    id: 0,
+                    name: r.place.clone(),
+                    admin1: None,
+                    admin2: None,
+                    country: None,
+                    lat,
+                    lon,
+                    elevation: None,
+                    population: 0,
+                    tz: z.clone(),
+                    matched: None,
+                    name_hi: None,
+                    admin1_hi: None,
+                })
+            }
         }
     }
-    let given = match r.tz { Tz::Offset(s) => Some(s), Tz::Lmt => Some(lmt_offset(lon)), _ => None };
-    let manual = |o: i64| Reading { jd_ut: jd_from_utc(r.local - o), utc: r.local - o, offset: o,
-                                    zone_name: format!("UTC{}", fmt_offset(o)), source_rule: "manual:offset".into() };
+    let given = match r.tz {
+        Tz::Offset(s) => Some(s),
+        Tz::Lmt => Some(lmt_offset(lon)),
+        _ => None,
+    };
+    let manual = |o: i64| Reading {
+        jd_ut: jd_from_utc(r.local - o),
+        utc: r.local - o,
+        offset: o,
+        zone_name: format!("UTC{}", fmt_offset(o)),
+        source_rule: "manual:offset".into(),
+    };
     let chosen = match place.as_mut() {
         None => {
             let o = given.ok_or("no time zone: give a UTC offset or an IANA zone, or a place the atlas knows")?;
@@ -227,28 +266,43 @@ fn finish(r: Raw, place: Option<Place>, mut w: Vec<String>) -> Result<ImportedCh
         Some(p) => {
             (p.lat, p.lon) = (lat, lon); // LMT readings use the chart's own longitude
             let t = to_ut(r.local, p, None)?;
-            let primary = t.jd_ut.map(|jd| Reading { jd_ut: jd, utc: t.utc.unwrap(), offset: t.offset.unwrap(),
-                                                     zone_name: t.zone_name.clone(), source_rule: t.source_rule.clone() });
+            let primary = t.jd_ut.map(|jd| Reading {
+                jd_ut: jd,
+                utc: t.utc.unwrap(),
+                offset: t.offset.unwrap(),
+                zone_name: t.zone_name.clone(),
+                source_rule: t.source_rule.clone(),
+            });
             w.extend(t.warnings.iter().cloned());
             match given {
                 None => primary.ok_or_else(|| format!("{} Give a UTC offset to choose.", t.warnings.join(" ")))?,
-                Some(o) => match primary.iter().chain(&t.alternatives).find(|x| x.offset == o) {
-                    Some(x) => {
-                        match &primary {
-                            Some(p) if p.offset != o => w.push(format!("Using the imported offset UTC{} ({}); the atlas default for this \
-                                place and date is UTC{} ({}).", fmt_offset(o), x.zone_name, fmt_offset(p.offset), p.zone_name)),
-                            None => w.push(format!("The imported offset UTC{} settles it.", fmt_offset(o))),
-                            _ => {}
+                Some(o) => {
+                    match primary.iter().chain(&t.alternatives).find(|x| x.offset == o) {
+                        Some(x) => {
+                            match &primary {
+                                Some(p) if p.offset != o => w.push(format!(
+                                    "Using the imported offset UTC{} ({}); the atlas default for this \
+                                place and date is UTC{} ({}).",
+                                    fmt_offset(o),
+                                    x.zone_name,
+                                    fmt_offset(p.offset),
+                                    p.zone_name
+                                )),
+                                None => w.push(format!("The imported offset UTC{} settles it.", fmt_offset(o))),
+                                _ => {}
+                            }
+                            x.clone()
                         }
-                        x.clone()
-                    }
-                    None => {
-                        let atlas = primary.as_ref().map_or(String::new(), |p| format!(": {} (UTC{})", p.zone_name, fmt_offset(p.offset)));
-                        w.push(format!("The imported offset UTC{} differs from the atlas reading for this place and date{atlas}; \
+                        None => {
+                            let atlas = primary
+                                .as_ref()
+                                .map_or(String::new(), |p| format!(": {} (UTC{})", p.zone_name, fmt_offset(p.offset)));
+                            w.push(format!("The imported offset UTC{} differs from the atlas reading for this place and date{atlas}; \
                                         kept the imported offset, check which is right.", fmt_offset(o)));
-                        manual(o)
+                            manual(o)
+                        }
                     }
-                },
+                }
             }
         }
     };
@@ -280,7 +334,9 @@ fn finish(r: Raw, place: Option<Place>, mut w: Vec<String>) -> Result<ImportedCh
 fn parse_jhd(text: &str, file_name: &str) -> Result<(Raw, Vec<String>), String> {
     let l: Vec<&str> = text.lines().map(str::trim).collect();
     if l.len() < 7 {
-        return Err("not a .jhd birth file: it needs 7 lines (month, day, year, time, zone, longitude, latitude)".into());
+        return Err(
+            "not a .jhd birth file: it needs 7 lines (month, day, year, time, zone, longitude, latitude)".into()
+        );
     }
     let int = |i: usize| l[i].parse::<i64>().map_err(|_| format!("line {}: {:?} is not a whole number", i + 1, l[i]));
     let f = |i: usize| num(l[i]).map_err(|e| format!("line {}: {e}", i + 1));
@@ -299,16 +355,32 @@ fn parse_jhd(text: &str, file_name: &str) -> Result<(Raw, Vec<String>), String> 
     if let (Some(flag), Some(std), Some(dst)) = (l.get(10).and_then(|s| s.parse::<i64>().ok()), opt(8), opt(9)) {
         let want = (-(if flag == 1 { dst } else { std }) * 3600.0).round() as i64;
         if want != off {
-            w.push(format!("The file's daylight-saving flag says {} time (UTC{}), but its time zone is UTC{}; using the file's \
-                            time zone.", if flag == 1 { "summer" } else { "standard" }, fmt_offset(want), fmt_offset(off)));
+            w.push(format!(
+                "The file's daylight-saving flag says {} time (UTC{}), but its time zone is UTC{}; using the file's \
+                            time zone.",
+                if flag == 1 { "summer" } else { "standard" },
+                fmt_offset(want),
+                fmt_offset(off)
+            ));
         }
     }
-    let text = |i: usize| l.get(i).map(|s| s.replace('^', " ").trim().to_string())
-        .filter(|s| !s.is_empty() && s != "Unknown" && num(s).is_err());
+    let text = |i: usize| {
+        l.get(i)
+            .map(|s| s.replace('^', " ").trim().to_string())
+            .filter(|s| !s.is_empty() && s != "Unknown" && num(s).is_err())
+    };
     let place = [text(12), text(13)].into_iter().flatten().collect::<Vec<_>>().join(", ");
     let stem = std::path::Path::new(file_name).file_stem().and_then(|s| s.to_str()).unwrap_or("").trim();
-    let raw = Raw { name: if stem.is_empty() { "Imported chart".into() } else { stem.into() }, sex: None, local: midnight + secs,
-                    place, coords: Some((lat, lon)), tz: Tz::Offset(off), notes: None, tags: vec![] };
+    let raw = Raw {
+        name: if stem.is_empty() { "Imported chart".into() } else { stem.into() },
+        sex: None,
+        local: midnight + secs,
+        place,
+        coords: Some((lat, lon)),
+        tz: Tz::Offset(off),
+        notes: None,
+        tags: vec![],
+    };
     Ok((raw, w))
 }
 
@@ -349,9 +421,15 @@ fn records(text: &str) -> Result<Vec<(usize, Vec<String>)>, String> {
     while let Some(c) = it.next() {
         if quoted {
             match c {
-                '"' if it.peek() == Some(&'"') => { it.next(); cell.push('"'); }
+                '"' if it.peek() == Some(&'"') => {
+                    it.next();
+                    cell.push('"');
+                }
                 '"' => quoted = false,
-                _ => { line += (c == '\n') as usize; cell.push(c); }
+                _ => {
+                    line += (c == '\n') as usize;
+                    cell.push(c);
+                }
             }
             continue;
         }
@@ -406,14 +484,20 @@ fn parse_tz(s: &str) -> Result<Tz, String> {
         let o = h * 3600 + m * 60 + sec;
         return Ok(Tz::Offset(if t.starts_with('-') { -o } else { o }));
     }
-    if s.contains('/') && !s.contains(char::is_whitespace) { Ok(Tz::Zone(s.into())) } else { Err(bad()) }
+    if s.contains('/') && !s.contains(char::is_whitespace) {
+        Ok(Tz::Zone(s.into()))
+    } else {
+        Err(bad())
+    }
 }
 
 fn csv_row(cells: &[String], cols: &[Option<usize>; 10], atlas: Option<&Atlas>) -> Result<ImportedChart, String> {
     let get = |k: usize| cols[k].and_then(|i| cells.get(i)).map_or("", |s| s.trim());
     let ints = |s: &str, sep: char, what: &str| -> Result<Vec<i64>, String> {
-        s.split(sep).map(|x| x.parse::<i64>().ok().filter(|_| !x.starts_with(['+', '-'])))
-            .collect::<Option<Vec<_>>>().ok_or_else(|| format!("{what} {s:?} is not {}", if sep == '-' { "YYYY-MM-DD" } else { "HH:MM[:SS]" }))
+        s.split(sep)
+            .map(|x| x.parse::<i64>().ok().filter(|_| !x.starts_with(['+', '-'])))
+            .collect::<Option<Vec<_>>>()
+            .ok_or_else(|| format!("{what} {s:?} is not {}", if sep == '-' { "YYYY-MM-DD" } else { "HH:MM[:SS]" }))
     };
     let name = get(0);
     if name.is_empty() {
@@ -444,11 +528,18 @@ fn csv_row(cells: &[String], cols: &[Option<usize>; 10], atlas: Option<&Atlas>) 
         "" => None,
         "m" | "male" => Some("m".into()),
         "f" | "female" => Some("f".into()),
-        g => { w.push(format!("Gender {g:?} not recognised (m/f); left blank.")); None }
+        g => {
+            w.push(format!("Gender {g:?} not recognised (m/f); left blank."));
+            None
+        }
     };
     let raw = Raw {
-        name: name.into(), sex, local: midnight + t[0] * 3600 + t[1] * 60 + t.get(2).unwrap_or(&0),
-        place: get(3).into(), coords, tz: parse_tz(get(6))?,
+        name: name.into(),
+        sex,
+        local: midnight + t[0] * 3600 + t[1] * 60 + t.get(2).unwrap_or(&0),
+        place: get(3).into(),
+        coords,
+        tz: parse_tz(get(6))?,
         notes: Some(get(8).to_string()).filter(|s| !s.is_empty()),
         tags: get(9).split(';').map(str::trim).filter(|s| !s.is_empty()).map(String::from).collect(),
     };
@@ -459,8 +550,10 @@ fn csv_row(cells: &[String], cols: &[Option<usize>; 10], atlas: Option<&Atlas>) 
 
 /// A CSV of charts (columns in the module doc). Err only when the file as a whole is unusable.
 pub fn import_csv(data: &[u8], atlas: Option<&Atlas>) -> Result<CsvImport, String> {
-    let recs: Vec<_> = records(&decode(data, CSV_MAX_BYTES)?)?.into_iter()
-        .filter(|(_, r)| r.iter().any(|c| !c.trim().is_empty())).collect();
+    let recs: Vec<_> = records(&decode(data, CSV_MAX_BYTES)?)?
+        .into_iter()
+        .filter(|(_, r)| r.iter().any(|c| !c.trim().is_empty()))
+        .collect();
     let Some((_, first)) = recs.first() else { return Err("the file has no rows".into()) };
     let mut warnings = vec![];
     let mut cols = [None; 10];
@@ -481,10 +574,14 @@ pub fn import_csv(data: &[u8], atlas: Option<&Atlas>) -> Result<CsvImport, Strin
         cols = std::array::from_fn(Some);
         warnings.push(format!("No header row; reading columns as {}.", FIELDS.join(", ")));
     }
-    let rows = recs.iter().skip(header as usize).map(|(row, cells)| match csv_row(cells, &cols, atlas) {
-        Ok(c) => CsvRow { row: *row, chart: Some(c), error: None },
-        Err(e) => CsvRow { row: *row, chart: None, error: Some(e) },
-    }).collect();
+    let rows = recs
+        .iter()
+        .skip(header as usize)
+        .map(|(row, cells)| match csv_row(cells, &cols, atlas) {
+            Ok(c) => CsvRow { row: *row, chart: Some(c), error: None },
+            Err(e) => CsvRow { row: *row, chart: None, error: Some(e) },
+        })
+        .collect();
     Ok(CsvImport { rows, warnings })
 }
 
@@ -500,8 +597,21 @@ mod tests {
         parse_jhd(&decode(&fixture(n), JHD_MAX_BYTES).unwrap(), n).unwrap().0
     }
     fn place(id: i64, name: &str, admin1: &str, country: &str, lat: f64, lon: f64, tz: &str) -> Place {
-        Place { id, name: name.into(), admin1: Some(admin1.into()), admin2: None, country: Some(country.into()), lat, lon,
-                elevation: None, population: 0, tz: tz.into(), matched: None, name_hi: None, admin1_hi: None }
+        Place {
+            id,
+            name: name.into(),
+            admin1: Some(admin1.into()),
+            admin2: None,
+            country: Some(country.into()),
+            lat,
+            lon,
+            elevation: None,
+            population: 0,
+            tz: tz.into(),
+            matched: None,
+            name_hi: None,
+            admin1_hi: None,
+        }
     }
     fn close(a: f64, b: f64, tol: f64) -> bool {
         (a - b).abs() < tol
@@ -510,9 +620,12 @@ mod tests {
 
     #[test]
     fn jhd_layout_and_signs() {
-        let r = jhd("Test Native A.jhd"); // CRLF, "14.199999999999999"
+        let r = jhd("Sample Native.jhd"); // CRLF, "10.449999999999999"
         let (lat, lon) = r.coords.unwrap();
-        assert_eq!((r.name.as_str(), r.local, r.place.as_str()), ("Test Native A", naive(1971, 4, 9, 14, 20, 0), "Bangalore, India"));
+        assert_eq!(
+            (r.name.as_str(), r.local, r.place.as_str()),
+            ("Sample Native", naive(2001, 6, 15, 10, 45, 0), "Bangalore, India")
+        );
         assert!(matches!(r.tz, Tz::Offset(o) if o == 5 * H + 1800));
         assert!(close(lat, 12.0 + 59.0 / 60.0, 1e-9) && close(lon, 77.0 + 35.0 / 60.0, 1e-9)); // 12°59' N, 77°35' E
 
@@ -557,32 +670,68 @@ mod tests {
     fn jhd_offset_vs_atlas() {
         let finish_with = |n: &str, p: Place| finish(jhd(n), Some(p), vec![]).unwrap();
         // matches the atlas: IANA reading used, no "differs" warning
-        let c = finish_with("Test Native A.jhd", place(1277333, "Bengaluru", "Karnataka", "IN", 12.97194, 77.59369, "Asia/Kolkata"));
+        let c = finish_with(
+            "Sample Native.jhd",
+            place(1277333, "Bengaluru", "Karnataka", "IN", 12.97194, 77.59369, "Asia/Kolkata"),
+        );
         assert_eq!((c.utc_offset_s, c.place_id, c.tz_zone.as_str()), (5 * H + 1800, Some(1277333), "Asia/Kolkata"));
         assert!(!c.tz_source_rule.starts_with("manual") && !c.warnings.iter().any(|w| w.contains("differs")), "{c:?}");
-        assert!(close(c.jd_ut, jd_from_utc(naive(1971, 4, 9, 8, 50, 0)), 1e-9));
-        let c = finish_with("west_lon_1926.jhd", place(5368361, "Los Angeles", "California", "US", 34.05223, -118.24368, "America/Los_Angeles"));
+        assert!(close(c.jd_ut, jd_from_utc(naive(2001, 6, 15, 5, 15, 0)), 1e-9));
+        let c = finish_with(
+            "west_lon_1926.jhd",
+            place(5368361, "Los Angeles", "California", "US", 34.05223, -118.24368, "America/Los_Angeles"),
+        );
         assert_eq!((c.utc_offset_s, c.tz_source_rule.as_str()), (-8 * H, "iana:America/Los_Angeles"));
         // historical India: Calcutta 1944 ran on war time (+06:30); the file says IST
-        let c = finish_with("war_time_1944.jhd", place(1275004, "Kolkata", "West Bengal", "IN", 22.56263, 88.36304, "Asia/Kolkata"));
+        let c = finish_with(
+            "war_time_1944.jhd",
+            place(1275004, "Kolkata", "West Bengal", "IN", 22.56263, 88.36304, "Asia/Kolkata"),
+        );
         assert_eq!((c.utc_offset_s, c.tz_source_rule.as_str()), (5 * H + 1800, "manual:offset"));
-        assert!(c.warnings.iter().any(|w| w.contains("UTC+05:30 differs") && w.contains("UTC+06:30")), "{:?}", c.warnings);
+        assert!(
+            c.warnings.iter().any(|w| w.contains("UTC+05:30 differs") && w.contains("UTC+06:30")),
+            "{:?}",
+            c.warnings
+        );
         // Delhi 1901: the file has Delhi's LMT +05:08:50, the same as the atlas default (LMT of the chart's longitude);
         // the atlas still explains the pre-1906 situation
-        let c = finish_with("lmt_1901_minimal.jhd", place(1261481, "New Delhi", "Delhi", "IN", 28.63576, 77.22445, "Asia/Kolkata"));
-        assert_eq!((c.utc_offset_s, c.tz_source_rule.as_str()), (5 * H + 530, "override:india_local_mean_time_pre1906"));
-        assert!(c.warnings.iter().any(|w| w.contains("Madras")) && !c.warnings.iter().any(|w| w.contains("differs")), "{:?}", c.warnings);
+        let c = finish_with(
+            "lmt_1901_minimal.jhd",
+            place(1261481, "New Delhi", "Delhi", "IN", 28.63576, 77.22445, "Asia/Kolkata"),
+        );
+        assert_eq!(
+            (c.utc_offset_s, c.tz_source_rule.as_str()),
+            (5 * H + 530, "override:india_local_mean_time_pre1906")
+        );
+        assert!(
+            c.warnings.iter().any(|w| w.contains("Madras")) && !c.warnings.iter().any(|w| w.contains("differs")),
+            "{:?}",
+            c.warnings
+        );
         // the same file read as Madras railway time (+05:21:10) is a known alternative, not an unknown offset
         let mut r = jhd("lmt_1901_minimal.jhd");
         r.tz = Tz::Offset(5 * H + 21 * 60 + 10);
-        let c = finish(r, Some(place(1261481, "New Delhi", "Delhi", "IN", 28.63576, 77.22445, "Asia/Kolkata")), vec![]).unwrap();
-        assert!(!c.tz_source_rule.starts_with("manual") && c.warnings.iter().any(|w| w.contains("atlas default")), "{c:?}");
+        let c = finish(r, Some(place(1261481, "New Delhi", "Delhi", "IN", 28.63576, 77.22445, "Asia/Kolkata")), vec![])
+            .unwrap();
+        assert!(
+            !c.tz_source_rule.starts_with("manual") && c.warnings.iter().any(|w| w.contains("atlas default")),
+            "{c:?}"
+        );
         // New York 1946: the file uses EST, the clocks were on EDT
-        let c = finish_with("dst_flag_mismatch_1946.jhd", place(5122732, "Jamaica", "New York", "US", 40.69149, -73.80569, "America/New_York"));
-        assert!(c.utc_offset_s == -5 * H && c.warnings.iter().any(|w| w.contains("differs") && w.contains("UTC-04:00")), "{c:?}");
+        let c = finish_with(
+            "dst_flag_mismatch_1946.jhd",
+            place(5122732, "Jamaica", "New York", "US", 40.69149, -73.80569, "America/New_York"),
+        );
+        assert!(
+            c.utc_offset_s == -5 * H && c.warnings.iter().any(|w| w.contains("differs") && w.contains("UTC-04:00")),
+            "{c:?}"
+        );
         // no atlas: the file's offset, coordinates kept, a "not checked" warning
         let c = import_jhd(&fixture("south_lat_dst_1985.jhd"), "/some/dir/south_lat_dst_1985.jhd", None).unwrap();
-        assert_eq!((c.name.as_str(), c.tz_zone.as_str(), c.place_id, c.utc_offset_s), ("south_lat_dst_1985", "manual", None, 11 * H));
+        assert_eq!(
+            (c.name.as_str(), c.tz_zone.as_str(), c.place_id, c.utc_offset_s),
+            ("south_lat_dst_1985", "manual", None, 11 * H)
+        );
         assert!(c.warnings[0].contains("not checked"));
         assert!(close(c.jd_ut, jd_from_utc(naive(1985, 1, 11, 17, 5, 0)), 1e-9));
     }
@@ -593,17 +742,33 @@ mod tests {
         assert!(r.warnings.is_empty(), "{:?}", r.warnings);
         let ok: Vec<_> = r.rows.iter().filter_map(|x| x.chart.as_ref().map(|c| (x.row, c))).collect();
         let bad: Vec<_> = r.rows.iter().filter_map(|x| x.error.as_ref().map(|e| (x.row, e.as_str()))).collect();
-        assert_eq!(ok.iter().map(|(n, c)| (*n, c.name.as_str())).collect::<Vec<_>>(),
-                   [(2, "Test Native A"), (3, "Quote \"Q\" Test"), (5, "Sydney DST"), (6, "Delhi LMT"), (17, "Odd gender")]);
+        assert_eq!(
+            ok.iter().map(|(n, c)| (*n, c.name.as_str())).collect::<Vec<_>>(),
+            [(2, "Sample Native"), (3, "Quote \"Q\" Test"), (5, "Sydney DST"), (6, "Delhi LMT"), (17, "Odd gender")]
+        );
         let c = ok[0].1;
-        assert_eq!((c.sex.as_deref(), c.notes.as_deref(), c.tags.clone(), c.utc_offset_s),
-                   (Some("m"), Some("synthetic, example 1"), vec!["book".to_string(), "example".into()], 5 * H + 1800));
+        assert_eq!(
+            (c.sex.as_deref(), c.notes.as_deref(), c.tags.clone(), c.utc_offset_s),
+            (Some("m"), Some("synthetic, example 1"), vec!["sample".to_string(), "example".into()], 5 * H + 1800)
+        );
         let c = ok[1].1; // IANA zone with no atlas place: zone history still applies (EDT)
-        assert_eq!((c.notes.as_deref(), c.sex.as_deref(), c.tz_zone.as_str(), c.utc_offset_s), (Some("two\nlines"), Some("f"), "America/New_York", -4 * H));
+        assert_eq!(
+            (c.notes.as_deref(), c.sex.as_deref(), c.tz_zone.as_str(), c.utc_offset_s),
+            (Some("two\nlines"), Some("f"), "America/New_York", -4 * H)
+        );
         assert_eq!((ok[2].1.utc_offset_s, ok[3].1.utc_offset_s), (11 * H, lmt_offset(77.209)));
         assert!(ok[4].1.warnings[0].contains("Gender"));
-        let want = [(8, "name is empty"), (9, "not a date"), (10, "24-hour"), (11, "out of range"), (12, "not a number"),
-                    (13, "1800-2399"), (14, "no time zone"), (15, "No time zone found"), (16, "out of range")];
+        let want = [
+            (8, "name is empty"),
+            (9, "not a date"),
+            (10, "24-hour"),
+            (11, "out of range"),
+            (12, "not a number"),
+            (13, "1800-2399"),
+            (14, "no time zone"),
+            (15, "No time zone found"),
+            (16, "out of range"),
+        ];
         assert_eq!(bad.len(), want.len(), "{bad:?}");
         for ((n, e), (wn, ws)) in bad.iter().zip(want) {
             assert!(*n == wn && e.contains(ws), "row {n}: {e}");
@@ -614,9 +779,17 @@ mod tests {
     fn csv_headers_and_file_errors() {
         let r = import_csv(b"A,2000-01-01,12:00,,10,20,+01:00\n", None).unwrap(); // no header: default order
         assert!(r.rows[0].chart.is_some() && r.warnings[0].contains("No header"));
-        let r = import_csv("\u{feff}DOB,Name,TOB,Latitude,Longitude,Offset,Sex,Extra\r\n2000-01-01,Ann,06:00,10,20,-03:00,F,y\r\n".as_bytes(), None).unwrap();
+        let r = import_csv(
+            "\u{feff}DOB,Name,TOB,Latitude,Longitude,Offset,Sex,Extra\r\n2000-01-01,Ann,06:00,10,20,-03:00,F,y\r\n"
+                .as_bytes(),
+            None,
+        )
+        .unwrap();
         let c = r.rows[0].chart.as_ref().unwrap();
-        assert_eq!((c.name.as_str(), c.sex.as_deref(), c.utc_offset_s, r.warnings.clone()), ("Ann", Some("f"), -3 * H, vec!["Column \"Extra\" is not used.".to_string()]));
+        assert_eq!(
+            (c.name.as_str(), c.sex.as_deref(), c.utc_offset_s, r.warnings.clone()),
+            ("Ann", Some("f"), -3 * H, vec!["Column \"Extra\" is not used.".to_string()])
+        );
         assert!(import_csv(b"name,date\nA,2000-01-01\n", None).unwrap_err().contains("no time column"));
         assert!(import_csv(b"name,date,time,name\n", None).unwrap_err().contains("twice"));
         assert!(import_csv(b"name,date,time\n\"A,2000\n", None).unwrap_err().contains("never closed"));
@@ -625,38 +798,68 @@ mod tests {
         assert!(import_csv(&b"x\n".repeat(CSV_MAX_ROWS + 2), None).unwrap_err().contains("rows"));
         let r = import_csv(b"name,date,time,lat,lon,tz\n\xc9mile,2000-01-01,10:00,1,2,+00:00\n", None).unwrap(); // Latin-1
         assert_eq!(r.rows[0].chart.as_ref().unwrap().name, "Émile");
-        assert!(import_csv(b"name,date,time,lat,lon,tz\nA,2000-01-01,10:00,1,,+00:00\n", None).unwrap().rows[0].error.as_ref().unwrap().contains("both"));
+        assert!(import_csv(b"name,date,time,lat,lon,tz\nA,2000-01-01,10:00,1,,+00:00\n", None).unwrap().rows[0]
+            .error
+            .as_ref()
+            .unwrap()
+            .contains("both"));
     }
 
     #[test]
     fn record_round_trip() {
-        let c = import_jhd(&fixture("Test Native A.jhd"), "Test Native A.jhd", None).unwrap();
+        let c = import_jhd(&fixture("Sample Native.jhd"), "Sample Native.jhd", None).unwrap();
         let j = c.record_json();
         // every key is a ChartRecord field (app/lib/data/db.dart _cols + tags)
-        let cols = ["kind", "name", "sex", "birth_local", "place_name", "place_id", "lat", "lon", "country", "admin1", "tz_zone",
-                    "tz_choice", "utc_offset_s", "jd_ut", "notes", "tags"];
+        let cols = [
+            "kind",
+            "name",
+            "sex",
+            "birth_local",
+            "place_name",
+            "place_id",
+            "lat",
+            "lon",
+            "country",
+            "admin1",
+            "tz_zone",
+            "tz_choice",
+            "utc_offset_s",
+            "jd_ut",
+            "notes",
+            "tags",
+        ];
         assert_eq!(j.as_object().unwrap().keys().filter(|k| !cols.contains(&k.as_str())).count(), 0);
-        assert_eq!((j["birth_local"].as_str(), j["tz_choice"]["offset"].as_i64()), (Some("1971-04-09T14:20:00"), Some(19800)));
+        assert_eq!(
+            (j["birth_local"].as_str(), j["tz_choice"]["offset"].as_i64()),
+            (Some("2001-06-15T10:45:00"), Some(19800))
+        );
         // the stored truth (local time + chosen offset) gives the stored jd_ut back
         let p = place(0, "", "", "", c.lat, c.lon, "Asia/Kolkata");
-        let local = naive(1971, 4, 9, 14, 20, 0);
+        let local = naive(2001, 6, 15, 10, 45, 0);
         let t = to_ut(local, &p, Some(Override::Seconds(j["utc_offset_s"].as_i64().unwrap()))).unwrap();
         assert_eq!(t.jd_ut.unwrap(), j["jd_ut"].as_f64().unwrap());
     }
 
     #[test]
     fn with_atlas_db_if_present() {
-        let path = std::env::var("ATLAS_DB").unwrap_or(concat!(env!("CARGO_MANIFEST_DIR"), "/../data/geo/places_ship.sqlite").into());
+        let path = std::env::var("ATLAS_DB")
+            .unwrap_or(concat!(env!("CARGO_MANIFEST_DIR"), "/../data/geo/places_ship.sqlite").into());
         let Ok(db) = Atlas::open(&path) else { return };
-        if db.search("Kolkata", None, 1).is_err() { return } // no DB in a fresh checkout
+        if db.search("Kolkata", None, 1).is_err() {
+            return;
+        } // no DB in a fresh checkout
         let c = import_jhd(&fixture("war_time_1944.jhd"), "k.jhd", Some(&db)).unwrap();
         assert_eq!((c.place_id, c.country.as_deref(), c.utc_offset_s), (Some(1275004), Some("IN"), 5 * H + 1800));
         assert!(c.warnings.iter().any(|w| w.contains("differs")), "{:?}", c.warnings);
         let c = import_jhd(&fixture("west_lon_1926.jhd"), "la.jhd", Some(&db)).unwrap();
         assert!(c.place_id.is_some() && c.warnings.is_empty(), "{c:?}");
-        let r = import_csv(b"name,date,time,place\nA,1990-01-01,10:00,Mumbai\nB,1990-01-01,10:00,Qwxzzy\n", Some(&db)).unwrap();
+        let r = import_csv(b"name,date,time,place\nA,1990-01-01,10:00,Mumbai\nB,1990-01-01,10:00,Qwxzzy\n", Some(&db))
+            .unwrap();
         let a = r.rows[0].chart.as_ref().unwrap();
-        assert!(a.place_id == Some(1275339) && a.utc_offset_s == 5 * H + 1800 && a.warnings[0].contains("name only"), "{a:?}");
+        assert!(
+            a.place_id == Some(1275339) && a.utc_offset_s == 5 * H + 1800 && a.warnings[0].contains("name only"),
+            "{a:?}"
+        );
         assert!(r.rows[1].error.as_ref().unwrap().contains("not in the atlas"));
     }
 }

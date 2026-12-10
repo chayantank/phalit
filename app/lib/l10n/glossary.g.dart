@@ -7,7 +7,7 @@ typedef Term = (String, String, String, String?, String?, bool);
 const glossary = <String, Map<String, Term>>{
   'grahas': {
     'sun': ('Sun', 'Sūrya', 'सूर्य', 'Su', 'सू', false),
-    'moon': ('Moon', 'Candra', 'चन्द्र', 'Mo', 'चं', false),
+    'moon': ('Moon', 'Candra', 'चंद्र', 'Mo', 'चं', false),
     'mars': ('Mars', 'Maṅgala', 'मंगल', 'Ma', 'मं', false),
     'mercury': ('Mercury', 'Budha', 'बुध', 'Me', 'बु', false),
     'jupiter': ('Jupiter', 'Guru', 'गुरु', 'Ju', 'गु', false),
@@ -29,7 +29,7 @@ const glossary = <String, Map<String, Term>>{
     'libra': ('Libra', 'Tulā', 'तुला', 'Li', 'तु', true),
     'scorpio': ('Scorpio', 'Vṛścika', 'वृश्चिक', 'Sc', 'वृश्चि', true),
     'sagittarius': ('Sagittarius', 'Dhanus', 'धनु', 'Sg', 'ध', true),
-    'capricorn': ('Capricorn', 'Makara', 'मकर', 'Cp', 'म', true),
+    'capricorn': ('Capricorn', 'Makara', 'मकर', 'Cp', 'मक', true),
     'aquarius': ('Aquarius', 'Kumbha', 'कुंभ', 'Aq', 'कुं', true),
     'pisces': ('Pisces', 'Mīna', 'मीन', 'Pi', 'मी', true),
   },
@@ -210,7 +210,7 @@ const glossary = <String, Map<String, Term>>{
   },
   'dashas_levels': {
     'maha': ('Mahadasha', 'Mahādaśā', 'महादशा', null, null, false),
-    'antar': ('Antardasha', 'Antardaśā', 'अन्तर्दशा', null, null, false),
+    'antar': ('Antardasha', 'Antardaśā', 'अंतर्दशा', null, null, false),
     'pratyantar': ('Pratyantardasha', 'Pratyantardaśā', 'प्रत्यन्तर्दशा', null, null, false),
     'sookshma': ('Sookshma', 'Sūkṣma', 'सूक्ष्म', null, null, false),
     'prana': ('Prana', 'Prāṇa', 'प्राण', null, null, false),

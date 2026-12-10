@@ -19,7 +19,7 @@
   - {book: Phaladeepika, ref: '6.8'}
   text: Formed when at least one natural benefic (Mercury, Jupiter or Venus; the Moon excluded) occupies the sign second from
     the Sun.
-  text_hi: तब बनता है जब कम से कम एक नैसर्गिक शुभ ग्रह (बुध, गुरु या शुक्र; चन्द्र को छोड़कर) सूर्य से दूसरी राशि में हो।
+  text_hi: तब बनता है जब कम से कम एक नैसर्गिक शुभ ग्रह (बुध, गुरु या शुक्र; चंद्र को छोड़कर) सूर्य से दूसरी राशि में हो।
   hi_status: draft
   note: to confirm
 - id: pd_subha_vasi
@@ -41,7 +41,7 @@
   - {book: Phaladeepika, ref: '6.8'}
   text: Formed when at least one natural benefic (Mercury, Jupiter or Venus; the Moon excluded) occupies the sign twelfth
     from the Sun.
-  text_hi: तब बनता है जब कम से कम एक नैसर्गिक शुभ ग्रह (बुध, गुरु या शुक्र; चन्द्र को छोड़कर) सूर्य से बारहवीं राशि में हो।
+  text_hi: तब बनता है जब कम से कम एक नैसर्गिक शुभ ग्रह (बुध, गुरु या शुक्र; चंद्र को छोड़कर) सूर्य से बारहवीं राशि में हो।
   hi_status: draft
   note: to confirm
 - id: pd_subha_ubhayachari
@@ -69,7 +69,7 @@
   - {book: Phaladeepika, ref: '6.8'}
   text: Formed when natural benefics (the Moon excluded) flank the Sun, occupying both the second and the twelfth signs from
     it.
-  text_hi: तब बनता है जब नैसर्गिक शुभ ग्रह (चन्द्र को छोड़कर) सूर्य को दोनों ओर से घेरें, यानी उससे दूसरी और बारहवीं, दोनों
+  text_hi: तब बनता है जब नैसर्गिक शुभ ग्रह (चंद्र को छोड़कर) सूर्य को दोनों ओर से घेरें, यानी उससे दूसरी और बारहवीं, दोनों
     राशियों में हों।
   hi_status: draft
   note: to confirm
@@ -91,7 +91,7 @@
   source:
   - {book: Phaladeepika, ref: '6.8'}
   text: Formed when Mars or Saturn occupies the sign second from the Sun; the Moon is not counted.
-  text_hi: तब बनता है जब मंगल या शनि सूर्य से दूसरी राशि में हो; चन्द्र की गणना नहीं की जाती।
+  text_hi: तब बनता है जब मंगल या शनि सूर्य से दूसरी राशि में हो; चंद्र की गणना नहीं की जाती।
   hi_status: draft
   note: to confirm
 - id: pd_papa_vasi
@@ -112,7 +112,7 @@
   source:
   - {book: Phaladeepika, ref: '6.8'}
   text: Formed when Mars or Saturn occupies the sign twelfth from the Sun; the Moon is not counted.
-  text_hi: तब बनता है जब मंगल या शनि सूर्य से बारहवीं राशि में हो; चन्द्र की गणना नहीं की जाती।
+  text_hi: तब बनता है जब मंगल या शनि सूर्य से बारहवीं राशि में हो; चंद्र की गणना नहीं की जाती।
   hi_status: draft
   note: to confirm
 - id: pd_papa_ubhayachari
@@ -234,7 +234,7 @@
   source:
   - {book: Phaladeepika, ref: '6.21'}
   text: The 9th lord and Venus are both own-sign or exalted, and each occupies a kendra or trikona from the ascendant.
-  text_hi: नौवें भाव का स्वामी और शुक्र दोनों स्वराशि या उच्च में हों, और प्रत्येक लग्न से केंद्र या त्रिकोण में हो।
+  text_hi: नवमेश और शुक्र दोनों स्वराशि या उच्च में हों, और प्रत्येक लग्न से केंद्र या त्रिकोण में हो।
   hi_status: draft
 - id: pd_gauri
   name: Gauri Yoga
@@ -261,7 +261,7 @@
   source:
   - {book: Phaladeepika, ref: '6.21'}
   text: An own-sign or exalted Moon placed in a kendra or trikona from the ascendant and receiving Jupiter's aspect.
-  text_hi: स्वराशि या उच्च का चन्द्र, जो लग्न से केंद्र या त्रिकोण में हो और गुरु की दृष्टि पाए।
+  text_hi: स्वराशि या उच्च का चंद्र, जो लग्न से केंद्र या त्रिकोण में हो और गुरु की दृष्टि पाए।
   hi_status: draft
   note: to confirm
 - id: pd_srinatha
@@ -300,7 +300,7 @@
   - {book: Phaladeepika, ref: '6.28'}
   text: Venus, Mercury and the 9th lord each sit in a kendra or trikona from the ascendant, in their own, exaltation or a
     friendly sign.
-  text_hi: शुक्र, बुध और नौवें भाव का स्वामी, प्रत्येक लग्न से केंद्र या त्रिकोण में, अपनी स्वराशि, उच्च राशि या मित्र राशि
+  text_hi: शुक्र, बुध और नवमेश, प्रत्येक लग्न से केंद्र या त्रिकोण में, अपनी स्वराशि, उच्च राशि या मित्र राशि
     में हो।
   hi_status: draft
 - id: pd_kahala
@@ -327,7 +327,7 @@
   - {book: Phaladeepika, ref: '6.35'}
   text: Take the sign lord of the ascendant lord's dispositor; that planet is own-sign or exalted and occupies a kendra or
     trikona.
-  text_hi: लग्न के स्वामी के राशि-स्वामी का राशि-स्वामी लें; वह ग्रह स्वराशि या उच्च में हो और केंद्र या त्रिकोण में स्थित
+  text_hi: लग्नेश के राशि-स्वामी का राशि-स्वामी लें; वह ग्रह स्वराशि या उच्च में हो और केंद्र या त्रिकोण में स्थित
     हो।
   hi_status: draft
   note: to confirm
@@ -352,11 +352,11 @@
   source:
   - {book: Phaladeepika, ref: '6.35'}
   text: The planet ruling the sign held by the ascendant lord is own-sign or exalted and occupies a kendra or trikona.
-  text_hi: लग्न का स्वामी जिस राशि में है, उसका स्वामी ग्रह स्वराशि या उच्च में हो और केंद्र या त्रिकोण में स्थित हो।
+  text_hi: लग्नेश जिस राशि में है, उसका स्वामी ग्रह स्वराशि या उच्च में हो और केंद्र या त्रिकोण में स्थित हो।
   hi_status: draft
 - id: pd_bhava_chamara
-  name: Chamara Yoga (PD twelve-bhava scheme, house 1)
-  name_hi: चामर योग (PD द्वादश-भाव योजना, भाव 1)
+  name: Chamara Yoga (Phaladeepika twelve-bhava scheme, house 1)
+  name_hi: चामर योग (फलदीपिका द्वादश-भाव योजना, भाव 1)
   category: auspicious
   classical: true
   tier: primary
@@ -380,12 +380,12 @@
   source:
   - {book: Phaladeepika, ref: 6.44 (effects 6.45)}
   text: A benefic tenants or aspects the ascendant, and the ascendant lord stays out of the 6th, 8th and 12th houses.
-  text_hi: कोई शुभ ग्रह लग्न में हो या उस पर दृष्टि डाले, और लग्न का स्वामी छठे, आठवें और बारहवें भाव से बाहर रहे।
+  text_hi: कोई शुभ ग्रह लग्न में हो या उस पर दृष्टि डाले, और लग्नेश छठे, आठवें और बारहवें भाव से बाहर रहे।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_dhenu
-  name: Dhenu Yoga (PD twelve-bhava scheme, house 2)
-  name_hi: धेनु योग (PD द्वादश-भाव योजना, भाव 2)
+  name: Dhenu Yoga (Phaladeepika twelve-bhava scheme, house 2)
+  name_hi: धेनु योग (फलदीपिका द्वादश-भाव योजना, भाव 2)
   category: auspicious
   classical: true
   tier: primary
@@ -409,12 +409,12 @@
   source:
   - {book: Phaladeepika, ref: 6.44 (effects 6.46)}
   text: A benefic tenants or aspects the 2nd house, and the 2nd lord stays out of the 6th, 8th and 12th houses.
-  text_hi: कोई शुभ ग्रह दूसरे भाव में हो या उस पर दृष्टि डाले, और दूसरे भाव का स्वामी छठे, आठवें और बारहवें भाव से बाहर रहे।
+  text_hi: कोई शुभ ग्रह दूसरे भाव में हो या उस पर दृष्टि डाले, और द्वितीयेश छठे, आठवें और बारहवें भाव से बाहर रहे।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_saurya
-  name: Saurya Yoga (PD twelve-bhava scheme, house 3)
-  name_hi: शौर्य योग (PD द्वादश-भाव योजना, भाव 3)
+  name: Saurya Yoga (Phaladeepika twelve-bhava scheme, house 3)
+  name_hi: शौर्य योग (फलदीपिका द्वादश-भाव योजना, भाव 3)
   category: auspicious
   classical: true
   tier: primary
@@ -438,12 +438,12 @@
   source:
   - {book: Phaladeepika, ref: 6.44 (effects 6.47)}
   text: A benefic tenants or aspects the 3rd house, and the 3rd lord stays out of the 6th, 8th and 12th houses.
-  text_hi: कोई शुभ ग्रह तीसरे भाव में हो या उस पर दृष्टि डाले, और तीसरे भाव का स्वामी छठे, आठवें और बारहवें भाव से बाहर रहे।
+  text_hi: कोई शुभ ग्रह तीसरे भाव में हो या उस पर दृष्टि डाले, और तृतीयेश छठे, आठवें और बारहवें भाव से बाहर रहे।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_jaladhi
-  name: Jaladhi Yoga (PD twelve-bhava scheme, house 4)
-  name_hi: जलधि योग (PD द्वादश-भाव योजना, भाव 4)
+  name: Jaladhi Yoga (Phaladeepika twelve-bhava scheme, house 4)
+  name_hi: जलधि योग (फलदीपिका द्वादश-भाव योजना, भाव 4)
   category: auspicious
   classical: true
   tier: primary
@@ -467,12 +467,12 @@
   source:
   - {book: Phaladeepika, ref: 6.44 (effects 6.48)}
   text: A benefic tenants or aspects the 4th house, and the 4th lord stays out of the 6th, 8th and 12th houses.
-  text_hi: कोई शुभ ग्रह चौथे भाव में हो या उस पर दृष्टि डाले, और चौथे भाव का स्वामी छठे, आठवें और बारहवें भाव से बाहर रहे।
+  text_hi: कोई शुभ ग्रह चौथे भाव में हो या उस पर दृष्टि डाले, और चतुर्थेश छठे, आठवें और बारहवें भाव से बाहर रहे।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_chhatra
-  name: Chhatra Yoga (PD twelve-bhava scheme, house 5)
-  name_hi: छत्र योग (PD द्वादश-भाव योजना, भाव 5)
+  name: Chhatra Yoga (Phaladeepika twelve-bhava scheme, house 5)
+  name_hi: छत्र योग (फलदीपिका द्वादश-भाव योजना, भाव 5)
   category: auspicious
   classical: true
   tier: primary
@@ -496,13 +496,13 @@
   source:
   - {book: Phaladeepika, ref: 6.44 (effects 6.49)}
   text: A benefic tenants or aspects the 5th house, and the 5th lord stays out of the 6th, 8th and 12th houses.
-  text_hi: कोई शुभ ग्रह पाँचवें भाव में हो या उस पर दृष्टि डाले, और पाँचवें भाव का स्वामी छठे, आठवें और बारहवें भाव से बाहर
+  text_hi: कोई शुभ ग्रह पाँचवें भाव में हो या उस पर दृष्टि डाले, और पंचमेश छठे, आठवें और बारहवें भाव से बाहर
     रहे।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_astra
-  name: Astra Yoga (PD twelve-bhava scheme, house 6)
-  name_hi: अस्त्र योग (PD द्वादश-भाव योजना, भाव 6)
+  name: Astra Yoga (Phaladeepika twelve-bhava scheme, house 6)
+  name_hi: अस्त्र योग (फलदीपिका द्वादश-भाव योजना, भाव 6)
   category: inauspicious
   classical: true
   tier: primary
@@ -526,12 +526,12 @@
   source:
   - {book: Phaladeepika, ref: 6.44 (effects 6.50)}
   text: A benefic tenants or aspects the 6th house, and the 6th lord stays out of the 6th, 8th and 12th houses.
-  text_hi: कोई शुभ ग्रह छठे भाव में हो या उस पर दृष्टि डाले, और छठे भाव का स्वामी छठे, आठवें और बारहवें भाव से बाहर रहे।
+  text_hi: कोई शुभ ग्रह छठे भाव में हो या उस पर दृष्टि डाले, और षष्ठेश छठे, आठवें और बारहवें भाव से बाहर रहे।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_kama
-  name: Kama Yoga (PD twelve-bhava scheme, house 7)
-  name_hi: काम योग (PD द्वादश-भाव योजना, भाव 7)
+  name: Kama Yoga (Phaladeepika twelve-bhava scheme, house 7)
+  name_hi: काम योग (फलदीपिका द्वादश-भाव योजना, भाव 7)
   category: auspicious
   classical: true
   tier: primary
@@ -555,13 +555,13 @@
   source:
   - {book: Phaladeepika, ref: 6.44 (effects 6.51)}
   text: A benefic tenants or aspects the 7th house, and the 7th lord stays out of the 6th, 8th and 12th houses.
-  text_hi: कोई शुभ ग्रह सातवें भाव में हो या उस पर दृष्टि डाले, और सातवें भाव का स्वामी छठे, आठवें और बारहवें भाव से बाहर
+  text_hi: कोई शुभ ग्रह सातवें भाव में हो या उस पर दृष्टि डाले, और सप्तमेश छठे, आठवें और बारहवें भाव से बाहर
     रहे।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_asura
-  name: Asura Yoga (PD twelve-bhava scheme, house 8)
-  name_hi: असुर योग (PD द्वादश-भाव योजना, भाव 8)
+  name: Asura Yoga (Phaladeepika twelve-bhava scheme, house 8)
+  name_hi: असुर योग (फलदीपिका द्वादश-भाव योजना, भाव 8)
   category: inauspicious
   classical: true
   tier: primary
@@ -585,12 +585,12 @@
   source:
   - {book: Phaladeepika, ref: 6.44 (effects 6.52)}
   text: A benefic tenants or aspects the 8th house, and the 8th lord stays out of the 6th, 8th and 12th houses.
-  text_hi: कोई शुभ ग्रह आठवें भाव में हो या उस पर दृष्टि डाले, और आठवें भाव का स्वामी छठे, आठवें और बारहवें भाव से बाहर रहे।
+  text_hi: कोई शुभ ग्रह आठवें भाव में हो या उस पर दृष्टि डाले, और अष्टमेश छठे, आठवें और बारहवें भाव से बाहर रहे।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_bhagya
-  name: Bhagya Yoga (PD twelve-bhava scheme, house 9)
-  name_hi: भाग्य योग (PD द्वादश-भाव योजना, भाव 9)
+  name: Bhagya Yoga (Phaladeepika twelve-bhava scheme, house 9)
+  name_hi: भाग्य योग (फलदीपिका द्वादश-भाव योजना, भाव 9)
   category: auspicious
   classical: true
   tier: primary
@@ -614,12 +614,12 @@
   source:
   - {book: Phaladeepika, ref: 6.44 (effects 6.53)}
   text: A benefic tenants or aspects the 9th house, and the 9th lord stays out of the 6th, 8th and 12th houses.
-  text_hi: कोई शुभ ग्रह नौवें भाव में हो या उस पर दृष्टि डाले, और नौवें भाव का स्वामी छठे, आठवें और बारहवें भाव से बाहर रहे।
+  text_hi: कोई शुभ ग्रह नौवें भाव में हो या उस पर दृष्टि डाले, और नवमेश छठे, आठवें और बारहवें भाव से बाहर रहे।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_khyati
-  name: Khyati Yoga (PD twelve-bhava scheme, house 10)
-  name_hi: ख्याति योग (PD द्वादश-भाव योजना, भाव 10)
+  name: Khyati Yoga (Phaladeepika twelve-bhava scheme, house 10)
+  name_hi: ख्याति योग (फलदीपिका द्वादश-भाव योजना, भाव 10)
   category: auspicious
   classical: true
   tier: primary
@@ -643,12 +643,12 @@
   source:
   - {book: Phaladeepika, ref: 6.44 (effects 6.54)}
   text: A benefic tenants or aspects the 10th house, and the 10th lord stays out of the 6th, 8th and 12th houses.
-  text_hi: कोई शुभ ग्रह दसवें भाव में हो या उस पर दृष्टि डाले, और दसवें भाव का स्वामी छठे, आठवें और बारहवें भाव से बाहर रहे।
+  text_hi: कोई शुभ ग्रह दसवें भाव में हो या उस पर दृष्टि डाले, और दशमेश छठे, आठवें और बारहवें भाव से बाहर रहे।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_suparijata
-  name: Suparijata Yoga (PD twelve-bhava scheme, house 11)
-  name_hi: सुपारिजात योग (PD द्वादश-भाव योजना, भाव 11)
+  name: Suparijata Yoga (Phaladeepika twelve-bhava scheme, house 11)
+  name_hi: सुपारिजात योग (फलदीपिका द्वादश-भाव योजना, भाव 11)
   category: auspicious
   classical: true
   tier: primary
@@ -672,13 +672,13 @@
   source:
   - {book: Phaladeepika, ref: 6.44 (effects 6.55)}
   text: A benefic tenants or aspects the 11th house, and the 11th lord stays out of the 6th, 8th and 12th houses.
-  text_hi: कोई शुभ ग्रह ग्यारहवें भाव में हो या उस पर दृष्टि डाले, और ग्यारहवें भाव का स्वामी छठे, आठवें और बारहवें भाव से
+  text_hi: कोई शुभ ग्रह ग्यारहवें भाव में हो या उस पर दृष्टि डाले, और एकादशेश छठे, आठवें और बारहवें भाव से
     बाहर रहे।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_musala
-  name: Musala Yoga (PD twelve-bhava scheme, house 12)
-  name_hi: मुसल योग (PD द्वादश-भाव योजना, भाव 12)
+  name: Musala Yoga (Phaladeepika twelve-bhava scheme, house 12)
+  name_hi: मुसल योग (फलदीपिका द्वादश-भाव योजना, भाव 12)
   category: inauspicious
   classical: true
   tier: primary
@@ -702,13 +702,13 @@
   source:
   - {book: Phaladeepika, ref: 6.44 (effects 6.56)}
   text: A benefic tenants or aspects the 12th house, and the 12th lord stays out of the 6th, 8th and 12th houses.
-  text_hi: कोई शुभ ग्रह बारहवें भाव में हो या उस पर दृष्टि डाले, और बारहवें भाव का स्वामी छठे, आठवें और बारहवें भाव से बाहर
+  text_hi: कोई शुभ ग्रह बारहवें भाव में हो या उस पर दृष्टि डाले, और द्वादशेश छठे, आठवें और बारहवें भाव से बाहर
     रहे।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_avayoga
-  name: Avayoga Yoga (PD twelve-bhava scheme, house 1)
-  name_hi: अवयोग योग (PD द्वादश-भाव योजना, भाव 1)
+  name: Avayoga Yoga (Phaladeepika twelve-bhava scheme, house 1)
+  name_hi: अवयोग योग (फलदीपिका द्वादश-भाव योजना, भाव 1)
   category: inauspicious
   classical: true
   tier: primary
@@ -730,12 +730,12 @@
   source:
   - {book: Phaladeepika, ref: 6.57 (effects 6.58)}
   text: Present when the ascendant lord falls in a dusthana, or when a natural malefic tenants or aspects the ascendant.
-  text_hi: तब होता है जब लग्न का स्वामी किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह लग्न में हो या उस पर दृष्टि डाले।
+  text_hi: तब होता है जब लग्नेश किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह लग्न में हो या उस पर दृष्टि डाले।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_nisswa
-  name: Nisswa Yoga (PD twelve-bhava scheme, house 2)
-  name_hi: निःस्व योग (PD द्वादश-भाव योजना, भाव 2)
+  name: Nisswa Yoga (Phaladeepika twelve-bhava scheme, house 2)
+  name_hi: निःस्व योग (फलदीपिका द्वादश-भाव योजना, भाव 2)
   category: inauspicious
   classical: true
   tier: primary
@@ -757,13 +757,13 @@
   source:
   - {book: Phaladeepika, ref: 6.57 (effects 6.59)}
   text: Present when the 2nd lord falls in a dusthana, or when a natural malefic tenants or aspects the 2nd house.
-  text_hi: तब होता है जब दूसरे भाव का स्वामी किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह दूसरे भाव में हो या उस पर दृष्टि
+  text_hi: तब होता है जब द्वितीयेश किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह दूसरे भाव में हो या उस पर दृष्टि
     डाले।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_mriti
-  name: Mriti Yoga (PD twelve-bhava scheme, house 3)
-  name_hi: मृति योग (PD द्वादश-भाव योजना, भाव 3)
+  name: Mriti Yoga (Phaladeepika twelve-bhava scheme, house 3)
+  name_hi: मृति योग (फलदीपिका द्वादश-भाव योजना, भाव 3)
   category: inauspicious
   classical: true
   tier: primary
@@ -785,13 +785,13 @@
   source:
   - {book: Phaladeepika, ref: 6.57 (effects 6.60)}
   text: Present when the 3rd lord falls in a dusthana, or when a natural malefic tenants or aspects the 3rd house.
-  text_hi: तब होता है जब तीसरे भाव का स्वामी किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह तीसरे भाव में हो या उस पर दृष्टि
+  text_hi: तब होता है जब तृतीयेश किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह तीसरे भाव में हो या उस पर दृष्टि
     डाले।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_kuhu
-  name: Kuhu Yoga (PD twelve-bhava scheme, house 4)
-  name_hi: कुहू योग (PD द्वादश-भाव योजना, भाव 4)
+  name: Kuhu Yoga (Phaladeepika twelve-bhava scheme, house 4)
+  name_hi: कुहू योग (फलदीपिका द्वादश-भाव योजना, भाव 4)
   category: inauspicious
   classical: true
   tier: primary
@@ -813,13 +813,13 @@
   source:
   - {book: Phaladeepika, ref: 6.57 (effects 6.61)}
   text: Present when the 4th lord falls in a dusthana, or when a natural malefic tenants or aspects the 4th house.
-  text_hi: तब होता है जब चौथे भाव का स्वामी किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह चौथे भाव में हो या उस पर दृष्टि
+  text_hi: तब होता है जब चतुर्थेश किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह चौथे भाव में हो या उस पर दृष्टि
     डाले।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_pamara
-  name: Pamara Yoga (PD twelve-bhava scheme, house 5)
-  name_hi: पामर योग (PD द्वादश-भाव योजना, भाव 5)
+  name: Pamara Yoga (Phaladeepika twelve-bhava scheme, house 5)
+  name_hi: पामर योग (फलदीपिका द्वादश-भाव योजना, भाव 5)
   category: inauspicious
   classical: true
   tier: primary
@@ -841,13 +841,13 @@
   source:
   - {book: Phaladeepika, ref: 6.57 (effects 6.62)}
   text: Present when the 5th lord falls in a dusthana, or when a natural malefic tenants or aspects the 5th house.
-  text_hi: तब होता है जब पाँचवें भाव का स्वामी किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह पाँचवें भाव में हो या उस पर
+  text_hi: तब होता है जब पंचमेश किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह पाँचवें भाव में हो या उस पर
     दृष्टि डाले।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_dushkriti
-  name: Dushkriti Yoga (PD twelve-bhava scheme, house 7)
-  name_hi: दुष्कृति योग (PD द्वादश-भाव योजना, भाव 7)
+  name: Dushkriti Yoga (Phaladeepika twelve-bhava scheme, house 7)
+  name_hi: दुष्कृति योग (फलदीपिका द्वादश-भाव योजना, भाव 7)
   category: inauspicious
   classical: true
   tier: primary
@@ -869,13 +869,13 @@
   source:
   - {book: Phaladeepika, ref: 6.57 (effects 6.64)}
   text: Present when the 7th lord falls in a dusthana, or when a natural malefic tenants or aspects the 7th house.
-  text_hi: तब होता है जब सातवें भाव का स्वामी किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह सातवें भाव में हो या उस पर दृष्टि
+  text_hi: तब होता है जब सप्तमेश किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह सातवें भाव में हो या उस पर दृष्टि
     डाले।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_nirbhagya
-  name: Nirbhagya Yoga (PD twelve-bhava scheme, house 9)
-  name_hi: निर्भाग्य योग (PD द्वादश-भाव योजना, भाव 9)
+  name: Nirbhagya Yoga (Phaladeepika twelve-bhava scheme, house 9)
+  name_hi: निर्भाग्य योग (फलदीपिका द्वादश-भाव योजना, भाव 9)
   category: inauspicious
   classical: true
   tier: primary
@@ -897,13 +897,13 @@
   source:
   - {book: Phaladeepika, ref: 6.57 (effects 6.66)}
   text: Present when the 9th lord falls in a dusthana, or when a natural malefic tenants or aspects the 9th house.
-  text_hi: तब होता है जब नौवें भाव का स्वामी किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह नौवें भाव में हो या उस पर दृष्टि
+  text_hi: तब होता है जब नवमेश किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह नौवें भाव में हो या उस पर दृष्टि
     डाले।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_duryoga
-  name: Duryoga Yoga (PD twelve-bhava scheme, house 10)
-  name_hi: दुर्योग योग (PD द्वादश-भाव योजना, भाव 10)
+  name: Duryoga Yoga (Phaladeepika twelve-bhava scheme, house 10)
+  name_hi: दुर्योग योग (फलदीपिका द्वादश-भाव योजना, भाव 10)
   category: inauspicious
   classical: true
   tier: primary
@@ -925,13 +925,13 @@
   source:
   - {book: Phaladeepika, ref: 6.57 (effects 6.67)}
   text: Present when the 10th lord falls in a dusthana, or when a natural malefic tenants or aspects the 10th house.
-  text_hi: तब होता है जब दसवें भाव का स्वामी किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह दसवें भाव में हो या उस पर दृष्टि
+  text_hi: तब होता है जब दशमेश किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह दसवें भाव में हो या उस पर दृष्टि
     डाले।
   hi_status: draft
   note: to confirm
 - id: pd_bhava_daridra
-  name: Daridra Yoga (PD twelve-bhava scheme, house 11)
-  name_hi: दरिद्र योग (PD द्वादश-भाव योजना, भाव 11)
+  name: Daridra Yoga (Phaladeepika twelve-bhava scheme, house 11)
+  name_hi: दरिद्र योग (फलदीपिका द्वादश-भाव योजना, भाव 11)
   category: inauspicious
   classical: true
   tier: primary
@@ -953,13 +953,13 @@
   source:
   - {book: Phaladeepika, ref: 6.57 (effects 6.68)}
   text: Present when the 11th lord falls in a dusthana, or when a natural malefic tenants or aspects the 11th house.
-  text_hi: तब होता है जब ग्यारहवें भाव का स्वामी किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह ग्यारहवें भाव में हो या उस
+  text_hi: तब होता है जब एकादशेश किसी दुःस्थान में हो, या कोई नैसर्गिक पाप ग्रह ग्यारहवें भाव में हो या उस
     पर दृष्टि डाले।
   hi_status: draft
   note: to confirm
 - id: pd_6_70_duryoga_lords
-  name: Duryoga (lord placements, PD 6.70)
-  name_hi: दुर्योग (स्वामियों की स्थिति, PD 6.70)
+  name: Duryoga (lord placements, Phaladeepika 6.70)
+  name_hi: दुर्योग (स्वामियों की स्थिति, फलदीपिका 6.70)
   category: inauspicious
   classical: true
   tier: primary
@@ -1008,12 +1008,12 @@
   - {book: Phaladeepika, ref: '6.70'}
   text: The lords of the 6th, 8th and 12th are strong and placed in kendras or trikonas, while the lords of the 1st, 4th,
     9th and 10th are weak and sit in dusthanas.
-  text_hi: छठे, आठवें और बारहवें भाव के स्वामी बली होकर केंद्रों या त्रिकोणों में हों, जबकि पहले, चौथे, नौवें और दसवें भाव
+  text_hi: छठे, अष्टमेश और द्वादशेश बली होकर केंद्रों या त्रिकोणों में हों, जबकि पहले, चौथे, नौवें और दसवें भाव
     के स्वामी निर्बल होकर दुःस्थानों में हों।
   hi_status: draft
 - id: pd_6_70_raja_reverse
-  name: Raja yoga (reverse of PD 6.70 Duryoga)
-  name_hi: राजयोग (PD 6.70 के दुर्योग का विपरीत)
+  name: Raja yoga (reverse of Phaladeepika 6.70 Duryoga)
+  name_hi: राजयोग (फलदीपिका 6.70 के दुर्योग का विपरीत)
   category: raja
   classical: true
   tier: primary
@@ -1062,12 +1062,12 @@
   - {book: Phaladeepika, ref: '6.70'}
   text: 'The mirror case: lords of the 6th, 8th and 12th are weak and in dusthanas, while lords of the 1st, 4th, 9th and 10th
     are strong and in kendras or trikonas.'
-  text_hi: 'विपरीत स्थिति: छठे, आठवें और बारहवें भाव के स्वामी निर्बल होकर दुःस्थानों में हों, जबकि पहले, चौथे, नौवें और दसवें
+  text_hi: 'विपरीत स्थिति: छठे, अष्टमेश और द्वादशेश निर्बल होकर दुःस्थानों में हों, जबकि पहले, चौथे, नौवें और दसवें
     भाव के स्वामी बली होकर केंद्रों या त्रिकोणों में हों।'
   hi_status: draft
 - id: pd_7_1_three_dignified_kendra
-  name: 'Raja Yoga: three planets dignified in kendras (PD 7.1)'
-  name_hi: 'राजयोग: केंद्रों में स्वराशि या उच्च के तीन ग्रह (PD 7.1)'
+  name: 'Raja Yoga: three planets dignified in kendras (Phaladeepika 7.1)'
+  name_hi: 'राजयोग: केंद्रों में स्वराशि या उच्च के तीन ग्रह (फलदीपिका 7.1)'
   category: raja
   classical: true
   tier: primary
@@ -1119,8 +1119,8 @@
   text_hi: सात ग्रहों में से कम से कम तीन लग्न से केंद्रों में हों और साथ ही अपनी स्वराशि या उच्च राशि में हों।
   hi_status: draft
 - id: pd_7_1_five_dignified_kendra
-  name: 'Raja Yoga: five planets dignified in kendras (PD 7.1)'
-  name_hi: 'राजयोग: केंद्रों में स्वराशि या उच्च के पाँच ग्रह (PD 7.1)'
+  name: 'Raja Yoga: five planets dignified in kendras (Phaladeepika 7.1)'
+  name_hi: 'राजयोग: केंद्रों में स्वराशि या उच्च के पाँच ग्रह (फलदीपिका 7.1)'
   category: raja
   classical: true
   tier: primary
@@ -1172,8 +1172,8 @@
   text_hi: सात ग्रहों में से कम से कम पाँच लग्न से केंद्रों में हों और साथ ही अपनी स्वराशि या उच्च राशि में हों।
   hi_status: draft
 - id: pd_7_4_digbala_four
-  name: 'Raja Yoga: four planets with directional strength (PD 7.4)'
-  name_hi: 'राजयोग: दिग्बल वाले चार ग्रह (PD 7.4)'
+  name: 'Raja Yoga: four planets with directional strength (Phaladeepika 7.4)'
+  name_hi: 'राजयोग: दिग्बल वाले चार ग्रह (फलदीपिका 7.4)'
   category: raja
   classical: true
   tier: primary
@@ -1216,13 +1216,13 @@
   - {book: Phaladeepika, ref: 7.4; digbala houses 4.2}
   text: 'Four or more planets hold their house of directional strength: Sun or Mars in the 10th, Moon or Venus in the 4th,
     Mercury or Jupiter in the 1st, Saturn in the 7th.'
-  text_hi: 'चार या अधिक ग्रह अपने दिग्बल वाले भाव में हों: सूर्य या मंगल दसवें में, चन्द्र या शुक्र चौथे में, बुध या गुरु
+  text_hi: 'चार या अधिक ग्रह अपने दिग्बल वाले भाव में हों: सूर्य या मंगल दसवें में, चंद्र या शुक्र चौथे में, बुध या गुरु
     पहले में, शनि सातवें में।'
   hi_status: draft
   note: to confirm
 - id: pd_7_5_vargottama_lagna_aspected
-  name: 'Raja Yoga: vargottama lagna or Moon, lagna aspected by four (PD 7.5)'
-  name_hi: 'राजयोग: वर्गोत्तम लग्न या चन्द्र, चार ग्रहों से दृष्ट लग्न (PD 7.5)'
+  name: 'Raja Yoga: vargottama lagna or Moon, lagna aspected by four (Phaladeepika 7.5)'
+  name_hi: 'राजयोग: वर्गोत्तम लग्न या चंद्र, चार ग्रहों से दृष्ट लग्न (फलदीपिका 7.5)'
   category: raja
   classical: true
   tier: primary
@@ -1241,11 +1241,11 @@
   source:
   - {book: Phaladeepika, ref: '7.5'}
   text: The ascendant or the Moon is vargottama, and at least four of the non-lunar planets cast an aspect on the ascendant.
-  text_hi: लग्न या चन्द्र वर्गोत्तम हो, और चन्द्र के अतिरिक्त ग्रहों में से कम से कम चार लग्न पर दृष्टि डालें।
+  text_hi: लग्न या चंद्र वर्गोत्तम हो, और चंद्र के अतिरिक्त ग्रहों में से कम से कम चार लग्न पर दृष्टि डालें।
   hi_status: draft
 - id: pd_7_6_lagna_lord_9th_lord_vargottama
-  name: Raja Yoga (PD 7.6)
-  name_hi: राजयोग (PD 7.6)
+  name: Raja Yoga (Phaladeepika 7.6)
+  name_hi: राजयोग (फलदीपिका 7.6)
   category: raja
   classical: true
   tier: primary
@@ -1267,11 +1267,11 @@
   - {book: Phaladeepika, ref: '7.6'}
   text: A vargottama ascendant lord placed in a kendra or the 9th house, together with a vargottama 9th lord that is own-sign
     or exalted.
-  text_hi: केंद्र या नौवें भाव में स्थित वर्गोत्तम लग्न का स्वामी, साथ में स्वराशि या उच्च का वर्गोत्तम नौवें भाव का स्वामी।
+  text_hi: केंद्र या नौवें भाव में स्थित वर्गोत्तम लग्नेश, साथ में स्वराशि या उच्च का वर्गोत्तम नौवें भाव का स्वामी।
   hi_status: draft
 - id: pd_7_7_full_moon_kendra
-  name: 'Raja Yoga: full Moon in a kendra other than the lagna (PD 7.7)'
-  name_hi: 'राजयोग: लग्न के अतिरिक्त किसी केंद्र में पूर्ण चन्द्र (PD 7.7)'
+  name: 'Raja Yoga: full Moon in a kendra other than the lagna (Phaladeepika 7.7)'
+  name_hi: 'राजयोग: लग्न के अतिरिक्त किसी केंद्र में पूर्ण चंद्र (फलदीपिका 7.7)'
   category: raja
   classical: true
   tier: primary
@@ -1289,11 +1289,11 @@
   source:
   - {book: Phaladeepika, ref: '7.7'}
   text: A full Moon placed in the 4th, 7th or 10th house from the ascendant.
-  text_hi: लग्न से चौथे, सातवें या दसवें भाव में स्थित पूर्ण चन्द्र।
+  text_hi: लग्न से चौथे, सातवें या दसवें भाव में स्थित पूर्ण चंद्र।
   hi_status: draft
 - id: pd_7_8_venus_ashwini_lagna
-  name: 'Raja Yoga: Venus in Ashwini in the lagna (PD 7.8)'
-  name_hi: 'राजयोग: लग्न में अश्विनी में शुक्र (PD 7.8)'
+  name: 'Raja Yoga: Venus in Ashwini in the lagna (Phaladeepika 7.8)'
+  name_hi: 'राजयोग: लग्न में अश्विनी में शुक्र (फलदीपिका 7.8)'
   category: raja
   classical: true
   tier: primary
@@ -1319,8 +1319,8 @@
   text_hi: शुक्र लग्न में मेष के अश्विनी भाग (13 अंश 20 कला तक) में हो और तीन या अधिक ग्रहों की दृष्टि पाए।
   hi_status: draft
 - id: pd_7_8_lagna_lord_2nd_venus
-  name: 'Raja Yoga: strong lagna lord with Venus in the 2nd (PD 7.8)'
-  name_hi: 'राजयोग: दूसरे भाव में शुक्र के साथ बली लग्न का स्वामी (PD 7.8)'
+  name: 'Raja Yoga: strong lagna lord with Venus in the 2nd (Phaladeepika 7.8)'
+  name_hi: 'राजयोग: दूसरे भाव में शुक्र के साथ बली लग्नेश (फलदीपिका 7.8)'
   category: raja
   classical: true
   tier: primary
@@ -1343,11 +1343,11 @@
   source:
   - {book: Phaladeepika, ref: '7.8'}
   text: A strong ascendant lord sits with Venus in the 2nd house, where it is neither debilitated nor in an enemy's sign.
-  text_hi: बली लग्न का स्वामी शुक्र के साथ दूसरे भाव में हो, जहाँ वह न नीच हो न शत्रु राशि में।
+  text_hi: बली लग्नेश शुक्र के साथ दूसरे भाव में हो, जहाँ वह न नीच हो न शत्रु राशि में।
   hi_status: draft
 - id: pd_7_9_mars_rising_fiery
-  name: 'Raja Yoga: Mars rising in Aries, Leo or Sagittarius (PD 7.9)'
-  name_hi: 'राजयोग: मेष, सिंह या धनु में लग्नस्थ मंगल (PD 7.9)'
+  name: 'Raja Yoga: Mars rising in Aries, Leo or Sagittarius (Phaladeepika 7.9)'
+  name_hi: 'राजयोग: मेष, सिंह या धनु में लग्नस्थ मंगल (फलदीपिका 7.9)'
   category: raja
   classical: true
   tier: primary
@@ -1372,13 +1372,13 @@
   - {book: Phaladeepika, ref: '7.9'}
   text: Mars occupies the ascendant in a fire sign (Aries, Leo or Sagittarius) and is aspected by one of its natural friends,
     the Sun, Moon or Jupiter.
-  text_hi: मंगल अग्नि तत्व की राशि (मेष, सिंह या धनु) में लग्न में हो और अपने किसी नैसर्गिक मित्र, सूर्य, चन्द्र या गुरु,
+  text_hi: मंगल अग्नि तत्व की राशि (मेष, सिंह या धनु) में लग्न में हो और अपने किसी नैसर्गिक मित्र, सूर्य, चंद्र या गुरु,
     से दृष्ट हो।
   hi_status: draft
   note: to confirm
 - id: pd_7_9_exchange_9_10
-  name: 'Raja Yoga: 9th and 10th lords exchange (PD 7.9)'
-  name_hi: 'राजयोग: नौवें और दसवें भाव के स्वामियों का परिवर्तन (PD 7.9)'
+  name: 'Raja Yoga: 9th and 10th lords exchange (Phaladeepika 7.9)'
+  name_hi: 'राजयोग: नौवें और दसवें भाव के स्वामियों का परिवर्तन (फलदीपिका 7.9)'
   category: raja
   classical: true
   tier: primary
@@ -1395,8 +1395,8 @@
   text_hi: नौवें और दसवें भाव के स्वामियों के बीच राशि परिवर्तन से बनता है।
   hi_status: draft
 - id: pd_7_10_sun_moon_sagittarius
-  name: 'Raja Yoga: Sun and Moon in Sagittarius, Saturn rising, Mars exalted (PD 7.10)'
-  name_hi: 'राजयोग: धनु में सूर्य और चन्द्र, लग्न में शनि, उच्च मंगल (PD 7.10)'
+  name: 'Raja Yoga: Sun and Moon in Sagittarius, Saturn rising, Mars exalted (Phaladeepika 7.10)'
+  name_hi: 'राजयोग: धनु में सूर्य और चंद्र, लग्न में शनि, उच्च मंगल (फलदीपिका 7.10)'
   category: raja
   classical: true
   tier: primary
@@ -1421,11 +1421,11 @@
   source:
   - {book: Phaladeepika, ref: '7.10'}
   text: The Sun and Moon both in Sagittarius, Saturn in the ascendant, and Mars exalted and strong.
-  text_hi: सूर्य और चन्द्र दोनों धनु में, शनि लग्न में, और मंगल उच्च तथा बली।
+  text_hi: सूर्य और चंद्र दोनों धनु में, शनि लग्न में, और मंगल उच्च तथा बली।
   hi_status: draft
 - id: pd_7_11_full_moon_leo_navamsa
-  name: 'Raja Yoga: full Moon in a Leo navamsa, benefics in kendras (PD 7.11)'
-  name_hi: 'राजयोग: सिंह नवांश में पूर्ण चन्द्र, केंद्रों में शुभ ग्रह (PD 7.11)'
+  name: 'Raja Yoga: full Moon in a Leo navamsa, benefics in kendras (Phaladeepika 7.11)'
+  name_hi: 'राजयोग: सिंह नवांश में पूर्ण चंद्र, केंद्रों में शुभ ग्रह (फलदीपिका 7.11)'
   category: raja
   classical: true
   tier: primary
@@ -1449,13 +1449,13 @@
   source:
   - {book: Phaladeepika, ref: '7.11'}
   text: A full Moon in Leo navamsa, with natural benefics in kendras and none of those kendra benefics conjoined with a malefic.
-  text_hi: सिंह नवांश में पूर्ण चन्द्र, केंद्रों में नैसर्गिक शुभ ग्रह, और केंद्र के उन शुभ ग्रहों में से किसी की भी किसी
+  text_hi: सिंह नवांश में पूर्ण चंद्र, केंद्रों में नैसर्गिक शुभ ग्रह, और केंद्र के उन शुभ ग्रहों में से किसी की भी किसी
     पाप ग्रह से युति न हो।
   hi_status: draft
   note: to confirm
 - id: pd_7_13_vargottama_moon_no_malefic_lagna
-  name: 'Raja Yoga: vargottama Moon aspected by a strong planet (PD 7.13)'
-  name_hi: 'राजयोग: बली ग्रह से दृष्ट वर्गोत्तम चन्द्र (PD 7.13)'
+  name: 'Raja Yoga: vargottama Moon aspected by a strong planet (Phaladeepika 7.13)'
+  name_hi: 'राजयोग: बली ग्रह से दृष्ट वर्गोत्तम चंद्र (फलदीपिका 7.13)'
   category: raja
   classical: true
   tier: primary
@@ -1482,11 +1482,11 @@
   source:
   - {book: Phaladeepika, ref: '7.13'}
   text: A vargottama Moon receives the aspect of a strong planet, and no natural malefic occupies the ascendant.
-  text_hi: वर्गोत्तम चन्द्र पर किसी बली ग्रह की दृष्टि हो, और लग्न में कोई नैसर्गिक पाप ग्रह न हो।
+  text_hi: वर्गोत्तम चंद्र पर किसी बली ग्रह की दृष्टि हो, और लग्न में कोई नैसर्गिक पाप ग्रह न हो।
   hi_status: draft
 - id: pd_7_15_pisces_cluster
-  name: 'Raja Yoga: Venus, Jupiter, Saturn in Pisces, Aries rising (PD 7.15)'
-  name_hi: 'राजयोग: मीन में शुक्र, गुरु, शनि, मेष लग्न (PD 7.15)'
+  name: 'Raja Yoga: Venus, Jupiter, Saturn in Pisces, Aries rising (Phaladeepika 7.15)'
+  name_hi: 'राजयोग: मीन में शुक्र, गुरु, शनि, मेष लग्न (फलदीपिका 7.15)'
   category: raja
   classical: true
   tier: primary
@@ -1516,12 +1516,12 @@
   - {book: Phaladeepika, ref: '7.15'}
   text: Aries ascendant with Venus, Jupiter and Saturn in Pisces, the Moon exalted and waxing toward full, and Mars aspecting
     the Sun.
-  text_hi: मेष लग्न, मीन में शुक्र, गुरु और शनि, चन्द्र उच्च और पूर्णता की ओर बढ़ता हुआ, और मंगल की सूर्य पर दृष्टि।
+  text_hi: मेष लग्न, मीन में शुक्र, गुरु और शनि, चंद्र उच्च और पूर्णता की ओर बढ़ता हुआ, और मंगल की सूर्य पर दृष्टि।
   hi_status: draft
   note: to confirm
 - id: pd_7_17_full_moon_vargottama
-  name: 'Raja Yoga: full Moon vargottama (PD 7.17)'
-  name_hi: 'राजयोग: वर्गोत्तम पूर्ण चन्द्र (PD 7.17)'
+  name: 'Raja Yoga: full Moon vargottama (Phaladeepika 7.17)'
+  name_hi: 'राजयोग: वर्गोत्तम पूर्ण चंद्र (फलदीपिका 7.17)'
   category: raja
   classical: true
   tier: primary
@@ -1536,11 +1536,11 @@
   source:
   - {book: Phaladeepika, ref: '7.17'}
   text: A full Moon that is vargottama, holding the same sign in rasi and navamsa.
-  text_hi: वर्गोत्तम पूर्ण चन्द्र, जो राशि और नवांश में एक ही राशि में हो।
+  text_hi: वर्गोत्तम पूर्ण चंद्र, जो राशि और नवांश में एक ही राशि में हो।
   hi_status: draft
 - id: pd_7_18_jupiter_moon_kendra_venus
-  name: 'Raja Yoga: Jupiter and Moon in kendras aspected by Venus (PD 7.18)'
-  name_hi: 'राजयोग: केंद्रों में गुरु और चन्द्र, शुक्र से दृष्ट (PD 7.18)'
+  name: 'Raja Yoga: Jupiter and Moon in kendras aspected by Venus (Phaladeepika 7.18)'
+  name_hi: 'राजयोग: केंद्रों में गुरु और चंद्र, शुक्र से दृष्ट (फलदीपिका 7.18)'
   category: raja
   classical: true
   tier: primary
@@ -1566,12 +1566,12 @@
   source:
   - {book: Phaladeepika, ref: '7.18'}
   text: Jupiter and the Moon each occupy a kendra and are both aspected by Venus, with none of the seven planets debilitated.
-  text_hi: गुरु और चन्द्र प्रत्येक किसी केंद्र में हों और दोनों पर शुक्र की दृष्टि हो, तथा सात ग्रहों में से कोई नीच न हो।
+  text_hi: गुरु और चंद्र प्रत्येक किसी केंद्र में हों और दोनों पर शुक्र की दृष्टि हो, तथा सात ग्रहों में से कोई नीच न हो।
   hi_status: draft
   note: to confirm
 - id: pd_7_20_jupiter_rising
-  name: 'Raja Yoga: Jupiter rising outside Capricorn (PD 7.20)'
-  name_hi: 'राजयोग: मकर के अतिरिक्त लग्नस्थ गुरु (PD 7.20)'
+  name: 'Raja Yoga: Jupiter rising outside Capricorn (Phaladeepika 7.20)'
+  name_hi: 'राजयोग: मकर के अतिरिक्त लग्नस्थ गुरु (फलदीपिका 7.20)'
   category: raja
   classical: true
   tier: primary
@@ -1595,8 +1595,8 @@
   text_hi: मकर, जो उसकी नीच राशि है, को छोड़कर किसी भी राशि में लग्न में स्थित गुरु।
   hi_status: draft
 - id: pd_7_20_strong_lagna_lord_kendra
-  name: 'Raja Yoga: strong lagna lord in a kendra (PD 7.20)'
-  name_hi: 'राजयोग: केंद्र में बली लग्न का स्वामी (PD 7.20)'
+  name: 'Raja Yoga: strong lagna lord in a kendra (Phaladeepika 7.20)'
+  name_hi: 'राजयोग: केंद्र में बली लग्नेश (फलदीपिका 7.20)'
   category: raja
   classical: true
   tier: primary
@@ -1610,12 +1610,12 @@
   source:
   - {book: Phaladeepika, ref: '7.20'}
   text: The ascendant lord occupies a kendra and meets its full shadbala requirement.
-  text_hi: लग्न का स्वामी केंद्र में हो और अपनी पूर्ण षड्बल अपेक्षा पूरी करे।
+  text_hi: लग्नेश केंद्र में हो और अपनी पूर्ण षड्बल अपेक्षा पूरी करे।
   hi_status: draft
   note: to confirm
 - id: pd_7_20_mercury_kendra_jupiter
-  name: 'Raja Yoga: strong Mercury in a kendra aspected by Jupiter (PD 7.20)'
-  name_hi: 'राजयोग: केंद्र में बली बुध, गुरु से दृष्ट (PD 7.20)'
+  name: 'Raja Yoga: strong Mercury in a kendra aspected by Jupiter (Phaladeepika 7.20)'
+  name_hi: 'राजयोग: केंद्र में बली बुध, गुरु से दृष्ट (फलदीपिका 7.20)'
   category: raja
   classical: true
   tier: primary
@@ -1636,8 +1636,8 @@
   text_hi: षड्बल से बली बुध केंद्र में हो और गुरु की दृष्टि पाए।
   hi_status: draft
 - id: pd_7_21_sun_own_navamsa_moon_own
-  name: 'Raja Yoga: Sun in its own navamsa, Moon in its own sign (PD 7.21)'
-  name_hi: 'राजयोग: स्वनवांश में सूर्य, स्वराशि में चन्द्र (PD 7.21)'
+  name: 'Raja Yoga: Sun in its own navamsa, Moon in its own sign (Phaladeepika 7.21)'
+  name_hi: 'राजयोग: स्वनवांश में सूर्य, स्वराशि में चंद्र (फलदीपिका 7.21)'
   category: raja
   classical: true
   tier: primary
@@ -1656,11 +1656,11 @@
   source:
   - {book: Phaladeepika, ref: '7.21'}
   text: The Sun falls in Leo navamsa while the Moon occupies Cancer in the rasi chart.
-  text_hi: सूर्य सिंह नवांश में हो, जबकि राशि चक्र में चन्द्र कर्क में हो।
+  text_hi: सूर्य सिंह नवांश में हो, जबकि राशि चक्र में चंद्र कर्क में हो।
   hi_status: draft
 - id: pd_7_22_full_moon_pisces
-  name: 'Raja Yoga: full Moon in Pisces aspected by a friend (PD 7.22)'
-  name_hi: 'राजयोग: मीन में पूर्ण चन्द्र, मित्र से दृष्ट (PD 7.22)'
+  name: 'Raja Yoga: full Moon in Pisces aspected by a friend (Phaladeepika 7.22)'
+  name_hi: 'राजयोग: मीन में पूर्ण चंद्र, मित्र से दृष्ट (फलदीपिका 7.22)'
   category: raja
   classical: true
   tier: primary
@@ -1682,12 +1682,12 @@
   source:
   - {book: Phaladeepika, ref: '7.22'}
   text: A full Moon in Pisces receiving the aspect of a natural friend, either the Sun or Mercury.
-  text_hi: मीन में पूर्ण चन्द्र, जिस पर किसी नैसर्गिक मित्र, सूर्य या बुध, की दृष्टि हो।
+  text_hi: मीन में पूर्ण चंद्र, जिस पर किसी नैसर्गिक मित्र, सूर्य या बुध, की दृष्टि हो।
   hi_status: draft
   note: to confirm
 - id: pd_7_22_full_moon_exalted
-  name: 'Raja Yoga: full Moon exalted (PD 7.22)'
-  name_hi: 'राजयोग: उच्च पूर्ण चन्द्र (PD 7.22)'
+  name: 'Raja Yoga: full Moon exalted (Phaladeepika 7.22)'
+  name_hi: 'राजयोग: उच्च पूर्ण चंद्र (फलदीपिका 7.22)'
   category: raja
   classical: true
   tier: primary
@@ -1704,11 +1704,11 @@
   source:
   - {book: Phaladeepika, ref: '7.22'}
   text: A full Moon in its exaltation sign, Taurus.
-  text_hi: अपनी उच्च राशि वृषभ में पूर्ण चन्द्र।
+  text_hi: अपनी उच्च राशि वृषभ में पूर्ण चंद्र।
   hi_status: draft
 - id: pd_7_23_moon_adhimitra_navamsa_venus
-  name: 'Raja Yoga: Moon in a great friend''s navamsa aspected by Venus (PD 7.23)'
-  name_hi: 'राजयोग: अधिमित्र के नवांश में चन्द्र, शुक्र से दृष्ट (PD 7.23)'
+  name: 'Raja Yoga: Moon in a great friend''s navamsa aspected by Venus (Phaladeepika 7.23)'
+  name_hi: 'राजयोग: अधिमित्र के नवांश में चंद्र, शुक्र से दृष्ट (फलदीपिका 7.23)'
   category: raja
   classical: true
   tier: primary
@@ -1729,12 +1729,12 @@
   - {book: Phaladeepika, ref: '7.23'}
   text: The Moon occupies the navamsa of a planet it regards as a great friend (compound relationship) and receives Venus's
     aspect.
-  text_hi: चन्द्र ऐसे ग्रह के नवांश में हो जिसे वह अधिमित्र मानता है (पंचधा मैत्री) और शुक्र की दृष्टि पाए।
+  text_hi: चंद्र ऐसे ग्रह के नवांश में हो जिसे वह अधिमित्र मानता है (पंचधा मैत्री) और शुक्र की दृष्टि पाए।
   hi_status: draft
   note: to confirm
 - id: pd_7_23_moon_adhimitra_navamsa_jupiter
-  name: 'Raja Yoga: Moon in a great friend''s navamsa aspected by Jupiter (PD 7.23)'
-  name_hi: 'राजयोग: अधिमित्र के नवांश में चन्द्र, गुरु से दृष्ट (PD 7.23)'
+  name: 'Raja Yoga: Moon in a great friend''s navamsa aspected by Jupiter (Phaladeepika 7.23)'
+  name_hi: 'राजयोग: अधिमित्र के नवांश में चंद्र, गुरु से दृष्ट (फलदीपिका 7.23)'
   category: raja
   classical: true
   tier: primary
@@ -1755,12 +1755,12 @@
   - {book: Phaladeepika, ref: '7.23'}
   text: The Moon occupies the navamsa of a planet it regards as a great friend (compound relationship) and receives Jupiter's
     aspect.
-  text_hi: चन्द्र ऐसे ग्रह के नवांश में हो जिसे वह अधिमित्र मानता है (पंचधा मैत्री) और गुरु की दृष्टि पाए।
+  text_hi: चंद्र ऐसे ग्रह के नवांश में हो जिसे वह अधिमित्र मानता है (पंचधा मैत्री) और गुरु की दृष्टि पाए।
   hi_status: draft
   note: to confirm
 - id: pd_7_24_malefics_3_6_11_from_lagna_lord
-  name: 'Raja Yoga: malefics in 3/6/11 from the lagna lord or Moon-sign lord (PD 7.24)'
-  name_hi: 'राजयोग: लग्न के स्वामी या चन्द्र राशि के स्वामी से 3/6/11 में पाप ग्रह (PD 7.24)'
+  name: 'Raja Yoga: malefics in 3/6/11 from the lagna lord or Moon-sign lord (Phaladeepika 7.24)'
+  name_hi: 'राजयोग: लग्नेश या चंद्र राशि के स्वामी से 3/6/11 में पाप ग्रह (फलदीपिका 7.24)'
   category: raja
   classical: true
   tier: primary
@@ -1805,13 +1805,13 @@
   - {book: Phaladeepika, ref: '7.24'}
   text: Counting from the ascendant lord, or from the lord of the Moon's sign, natural malefics occupy each of the 3rd, 6th
     and 11th houses.
-  text_hi: लग्न के स्वामी से, या चन्द्र राशि के स्वामी से गिनने पर, तीसरे, छठे और ग्यारहवें, प्रत्येक भाव में नैसर्गिक पाप
+  text_hi: लग्नेश से, या चंद्र राशि के स्वामी से गिनने पर, तीसरे, छठे और ग्यारहवें, प्रत्येक भाव में नैसर्गिक पाप
     ग्रह हों।
   hi_status: draft
   note: to confirm
 - id: pd_7_24_mars_mercury_2nd
-  name: 'Raja Yoga: Mars and Mercury in the 2nd (PD 7.24)'
-  name_hi: 'राजयोग: दूसरे भाव में मंगल और बुध (PD 7.24)'
+  name: 'Raja Yoga: Mars and Mercury in the 2nd (Phaladeepika 7.24)'
+  name_hi: 'राजयोग: दूसरे भाव में मंगल और बुध (फलदीपिका 7.24)'
   category: raja
   classical: true
   tier: primary
@@ -1830,8 +1830,8 @@
   text_hi: मंगल और बुध दोनों लग्न से दूसरे भाव में हों।
   hi_status: draft
 - id: pd_7_24_sun_venus_4th
-  name: 'Raja Yoga: Sun and Venus in the 4th (PD 7.24)'
-  name_hi: 'राजयोग: चौथे भाव में सूर्य और शुक्र (PD 7.24)'
+  name: 'Raja Yoga: Sun and Venus in the 4th (Phaladeepika 7.24)'
+  name_hi: 'राजयोग: चौथे भाव में सूर्य और शुक्र (फलदीपिका 7.24)'
   category: raja
   classical: true
   tier: primary
@@ -1850,8 +1850,8 @@
   text_hi: सूर्य और शुक्र दोनों लग्न से चौथे भाव में हों।
   hi_status: draft
 - id: pd_7_24_mars_saturn_jupiter
-  name: 'Raja Yoga: Mars 10th, Saturn 11th, Jupiter 1st (PD 7.24)'
-  name_hi: 'राजयोग: दसवें में मंगल, ग्यारहवें में शनि, पहले में गुरु (PD 7.24)'
+  name: 'Raja Yoga: Mars 10th, Saturn 11th, Jupiter 1st (Phaladeepika 7.24)'
+  name_hi: 'राजयोग: दसवें में मंगल, ग्यारहवें में शनि, पहले में गुरु (फलदीपिका 7.24)'
   category: raja
   classical: true
   tier: primary
@@ -1879,8 +1879,8 @@
   hi_status: draft
   note: to confirm
 - id: pd_7_27_neecha_bhanga_mutual_kendra
-  name: 'Neecha Bhanga: lords of debilitation and exaltation signs in mutual kendras (PD 7.27)'
-  name_hi: 'नीचभंग: नीच और उच्च राशियों के स्वामी परस्पर केंद्र में (PD 7.27)'
+  name: 'Neecha Bhanga: lords of debilitation and exaltation signs in mutual kendras (Phaladeepika 7.27)'
+  name_hi: 'नीचभंग: नीच और उच्च राशियों के स्वामी परस्पर केंद्र में (फलदीपिका 7.27)'
   category: raja
   classical: true
   tier: primary
@@ -1932,8 +1932,8 @@
     हों।'
   hi_status: draft
 - id: pd_7_28_neecha_bhanga_aspected_by_dispositor
-  name: 'Neecha Bhanga: debilitated planet aspected by its sign lord (PD 7.28)'
-  name_hi: 'नीचभंग: अपने राशि-स्वामी से दृष्ट नीच ग्रह (PD 7.28)'
+  name: 'Neecha Bhanga: debilitated planet aspected by its sign lord (Phaladeepika 7.28)'
+  name_hi: 'नीचभंग: अपने राशि-स्वामी से दृष्ट नीच ग्रह (फलदीपिका 7.28)'
   category: raja
   classical: true
   tier: primary
@@ -2004,8 +2004,8 @@
   text_hi: 'नीचत्व का भंग: नीच ग्रह पर उस ग्रह की दृष्टि हो जो उसकी स्थित राशि का स्वामी है।'
   hi_status: draft
 - id: pd_7_3_debilitated_retrograde
-  name: 'Raja Yoga: debilitated planet retrograde and bright (PD 7.3)'
-  name_hi: 'राजयोग: वक्री और दीप्त नीच ग्रह (PD 7.3)'
+  name: 'Raja Yoga: debilitated planet retrograde and bright (Phaladeepika 7.3)'
+  name_hi: 'राजयोग: वक्री और दीप्त नीच ग्रह (फलदीपिका 7.3)'
   category: raja
   classical: true
   tier: primary
@@ -2034,8 +2034,8 @@
   text_hi: पाँच तारा ग्रहों में से कोई एक नीच होते हुए भी वक्री हो और अस्त न हो, और छठे, आठवें और बारहवें भाव से बाहर रहे।
   hi_status: draft
 - id: pd_7_14_benefic_ninth_uncombust
-  name: 'Raja Yoga: bright Jupiter, Mercury, Venus or Moon in the 9th (PD 7.14)'
-  name_hi: 'राजयोग: नौवें भाव में तेजस्वी गुरु, बुध, शुक्र या चन्द्र (PD 7.14)'
+  name: 'Raja Yoga: bright Jupiter, Mercury, Venus or Moon in the 9th (Phaladeepika 7.14)'
+  name_hi: 'राजयोग: नौवें भाव में तेजस्वी गुरु, बुध, शुक्र या चंद्र (फलदीपिका 7.14)'
   category: raja
   classical: true
   tier: primary
@@ -2063,6 +2063,6 @@
   - {book: Phaladeepika, ref: '7.14'}
   text: Jupiter, Mercury, Venus or the Moon occupies the 9th house, is free of combustion, and is associated with a natural
     friend.
-  text_hi: गुरु, बुध, शुक्र या चन्द्र नौवें भाव में हो, अस्त न हो और किसी नैसर्गिक मित्र ग्रह से युत हो।
+  text_hi: गुरु, बुध, शुक्र या चंद्र नौवें भाव में हो, अस्त न हो और किसी नैसर्गिक मित्र ग्रह से युत हो।
   hi_status: draft
   note: to confirm

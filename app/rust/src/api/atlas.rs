@@ -45,14 +45,37 @@ pub struct LocalTime {
 }
 
 fn to_core(p: &Place) -> a::Place {
-    a::Place { id: p.id, name: p.name.clone(), admin1: p.admin1.clone(), admin2: None, country: p.country.clone(),
-               lat: p.lat, lon: p.lon, elevation: None, population: p.population, tz: p.tz.clone(), matched: None,
-               name_hi: p.name_hi.clone(), admin1_hi: p.admin1_hi.clone() }
+    a::Place {
+        id: p.id,
+        name: p.name.clone(),
+        admin1: p.admin1.clone(),
+        admin2: None,
+        country: p.country.clone(),
+        lat: p.lat,
+        lon: p.lon,
+        elevation: None,
+        population: p.population,
+        tz: p.tz.clone(),
+        matched: None,
+        name_hi: p.name_hi.clone(),
+        admin1_hi: p.admin1_hi.clone(),
+    }
 }
 
 fn from_core(p: a::Place) -> Place {
-    Place { id: p.id, name: p.name, admin1: p.admin1, country: p.country, lat: p.lat, lon: p.lon,
-            population: p.population, tz: p.tz, matched: p.matched, name_hi: p.name_hi, admin1_hi: p.admin1_hi }
+    Place {
+        id: p.id,
+        name: p.name,
+        admin1: p.admin1,
+        country: p.country,
+        lat: p.lat,
+        lon: p.lon,
+        population: p.population,
+        tz: p.tz,
+        matched: p.matched,
+        name_hi: p.name_hi,
+        admin1_hi: p.admin1_hi,
+    }
 }
 
 fn with_atlas<T, E: ToString>(f: impl FnOnce(&a::Atlas) -> Result<T, E>) -> Result<T, String> {
@@ -82,10 +105,18 @@ pub fn atlas_resolve(id: i64) -> Result<Option<Place>, String> {
 #[flutter_rust_bridge::frb(sync)]
 pub fn local_to_ut(local: i64, place: Place, manual: Option<String>) -> Result<ToUt, String> {
     let r = a::to_ut(local, &to_core(&place), manual.as_deref().map(a::Override::Text))?;
-    let reading = |c: a::Reading| Reading { jd_ut: c.jd_ut, utc: c.utc, offset: c.offset, zone_name: c.zone_name, source_rule: c.source_rule };
+    let reading = |c: a::Reading| Reading {
+        jd_ut: c.jd_ut,
+        utc: c.utc,
+        offset: c.offset,
+        zone_name: c.zone_name,
+        source_rule: c.source_rule,
+    };
     Ok(ToUt {
         chosen: match (r.jd_ut, r.utc, r.offset) {
-            (Some(jd_ut), Some(utc), Some(offset)) => Some(Reading { jd_ut, utc, offset, zone_name: r.zone_name, source_rule: r.source_rule }),
+            (Some(jd_ut), Some(utc), Some(offset)) => {
+                Some(Reading { jd_ut, utc, offset, zone_name: r.zone_name, source_rule: r.source_rule })
+            }
             _ => None,
         },
         warnings: r.warnings,
@@ -98,5 +129,10 @@ pub fn local_to_ut(local: i64, place: Place, manual: Option<String>) -> Result<T
 #[flutter_rust_bridge::frb(sync)]
 pub fn ut_to_local(utc: i64, place: Place) -> Result<LocalTime, String> {
     let r = a::from_ut(utc, &to_core(&place), None)?;
-    Ok(LocalTime { local: r.reading.local, offset: r.reading.offset, zone_name: r.reading.zone_name, warnings: r.warnings })
+    Ok(LocalTime {
+        local: r.reading.local,
+        offset: r.reading.offset,
+        zone_name: r.reading.zone_name,
+        warnings: r.warnings,
+    })
 }

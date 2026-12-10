@@ -507,7 +507,7 @@
   text_hi: 'लग्नेश की ऐसी स्थिति में उसकी दशा में दोनों ग्रंथ शारीरिक सुख, आत्मविश्वास और प्रतिष्ठा में निरंतर वृद्धि का
     वादा करते हैं; फलदीपिका इस दशा में समृद्धि की बढ़त को शुक्ल पक्ष के चंद्रमा जैसा बताती है।'
   hi_status: draft
-  note: '"Strong" here = not in 6/8/12 and not debilitated or in an enemy sign (PD 20.14). Combustion is not encoded.'
+  note: '"Strong" here = not in 6/8/12 and not debilitated or in an enemy sign (Phaladeepika 20.14). Combustion is not encoded.'
 
 - id: phal_dm_any_lord1_weak
   maha: any
@@ -531,7 +531,7 @@
   text_hi: 'लग्नेश की ऐसी स्थिति में फलदीपिका उसकी दशा में चिंता, प्रतिष्ठा में कमी, पद में बाधाएँ और अपनी इच्छा के
     विरुद्ध काम अपनाने की बात कहती है। स्वास्थ्य और साख की रक्षा करें तथा जोखिम भरे बदलावों से बचें।'
   hi_status: draft
-  note: PD 20.15 also lists confinement and illness; those are left to the professional reader.
+  note: Phaladeepika 20.15 also lists confinement and illness; those are left to the professional reader.
 
 - id: phal_dm_any_lord2_strong
   maha: any
@@ -602,7 +602,7 @@
   text_hi: 'तृतीयेश की ऐसी स्थिति में फलदीपिका उसकी दशा में भाई-बहनों से सहायता और सद्भाव, सुखद समाचार, साहस दिखाने के
     अवसर, नेतृत्व और गुणों की प्रशंसा बताती है; रमन नए मित्र भी जोड़ते हैं।'
   hi_status: draft
-  note: BPHS 48.2-4 calls the 3rd lord's dasha unfavourable and LP v.6 makes it a functional malefic (see phal_dm_any_trishadaya_lord).
+  note: Brihat Parashara Hora Shastra 48.2-4 calls the 3rd lord's dasha unfavourable and LP v.6 makes it a functional malefic (see phal_dm_any_trishadaya_lord).
 
 - id: phal_dm_any_lord3_weak
   maha: any
@@ -628,7 +628,7 @@
     ठेस की चेतावनी देती है; किसी भाई-बहन को सहारे की आवश्यकता हो सकती है। कदम उठाने से पहले योजना और साझेदारों को
     परखें।'
   hi_status: draft
-  note: PD 20.16 also names a brother's death; left to the professional reader.
+  note: Phaladeepika 20.16 also names a brother's death; left to the professional reader.
 
 - id: phal_dm_any_lord4_strong
   maha: any
@@ -721,7 +721,7 @@
   text_hi: 'पंचमेश की ऐसी स्थिति में फलदीपिका उसकी दशा में संतान की चिंता, विचारों में भ्रम, धोखा, थकाने वाली यात्रा,
     पेट की परेशानी और वरिष्ठों की नाराज़गी की बात करती है। निर्णय में स्पष्टता रखें और बड़े फैसलों से पहले सलाह लें।'
   hi_status: draft
-  note: PD 20.17 also names the loss of a son; left to the professional reader.
+  note: Phaladeepika 20.17 also names the loss of a son; left to the professional reader.
 
 - id: phal_dm_any_lord6_strong
   maha: any
@@ -793,7 +793,7 @@
   text_hi: 'सप्तमेश की ऐसी स्थिति में फलदीपिका उसकी दशा में दांपत्य में संतोष, नए वस्त्र, आभूषण और साज-सज्जा, स्फूर्ति,
     परिवार में विवाह या अन्य उत्सव और आनंद यात्राओं का वर्णन करती है।'
   hi_status: draft
-  note: BPHS 48.5-8 reads the 7th lord's dasha as distress to the spouse and a maraka period; see phal_dm_any_maraka.
+  note: Brihat Parashara Hora Shastra 48.5-8 reads the 7th lord's dasha as distress to the spouse and a maraka period; see phal_dm_any_maraka.
 
 - id: phal_dm_any_lord7_weak
   maha: any
@@ -840,7 +840,7 @@
   text_hi: 'अष्टमेश की ऐसी स्थिति में फलदीपिका उसकी दशा का अप्रत्याशित रूप से शुभ फल बताती है: ऋण चुकता हो सकते हैं,
     झगड़े शांत होते हैं, प्रतिष्ठा बढ़ती है और सहायक तथा पशुधन (आज के संदर्भ में आय देने वाली संपत्ति) बढ़ते हैं।'
   hi_status: draft
-  note: 'Disagreement: BPHS 48.5-8 and LP v.9 keep the 8th lord''s dasha adverse (phal_dm_any_lord8). Both fire together; show both.'
+  note: 'Disagreement: Brihat Parashara Hora Shastra 48.5-8 and LP v.9 keep the 8th lord''s dasha adverse (phal_dm_any_lord8). Both fire together; show both.'
 
 - id: phal_dm_any_lord8_weak
   maha: any
@@ -914,7 +914,7 @@
   text_hi: 'नवमेश की ऐसी स्थिति में फलदीपिका उसकी दशा में अपनी आस्था या परंपरा से दूरी, बाधाओं, जीवनसाथी, संतान और बड़ों
     को कष्ट तथा धन की कमी की बात करती है। बड़ों का आदर, दृढ़ नैतिकता और नियमित उपासना इस समय के शास्त्रीय सहारे हैं।'
   hi_status: draft
-  note: PD 20.19 also mentions the death of an elder or the father and penury; left to the professional reader.
+  note: Phaladeepika 20.19 also mentions the death of an elder or the father and penury; left to the professional reader.
 
 - id: phal_dm_any_lord10_strong
   maha: any
@@ -984,7 +984,7 @@
   text_hi: 'एकादशेश की ऐसी स्थिति में फलदीपिका उसकी दशा में निरंतर आय, संबंधियों से मिलन, योग्य सहायक, गृहस्थ सुख और
     सामान्य समृद्धि का वादा करती है।'
   hi_status: draft
-  note: BPHS 48.5-8 gives the 11th lord's dasha obstacles to gains and health trouble; LP v.6 makes it a functional malefic.
+  note: Brihat Parashara Hora Shastra 48.5-8 gives the 11th lord's dasha obstacles to gains and health trouble; LP v.6 makes it a functional malefic.
 
 - id: phal_dm_any_lord11_weak
   maha: any
@@ -1029,7 +1029,7 @@
   text_hi: 'द्वादशेश की ऐसी स्थिति में फलदीपिका उसकी दशा में द्वादश भाव के खर्च को शुभ दिशा देती है: अच्छे कार्यों पर
     व्यय, पिछले दोषों को धोने वाले पुण्य कर्म और अधिकारियों से सम्मान।'
   hi_status: draft
-  note: BPHS 48.5-8 gives the 12th lord's dasha distress and health worries; LP v.8 calls the 12th lord neutral.
+  note: Brihat Parashara Hora Shastra 48.5-8 gives the 12th lord's dasha distress and health worries; LP v.8 calls the 12th lord neutral.
 
 - id: phal_dm_any_lord12_weak
   maha: any
@@ -1236,7 +1236,7 @@
   text_hi: 'पराशर यहाँ चंद्र दशा में धनहानि बताते हैं, और फलदीपिका कहती है कि चंद्र का प्रकाश घटने के साथ शुभ फल भी घटते
     हैं। सोच-समझकर खर्च करें और दिनचर्या शांत रखें।'
   hi_status: draft
-  note: Waning = elongation 180-360 deg (engine moon_phase); PD 19.8 grades by thirds of the month, not encoded.
+  note: Waning = elongation 180-360 deg (engine moon_phase); Phaladeepika 19.8 grades by thirds of the month, not encoded.
 
 - id: phal_dm_moon_with_malefics
   maha: moon
@@ -1385,7 +1385,7 @@
   text_hi: 'ग्रंथ मंगल दशा में धनहानि, कष्ट, भाइयों और संतान से झगड़े तथा बुरी संगति की चेतावनी देते हैं। विवादों और
     जल्दबाज़ी के खर्च से बचें।'
   hi_status: draft
-  note: '47.33 says "inauspicious bhava"; read as 6/8/12 (ASSUMPTION, the usual BPHS sense).'
+  note: '47.33 says "inauspicious bhava"; read as 6/8/12 (ASSUMPTION, the usual Brihat Parashara Hora Shastra sense).'
 
 # ---------------------------------------------------------------- Rahu (18 years)
 - id: phal_dm_rahu_general
@@ -1455,7 +1455,7 @@
   text_hi: 'दोनों ग्रंथ इसे पूर्ण शुभ राहु दशा कहते हैं: सत्ता से सुख-सुविधा, विदेशी स्रोतों से धन, निरंतर संचय, सुखी घर
     और व्यापक प्रतिष्ठा।'
   hi_status: draft
-  note: BPHS also wants Rahu in a benefic's sign; PD 19.15 accepts any house except 6/8/12. Houses follow BPHS.
+  note: Brihat Parashara Hora Shastra also wants Rahu in a benefic's sign; Phaladeepika 19.15 accepts any house except 6/8/12. Houses follow Brihat Parashara Hora Shastra.
 
 - id: phal_dm_rahu_pd_signs
   maha: rahu
@@ -1600,13 +1600,13 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '47.52-60'}
   - {book: 'Phaladeepika', ref: '19.13 and 19.23'}
   text: >-
-    Saturn's nineteen-year mahadasha is the longest test of patience and discipline. Its gains come slowly, through hard
+    Saturn's nineteen-year mahadasha is a long test of patience and discipline. Its gains come slowly, through hard
     work, service, land, labour and people of advanced age, and sometimes out of public troubles. Poorly placed, the texts
     warn of losses in farming or business, gossip, staff leaving, time away from home, strain for spouse and children, and
     joint, nerve or wind complaints. A strong Saturn reverses this into lasting authority and property; persistence and
     humility pay.
   text_hi: >-
-    शनि की उन्नीस वर्ष की महादशा धैर्य और अनुशासन की सबसे लंबी परीक्षा है। इसके लाभ धीरे आते हैं: परिश्रम, सेवा, भूमि, श्रमिकों और
+    शनि की उन्नीस वर्ष की महादशा धैर्य और अनुशासन की लंबी परीक्षा है। इसके लाभ धीरे आते हैं: परिश्रम, सेवा, भूमि, श्रमिकों और
     वृद्ध जनों के माध्यम से, और कभी सार्वजनिक संकटों से भी। अशुभ स्थिति में ग्रंथ कृषि या व्यापार में हानि, निंदा, सेवकों का साथ
     छोड़ना, घर से दूरी, जीवनसाथी व संतान को कष्ट और जोड़ों, नसों या वात की तकलीफ़ बताते हैं। बलवान शनि इसे स्थायी अधिकार और
     संपत्ति में बदल देता है; लगन और विनम्रता फल देती है।
@@ -1840,7 +1840,7 @@
   text_hi: 'पराशर केतु दशा में सत्ता से अच्छे संबंध, नगर या क्षेत्र का नेतृत्व, वाहन, संतान व जीवनसाथी से सुख और विदेश
     से लाभ का वादा करते हैं।'
   hi_status: draft
-  note: Ketu signs per BPHS 47.34-39 (exalted Scorpio, moolatrikona Sagittarius, own Scorpio, alt. Pisces). "In a benefic sign" not encoded.
+  note: Ketu signs per Brihat Parashara Hora Shastra 47.34-39 (exalted Scorpio, moolatrikona Sagittarius, own Scorpio, alt. Pisces). "In a benefic sign" not encoded.
 
 - id: phal_dm_ketu_upachaya
   maha: ketu

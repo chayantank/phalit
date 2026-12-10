@@ -1,7 +1,7 @@
 // dart run tool/monogram_options.dart <out_dir> ["Name"] ["हिन्दी नाम"]
 // Writes monogram_options.html (the three generated monogram designs side by side, saffron and black and white,
 // Latin only and with Devanagari initials, at letterhead, header and app sizes) and each design as SVG, so the
-// practice owner can choose one. The names default to the placeholder practice.
+// user can choose one. The names default to the placeholder practice.
 import 'dart:io';
 
 import 'package:app/settings/monogram.dart';
@@ -9,7 +9,7 @@ import 'package:app/settings/monogram.dart';
 void main(List<String> args) {
   final out = Directory(args.isNotEmpty ? args[0] : 'build/monogram')..createSync(recursive: true);
   final name = args.length > 1 ? args[1] : 'Acharya Demo Jyotish';
-  final (la, de) = (latinInitials(name), ''); // Latin initials only (owner decision)
+  final (la, de) = (latinInitials(name), ''); // Latin initials only
   const letters = {MonogramStyle.ring: 'A', MonogramStyle.seal: 'B', MonogramStyle.disc: 'C'};
   const about = {
     MonogramStyle.ring: 'Ring: a fine double ring, the initials in the middle. Quiet; reads well small.',

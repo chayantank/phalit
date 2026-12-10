@@ -72,10 +72,6 @@ class LEn extends L {
   String get chartDatabase => 'Chart database';
 
   @override
-  String get chartPlaceholder =>
-      'chart (text placeholder: houses from the lagna, whole sign)';
-
-  @override
   String get chooseReading =>
       'This clock time is ambiguous here: choose one reading.';
 
@@ -1008,7 +1004,6 @@ class LEn extends L {
       'second_marriage': 'Second marriage',
       'journey': 'Journey',
       'love': 'Love',
-      'child_gender': 'Child gender',
       'children_count': 'Number of children',
       'abortion': 'Abortion',
       'lottery_speculation': 'Lottery, speculation',
@@ -1075,7 +1070,7 @@ class LEn extends L {
 
   @override
   String get kpExperimentalTip =>
-      'Validation found only marriage reliable (promise 88%, timing 69%).';
+      'Experimental: these rules are a guide, and the timing they give is approximate. Check against the chart before relying on it.';
 
   @override
   String get kpFrom => 'From';
@@ -1406,7 +1401,7 @@ class LEn extends L {
 
   @override
   String get rulesEnglishOnly =>
-      'Hindi rule names and texts are draft translations of our English, not yet reviewed by an astrologer.';
+      'Hindi rule names and texts are draft translations of the English, not yet reviewed by an astrologer.';
 
   @override
   String get rulesFail => 'fail';
@@ -1544,10 +1539,11 @@ class LEn extends L {
   }
 
   @override
-  String get rulesManglik => 'Manglik (BPHS 80.47)';
+  String get rulesManglik => 'Manglik (Brihat Parashara Hora Shastra 80.47)';
 
   @override
-  String get rulesManglikBoth => 'both have it: cancelled (BPHS 80.49)';
+  String get rulesManglikBoth =>
+      'both have it: cancelled (Brihat Parashara Hora Shastra 80.49)';
 
   @override
   String get rulesManglikNeither => 'neither has it';
@@ -1616,19 +1612,19 @@ class LEn extends L {
 
   @override
   String get rulesNoteAuspiciousPada =>
-      'Same star and sign, different pada: auspicious (MC 6.36)';
+      'Same star and sign, different pada: auspicious (Muhurta Chintamani 6.36)';
 
   @override
   String get rulesNoteBhakootNadi =>
-      'Bhakoot dosha cannot be cancelled: same nadi (MC 6.32)';
+      'Bhakoot dosha cannot be cancelled: same nadi (Muhurta Chintamani 6.32)';
 
   @override
   String get rulesNoteCondemnedPada =>
-      'Same star, sign and pada: condemned (MM vivaha 6)';
+      'Same star, sign and pada: condemned (Muhurta Martanda, vivaha 6)';
 
   @override
   String get rulesNoteTara1019 =>
-      '10th/19th star with a bad bhakoot is forbidden (PD on MC 6.24)';
+      '10th/19th star with a bad bhakoot is forbidden (Piyushadhara commentary on Muhurta Chintamani 6.24)';
 
   @override
   String get rulesPartial => 'partly checked';
@@ -1848,13 +1844,13 @@ class LEn extends L {
   String get strengthGrade => 'Grade';
 
   @override
-  String get strengthGradeAdv => 'adv';
+  String get strengthGradeAdv => 'adverse';
 
   @override
-  String get strengthGradeFav => 'fav';
+  String get strengthGradeFav => 'favourable';
 
   @override
-  String get strengthGradeMed => 'med';
+  String get strengthGradeMed => 'medium';
 
   @override
   String get strengthGrahaPinda => 'Graha pinda';
@@ -2043,7 +2039,7 @@ class LEn extends L {
 
   @override
   String get strengthSavNote =>
-      'Grade: fav(ourable) > 30, med(ium) 25-30, adv(erse) < 25 (SAV, BPHS 72.3-5). SAV excludes the lagna row.';
+      'Grade: favourable > 30, medium 25-30, adverse < 25 (SAV, Brihat Parashara Hora Shastra 72.3-5). SAV excludes the lagna row.';
 
   @override
   String get strengthSevenRahuOnTie => '7, Rahu on a tie';
@@ -2053,7 +2049,7 @@ class LEn extends L {
 
   @override
   String get strengthShadbalaNote =>
-      'Virupas; 60 virupas = 1 rupa. Required minimum from BPHS 27.32-33.';
+      'Virupas; 60 virupas = 1 rupa. Required minimum from Brihat Parashara Hora Shastra 27.32-33.';
 
   @override
   String get strengthShadvarga => 'Shadvarga';
@@ -2123,7 +2119,7 @@ class LEn extends L {
       'Type a varga number, or use Left/Right arrow, to switch.';
 
   @override
-  String get strengthVerdict => 'Strong?';
+  String get strengthVerdict => 'Verdict';
 
   @override
   String get strengthVerse => 'Verse';
@@ -2362,7 +2358,7 @@ class LEn extends L {
 
   @override
   String get timeSaturnConvention =>
-      'A popular convention, not a classical rule.';
+      'The names and groupings are popular; the house results are classical (Phaladeepika 26).';
 
   @override
   String get timeSaturnFromMoon => 'Saturn from the Moon';
@@ -2398,7 +2394,8 @@ class LEn extends L {
   String get timeSunriseAstronomical => 'Astronomical (upper limb)';
 
   @override
-  String get timeSunriseCrc => 'CRC (disc centre, refraction)';
+  String get timeSunriseCrc =>
+      'Calendar Reform Committee (disc centre, refraction)';
 
   @override
   String get timeSunriseHindu => 'Hindu (disc centre)';
@@ -3133,7 +3130,7 @@ class LEn extends L {
 
   @override
   String get strengthLordCells =>
-      'BPHS gives this varga as lords, not signs: one cell per lord, holding the bodies in its part';
+      'Brihat Parashara Hora Shastra gives this varga as lords, not signs: one cell per lord, holding the bodies in its part';
 
   @override
   String get timeDashaTimeline => 'Dasha timeline';
@@ -3835,7 +3832,7 @@ class LEn extends L {
 
   @override
   String get rulesPhalDraft =>
-      'Hindi readings are draft translations of our English, not yet reviewed by an astrologer.';
+      'Hindi readings are draft translations of the English, not yet reviewed by an astrologer.';
 
   @override
   String rulesPhalHouse(String n) {
@@ -3888,7 +3885,8 @@ class LEn extends L {
   String get rulesPhalNext => 'Coming antardashas';
 
   @override
-  String get rulesPhalNone => 'No reading from our texts applies here.';
+  String get rulesPhalNone =>
+      'No reading from the classical texts used here applies.';
 
   @override
   String rulesPhalPlanetIn(String planet, String house, String sign) {
@@ -3940,4 +3938,31 @@ class LEn extends L {
   String rulesPhalGochar(String planet, String date) {
     return '$planet · until $date';
   }
+
+  @override
+  String get brandDraftNotice => 'Print draft-translation notice on reports';
+
+  @override
+  String get brandDraftNoticeHelp =>
+      'Hindi readings and yoga texts are draft translations. The app always marks them; reports say so only when this is on.';
+
+  @override
+  String get timeHoraMethod => 'Horas';
+
+  @override
+  String get timeHoraEqual => 'Equal';
+
+  @override
+  String get timeHoraKala => 'Kala hora (by the rising ecliptic)';
+
+  @override
+  String get timeHoraEqualNote =>
+      'Equal horas: sunrise to sunset and sunset to the next sunrise, each divided into 12, the first hora the day lord’s. This is the almanac convention; no classical verse for it was found.';
+
+  @override
+  String get timeHoraKalaNote =>
+      'Kala horas by the rising ecliptic: a new hora each time the lagna moves 15° further from the Sun (Muhurta Martanda, vivaha 32; Vivaha Vrindavana, quoted in the Piyushadhara on Muhurta Chintamani 1.55).';
+
+  @override
+  String get bookMuhurtaChintamani => 'Muhurta Chintamani';
 }

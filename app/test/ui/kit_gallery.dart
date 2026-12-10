@@ -1,4 +1,4 @@
-// Every kit widget on one page, with realistic content: the kit goldens (kit_golden_test.dart) and the review pack.
+// Every kit widget on one page, with realistic content: the kit goldens (kit_golden_test.dart).
 import 'package:app/charts/kundli_chart.dart';
 import 'package:app/l10n/app_localizations.dart';
 import 'package:app/ui/ui.dart';

@@ -108,7 +108,7 @@ void main() {
       final p = await Engine().renderReportPreview(
           ReportSpec(model: 'technical', pages: ['bhava_chalit'], paper: 'a4', theme: 'plain', bw: false, father: '',
               mother: '', gotra: '', lang: lang, chartStyle: style, serif: false, includeSensitive: false,
-              includeBroad: false, phalFull: false, practiceName: '', practiceTitle: '', practiceNameHi: '', practiceTitleHi: '',
+              includeBroad: false, phalFull: false, draftNotice: false, practiceName: '', practiceTitle: '', practiceNameHi: '', practiceTitleHi: '',
               practicePhone: '', practiceEmail: '', practiceWebsite: '', practiceAddress: '', practiceLogo: Uint8List(0),
               practiceWordmark: Uint8List(0), practiceSignature: Uint8List(0), preparedBy: false, clientName: c.name,
               birthLocal: '21-07-1990 14:35 IST', place: c.placeName, sex: 'female', jdUt: c.jdUt, lat: c.lat, lon: c.lon,

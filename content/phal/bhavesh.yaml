@@ -14,7 +14,7 @@
       in: [1]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.1'}
-  text: 'With the lagna lord in the lagna itself, the native stands firmly on his own ground. BPHS promises bodily ease, vigour and a sharp intelligence, although the mind can be restless and quick to change course. Self-reliance is the keynote: progress comes mainly through personal effort and initiative, and the health and standing of the native are well supported.'
+  text: 'With the lagna lord in the lagna itself, the native stands firmly on his own ground. Brihat Parashara Hora Shastra promises bodily ease, vigour and a sharp intelligence, although the mind can be restless and quick to change course. Self-reliance is the keynote: progress comes mainly through personal effort and initiative, and the health and standing of the native are well supported.'
   text_hi: 'लग्नेश स्वयं लग्न में हो तो जातक अपने पैरों पर मज़बूती से खड़ा होता है। पराशर के अनुसार शारीरिक सुख, पराक्रम और तीक्ष्ण बुद्धि मिलती है, यद्यपि मन चंचल रह सकता है और दिशा जल्दी बदलता है। आत्मनिर्भरता इस योग का मूल स्वर है: उन्नति मुख्यतः अपने प्रयास और पहल से आती है, तथा स्वास्थ्य और प्रतिष्ठा को अच्छा सहारा मिलता है।'
   hi_status: draft
   note: 24.1 also gives two wives and other liaisons; left out of the client text (judge from the 7th house).
@@ -32,7 +32,7 @@
       in: [2]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.2'}
-  text: The lagna lord in the 2nd house ties the self to wealth, speech and family. BPHS describes a person who gains steadily, acquires learning, holds good values and a religious outlook, and is treated with respect. Personal effort tends to turn directly into savings and family security, and the native's words carry weight.
+  text: The lagna lord in the 2nd house ties the self to wealth, speech and family. Brihat Parashara Hora Shastra describes a person who gains steadily, acquires learning, holds good values and a religious outlook, and is treated with respect. Personal effort tends to turn directly into savings and family security, and the native's words carry weight.
   text_hi: लग्नेश द्वितीय भाव में हो तो व्यक्तित्व धन, वाणी और कुटुंब से जुड़ जाता है। पराशर ऐसे जातक को लाभ पाने वाला, विद्वान, सद्गुणी, धार्मिक और सम्मानित बताते हैं। अपना परिश्रम सीधे संचय और पारिवारिक सुरक्षा में बदलता है, और जातक की वाणी का प्रभाव रहता है।
   hi_status: draft
   note: 24.2 also mentions many wives; left out of the client text.
@@ -50,7 +50,7 @@
       in: [3]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.3'}
-  text: When the lagna lord occupies the 3rd, courage becomes the native's signature. BPHS compares this person's valour to a lion's and adds every kind of wealth, honour, intelligence and contentment. Initiative, enterprise and the support of brothers and sisters help the native carve out a place through bold, self-directed action.
+  text: When the lagna lord occupies the 3rd, courage becomes the native's signature. Brihat Parashara Hora Shastra compares this person's valour to a lion's and adds every kind of wealth, honour, intelligence and contentment. Initiative, enterprise and the support of brothers and sisters help the native carve out a place through bold, self-directed action.
   text_hi: लग्नेश तृतीय भाव में हो तो साहस जातक की पहचान बन जाता है। पराशर इसके पराक्रम की तुलना सिंह से करते हैं और साथ में हर प्रकार का धन, सम्मान, बुद्धि और संतोष देते हैं। पहल, उद्यम और भाई-बहनों का सहयोग जातक को अपने साहसिक प्रयास से स्थान बनाने में सहायता करते हैं।
   hi_status: draft
   note: 24.3 also mentions two wives; left out of the client text.
@@ -68,7 +68,7 @@
       in: [4]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.4'}
-  text: The lagna lord in the 4th brings the self home. BPHS promises happiness through both parents, many brothers or kin, and a pleasant, virtuous and attractive nature, together with a strong appetite for life's pleasures. Comfort, property and a settled domestic base matter greatly to this native, who draws strength from family roots.
+  text: The lagna lord in the 4th brings the self home. Brihat Parashara Hora Shastra promises happiness through both parents, many brothers or kin, and a pleasant, virtuous and attractive nature, together with a strong appetite for life's pleasures. Comfort, property and a settled domestic base matter greatly to this native, who draws strength from family roots.
   text_hi: लग्नेश चतुर्थ भाव में हो तो जातक का मन घर में रमता है। पराशर माता-पिता दोनों से सुख, अनेक भाई-बंधु तथा सुखद, सद्गुणी और आकर्षक स्वभाव देते हैं, साथ में भोगों के प्रति प्रबल रुचि भी। सुख-साधन, संपत्ति और स्थिर गृहस्थी इस जातक के लिए बहुत महत्त्व रखते हैं, और वह पारिवारिक जड़ों से बल पाता है।
   hi_status: draft
 - id: phal_bh_1_5
@@ -85,7 +85,7 @@
       in: [5]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.5'}
-  text: The lagna lord in the 5th turns attention to children, intellect and authority. BPHS gives moderate happiness from children, a respected standing, a quick temper and favour with those in power. The same verse warns of a setback concerning the first child, so the 5th house and Jupiter should be examined carefully before this is mentioned.
+  text: The lagna lord in the 5th turns attention to children, intellect and authority. Brihat Parashara Hora Shastra gives moderate happiness from children, a respected standing, a quick temper and favour with those in power. The same verse warns of a setback concerning the first child, so the 5th house and Jupiter should be examined carefully before this is mentioned.
   text_hi: लग्नेश पंचम भाव में हो तो ध्यान संतान, बुद्धि और अधिकार की ओर जाता है। पराशर संतान से मध्यम सुख, सम्मानित स्थिति, शीघ्र क्रोध और सत्ताधारियों की कृपा देते हैं। यही श्लोक पहली संतान के विषय में कष्ट की चेतावनी भी देता है, इसलिए इसे कहने से पहले पंचम भाव और गुरु को ध्यान से परखना चाहिए।
   hi_status: draft
 - id: phal_bh_1_6
@@ -103,7 +103,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.6'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: With the lagna lord in the 6th, life involves a steady encounter with competition, work pressure and health matters. BPHS reads it as troublesome chiefly when this lord is linked with a malefic and lacks any benefic aspect; then bodily comfort and peace with opponents need care. A benefic aspect on the lagna itself, says Phaladeepika, keeps the self protected.
+  text: With the lagna lord in the 6th, life involves a steady encounter with competition, work pressure and health matters. Brihat Parashara Hora Shastra reads it as troublesome chiefly when this lord is linked with a malefic and lacks any benefic aspect; then bodily comfort and peace with opponents need care. A benefic aspect on the lagna itself, says Phaladeepika, keeps the self protected.
   text_hi: लग्नेश षष्ठ भाव में हो तो जीवन में प्रतिस्पर्धा, कार्य-दबाव और स्वास्थ्य के विषयों से निरंतर सामना रहता है। पराशर इसे मुख्यतः तब कष्टकारी मानते हैं जब यह भावेश पाप ग्रह से संबंधित हो और उस पर कोई शुभ दृष्टि न हो; तब शारीरिक सुख और शत्रुओं से शांति पर ध्यान देना पड़ता है। फलदीपिका के अनुसार लग्न पर शुभ ग्रह की दृष्टि जातक की रक्षा करती है।
   hi_status: draft
 - id: phal_bh_1_7
@@ -120,7 +120,7 @@
       in: [7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.7'}
-  text: The lagna lord in the 7th turns the native's life toward the partner, marriage and dealings with the public; much is lived through relationships and travel. BPHS gives sharply different results depending on whether this lord is a natural benefic or malefic and how strong it is, so the outcome rests on that planet's nature and dignity rather than on the placement alone.
+  text: The lagna lord in the 7th turns the native's life toward the partner, marriage and dealings with the public; much is lived through relationships and travel. Brihat Parashara Hora Shastra gives sharply different results depending on whether this lord is a natural benefic or malefic and how strong it is, so the outcome rests on that planet's nature and dignity rather than on the placement alone.
   text_hi: लग्नेश सप्तम भाव में हो तो जातक का जीवन जीवनसाथी, विवाह और जन-व्यवहार की ओर मुड़ता है; बहुत कुछ संबंधों और यात्राओं के माध्यम से जिया जाता है। पराशर इस बात पर बहुत भिन्न फल देते हैं कि यह ग्रह नैसर्गिक शुभ है या पाप और कितना बली है, इसलिए परिणाम केवल स्थिति पर नहीं, उस ग्रह के स्वभाव और बल पर टिका है।
   hi_status: draft
   note: 24.7 has no unconditional reading; the conditional ones are the phal_bh_1_7_* modifiers. The Moon (Cancer lagna) is in neither natural set (core.yaml), so neither branch fires for it.
@@ -139,7 +139,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.8'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The lagna lord in the 8th gives a penetrating, scholarly intellect; BPHS counts the native among the accomplished learned. The same verse lists weaker points: health that needs attention, a quick temper, a pull toward gambling and risk, and lapses in conduct. Phaladeepika adds that a benefic aspect on the lagna protects the self, so the chart as a whole shows which side dominates.'
+  text: 'The lagna lord in the 8th gives a penetrating, scholarly intellect; Brihat Parashara Hora Shastra counts the native among the accomplished learned. The same verse lists weaker points: health that needs attention, a quick temper, a pull toward gambling and risk, and lapses in conduct. Phaladeepika adds that a benefic aspect on the lagna protects the self, so the chart as a whole shows which side dominates.'
   text_hi: 'लग्नेश अष्टम भाव में हो तो गहरी और विद्वत्तापूर्ण बुद्धि मिलती है; पराशर जातक को निपुण विद्वानों में गिनते हैं। यही श्लोक कमज़ोर पक्ष भी बताता है: स्वास्थ्य पर ध्यान की आवश्यकता, शीघ्र क्रोध, जुए और जोखिम की ओर झुकाव तथा आचरण में चूक। फलदीपिका जोड़ती है कि लग्न पर शुभ दृष्टि जातक की रक्षा करती है, अतः पूरी कुंडली ही बताती है कि कौन-सा पक्ष प्रबल है।'
   hi_status: draft
 - id: phal_bh_1_9
@@ -156,7 +156,7 @@
       in: [9]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.9'}
-  text: The lagna lord in the 9th is one of the happiest placements for the self. BPHS describes a fortunate, well-liked person, devoted to Vishnu, capable and eloquent, and blessed with spouse, children and wealth. Faith and dharma guide the life, and good fortune tends to support honest effort.
+  text: The lagna lord in the 9th is one of the happiest placements for the self. Brihat Parashara Hora Shastra describes a fortunate, well-liked person, devoted to Vishnu, capable and eloquent, and blessed with spouse, children and wealth. Faith and dharma guide the life, and good fortune tends to support honest effort.
   text_hi: लग्नेश नवम भाव में हो तो यह स्वयं के लिए अत्यंत शुभ स्थिति है। पराशर ऐसे जातक को भाग्यशाली, लोकप्रिय, विष्णु-भक्त, कुशल और वाक्पटु बताते हैं, जिसे पत्नी, संतान और धन का सुख मिलता है। धर्म और आस्था जीवन का मार्गदर्शन करते हैं, और भाग्य ईमानदार प्रयास का साथ देता है।
   hi_status: draft
 - id: phal_bh_1_10
@@ -173,7 +173,7 @@
       in: [10]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.10'}
-  text: With the lagna lord in the 10th, the self expresses itself through work and public standing. BPHS promises happiness from the father, honour from rulers or authorities, a good name among people and wealth that the native earns himself. Career is a natural field of achievement, and recognition follows effort.
+  text: With the lagna lord in the 10th, the self expresses itself through work and public standing. Brihat Parashara Hora Shastra promises happiness from the father, honour from rulers or authorities, a good name among people and wealth that the native earns himself. Career is a natural field of achievement, and recognition follows effort.
   text_hi: लग्नेश दशम भाव में हो तो व्यक्तित्व कर्म और सार्वजनिक प्रतिष्ठा के माध्यम से प्रकट होता है। पराशर पिता से सुख, शासन या अधिकारियों से सम्मान, लोगों में अच्छा नाम और स्वयं अर्जित धन देते हैं। करियर उपलब्धि का स्वाभाविक क्षेत्र है, और प्रयास के पीछे मान-सम्मान आता है।
   hi_status: draft
 - id: phal_bh_1_11
@@ -190,7 +190,7 @@
       in: [11]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.11'}
-  text: The lagna lord in the 11th makes the native a steady gainer. BPHS speaks of constant income, good qualities and fame. Effort tends to bring measurable returns, and the native's reputation grows along with his earnings, so ambitions pursued with persistence are usually fulfilled.
+  text: The lagna lord in the 11th makes the native a steady gainer. Brihat Parashara Hora Shastra speaks of constant income, good qualities and fame. Effort tends to bring measurable returns, and the native's reputation grows along with his earnings, so ambitions pursued with persistence are usually fulfilled.
   text_hi: लग्नेश एकादश भाव में हो तो जातक निरंतर लाभ पाने वाला होता है। पराशर सदा आय, सद्गुण और यश की बात करते हैं। प्रयास के ठोस परिणाम मिलते हैं, आय के साथ-साथ प्रतिष्ठा भी बढ़ती है, और लगन से की गई महत्त्वाकांक्षाएँ प्रायः पूरी होती हैं।
   hi_status: draft
   note: 24.11 also mentions many wives; left out of the client text.
@@ -209,7 +209,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.12'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The lagna lord in the 12th directs the self toward expense, distance and withdrawal. BPHS warns that, without a benefic aspect or companion, physical comfort lessens, money goes out without lasting return and the temper runs high. A benefic aspect or companion for the lord eases these results considerably, and Phaladeepika adds that a benefic aspect on the lagna also protects it.
+  text: The lagna lord in the 12th directs the self toward expense, distance and withdrawal. Brihat Parashara Hora Shastra warns that, without a benefic aspect or companion, physical comfort lessens, money goes out without lasting return and the temper runs high. A benefic aspect or companion for the lord eases these results considerably, and Phaladeepika adds that a benefic aspect on the lagna also protects it.
   text_hi: लग्नेश द्वादश भाव में हो तो व्यक्तित्व व्यय, दूरी और एकांत की ओर झुकता है। पराशर चेताते हैं कि शुभ दृष्टि या शुभ युति के बिना शारीरिक सुख घटता है, धन बिना स्थायी लाभ के व्यय होता है और क्रोध बढ़ता है। भावेश पर शुभ दृष्टि या शुभ युति इन फलों को बहुत हल्का कर देती है, और फलदीपिका के अनुसार लग्न पर शुभ दृष्टि भी रक्षा करती है।
   hi_status: draft
 - id: phal_bh_1_6_malefic_unaided
@@ -232,7 +232,7 @@
       - aspected_by: {target: lord_1, by: natural_benefics, max: 0}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.6'}
-  text: 'The BPHS warning applies in full: bodily comfort is reduced and opponents cause trouble. Health routines and
+  text: 'The Brihat Parashara Hora Shastra warning applies in full: bodily comfort is reduced and opponents cause trouble. Health routines and
     caution in disputes deserve priority, since the protective benefic influence is missing.'
   text_hi: 'पराशर की चेतावनी पूरी लागू होती है: शारीरिक सुख घटता है और शत्रु कष्ट देते हैं। रक्षक शुभ प्रभाव के अभाव में
     स्वास्थ्य की दिनचर्या और विवादों में सावधानी को प्राथमिकता देनी चाहिए।'
@@ -253,7 +253,7 @@
     - in_set: {point: lord_1, set: natural_malefics}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.7'}
-  text: 'BPHS raises a concern about the spouse''s longevity. Classical practice treats this as one factor for careful
+  text: 'Brihat Parashara Hora Shastra raises a concern about the spouse''s longevity. Classical practice treats this as one factor for careful
     study of the 7th house, Venus and the spouse''s own chart, never as a conclusion on its own.'
   text_hi: 'पराशर जीवनसाथी की आयु के विषय में चिंता जताते हैं। शास्त्रीय परंपरा इसे सप्तम भाव, शुक्र और जीवनसाथी की अपनी
     कुंडली के सावधान अध्ययन का एक कारक मानती है, अकेले में निष्कर्ष कभी नहीं।'
@@ -274,7 +274,7 @@
     - in_set: {point: lord_1, set: natural_benefics}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.7'}
-  text: 'BPHS describes a restless phase of life: frequent moves without a clear aim, tight finances and spells of
+  text: 'Brihat Parashara Hora Shastra describes a restless phase of life: frequent moves without a clear aim, tight finances and spells of
     discouragement. The same verse immediately qualifies this: if that benefic is strong, the result turns toward high
     standing instead.'
   text_hi: 'पराशर जीवन के एक अस्थिर दौर का वर्णन करते हैं: बिना स्पष्ट उद्देश्य के बार-बार भटकना, आर्थिक तंगी और निराशा
@@ -298,7 +298,7 @@
       - strong: {point: lord_1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.7'}
-  text: 'This changes the picture entirely: BPHS says such a native can rise to royal standing. Read today, this points
+  text: 'This changes the picture entirely: Brihat Parashara Hora Shastra says such a native can rise to royal standing. Read today, this points
     to authority, public stature and a prominent role, with the restlessness of the weaker form largely set aside.'
   text_hi: 'इससे चित्र पूरी तरह बदल जाता है: पराशर कहते हैं कि ऐसा जातक राजसी प्रतिष्ठा तक उठ सकता है। आज के संदर्भ में
     यह अधिकार, सार्वजनिक प्रतिष्ठा और प्रमुख भूमिका का संकेत है, और निर्बल रूप की अस्थिरता काफ़ी हद तक दूर रहती है।'
@@ -321,7 +321,7 @@
       - joined: {point: lord_1, with: natural_benefics, max: 0}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.12'}
-  text: 'The BPHS reading applies in full: bodily comfort is reduced, spending outruns benefit and irritability rises.
+  text: 'The Brihat Parashara Hora Shastra reading applies in full: bodily comfort is reduced, spending outruns benefit and irritability rises.
     Careful budgeting and attention to rest are the practical counterweights.'
   text_hi: 'पराशर का फल पूरा लागू होता है: शारीरिक सुख घटता है, व्यय लाभ से आगे निकल जाता है और चिड़चिड़ापन बढ़ता है।
     सावधान बजट और विश्राम पर ध्यान व्यावहारिक संतुलन हैं।'
@@ -339,7 +339,7 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.1'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 91}
-  text: 'This lord works at full strength. BPHS teaches that a house lord gives its results in proportion to its
+  text: 'This lord works at full strength. Brihat Parashara Hora Shastra teaches that a house lord gives its results in proportion to its
     strength, and Phaladeepika adds that a lord free from debility and from enemy signs lets its house give complete
     good results. The favourable promises of its placement for health, vitality and self-confidence are therefore
     strengthened.'
@@ -364,14 +364,14 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.3'}
   - {book: 'Brihat Parashara Hora Shastra', ref: '12.1-2'}
-  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and BPHS
+  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and Brihat Parashara Hora Shastra
     scales a lord''s results down with its strength. Matters of health, vitality and self-confidence then need more
     effort and patience, and the good promises of the placement come only in part.'
   text_hi: 'फलदीपिका शुभ सहारे से रहित ऐसे भावेश को भाव को दुर्बल करने वाली स्थितियों में गिनती है, और पराशर भावेश के फल
     को उसके बल के अनुसार घटाते हैं। अतः स्वास्थ्य, ओज और आत्मविश्वास के विषयों में अधिक प्रयास और धैर्य चाहिए, और स्थिति
     के शुभ वचन आंशिक रूप से ही मिलते हैं।'
   hi_status: draft
-  note: PD 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here. BPHS 12.1-2 adds that a debilitated or enemy-sign lagna lord brings ill health.
+  note: Phaladeepika 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here. Brihat Parashara Hora Shastra 12.1-2 adds that a debilitated or enemy-sign lagna lord brings ill health.
 - id: phal_bh_1_combust
   topic: health
   tier: primary
@@ -476,7 +476,7 @@
       in: [1]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.13'}
-  text: The 2nd lord in the lagna puts family wealth and speech at the centre of the personality. BPHS gives children and money, but also friction with one's own family, strong desires, a hard edge in dealings and work done on behalf of others. Earning ability is good, while family relationships call for patience.
+  text: The 2nd lord in the lagna puts family wealth and speech at the centre of the personality. Brihat Parashara Hora Shastra gives children and money, but also friction with one's own family, strong desires, a hard edge in dealings and work done on behalf of others. Earning ability is good, while family relationships call for patience.
   text_hi: धनेश लग्न में हो तो कुटुंब, धन और वाणी व्यक्तित्व के केंद्र में आ जाते हैं। पराशर संतान और धन देते हैं, पर साथ ही अपने परिवार से मनमुटाव, प्रबल इच्छाएँ, व्यवहार में कठोरता और दूसरों के काम करने की बात भी कहते हैं। कमाने की क्षमता अच्छी है, जबकि पारिवारिक संबंधों में धैर्य चाहिए।
   hi_status: draft
 - id: phal_bh_2_2
@@ -493,7 +493,7 @@
       in: [2]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.14'}
-  text: With the 2nd lord in its own house, the house of wealth is well guarded. BPHS describes a prosperous native with a strong sense of self-worth, even pride. Savings, family resources and speech are natural strengths, and the native values financial security highly.
+  text: With the 2nd lord in its own house, the house of wealth is well guarded. Brihat Parashara Hora Shastra describes a prosperous native with a strong sense of self-worth, even pride. Savings, family resources and speech are natural strengths, and the native values financial security highly.
   text_hi: धनेश अपने ही भाव में हो तो धन-भाव सुरक्षित रहता है। पराशर ऐसे जातक को धनवान और आत्मसम्मान से भरा, कुछ अभिमानी भी, बताते हैं। संचय, पारिवारिक संसाधन और वाणी स्वाभाविक बल हैं, और जातक आर्थिक सुरक्षा को बहुत महत्त्व देता है।
   hi_status: draft
   note: 24.14 also gives two or more wives and no progeny; left out of the client text (judge from the 7th and 5th houses).
@@ -511,7 +511,7 @@
       in: [3]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.15'}
-  text: 'The 2nd lord in the 3rd links wealth with courage and personal effort. BPHS describes a brave, wise native of good character, though careful, even tight, with money and given to strong desires. The company of this lord sets the tone: benefic influence keeps these qualities refined, malefic influence makes the native unconventional in belief.'
+  text: 'The 2nd lord in the 3rd links wealth with courage and personal effort. Brihat Parashara Hora Shastra describes a brave, wise native of good character, though careful, even tight, with money and given to strong desires. The company of this lord sets the tone: benefic influence keeps these qualities refined, malefic influence makes the native unconventional in belief.'
   text_hi: 'धनेश तृतीय भाव में हो तो धन साहस और अपने प्रयास से जुड़ता है। पराशर जातक को वीर, बुद्धिमान और सच्चरित्र बताते हैं, यद्यपि धन के मामले में सावधान, बल्कि कंजूस, और प्रबल इच्छाओं वाला। इस भावेश की संगति स्वर तय करती है: शुभ प्रभाव इन गुणों को परिष्कृत रखता है, पाप प्रभाव जातक को आस्था में परंपरा से अलग बनाता है।'
   hi_status: draft
 - id: phal_bh_2_4
@@ -528,7 +528,7 @@
       in: [4]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.16'}
-  text: The 2nd lord in the 4th joins wealth to home and property. BPHS promises every kind of wealth to this native, and savings naturally flow into land, houses, vehicles and domestic comfort. The household is generally well provided for, and family assets tend to grow over time.
+  text: The 2nd lord in the 4th joins wealth to home and property. Brihat Parashara Hora Shastra promises every kind of wealth to this native, and savings naturally flow into land, houses, vehicles and domestic comfort. The household is generally well provided for, and family assets tend to grow over time.
   text_hi: धनेश चतुर्थ भाव में हो तो धन घर और संपत्ति से जुड़ जाता है। पराशर ऐसे जातक को हर प्रकार का धन देते हैं, और संचय स्वाभाविक रूप से भूमि, भवन, वाहन और घरेलू सुख में लगता है। घर-परिवार प्रायः भरा-पूरा रहता है और पारिवारिक संपत्ति समय के साथ बढ़ती है।
   hi_status: draft
 - id: phal_bh_2_5
@@ -545,7 +545,7 @@
       in: [5]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.17'}
-  text: The 2nd lord in the 5th makes wealth a family affair across generations. BPHS states that the native will be wealthy and that his children too will be keen earners. Intelligence and learning, the matters of the 5th, become steady sources of income for the household.
+  text: The 2nd lord in the 5th makes wealth a family affair across generations. Brihat Parashara Hora Shastra states that the native will be wealthy and that his children too will be keen earners. Intelligence and learning, the matters of the 5th, become steady sources of income for the household.
   text_hi: धनेश पंचम भाव में हो तो धन पीढ़ियों तक परिवार का विषय बनता है। पराशर कहते हैं कि जातक धनवान होगा और उसकी संतान भी धन कमाने में तत्पर रहेगी। बुद्धि और विद्या, जो पंचम भाव के विषय हैं, घर के लिए आय के स्थिर स्रोत बनते हैं।
   hi_status: draft
 - id: phal_bh_2_6
@@ -563,7 +563,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.18'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 2nd lord in the 6th ties money to competition, disputes and service. BPHS makes the result depend on the planets that join this lord: benefic company turns rivalry into profit, malefic company turns it into loss. Phaladeepika adds that a benefic aspect protects the house of wealth, so the lord''s company and aspects decide the outcome.'
+  text: 'The 2nd lord in the 6th ties money to competition, disputes and service. Brihat Parashara Hora Shastra makes the result depend on the planets that join this lord: benefic company turns rivalry into profit, malefic company turns it into loss. Phaladeepika adds that a benefic aspect protects the house of wealth, so the lord''s company and aspects decide the outcome.'
   text_hi: 'धनेश षष्ठ भाव में हो तो धन प्रतिस्पर्धा, विवाद और सेवा से जुड़ जाता है। पराशर फल को इस भावेश के साथ बैठे ग्रहों पर निर्भर करते हैं: शुभ संगति प्रतिद्वंद्विता को लाभ में बदलती है, पाप संगति हानि में। फलदीपिका जोड़ती है कि शुभ दृष्टि धन-भाव की रक्षा करती है, अतः भावेश की युति और दृष्टि ही परिणाम तय करती हैं।'
   hi_status: draft
 - id: phal_bh_2_7
@@ -580,7 +580,7 @@
       in: [7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.19'}
-  text: The 2nd lord in the 7th connects wealth with marriage and partnerships. BPHS names medicine as a likely profession and also notes a strong pull toward relationships outside marriage. Loyalty and clear personal boundaries are therefore important themes, and the 7th house as a whole should be read before this is discussed.
+  text: The 2nd lord in the 7th connects wealth with marriage and partnerships. Brihat Parashara Hora Shastra names medicine as a likely profession and also notes a strong pull toward relationships outside marriage. Loyalty and clear personal boundaries are therefore important themes, and the 7th house as a whole should be read before this is discussed.
   text_hi: धनेश सप्तम भाव में हो तो धन विवाह और साझेदारी से जुड़ता है। पराशर चिकित्सा को संभावित व्यवसाय बताते हैं और विवाह से बाहर के संबंधों की ओर प्रबल आकर्षण का भी उल्लेख करते हैं। अतः निष्ठा और स्पष्ट मर्यादाएँ महत्त्वपूर्ण विषय हैं, और इस पर बात करने से पहले पूरे सप्तम भाव को देखना चाहिए।
   hi_status: draft
 - id: phal_bh_2_8
@@ -598,7 +598,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.20'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 2nd lord in the 8th brings wealth from inherited or unearned sources: BPHS gives abundant land and money. Against this, married happiness is limited and support from an elder brother is lacking. Phaladeepika notes that a benefic aspect on the 2nd house protects the family''s resources.'
+  text: 'The 2nd lord in the 8th brings wealth from inherited or unearned sources: Brihat Parashara Hora Shastra gives abundant land and money. Against this, married happiness is limited and support from an elder brother is lacking. Phaladeepika notes that a benefic aspect on the 2nd house protects the family''s resources.'
   text_hi: 'धनेश अष्टम भाव में हो तो धन विरासत या बिना परिश्रम के स्रोतों से आता है: पराशर प्रचुर भूमि और धन देते हैं। इसके विपरीत, दांपत्य सुख सीमित रहता है और बड़े भाई का सहयोग नहीं मिलता। फलदीपिका के अनुसार धन-भाव पर शुभ दृष्टि परिवार के संसाधनों की रक्षा करती है।'
   hi_status: draft
 - id: phal_bh_2_9
@@ -615,7 +615,7 @@
       in: [9]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.21'}
-  text: The 2nd lord in the 9th joins wealth with fortune and dharma. BPHS describes a wealthy, hard-working and capable native who may have delicate health in childhood but finds happiness later, and who visits places of pilgrimage and keeps religious observances.
+  text: The 2nd lord in the 9th joins wealth with fortune and dharma. Brihat Parashara Hora Shastra describes a wealthy, hard-working and capable native who may have delicate health in childhood but finds happiness later, and who visits places of pilgrimage and keeps religious observances.
   text_hi: धनेश नवम भाव में हो तो धन भाग्य और धर्म से जुड़ता है। पराशर ऐसे जातक को धनवान, परिश्रमी और कुशल बताते हैं, जिसका स्वास्थ्य बचपन में नाज़ुक रह सकता है पर बाद में सुख मिलता है, और जो तीर्थयात्रा करता तथा धार्मिक नियमों का पालन करता है।
   hi_status: draft
 - id: phal_bh_2_10
@@ -632,7 +632,7 @@
       in: [10]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.22'}
-  text: With the 2nd lord in the 10th, wealth grows through career and status. BPHS describes an honoured, learned native with ample money and strong desires. The same verse limits joy from children, so the 5th house should be read before anything is said about progeny.
+  text: With the 2nd lord in the 10th, wealth grows through career and status. Brihat Parashara Hora Shastra describes an honoured, learned native with ample money and strong desires. The same verse limits joy from children, so the 5th house should be read before anything is said about progeny.
   text_hi: धनेश दशम भाव में हो तो धन करियर और प्रतिष्ठा से बढ़ता है। पराशर ऐसे जातक को सम्मानित, विद्वान, पर्याप्त धनवान और प्रबल इच्छाओं वाला बताते हैं। यही श्लोक संतान-सुख को सीमित करता है, इसलिए संतान के विषय में कुछ कहने से पहले पंचम भाव देखना चाहिए।
   hi_status: draft
   note: 24.22 also mentions many wives; left out of the client text.
@@ -650,7 +650,7 @@
       in: [11]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.23'}
-  text: The 2nd lord in the 11th is a classic wealth combination, linking the house of savings with the house of income. BPHS promises every kind of wealth to a native who is always diligent, respected and well known. Earnings and savings support each other throughout life.
+  text: The 2nd lord in the 11th is a classic wealth combination, linking the house of savings with the house of income. Brihat Parashara Hora Shastra promises every kind of wealth to a native who is always diligent, respected and well known. Earnings and savings support each other throughout life.
   text_hi: धनेश एकादश भाव में हो तो यह धन का प्रसिद्ध योग है, जो संचय के भाव को आय के भाव से जोड़ता है। पराशर ऐसे जातक को हर प्रकार का धन देते हैं जो सदा परिश्रमी, सम्मानित और प्रसिद्ध होता है। आय और संचय जीवन भर एक-दूसरे को सहारा देते हैं।
   hi_status: draft
 - id: phal_bh_2_12
@@ -668,7 +668,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.24'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 2nd lord in the 12th lets money flow outward. BPHS describes a bold, adventurous native who finds it hard to hold on to wealth and is drawn to the resources of others, and says the eldest child may bring little comfort. Phaladeepika adds that a benefic aspect on the 2nd house protects the family's wealth, so aspects matter here.
+  text: The 2nd lord in the 12th lets money flow outward. Brihat Parashara Hora Shastra describes a bold, adventurous native who finds it hard to hold on to wealth and is drawn to the resources of others, and says the eldest child may bring little comfort. Phaladeepika adds that a benefic aspect on the 2nd house protects the family's wealth, so aspects matter here.
   text_hi: धनेश द्वादश भाव में हो तो धन बाहर की ओर बहता है। पराशर जातक को साहसी और जोखिम लेने वाला बताते हैं, जिसके लिए धन रोकना कठिन होता है और जो दूसरों के धन की ओर आकर्षित होता है; बड़ी संतान से कम सुख की बात भी कहते हैं। फलदीपिका जोड़ती है कि धन-भाव पर शुभ दृष्टि कुटुंब के धन की रक्षा करती है, अतः यहाँ दृष्टि महत्त्वपूर्ण है।
   hi_status: draft
 - id: phal_bh_2_3_benefic
@@ -689,7 +689,7 @@
       - aspected_by: {target: lord_2, by: natural_benefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.15'}
-  text: 'The favourable side of BPHS''s reading holds: courage, practical wisdom and good conduct, with careful handling
+  text: 'The favourable side of Brihat Parashara Hora Shastra''s reading holds: courage, practical wisdom and good conduct, with careful handling
     of money and a healthy appetite for enjoyment. The native''s resources are well served by his own boldness.'
   text_hi: 'पराशर के फल का शुभ पक्ष लागू होता है: साहस, व्यावहारिक बुद्धि और सदाचार, धन का सावधान प्रबंधन और भोग की
     स्वस्थ रुचि। जातक का अपना साहस उसके संसाधनों का अच्छा सहायक है।'
@@ -712,7 +712,7 @@
       - aspected_by: {target: lord_2, by: natural_malefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.15'}
-  text: 'BPHS notes a heterodox streak: the native may question inherited beliefs and go his own way in matters of faith
+  text: 'Brihat Parashara Hora Shastra notes a heterodox streak: the native may question inherited beliefs and go his own way in matters of faith
     and custom. Independent thinking is strong, and views on tradition can set him apart from his family.'
   text_hi: 'पराशर परंपरा-विरोधी प्रवृत्ति बताते हैं: जातक विरासत में मिली मान्यताओं पर प्रश्न उठा सकता है और आस्था तथा
     रीति में अपना मार्ग चुन सकता है। स्वतंत्र चिंतन प्रबल है, और परंपरा पर उसके विचार उसे परिवार से अलग दिखा सकते हैं।'
@@ -735,7 +735,7 @@
       - joined: {point: lord_2, with: [jupiter], min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.16'}
-  text: 'BPHS raises the result to a king''s level of prosperity. Read today, this is a mark of substantial wealth,
+  text: 'Brihat Parashara Hora Shastra raises the result to a king''s level of prosperity. Read today, this is a mark of substantial wealth,
     property and influence, enjoyed with comfort and dignity at home.'
   text_hi: 'पराशर फल को राजा के समान समृद्धि तक उठा देते हैं। आज के संदर्भ में यह पर्याप्त धन, संपत्ति और प्रभाव का
     चिह्न है, जिसका सुख घर में आराम और गरिमा के साथ मिलता है।'
@@ -756,7 +756,7 @@
     - joined: {point: lord_2, with: natural_benefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.18'}
-  text: 'BPHS says the native gains wealth through enemies. Contests, rivalries and dealings with opponents can end in
+  text: 'Brihat Parashara Hora Shastra says the native gains wealth through enemies. Contests, rivalries and dealings with opponents can end in
     his financial favour, and competitive fields become a source of income rather than loss.'
   text_hi: 'पराशर कहते हैं कि जातक शत्रुओं के माध्यम से धन पाता है। प्रतियोगिता, प्रतिद्वंद्विता और विरोधियों से व्यवहार
     आर्थिक रूप से उसके पक्ष में जा सकते हैं, और प्रतिस्पर्धी क्षेत्र हानि के बजाय आय का स्रोत बनते हैं।'
@@ -777,7 +777,7 @@
     - joined: {point: lord_2, with: natural_malefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.18'}
-  text: 'BPHS warns of financial loss through opponents and of injury to the lower legs. Avoiding needless disputes,
+  text: 'Brihat Parashara Hora Shastra warns of financial loss through opponents and of injury to the lower legs. Avoiding needless disputes,
     keeping agreements in writing and taking care of the legs are sensible precautions.'
   text_hi: 'पराशर विरोधियों के कारण आर्थिक हानि और पिंडलियों में चोट की चेतावनी देते हैं। अनावश्यक विवादों से बचना,
     समझौते लिखित में रखना और पैरों की देखभाल समझदारी भरी सावधानियाँ हैं।'
@@ -800,7 +800,7 @@
       - aspected_by: {target: lord_2, by: natural_malefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.19'}
-  text: 'BPHS adds a caution about the spouse''s conduct. This is a delicate point that must be judged against the whole
+  text: 'Brihat Parashara Hora Shastra adds a caution about the spouse''s conduct. This is a delicate point that must be judged against the whole
     7th house, Venus and the navamsa, and never stated from this factor alone.'
   text_hi: 'पराशर जीवनसाथी के आचरण के विषय में सावधानी जोड़ते हैं। यह नाज़ुक बिंदु है जिसे पूरे सप्तम भाव, शुक्र और
     नवांश के साथ तौलना चाहिए, और केवल इस कारक से कभी नहीं कहना चाहिए।'
@@ -817,7 +817,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.1'}
-  text: 'This lord works at full strength. BPHS teaches that a house lord gives its results in proportion to its
+  text: 'This lord works at full strength. Brihat Parashara Hora Shastra teaches that a house lord gives its results in proportion to its
     strength, and Phaladeepika adds that a lord free from debility and from enemy signs lets its house give complete
     good results. The favourable promises of its placement for wealth, family and speech are therefore strengthened.'
   text_hi: 'यह भावेश पूर्ण बल से काम करता है। पराशर सिखाते हैं कि भावेश अपने बल के अनुपात में फल देता है, और फलदीपिका
@@ -840,14 +840,14 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.3'}
-  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and BPHS
+  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and Brihat Parashara Hora Shastra
     scales a lord''s results down with its strength. Matters of wealth, family and speech then need more effort and
     patience, and the good promises of the placement come only in part.'
   text_hi: 'फलदीपिका शुभ सहारे से रहित ऐसे भावेश को भाव को दुर्बल करने वाली स्थितियों में गिनती है, और पराशर भावेश के फल
     को उसके बल के अनुसार घटाते हैं। अतः धन, कुटुंब और वाणी के विषयों में अधिक प्रयास और धैर्य चाहिए, और स्थिति के शुभ
     वचन आंशिक रूप से ही मिलते हैं।'
   hi_status: draft
-  note: PD 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
+  note: Phaladeepika 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
 - id: phal_bh_2_combust
   topic: wealth
   tier: primary
@@ -950,7 +950,7 @@
       in: [1]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.25'}
-  text: The 3rd lord in the lagna makes courage part of the native's nature. BPHS describes a brave and intelligent person who builds wealth through his own effort and is drawn to worship, even if formal education remains limited. Self-made progress is the hallmark of this placement.
+  text: The 3rd lord in the lagna makes courage part of the native's nature. Brihat Parashara Hora Shastra describes a brave and intelligent person who builds wealth through his own effort and is drawn to worship, even if formal education remains limited. Self-made progress is the hallmark of this placement.
   text_hi: तृतीयेश लग्न में हो तो साहस जातक के स्वभाव का अंग बन जाता है। पराशर ऐसे व्यक्ति को वीर और बुद्धिमान बताते हैं, जो अपने प्रयास से धन बनाता है और उपासना की ओर झुका रहता है, भले ही औपचारिक शिक्षा सीमित रहे। स्वयं के बल पर उन्नति इस योग की पहचान है।
   hi_status: draft
 - id: phal_bh_3_2
@@ -967,7 +967,7 @@
       in: [2]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.26'}
-  text: 'The 3rd lord in the 2nd tends to soften drive: BPHS describes a heavily built native with modest courage, limited effort and less contentment than he would wish. The verse also notes a covetous eye on other people''s money and partners, which calls for conscious self-discipline.'
+  text: 'The 3rd lord in the 2nd tends to soften drive: Brihat Parashara Hora Shastra describes a heavily built native with modest courage, limited effort and less contentment than he would wish. The verse also notes a covetous eye on other people''s money and partners, which calls for conscious self-discipline.'
   text_hi: 'तृतीयेश द्वितीय भाव में हो तो उत्साह कुछ मंद पड़ता है: पराशर जातक को भारी शरीर वाला, कम पराक्रम और कम प्रयास वाला तथा अपेक्षा से कम संतुष्ट बताते हैं। श्लोक दूसरों के धन और जीवनसाथी पर लोभी दृष्टि का भी उल्लेख करता है, जिसके लिए सचेत आत्मसंयम आवश्यक है।'
   hi_status: draft
 - id: phal_bh_3_3
@@ -984,7 +984,7 @@
       in: [3]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.27'}
-  text: With the 3rd lord in its own house, siblings and courage are well supported. BPHS promises happiness through brothers and sisters, wealth and children, and a cheerful, deeply contented disposition. The native's own initiative is a reliable source of progress.
+  text: With the 3rd lord in its own house, siblings and courage are well supported. Brihat Parashara Hora Shastra promises happiness through brothers and sisters, wealth and children, and a cheerful, deeply contented disposition. The native's own initiative is a reliable source of progress.
   text_hi: तृतीयेश अपने ही भाव में हो तो भाई-बहन और पराक्रम दोनों को बल मिलता है। पराशर भाई-बहनों से सुख, धन और संतान तथा प्रसन्न और अत्यंत संतुष्ट स्वभाव देते हैं। जातक की अपनी पहल उन्नति का भरोसेमंद स्रोत है।
   hi_status: draft
 - id: phal_bh_3_4
@@ -1001,7 +1001,7 @@
       in: [4]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.28'}
-  text: The 3rd lord in the 4th brings happiness, wealth and intelligence, says BPHS, and effort is rewarded with domestic comfort. The same verse gives a spouse of difficult temperament, so the 7th house and Venus should be studied before drawing conclusions about married life.
+  text: The 3rd lord in the 4th brings happiness, wealth and intelligence, says Brihat Parashara Hora Shastra, and effort is rewarded with domestic comfort. The same verse gives a spouse of difficult temperament, so the 7th house and Venus should be studied before drawing conclusions about married life.
   text_hi: तृतीयेश चतुर्थ भाव में हो तो पराशर के अनुसार सुख, धन और बुद्धि मिलती है, और प्रयास का फल घरेलू सुख के रूप में मिलता है। यही श्लोक कठिन स्वभाव वाला जीवनसाथी भी बताता है, इसलिए वैवाहिक जीवन पर निष्कर्ष से पहले सप्तम भाव और शुक्र को देखना चाहिए।
   hi_status: draft
 - id: phal_bh_3_5
@@ -1018,7 +1018,7 @@
       in: [5]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.29'}
-  text: The 3rd lord in the 5th joins courage to the house of children and intellect. BPHS gives the native children and a virtuous character. The same verse adds that malefic influence on this lord changes the picture for the spouse, so the planets joining or aspecting it should be checked.
+  text: The 3rd lord in the 5th joins courage to the house of children and intellect. Brihat Parashara Hora Shastra gives the native children and a virtuous character. The same verse adds that malefic influence on this lord changes the picture for the spouse, so the planets joining or aspecting it should be checked.
   text_hi: तृतीयेश पंचम भाव में हो तो पराक्रम संतान और बुद्धि के भाव से जुड़ता है। पराशर जातक को संतान और सद्गुणी चरित्र देते हैं। यही श्लोक जोड़ता है कि इस भावेश पर पाप प्रभाव जीवनसाथी के विषय में चित्र बदल देता है, इसलिए इसके साथ बैठे या इसे देखने वाले ग्रहों को जाँचना चाहिए।
   hi_status: draft
 - id: phal_bh_3_6
@@ -1036,7 +1036,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.30'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 3rd lord in the 6th brings friction with siblings: BPHS describes a native at odds with brothers and sisters and cool toward the maternal uncle, yet affectionate with the maternal aunt. Material affluence is nevertheless indicated, and Phaladeepika notes that a benefic aspect on the 3rd house softens the strain.'
+  text: 'The 3rd lord in the 6th brings friction with siblings: Brihat Parashara Hora Shastra describes a native at odds with brothers and sisters and cool toward the maternal uncle, yet affectionate with the maternal aunt. Material affluence is nevertheless indicated, and Phaladeepika notes that a benefic aspect on the 3rd house softens the strain.'
   text_hi: 'तृतीयेश षष्ठ भाव में हो तो भाई-बहनों से मनमुटाव रहता है: पराशर जातक को भाई-बहनों से विरोध रखने वाला और मामा से उदासीन, पर मौसी से स्नेह रखने वाला बताते हैं। फिर भी धन-संपन्नता का संकेत है, और फलदीपिका के अनुसार तृतीय भाव पर शुभ दृष्टि इस तनाव को कम करती है।'
   hi_status: draft
 - id: phal_bh_3_7
@@ -1053,7 +1053,7 @@
       in: [7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.31'}
-  text: The 3rd lord in the 7th directs effort toward serving those in authority. BPHS says the early years are not easy, but happiness comes in the later part of life. Persistence through the difficult early phase is therefore rewarded, and service to the powerful becomes a path of progress.
+  text: The 3rd lord in the 7th directs effort toward serving those in authority. Brihat Parashara Hora Shastra says the early years are not easy, but happiness comes in the later part of life. Persistence through the difficult early phase is therefore rewarded, and service to the powerful becomes a path of progress.
   text_hi: तृतीयेश सप्तम भाव में हो तो प्रयास सत्ताधारियों की सेवा की ओर जाता है। पराशर कहते हैं कि आरंभिक वर्ष सरल नहीं होते, पर जीवन के उत्तरार्ध में सुख मिलता है। अतः कठिन आरंभिक दौर में धैर्य का फल मिलता है, और प्रभावशाली लोगों की सेवा उन्नति का मार्ग बनती है।
   hi_status: draft
 - id: phal_bh_3_8
@@ -1071,7 +1071,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.32'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 3rd lord in the 8th is among the harder placements in BPHS. The verse speaks of a living earned in service to others, a temptation toward dishonest gain, and a sensitive point about the end of life. These indications must be weighed against the strength of the lord and any benefic aspect, which Phaladeepika says protects the house.
+  text: The 3rd lord in the 8th is among the harder placements in Brihat Parashara Hora Shastra. The verse speaks of a living earned in service to others, a temptation toward dishonest gain, and a sensitive point about the end of life. These indications must be weighed against the strength of the lord and any benefic aspect, which Phaladeepika says protects the house.
   text_hi: तृतीयेश अष्टम भाव में हो तो यह पराशर की कठिन स्थितियों में से एक है। श्लोक दूसरों की सेवा से आजीविका, बेईमानी से लाभ का प्रलोभन और जीवन के अंत से जुड़े एक संवेदनशील बिंदु की बात करता है। इन संकेतों को भावेश के बल और शुभ दृष्टि के साथ तौलना चाहिए, जो फलदीपिका के अनुसार भाव की रक्षा करती है।
   hi_status: draft
 - id: phal_bh_3_9
@@ -1088,7 +1088,7 @@
       in: [9]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.33'}
-  text: The 3rd lord in the 9th brings fortune through the spouse and happiness from children, says BPHS, though comfort or support from the father is limited. Courage and enterprise tend to serve the native's luck, and family life is a source of contentment.
+  text: The 3rd lord in the 9th brings fortune through the spouse and happiness from children, says Brihat Parashara Hora Shastra, though comfort or support from the father is limited. Courage and enterprise tend to serve the native's luck, and family life is a source of contentment.
   text_hi: तृतीयेश नवम भाव में हो तो पराशर के अनुसार जीवनसाथी के माध्यम से भाग्योदय और संतान से सुख मिलता है, यद्यपि पिता से सुख या सहयोग सीमित रहता है। साहस और उद्यम जातक के भाग्य का साथ देते हैं, और पारिवारिक जीवन संतोष का स्रोत होता है।
   hi_status: draft
 - id: phal_bh_3_10
@@ -1105,7 +1105,7 @@
       in: [10]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.34'}
-  text: The 3rd lord in the 10th gives all kinds of happiness and wealth earned through the native's own effort, according to BPHS, and career benefits from initiative. The verse also points to unsuitable associations, so care in choosing companions is advised.
+  text: The 3rd lord in the 10th gives all kinds of happiness and wealth earned through the native's own effort, according to Brihat Parashara Hora Shastra, and career benefits from initiative. The verse also points to unsuitable associations, so care in choosing companions is advised.
   text_hi: तृतीयेश दशम भाव में हो तो पराशर के अनुसार हर प्रकार का सुख और अपने प्रयास से अर्जित धन मिलता है, और करियर को पहल से लाभ होता है। श्लोक अनुचित संगति की ओर भी संकेत करता है, इसलिए साथियों के चुनाव में सावधानी उचित है।
   hi_status: draft
 - id: phal_bh_3_11
@@ -1122,7 +1122,7 @@
       in: [11]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.35'}
-  text: 'The 3rd lord in the 11th favours trade: BPHS says the native will gain through commerce throughout life. He is intelligent though not formally educated, bold in enterprise, and may also earn by serving others. Initiative turns readily into income.'
+  text: 'The 3rd lord in the 11th favours trade: Brihat Parashara Hora Shastra says the native will gain through commerce throughout life. He is intelligent though not formally educated, bold in enterprise, and may also earn by serving others. Initiative turns readily into income.'
   text_hi: 'तृतीयेश एकादश भाव में हो तो व्यापार अनुकूल रहता है: पराशर कहते हैं कि जातक जीवन भर व्यापार से लाभ पाएगा। वह बुद्धिमान होता है, भले ही औपचारिक शिक्षा कम हो, उद्यम में साहसी होता है, और दूसरों की सेवा से भी कमा सकता है। पहल शीघ्र आय में बदलती है।'
   hi_status: draft
 - id: phal_bh_3_12
@@ -1140,7 +1140,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.36'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 3rd lord in the 12th sends effort and money in unhelpful directions: BPHS warns of spending on wrong deeds and of a difficult relationship with the father, yet says fortune comes through a woman. Directing energy into worthwhile aims is the key, and a benefic aspect on the 3rd house eases the strain, as Phaladeepika states.'
+  text: 'The 3rd lord in the 12th sends effort and money in unhelpful directions: Brihat Parashara Hora Shastra warns of spending on wrong deeds and of a difficult relationship with the father, yet says fortune comes through a woman. Directing energy into worthwhile aims is the key, and a benefic aspect on the 3rd house eases the strain, as Phaladeepika states.'
   text_hi: 'तृतीयेश द्वादश भाव में हो तो प्रयास और धन अनुचित दिशाओं में जाते हैं: पराशर बुरे कामों पर व्यय और पिता से कठिन संबंध की चेतावनी देते हैं, फिर भी कहते हैं कि किसी स्त्री के माध्यम से भाग्य खुलता है। ऊर्जा को सार्थक लक्ष्यों में लगाना मूल है, और फलदीपिका के अनुसार तृतीय भाव पर शुभ दृष्टि तनाव घटाती है।'
   hi_status: draft
 - id: phal_bh_3_5_malefic
@@ -1161,7 +1161,7 @@
       - aspected_by: {target: lord_3, by: natural_malefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.29'}
-  text: 'BPHS says the native''s wife will be formidable. In practice this describes a spouse with a forceful,
+  text: 'Brihat Parashara Hora Shastra says the native''s wife will be formidable. In practice this describes a spouse with a forceful,
     strong-willed personality, and harmony rests on mutual respect rather than control.'
   text_hi: 'पराशर कहते हैं कि जातक की पत्नी प्रबल स्वभाव की होगी। व्यवहार में यह दृढ़ इच्छा वाले, प्रभावशाली जीवनसाथी का
     वर्णन है, और सामंजस्य नियंत्रण पर नहीं, आपसी सम्मान पर टिका है।'
@@ -1178,7 +1178,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.1'}
-  text: 'This lord works at full strength. BPHS teaches that a house lord gives its results in proportion to its
+  text: 'This lord works at full strength. Brihat Parashara Hora Shastra teaches that a house lord gives its results in proportion to its
     strength, and Phaladeepika adds that a lord free from debility and from enemy signs lets its house give complete
     good results. The favourable promises of its placement for courage, siblings and personal initiative are therefore
     strengthened.'
@@ -1202,14 +1202,14 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.3'}
-  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and BPHS
+  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and Brihat Parashara Hora Shastra
     scales a lord''s results down with its strength. Matters of courage, siblings and personal initiative then need more
     effort and patience, and the good promises of the placement come only in part.'
   text_hi: 'फलदीपिका शुभ सहारे से रहित ऐसे भावेश को भाव को दुर्बल करने वाली स्थितियों में गिनती है, और पराशर भावेश के फल
     को उसके बल के अनुसार घटाते हैं। अतः पराक्रम, भाई-बहन और निजी पहल के विषयों में अधिक प्रयास और धैर्य चाहिए, और स्थिति
     के शुभ वचन आंशिक रूप से ही मिलते हैं।'
   hi_status: draft
-  note: PD 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
+  note: Phaladeepika 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
 - id: phal_bh_3_combust
   topic: courage
   tier: primary
@@ -1315,7 +1315,7 @@
       in: [1]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.37'}
-  text: The 4th lord in the lagna puts home, learning and comfort at the core of life. BPHS promises education, good qualities, ornaments, land, vehicles and happiness from the mother. These comforts tend to come naturally to the native, who carries the support of family roots throughout life.
+  text: The 4th lord in the lagna puts home, learning and comfort at the core of life. Brihat Parashara Hora Shastra promises education, good qualities, ornaments, land, vehicles and happiness from the mother. These comforts tend to come naturally to the native, who carries the support of family roots throughout life.
   text_hi: सुखेश लग्न में हो तो घर, विद्या और सुख जीवन के केंद्र में रहते हैं। पराशर विद्या, सद्गुण, आभूषण, भूमि, वाहन और माता से सुख देते हैं। ये सुख-साधन जातक को सहज रूप से मिलते हैं, और पारिवारिक जड़ों का सहारा जीवन भर साथ रहता है।
   hi_status: draft
 - id: phal_bh_4_2
@@ -1332,7 +1332,7 @@
       in: [2]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.38'}
-  text: The 4th lord in the 2nd links domestic comfort with wealth and family. BPHS describes a native who enjoys pleasures, wealth of every sort, a happy family and respect, and who is enterprising, though shrewd and calculating by disposition. Family assets support personal comfort.
+  text: The 4th lord in the 2nd links domestic comfort with wealth and family. Brihat Parashara Hora Shastra describes a native who enjoys pleasures, wealth of every sort, a happy family and respect, and who is enterprising, though shrewd and calculating by disposition. Family assets support personal comfort.
   text_hi: सुखेश द्वितीय भाव में हो तो घरेलू सुख धन और कुटुंब से जुड़ता है। पराशर ऐसे जातक को भोग, हर प्रकार का धन, पारिवारिक जीवन और सम्मान पाने वाला तथा साहसी बताते हैं, यद्यपि स्वभाव से चतुर और हिसाबी। पारिवारिक संपत्ति निजी सुख को सहारा देती है।
   hi_status: draft
 - id: phal_bh_4_3
@@ -1349,7 +1349,7 @@
       in: [3]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.39'}
-  text: The 4th lord in the 3rd gives courage and generosity. BPHS describes a valiant native with servants or helpers, liberal, virtuous and charitable, who owns self-earned wealth and enjoys sound health. Comfort here is built through personal enterprise rather than inheritance.
+  text: The 4th lord in the 3rd gives courage and generosity. Brihat Parashara Hora Shastra describes a valiant native with servants or helpers, liberal, virtuous and charitable, who owns self-earned wealth and enjoys sound health. Comfort here is built through personal enterprise rather than inheritance.
   text_hi: सुखेश तृतीय भाव में हो तो साहस और उदारता मिलती है। पराशर ऐसे जातक को वीर, सेवकों या सहायकों वाला, उदार, सद्गुणी और दानी बताते हैं, जिसके पास स्वयं अर्जित धन होता है और जिसका स्वास्थ्य अच्छा रहता है। यहाँ सुख विरासत से नहीं, अपने उद्यम से बनता है।
   hi_status: draft
 - id: phal_bh_4_4
@@ -1366,7 +1366,7 @@
       in: [4]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.40'}
-  text: With the 4th lord in its own house, the house of happiness is strong. BPHS describes a skilful, learned and respected native who may serve as a minister or senior adviser, has every kind of wealth, lives happily and is well disposed toward the spouse.
+  text: With the 4th lord in its own house, the house of happiness is strong. Brihat Parashara Hora Shastra describes a skilful, learned and respected native who may serve as a minister or senior adviser, has every kind of wealth, lives happily and is well disposed toward the spouse.
   text_hi: सुखेश अपने ही भाव में हो तो सुख-भाव बलवान होता है। पराशर ऐसे जातक को कुशल, विद्वान और सम्मानित बताते हैं, जो मंत्री या वरिष्ठ सलाहकार बन सकता है, जिसके पास हर प्रकार का धन होता है, जो सुखी रहता है और जीवनसाथी के प्रति अनुकूल रहता है।
   hi_status: draft
 - id: phal_bh_4_5
@@ -1383,7 +1383,7 @@
       in: [5]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.41'}
-  text: The 4th lord in the 5th brings happiness and popularity. BPHS describes a native liked by all, devoted to Vishnu, virtuous and respected, who earns his own wealth. Comfort, faith and intelligence work together in this placement, linking a kendra with a trikona.
+  text: The 4th lord in the 5th brings happiness and popularity. Brihat Parashara Hora Shastra describes a native liked by all, devoted to Vishnu, virtuous and respected, who earns his own wealth. Comfort, faith and intelligence work together in this placement, linking a kendra with a trikona.
   text_hi: सुखेश पंचम भाव में हो तो सुख और लोकप्रियता मिलती है। पराशर ऐसे जातक को सबका प्रिय, विष्णु-भक्त, सद्गुणी और सम्मानित बताते हैं, जो अपना धन स्वयं कमाता है। यह योग केंद्र को त्रिकोण से जोड़ता है, और इसमें सुख, आस्था और बुद्धि साथ मिलकर काम करते हैं।
   hi_status: draft
 - id: phal_bh_4_6
@@ -1401,7 +1401,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.42'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 4th lord in the 6th disturbs domestic peace: BPHS speaks of reduced happiness from the mother, a short temper, independent and secretive ways, health that needs attention, and a streak of trickery. Phaladeepika notes that a benefic aspect on the 4th house itself revives it, so the aspects it receives should be checked.'
+  text: 'The 4th lord in the 6th disturbs domestic peace: Brihat Parashara Hora Shastra speaks of reduced happiness from the mother, a short temper, independent and secretive ways, health that needs attention, and a streak of trickery. Phaladeepika notes that a benefic aspect on the 4th house itself revives it, so the aspects it receives should be checked.'
   text_hi: 'सुखेश षष्ठ भाव में हो तो घरेलू शांति प्रभावित होती है: पराशर माता से कम सुख, शीघ्र क्रोध, स्वतंत्र और गुप्त स्वभाव, स्वास्थ्य पर ध्यान की आवश्यकता और छल की प्रवृत्ति की बात करते हैं। फलदीपिका के अनुसार चतुर्थ भाव पर शुभ दृष्टि उसे फिर से बल देती है, इसलिए इसकी दृष्टियाँ देखनी चाहिए।'
   hi_status: draft
 - id: phal_bh_4_7
@@ -1418,7 +1418,7 @@
       in: [7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.43'}
-  text: The 4th lord in the 7th gives a high level of education, says BPHS, but the native may give up inherited property and can fall silent in gatherings, finding public speaking difficult. Learning is the main strength here, and confidence in expression grows with practice.
+  text: The 4th lord in the 7th gives a high level of education, says Brihat Parashara Hora Shastra, but the native may give up inherited property and can fall silent in gatherings, finding public speaking difficult. Learning is the main strength here, and confidence in expression grows with practice.
   text_hi: सुखेश सप्तम भाव में हो तो पराशर के अनुसार उच्च शिक्षा मिलती है, पर जातक पैतृक संपत्ति छोड़ सकता है और सभा में मौन रह जाता है, उसे सार्वजनिक रूप से बोलना कठिन लगता है। विद्या यहाँ मुख्य बल है, और अभिव्यक्ति का आत्मविश्वास अभ्यास से बढ़ता है।
   hi_status: draft
 - id: phal_bh_4_8
@@ -1436,7 +1436,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.44'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 4th lord in the 8th reduces domestic comfort: BPHS says home life and parental happiness are limited and the native may lack vigour or drive. Building a settled home takes more effort than usual, though Phaladeepika notes that a benefic aspect on the 4th house itself restores it considerably.'
+  text: 'The 4th lord in the 8th reduces domestic comfort: Brihat Parashara Hora Shastra says home life and parental happiness are limited and the native may lack vigour or drive. Building a settled home takes more effort than usual, though Phaladeepika notes that a benefic aspect on the 4th house itself restores it considerably.'
   text_hi: 'सुखेश अष्टम भाव में हो तो घरेलू सुख घटता है: पराशर कहते हैं कि गृह-सुख और माता-पिता का सुख सीमित रहता है और जातक में ओज या उत्साह की कमी हो सकती है। स्थिर घर बनाने में सामान्य से अधिक प्रयास लगता है, यद्यपि फलदीपिका के अनुसार चतुर्थ भाव पर शुभ दृष्टि उसे काफ़ी हद तक सँभाल लेती है।'
   hi_status: draft
 - id: phal_bh_4_9
@@ -1453,7 +1453,7 @@
       in: [9]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.45'}
-  text: The 4th lord in the 9th unites comfort with fortune. BPHS describes a native who is dear to everyone, devoted to God, virtuous, respected and blessed with every kind of happiness. Home and dharma support each other, making this a gentle and auspicious placement.
+  text: The 4th lord in the 9th unites comfort with fortune. Brihat Parashara Hora Shastra describes a native who is dear to everyone, devoted to God, virtuous, respected and blessed with every kind of happiness. Home and dharma support each other, making this a gentle and auspicious placement.
   text_hi: सुखेश नवम भाव में हो तो सुख और भाग्य एक हो जाते हैं। पराशर ऐसे जातक को सबका प्रिय, ईश्वर-भक्त, सद्गुणी, सम्मानित और हर प्रकार के सुख से युक्त बताते हैं। घर और धर्म एक-दूसरे को सहारा देते हैं, जिससे यह कोमल और शुभ स्थिति बनती है।
   hi_status: draft
 - id: phal_bh_4_10
@@ -1470,7 +1470,7 @@
       in: [10]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.46'}
-  text: The 4th lord in the 10th brings honour from those in authority and a cheerful, pleasure-loving life, says BPHS. The native is skilled in chemistry-like or alchemical arts and can also master his senses, combining enjoyment with self-control. Comfort and career rise together.
+  text: The 4th lord in the 10th brings honour from those in authority and a cheerful, pleasure-loving life, says Brihat Parashara Hora Shastra. The native is skilled in chemistry-like or alchemical arts and can also master his senses, combining enjoyment with self-control. Comfort and career rise together.
   text_hi: सुखेश दशम भाव में हो तो पराशर के अनुसार सत्ताधारियों से सम्मान और प्रसन्न, भोगपूर्ण जीवन मिलता है। जातक रसायन जैसी विद्याओं में निपुण होता है और इंद्रियों पर विजय भी पा सकता है, अर्थात भोग और संयम दोनों साथ रहते हैं। सुख और करियर साथ-साथ बढ़ते हैं।
   hi_status: draft
 - id: phal_bh_4_11
@@ -1487,7 +1487,7 @@
       in: [11]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.47'}
-  text: 'The 4th lord in the 11th makes the native generous and helpful: BPHS describes a liberal, virtuous and charitable person who readily supports others. The same verse mentions anxiety over a hidden ailment, so private health matters deserve timely attention.'
+  text: 'The 4th lord in the 11th makes the native generous and helpful: Brihat Parashara Hora Shastra describes a liberal, virtuous and charitable person who readily supports others. The same verse mentions anxiety over a hidden ailment, so private health matters deserve timely attention.'
   text_hi: 'सुखेश एकादश भाव में हो तो जातक उदार और परोपकारी होता है: पराशर उसे दानी, सद्गुणी और दूसरों की सहायता को तत्पर बताते हैं। यही श्लोक किसी गुप्त रोग की चिंता का भी उल्लेख करता है, इसलिए निजी स्वास्थ्य के विषयों पर समय पर ध्यान देना चाहिए।'
   hi_status: draft
 - id: phal_bh_4_12
@@ -1505,7 +1505,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.48'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 4th lord in the 12th draws comfort away from home: BPHS says domestic ease is lacking and warns of bad habits, poor judgement and idleness. Phaladeepika adds that a benefic aspect on the 4th house itself revives it, and building discipline and a stable base counters these tendencies.'
+  text: 'The 4th lord in the 12th draws comfort away from home: Brihat Parashara Hora Shastra says domestic ease is lacking and warns of bad habits, poor judgement and idleness. Phaladeepika adds that a benefic aspect on the 4th house itself revives it, and building discipline and a stable base counters these tendencies.'
   text_hi: 'सुखेश द्वादश भाव में हो तो सुख घर से दूर खिंचता है: पराशर कहते हैं कि घरेलू सुख की कमी रहती है और बुरी आदतों, कमज़ोर विवेक और आलस्य की चेतावनी देते हैं। फलदीपिका जोड़ती है कि चतुर्थ भाव पर शुभ दृष्टि उसे फिर से बल देती है, और अनुशासन तथा स्थिर आधार इन प्रवृत्तियों का प्रतिकार हैं।'
   hi_status: draft
 - id: phal_bh_4_dignified
@@ -1520,7 +1520,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.1'}
-  text: 'This lord works at full strength. BPHS teaches that a house lord gives its results in proportion to its
+  text: 'This lord works at full strength. Brihat Parashara Hora Shastra teaches that a house lord gives its results in proportion to its
     strength, and Phaladeepika adds that a lord free from debility and from enemy signs lets its house give complete
     good results. The favourable promises of its placement for home, mother, property and inner contentment are
     therefore strengthened.'
@@ -1544,14 +1544,14 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.3'}
-  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and BPHS
+  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and Brihat Parashara Hora Shastra
     scales a lord''s results down with its strength. Matters of home, mother, property and inner contentment then need
     more effort and patience, and the good promises of the placement come only in part.'
   text_hi: 'फलदीपिका शुभ सहारे से रहित ऐसे भावेश को भाव को दुर्बल करने वाली स्थितियों में गिनती है, और पराशर भावेश के फल
     को उसके बल के अनुसार घटाते हैं। अतः घर, माता, संपत्ति और आंतरिक सुख के विषयों में अधिक प्रयास और धैर्य चाहिए, और
     स्थिति के शुभ वचन आंशिक रूप से ही मिलते हैं।'
   hi_status: draft
-  note: PD 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
+  note: Phaladeepika 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
 - id: phal_bh_4_combust
   topic: home
   tier: primary
@@ -1657,7 +1657,7 @@
       in: [1]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.49'}
-  text: The 5th lord in the lagna makes intelligence and children central to identity. BPHS describes a scholarly native who enjoys happiness from children, but who can be tight-fisted, devious and tempted by other people's wealth. Integrity in money matters is the main lesson of this otherwise bright placement.
+  text: The 5th lord in the lagna makes intelligence and children central to identity. Brihat Parashara Hora Shastra describes a scholarly native who enjoys happiness from children, but who can be tight-fisted, devious and tempted by other people's wealth. Integrity in money matters is the main lesson of this otherwise bright placement.
   text_hi: पंचमेश लग्न में हो तो बुद्धि और संतान व्यक्तित्व के केंद्र में आते हैं। पराशर जातक को विद्वान और संतान-सुख पाने वाला बताते हैं, पर साथ ही कंजूस, कुटिल और दूसरों के धन से ललचाने वाला भी। धन के मामलों में ईमानदारी इस अन्यथा उज्ज्वल योग का मुख्य पाठ है।
   hi_status: draft
 - id: phal_bh_5_2
@@ -1674,7 +1674,7 @@
       in: [2]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.50'}
-  text: The 5th lord in the 2nd links children and intellect with wealth and family. BPHS gives many children and wealth, standing as the head of a large household, respect, devotion to the spouse and fame in the world. Family life is full and well regarded.
+  text: The 5th lord in the 2nd links children and intellect with wealth and family. Brihat Parashara Hora Shastra gives many children and wealth, standing as the head of a large household, respect, devotion to the spouse and fame in the world. Family life is full and well regarded.
   text_hi: पंचमेश द्वितीय भाव में हो तो संतान और बुद्धि धन तथा कुटुंब से जुड़ते हैं। पराशर अनेक संतान और धन, बड़े परिवार के मुखिया का स्थान, सम्मान, जीवनसाथी के प्रति अनुराग और संसार में यश देते हैं। पारिवारिक जीवन भरा-पूरा और प्रतिष्ठित रहता है।
   hi_status: draft
 - id: phal_bh_5_3
@@ -1691,7 +1691,7 @@
       in: [3]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.51'}
-  text: The 5th lord in the 3rd ties the native closely to his brothers and sisters. BPHS also describes him as given to gossip and careful, even miserly, with money, while always absorbed in his own work. Intelligence is turned toward communication and personal enterprise.
+  text: The 5th lord in the 3rd ties the native closely to his brothers and sisters. Brihat Parashara Hora Shastra also describes him as given to gossip and careful, even miserly, with money, while always absorbed in his own work. Intelligence is turned toward communication and personal enterprise.
   text_hi: पंचमेश तृतीय भाव में हो तो जातक भाई-बहनों से गहराई से जुड़ा रहता है। पराशर उसे चुगली की प्रवृत्ति वाला और धन के मामले में सावधान, बल्कि कंजूस, भी बताते हैं, जो सदा अपने काम में लगा रहता है। बुद्धि संवाद और निजी उद्यम की ओर लगती है।
   hi_status: draft
 - id: phal_bh_5_4
@@ -1708,7 +1708,7 @@
       in: [4]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.52'}
-  text: The 5th lord in the 4th joins intelligence with happiness. BPHS describes a contented native, blessed through the mother, with wealth and a sharp mind, who may rise as a ruler, minister or teacher. This kendra-trikona link is among the auspicious placements of the 5th lord.
+  text: The 5th lord in the 4th joins intelligence with happiness. Brihat Parashara Hora Shastra describes a contented native, blessed through the mother, with wealth and a sharp mind, who may rise as a ruler, minister or teacher. This kendra-trikona link is among the auspicious placements of the 5th lord.
   text_hi: पंचमेश चतुर्थ भाव में हो तो बुद्धि और सुख का मेल होता है। पराशर ऐसे जातक को संतुष्ट, माता से सुख पाने वाला, धनवान और तीक्ष्ण बुद्धि वाला बताते हैं, जो शासक, मंत्री या गुरु बन सकता है। यह केंद्र-त्रिकोण संबंध पंचमेश की शुभ स्थितियों में से एक है।
   hi_status: draft
 - id: phal_bh_5_5
@@ -1725,7 +1725,7 @@
       in: [5]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.53'}
-  text: 'With the 5th lord in its own house, BPHS describes a virtuous native who is dear to friends. Matters of children depend on the planets linked with this lord: benefic links favour progeny, malefic links obstruct it. The 5th house should therefore be judged together with the company and aspects of its lord.'
+  text: 'With the 5th lord in its own house, Brihat Parashara Hora Shastra describes a virtuous native who is dear to friends. Matters of children depend on the planets linked with this lord: benefic links favour progeny, malefic links obstruct it. The 5th house should therefore be judged together with the company and aspects of its lord.'
   text_hi: 'पंचमेश अपने ही भाव में हो तो पराशर जातक को सद्गुणी और मित्रों का प्रिय बताते हैं। संतान के विषय इस भावेश से जुड़े ग्रहों पर निर्भर हैं: शुभ संबंध संतान के अनुकूल हैं, पाप संबंध बाधा देते हैं। इसलिए पंचम भाव को उसके स्वामी की युति और दृष्टि के साथ मिलाकर परखना चाहिए।'
   hi_status: draft
 - id: phal_bh_5_6
@@ -1743,7 +1743,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.54'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 5th lord in the 6th complicates matters of children. BPHS says the children may stand against the native like rivals, or may be lost to him, or a child may come through adoption. These are weighty indications that should be confirmed from Jupiter and the 5th house, and Phaladeepika notes that a benefic aspect on the 5th house itself revives it.
+  text: The 5th lord in the 6th complicates matters of children. Brihat Parashara Hora Shastra says the children may stand against the native like rivals, or may be lost to him, or a child may come through adoption. These are weighty indications that should be confirmed from Jupiter and the 5th house, and Phaladeepika notes that a benefic aspect on the 5th house itself revives it.
   text_hi: पंचमेश षष्ठ भाव में हो तो संतान के विषय जटिल हो जाते हैं। पराशर कहते हैं कि संतान शत्रु जैसी विरोधी हो सकती है, या उससे बिछड़ सकती है, या दत्तक संतान हो सकती है। ये गंभीर संकेत हैं जिन्हें गुरु और पंचम भाव से पुष्ट करना चाहिए, और फलदीपिका के अनुसार पंचम भाव पर शुभ दृष्टि उसे फिर से बल देती है।
   hi_status: draft
 - id: phal_bh_5_7
@@ -1760,7 +1760,7 @@
       in: [7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.55'}
-  text: The 5th lord in the 7th brings honour and strong faith. BPHS describes a deeply religious, respected native who enjoys happiness from children and is helpful to others. Intelligence and goodwill are expressed through relationships and public dealings, and the spouse shares in this good fortune.
+  text: The 5th lord in the 7th brings honour and strong faith. Brihat Parashara Hora Shastra describes a deeply religious, respected native who enjoys happiness from children and is helpful to others. Intelligence and goodwill are expressed through relationships and public dealings, and the spouse shares in this good fortune.
   text_hi: पंचमेश सप्तम भाव में हो तो सम्मान और दृढ़ आस्था मिलती है। पराशर ऐसे जातक को अत्यंत धार्मिक, सम्मानित, संतान-सुख पाने वाला और परोपकारी बताते हैं। बुद्धि और सद्भाव संबंधों तथा जन-व्यवहार के माध्यम से प्रकट होते हैं, और जीवनसाथी भी इस सौभाग्य में भागीदार होता है।
   hi_status: draft
 - id: phal_bh_5_8
@@ -1778,7 +1778,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.56'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 5th lord in the 8th limits happiness from children, says BPHS, and points to chest complaints such as cough, along with a short temper and reduced contentment. Phaladeepika adds that a benefic aspect on the 5th house itself revives it, while care of the lungs and patience are the practical counsel.
+  text: The 5th lord in the 8th limits happiness from children, says Brihat Parashara Hora Shastra, and points to chest complaints such as cough, along with a short temper and reduced contentment. Phaladeepika adds that a benefic aspect on the 5th house itself revives it, while care of the lungs and patience are the practical counsel.
   text_hi: पंचमेश अष्टम भाव में हो तो पराशर के अनुसार संतान-सुख सीमित रहता है, खाँसी जैसे छाती के कष्ट, शीघ्र क्रोध और कम संतोष का संकेत है। फलदीपिका जोड़ती है कि पंचम भाव पर शुभ दृष्टि उसे फिर से बल देती है, अतः फेफड़ों की देखभाल और धैर्य व्यावहारिक सलाह है।
   hi_status: draft
 - id: phal_bh_5_9
@@ -1795,7 +1795,7 @@
       in: [9]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.57'}
-  text: The 5th lord in the 9th joins the two trikonas, a strong union of intellect and fortune. BPHS describes a native equal to a prince, who writes treatises, becomes famous and brings distinction to his family line. Learning and merit carry the native far.
+  text: The 5th lord in the 9th joins the two trikonas, a strong union of intellect and fortune. Brihat Parashara Hora Shastra describes a native equal to a prince, who writes treatises, becomes famous and brings distinction to his family line. Learning and merit carry the native far.
   text_hi: पंचमेश नवम भाव में हो तो दोनों त्रिकोण जुड़ते हैं, जो बुद्धि और भाग्य का बलवान मेल है। पराशर ऐसे जातक को राजकुमार के समान बताते हैं, जो ग्रंथ रचता है, प्रसिद्ध होता है और अपने कुल का गौरव बढ़ाता है। विद्या और पुण्य जातक को दूर तक ले जाते हैं।
   hi_status: draft
 - id: phal_bh_5_10
@@ -1812,7 +1812,7 @@
       in: [10]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.58'}
-  text: 'The 5th lord in the 10th forms a Raja Yoga, says BPHS: the native enjoys many pleasures and great fame. Intelligence and merit translate directly into status, and the link between a trikona lord and the 10th house makes career a field of real distinction.'
+  text: 'The 5th lord in the 10th forms a Raja Yoga, says Brihat Parashara Hora Shastra: the native enjoys many pleasures and great fame. Intelligence and merit translate directly into status, and the link between a trikona lord and the 10th house makes career a field of real distinction.'
   text_hi: 'पंचमेश दशम भाव में हो तो पराशर के अनुसार राजयोग बनता है: जातक अनेक सुख और महान यश पाता है। बुद्धि और पुण्य सीधे प्रतिष्ठा में बदलते हैं, और त्रिकोणेश का दशम भाव से संबंध करियर को वास्तविक विशिष्टता का क्षेत्र बनाता है।'
   hi_status: draft
 - id: phal_bh_5_11
@@ -1829,7 +1829,7 @@
       in: [11]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.59'}
-  text: The 5th lord in the 11th gives learning and popularity. BPHS describes a highly skilled native, dear to people, who writes books and is blessed with many children and wealth. Intelligence brings steady gains, and creative or scholarly work is well rewarded.
+  text: The 5th lord in the 11th gives learning and popularity. Brihat Parashara Hora Shastra describes a highly skilled native, dear to people, who writes books and is blessed with many children and wealth. Intelligence brings steady gains, and creative or scholarly work is well rewarded.
   text_hi: पंचमेश एकादश भाव में हो तो विद्या और लोकप्रियता मिलती है। पराशर ऐसे जातक को अत्यंत कुशल, लोगों का प्रिय, ग्रंथ लिखने वाला तथा अनेक संतान और धन से युक्त बताते हैं। बुद्धि से स्थिर लाभ होता है, और रचनात्मक या विद्वत्तापूर्ण कार्य का अच्छा फल मिलता है।
   hi_status: draft
 - id: phal_bh_5_12
@@ -1847,7 +1847,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.60'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 5th lord in the 12th reduces happiness from one's own children, according to BPHS, and mentions a child who comes through adoption. Phaladeepika notes that a benefic aspect on the 5th house itself revives it, so the 5th house, Jupiter and the navamsa should be studied before anything is said about progeny.
+  text: The 5th lord in the 12th reduces happiness from one's own children, according to Brihat Parashara Hora Shastra, and mentions a child who comes through adoption. Phaladeepika notes that a benefic aspect on the 5th house itself revives it, so the 5th house, Jupiter and the navamsa should be studied before anything is said about progeny.
   text_hi: पंचमेश द्वादश भाव में हो तो पराशर के अनुसार अपनी संतान से सुख कम मिलता है, और दत्तक संतान का उल्लेख है। फलदीपिका के अनुसार पंचम भाव पर शुभ दृष्टि उसे फिर से बल देती है, इसलिए संतान के विषय में कुछ कहने से पहले पंचम भाव, गुरु और नवांश देखना चाहिए।
   hi_status: draft
 - id: phal_bh_5_5_benefic
@@ -1868,7 +1868,7 @@
       - aspected_by: {target: lord_5, by: natural_benefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.53'}
-  text: 'BPHS confirms the blessing of children. Intelligence, creativity and the joy of progeny are well supported, and
+  text: 'Brihat Parashara Hora Shastra confirms the blessing of children. Intelligence, creativity and the joy of progeny are well supported, and
     the native''s virtue and friendships add to this happiness. This is the favourable side of the verse.'
   text_hi: 'पराशर संतान के आशीर्वाद की पुष्टि करते हैं। बुद्धि, रचनात्मकता और संतान का आनंद अच्छी तरह समर्थित हैं, और
     जातक का सद्गुण तथा मित्रता इस सुख को बढ़ाते हैं। यह श्लोक का शुभ पक्ष है।'
@@ -1891,7 +1891,7 @@
       - aspected_by: {target: lord_5, by: natural_malefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.53'}
-  text: 'BPHS treats this as an obstacle to progeny. It calls for a careful look at Jupiter, the 5th house from the Moon
+  text: 'Brihat Parashara Hora Shastra treats this as an obstacle to progeny. It calls for a careful look at Jupiter, the 5th house from the Moon
     and the navamsa before any conclusion about children; the native''s virtue and friendships are unaffected.'
   text_hi: 'पराशर इसे संतान में बाधा मानते हैं। संतान के विषय में किसी निष्कर्ष से पहले गुरु, चंद्र से पंचम भाव और नवांश
     को ध्यान से देखना चाहिए; जातक का सद्गुण और मित्रता इससे अप्रभावित रहते हैं।'
@@ -1908,7 +1908,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.1'}
-  text: 'This lord works at full strength. BPHS teaches that a house lord gives its results in proportion to its
+  text: 'This lord works at full strength. Brihat Parashara Hora Shastra teaches that a house lord gives its results in proportion to its
     strength, and Phaladeepika adds that a lord free from debility and from enemy signs lets its house give complete
     good results. The favourable promises of its placement for children, intelligence and learning are therefore
     strengthened.'
@@ -1932,14 +1932,14 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.3'}
-  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and BPHS
+  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and Brihat Parashara Hora Shastra
     scales a lord''s results down with its strength. Matters of children, intelligence and learning then need more
     effort and patience, and the good promises of the placement come only in part.'
   text_hi: 'फलदीपिका शुभ सहारे से रहित ऐसे भावेश को भाव को दुर्बल करने वाली स्थितियों में गिनती है, और पराशर भावेश के फल
     को उसके बल के अनुसार घटाते हैं। अतः संतान, बुद्धि और विद्या के विषयों में अधिक प्रयास और धैर्य चाहिए, और स्थिति के
     शुभ वचन आंशिक रूप से ही मिलते हैं।'
   hi_status: draft
-  note: PD 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
+  note: Phaladeepika 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
 - id: phal_bh_5_combust
   topic: children
   tier: primary
@@ -2044,7 +2044,7 @@
       in: [1]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.61'}
-  text: 'The 6th lord in the lagna brings challenges directly to the person: BPHS notes health that needs care and tension with one''s own people. Yet the same verse makes the native famous, wealthy, respected, bold and virtuous, so the struggles of this placement tend to build strength and standing.'
+  text: 'The 6th lord in the lagna brings challenges directly to the person: Brihat Parashara Hora Shastra notes health that needs care and tension with one''s own people. Yet the same verse makes the native famous, wealthy, respected, bold and virtuous, so the struggles of this placement tend to build strength and standing.'
   text_hi: 'षष्ठेश लग्न में हो तो चुनौतियाँ सीधे व्यक्ति तक आती हैं: पराशर स्वास्थ्य पर ध्यान की आवश्यकता और अपने लोगों से तनाव बताते हैं। फिर भी यही श्लोक जातक को प्रसिद्ध, धनवान, सम्मानित, साहसी और सद्गुणी बनाता है, अतः इस योग के संघर्ष बल और प्रतिष्ठा बनाते हैं।'
   hi_status: draft
 - id: phal_bh_6_2
@@ -2061,7 +2061,7 @@
       in: [2]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.62'}
-  text: The 6th lord in the 2nd makes the native enterprising and well known in his community. BPHS adds residence away from home, even abroad, along with contentment, skill in speech and steady focus on his own work. Effort and eloquence carry this native forward.
+  text: The 6th lord in the 2nd makes the native enterprising and well known in his community. Brihat Parashara Hora Shastra adds residence away from home, even abroad, along with contentment, skill in speech and steady focus on his own work. Effort and eloquence carry this native forward.
   text_hi: षष्ठेश द्वितीय भाव में हो तो जातक साहसी और अपने समाज में प्रसिद्ध होता है। पराशर घर से दूर, यहाँ तक कि विदेश में निवास, संतोष, वाणी में कुशलता और अपने काम पर स्थिर ध्यान भी जोड़ते हैं। परिश्रम और वाक्पटुता इस जातक को आगे बढ़ाते हैं।
   hi_status: draft
 - id: phal_bh_6_3
@@ -2078,7 +2078,7 @@
       in: [3]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.63'}
-  text: 'The 6th lord in the 3rd brings friction with siblings: BPHS describes a short-tempered native, lacking in courage, at odds with brothers and sisters, whose servants or subordinates do not obey readily. Patience with family and clear authority at work are the lessons here.'
+  text: 'The 6th lord in the 3rd brings friction with siblings: Brihat Parashara Hora Shastra describes a short-tempered native, lacking in courage, at odds with brothers and sisters, whose servants or subordinates do not obey readily. Patience with family and clear authority at work are the lessons here.'
   text_hi: 'षष्ठेश तृतीय भाव में हो तो भाई-बहनों से मनमुटाव रहता है: पराशर जातक को शीघ्र क्रोधी, साहस में कमज़ोर, भाई-बहनों से विरोध रखने वाला बताते हैं, जिसके सेवक या अधीनस्थ आसानी से आज्ञा नहीं मानते। परिवार के साथ धैर्य और कार्य में स्पष्ट अधिकार यहाँ के पाठ हैं।'
   hi_status: draft
 - id: phal_bh_6_4
@@ -2095,7 +2095,7 @@
       in: [4]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.64'}
-  text: The 6th lord in the 4th reduces happiness from the mother, says BPHS. The native is intelligent and very rich, but prone to gossip, jealousy and ill will. Cultivating generosity of spirit balances this placement, and the 4th house and Moon show how much domestic peace is affected.
+  text: The 6th lord in the 4th reduces happiness from the mother, says Brihat Parashara Hora Shastra. The native is intelligent and very rich, but prone to gossip, jealousy and ill will. Cultivating generosity of spirit balances this placement, and the 4th house and Moon show how much domestic peace is affected.
   text_hi: षष्ठेश चतुर्थ भाव में हो तो पराशर के अनुसार माता से सुख कम होता है। जातक बुद्धिमान और बहुत धनी होता है, पर चुगली, ईर्ष्या और दुर्भाव की प्रवृत्ति रहती है। मन की उदारता इस योग को संतुलित करती है, और चतुर्थ भाव तथा चंद्र बताते हैं कि घरेलू शांति कितनी प्रभावित है।
   hi_status: draft
 - id: phal_bh_6_5
@@ -2112,7 +2112,7 @@
       in: [5]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.65'}
-  text: The 6th lord in the 5th brings fluctuating finances and friction with children and friends, according to BPHS. Even so, the native is happy, kind and looks after his own interests. Steadiness in money matters and patience with the next generation serve him well.
+  text: The 6th lord in the 5th brings fluctuating finances and friction with children and friends, according to Brihat Parashara Hora Shastra. Even so, the native is happy, kind and looks after his own interests. Steadiness in money matters and patience with the next generation serve him well.
   text_hi: षष्ठेश पंचम भाव में हो तो पराशर के अनुसार आर्थिक स्थिति में उतार-चढ़ाव और संतान तथा मित्रों से मनमुटाव रहता है। फिर भी जातक प्रसन्न, दयालु और अपने हितों का ध्यान रखने वाला होता है। धन के मामलों में स्थिरता और अगली पीढ़ी के साथ धैर्य उसके काम आते हैं।
   hi_status: draft
 - id: phal_bh_6_6
@@ -2129,7 +2129,7 @@
       in: [6]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.66'}
-  text: With the 6th lord in its own house, BPHS describes enmity within the circle of relatives but friendship with outsiders, and moderate wealth and comfort. Help often comes from beyond the family, and the native handles opposition from a position of strength.
+  text: With the 6th lord in its own house, Brihat Parashara Hora Shastra describes enmity within the circle of relatives but friendship with outsiders, and moderate wealth and comfort. Help often comes from beyond the family, and the native handles opposition from a position of strength.
   text_hi: षष्ठेश अपने ही भाव में हो तो पराशर संबंधियों के बीच शत्रुता पर बाहरी लोगों से मित्रता, तथा मध्यम धन और सुख बताते हैं। सहायता प्रायः परिवार से बाहर से आती है, और जातक विरोध का सामना बल की स्थिति से करता है।
   hi_status: draft
 - id: phal_bh_6_7
@@ -2146,7 +2146,7 @@
       in: [7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.67'}
-  text: The 6th lord in the 7th reduces happiness in marriage, says BPHS, yet makes the native famous, virtuous, respected, enterprising and wealthy. Public success comes more easily than domestic harmony, so mutual understanding with the spouse deserves conscious, patient effort over the years.
+  text: The 6th lord in the 7th reduces happiness in marriage, says Brihat Parashara Hora Shastra, yet makes the native famous, virtuous, respected, enterprising and wealthy. Public success comes more easily than domestic harmony, so mutual understanding with the spouse deserves conscious, patient effort over the years.
   text_hi: षष्ठेश सप्तम भाव में हो तो पराशर के अनुसार दांपत्य सुख घटता है, फिर भी जातक प्रसिद्ध, सद्गुणी, सम्मानित, साहसी और धनवान होता है। सार्वजनिक सफलता घरेलू सामंजस्य से अधिक सहज मिलती है, इसलिए जीवनसाथी से आपसी समझ के लिए वर्षों तक सचेत और धैर्यपूर्ण प्रयास चाहिए।
   hi_status: draft
 - id: phal_bh_6_8
@@ -2163,7 +2163,7 @@
       in: [8]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.68'}
-  text: The 6th lord in the 8th points to health that needs steady attention and to quarrelsome surroundings. BPHS also warns of envy for other people's wealth and partners and of impure habits. Discipline in conduct and regular care of health are the remedies this placement asks for.
+  text: The 6th lord in the 8th points to health that needs steady attention and to quarrelsome surroundings. Brihat Parashara Hora Shastra also warns of envy for other people's wealth and partners and of impure habits. Discipline in conduct and regular care of health are the remedies this placement asks for.
   text_hi: षष्ठेश अष्टम भाव में हो तो स्वास्थ्य पर निरंतर ध्यान और कलहपूर्ण वातावरण का संकेत है। पराशर दूसरों के धन और जीवनसाथी के प्रति लोभ तथा अशुद्ध आदतों की चेतावनी भी देते हैं। आचरण में अनुशासन और स्वास्थ्य की नियमित देखभाल ही इस योग के उपाय हैं।
   hi_status: draft
 - id: phal_bh_6_9
@@ -2180,7 +2180,7 @@
       in: [9]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.69'}
-  text: The 6th lord in the 9th links livelihood with trade in timber and stone, according to BPHS, and gives a career with marked ups and downs. Fortune moves in cycles, so steady planning and saving during good periods are valuable.
+  text: The 6th lord in the 9th links livelihood with trade in timber and stone, according to Brihat Parashara Hora Shastra, and gives a career with marked ups and downs. Fortune moves in cycles, so steady planning and saving during good periods are valuable.
   text_hi: षष्ठेश नवम भाव में हो तो पराशर के अनुसार आजीविका लकड़ी और पत्थर के व्यापार से जुड़ती है, और करियर में स्पष्ट उतार-चढ़ाव रहते हैं। भाग्य चक्रों में चलता है, इसलिए अच्छे समय में स्थिर योजना और बचत मूल्यवान है।
   hi_status: draft
   note: The translator remarks that 'pashana' (stone) in 24.69 can also mean poison; not used in the text.
@@ -2198,7 +2198,7 @@
       in: [10]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.70'}
-  text: The 6th lord in the 10th makes the native well known among his own people and a gifted speaker. BPHS adds that he may not be close to his father and finds happiness in foreign lands. Work away from home often brings the best results.
+  text: The 6th lord in the 10th makes the native well known among his own people and a gifted speaker. Brihat Parashara Hora Shastra adds that he may not be close to his father and finds happiness in foreign lands. Work away from home often brings the best results.
   text_hi: षष्ठेश दशम भाव में हो तो जातक अपने लोगों में प्रसिद्ध और कुशल वक्ता होता है। पराशर जोड़ते हैं कि पिता से उसकी निकटता कम हो सकती है और उसे विदेश में सुख मिलता है। घर से दूर का कार्य प्रायः सबसे अच्छे परिणाम देता है।
   hi_status: draft
 - id: phal_bh_6_11
@@ -2215,7 +2215,7 @@
       in: [11]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.71'}
-  text: 'The 6th lord in the 11th turns opposition into gain: BPHS says wealth comes through enemies or competitors. The native is virtuous and enterprising, though happiness from children is somewhat reduced. Competitive fields, where rivals are part of the work, suit this placement well.'
+  text: 'The 6th lord in the 11th turns opposition into gain: Brihat Parashara Hora Shastra says wealth comes through enemies or competitors. The native is virtuous and enterprising, though happiness from children is somewhat reduced. Competitive fields, where rivals are part of the work, suit this placement well.'
   text_hi: 'षष्ठेश एकादश भाव में हो तो विरोध लाभ में बदलता है: पराशर कहते हैं कि धन शत्रुओं या प्रतिस्पर्धियों के माध्यम से आता है। जातक सद्गुणी और साहसी होता है, यद्यपि संतान-सुख कुछ कम रहता है। प्रतिस्पर्धी क्षेत्र, जहाँ प्रतिद्वंद्वी काम का हिस्सा हों, इस योग के लिए उपयुक्त हैं।'
   hi_status: draft
 - id: phal_bh_6_12
@@ -2232,7 +2232,7 @@
       in: [12]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.72'}
-  text: The 6th lord in the 12th, says BPHS, leads to spending on vices, hostility toward learned people and cruelty to living beings. These are tendencies of character rather than fixed events, and the placement asks for conscious restraint, respect for the learned and compassion.
+  text: The 6th lord in the 12th, says Brihat Parashara Hora Shastra, leads to spending on vices, hostility toward learned people and cruelty to living beings. These are tendencies of character rather than fixed events, and the placement asks for conscious restraint, respect for the learned and compassion.
   text_hi: षष्ठेश द्वादश भाव में हो तो पराशर के अनुसार व्यसनों पर व्यय, विद्वानों से वैर और जीवों के प्रति क्रूरता की प्रवृत्ति होती है। ये निश्चित घटनाएँ नहीं, चरित्र की प्रवृत्तियाँ हैं, और यह योग सचेत संयम, विद्वानों के प्रति आदर और करुणा की माँग करता है।
   hi_status: draft
 - id: phal_bh_7_1
@@ -2249,7 +2249,7 @@
       in: [1]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.73'}
-  text: The 7th lord in the lagna draws the partner into the native's own life. BPHS warns of attraction to other people's spouses, a crafty but skilful nature, limited courage, and wind (vata) disorders. Loyalty in relationships and a balanced, regular lifestyle are the themes to work on.
+  text: The 7th lord in the lagna draws the partner into the native's own life. Brihat Parashara Hora Shastra warns of attraction to other people's spouses, a crafty but skilful nature, limited courage, and wind (vata) disorders. Loyalty in relationships and a balanced, regular lifestyle are the themes to work on.
   text_hi: सप्तमेश लग्न में हो तो जीवनसाथी जातक के अपने जीवन में गहराई से जुड़ता है। पराशर पराए जीवनसाथी के प्रति आकर्षण, चालाक पर कुशल स्वभाव, कम साहस और वात रोगों की चेतावनी देते हैं। संबंधों में निष्ठा और संतुलित, नियमित जीवनशैली इस योग के मुख्य विषय हैं।
   hi_status: draft
 - id: phal_bh_7_2
@@ -2266,7 +2266,7 @@
       in: [2]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.74'}
-  text: 'The 7th lord in the 2nd links marriage with wealth: BPHS says the native gains money through the spouse, but tends to delay and put things off. The verse also speaks of more than one marriage, a point to confirm from the full 7th house and Venus before it is mentioned.'
+  text: 'The 7th lord in the 2nd links marriage with wealth: Brihat Parashara Hora Shastra says the native gains money through the spouse, but tends to delay and put things off. The verse also speaks of more than one marriage, a point to confirm from the full 7th house and Venus before it is mentioned.'
   text_hi: 'सप्तमेश द्वितीय भाव में हो तो विवाह धन से जुड़ता है: पराशर कहते हैं कि जातक को जीवनसाथी के माध्यम से धन मिलता है, पर वह कामों को टालने वाला होता है। श्लोक एक से अधिक विवाह की बात भी करता है, जिसे कहने से पहले पूरे सप्तम भाव और शुक्र से पुष्ट करना चाहिए।'
   hi_status: draft
 - id: phal_bh_7_3
@@ -2283,7 +2283,7 @@
       in: [3]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.75'}
-  text: 'The 7th lord in the 3rd is a sensitive placement for children in BPHS: the verse speaks of difficulty in keeping children, of a son surviving only with great effort, and of the likely birth of a daughter. This needs careful confirmation from the 5th house and Jupiter before it is applied.'
+  text: 'The 7th lord in the 3rd is a sensitive placement for children in Brihat Parashara Hora Shastra: the verse speaks of difficulty in keeping children, of a son surviving only with great effort, and of the likely birth of a daughter. This needs careful confirmation from the 5th house and Jupiter before it is applied.'
   text_hi: 'सप्तमेश तृतीय भाव में हो तो पराशर के अनुसार यह संतान के लिए संवेदनशील स्थिति है: श्लोक संतान को बनाए रखने में कठिनाई, बड़े प्रयास से पुत्र के जीवित रहने और कन्या के जन्म की संभावना की बात करता है। इसे लागू करने से पहले पंचम भाव और गुरु से सावधानी से पुष्ट करना चाहिए।'
   hi_status: draft
 - id: phal_bh_7_4
@@ -2300,7 +2300,7 @@
       in: [4]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.76'}
-  text: The 7th lord in the 4th gives a spouse with a mind of her own, not under the native's control, says BPHS. The native himself is truthful, intelligent and religious, though prone to dental problems. Respect for the partner's independence keeps the home peaceful.
+  text: The 7th lord in the 4th gives a spouse with a mind of her own, not under the native's control, says Brihat Parashara Hora Shastra. The native himself is truthful, intelligent and religious, though prone to dental problems. Respect for the partner's independence keeps the home peaceful.
   text_hi: सप्तमेश चतुर्थ भाव में हो तो पराशर के अनुसार जीवनसाथी स्वतंत्र विचारों वाला होता है, जातक के वश में नहीं। जातक स्वयं सत्यप्रिय, बुद्धिमान और धार्मिक होता है, यद्यपि दाँतों की समस्या हो सकती है। जीवनसाथी की स्वतंत्रता का सम्मान घर में शांति बनाए रखता है।
   hi_status: draft
 - id: phal_bh_7_5
@@ -2317,7 +2317,7 @@
       in: [5]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.77'}
-  text: 'The 7th lord in the 5th is a favourable placement: BPHS describes an honoured native endowed with all the principal virtues, always cheerful and blessed with every kind of wealth. Marriage and intelligence support each other in this life, and the native''s good nature is widely recognised.'
+  text: 'The 7th lord in the 5th is a favourable placement: Brihat Parashara Hora Shastra describes an honoured native endowed with all the principal virtues, always cheerful and blessed with every kind of wealth. Marriage and intelligence support each other in this life, and the native''s good nature is widely recognised.'
   text_hi: 'सप्तमेश पंचम भाव में हो तो यह शुभ स्थिति है: पराशर ऐसे जातक को सम्मानित, सभी प्रमुख सद्गुणों से युक्त, सदा प्रसन्न और हर प्रकार के धन से संपन्न बताते हैं। इस जीवन में विवाह और बुद्धि एक-दूसरे को सहारा देते हैं, और जातक का सद्स्वभाव व्यापक रूप से सराहा जाता है।'
   hi_status: draft
 - id: phal_bh_7_6
@@ -2335,7 +2335,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.78'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 7th lord in the 6th strains married life: BPHS speaks of a spouse with health problems, tension between the couple, a quick temper and reduced happiness. Phaladeepika notes that a benefic aspect on the 7th house itself revives it, and mutual care and patience are especially important here.'
+  text: 'The 7th lord in the 6th strains married life: Brihat Parashara Hora Shastra speaks of a spouse with health problems, tension between the couple, a quick temper and reduced happiness. Phaladeepika notes that a benefic aspect on the 7th house itself revives it, and mutual care and patience are especially important here.'
   text_hi: 'सप्तमेश षष्ठ भाव में हो तो दांपत्य जीवन पर दबाव रहता है: पराशर जीवनसाथी के स्वास्थ्य की समस्या, दंपती के बीच तनाव, शीघ्र क्रोध और कम सुख की बात करते हैं। फलदीपिका के अनुसार सप्तम भाव पर शुभ दृष्टि उसे फिर से बल देती है, और यहाँ आपसी देखभाल तथा धैर्य विशेष रूप से महत्त्वपूर्ण हैं।'
   hi_status: draft
 - id: phal_bh_7_7
@@ -2352,7 +2352,7 @@
       in: [7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.79'}
-  text: With the 7th lord in its own house, BPHS promises happiness through the spouse and a courageous, skilful and intelligent nature. The only weak point is a tendency to wind (vata) disorders, which a regular routine helps to keep in check.
+  text: With the 7th lord in its own house, Brihat Parashara Hora Shastra promises happiness through the spouse and a courageous, skilful and intelligent nature. The only weak point is a tendency to wind (vata) disorders, which a regular routine helps to keep in check.
   text_hi: सप्तमेश अपने ही भाव में हो तो पराशर जीवनसाथी से सुख तथा साहसी, कुशल और बुद्धिमान स्वभाव देते हैं। एकमात्र कमज़ोर पक्ष वात विकारों की प्रवृत्ति है, जिसे नियमित दिनचर्या नियंत्रण में रखने में सहायक होती है।
   hi_status: draft
 - id: phal_bh_7_8
@@ -2370,7 +2370,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.80'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 7th lord in the 8th reduces marital happiness, says BPHS: the spouse may face health troubles, be difficult in temperament and not cooperate with the native. Phaladeepika adds that a benefic aspect on the 7th house itself revives it, so the 7th house and Venus should be examined before conclusions are drawn.'
+  text: 'The 7th lord in the 8th reduces marital happiness, says Brihat Parashara Hora Shastra: the spouse may face health troubles, be difficult in temperament and not cooperate with the native. Phaladeepika adds that a benefic aspect on the 7th house itself revives it, so the 7th house and Venus should be examined before conclusions are drawn.'
   text_hi: 'सप्तमेश अष्टम भाव में हो तो पराशर के अनुसार दांपत्य सुख घटता है: जीवनसाथी को स्वास्थ्य संबंधी कष्ट हो सकते हैं, स्वभाव कठिन हो सकता है और सहयोग कम मिलता है। फलदीपिका जोड़ती है कि सप्तम भाव पर शुभ दृष्टि उसे फिर से बल देती है, इसलिए निष्कर्ष से पहले सप्तम भाव और शुक्र को देखना चाहिए।'
   hi_status: draft
 - id: phal_bh_7_9
@@ -2387,7 +2387,7 @@
       in: [9]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.81'}
-  text: The 7th lord in the 9th, says BPHS, makes the native devoted to his own spouse and engaged in many undertakings. The verse also mentions associations with many women, a point to be weighed with the rest of the 7th house rather than stated on its own.
+  text: The 7th lord in the 9th, says Brihat Parashara Hora Shastra, makes the native devoted to his own spouse and engaged in many undertakings. The verse also mentions associations with many women, a point to be weighed with the rest of the 7th house rather than stated on its own.
   text_hi: सप्तमेश नवम भाव में हो तो पराशर के अनुसार जातक अपने जीवनसाथी के प्रति समर्पित और अनेक कार्यों में संलग्न रहता है। श्लोक अनेक स्त्रियों से संबंध का भी उल्लेख करता है, जिसे अकेले कहने के बजाय पूरे सप्तम भाव के साथ तौलना चाहिए।
   hi_status: draft
 - id: phal_bh_7_10
@@ -2404,7 +2404,7 @@
       in: [10]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.82'}
-  text: The 7th lord in the 10th gives a religious native blessed with wealth and children, says BPHS, though the spouse may be strong-willed and not easily guided. Partnership and career are closely linked, and give-and-take keeps both on a steady course.
+  text: The 7th lord in the 10th gives a religious native blessed with wealth and children, says Brihat Parashara Hora Shastra, though the spouse may be strong-willed and not easily guided. Partnership and career are closely linked, and give-and-take keeps both on a steady course.
   text_hi: सप्तमेश दशम भाव में हो तो पराशर के अनुसार जातक धार्मिक, धन और संतान से युक्त होता है, यद्यपि जीवनसाथी दृढ़ इच्छा वाला और आसानी से न मानने वाला हो सकता है। साझेदारी और करियर निकट से जुड़े हैं, और लेन-देन की भावना दोनों को स्थिर रखती है।
   hi_status: draft
 - id: phal_bh_7_11
@@ -2421,7 +2421,7 @@
       in: [11]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.83'}
-  text: The 7th lord in the 11th brings gains through the spouse, according to BPHS. Daughters are indicated, with less happiness from sons and other matters of the 5th house. The partner is a real source of prosperity in this chart.
+  text: The 7th lord in the 11th brings gains through the spouse, according to Brihat Parashara Hora Shastra. Daughters are indicated, with less happiness from sons and other matters of the 5th house. The partner is a real source of prosperity in this chart.
   text_hi: सप्तमेश एकादश भाव में हो तो पराशर के अनुसार जीवनसाथी के माध्यम से लाभ होता है। कन्याओं का संकेत है, और पुत्र तथा पंचम भाव के अन्य विषयों से सुख कुछ कम रहता है। इस कुंडली में जीवनसाथी समृद्धि का वास्तविक स्रोत है।
   hi_status: draft
 - id: phal_bh_7_12
@@ -2439,7 +2439,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.84'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 7th lord in the 12th, according to BPHS, brings financial strain, a cautious, tight-fisted nature and a livelihood connected with clothing or textiles, while the spouse tends to spend freely. Shared financial planning is important in this marriage, and a benefic aspect on the 7th house eases matters, as Phaladeepika notes.
+  text: The 7th lord in the 12th, according to Brihat Parashara Hora Shastra, brings financial strain, a cautious, tight-fisted nature and a livelihood connected with clothing or textiles, while the spouse tends to spend freely. Shared financial planning is important in this marriage, and a benefic aspect on the 7th house eases matters, as Phaladeepika notes.
   text_hi: सप्तमेश द्वादश भाव में हो तो पराशर के अनुसार आर्थिक तंगी, सावधान और कंजूस स्वभाव तथा वस्त्र से जुड़ी आजीविका मिलती है, जबकि जीवनसाथी खुलकर खर्च करता है। इस विवाह में साझा आर्थिक योजना महत्त्वपूर्ण है, और फलदीपिका के अनुसार सप्तम भाव पर शुभ दृष्टि स्थिति को सहज करती है।
   hi_status: draft
 - id: phal_bh_7_dignified
@@ -2454,7 +2454,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.1'}
-  text: 'This lord works at full strength. BPHS teaches that a house lord gives its results in proportion to its
+  text: 'This lord works at full strength. Brihat Parashara Hora Shastra teaches that a house lord gives its results in proportion to its
     strength, and Phaladeepika adds that a lord free from debility and from enemy signs lets its house give complete
     good results. The favourable promises of its placement for marriage, partnerships and public dealings are therefore
     strengthened.'
@@ -2478,14 +2478,14 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.3'}
-  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and BPHS
+  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and Brihat Parashara Hora Shastra
     scales a lord''s results down with its strength. Matters of marriage, partnerships and public dealings then need
     more effort and patience, and the good promises of the placement come only in part.'
   text_hi: 'फलदीपिका शुभ सहारे से रहित ऐसे भावेश को भाव को दुर्बल करने वाली स्थितियों में गिनती है, और पराशर भावेश के फल
     को उसके बल के अनुसार घटाते हैं। अतः विवाह, साझेदारी और जन-व्यवहार के विषयों में अधिक प्रयास और धैर्य चाहिए, और
     स्थिति के शुभ वचन आंशिक रूप से ही मिलते हैं।'
   hi_status: draft
-  note: PD 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
+  note: Phaladeepika 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
 - id: phal_bh_7_combust
   topic: marriage
   tier: primary
@@ -2591,7 +2591,7 @@
       in: [1]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.85'}
-  text: The 8th lord in the lagna reduces bodily ease and points to cuts or wounds, says BPHS, and the verse adds a lack of respect for gods and Brahmins. Care of the body, caution with sharp objects and a respectful attitude to tradition and elders are the counsel of this placement.
+  text: The 8th lord in the lagna reduces bodily ease and points to cuts or wounds, says Brihat Parashara Hora Shastra, and the verse adds a lack of respect for gods and Brahmins. Care of the body, caution with sharp objects and a respectful attitude to tradition and elders are the counsel of this placement.
   text_hi: अष्टमेश लग्न में हो तो पराशर के अनुसार शारीरिक सुख घटता है और चोट या घाव का संकेत है, साथ ही देवताओं और ब्राह्मणों के प्रति अनादर का उल्लेख है। शरीर की देखभाल, धारदार वस्तुओं से सावधानी और परंपरा तथा बड़ों के प्रति आदर इस योग की सलाह है।
   hi_status: draft
 - id: phal_bh_8_2
@@ -2609,7 +2609,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.86'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 8th lord in the 2nd lowers bodily vigour and gives only modest wealth, says BPHS, adding that money once lost is hard to recover. Careful guarding of savings is wise, and Phaladeepika notes that a house occupied by the 8th lord recovers when a benefic aspects it.
+  text: The 8th lord in the 2nd lowers bodily vigour and gives only modest wealth, says Brihat Parashara Hora Shastra, adding that money once lost is hard to recover. Careful guarding of savings is wise, and Phaladeepika notes that a house occupied by the 8th lord recovers when a benefic aspects it.
   text_hi: अष्टमेश द्वितीय भाव में हो तो पराशर के अनुसार शारीरिक ओज घटता है और धन सीमित रहता है, साथ ही खोया धन वापस पाना कठिन होता है। बचत की सावधानी से रक्षा उचित है, और फलदीपिका के अनुसार अष्टमेश से युक्त भाव पर शुभ दृष्टि हो तो वह फिर सँभल जाता है।
   hi_status: draft
 - id: phal_bh_8_3
@@ -2626,7 +2626,7 @@
       in: [3]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.87'}
-  text: The 8th lord in the 3rd reduces happiness from brothers and sisters, according to BPHS, and gives a tendency to laziness, few helpers and limited strength. Courage and a circle of support have to be built consciously, through steady effort rather than reliance on others.
+  text: The 8th lord in the 3rd reduces happiness from brothers and sisters, according to Brihat Parashara Hora Shastra, and gives a tendency to laziness, few helpers and limited strength. Courage and a circle of support have to be built consciously, through steady effort rather than reliance on others.
   text_hi: अष्टमेश तृतीय भाव में हो तो पराशर के अनुसार भाई-बहनों से सुख कम होता है, आलस्य की प्रवृत्ति, कम सहायक और सीमित बल रहता है। साहस और सहयोगियों का घेरा दूसरों पर निर्भर रहने के बजाय निरंतर प्रयास से सचेत रूप से बनाना पड़ता है।
   hi_status: draft
 - id: phal_bh_8_4
@@ -2644,7 +2644,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.88'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 8th lord in the 4th is a sensitive placement for the mother in BPHS, and it also limits home, land and comfort. The verse adds that the native may let down friends. Each of these points needs confirmation from the 4th house and the Moon, and Phaladeepika notes that a benefic aspect on the 4th house protects it.
+  text: The 8th lord in the 4th is a sensitive placement for the mother in Brihat Parashara Hora Shastra, and it also limits home, land and comfort. The verse adds that the native may let down friends. Each of these points needs confirmation from the 4th house and the Moon, and Phaladeepika notes that a benefic aspect on the 4th house protects it.
   text_hi: अष्टमेश चतुर्थ भाव में हो तो पराशर के अनुसार यह माता के लिए संवेदनशील स्थिति है, और घर, भूमि तथा सुख को भी सीमित करती है। श्लोक जोड़ता है कि जातक मित्रों को निराश कर सकता है। इनमें से हर बिंदु को चतुर्थ भाव और चंद्र से पुष्ट करना चाहिए, और फलदीपिका के अनुसार चतुर्थ भाव पर शुभ दृष्टि उसकी रक्षा करती है।
   hi_status: draft
 - id: phal_bh_8_5
@@ -2661,7 +2661,7 @@
       in: [5]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.89'}
-  text: The 8th lord in the 5th gives few children and a somewhat slow intellect, says BPHS, but it also grants long life and wealth. Patience in study and care in matters of progeny suit this placement, and the 5th house should be read in full before speaking about children.
+  text: The 8th lord in the 5th gives few children and a somewhat slow intellect, says Brihat Parashara Hora Shastra, but it also grants long life and wealth. Patience in study and care in matters of progeny suit this placement, and the 5th house should be read in full before speaking about children.
   text_hi: अष्टमेश पंचम भाव में हो तो पराशर के अनुसार संतान कम और बुद्धि कुछ मंद होती है, पर दीर्घायु और धन भी मिलता है। अध्ययन में धैर्य और संतान के विषय में सावधानी इस योग के अनुकूल है, और संतान पर कुछ कहने से पहले पूरा पंचम भाव देखना चाहिए।
   hi_status: draft
 - id: phal_bh_8_6
@@ -2678,7 +2678,7 @@
       in: [6]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.90'}
-  text: The 8th lord in the 6th helps the native overcome opponents, says BPHS, though health needs care and childhood carries risks from snakes and water. Vigilance in the early years is advised, while in adult life the ability to defeat rivals stands out.
+  text: The 8th lord in the 6th helps the native overcome opponents, says Brihat Parashara Hora Shastra, though health needs care and childhood carries risks from snakes and water. Vigilance in the early years is advised, while in adult life the ability to defeat rivals stands out.
   text_hi: अष्टमेश षष्ठ भाव में हो तो पराशर के अनुसार जातक शत्रुओं पर विजय पाता है, यद्यपि स्वास्थ्य पर ध्यान चाहिए और बचपन में सर्प तथा जल से भय रहता है। आरंभिक वर्षों में सतर्कता उचित है, जबकि वयस्क जीवन में प्रतिद्वंद्वियों को हराने की क्षमता उभरकर आती है।
   hi_status: draft
 - id: phal_bh_8_7
@@ -2695,7 +2695,7 @@
       in: [7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.91'}
-  text: The 8th lord in the 7th, according to BPHS, points to two marriages, and the verse adds that malefic company with this lord harms the native's business. The 7th house and Venus should be read in full before marriage is discussed, and partnerships deserve careful handling.
+  text: The 8th lord in the 7th, according to Brihat Parashara Hora Shastra, points to two marriages, and the verse adds that malefic company with this lord harms the native's business. The 7th house and Venus should be read in full before marriage is discussed, and partnerships deserve careful handling.
   text_hi: अष्टमेश सप्तम भाव में हो तो पराशर के अनुसार दो विवाहों का संकेत है, और श्लोक जोड़ता है कि इस भावेश के साथ पाप ग्रह की युति व्यापार को हानि पहुँचाती है। विवाह पर बात करने से पहले पूरा सप्तम भाव और शुक्र देखना चाहिए, और साझेदारियों को सावधानी से सँभालना चाहिए।
   hi_status: draft
 - id: phal_bh_8_8
@@ -2712,7 +2712,7 @@
       in: [8]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.92'}
-  text: With the 8th lord in its own house, BPHS promises long life. If this lord is weak, the span is described as medium and the native may face blame, fall into dishonest ways and find fault with others. The strength of this planet is therefore decisive, and longevity is always judged from several factors together.
+  text: With the 8th lord in its own house, Brihat Parashara Hora Shastra promises long life. If this lord is weak, the span is described as medium and the native may face blame, fall into dishonest ways and find fault with others. The strength of this planet is therefore decisive, and longevity is always judged from several factors together.
   text_hi: अष्टमेश अपने ही भाव में हो तो पराशर दीर्घायु देते हैं। यदि यह भावेश निर्बल हो तो आयु मध्यम बताई गई है, और जातक निंदा का पात्र बन सकता है, बेईमानी की ओर झुक सकता है और दूसरों में दोष निकाल सकता है। इसलिए इस ग्रह का बल निर्णायक है, और आयु का निर्णय सदा अनेक कारकों को मिलाकर किया जाता है।
   hi_status: draft
 - id: phal_bh_8_9
@@ -2730,7 +2730,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.93'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 8th lord in the 9th unsettles faith and ethics, says BPHS: the native may turn away from his religion, may have a spouse of difficult nature and may covet others'' wealth. Phaladeepika adds that a benefic aspect on the 9th house protects it, and grounding in sound values is the remedy.'
+  text: 'The 8th lord in the 9th unsettles faith and ethics, says Brihat Parashara Hora Shastra: the native may turn away from his religion, may have a spouse of difficult nature and may covet others'' wealth. Phaladeepika adds that a benefic aspect on the 9th house protects it, and grounding in sound values is the remedy.'
   text_hi: 'अष्टमेश नवम भाव में हो तो पराशर के अनुसार आस्था और नैतिकता डगमगाती है: जातक अपने धर्म से विमुख हो सकता है, जीवनसाथी कठिन स्वभाव का हो सकता है और दूसरों के धन का लोभ हो सकता है। फलदीपिका जोड़ती है कि नवम भाव पर शुभ दृष्टि उसकी रक्षा करती है, और सुदृढ़ मूल्यों में जड़ें ही उपाय हैं।'
   hi_status: draft
 - id: phal_bh_8_10
@@ -2747,7 +2747,7 @@
       in: [10]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.94'}
-  text: The 8th lord in the 10th, says BPHS, can deny comfort from the father, bring gossip and leave the livelihood uncertain. The same verse adds that a benefic aspect on this lord stops these troubles from maturing, so the aspects it receives decide the outcome for career and father.
+  text: The 8th lord in the 10th, says Brihat Parashara Hora Shastra, can deny comfort from the father, bring gossip and leave the livelihood uncertain. The same verse adds that a benefic aspect on this lord stops these troubles from maturing, so the aspects it receives decide the outcome for career and father.
   text_hi: अष्टमेश दशम भाव में हो तो पराशर के अनुसार पिता से सुख में कमी, निंदा और आजीविका में अनिश्चितता हो सकती है। यही श्लोक जोड़ता है कि इस भावेश पर शुभ दृष्टि इन कष्टों को फलित नहीं होने देती, इसलिए इसे मिलने वाली दृष्टियाँ ही करियर और पिता के विषय में परिणाम तय करती हैं।
   hi_status: draft
   note: 24.94 is conditional; the branch without a benefic aspect is phal_bh_8_10_no_benefic_aspect.
@@ -2765,7 +2765,7 @@
       in: [11]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.95'}
-  text: The 8th lord in the 11th gives different results depending on its company, says BPHS. With malefics it brings want and an unhappy childhood, though life improves later; with benefics it grants long life. The planets accompanying this lord should therefore be checked before the reading is applied.
+  text: The 8th lord in the 11th gives different results depending on its company, says Brihat Parashara Hora Shastra. With malefics it brings want and an unhappy childhood, though life improves later; with benefics it grants long life. The planets accompanying this lord should therefore be checked before the reading is applied.
   text_hi: अष्टमेश एकादश भाव में हो तो पराशर के अनुसार फल उसकी संगति पर निर्भर करता है। पाप ग्रहों के साथ अभाव और दुखी बचपन, पर बाद में सुधार; शुभ ग्रहों के साथ दीर्घायु। इसलिए फल लागू करने से पहले इस भावेश के साथ बैठे ग्रह देखने चाहिए।
   hi_status: draft
   note: 24.95 is conditional; the two branches are the phal_bh_8_11_* modifiers.
@@ -2783,7 +2783,7 @@
       in: [12]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.96'}
-  text: The 8th lord in the 12th points to spending on wrong deeds and, according to BPHS, a shorter span of life, more so if a malefic also occupies the 12th. Longevity must always be judged from several factors together and never from this placement alone.
+  text: The 8th lord in the 12th points to spending on wrong deeds and, according to Brihat Parashara Hora Shastra, a shorter span of life, more so if a malefic also occupies the 12th. Longevity must always be judged from several factors together and never from this placement alone.
   text_hi: अष्टमेश द्वादश भाव में हो तो पराशर के अनुसार बुरे कामों पर व्यय और कम आयु का संकेत है, विशेषकर यदि द्वादश भाव में कोई पाप ग्रह भी हो। आयु का निर्णय सदा अनेक कारकों को मिलाकर करना चाहिए, केवल इस स्थिति से कभी नहीं।
   hi_status: draft
 - id: phal_bh_8_7_malefic
@@ -2802,7 +2802,7 @@
     - joined: {point: lord_8, with: natural_malefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.91'}
-  text: 'BPHS warns of a definite setback in business. Partnerships and trade need extra caution, clear contracts and
+  text: 'Brihat Parashara Hora Shastra warns of a definite setback in business. Partnerships and trade need extra caution, clear contracts and
     conservative risk-taking, especially during the periods of the planets involved. Joint ventures should be entered
     only after careful checks.'
   text_hi: 'पराशर व्यापार में निश्चित गिरावट की चेतावनी देते हैं। साझेदारी और व्यापार में अतिरिक्त सावधानी, स्पष्ट
@@ -2826,7 +2826,7 @@
     - weak: {point: lord_8}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.92'}
-  text: 'BPHS reduces the promise of long life to a medium span and adds a tendency to dishonesty and to blaming others.
+  text: 'Brihat Parashara Hora Shastra reduces the promise of long life to a medium span and adds a tendency to dishonesty and to blaming others.
     This is weighed with the other longevity factors of the chart before anything is said.'
   text_hi: 'पराशर दीर्घायु के वचन को मध्यम आयु तक घटा देते हैं और बेईमानी तथा दूसरों पर दोष डालने की प्रवृत्ति जोड़ते
     हैं। कुछ भी कहने से पहले इसे कुंडली के अन्य आयु-कारकों के साथ तौला जाता है।'
@@ -2847,7 +2847,7 @@
     - aspected_by: {target: lord_8, by: natural_benefics, max: 0}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.94'}
-  text: 'The BPHS caution stands: support from the father may be limited, career stability may be weak and gossip may
+  text: 'The Brihat Parashara Hora Shastra caution stands: support from the father may be limited, career stability may be weak and gossip may
     harm reputation. Steady professional discipline and care with words are the best safeguards.'
   text_hi: 'पराशर की चेतावनी लागू रहती है: पिता का सहयोग सीमित, करियर की स्थिरता कमज़ोर और निंदा से प्रतिष्ठा को हानि हो
     सकती है। स्थिर व्यावसायिक अनुशासन और वाणी में सावधानी सबसे अच्छी सुरक्षा हैं।'
@@ -2868,7 +2868,7 @@
     - aspected_by: {target: lord_8, by: natural_benefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.94'}
-  text: 'BPHS says the troubles of this placement do not mature. Career and relations with the father are then largely
+  text: 'Brihat Parashara Hora Shastra says the troubles of this placement do not mature. Career and relations with the father are then largely
     protected, and the harsher reading of the verse should not be applied.'
   text_hi: 'पराशर कहते हैं कि इस स्थिति के कष्ट फलित नहीं होते। तब करियर और पिता से संबंध काफ़ी हद तक सुरक्षित रहते हैं,
     और श्लोक का कठोर फल लागू नहीं करना चाहिए।'
@@ -2889,7 +2889,7 @@
     - joined: {point: lord_8, with: natural_malefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.95'}
-  text: 'BPHS speaks of financial want and a hard childhood, followed by happiness in later years. Patience is rewarded,
+  text: 'Brihat Parashara Hora Shastra speaks of financial want and a hard childhood, followed by happiness in later years. Patience is rewarded,
     as the second half of life is clearly better than the first.'
   text_hi: 'पराशर आर्थिक अभाव और कठिन बचपन, फिर बाद के वर्षों में सुख की बात करते हैं। धैर्य का फल मिलता है, क्योंकि
     जीवन का उत्तरार्ध पूर्वार्ध से स्पष्ट रूप से बेहतर रहता है।'
@@ -2910,7 +2910,7 @@
     - joined: {point: lord_8, with: natural_benefics, min: 1}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.95'}
-  text: 'BPHS gives the native a long life. This is one of the classical supports for longevity and is weighed together
+  text: 'Brihat Parashara Hora Shastra gives the native a long life. This is one of the classical supports for longevity and is weighed together
     with the other longevity factors in the chart, never read on its own.'
   text_hi: 'पराशर जातक को दीर्घायु देते हैं। यह दीर्घायु के शास्त्रीय सहायक योगों में से एक है और कुंडली के अन्य
     आयु-कारकों के साथ मिलाकर तौला जाता है, अकेले कभी नहीं।'
@@ -2929,10 +2929,10 @@
       in: [1]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.97'}
-  text: The 9th lord in the lagna makes the native fortunate by nature. BPHS describes a person honoured by rulers and by the public, virtuous, attractive and learned. Luck and dharma travel with this native, and the support of the father, teachers and faith is felt throughout life.
+  text: The 9th lord in the lagna makes the native fortunate by nature. Brihat Parashara Hora Shastra describes a person honoured by rulers and by the public, virtuous, attractive and learned. Luck and dharma travel with this native, and the support of the father, teachers and faith is felt throughout life.
   text_hi: भाग्येश लग्न में हो तो जातक स्वभाव से भाग्यशाली होता है। पराशर ऐसे व्यक्ति को शासन और जनता दोनों से सम्मानित, सद्गुणी, आकर्षक और विद्वान बताते हैं। भाग्य और धर्म इस जातक के साथ चलते हैं, और पिता, गुरुजनों तथा आस्था का सहारा जीवन भर अनुभव होता है।
   hi_status: draft
-  note: The last clause uses 9th-house significations (BPHS 11.10, PD 1.14), not words of 24.97.
+  note: The last clause uses 9th-house significations (Brihat Parashara Hora Shastra 11.10, Phaladeepika 1.14), not words of 24.97.
 - id: phal_bh_9_2
   topic: wealth
   tier: primary
@@ -2947,7 +2947,7 @@
       in: [2]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.98'}
-  text: The 9th lord in the 2nd joins fortune to wealth and family. BPHS describes a scholarly native, loved by all, wealthy, fond of pleasures and happy with spouse and children. Good fortune shows itself in savings, a contented household and gracious speech.
+  text: The 9th lord in the 2nd joins fortune to wealth and family. Brihat Parashara Hora Shastra describes a scholarly native, loved by all, wealthy, fond of pleasures and happy with spouse and children. Good fortune shows itself in savings, a contented household and gracious speech.
   text_hi: भाग्येश द्वितीय भाव में हो तो भाग्य धन और कुटुंब से जुड़ता है। पराशर ऐसे जातक को विद्वान, सबका प्रिय, धनवान, भोग-प्रिय और पत्नी तथा संतान से सुखी बताते हैं। भाग्य संचय, संतुष्ट गृहस्थी और मधुर वाणी के रूप में प्रकट होता है।
   hi_status: draft
 - id: phal_bh_9_3
@@ -2964,7 +2964,7 @@
       in: [3]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.99'}
-  text: 'The 9th lord in the 3rd brings fortune through brothers and sisters: BPHS promises happiness from siblings, along with wealth, good character and personal charm. Courage and initiative open the doors of luck, and family bonds remain a source of support.'
+  text: 'The 9th lord in the 3rd brings fortune through brothers and sisters: Brihat Parashara Hora Shastra promises happiness from siblings, along with wealth, good character and personal charm. Courage and initiative open the doors of luck, and family bonds remain a source of support.'
   text_hi: 'भाग्येश तृतीय भाव में हो तो भाई-बहनों के माध्यम से भाग्य बनता है: पराशर भाई-बहनों से सुख के साथ धन, सच्चरित्रता और व्यक्तिगत आकर्षण देते हैं। साहस और पहल भाग्य के द्वार खोलते हैं, और पारिवारिक बंधन सहारे का स्रोत बने रहते हैं।'
   hi_status: draft
 - id: phal_bh_9_4
@@ -2981,7 +2981,7 @@
       in: [4]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.100'}
-  text: The 9th lord in the 4th gives houses, vehicles and domestic happiness, says BPHS, together with every kind of wealth. The native is devoted to his mother, and good fortune settles into a comfortable, secure home. This trikona lord in a kendra is an auspicious link.
+  text: The 9th lord in the 4th gives houses, vehicles and domestic happiness, says Brihat Parashara Hora Shastra, together with every kind of wealth. The native is devoted to his mother, and good fortune settles into a comfortable, secure home. This trikona lord in a kendra is an auspicious link.
   text_hi: भाग्येश चतुर्थ भाव में हो तो पराशर के अनुसार भवन, वाहन और घरेलू सुख के साथ हर प्रकार का धन मिलता है। जातक माता का भक्त होता है, और भाग्य एक सुखी, सुरक्षित घर के रूप में स्थिर होता है। केंद्र में त्रिकोणेश का यह संबंध शुभ है।
   hi_status: draft
 - id: phal_bh_9_5
@@ -2998,7 +2998,7 @@
       in: [5]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.101'}
-  text: The 9th lord in the 5th joins the two trikonas, fortune and intelligence. BPHS describes a native blessed with children and prosperity, respectful toward elders, courageous, generous and well read. Merit from the past and wisdom in the present work together in this auspicious placement.
+  text: The 9th lord in the 5th joins the two trikonas, fortune and intelligence. Brihat Parashara Hora Shastra describes a native blessed with children and prosperity, respectful toward elders, courageous, generous and well read. Merit from the past and wisdom in the present work together in this auspicious placement.
   text_hi: भाग्येश पंचम भाव में हो तो दोनों त्रिकोण, भाग्य और बुद्धि, जुड़ जाते हैं। पराशर ऐसे जातक को संतान और समृद्धि से युक्त, बड़ों का आदर करने वाला, साहसी, दानी और विद्वान बताते हैं। इस शुभ योग में पूर्व पुण्य और वर्तमान विवेक साथ मिलकर काम करते हैं।
   hi_status: draft
 - id: phal_bh_9_6
@@ -3016,7 +3016,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.102'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 9th lord in the 6th limits fortune: BPHS speaks of modest prosperity, little happiness from maternal relatives and recurring trouble from opponents. Effort has to make up for limited luck, and Phaladeepika notes that a benefic aspect on the 9th house itself revives it.'
+  text: 'The 9th lord in the 6th limits fortune: Brihat Parashara Hora Shastra speaks of modest prosperity, little happiness from maternal relatives and recurring trouble from opponents. Effort has to make up for limited luck, and Phaladeepika notes that a benefic aspect on the 9th house itself revives it.'
   text_hi: 'भाग्येश षष्ठ भाव में हो तो भाग्य सीमित रहता है: पराशर अल्प समृद्धि, ननिहाल पक्ष से कम सुख और शत्रुओं से बार-बार कष्ट की बात करते हैं। सीमित भाग्य की पूर्ति परिश्रम से करनी पड़ती है, और फलदीपिका के अनुसार नवम भाव पर शुभ दृष्टि उसे फिर से बल देती है।'
   hi_status: draft
 - id: phal_bh_9_7
@@ -3033,7 +3033,7 @@
       in: [7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.103'}
-  text: The 9th lord in the 7th brings happiness after marriage, says BPHS, and makes the native virtuous and famous. Marriage marks a turning point toward good fortune, and the partner and public life both contribute to the native's rise and to his good name.
+  text: The 9th lord in the 7th brings happiness after marriage, says Brihat Parashara Hora Shastra, and makes the native virtuous and famous. Marriage marks a turning point toward good fortune, and the partner and public life both contribute to the native's rise and to his good name.
   text_hi: भाग्येश सप्तम भाव में हो तो पराशर के अनुसार विवाह के बाद सुख मिलता है, और जातक सद्गुणी तथा प्रसिद्ध होता है। विवाह भाग्योदय का मोड़ बनता है, और जीवनसाथी तथा सार्वजनिक जीवन दोनों जातक की उन्नति और सुयश में योगदान देते हैं।
   hi_status: draft
 - id: phal_bh_9_8
@@ -3051,7 +3051,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.104'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 9th lord in the 8th reduces fortune, says BPHS, and denies happiness from the elder brother. Success comes more through persistence than through luck, and Phaladeepika notes that a benefic aspect on the 9th house itself revives it, so the aspects to that house matter.
+  text: The 9th lord in the 8th reduces fortune, says Brihat Parashara Hora Shastra, and denies happiness from the elder brother. Success comes more through persistence than through luck, and Phaladeepika notes that a benefic aspect on the 9th house itself revives it, so the aspects to that house matter.
   text_hi: भाग्येश अष्टम भाव में हो तो पराशर के अनुसार भाग्य घटता है और बड़े भाई से सुख नहीं मिलता। सफलता भाग्य से अधिक लगन से आती है, और फलदीपिका के अनुसार नवम भाव पर शुभ दृष्टि उसे फिर से बल देती है, इसलिए उस भाव पर पड़ने वाली दृष्टियाँ महत्त्वपूर्ण हैं।
   hi_status: draft
 - id: phal_bh_9_9
@@ -3068,7 +3068,7 @@
       in: [9]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.105'}
-  text: With the 9th lord in its own house, BPHS promises abundant fortune, good qualities and beauty, along with much happiness from brothers and sisters. Dharma is strong, luck is generous, and the native tends to receive help at the right moment.
+  text: With the 9th lord in its own house, Brihat Parashara Hora Shastra promises abundant fortune, good qualities and beauty, along with much happiness from brothers and sisters. Dharma is strong, luck is generous, and the native tends to receive help at the right moment.
   text_hi: भाग्येश अपने ही भाव में हो तो पराशर प्रचुर भाग्य, सद्गुण और सौंदर्य, साथ ही भाई-बहनों से बहुत सुख देते हैं। धर्म बलवान है, भाग्य उदार है, और जातक को प्रायः सही समय पर सहायता मिलती है।
   hi_status: draft
 - id: phal_bh_9_10
@@ -3085,7 +3085,7 @@
       in: [10]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.106'}
-  text: The 9th lord in the 10th is a celebrated Raja Yoga combination, linking the lord of fortune with the house of action. BPHS says the native becomes a king or his equal, a senior minister or a commander of forces, virtuous and dear to all. Career and status are strongly blessed.
+  text: The 9th lord in the 10th is a celebrated Raja Yoga combination, linking the lord of fortune with the house of action. Brihat Parashara Hora Shastra says the native becomes a king or his equal, a senior minister or a commander of forces, virtuous and dear to all. Career and status are strongly blessed.
   text_hi: भाग्येश दशम भाव में हो तो यह प्रसिद्ध राजयोग है, जो भाग्य के स्वामी को कर्म भाव से जोड़ता है। पराशर कहते हैं कि जातक राजा या उसके समान, मंत्री या सेनापति, सद्गुणी और सबका प्रिय होता है। करियर और प्रतिष्ठा पर प्रबल कृपा रहती है।
   hi_status: draft
 - id: phal_bh_9_11
@@ -3102,7 +3102,7 @@
       in: [11]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.107'}
-  text: The 9th lord in the 11th gives financial gains that grow day by day, says BPHS. The native respects elders, is virtuous and performs meritorious deeds. Fortune converts steadily into income, and good conduct keeps that flow secure over the long term.
+  text: The 9th lord in the 11th gives financial gains that grow day by day, says Brihat Parashara Hora Shastra. The native respects elders, is virtuous and performs meritorious deeds. Fortune converts steadily into income, and good conduct keeps that flow secure over the long term.
   text_hi: भाग्येश एकादश भाव में हो तो पराशर के अनुसार आर्थिक लाभ दिन-प्रतिदिन बढ़ता है। जातक बड़ों का आदर करता है, सद्गुणी होता है और पुण्य कार्य करता है। भाग्य निरंतर आय में बदलता है, और अच्छा आचरण उस प्रवाह को लंबे समय तक सुरक्षित रखता है।
   hi_status: draft
 - id: phal_bh_9_12
@@ -3120,7 +3120,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.108'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 9th lord in the 12th sends fortune outward, says BPHS: luck may decline, money goes on auspicious causes, and generosity toward guests can strain finances. Charity is a real strength here, but it needs sensible limits, and Phaladeepika notes that a benefic aspect on the 9th house revives it.'
+  text: 'The 9th lord in the 12th sends fortune outward, says Brihat Parashara Hora Shastra: luck may decline, money goes on auspicious causes, and generosity toward guests can strain finances. Charity is a real strength here, but it needs sensible limits, and Phaladeepika notes that a benefic aspect on the 9th house revives it.'
   text_hi: 'भाग्येश द्वादश भाव में हो तो पराशर के अनुसार भाग्य बाहर की ओर बहता है: भाग्य घट सकता है, धन शुभ कार्यों में लगता है, और अतिथि-सत्कार की उदारता आर्थिक दबाव ला सकती है। दान यहाँ सच्चा बल है, पर उसकी समझदार सीमा चाहिए, और फलदीपिका के अनुसार नवम भाव पर शुभ दृष्टि उसे फिर से बल देती है।'
   hi_status: draft
 - id: phal_bh_9_dignified
@@ -3135,7 +3135,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.1'}
-  text: 'This lord works at full strength. BPHS teaches that a house lord gives its results in proportion to its
+  text: 'This lord works at full strength. Brihat Parashara Hora Shastra teaches that a house lord gives its results in proportion to its
     strength, and Phaladeepika adds that a lord free from debility and from enemy signs lets its house give complete
     good results. The favourable promises of its placement for fortune, the father, dharma and teachers are therefore
     strengthened.'
@@ -3159,14 +3159,14 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.3'}
-  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and BPHS
+  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and Brihat Parashara Hora Shastra
     scales a lord''s results down with its strength. Matters of fortune, the father, dharma and teachers then need more
     effort and patience, and the good promises of the placement come only in part.'
   text_hi: 'फलदीपिका शुभ सहारे से रहित ऐसे भावेश को भाव को दुर्बल करने वाली स्थितियों में गिनती है, और पराशर भावेश के फल
     को उसके बल के अनुसार घटाते हैं। अतः भाग्य, पिता, धर्म और गुरुजन के विषयों में अधिक प्रयास और धैर्य चाहिए, और स्थिति
     के शुभ वचन आंशिक रूप से ही मिलते हैं।'
   hi_status: draft
-  note: PD 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
+  note: Phaladeepika 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
 - id: phal_bh_9_combust
   topic: fortune
   tier: primary
@@ -3272,7 +3272,7 @@
       in: [1]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.109'}
-  text: The 10th lord in the lagna makes career part of the native's identity. BPHS describes a scholarly, famous person with a poet's gift, whose wealth grows day by day; health may be delicate in childhood, with happiness and stability coming later. Self-driven work brings recognition.
+  text: The 10th lord in the lagna makes career part of the native's identity. Brihat Parashara Hora Shastra describes a scholarly, famous person with a poet's gift, whose wealth grows day by day; health may be delicate in childhood, with happiness and stability coming later. Self-driven work brings recognition.
   text_hi: कर्मेश लग्न में हो तो करियर जातक की पहचान का अंग बन जाता है। पराशर ऐसे व्यक्ति को विद्वान, प्रसिद्ध और कवित्व-प्रतिभा वाला बताते हैं, जिसका धन दिन-प्रतिदिन बढ़ता है; बचपन में स्वास्थ्य नाज़ुक रह सकता है, पर बाद में सुख और स्थिरता आती है। स्वप्रेरित कार्य से मान्यता मिलती है।
   hi_status: draft
 - id: phal_bh_10_2
@@ -3289,7 +3289,7 @@
       in: [2]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.110'}
-  text: The 10th lord in the 2nd links career with wealth. BPHS describes a wealthy, virtuous native honoured by those in power, charitable, and happy through the father and elders. Work brings both savings and family respect, and the native's earnings support the household well.
+  text: The 10th lord in the 2nd links career with wealth. Brihat Parashara Hora Shastra describes a wealthy, virtuous native honoured by those in power, charitable, and happy through the father and elders. Work brings both savings and family respect, and the native's earnings support the household well.
   text_hi: कर्मेश द्वितीय भाव में हो तो करियर धन से जुड़ता है। पराशर ऐसे जातक को धनवान, सद्गुणी, सत्ताधारियों से सम्मानित, दानी और पिता तथा बड़ों से सुखी बताते हैं। कर्म से संचय और पारिवारिक सम्मान दोनों मिलते हैं, और जातक की कमाई घर को अच्छा सहारा देती है।
   hi_status: draft
 - id: phal_bh_10_3
@@ -3306,7 +3306,7 @@
       in: [3]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.111'}
-  text: The 10th lord in the 3rd gives support from siblings and subordinates, says BPHS. The native is brave, virtuous, eloquent and truthful, and his career is advanced by courage, communication and his own initiative. Brothers, sisters and colleagues are allies in his work.
+  text: The 10th lord in the 3rd gives support from siblings and subordinates, says Brihat Parashara Hora Shastra. The native is brave, virtuous, eloquent and truthful, and his career is advanced by courage, communication and his own initiative. Brothers, sisters and colleagues are allies in his work.
   text_hi: कर्मेश तृतीय भाव में हो तो पराशर के अनुसार भाई-बहनों और अधीनस्थों का सहयोग मिलता है। जातक वीर, सद्गुणी, वाक्पटु और सत्यवादी होता है, और उसका करियर साहस, संवाद और अपनी पहल से आगे बढ़ता है। भाई-बहन और सहकर्मी उसके कार्य में सहयोगी होते हैं।
   hi_status: draft
 - id: phal_bh_10_4
@@ -3323,7 +3323,7 @@
       in: [4]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.112'}
-  text: The 10th lord in the 4th brings property and comfort through career. BPHS describes a happy, virtuous and wealthy native who cares for his mother's welfare and has command of vehicles, lands and houses. Work and home support each other well.
+  text: The 10th lord in the 4th brings property and comfort through career. Brihat Parashara Hora Shastra describes a happy, virtuous and wealthy native who cares for his mother's welfare and has command of vehicles, lands and houses. Work and home support each other well.
   text_hi: कर्मेश चतुर्थ भाव में हो तो करियर से संपत्ति और सुख मिलता है। पराशर ऐसे जातक को सुखी, सद्गुणी और धनवान बताते हैं, जो माता के कल्याण का ध्यान रखता है और वाहन, भूमि तथा भवनों का स्वामी होता है। कर्म और घर एक-दूसरे को अच्छा सहारा देते हैं।
   hi_status: draft
 - id: phal_bh_10_5
@@ -3340,7 +3340,7 @@
       in: [5]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.113'}
-  text: The 10th lord in the 5th gives learning of every kind, says BPHS, with lasting cheerfulness, wealth and children. Intelligence and education shape the career, and work that draws on knowledge or creativity brings the best results and the most satisfaction.
+  text: The 10th lord in the 5th gives learning of every kind, says Brihat Parashara Hora Shastra, with lasting cheerfulness, wealth and children. Intelligence and education shape the career, and work that draws on knowledge or creativity brings the best results and the most satisfaction.
   text_hi: कर्मेश पंचम भाव में हो तो पराशर के अनुसार हर प्रकार की विद्या, स्थायी प्रसन्नता, धन और संतान मिलती है। बुद्धि और शिक्षा करियर को दिशा देते हैं, और ज्ञान या रचनात्मकता पर आधारित कार्य सबसे अच्छे परिणाम और सबसे अधिक संतोष देता है।
   hi_status: draft
 - id: phal_bh_10_6
@@ -3358,7 +3358,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.114'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 10th lord in the 6th is a mixed placement: BPHS says the native, though skilled, may lack comfort from the father, struggle with money and face trouble from opponents. Career demands perseverance through competition, and Phaladeepika notes that a benefic aspect on the 10th house itself revives it.'
+  text: 'The 10th lord in the 6th is a mixed placement: Brihat Parashara Hora Shastra says the native, though skilled, may lack comfort from the father, struggle with money and face trouble from opponents. Career demands perseverance through competition, and Phaladeepika notes that a benefic aspect on the 10th house itself revives it.'
   text_hi: 'कर्मेश षष्ठ भाव में हो तो यह मिश्रित स्थिति है: पराशर कहते हैं कि जातक कुशल होते हुए भी पिता से सुख में कमी, धन की तंगी और शत्रुओं से कष्ट पा सकता है। करियर में प्रतिस्पर्धा के बीच दृढ़ता चाहिए, और फलदीपिका के अनुसार दशम भाव पर शुभ दृष्टि उसे फिर से बल देती है।'
   hi_status: draft
 - id: phal_bh_10_7
@@ -3375,7 +3375,7 @@
       in: [7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.115'}
-  text: The 10th lord in the 7th brings happiness through the spouse, says BPHS. The native is sharp, of good character, articulate, honest and devout. Career and partnership are closely linked, and dealings with the public or with partners support professional life and standing.
+  text: The 10th lord in the 7th brings happiness through the spouse, says Brihat Parashara Hora Shastra. The native is sharp, of good character, articulate, honest and devout. Career and partnership are closely linked, and dealings with the public or with partners support professional life and standing.
   text_hi: कर्मेश सप्तम भाव में हो तो पराशर के अनुसार जीवनसाथी से सुख मिलता है। जातक बुद्धिमान, सद्गुणी, वाक्पटु, सत्यवादी और धार्मिक होता है। करियर और साझेदारी निकट से जुड़े हैं, और जनता या साझेदारों से व्यवहार व्यावसायिक जीवन और प्रतिष्ठा को सहारा देता है।
   hi_status: draft
 - id: phal_bh_10_8
@@ -3393,7 +3393,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.116'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: 'The 10th lord in the 8th can make work feel blocked: BPHS speaks of a lack of meaningful activity and a tendency to blame others, while also granting a long life. Building steady purpose in work is the key, and Phaladeepika notes that a benefic aspect on the 10th house itself revives it.'
+  text: 'The 10th lord in the 8th can make work feel blocked: Brihat Parashara Hora Shastra speaks of a lack of meaningful activity and a tendency to blame others, while also granting a long life. Building steady purpose in work is the key, and Phaladeepika notes that a benefic aspect on the 10th house itself revives it.'
   text_hi: 'कर्मेश अष्टम भाव में हो तो कर्म में रुकावट का अनुभव हो सकता है: पराशर सार्थक कार्य की कमी और दूसरों पर दोष डालने की प्रवृत्ति की बात करते हैं, साथ ही दीर्घायु भी देते हैं। कर्म में स्थिर उद्देश्य बनाना मूल है, और फलदीपिका के अनुसार दशम भाव पर शुभ दृष्टि उसे फिर से बल देती है।'
   hi_status: draft
 - id: phal_bh_10_9
@@ -3410,7 +3410,7 @@
       in: [9]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.117'}
-  text: 'The 10th lord in the 9th is a powerful Raja Yoga combination: BPHS says one born to a royal family becomes a king, and an ordinary native becomes equal to one. Wealth and happiness from children are also promised, and career rises on the strength of fortune and dharma.'
+  text: 'The 10th lord in the 9th is a powerful Raja Yoga combination: Brihat Parashara Hora Shastra says one born to a royal family becomes a king, and an ordinary native becomes equal to one. Wealth and happiness from children are also promised, and career rises on the strength of fortune and dharma.'
   text_hi: 'कर्मेश नवम भाव में हो तो यह शक्तिशाली राजयोग है: पराशर कहते हैं कि राजकुल में जन्मा जातक राजा बनता है, और साधारण जातक राजा के समान होता है। धन और संतान-सुख भी मिलता है, और करियर भाग्य तथा धर्म के बल पर ऊपर उठता है।'
   hi_status: draft
 - id: phal_bh_10_10
@@ -3427,7 +3427,7 @@
       in: [10]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.118'}
-  text: With the 10th lord in its own house, BPHS describes a native skilled in every kind of work, brave, truthful and devoted to elders. Career is strong and self-sustaining, and the native earns respect through competence and integrity in whatever field he chooses.
+  text: With the 10th lord in its own house, Brihat Parashara Hora Shastra describes a native skilled in every kind of work, brave, truthful and devoted to elders. Career is strong and self-sustaining, and the native earns respect through competence and integrity in whatever field he chooses.
   text_hi: कर्मेश अपने ही भाव में हो तो पराशर ऐसे जातक को हर प्रकार के कार्य में कुशल, वीर, सत्यवादी और बड़ों का भक्त बताते हैं। करियर बलवान और आत्मनिर्भर रहता है, और जातक जिस भी क्षेत्र को चुने, उसमें योग्यता तथा ईमानदारी से सम्मान अर्जित करता है।
   hi_status: draft
 - id: phal_bh_10_11
@@ -3444,7 +3444,7 @@
       in: [11]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.119'}
-  text: 'The 10th lord in the 11th turns career into gains: BPHS promises wealth, happiness and children. The native is virtuous, truthful and always cheerful, and professional effort brings steady, visible rewards. Work and income rise together, making this one of the strong placements for prosperity.'
+  text: 'The 10th lord in the 11th turns career into gains: Brihat Parashara Hora Shastra promises wealth, happiness and children. The native is virtuous, truthful and always cheerful, and professional effort brings steady, visible rewards. Work and income rise together, making this one of the strong placements for prosperity.'
   text_hi: 'कर्मेश एकादश भाव में हो तो करियर लाभ में बदलता है: पराशर धन, सुख और संतान देते हैं। जातक सद्गुणी, सत्यवादी और सदा प्रसन्न रहता है, और व्यावसायिक प्रयास से स्थिर, स्पष्ट फल मिलते हैं। कर्म और आय साथ-साथ बढ़ते हैं, जिससे यह समृद्धि की बलवान स्थितियों में से एक है।'
   hi_status: draft
 - id: phal_bh_10_12
@@ -3462,7 +3462,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.120'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 10th lord in the 12th brings expenses through government or powerful people, says BPHS, along with concern about opponents; even a capable native may carry worry. Phaladeepika notes that a benefic aspect on the 10th house itself revives it, so careful dealings with authority are wise.
+  text: The 10th lord in the 12th brings expenses through government or powerful people, says Brihat Parashara Hora Shastra, along with concern about opponents; even a capable native may carry worry. Phaladeepika notes that a benefic aspect on the 10th house itself revives it, so careful dealings with authority are wise.
   text_hi: कर्मेश द्वादश भाव में हो तो पराशर के अनुसार शासन या प्रभावशाली लोगों के कारण व्यय और शत्रुओं की चिंता रहती है; कुशल जातक भी चिंतित रह सकता है। फलदीपिका के अनुसार दशम भाव पर शुभ दृष्टि उसे फिर से बल देती है, अतः सत्ता से सावधानीपूर्ण व्यवहार उचित है।
   hi_status: draft
 - id: phal_bh_10_dignified
@@ -3477,7 +3477,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.1'}
-  text: 'This lord works at full strength. BPHS teaches that a house lord gives its results in proportion to its
+  text: 'This lord works at full strength. Brihat Parashara Hora Shastra teaches that a house lord gives its results in proportion to its
     strength, and Phaladeepika adds that a lord free from debility and from enemy signs lets its house give complete
     good results. The favourable promises of its placement for career, status, honour and livelihood are therefore
     strengthened.'
@@ -3501,14 +3501,14 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.3'}
-  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and BPHS
+  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and Brihat Parashara Hora Shastra
     scales a lord''s results down with its strength. Matters of career, status, honour and livelihood then need more
     effort and patience, and the good promises of the placement come only in part.'
   text_hi: 'फलदीपिका शुभ सहारे से रहित ऐसे भावेश को भाव को दुर्बल करने वाली स्थितियों में गिनती है, और पराशर भावेश के फल
     को उसके बल के अनुसार घटाते हैं। अतः करियर, पद, सम्मान और आजीविका के विषयों में अधिक प्रयास और धैर्य चाहिए, और स्थिति
     के शुभ वचन आंशिक रूप से ही मिलते हैं।'
   hi_status: draft
-  note: PD 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
+  note: Phaladeepika 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
 - id: phal_bh_10_combust
   topic: career
   tier: primary
@@ -3614,7 +3614,7 @@
       in: [1]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.121'}
-  text: The 11th lord in the lagna makes the native a natural earner. BPHS describes a sincere, wealthy and happy person who treats all alike, has a poet's gift and eloquent speech, and enjoys steady gains throughout life. Personal qualities themselves attract income.
+  text: The 11th lord in the lagna makes the native a natural earner. Brihat Parashara Hora Shastra describes a sincere, wealthy and happy person who treats all alike, has a poet's gift and eloquent speech, and enjoys steady gains throughout life. Personal qualities themselves attract income.
   text_hi: लाभेश लग्न में हो तो जातक स्वाभाविक रूप से कमाने वाला होता है। पराशर ऐसे व्यक्ति को सच्चा, धनवान, सुखी, सबको समान दृष्टि से देखने वाला, कवित्व-प्रतिभा और मधुर वाणी वाला बताते हैं, जिसे जीवन भर स्थिर लाभ मिलता है। उसके व्यक्तिगत गुण स्वयं आय को आकर्षित करते हैं।
   hi_status: draft
 - id: phal_bh_11_2
@@ -3631,7 +3631,7 @@
       in: [2]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.122'}
-  text: The 11th lord in the 2nd links income with savings. BPHS gives every kind of wealth and accomplishment; the native is charitable, religious and always happy. Gains settle into lasting family resources, and income and savings reinforce each other over the years.
+  text: The 11th lord in the 2nd links income with savings. Brihat Parashara Hora Shastra gives every kind of wealth and accomplishment; the native is charitable, religious and always happy. Gains settle into lasting family resources, and income and savings reinforce each other over the years.
   text_hi: लाभेश द्वितीय भाव में हो तो आय संचय से जुड़ती है। पराशर हर प्रकार का धन और सिद्धि देते हैं; जातक दानी, धार्मिक और सदा सुखी रहता है। लाभ स्थायी पारिवारिक संसाधनों में बदल जाता है, और आय तथा संचय वर्षों तक एक-दूसरे को बल देते हैं।
   hi_status: draft
 - id: phal_bh_11_3
@@ -3648,7 +3648,7 @@
       in: [3]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.123'}
-  text: The 11th lord in the 3rd makes the native skilled in all kinds of work and wealthy, says BPHS, with happiness from brothers and sisters; occasional pain in the joints, such as gout, is also mentioned. Gains come through effort and enterprise.
+  text: The 11th lord in the 3rd makes the native skilled in all kinds of work and wealthy, says Brihat Parashara Hora Shastra, with happiness from brothers and sisters; occasional pain in the joints, such as gout, is also mentioned. Gains come through effort and enterprise.
   text_hi: लाभेश तृतीय भाव में हो तो पराशर के अनुसार जातक हर प्रकार के कार्य में कुशल और धनवान होता है, भाई-बहनों से सुख मिलता है; कभी-कभी जोड़ों में पीड़ा, जैसे गठिया, का भी उल्लेख है। लाभ परिश्रम और उद्यम से आता है।
   hi_status: draft
 - id: phal_bh_11_4
@@ -3665,7 +3665,7 @@
       in: [4]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.124'}
-  text: The 11th lord in the 4th brings gains from relatives on the mother's side, says BPHS, along with pilgrimages and the happiness of house and land. Income tends to flow into property and domestic comfort, and the home becomes a visible sign of the native's gains.
+  text: The 11th lord in the 4th brings gains from relatives on the mother's side, says Brihat Parashara Hora Shastra, along with pilgrimages and the happiness of house and land. Income tends to flow into property and domestic comfort, and the home becomes a visible sign of the native's gains.
   text_hi: लाभेश चतुर्थ भाव में हो तो पराशर के अनुसार ननिहाल पक्ष से लाभ, तीर्थयात्राएँ और भवन तथा भूमि का सुख मिलता है। आय प्रायः संपत्ति और घरेलू सुख में लगती है, और घर जातक के लाभ का प्रत्यक्ष चिह्न बनता है।
   hi_status: draft
 - id: phal_bh_11_5
@@ -3682,7 +3682,7 @@
       in: [5]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.125'}
-  text: The 11th lord in the 5th makes the native happy, educated and virtuous, says BPHS, and religious by temperament. Gains come through intelligence and learning, and the native's contentment rests on knowledge and faith. Children and studies are sources of joy.
+  text: The 11th lord in the 5th makes the native happy, educated and virtuous, says Brihat Parashara Hora Shastra, and religious by temperament. Gains come through intelligence and learning, and the native's contentment rests on knowledge and faith. Children and studies are sources of joy.
   text_hi: लाभेश पंचम भाव में हो तो पराशर के अनुसार जातक सुखी, शिक्षित, सद्गुणी और स्वभाव से धार्मिक होता है। लाभ बुद्धि और विद्या से आता है, और जातक का संतोष ज्ञान तथा आस्था पर टिका रहता है। संतान और अध्ययन आनंद के स्रोत हैं।
   hi_status: draft
 - id: phal_bh_11_6
@@ -3700,7 +3700,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.126'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 11th lord in the 6th, according to BPHS, brings health concerns, a harsh streak, life in foreign places and trouble from opponents. Gains come through struggle, and Phaladeepika notes that a benefic aspect on the 11th house itself revives it.
+  text: The 11th lord in the 6th, according to Brihat Parashara Hora Shastra, brings health concerns, a harsh streak, life in foreign places and trouble from opponents. Gains come through struggle, and Phaladeepika notes that a benefic aspect on the 11th house itself revives it.
   text_hi: लाभेश षष्ठ भाव में हो तो पराशर के अनुसार स्वास्थ्य की चिंता, स्वभाव में कठोरता, विदेश में निवास और शत्रुओं से कष्ट होता है। लाभ संघर्ष से मिलता है, और फलदीपिका के अनुसार एकादश भाव पर शुभ दृष्टि उसे फिर से बल देती है।
   hi_status: draft
 - id: phal_bh_11_7
@@ -3717,7 +3717,7 @@
       in: [7]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.127'}
-  text: The 11th lord in the 7th brings gains through the spouse's family, says BPHS. The native is generous, virtuous and pleasure-loving, and tends to follow the spouse's lead. Partnerships and in-laws are a real source of prosperity throughout married life.
+  text: The 11th lord in the 7th brings gains through the spouse's family, says Brihat Parashara Hora Shastra. The native is generous, virtuous and pleasure-loving, and tends to follow the spouse's lead. Partnerships and in-laws are a real source of prosperity throughout married life.
   text_hi: लाभेश सप्तम भाव में हो तो पराशर के अनुसार ससुराल पक्ष से लाभ मिलता है। जातक उदार, सद्गुणी और भोग-प्रिय होता है, और जीवनसाथी की बात मानता है। साझेदारी और ससुराल पूरे वैवाहिक जीवन में समृद्धि का वास्तविक स्रोत हैं।
   hi_status: draft
 - id: phal_bh_11_8
@@ -3735,7 +3735,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.128'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 11th lord in the 8th brings setbacks in undertakings, says BPHS. It grants the native a long life, but the verse also mentions the spouse passing first, a sensitive point to confirm from the 7th house before it is used. Phaladeepika notes that a benefic aspect on the 11th house itself revives gains.
+  text: The 11th lord in the 8th brings setbacks in undertakings, says Brihat Parashara Hora Shastra. It grants the native a long life, but the verse also mentions the spouse passing first, a sensitive point to confirm from the 7th house before it is used. Phaladeepika notes that a benefic aspect on the 11th house itself revives gains.
   text_hi: लाभेश अष्टम भाव में हो तो पराशर के अनुसार कार्यों में बाधाएँ आती हैं। जातक को दीर्घायु मिलती है, पर श्लोक जीवनसाथी के पहले जाने का भी उल्लेख करता है, जो एक संवेदनशील बिंदु है और उपयोग से पहले सप्तम भाव से पुष्ट होना चाहिए। फलदीपिका के अनुसार एकादश भाव पर शुभ दृष्टि लाभ को फिर से बल देती है।
   hi_status: draft
 - id: phal_bh_11_9
@@ -3752,7 +3752,7 @@
       in: [9]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.129'}
-  text: The 11th lord in the 9th makes the native fortunate, skilful, truthful, honoured by rulers and prosperous, according to BPHS. Gains are blessed by dharma, and income tends to come through honest, well-regarded means. Luck and earnings move together.
+  text: The 11th lord in the 9th makes the native fortunate, skilful, truthful, honoured by rulers and prosperous, according to Brihat Parashara Hora Shastra. Gains are blessed by dharma, and income tends to come through honest, well-regarded means. Luck and earnings move together.
   text_hi: लाभेश नवम भाव में हो तो पराशर के अनुसार जातक भाग्यशाली, कुशल, सत्यवादी, शासन से सम्मानित और समृद्ध होता है। लाभ पर धर्म की कृपा रहती है, और आय प्रायः ईमानदार और प्रतिष्ठित साधनों से आती है। भाग्य और कमाई साथ-साथ चलते हैं।
   hi_status: draft
 - id: phal_bh_11_10
@@ -3769,7 +3769,7 @@
       in: [10]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.130'}
-  text: The 11th lord in the 10th brings honour from rulers, says BPHS. The native is virtuous, devoted to his faith, intelligent, truthful and master of his senses. Career and income support each other, and status brings gain. Recognition from superiors is a recurring theme.
+  text: The 11th lord in the 10th brings honour from rulers, says Brihat Parashara Hora Shastra. The native is virtuous, devoted to his faith, intelligent, truthful and master of his senses. Career and income support each other, and status brings gain. Recognition from superiors is a recurring theme.
   text_hi: लाभेश दशम भाव में हो तो पराशर के अनुसार शासन से सम्मान मिलता है। जातक सद्गुणी, अपने धर्म के प्रति समर्पित, बुद्धिमान, सत्यवादी और जितेंद्रिय होता है। करियर और आय एक-दूसरे को सहारा देते हैं, और प्रतिष्ठा से लाभ होता है। वरिष्ठों से मान्यता बार-बार मिलती है।
   hi_status: draft
 - id: phal_bh_11_11
@@ -3786,7 +3786,7 @@
       in: [11]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.131'}
-  text: With the 11th lord in its own house, BPHS says the native gains in every undertaking, and his learning and happiness grow day by day. This is one of the most dependable placements for income and the fulfilment of wishes, rewarding effort consistently.
+  text: With the 11th lord in its own house, Brihat Parashara Hora Shastra says the native gains in every undertaking, and his learning and happiness grow day by day. This is one of the most dependable placements for income and the fulfilment of wishes, rewarding effort consistently.
   text_hi: लाभेश अपने ही भाव में हो तो पराशर कहते हैं कि जातक हर कार्य में लाभ पाता है, और उसकी विद्या तथा सुख दिन-प्रतिदिन बढ़ते हैं। आय और इच्छा-पूर्ति के लिए यह सबसे भरोसेमंद स्थितियों में से एक है, जो प्रयास का लगातार फल देती है।
   hi_status: draft
 - id: phal_bh_11_12
@@ -3804,7 +3804,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.132'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 11th lord in the 12th, says BPHS, keeps the native reliant on good deeds and fond of pleasures; the verse also mentions friendships with foreigners or outsiders. Phaladeepika notes that a benefic aspect on the 11th house itself revives it, so gains need careful protection.
+  text: The 11th lord in the 12th, says Brihat Parashara Hora Shastra, keeps the native reliant on good deeds and fond of pleasures; the verse also mentions friendships with foreigners or outsiders. Phaladeepika notes that a benefic aspect on the 11th house itself revives it, so gains need careful protection.
   text_hi: लाभेश द्वादश भाव में हो तो पराशर के अनुसार जातक सत्कर्मों पर निर्भर और भोग-प्रिय रहता है; श्लोक विदेशियों या बाहरी लोगों से मित्रता का भी उल्लेख करता है। फलदीपिका के अनुसार एकादश भाव पर शुभ दृष्टि उसे फिर से बल देती है, अतः लाभ की सावधानी से रक्षा करनी चाहिए।
   hi_status: draft
   note: 24.132 also mentions many wives; left out of the client text.
@@ -3820,7 +3820,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.1'}
-  text: 'This lord works at full strength. BPHS teaches that a house lord gives its results in proportion to its
+  text: 'This lord works at full strength. Brihat Parashara Hora Shastra teaches that a house lord gives its results in proportion to its
     strength, and Phaladeepika adds that a lord free from debility and from enemy signs lets its house give complete
     good results. The favourable promises of its placement for income, gains and the fulfilment of wishes are therefore
     strengthened.'
@@ -3844,14 +3844,14 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.145-148'}
   - {book: 'Phaladeepika', ref: '15.3'}
-  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and BPHS
+  text: 'Phaladeepika counts such a lord, without benefic help, among the conditions that weaken a house, and Brihat Parashara Hora Shastra
     scales a lord''s results down with its strength. Matters of income, gains and the fulfilment of wishes then need
     more effort and patience, and the good promises of the placement come only in part.'
   text_hi: 'फलदीपिका शुभ सहारे से रहित ऐसे भावेश को भाव को दुर्बल करने वाली स्थितियों में गिनती है, और पराशर भावेश के फल
     को उसके बल के अनुसार घटाते हैं। अतः आय, लाभ और इच्छा-पूर्ति के विषयों में अधिक प्रयास और धैर्य चाहिए, और स्थिति के
     शुभ वचन आंशिक रूप से ही मिलते हैं।'
   hi_status: draft
-  note: PD 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
+  note: Phaladeepika 15.3 also counts a lord in the 8th place or combust (see the _combust entry); only debility or an enemy sign, with no benefic contact, is encoded here.
 - id: phal_bh_11_combust
   topic: gains
   tier: primary
@@ -3956,7 +3956,7 @@
       in: [1]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.133'}
-  text: The 12th lord in the lagna inclines the native to spend freely. BPHS also notes a delicate constitution with phlegm (kapha) complaints and a shortfall of wealth and learning. Moderation in spending and steady care of health are the practical counsel of this placement.
+  text: The 12th lord in the lagna inclines the native to spend freely. Brihat Parashara Hora Shastra also notes a delicate constitution with phlegm (kapha) complaints and a shortfall of wealth and learning. Moderation in spending and steady care of health are the practical counsel of this placement.
   text_hi: व्ययेश लग्न में हो तो जातक खुलकर खर्च करने वाला होता है। पराशर कमज़ोर शरीर, कफ विकार और धन तथा विद्या की कमी भी बताते हैं। खर्च में संयम और स्वास्थ्य की निरंतर देखभाल इस योग की व्यावहारिक सलाह है।
   hi_status: draft
 - id: phal_bh_12_2
@@ -3974,7 +3974,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.134'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 12th lord in the 2nd brings spending on inauspicious matters, says BPHS, yet the native is religious, sweet-spoken, virtuous and happy. Phaladeepika adds that a house occupied by the 12th lord recovers when a benefic aspects it, so the 2nd house deserves a close look.
+  text: The 12th lord in the 2nd brings spending on inauspicious matters, says Brihat Parashara Hora Shastra, yet the native is religious, sweet-spoken, virtuous and happy. Phaladeepika adds that a house occupied by the 12th lord recovers when a benefic aspects it, so the 2nd house deserves a close look.
   text_hi: व्ययेश द्वितीय भाव में हो तो पराशर के अनुसार अशुभ कामों पर व्यय होता है, फिर भी जातक धार्मिक, मधुरभाषी, सद्गुणी और सुखी होता है। फलदीपिका जोड़ती है कि व्ययेश से युक्त भाव पर शुभ दृष्टि हो तो वह सँभल जाता है, अतः द्वितीय भाव को ध्यान से देखना चाहिए।
   hi_status: draft
 - id: phal_bh_12_3
@@ -3992,7 +3992,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.135'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 12th lord in the 3rd reduces happiness from brothers and sisters, says BPHS. The native may resent others and focuses on his own welfare. Phaladeepika notes that a house occupied by the 12th lord recovers when a benefic aspects it.
+  text: The 12th lord in the 3rd reduces happiness from brothers and sisters, says Brihat Parashara Hora Shastra. The native may resent others and focuses on his own welfare. Phaladeepika notes that a house occupied by the 12th lord recovers when a benefic aspects it.
   text_hi: व्ययेश तृतीय भाव में हो तो पराशर के अनुसार भाई-बहनों से सुख कम होता है। जातक दूसरों से द्वेष रख सकता है और अपने हित पर ध्यान देता है। फलदीपिका के अनुसार व्ययेश से युक्त भाव पर शुभ दृष्टि हो तो वह सँभल जाता है।
   hi_status: draft
 - id: phal_bh_12_4
@@ -4010,7 +4010,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.136'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 12th lord in the 4th lessens happiness from the mother and brings gradual losses in land, vehicles and houses, according to BPHS. Property matters need careful handling, and Phaladeepika notes that a benefic aspect on the 4th house helps it recover.
+  text: The 12th lord in the 4th lessens happiness from the mother and brings gradual losses in land, vehicles and houses, according to Brihat Parashara Hora Shastra. Property matters need careful handling, and Phaladeepika notes that a benefic aspect on the 4th house helps it recover.
   text_hi: व्ययेश चतुर्थ भाव में हो तो पराशर के अनुसार माता से सुख कम होता है और भूमि, वाहन तथा भवन में धीरे-धीरे हानि होती है। संपत्ति के मामलों को सावधानी से सँभालना चाहिए, और फलदीपिका के अनुसार चतुर्थ भाव पर शुभ दृष्टि उसे सँभलने में सहायक होती है।
   hi_status: draft
 - id: phal_bh_12_5
@@ -4028,7 +4028,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.137'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 12th lord in the 5th limits children and learning, says BPHS; the native may spend money and visit holy places in the hope of a child. The 5th house and Jupiter decide how strongly this applies, and Phaladeepika notes that a benefic aspect on the 5th house helps it recover.
+  text: The 12th lord in the 5th limits children and learning, says Brihat Parashara Hora Shastra; the native may spend money and visit holy places in the hope of a child. The 5th house and Jupiter decide how strongly this applies, and Phaladeepika notes that a benefic aspect on the 5th house helps it recover.
   text_hi: व्ययेश पंचम भाव में हो तो पराशर के अनुसार संतान और विद्या सीमित रहती है; जातक संतान की आशा में धन खर्च कर सकता है और तीर्थयात्रा कर सकता है। यह कितना लागू होगा, यह पंचम भाव और गुरु तय करते हैं, और फलदीपिका के अनुसार पंचम भाव पर शुभ दृष्टि उसे सँभलने में सहायक होती है।
   hi_status: draft
 - id: phal_bh_12_6
@@ -4045,7 +4045,7 @@
       in: [6]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.138'}
-  text: The 12th lord in the 6th brings quarrels with one's own people, anger and unhappiness, says BPHS, and the verse also mentions attraction to others' spouses. Restraint, loyalty and harmony at home are the key lessons of this placement, and they soften its effects considerably.
+  text: The 12th lord in the 6th brings quarrels with one's own people, anger and unhappiness, says Brihat Parashara Hora Shastra, and the verse also mentions attraction to others' spouses. Restraint, loyalty and harmony at home are the key lessons of this placement, and they soften its effects considerably.
   text_hi: व्ययेश षष्ठ भाव में हो तो पराशर के अनुसार अपने लोगों से कलह, क्रोध और दुख होता है, और श्लोक पराए जीवनसाथी के प्रति आकर्षण का भी उल्लेख करता है। संयम, निष्ठा और घर में सामंजस्य इस योग के मुख्य पाठ हैं, और ये इसके प्रभाव को काफ़ी कम करते हैं।
   hi_status: draft
 - id: phal_bh_12_7
@@ -4063,7 +4063,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.139'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 12th lord in the 7th brings expenses through the spouse and limited married happiness, says BPHS, along with reduced learning and strength. Shared budgeting and patience help, and Phaladeepika notes that a benefic aspect on the 7th house helps it recover.
+  text: The 12th lord in the 7th brings expenses through the spouse and limited married happiness, says Brihat Parashara Hora Shastra, along with reduced learning and strength. Shared budgeting and patience help, and Phaladeepika notes that a benefic aspect on the 7th house helps it recover.
   text_hi: व्ययेश सप्तम भाव में हो तो पराशर के अनुसार जीवनसाथी के कारण व्यय, सीमित दांपत्य सुख तथा कम विद्या और बल मिलता है। साझा बजट और धैर्य सहायक हैं, और फलदीपिका के अनुसार सप्तम भाव पर शुभ दृष्टि उसे सँभलने में सहायक होती है।
   hi_status: draft
 - id: phal_bh_12_8
@@ -4080,7 +4080,7 @@
       in: [8]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.140'}
-  text: 'The 12th lord in the 8th is a favourable reversal of two difficult houses: BPHS says the native always gains, speaks pleasantly, has a medium life span and possesses all good qualities. Losses turn into gains in this placement, and expenses tend to serve a useful purpose.'
+  text: 'The 12th lord in the 8th is a favourable reversal of two difficult houses: Brihat Parashara Hora Shastra says the native always gains, speaks pleasantly, has a medium life span and possesses all good qualities. Losses turn into gains in this placement, and expenses tend to serve a useful purpose.'
   text_hi: 'व्ययेश अष्टम भाव में हो तो दो कठिन भावों का यह शुभ विपर्यय है: पराशर कहते हैं कि जातक सदा लाभ पाता है, मधुर बोलता है, मध्यम आयु पाता है और सभी सद्गुणों से युक्त होता है। इस स्थिति में हानि लाभ में बदलती है, और व्यय प्रायः उपयोगी उद्देश्य की पूर्ति करते हैं।'
   hi_status: draft
 - id: phal_bh_12_9
@@ -4098,7 +4098,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.141'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 12th lord in the 9th, says BPHS, can make the native disrespectful toward elders, unfriendly even to friends and intent on his own ends. Humility and loyalty are the qualities to cultivate, and Phaladeepika notes that a benefic aspect on the 9th house helps it recover.
+  text: The 12th lord in the 9th, says Brihat Parashara Hora Shastra, can make the native disrespectful toward elders, unfriendly even to friends and intent on his own ends. Humility and loyalty are the qualities to cultivate, and Phaladeepika notes that a benefic aspect on the 9th house helps it recover.
   text_hi: व्ययेश नवम भाव में हो तो पराशर के अनुसार जातक बड़ों का अनादर करने वाला, मित्रों से भी विरोध रखने वाला और अपने स्वार्थ में लगा रह सकता है। विनम्रता और निष्ठा विकसित करने योग्य गुण हैं, और फलदीपिका के अनुसार नवम भाव पर शुभ दृष्टि उसे सँभलने में सहायक होती है।
   hi_status: draft
 - id: phal_bh_12_10
@@ -4116,7 +4116,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.142'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 12th lord in the 10th brings expenses through rulers or the state, says BPHS, and only moderate happiness from the father. Phaladeepika notes that a benefic aspect on the 10th house helps it recover, so career gains need careful handling of official dues.
+  text: The 12th lord in the 10th brings expenses through rulers or the state, says Brihat Parashara Hora Shastra, and only moderate happiness from the father. Phaladeepika notes that a benefic aspect on the 10th house helps it recover, so career gains need careful handling of official dues.
   text_hi: व्ययेश दशम भाव में हो तो पराशर के अनुसार शासन या राज्य के कारण व्यय और पिता से मध्यम सुख मिलता है। फलदीपिका के अनुसार दशम भाव पर शुभ दृष्टि उसे सँभलने में सहायक होती है, अतः करियर के लाभ में सरकारी देनदारियों को सावधानी से निपटाना चाहिए।
   hi_status: draft
 - id: phal_bh_12_11
@@ -4134,7 +4134,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.143'}
   - {book: 'Phaladeepika', ref: '15.5'}
-  text: The 12th lord in the 11th brings losses in income, says BPHS; the native may be raised by others and sometimes gains through them. Phaladeepika notes that a benefic aspect on the 11th house helps it recover, so the aspects to that house decide how much is kept.
+  text: The 12th lord in the 11th brings losses in income, says Brihat Parashara Hora Shastra; the native may be raised by others and sometimes gains through them. Phaladeepika notes that a benefic aspect on the 11th house helps it recover, so the aspects to that house decide how much is kept.
   text_hi: व्ययेश एकादश भाव में हो तो पराशर के अनुसार आय में हानि होती है; जातक का पालन-पोषण दूसरों द्वारा हो सकता है और कभी-कभी उनसे लाभ भी होता है। फलदीपिका के अनुसार एकादश भाव पर शुभ दृष्टि उसे सँभलने में सहायक होती है, अतः उस भाव पर पड़ने वाली दृष्टियाँ तय करती हैं कि कितना बचता है।
   hi_status: draft
 - id: phal_bh_12_12
@@ -4151,6 +4151,6 @@
       in: [12]
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '24.144'}
-  text: With the 12th lord in its own house, BPHS speaks of heavy expenditure, little physical comfort, irritability and spite. Wise budgeting and calm habits are especially important, since the house of loss is emphasised in its own domain and expenses easily outrun income.
+  text: With the 12th lord in its own house, Brihat Parashara Hora Shastra speaks of heavy expenditure, little physical comfort, irritability and spite. Wise budgeting and calm habits are especially important, since the house of loss is emphasised in its own domain and expenses easily outrun income.
   text_hi: व्ययेश अपने ही भाव में हो तो पराशर भारी व्यय, कम शारीरिक सुख, चिड़चिड़ापन और द्वेष की बात करते हैं। समझदारी से बजट और शांत आदतें विशेष रूप से महत्त्वपूर्ण हैं, क्योंकि यहाँ व्यय भाव अपने ही क्षेत्र में बल पाता है और व्यय आसानी से आय से आगे निकल जाता है।
   hi_status: draft

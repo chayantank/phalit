@@ -81,7 +81,7 @@ void main() {
     expect(find.textContaining('Gk'), findsOneWidget);
   });
 
-  // UX review r2 F-4: a 140 px varga thumbnail never draws a label past its own square
+  // a 140 px varga thumbnail never draws a label past its own square
   for (final style in ChartStyle.values) {
     test('100-160 px ${style.name}: every label inside the square', () {
       for (final (data, side) in [for (final d in [india, crowded]) for (final s in [100.0, 124.0, 140.0, 160.0]) (d, s)]) {
@@ -98,7 +98,7 @@ void main() {
     });
   }
 
-  // F-20: one abbreviation size per chart (12 px at least, crowded houses may go to the floor); transits the same
+  // one abbreviation size per chart (12 px at least, crowded houses may go to the floor); transits the same
   test('one label size per chart; transits at the natal size', () {
     const d = ChartData(ascendantSign: 0, bodies: [
       ChartBody(abbr: 'Su', sign: 3, degree: 4), ChartBody(abbr: 'Me', sign: 3, degree: 5),

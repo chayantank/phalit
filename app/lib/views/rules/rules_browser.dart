@@ -33,8 +33,8 @@ class ChartRulesView extends StatelessWidget {
 Widget? englishOnlyNotice(BuildContext context) =>
     Terms.of(context).hindi ? Notice(L.of(context).rulesEnglishOnly, tone: Tone.neutral) : null;
 
-/// Yogas & readings browser over the result of [chartRules] (design 3.14). Broad and sensitive rules are shown by
-/// default (decision 11); chips hide them.
+/// Yogas & readings browser over the result of [chartRules]. Broad and sensitive rules are shown by
+/// default; chips hide them.
 class RulesBrowser extends StatefulWidget {
   const RulesBrowser({super.key, required this.rules, this.phal});
   final List<RuleItem> rules;

@@ -5,7 +5,7 @@
 - Licence: **Creative Commons Attribution 4.0** (https://creativecommons.org/licenses/by/4.0/).
   The product must show an attribution such as: "Place data © GeoNames (geonames.org), CC BY 4.0".
   Put it in the About box and in any exported chart that prints coordinates from the atlas.
-- Downloaded 2026-12-05 into `raw/geonames_20261205/` (raw files are not edited):
+- Downloaded 2026-12-05 and used unedited:
 
 | file | URL | SHA-256 | size |
 |---|---|---|---|
@@ -17,8 +17,8 @@ cities500 = every GeoNames populated place (feature class P) with population ≥
 of an administrative division. 237,596 places, 7,825 of them in India. Villages under 500 people
 are not in it; allCountries.zip (≈400 MB) would add them if ever needed.
 
-Hindi names: the language-tagged per-country alternate names, downloaded 2026-12-07 into
-`raw/geonames_alt_20261207/` from https://download.geonames.org/export/dump/alternatenames/<CC>.zip for the nine
+Hindi names: the language-tagged per-country alternate names, downloaded 2026-12-07
+from https://download.geonames.org/export/dump/alternatenames/<CC>.zip for the nine
 South Asia countries (same licence, **CC BY 4.0**, per the files' readme.txt). Rows with isolanguage `hi`, not
 historic or colloquial, Devanagari only, give `place.name_hi` and `place.admin1_hi` (admin1 by its geonameid) and
 extra search keys. When a place has several, the preferred one wins, then one whose reading starts like the Latin
@@ -46,7 +46,7 @@ tags). That column already carries the old Indian names (Bombay, Calcutta, Madra
 Poona, Cawnpore, Trivandrum, Simla, Baroda, Allahabad ...), so alternateNamesV2 (≈170 MB) is not
 downloaded.
 
-## Built indexes (`.venv/bin/python tools/atlas.py build`)
+## Built indexes (`python3 tools/atlas.py build`, packages in `tools/requirements.txt`)
 
 | file | places | name keys | size | contents |
 |---|---|---|---|---|
@@ -65,13 +65,13 @@ outrank real names.
 ## Time zones: IANA tz database
 
 - Runtime data: PyPI package **tzdata 2026.6** (= IANA release **2026f**; first line of
-  tzdata.zi says `# version 2026f`). Pin `tzdata==2026.6` in the app's requirements.
+  tzdata.zi says `# version 2026f`). Pinned in `tools/requirements.txt`.
   `tools/atlas.py` calls `zoneinfo.reset_tzpath([])` so the OS copy is ignored and Mac and
   Windows read the same data. Licence: public domain (IANA), Apache-2.0 packaging (tzdata).
-- Source text with the comments and citations used for the India research:
-  https://data.iana.org/time-zones/tzdata-latest.tar.gz downloaded 2026-12-05 into
-  `raw/iana_tzdb/`, SHA-256 01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d,
-  version file `2026f`. Extracted: `asia` (India comments at lines ~1249-1320) and `backzone`.
+- Source text with the comments and citations behind the South Asia overrides:
+  https://data.iana.org/time-zones/tzdata-latest.tar.gz downloaded 2026-12-05,
+  SHA-256 01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d,
+  version file `2026f`. Files used: `asia` (India comments at lines ~1249-1320) and `backzone`.
 - Note: the `tzdata` package is built without `backzone`, so pre-1970 history of zones IANA
   merged (e.g. Asia/Kolkata standing in for all of India) comes from the main `asia` file.
 

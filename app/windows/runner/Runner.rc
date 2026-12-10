@@ -89,7 +89,7 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "org.kundli" "\0"
+            VALUE "CompanyName", "io.github.chayantank" "\0"
             VALUE "FileDescription", "Phalit" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "Phalit" "\0"

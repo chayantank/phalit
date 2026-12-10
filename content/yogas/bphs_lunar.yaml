@@ -2,7 +2,7 @@
 # Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
 - id: chandra_upachaya_dhana
   name: Dhana Yoga from the Moon
-  name_hi: चन्द्र से धनयोग
+  name_hi: चंद्र से धनयोग
   category: chandra
   classical: true
   tier: primary
@@ -19,12 +19,12 @@
   - {book: Brihat Parashara Hora Shastra, ref: '37.6'}
   text: Formed when Mercury, Jupiter and Venus all occupy the 3rd, 6th, 10th or 11th from the Moon, signifying abundant wealth;
     two such benefics give moderate means, one gives modest means.
-  text_hi: तब बनता है जब बुध, गुरु और शुक्र तीनों चन्द्र से तीसरे, छठे, दसवें या ग्यारहवें स्थान में हों; यह प्रचुर धन का
+  text_hi: तब बनता है जब बुध, गुरु और शुक्र तीनों चंद्र से तीसरे, छठे, दसवें या ग्यारहवें स्थान में हों; यह प्रचुर धन का
     सूचक है; ऐसे दो शुभ ग्रह मध्यम साधन देते हैं, एक शुभ ग्रह साधारण साधन देता है।
   hi_status: draft
 - id: bphs_kemadruma
-  name: Kemadruma Yoga (BPHS)
-  name_hi: केमद्रुम योग (BPHS)
+  name: Kemadruma Yoga (Brihat Parashara Hora Shastra)
+  name_hi: केमद्रुम योग (बृहत् पाराशर होरा शास्त्र)
   category: chandra
   classical: true
   tier: primary
@@ -43,7 +43,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: 37.11-13}
   text: 'Parasara''s version: the Moon has no planet other than the Sun conjoined, in its 2nd or 12th, or in any angle from
     the ascendant.'
-  text_hi: 'पराशर का रूप: चन्द्र के साथ, उससे दूसरे या बारहवें स्थान में, या लग्न से किसी केंद्र में सूर्य के अतिरिक्त कोई
+  text_hi: 'पराशर का रूप: चंद्र के साथ, उससे दूसरे या बारहवें स्थान में, या लग्न से किसी केंद्र में सूर्य के अतिरिक्त कोई
     ग्रह न हो।'
   hi_status: draft
   note: to confirm

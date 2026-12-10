@@ -4,7 +4,7 @@ import '../l10n/app_localizations.dart';
 import '../ui/ui.dart';
 import 'panels.dart';
 
-/// Avakhada values by row id (varna, yoni, gana, nadi, tatva, yunja, syllable) from the engine (decision L), in the
+/// Avakhada values by row id (varna, yoni, gana, nadi, tatva, yunja, syllable) from the engine, in the
 /// UI language; empty when the engine cannot say. Paya and vashya have no cited source yet, so the engine omits them.
 Map<String, String> avakhadaOf(Focused f, bool hindi) {
   final v = f.view;

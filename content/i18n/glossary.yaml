@@ -16,7 +16,7 @@ grahas:
   source: [{book: Brihat Parashara Hora Shastra, ref: '3.10-12'}, {book: 'Monier-Williams, Sanskrit-English Dictionary', ref: 'headwords'}]
   items:
     - {id: sun, en: Sun, iast: Sūrya, hi: सूर्य, abbr: {en: Su, hi: सू}}
-    - {id: moon, en: Moon, iast: Candra, hi: चन्द्र, alt: [चंद्र, चन्द्रमा], abbr: {en: Mo, hi: चं}}
+    - {id: moon, en: Moon, iast: Candra, hi: चंद्र, alt: [चन्द्र, चंद्रमा, चन्द्रमा], abbr: {en: Mo, hi: चं}}
     - {id: mars, en: Mars, iast: Maṅgala, hi: मंगल, abbr: {en: Ma, hi: मं}}
     - {id: mercury, en: Mercury, iast: Budha, hi: बुध, abbr: {en: Me, hi: बु}}
     - {id: jupiter, en: Jupiter, iast: Guru, hi: गुरु, alt: [Bṛhaspati, बृहस्पति], abbr: {en: Ju, hi: गु}}
@@ -41,7 +41,7 @@ rashis:
     - {id: libra, en: Libra, iast: Tulā, hi: तुला, abbr: {en: Li, hi: तु}, review: true}
     - {id: scorpio, en: Scorpio, iast: Vṛścika, hi: वृश्चिक, abbr: {en: Sc, hi: वृश्चि}, review: true}
     - {id: sagittarius, en: Sagittarius, iast: Dhanus, hi: धनु, abbr: {en: Sg, hi: ध}, review: true}
-    - {id: capricorn, en: Capricorn, iast: Makara, hi: मकर, abbr: {en: Cp, hi: म}, review: true}
+    - {id: capricorn, en: Capricorn, iast: Makara, hi: मकर, abbr: {en: Cp, hi: मक}, review: true}
     - {id: aquarius, en: Aquarius, iast: Kumbha, hi: कुंभ, alt: [कुम्भ], abbr: {en: Aq, hi: कुं}, review: true}
     - {id: pisces, en: Pisces, iast: Mīna, hi: मीन, abbr: {en: Pi, hi: मी}, review: true}
 
@@ -214,7 +214,7 @@ dashas:  # id = content/reference/dashas.yaml system name; chara = the Jaimini c
     - {id: chara, en: Chara, iast: Cara, hi: चर}
   levels:
     - {id: maha, en: Mahadasha, iast: Mahādaśā, hi: महादशा}
-    - {id: antar, en: Antardasha, iast: Antardaśā, hi: अन्तर्दशा, alt: [अंतर्दशा]}
+    - {id: antar, en: Antardasha, iast: Antardaśā, hi: अंतर्दशा, alt: [अन्तर्दशा]}
     - {id: pratyantar, en: Pratyantardasha, iast: Pratyantardaśā, hi: प्रत्यन्तर्दशा, alt: [प्रत्यंतर्दशा]}
     - {id: sookshma, en: Sookshma, iast: Sūkṣma, hi: सूक्ष्म}
     - {id: prana, en: Prana, iast: Prāṇa, hi: प्राण}

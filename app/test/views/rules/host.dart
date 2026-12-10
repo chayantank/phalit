@@ -1,4 +1,4 @@
-// Test host for the KP and rules views: the app's theme and both UI languages; review screenshots when SHOTS=1.
+// Test host for the KP and rules views: the app's theme and both UI languages; SHOTS=1 saves screenshots (build/).
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -19,19 +19,19 @@ Widget host(Widget child, {Brightness b = Brightness.light, bool hindi = false})
       home: Scaffold(body: child),
     );
 
-/// The four review variants: light/dark x English/Hindi.
+/// The four variants: light/dark x English/Hindi.
 const variants = [(Brightness.light, false), (Brightness.light, true), (Brightness.dark, false), (Brightness.dark, true)];
 
 String tag(Brightness b, bool hindi) => '${b.name}_${hindi ? 'hi' : 'en'}';
 
-/// Writes the window to a PNG for review (not committed).
+/// Writes the window to a PNG (build output, not committed).
 Future<void> saveShot(WidgetTester t, String name) async {
   await t.pumpAndSettle();
   await t.runAsync(() async {
     final root = t.binding.renderViews.first;
     final img = await (root.debugLayer! as OffsetLayer).toImage(Offset.zero & root.size);
     final png = await img.toByteData(format: ui.ImageByteFormat.png);
-    File('../docs/ui_review/$name.png')
+    File('build/screenshots/$name.png')
       ..parent.createSync(recursive: true)
       ..writeAsBytesSync(png!.buffer.asUint8List());
   });

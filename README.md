@@ -5,10 +5,20 @@ Phalit is a free, open-source Vedic astrology workspace for Windows, macOS and A
 shows classical readings, and every reading names its source text and verse. The calculations use the Swiss
 Ephemeris, and everything runs on your own device. The app and its reports are available in English and Hindi.
 
+**Quick start:**
+1. Download the file for your device from the [releases page](https://github.com/chayantank/phalit/releases).
+2. Install it and open it (the [install steps](#download-and-install) explain the warnings for unsigned apps).
+3. Answer the short first-run setup, then enter a birth date, time and place to see the chart.
+
+**हिन्दी में:** फलित विंडोज़, मैकओएस और एंड्रॉयड के लिए एक निःशुल्क, ओपन-सोर्स वैदिक ज्योतिष ऐप है। यह कुंडली की गणना
+करता है और शास्त्रीय फल दिखाता है, और हर फल के साथ उसका ग्रंथ, अध्याय और श्लोक बताता है। ऐप और उसकी रिपोर्टें हिन्दी
+और अंग्रेज़ी दोनों में हैं, और सब कुछ आपके अपने उपकरण पर चलता है।
+
 ## Contents
 
 - [Who it is for](#who-it-is-for)
 - [Features](#features)
+- [Chart symbols](#chart-symbols)
 - [Download and install](#download-and-install)
 - [First-run setup](#first-run-setup)
 - [Privacy](#privacy)
@@ -35,7 +45,7 @@ the style in Settings or switch it from the keyboard. The same chart appears in 
 PDF reports. Retrograde, exalted, debilitated, combust and vargottama planets are marked with text symbols, not by
 colour alone.
 
-![North Indian style: the diamond chart with the lagna at the top and planets with their degrees.](docs/images/chart-north.png)
+![North Indian style: the diamond chart with the lagna at the top, planets with their degrees where there is room, and markers for retrograde, exalted, debilitated, vargottama, own-sign and combust planets.](docs/images/chart-north.png)
 ![South Indian style: the twelve signs in fixed boxes with planets and degrees.](docs/images/chart-south.png)
 ![East Indian style: a square chart with diagonal corner houses.](docs/images/chart-east.png)
 
@@ -63,7 +73,9 @@ of the dasha year.
 - Ayanamsa: KP New, KP Old or Lahiri.
 - House significators at four levels, strongest first, by house or by planet.
 - Ruling planets that follow the time cursor.
-- Event promise and timing, with a choice of KP author for each rule.
+- Event promise and timing, with a choice of KP author for each rule. Event timing is **experimental**: it is a
+  guide, and its dates are approximate. Events on sensitive subjects (such as danger to life, suicide, abortion or
+  a relationship outside marriage) are hidden until you choose to show them.
 - Horary charts from a number between 1 and 249, or for the present moment.
 - A KP ephemeris.
 
@@ -79,7 +91,9 @@ The transit view shows:
 - The next sign changes of the slow planets.
 - A natal chart with the transiting planets drawn inside it.
 
-A time cursor moves every view to another date.
+The **time cursor** is the date and time that the time-based views follow. Move it with the time bar (step by a
+time unit, jump to the next sign change or dasha period, or type a date), and the transits, panchang, ruling planets and dasha highlights
+all update to that moment.
 
 ![The transit view: a natal chart with transiting planets drawn inside it, a gochara table with verdicts and vedha, Saturn's position from the Moon and the next sign changes.](docs/images/transits.png)
 
@@ -90,7 +104,10 @@ The panchang shows the five limbs with their end times: tithi, vara, nakshatra, 
 - Moonrise and moonset.
 - Rahu kalam, Yamagandam and Gulika kalam.
 - The eighths of the day and the night.
-- The horas.
+- The horas, by one of two methods. **Equal** (the default) divides sunrise to sunset, and sunset to the next
+  sunrise, into twelve parts each; this is the convention of printed almanacs, and no classical verse for it was
+  found. **Kala hora (by the rising ecliptic)** starts a new hora each time the lagna moves another 15° from the
+  Sun, as in *Muhurta Martanda* (vivaha 32). The app names the method above the table and cites its source.
 - The lunar month and the samvatsara.
 
 For a natal chart it adds tara bala and chandra bala.
@@ -105,7 +122,7 @@ For a natal chart it adds tara bala and chandra bala.
 
 ![The Ashtakavarga view: the points each planet and the lagna contribute to each sign, the sarvashtakavarga totals with grades, the totals drawn in a chart and the pindas.](docs/images/ashtakavarga.png)
 
-![The Shadbala table: the six strengths of each planet in virupas, the total in rupas, the required minimum from BPHS 27.32-33 and whether each planet is strong.](docs/images/shadbala.png)
+![The Shadbala table: the six strengths of each planet in virupas, the total in rupas, the required minimum from Brihat Parashara Hora Shastra 27.32-33 and whether each planet is strong.](docs/images/shadbala.png)
 
 ### Jaimini
 
@@ -120,8 +137,12 @@ For a natal chart it adds tara bala and chandra bala.
 ### Matchmaking
 
 Phalit scores the Ashtakoota out of 36 gunas, following Muhurta Chintamani. It shows each koota dosha and whether
-the texts cancel it. It also gives the Dashakoota following Kalaprakasika, and Manglik dosha following BPHS 80.47,
-including its relief and cancellation.
+the texts cancel it. It also gives the Dashakoota following Kalaprakasika, and Manglik dosha following Brihat Parashara Hora Shastra
+80.47, including its relief and cancellation.
+
+Vashya and yoni are scored with the classical tables of Muhurta Chintamani (6.23 and 6.25-26). Many other
+programs and printed tables use a different, popular set of vashya and yoni tables, so their totals can differ.
+The app and the match report say which tables were used.
 
 ![A match: 23 of 36 gunas, the eight kootas with points, the cancelled bhakoot dosha, the Manglik verdict for each partner and the Dashakoota.](docs/images/matchmaking.png)
 
@@ -143,6 +164,9 @@ including its relief and cancellation.
 - **Layout:** A4, Letter or A5 paper; Plain, Traditional or Saffron theme; colour or black and white.
 - **Practice details:** your practice name, title, phone and logo print on the reports.
 - **Sensitive readings:** left out of client reports unless you tick them in.
+- **Draft-translation notice:** the Hindi texts are draft translations. The app always marks them as drafts;
+  Hindi reports print the notice only if you turn on **Settings → Your practice → Print draft-translation notice
+  on reports** (off by default).
 - **Output:** print the report, save it or share it.
 
 ![Page one of an English client brief: practice letterhead, birth details, the birth chart and navamsa in North Indian style, planetary positions and the current dasha periods.](docs/images/report-brief-english.png)
@@ -164,23 +188,41 @@ including its relief and cancellation.
 - **Avakhada chakra.**
 - **Place search:** an offline atlas of about 39,000 places, with Hindi names. Search works in Latin or
   Devanagari script.
-- **Desktop tools:** a command palette, keyboard shortcuts, and light, dark and high-contrast themes.
+- **Desktop tools:** a command palette (press Ctrl+K, or ⌘K on a Mac, and type the name of a chart, a view or a
+  setting to go straight to it), keyboard shortcuts, and light, dark and high-contrast themes.
 - **Phones and tablets:** each has its own layout.
+
+## Chart symbols
+
+Charts mark a planet's state with a small symbol after its name, so that nothing depends on colour alone. A legend
+above each chart lists the symbols it uses.
+
+| Symbol | Meaning |
+|---|---|
+| ℞ | Retrograde (in Hindi charts: व). |
+| c | Combust, too close to the Sun (in Hindi charts: अ) |
+| ↑ | Exalted |
+| ↓ | Debilitated |
+| ◦ | Vargottama: in the same sign in the birth chart and the navamsa |
+| □ | In its own sign |
+
+The numbers after a planet are its degrees and minutes within the sign, for example 27°24′.
 
 ## Download and install
 
-Download the latest version from the [Phalit releases page](https://github.com/chayantank/phalit/releases/latest).
+Download the latest version from the [Phalit releases page](https://github.com/chayantank/phalit/releases).
 Each release includes:
 
 | Platform | File | Notes |
 |---|---|---|
 | Windows 10 or 11 (64-bit) | `phalit-<version>-windows-x64-setup.exe` | Installer, per user, no administrator rights needed |
-| macOS 12 or later | `phalit-<version>-macos.zip` | The app, zipped |
+| macOS 12 or later | `phalit-<version>-macos.zip` | The app, zipped; one universal app for both Apple silicon and Intel Macs |
 | Android (64-bit ARM) | `phalit-<version>-android-arm64.apk` | Install directly |
 | All | `SHA256SUMS` | Checksums of the files above |
 
 The installers are **not code-signed**. Your system will warn you the first time you open them. This is expected
-for unsigned software. Check the checksum first (see below) so you know the file is the one published here.
+for unsigned software. If you want to be sure the file is the one published here, you can
+[check its checksum](#verify-the-download-optional).
 
 ### Windows
 
@@ -201,22 +243,28 @@ To uninstall, open **Settings → Apps → Installed apps**, find Phalit and sel
 ### Android
 
 1. Download `phalit-<version>-android-arm64.apk` on your phone or tablet.
+   Chrome may say "File might be harmful" or "This type of file can harm your device". This is shown for every
+   app downloaded outside the Play Store. Select **Download anyway**.
 2. Open it. If Android asks, allow your browser or file manager to **install unknown apps** for this one
    install. You can turn the permission off again afterwards.
 3. Select **Install**.
+4. Google Play Protect may say the app is unrecognised ("Unsafe app blocked" or "Send app for a security scan?").
+   Select **More details**, then **Install anyway**. You can choose **Don't send** for the scan; the app works
+   the same either way.
 
 The APK works on 64-bit ARM devices, which includes almost all phones and tablets from the last several years.
 
-### Verify the download
+### Verify the download (optional)
 
-Download `SHA256SUMS` from the same release into the same folder as the file, then compare checksums.
+This step is optional. It confirms that the file you downloaded is exactly the one published. Download
+`SHA256SUMS` from the same release into the same folder as the file, then compare checksums.
 
-- **Windows (PowerShell):** `Get-FileHash .\phalit-<version>-windows-x64-setup.exe -Algorithm SHA256`
-- **macOS:** `shasum -a 256 -c SHA256SUMS --ignore-missing`
-- **Linux:** `sha256sum -c SHA256SUMS --ignore-missing`
+- **Windows (PowerShell):** `Get-FileHash .\phalit-<version>-windows-x64-setup.exe -Algorithm SHA256`, then
+  check that the hash printed matches the line for that file in `SHA256SUMS`.
+- **macOS (Terminal):** `shasum -a 256 -c SHA256SUMS --ignore-missing`, which prints `OK` next to each file it
+  checked.
 
-On Windows, check that the hash printed matches the line for that file in `SHA256SUMS`. On macOS and Linux, the
-command prints `OK` next to each file it checked. If a checksum does not match, do not open the file.
+If a checksum does not match, do not open the file.
 
 ## First-run setup
 
@@ -250,15 +298,22 @@ Phalit was checked for network use and data storage in its source code. Here is 
   - Place search uses an atlas that ships with the app, so it works offline.
   - The Android release does not request the Internet permission.
   - The macOS release is sandboxed and does not ask for network access.
-- **Your charts and settings** are kept in one database file on your device. By default it is in your Documents
-  folder; **Settings → Your data** shows where it is and lets you move it. Your practice logo and signature are
-  stored inside this file.
+- **Your charts and settings** are kept in one database file on your device, by default `Phalit/phalit.db` in your
+  Documents folder; **Settings → Your data** shows where it is and lets you move it. Your practice logo and
+  signature are stored inside this file.
 - **Daily backups** of the database (the five most recent) are kept in the app's support folder on your device.
 - **An error log** is kept in the same folder in case something goes wrong. Dates and coordinates are removed from
   it, and it is never sent anywhere.
 - **The atlas and ephemeris files** are copied to the app's support folder the first time you run Phalit.
 - **Sharing and exporting** happen only when you choose them, through your system's own save dialog or share
   sheet.
+
+Default locations (the app identifier is `io.github.chayantank.phalit`):
+
+- **Windows:** database `Documents\Phalit\phalit.db`; support folder `%APPDATA%\io.github.chayantank\Phalit`.
+- **macOS:** the app is sandboxed, so both are inside `~/Library/Containers/io.github.chayantank.phalit/Data/`:
+  database `Documents/Phalit/phalit.db`; support folder `Library/Application Support/io.github.chayantank.phalit`.
+- **Android:** both are in the app's private storage and are removed when you uninstall it.
 
 To remove all data, uninstall the app, then delete the database file and the app's support folder.
 
@@ -274,9 +329,20 @@ qualified professional.
 
 ## Classical sources
 
-The yogas, readings and reference tables cite these works by chapter and verse, or by page for modern books:
+The yogas, readings and reference tables cite these works by chapter and verse, or by page for modern books.
+Titles are written out in full in the app and in reports; no abbreviation stands for two works.
 
-**Classical texts**
+### Editions and numbering
+
+- *Brihat Parashara Hora Shastra*: chapter and verse as in R. Santhanam's English translation. Where the
+  Sanskrit edition with S. C. Mishra's Hindi commentary numbers a verse differently, the content notes the Mishra
+  number as well.
+- *Phaladeepika*: chapter and verse as in V. Subrahmanya Sastri's translation.
+- *Brihat Jataka*: chapter and verse as in N. Chidambaram Iyer's translation.
+- B. V. Raman, *Hindu Predictive Astrology*: chapter and page.
+- *Muhurta Chintamani*: chapter and verse, with the *Piyushadhara* commentary of the Nirnaya Sagar edition.
+
+### Classical texts
 
 - *Brihat Parashara Hora Shastra*, attributed to Parashara
 - *Phaladeepika*, Mantreswara
@@ -292,12 +358,12 @@ The yogas, readings and reference tables cite these works by chapter and verse, 
 - *Muhurta Martanda*, Narayana
 - *Kalaprakasika*
 
-**Krishnamurti Paddhati**
+### Krishnamurti Paddhati
 
 - K. S. Krishnamurti, *KP Readers*, in particular Reader III, *Predictive Stellar Astrology*
 - Further KP authors are cited, by book and page, for individual event rules
 
-**Modern works**
+### Modern works
 
 - B. V. Raman, *Hindu Predictive Astrology* and *A Manual of Hindu Astrology*
 - J. N. Adawal, *Encyclopedia of Vedic Astrology: Yogas*. Its readings are marked as a secondary source.
@@ -310,67 +376,8 @@ quotations from any translation.
 
 ## Build from source
 
-### Requirements
-
-| Tool | Version |
-|---|---|
-| Rust | stable, 1.92 or later, with a C compiler (the Swiss Ephemeris is compiled from source) |
-| Flutter | 3.50.1, stable channel (Dart 3.14) |
-| Windows builds | Visual Studio 2022 with "Desktop development with C++"; Inno Setup 6 for the installer |
-| macOS builds | Xcode with command-line tools, and CocoaPods |
-| Android builds | Android SDK through Android Studio or the command-line tools, and Java 21. The Android NDK version is the one Flutter selects; Flutter downloads it if needed. |
-
-To check your setup, run `flutter doctor`.
-
-### Run the tests
-
-```sh
-cargo test --release --manifest-path engine_rs/Cargo.toml
-cargo test --release --manifest-path report_rs/Cargo.toml
-cd app
-flutter pub get
-flutter analyze
-```
-
-The atlas tests in `engine_rs` run only when they can find the atlas. To include them, set
-`ATLAS_DB=$PWD/app/assets/atlas/places_ship.sqlite` (run from the repository root).
-
-### Build the app
-
-All commands run in `app/`. The Rust core is built automatically as part of the Flutter build.
-
-```sh
-cd app
-flutter build windows --release                                  # Windows
-flutter build macos --release                                    # macOS
-flutter build apk --release --target-platform android-arm64      # Android
-```
-
-Notes:
-
-- **Windows installer:** after the Windows build, run Inno Setup on the script in `app/windows/installer/`, for
-  example `iscc /DAppVersion=1.0.0 app\windows\installer\<script>.iss`. The installer is written to
-  `app/build/installer/`. Flutter does not bundle the Microsoft C++ runtime. The release workflow copies
-  `msvcp140.dll`, `vcruntime140.dll` and `vcruntime140_1.dll` next to `app.exe` so that the app starts on a clean
-  PC.
-- **macOS:** the first build installs CocoaPods dependencies. If Xcode has just been installed or updated, run
-  `sudo xcodebuild -runFirstLaunch` once. Some newer Xcode versions damage Rust libraries when they strip symbols.
-  `app/rust/Cargo.toml` turns stripping off for build scripts for this reason.
-- **Android:** release builds are signed with the debug key unless you provide your own upload key. The release
-  workflow builds the 64-bit ARM APK only.
-- **Release builds:** pushing a tag such as `v1.0.0` runs `.github/workflows/release.yml`. It builds all three
-  platforms on GitHub's runners and drafts a release with a `SHA256SUMS` file.
-
-### Repository layout
-
-| Folder | Contents |
-|---|---|
-| `engine_rs/` | The astrology engine in Rust: the Swiss Ephemeris (vendored), charts, vargas, dashas, KP, Jaimini, strengths, panchang, transits, matchmaking and the rule evaluator |
-| `report_rs/` | PDF reports, typeset with Typst, with bundled Noto fonts |
-| `app/` | The Flutter app, with its Rust bridge in `app/rust/` |
-| `content/` | Yogas, readings, reference tables and the glossary, in YAML. Each rule cites its source. |
-| `data/geo/` | Time-zone rules for South Asia and the atlas's sources |
-| `tools/` | Scripts that rebuild the atlas and the third-party licence notices |
+See [the build guide](BUILDING.md) for the tools you need, how to run the tests and how to build the app for each
+platform.
 
 ## Contributing
 

@@ -1,4 +1,4 @@
-// Chart database: one local SQLite file (design 4.1). Package `sqlite3`: FFI, bundles a current SQLite on Windows,
+// Chart database: one local SQLite file. Package `sqlite3`: FFI, bundles a current SQLite on Windows,
 // macOS and Android (same features everywhere), synchronous, no code generation; it is the base drift builds on.
 import 'dart:convert';
 import 'dart:math';
@@ -41,7 +41,7 @@ const _cols = [
 ];
 
 /// One chart. Truth = `birthLocal` (clock time as typed, "YYYY-MM-DDTHH:MM:SS", no zone) + place + `tzChoice`;
-/// `jdUt` and `utcOffsetS` are derived and stored (design 4.1).
+/// `jdUt` and `utcOffsetS` are derived and stored.
 class ChartRecord {
   ChartRecord({
     String? id,
@@ -161,7 +161,7 @@ class ChartDb {
   static const schemaVersion = 4;
 
   ChartDb(this.db) {
-    // a file from a newer app version may hold columns or meanings this one would overwrite (review P2)
+    // a file from a newer app version may hold columns or meanings this one would overwrite
     final v = db.select('PRAGMA user_version').first.values.first as int;
     if (v > schemaVersion) {
       db.close();
@@ -240,7 +240,7 @@ class ChartDb {
       .map((r) => r['folder'] as String)
       .toList();
 
-  /// Same name and birth clock time (design 3.1 duplicate detection).
+  /// Same name and birth clock time (duplicate detection).
   bool hasDuplicate(String name, String birthLocal) => db.select(
       'SELECT 1 FROM charts WHERE deleted_at IS NULL AND lower(name) = lower(?) AND birth_local = ?',
       [name.trim(), birthLocal]).isNotEmpty;
@@ -319,7 +319,7 @@ class ChartDb {
   void setSetting(String key, String value) =>
       db.execute('INSERT INTO settings VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', [key, value]);
 
-  /// `.kundli.json` (design 4.2): the charts with the full option set each was computed with.
+  /// `.kundli.json`: the charts with the full option set each was computed with.
   String exportJson(List<ChartRecord> charts, Map<String, Object?> Function(ChartRecord) options) =>
       const JsonEncoder.withIndent('  ').convert({
         'format': 'kundli-chart',
@@ -366,7 +366,7 @@ class ChartDb {
       .toList();
 }
 
-/// A KP horary question (design 4.1 `horary`): number 1-249, the question, the event judged and its verdict; the
+/// A KP horary question (table `horary`): number 1-249, the question, the event judged and its verdict; the
 /// moment and place are its horary chart's.
 class HoraryEntry {
   const HoraryEntry({this.chartId = '', required this.clientId, required this.number, required this.question,

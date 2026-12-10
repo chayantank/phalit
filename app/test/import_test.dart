@@ -80,13 +80,13 @@ void main() {
     final all = db.list();
     expect(all, hasLength(ticked)); // + the chart that was there
     expect(all.where((c) => c.name == 'Sydney DST'), isEmpty);
-    final std = all.firstWhere((c) => c.name == 'Test Native A');
+    final std = all.firstWhere((c) => c.name == 'Sample Native');
     expect(std.profileId, 'kp');
-    expect(std.birthLocal, '1971-04-09T14:20:00');
+    expect(std.birthLocal, '2001-06-15T10:45:00');
     expect(all.firstWhere((c) => c.name == 'From JSON').profileId, 'parashari_lahiri'); // its own profile kept
   });
 
-  testWidgets('a .kundli.json chart whose id exists never replaces it (review P0-5)', (t) async {
+  testWidgets('a .kundli.json chart whose id exists never replaces it', (t) async {
     t.view.physicalSize = const Size(1200, 1000);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);

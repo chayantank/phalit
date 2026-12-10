@@ -30,6 +30,19 @@ int? pdfPageCount(Uint8List pdf) {
 String safeFileName(String name) =>
     name.replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1f]'), '_').replaceFirst(RegExp(r'^[.\s]+'), '_').trim();
 
+/// The command that opens [path] in the system PDF viewer's print flow: (executable, arguments, environment).
+/// On Windows the path reaches PowerShell only through an environment variable, so a chart name with spaces, `$`,
+/// `;`, backticks or quotes is never parsed as PowerShell code.
+(String, List<String>, Map<String, String>) printCommand(TargetPlatform platform, String path) => switch (platform) {
+      TargetPlatform.macOS => ('open', [path], const {}),
+      TargetPlatform.windows => (
+          'powershell',
+          ['-NoProfile', '-NonInteractive', '-Command', r'Start-Process -LiteralPath $env:PHALIT_PDF -Verb Print'],
+          {'PHALIT_PDF': path},
+        ),
+      _ => ('xdg-open', [path], const {}),
+    };
+
 /// The engine's sex words from the chart's 'm' / 'f'.
 String? sexWord(String? s) => switch (s) { 'm' => 'male', 'f' => 'female', _ => null };
 
@@ -69,7 +82,7 @@ class _ReportBuilderState extends State<ReportBuilder> {
   String _paper = 'a4', _theme = 'plain';
   bool _bw = false;
   late String _style = widget.settings.chartStyle.name;
-  // decision 11: sensitive and broad rules stay out of a report unless ticked for this report
+  // sensitive and broad rules stay out of a report unless ticked for this report
   bool _sensitive = false, _broad = false;
 
   /// Readings page: every reading, or the summary (the client brief's default).
@@ -122,7 +135,7 @@ class _ReportBuilderState extends State<ReportBuilder> {
     super.dispose();
   }
 
-  /// Any change makes the preview stale; it renders again 300 ms after the last change (design 4.6).
+  /// Any change makes the preview stale; it renders again 300 ms after the last change.
   void _changed([VoidCallback? f]) {
     setState(() {
       f?.call();
@@ -159,6 +172,7 @@ class _ReportBuilderState extends State<ReportBuilder> {
       includeSensitive: _sensitive,
       includeBroad: _broad,
       phalFull: _phalFull,
+      draftNotice: s.draftNotice,
       practiceName: s.practiceName,
       practiceTitle: s.practiceTitle,
       practiceNameHi: s.practiceNameHi,
@@ -178,7 +192,7 @@ class _ReportBuilderState extends State<ReportBuilder> {
       jdUt: c.jdUt,
       lat: c.lat,
       lon: c.lon,
-      // a typed zone is no IANA zone: the report uses the chart's stored offset (review P0-4)
+      // a typed zone is no IANA zone: the report uses the chart's stored offset
       tz: c.tzZone == 'manual' ? null : c.tzZone,
       offsetS: c.utcOffsetS,
       ayanamsa: p.ayanamsa,
@@ -230,12 +244,8 @@ class _ReportBuilderState extends State<ReportBuilder> {
       if (how == 'print') {
         final f = File('${(await getTemporaryDirectory()).path}/$_fileName');
         await f.writeAsBytes(b, flush: true);
-        final (cmd, args) = switch (defaultTargetPlatform) {
-          TargetPlatform.macOS => ('open', [f.path]),
-          TargetPlatform.windows => ('powershell', ['-NoProfile', '-Command', 'Start-Process', '-FilePath', f.path, '-Verb', 'Print']),
-          _ => ('xdg-open', [f.path]),
-        };
-        await Process.run(cmd, args);
+        final (cmd, args, env) = printCommand(defaultTargetPlatform, f.path);
+        await Process.run(cmd, args, environment: env);
         m.showSnackBar(SnackBar(content: Text(l.reportPrintOpened)));
         return;
       }

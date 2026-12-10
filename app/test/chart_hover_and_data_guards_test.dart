@@ -194,11 +194,11 @@ void main() {
     }
   });
 
-  testWidgets('G22: icon buttons labelled (tooltip and semantics); F11 presents; header in D°M′; year chip a word',
+  testWidgets('icon buttons labelled (tooltip and semantics); F11 presents; header in D°M′; year chip a word',
       variant: _mac, (t) async {
     final ws = await _open(t);
     for (final label in ['Inspector', 'Layout', 'Present']) {
-      expect(find.text(label), findsWidgets, reason: label); // labelled, the key in the tooltip (UX r2 F-8)
+      expect(find.text(label), findsWidgets, reason: label); // labelled, the key in the tooltip
     }
     expect(find.byTooltip('Display and language'), findsOneWidget); // ⚙ is icon-only
     expect(find.bySemanticsLabel(RegExp('Display and language')), findsWidgets);
@@ -246,7 +246,7 @@ void main() {
     expect(find.textContaining('UTC+05:30'), findsNothing);
   });
 
-  testWidgets('P0-1: an edit in the database reaches the open chart; an option change never writes the stale copy '
+  testWidgets('an edit in the database reaches the open chart; an option change never writes the stale copy '
       'back nor un-trashes', variant: _mac, (t) async {
     final ws = await _open(t);
     final db = ws.db;
@@ -269,7 +269,7 @@ void main() {
     expect(db.get(id), isNull);
   });
 
-  testWidgets('P0-2: no option change while the birth form is docked; a second form cancels the first', variant: _mac,
+  testWidgets('no option change while the birth form is docked; a second form cancels the first', variant: _mac,
       (t) async {
     final ws = await _open(t);
     final db = ws.db;
@@ -287,7 +287,7 @@ void main() {
     expect(ws.open.contains(draft), isFalse);
   });
 
-  testWidgets('P1: birth_local without seconds or with a zone opens; the database path keys the workspace',
+  testWidgets('birth_local without seconds or with a zone opens; the database path keys the workspace',
       variant: _mac, (t) async {
     final db = ChartDb.memory()
       ..save(ChartRecord.fromJson(sampleChart().toJson()..['birth_local'] = '1984-03-12T06:40'));
@@ -297,7 +297,7 @@ void main() {
     expect(t.widget<Workspace>(find.byType(Workspace)).key, const ValueKey('test.db'));
   });
 
-  testWidgets('P1: Delete in the database search field deletes a character, not the chart', variant: _mac, (t) async {
+  testWidgets('Delete in the database search field deletes a character, not the chart', variant: _mac, (t) async {
     final ws = await _open(t);
     ws.openDatabase();
     await t.pumpAndSettle();
@@ -309,7 +309,7 @@ void main() {
     expect(ws.db.list(), hasLength(1));
   });
 
-  testWidgets('P1: one compute per chart and moment, however often the workspace rebuilds', variant: _mac, (t) async {
+  testWidgets('one compute per chart and moment, however often the workspace rebuilds', variant: _mac, (t) async {
     final e = _Counting();
     final ws = await _open(t, engine: e);
     final n = e.computes;

@@ -17,7 +17,7 @@ dependencies:
   flutter_rust_bridge: 2.13.0
   # Chart database: FFI SQLite with a bundled, current SQLite (FTS5) on every platform, sync API (see lib/data/db.dart).
   sqlite3: ^3.9.3
-  # Where kundli.db and the atlas copy live.
+  # Where phalit.db and the atlas copy live.
   path_provider: ^2.1.6
   # .kundli.json import/export: open + save dialogs on Windows, macOS and Android (Android save via SAF).
   file_picker: ^13.5.0

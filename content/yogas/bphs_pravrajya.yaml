@@ -2,7 +2,7 @@
 # Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
 - id: pravrajya_79_6
   name: 'Pravrajya: Moon-sign lord unaspected, aspecting Saturn (79.6)'
-  name_hi: 'प्रव्रज्या: चन्द्र राशि का स्वामी दृष्टि-रहित, शनि पर दृष्टि (79.6)'
+  name_hi: 'प्रव्रज्या: चंद्र राशि का स्वामी दृष्टि-रहित, शनि पर दृष्टि (79.6)'
   category: pravrajya
   classical: true
   tier: primary
@@ -23,12 +23,12 @@
   - {book: Brihat Parashara Hora Shastra, ref: '79.6'}
   text: Formed when the Moon-sign lord, itself free of aspects, casts its aspect on Saturn; whichever of the pair is stronger
     fixes the type of renunciate.
-  text_hi: तब बनता है जब चन्द्र राशि का स्वामी, स्वयं किसी भी दृष्टि से मुक्त रहते हुए, शनि पर दृष्टि डाले; इन दोनों में जो
+  text_hi: तब बनता है जब चंद्र राशि का स्वामी, स्वयं किसी भी दृष्टि से मुक्त रहते हुए, शनि पर दृष्टि डाले; इन दोनों में जो
     अधिक बलवान हो, वह संन्यासी का प्रकार निर्धारित करता है।
   hi_status: draft
 - id: pravrajya_79_7
   name: 'Pravrajya: weak Moon-sign lord aspected only by Saturn (79.7)'
-  name_hi: 'प्रव्रज्या: निर्बल चन्द्र राशि स्वामी पर केवल शनि की दृष्टि (79.7)'
+  name_hi: 'प्रव्रज्या: निर्बल चंद्र राशि स्वामी पर केवल शनि की दृष्टि (79.7)'
   category: pravrajya
   classical: true
   tier: primary
@@ -48,6 +48,6 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '79.7'}
   text: Formed when a weak Moon-sign lord receives an aspect from Saturn and from no other planet.
-  text_hi: तब बनता है जब निर्बल चन्द्र राशि स्वामी पर शनि की दृष्टि हो और किसी अन्य ग्रह की दृष्टि न हो।
+  text_hi: तब बनता है जब निर्बल चंद्र राशि स्वामी पर शनि की दृष्टि हो और किसी अन्य ग्रह की दृष्टि न हो।
   hi_status: draft
   note: to confirm

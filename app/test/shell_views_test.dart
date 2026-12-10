@@ -83,7 +83,7 @@ void main() {
       expect(find.byType(hosted[v]!), findsWidgets, reason: v.name);
       expect(find.textContaining('Not wired yet'), findsNothing);
       expect(find.textContaining('Cannot compute'), findsNothing, reason: v.name);
-      // Classic strength was blank in the audit (P1-15): the table must be there, not a progress bar
+      // Classic strength once showed nothing: the table must be there, not a progress bar
       if (v == ViewId.strength) expect(find.byType(DenseTable), findsWidgets);
     }
   });

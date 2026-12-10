@@ -1,5 +1,5 @@
 Name,Date,Time,Place,Lat,Lon,TZ,Gender,Notes,Tags
-Test Native A,1971-04-09,14:20,Bangalore,12.9833,77.5833,+05:30,m,"synthetic, example 1",book;example
+Sample Native,2001-06-15,10:45,Bangalore,12.9833,77.5833,+05:30,m,"synthetic, example 1",sample;example
 "Quote ""Q"" Test",1950-07-04,18:45:00,"New York, USA",40.7128,-74.006,America/New_York,F,"two
 lines",
 Sydney DST,1985-01-12,04:05,Sydney,-33.8688,151.2093,UTC+11:00,,,

@@ -2,7 +2,7 @@
 # Every rule carries hi_status: draft until reviewed; the app and reports should label them "draft translation".
 - id: dvigraha_sun_moon
   name: Sun-Moon conjunction (dvigraha)
-  name_hi: सूर्य-चन्द्र युति (द्विग्रह)
+  name_hi: सूर्य-चंद्र युति (द्विग्रह)
   category: dvigraha
   classical: true
   tier: primary
@@ -18,7 +18,7 @@
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 203 (calls it Kuhu; Phaladeepika 6.57 uses Kuhu for another
       yoga)}
   text: 'Two-planet combination: Sun conjoined with Moon, counted by whole sign.'
-  text_hi: 'दो ग्रहों का योग: सूर्य की चन्द्र से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  text_hi: 'दो ग्रहों का योग: सूर्य की चंद्र से युति, संपूर्ण राशि के आधार पर गिनी गई।'
   hi_status: draft
 - id: dvigraha_sun_mars
   name: Sun-Mars conjunction (dvigraha)
@@ -112,7 +112,7 @@
   hi_status: draft
 - id: dvigraha_moon_mars
   name: Moon-Mars conjunction (dvigraha)
-  name_hi: चन्द्र-मंगल युति (द्विग्रह)
+  name_hi: चंद्र-मंगल युति (द्विग्रह)
   category: dvigraha
   classical: true
   tier: primary
@@ -126,11 +126,11 @@
   - {book: Brihat Jataka, ref: '14.2'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
   text: 'Two-planet combination: Moon conjoined with Mars, counted by whole sign.'
-  text_hi: 'दो ग्रहों का योग: चन्द्र की मंगल से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  text_hi: 'दो ग्रहों का योग: चंद्र की मंगल से युति, संपूर्ण राशि के आधार पर गिनी गई।'
   hi_status: draft
 - id: dvigraha_moon_mercury
   name: Moon-Mercury conjunction (dvigraha)
-  name_hi: चन्द्र-बुध युति (द्विग्रह)
+  name_hi: चंद्र-बुध युति (द्विग्रह)
   category: dvigraha
   classical: true
   tier: primary
@@ -144,11 +144,11 @@
   - {book: Brihat Jataka, ref: '14.2'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
   text: 'Two-planet combination: Moon conjoined with Mercury, counted by whole sign.'
-  text_hi: 'दो ग्रहों का योग: चन्द्र की बुध से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  text_hi: 'दो ग्रहों का योग: चंद्र की बुध से युति, संपूर्ण राशि के आधार पर गिनी गई।'
   hi_status: draft
 - id: dvigraha_moon_jupiter
   name: Moon-Jupiter conjunction (dvigraha)
-  name_hi: चन्द्र-गुरु युति (द्विग्रह)
+  name_hi: चंद्र-गुरु युति (द्विग्रह)
   category: dvigraha
   classical: true
   tier: primary
@@ -162,11 +162,11 @@
   - {book: Brihat Jataka, ref: '14.2'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
   text: 'Two-planet combination: Moon conjoined with Jupiter, counted by whole sign.'
-  text_hi: 'दो ग्रहों का योग: चन्द्र की गुरु से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  text_hi: 'दो ग्रहों का योग: चंद्र की गुरु से युति, संपूर्ण राशि के आधार पर गिनी गई।'
   hi_status: draft
 - id: dvigraha_moon_venus
   name: Moon-Venus conjunction (dvigraha)
-  name_hi: चन्द्र-शुक्र युति (द्विग्रह)
+  name_hi: चंद्र-शुक्र युति (द्विग्रह)
   category: dvigraha
   classical: true
   tier: primary
@@ -180,11 +180,11 @@
   - {book: Brihat Jataka, ref: '14.2'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
   text: 'Two-planet combination: Moon conjoined with Venus, counted by whole sign.'
-  text_hi: 'दो ग्रहों का योग: चन्द्र की शुक्र से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  text_hi: 'दो ग्रहों का योग: चंद्र की शुक्र से युति, संपूर्ण राशि के आधार पर गिनी गई।'
   hi_status: draft
 - id: dvigraha_moon_saturn
   name: Moon-Saturn conjunction (dvigraha)
-  name_hi: चन्द्र-शनि युति (द्विग्रह)
+  name_hi: चंद्र-शनि युति (द्विग्रह)
   category: dvigraha
   classical: true
   tier: primary
@@ -198,7 +198,7 @@
   - {book: Brihat Jataka, ref: '14.2'}
   - {book: 'Adawal, Encyclopedia of Vedic Astrology: Yogas', ref: p. 71}
   text: 'Two-planet combination: Moon conjoined with Saturn, counted by whole sign.'
-  text_hi: 'दो ग्रहों का योग: चन्द्र की शनि से युति, संपूर्ण राशि के आधार पर गिनी गई।'
+  text_hi: 'दो ग्रहों का योग: चंद्र की शनि से युति, संपूर्ण राशि के आधार पर गिनी गई।'
   hi_status: draft
 - id: dvigraha_mars_mercury
   name: Mars-Mercury conjunction (dvigraha)

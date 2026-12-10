@@ -1,4 +1,4 @@
-// Spike sample report: English, Hindi and Tamil with hard conjuncts, a planet table, a South Indian chart.
+// Sample report: English, Hindi and Tamil with hard conjuncts, a planet table, a South Indian chart.
 #set document(title: "Sample Kundli Report", author: "Acharya Demo Jyotish")
 #set text(font: ("Noto Serif", "Noto Sans Devanagari", "Noto Sans Tamil"), size: 10.5pt)
 #set par(justify: true)

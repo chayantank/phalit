@@ -1,7 +1,7 @@
 use super::*;
 use typst::layout::{Frame, FrameItem};
 
-/// The fixed test chart (the spike chart): 2000-01-01 12:00 UT, Bengaluru.
+/// The fixed test chart: 2000-01-01 12:00 UT, Bengaluru.
 pub fn spec(model: &str, lang: &str) -> Spec {
     Spec {
         lang: lang.into(), chart_style: "north".into(), serif: false, include_sensitive: false, include_broad: false,
@@ -106,12 +106,18 @@ fn hindi_report_is_hindi_without_developer_text() {
     for preset in ["brief", "technical"] {
         let r = build(spec(preset, "hi")).unwrap();
         let deva = |s: &str| s.chars().any(|c| ('\u{900}'..='\u{97f}').contains(&c));
-        assert!(!r.yogas.is_empty() && r.yogas.iter().all(|y| !y.english && deva(&y.name) && deva(&y.text)), "name_hi/text_hi");
+        assert!(
+            !r.yogas.is_empty() && r.yogas.iter().all(|y| !y.english && deva(&y.name) && deva(&y.text)),
+            "name_hi/text_hi"
+        );
         let (_, txt) = doc_text(&r);
         for bad in ["engine:", "ASSUMPTION", "pd_subha", "Yoga", "years", "whole sign"] {
             assert!(!txt.contains(bad), "{preset:?} hi has {bad:?}");
         }
-        assert!(txt.contains("प्रारूप"), "the draft translation is said");
+        assert!(!txt.contains("प्रारूप"), "no draft notice by default");
+        let mut on = spec(preset, "hi");
+        on.draft_notice = true;
+        assert!(doc_text(&build(on).unwrap()).1.contains("प्रारूप"), "the draft notice when asked for");
     }
     let (_, brief) = doc_text(&build(spec("brief", "en")).unwrap());
     assert!(!brief.contains("engine") && brief.contains("Calculation: Lahiri"), "no version line in the client brief");
@@ -124,7 +130,13 @@ fn dasha_dates_are_local_dmy_and_spans_in_y_m_d() {
     assert_eq!(r.dashas.zone, "IST");
     let all: Vec<&Period> = r.dashas.periods.iter().flat_map(|m| std::iter::once(m).chain(&m.sub)).collect();
     // a boundary after 18:30 UT is the next day in India: the report gives the IST date
-    let late = all.iter().find(|p| { let h = (p.start_jd + 0.5).fract() * 24.0; h > 18.6 && h < 23.9 }).expect("a late-UT boundary");
+    let late = all
+        .iter()
+        .find(|p| {
+            let h = (p.start_jd + 0.5).fract() * 24.0;
+            h > 18.6 && h < 23.9
+        })
+        .expect("a late-UT boundary");
     let (y, m, d, ..) = atlas::ymdhms(atlas::utc_from_jd(late.start_jd) + 19800);
     assert_eq!(late.start, format!("{d:02}-{m:02}-{y:04}"));
     assert!(all.iter().all(|p| p.end.len() == 10 && p.end.as_bytes()[2] == b'-' && p.end.as_bytes()[5] == b'-'));
@@ -137,23 +149,38 @@ fn dasha_dates_are_local_dmy_and_spans_in_y_m_d() {
 
 #[test]
 fn zone_labels_and_citations_as_the_app_shows_them() {
-    for (name, off, want) in [("Asia/Kolkata (IST)", 19800, "IST"), ("Asia/Kolkata (+0630)", 23400, "UTC+06:30"),
-        ("LMT (place longitude)", 18000, "LMT"), ("Indian Standard Time", 19800, "IST"),
-        ("Bombay Time (municipal clocks)", 17000, "Bombay Time"), ("Europe/Paris", 3600, "UTC+01:00")] {
+    for (name, off, want) in [
+        ("Asia/Kolkata (IST)", 19800, "IST"),
+        ("Asia/Kolkata (+0630)", 23400, "UTC+06:30"),
+        ("LMT (place longitude)", 18000, "LMT"),
+        ("Indian Standard Time", 19800, "IST"),
+        ("Bombay Time (municipal clocks)", 17000, "Bombay Time"),
+        ("Europe/Paris", 3600, "UTC+01:00"),
+    ] {
         assert_eq!(zone_abbr(name, off), want, "{name}");
     }
     assert_eq!(citation("Brihat Parashara Hora Shastra", "75.1-2"), "Brihat Parashara Hora Shastra 75.1-2");
     assert_eq!(citation("Phaladeepika", "6.5 (nodes: ASSUMPTION, to confirm)"), "Phaladeepika 6.5");
     assert_eq!(citation("Brihat Samhita", "68.1-2 (69.1-2 in Iyer's translation)"), "Brihat Samhita 68.1-2");
-    assert_eq!(citation("Brihat Parashara Hora Shastra (Mishra numbering)", "32.13"), "Brihat Parashara Hora Shastra (Mishra numbering) 32.13");
+    assert_eq!(
+        citation("Brihat Parashara Hora Shastra (Mishra numbering)", "32.13"),
+        "Brihat Parashara Hora Shastra (Mishra numbering) 32.13"
+    );
     assert_eq!(citation("B.V. Raman, Hindu Predictive Astrology", "ch. XIX p. 91"), "B.V. Raman ch. XIX p. 91");
     assert_eq!(citation("Adawal, Encyclopedia of Vedic Astrology: Yogas", "p. 94 (6.21)"), "Adawal p. 94 (6.21)");
 }
 
 /// A synthetic partner (not a real person): 1998-06-15 05:00 UT, Pune.
 pub fn partner() -> Partner {
-    Partner { name: "Demo Partner".into(), birth_local: "15-06-1998 10:30 IST".into(), place: "Pune, Maharashtra".into(),
-              sex: Some("female".into()), jd_ut: engine_rs::julday(1998, 6, 15, 5.0), lat: 18.52, lon: 73.86 }
+    Partner {
+        name: "Demo Partner".into(),
+        birth_local: "15-06-1998 10:30 IST".into(),
+        place: "Pune, Maharashtra".into(),
+        sex: Some("female".into()),
+        jd_ut: engine_rs::julday(1998, 6, 15, 5.0),
+        lat: 18.52,
+        lon: 73.86,
+    }
 }
 
 #[test]
@@ -175,7 +202,9 @@ fn every_model_renders_in_english_and_hindi_with_each_page() {
         s.pages = PAGES.iter().map(|p| p.to_string()).collect();
         (s.father, s.mother, s.gotra) = ("पिता नाम".into(), "माता नाम".into(), "कश्यप".into());
         let (_, txt) = doc_text(&build(s).unwrap());
-        for k in ["avakhada", "panchang", "father", "gotra", "koota", "notes", "chandra", "bhava_chalit", "sandhi_start"] {
+        for k in
+            ["avakhada", "panchang", "father", "gotra", "koota", "notes", "chandra", "bhava_chalit", "sandhi_start"]
+        {
             assert!(txt.contains(&label(k, "hi")), "{paper} {theme}: {k}");
         }
         assert!(txt.contains("कश्यप"));
@@ -184,7 +213,11 @@ fn every_model_renders_in_english_and_hindi_with_each_page() {
 
 #[test]
 fn spec_is_checked() {
-    let bad = |f: &dyn Fn(&mut Spec)| { let mut s = spec("brief", "en"); f(&mut s); build(s).is_err() };
+    let bad = |f: &dyn Fn(&mut Spec)| {
+        let mut s = spec("brief", "en");
+        f(&mut s);
+        build(s).is_err()
+    };
     assert!(bad(&|s| s.pages.push("nonsense".into())));
     assert!(bad(&|s| s.model = "x".into()));
     assert!(bad(&|s| s.paper = "a3".into()));
@@ -203,9 +236,14 @@ fn match_page_follows_the_engine() {
     assert_eq!(m.total, m.kootas.iter().map(|k| k.points).sum::<f64>());
     assert!(m.kootas.iter().all(|k| k.points <= k.max));
     // the same answer as the engine called directly with the two charts
-    let sc = |jd, lat, lon| { let c = engine_rs::chart(jd, lat, lon, engine_rs::Ayanamsa::Lahiri).unwrap();
+    let sc = |jd, lat, lon| {
+        let c = engine_rs::chart(jd, lat, lon, engine_rs::Ayanamsa::Lahiri).unwrap();
         let p = |l: f64| engine_rs::jaimini::Pos { sign: (l / 30.0) as usize % 12, deg: l.rem_euclid(30.0) };
-        engine_rs::jaimini::SChart { lagna: p(c.cusps[0].lon), planets: c.planets.iter().map(|b| (b.name, p(b.lon))).collect() } };
+        engine_rs::jaimini::SChart {
+            lagna: p(c.cusps[0].lon),
+            planets: c.planets.iter().map(|b| (b.name, p(b.lon))).collect(),
+        }
+    };
     let p = partner();
     let e = engine_rs::matchmaking::match_charts(&sc(r.spec.jd_ut, 13.0, 77.58), &sc(p.jd_ut, p.lat, p.lon));
     assert_eq!(e.total, m.total);
@@ -225,7 +263,10 @@ fn round1b_pdf_nits() {
     let (_, txt) = doc_text(&r);
     assert!(!txt.contains("(PD "), "PD spelled out in titles");
     // mean nodes are not marked retrograde
-    assert!(!txt.contains("राहु व") && txt.contains("शनि व") == r.planets[6].retro, "℞ as on screen: the letter after the name");
+    assert!(
+        !txt.contains("राहु व") && txt.contains("शनि व") == r.planets[6].retro,
+        "℞ as on screen: the letter after the name"
+    );
     // the client list opens with what is good
     let b = build(spec("brief", "en")).unwrap();
     let first_bad = b.key_yogas.iter().position(|y| y.affliction).unwrap_or(b.key_yogas.len());
@@ -234,11 +275,13 @@ fn round1b_pdf_nits() {
 
 /// A glyph the bundled fonts lack (Typst's .notdef, id 0: a box in the PDF).
 fn tofu(f: &Frame) -> Vec<String> {
-    f.items().flat_map(|(_, it)| match it {
-        FrameItem::Group(g) => tofu(&g.frame),
-        FrameItem::Text(t) if t.glyphs.iter().any(|g| g.id == 0) => vec![t.text.to_string()],
-        _ => vec![],
-    }).collect()
+    f.items()
+        .flat_map(|(_, it)| match it {
+            FrameItem::Group(g) => tofu(&g.frame),
+            FrameItem::Text(t) if t.glyphs.iter().any(|g| g.id == 0) => vec![t.text.to_string()],
+            _ => vec![],
+        })
+        .collect()
 }
 
 #[test]
@@ -282,7 +325,7 @@ fn typed_zone_prints_dates_on_its_offset() {
 
 #[test]
 fn shadbala_ashtakavarga_and_yogas_follow_the_charts_ayanamsa_and_node() {
-    use engine_rs::{ashtakavarga as av, shadbala as sb, Ayanamsa};
+    use engine_rs::{Ayanamsa, ashtakavarga as av, shadbala as sb};
     let a = build(spec("technical", "en")).unwrap();
     let mut s = spec("technical", "en");
     (s.ayanamsa, s.true_node) = ("raman".into(), true);
@@ -295,7 +338,11 @@ fn shadbala_ashtakavarga_and_yogas_follow_the_charts_ayanamsa_and_node() {
     assert_ne!(a.shadbala[0].total, b.shadbala[0].total, "Raman moves the Sun's sthana and kala parts");
     let prov = |r: &Report, k: &str| r.provenance.items.iter().find(|x| x.0 == k).unwrap().2.clone();
     assert!(prov(&b, "shadbala").contains("Raman") && prov(&b, "ashtakavarga").contains("Raman"));
-    assert_eq!(prov(&a, "shadbala"), "BPHS 27; Lahiri; cheshta by Surya Siddhanta", "the default text as before");
+    assert_eq!(
+        prov(&a, "shadbala"),
+        "Brihat Parashara Hora Shastra 27; Lahiri; cheshta by Surya Siddhanta",
+        "the default text as before"
+    );
 }
 
 #[test]
@@ -309,10 +356,14 @@ fn bhava_chalit_page_places_planets_by_sripati_bhava() {
             let (m, sd) = engine_rs::shadbala::sripati(s.jd_ut, s.lat, s.lon, engine_rs::Ayanamsa::Lahiri).unwrap();
             assert_eq!((ch.madhyas.as_slice(), ch.sandhis.as_slice(), ch.bhavas[0]), (m.as_slice(), sd.as_slice(), 1));
             assert_eq!(ch.madhya_signs[0], r.lagna.sign);
-            for (i, p) in r.planets.iter().enumerate() { assert_eq!(ch.bhavas[i + 1], engine_rs::shadbala::bhava_of(p.lon, &sd)); }
+            for (i, p) in r.planets.iter().enumerate() {
+                assert_eq!(ch.bhavas[i + 1], engine_rs::shadbala::bhava_of(p.lon, &sd));
+            }
             let (pages, txt) = doc_text(&r);
             assert_eq!(pages, 1, "{lang} {style}");
-            for k in ["bhava_chalit", "madhya", "sandhi_start"] { assert!(txt.contains(&label(k, lang)), "{lang} {style}: {k}"); }
+            for k in ["bhava_chalit", "madhya", "sandhi_start"] {
+                assert!(txt.contains(&label(k, lang)), "{lang} {style}: {k}");
+            }
         }
     }
     assert!(build(spec("brief", "en")).unwrap().bhava_chalit.is_none(), "computed only for its page");
@@ -321,15 +372,34 @@ fn bhava_chalit_page_places_planets_by_sripati_bhava() {
 /// The text of each page, whitespace removed (Typst splits runs where fonts change).
 fn page_texts(r: &Report) -> Vec<String> {
     let doc = report_world(r).unwrap().compile().unwrap();
-    doc.pages().iter().map(|p| { let mut s = String::new(); text(&p.frame, &mut s); s.split_whitespace().collect() }).collect()
+    doc.pages()
+        .iter()
+        .map(|p| {
+            let mut s = String::new();
+            text(&p.frame, &mut s);
+            s.split_whitespace().collect()
+        })
+        .collect()
 }
-fn has(page: &str, want: &str) -> bool { page.contains(&want.split_whitespace().collect::<String>()) }
+fn has(page: &str, want: &str) -> bool {
+    page.contains(&want.split_whitespace().collect::<String>())
+}
 
 /// The test spec with only a practice name (blank = none at all): no other field, no logo, no closing block.
 fn practice(model: &str, lang: &str, name: &str) -> Spec {
-    Spec { practice_name: name.into(), practice_title: "".into(), practice_name_hi: "".into(), practice_title_hi: "".into(),
-           practice_phone: "".into(), practice_email: "".into(), practice_website: "".into(), practice_address: "".into(),
-           practice_logo: vec![], prepared_by: false, ..spec(model, lang) }
+    Spec {
+        practice_name: name.into(),
+        practice_title: "".into(),
+        practice_name_hi: "".into(),
+        practice_title_hi: "".into(),
+        practice_phone: "".into(),
+        practice_email: "".into(),
+        practice_website: "".into(),
+        practice_address: "".into(),
+        practice_logo: vec![],
+        prepared_by: false,
+        ..spec(model, lang)
+    }
 }
 
 #[test]
@@ -340,13 +410,21 @@ fn letterhead_running_header_footer_and_closing_with_every_field() {
         let p = page_texts(&build(s).unwrap());
         let n = p.len();
         assert!(n >= 3, "{paper}");
-        for want in ["Acharya Demo Jyotish", "Jyotish Acharya", "+91 00000 00000 · demo@example.invalid · example.invalid",
-                     "Demo Nagar, Jaipur", &format!("Page 1 of {n}"), "Report date: 07-12-2026"] {
+        for want in [
+            "Acharya Demo Jyotish",
+            "Jyotish Acharya",
+            "+91 00000 00000 · demo@example.invalid · example.invalid",
+            "Demo Nagar, Jaipur",
+            &format!("Page 1 of {n}"),
+            "Report date: 07-12-2026",
+        ] {
             assert!(has(&p[0], want), "{paper} page 1: {want}");
         }
         for (i, page) in p.iter().enumerate().skip(1) {
             assert!(has(page, "Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000"), "{paper} footer {i}");
-            assert!(has(page, &format!("Page {} of {n}", i + 1)) && has(page, "© GeoNames") && !has(page, "Demo Nagar"));
+            assert!(
+                has(page, &format!("Page {} of {n}", i + 1)) && has(page, "© GeoNames") && !has(page, "Demo Nagar")
+            );
         }
         assert!(has(&p[n - 1], "Prepared by Acharya Demo Jyotish, Jyotish Acharya"), "{paper}: closing block");
     }
@@ -356,7 +434,10 @@ fn letterhead_running_header_footer_and_closing_with_every_field() {
 fn practice_with_only_a_name_and_with_none() {
     let p = page_texts(&build(practice("brief", "en", "Acharya Demo Jyotish")).unwrap());
     assert!(has(&p[0], "Acharya Demo Jyotish") && !p.iter().any(|x| x.contains("··")));
-    assert!(p.iter().skip(1).all(|x| has(x, "Acharya Demo Jyotish") && !x.contains("Jyotish·")), "the name alone in the footer");
+    assert!(
+        p.iter().skip(1).all(|x| has(x, "Acharya Demo Jyotish") && !x.contains("Jyotish·")),
+        "the name alone in the footer"
+    );
     assert!(!p.iter().any(|x| has(x, "Prepared by")));
     // no practice at all: the report still has its title, page numbers, date and attribution
     for lang in ["en", "hi"] {
@@ -377,7 +458,11 @@ fn practice_with_only_a_name_and_with_none() {
 fn hindi_reports_use_the_hindi_name_and_title_when_given() {
     let p = page_texts(&build(spec("brief", "hi")).unwrap());
     let n = p.len();
-    assert!(has(&p[0], "आचार्य डेमो ज्योतिष") && has(&p[0], "ज्योतिषाचार्य") && !p.iter().any(|x| has(x, "Acharya Demo Jyotish")));
+    assert!(
+        has(&p[0], "आचार्य डेमो ज्योतिष")
+            && has(&p[0], "ज्योतिषाचार्य")
+            && !p.iter().any(|x| has(x, "Acharya Demo Jyotish"))
+    );
     assert!(has(&p[0], &format!("पृष्ठ 1 / {n}")) && has(&p[n - 1], "तैयारकर्ता: आचार्य डेमो ज्योतिष, ज्योतिषाचार्य"));
     // no Hindi name: the English one
     let mut s = spec("brief", "hi");
@@ -392,11 +477,13 @@ fn hindi_reports_use_the_hindi_name_and_title_when_given() {
 
 /// The right edge of the furthest text on a frame (groups offset; the templates do not scale text).
 fn max_right(f: &Frame, x0: f64) -> f64 {
-    f.items().map(|(pos, it)| match it {
-        FrameItem::Group(g) => max_right(&g.frame, x0 + pos.x.to_pt()),
-        FrameItem::Text(t) => x0 + pos.x.to_pt() + t.width().to_pt(),
-        _ => 0.0,
-    }).fold(0.0, f64::max)
+    f.items()
+        .map(|(pos, it)| match it {
+            FrameItem::Group(g) => max_right(&g.frame, x0 + pos.x.to_pt()),
+            FrameItem::Text(t) => x0 + pos.x.to_pt() + t.width().to_pt(),
+            _ => 0.0,
+        })
+        .fold(0.0, f64::max)
 }
 
 #[test]
@@ -404,15 +491,21 @@ fn long_practice_names_wrap_inside_the_page() {
     for (lang, paper) in [("en", "a4"), ("hi", "a5"), ("en", "a5")] {
         let mut s = spec("brief", lang);
         s.paper = paper.into();
-        s.practice_name = "Acharya Demo Jyotish Kendra and Research Institute of Vedic Astrology, Vastu and Gemmology".into();
+        s.practice_name =
+            "Acharya Demo Jyotish Kendra and Research Institute of Vedic Astrology, Vastu and Gemmology".into();
         s.practice_name_hi = "आचार्य डेमो ज्योतिष केंद्र एवं वैदिक ज्योतिष, वास्तु तथा रत्न विज्ञान अनुसंधान संस्थान".into();
-        s.practice_title = "Jyotish Acharya, Jyotish Visharad, M.A. (Jyotish), Member of the Demo Council of Astrologers".into();
-        s.practice_address = "Plot 0, Demo Colony, Near the Demo Temple, Demo Nagar, Jaipur, Rajasthan 000000, India".into();
+        s.practice_title =
+            "Jyotish Acharya, Jyotish Visharad, M.A. (Jyotish), Member of the Demo Council of Astrologers".into();
+        s.practice_address =
+            "Plot 0, Demo Colony, Near the Demo Temple, Demo Nagar, Jaipur, Rajasthan 000000, India".into();
         let doc = report_world(&build(s).unwrap()).unwrap().compile().unwrap();
         for p in doc.pages() {
             let m = if paper == "a5" { 1.2 } else { 1.8 } / 2.54 * 72.0;
             // 2.5 pt: a justified line's run can end a hair past the margin (Typst hangs a closing comma into it)
-            assert!(max_right(&p.frame, 0.0) <= p.frame.width().to_pt() - m + 2.5, "{lang} {paper}: text past the margin");
+            assert!(
+                max_right(&p.frame, 0.0) <= p.frame.width().to_pt() - m + 2.5,
+                "{lang} {paper}: text past the margin"
+            );
         }
     }
 }
@@ -454,7 +547,9 @@ fn signature_image_replaces_the_line() {
 /// A placeholder wordmark (no name in it): a wide SVG, or a wide PNG drawn by Typst.
 const WORDMARK_SVG: &[u8] = br##"<svg xmlns="http://www.w3.org/2000/svg" width="300" height="60"><rect width="300" height="60" fill="#7a1f1f"/><circle cx="30" cy="30" r="20" fill="#f3e6e6"/></svg>"##;
 fn wordmark_png(width: f64) -> Vec<u8> {
-    let src = format!("#set page(width: {width}pt, height: 60pt, margin: 0pt, fill: rgb(\"#7a1f1f\"))\n#circle(radius: 20pt, fill: white)");
+    let src = format!(
+        "#set page(width: {width}pt, height: 60pt, margin: 0pt, fill: rgb(\"#7a1f1f\"))\n#circle(radius: 20pt, fill: white)"
+    );
     let doc = ReportWorld::new(src, vec![]).compile().unwrap();
     let opts = typst_render::RenderOptions { pixel_per_pt: typst::utils::Scalar::new(1.0), render_bleed: false };
     typst_render::render(&doc.pages()[0], &opts).encode_png().unwrap()
@@ -474,14 +569,22 @@ fn images(f: &Frame, out: &mut Vec<(f64, f64)>) {
 #[test]
 fn wordmark_replaces_logo_and_name_in_the_first_page_letterhead() {
     let mm = 72.0 / 25.4;
-    for (lang, paper, bw, mark) in [("en", "a4", false, WORDMARK_SVG.to_vec()), ("hi", "a5", true, wordmark_png(300.0)),
-                                    ("en", "us-letter", true, wordmark_png(300.0)), ("hi", "a4", false, WORDMARK_SVG.to_vec())] {
+    for (lang, paper, bw, mark) in [
+        ("en", "a4", false, WORDMARK_SVG.to_vec()),
+        ("hi", "a5", true, wordmark_png(300.0)),
+        ("en", "us-letter", true, wordmark_png(300.0)),
+        ("hi", "a4", false, WORDMARK_SVG.to_vec()),
+    ] {
         let mut s = spec("brief", lang);
         (s.paper, s.bw, s.practice_wordmark) = (paper.into(), bw, mark);
         let r = build(s).unwrap();
         assert!(r.has_wordmark && render(&r).unwrap().starts_with(b"%PDF-"));
         let p = page_texts(&r);
-        let (name, title) = if lang == "hi" { ("आचार्य डेमो ज्योतिष", "ज्योतिषाचार्य") } else { ("Acharya Demo Jyotish", "Jyotish Acharya") };
+        let (name, title) = if lang == "hi" {
+            ("आचार्य डेमो ज्योतिष", "ज्योतिषाचार्य")
+        } else {
+            ("Acharya Demo Jyotish", "Jyotish Acharya")
+        };
         assert!(!has(&p[0], name), "{lang} {paper}: the name is in the wordmark, not printed again");
         for want in [title, "+91 00000 00000 · demo@example.invalid · example.invalid", "Demo Nagar, Jaipur"] {
             assert!(has(&p[0], want), "{lang} {paper}: {want} under the wordmark");
@@ -513,12 +616,32 @@ fn wordmark_replaces_logo_and_name_in_the_first_page_letterhead() {
 fn phal_chart() -> (engine_rs::rules::RChart, Vec<engine_rs::dasha::Period>) {
     use engine_rs::{dasha::Period, jaimini::Pos};
     let at = |sign, deg| Pos { sign, deg };
-    let planets = [("sun", 9), ("moon", 6), ("mars", 4), ("mercury", 8), ("jupiter", 3), ("venus", 10), ("saturn", 0), ("rahu", 2), ("ketu", 8)];
-    let rc = engine_rs::rules::RChart { lagna: Some(at(0, 10.0)),
-        planets: planets.iter().map(|&(p, s)| (engine_rs::PLANETS.iter().find(|x| **x == p).copied().unwrap(), at(s, 15.0), Some(1.0))).collect(),
-        ..Default::default() };
+    let planets = [
+        ("sun", 9),
+        ("moon", 6),
+        ("mars", 4),
+        ("mercury", 8),
+        ("jupiter", 3),
+        ("venus", 10),
+        ("saturn", 0),
+        ("rahu", 2),
+        ("ketu", 8),
+    ];
+    let rc = engine_rs::rules::RChart {
+        lagna: Some(at(0, 10.0)),
+        planets: planets
+            .iter()
+            .map(|&(p, s)| (engine_rs::PLANETS.iter().find(|x| **x == p).copied().unwrap(), at(s, 15.0), Some(1.0)))
+            .collect(),
+        ..Default::default()
+    };
     let p = |lord, start: f64, end: f64, sub| Period { lord, level: 0, years: 0.0, start_jd: start, end_jd: end, sub };
-    let antars = vec![p("jupiter", 0.0, 10.0, vec![]), p("saturn", 10.0, 20.0, vec![]), p("mercury", 20.0, 30.0, vec![]), p("ketu", 30.0, 40.0, vec![])];
+    let antars = vec![
+        p("jupiter", 0.0, 10.0, vec![]),
+        p("saturn", 10.0, 20.0, vec![]),
+        p("mercury", 20.0, 30.0, vec![]),
+        p("ketu", 30.0, 40.0, vec![]),
+    ];
     (rc, vec![p("jupiter", 0.0, 40.0, antars), p("saturn", 40.0, 80.0, vec![p("saturn", 40.0, 80.0, vec![])])])
 }
 
@@ -527,36 +650,70 @@ fn phal_content_loads_and_a_synthetic_chart_fires_the_expected_readings() {
     assert_eq!(phal::phal_rules().len(), 1218, "content/phal entries");
     let (rc, periods) = phal_chart();
     let ph = phal::phal(&rc, &periods, 15.0, 2, &|jd| format!("d{jd}"), None).unwrap();
-    let ids = |kind: &str, who: &str| ph.groups.iter().filter(|g| g.kind == kind && (g.planet == who || who.is_empty()))
-        .flat_map(|g| g.readings.iter().map(|r| r.id.clone())).collect::<Vec<_>>();
+    let ids = |kind: &str, who: &str| {
+        ph.groups
+            .iter()
+            .filter(|g| g.kind == kind && (g.planet == who || who.is_empty()))
+            .flat_map(|g| g.readings.iter().map(|r| r.id.clone()))
+            .collect::<Vec<_>>()
+    };
     assert_eq!(ph.not_computable, 0);
     assert!(ids("lagna", "").contains(&"phal_lagna_aries".into()));
-    assert!(ids("planet", "sun").contains(&"phal_gb_sun_10".into()) && ids("planet", "sun").contains(&"phal_gr_sun_capricorn".into()));
+    assert!(
+        ids("planet", "sun").contains(&"phal_gb_sun_10".into())
+            && ids("planet", "sun").contains(&"phal_gr_sun_capricorn".into())
+    );
     assert!(ids("planet", "sun").iter().all(|i| i.starts_with("phal_gb_sun_") || i.starts_with("phal_gr_sun_")));
     let tenth = ph.groups.iter().find(|g| g.kind == "house" && g.house == 10).unwrap();
     assert_eq!((tenth.planet.as_str(), tenth.lord_house, tenth.sign), ("saturn", 1, 9));
     assert_eq!(tenth.intro.as_ref().unwrap().id, "phal_bk_10");
-    assert!(tenth.readings.iter().any(|r| r.id == "phal_bh_10_1") && tenth.readings.iter().all(|r| r.id.starts_with("phal_bh_10_")));
+    assert!(
+        tenth.readings.iter().any(|r| r.id == "phal_bh_10_1")
+            && tenth.readings.iter().all(|r| r.id.starts_with("phal_bh_10_"))
+    );
     // dasha: the Jupiter mahadasha (its general entry, well placed: exalted in a kendra), the running Saturn antardasha,
     // then the next two (Mercury, Ketu) without the intro
     let maha = ids("maha", "jupiter");
     assert!(maha.contains(&"phal_dm_jupiter_general".into()) && maha.contains(&"phal_dm_any_well_placed".into()));
     assert!(!maha.contains(&"phal_dm_any_ill_placed".into()) && maha.iter().all(|i| !i.starts_with("phal_dm_s")));
     let antar: Vec<_> = ph.groups.iter().filter(|g| g.kind == "antar").collect();
-    assert_eq!(antar.iter().map(|g| (g.maha.as_str(), g.planet.as_str(), g.current, g.intro.is_some())).collect::<Vec<_>>(),
-        [("jupiter", "saturn", true, true), ("jupiter", "mercury", false, false), ("jupiter", "ketu", false, false)]);
+    assert_eq!(
+        antar.iter().map(|g| (g.maha.as_str(), g.planet.as_str(), g.current, g.intro.is_some())).collect::<Vec<_>>(),
+        [("jupiter", "saturn", true, true), ("jupiter", "mercury", false, false), ("jupiter", "ketu", false, false)]
+    );
     assert_eq!((antar[0].start.as_str(), antar[0].end.as_str()), ("d10", "d20"));
     let a0: Vec<&str> = antar[0].readings.iter().map(|r| r.id.as_str()).collect();
-    assert!(a0.contains(&"phal_da_jupiter_saturn_general") && a0.iter().all(|i| i.starts_with("phal_da_jupiter_saturn_") || i.starts_with("phal_da_any_")),
-        "{a0:?}");
+    assert!(
+        a0.contains(&"phal_da_jupiter_saturn_general")
+            && a0.iter().all(|i| i.starts_with("phal_da_jupiter_saturn_") || i.starts_with("phal_da_any_")),
+        "{a0:?}"
+    );
     assert!(antar[1].readings.iter().any(|r| r.id == "phal_da_jupiter_mercury_general"));
     // every bound condition was evaluated: a placeholder never reaches the engine (it would fail as an unknown planet)
     for m in engine_rs::PLANETS {
         let (rc, _) = phal_chart();
-        let ps = vec![engine_rs::dasha::Period { lord: m, level: 0, years: 0.0, start_jd: 0.0, end_jd: 90.0,
-            sub: engine_rs::PLANETS.iter().enumerate().map(|(i, a)| engine_rs::dasha::Period { lord: a, level: 1, years: 0.0,
-                start_jd: i as f64 * 10.0, end_jd: i as f64 * 10.0 + 10.0, sub: vec![] }).collect() }];
-        for now in 0..9 { phal::phal(&rc, &ps, now as f64 * 10.0 + 5.0, 0, &|_| String::new(), None).unwrap(); }
+        let ps = vec![engine_rs::dasha::Period {
+            lord: m,
+            level: 0,
+            years: 0.0,
+            start_jd: 0.0,
+            end_jd: 90.0,
+            sub: engine_rs::PLANETS
+                .iter()
+                .enumerate()
+                .map(|(i, a)| engine_rs::dasha::Period {
+                    lord: a,
+                    level: 1,
+                    years: 0.0,
+                    start_jd: i as f64 * 10.0,
+                    end_jd: i as f64 * 10.0 + 10.0,
+                    sub: vec![],
+                })
+                .collect(),
+        }];
+        for now in 0..9 {
+            phal::phal(&rc, &ps, now as f64 * 10.0 + 5.0, 0, &|_| String::new(), None).unwrap();
+        }
     }
 }
 
@@ -589,8 +746,12 @@ fn phal_janma_nakshatra_by_the_moons_degree_with_its_pada() {
     assert_eq!(nk(&phal_chart_moon(1, 10.0)).0, 3);
     // every star, in its middle, fires exactly its own entry (and its sensitive companion), the same star as the
     // heading's (engine lords); at the first degree only the Aries boundaries above are float-exact (lon = degree)
-    let stars: Vec<String> = phal::phal_rules().iter().filter_map(|r| r["id"].as_str()).filter(|i| i.starts_with("phal_nk_") && !i.ends_with("_sens"))
-        .map(String::from).collect();
+    let stars: Vec<String> = phal::phal_rules()
+        .iter()
+        .filter_map(|r| r["id"].as_str())
+        .filter(|i| i.starts_with("phal_nk_") && !i.ends_with("_sens"))
+        .map(String::from)
+        .collect();
     for i in 0..27u8 {
         let l = (i as f64 + 0.5) * 40.0 / 3.0;
         let (n, _, got) = nk(&phal_chart_moon((l / 30.0) as usize, l % 30.0));
@@ -603,13 +764,19 @@ fn phal_janma_nakshatra_by_the_moons_degree_with_its_pada() {
 fn gochar_rows(rc: &engine_rs::rules::RChart, jd: f64) -> Vec<engine_rs::transits::Row> {
     let s = |p: &str| rc.planets.iter().find(|x| x.0 == p).unwrap().1.sign;
     let mut natal = [rc.lagna.unwrap().sign; 8];
-    for (i, p) in engine_rs::PLANETS[..7].iter().enumerate() { natal[i] = s(p) }
+    for (i, p) in engine_rs::PLANETS[..7].iter().enumerate() {
+        natal[i] = s(p)
+    }
     engine_rs::transits::transits(&natal, jd, engine_rs::Ayanamsa::Lahiri, false, "bphs", "pd").unwrap()
 }
 
 fn gochar(rc: &engine_rs::rules::RChart, jd: f64) -> Vec<phal::Group> {
-    phal::phal(rc, &[], jd, 0, &|jd| format!("d{jd:.2}"), Some((engine_rs::Ayanamsa::Lahiri, false))).unwrap()
-        .groups.into_iter().filter(|g| g.kind == "gochar").collect()
+    phal::phal(rc, &[], jd, 0, &|jd| format!("d{jd:.2}"), Some((engine_rs::Ayanamsa::Lahiri, false)))
+        .unwrap()
+        .groups
+        .into_iter()
+        .filter(|g| g.kind == "gochar")
+        .collect()
 }
 
 #[test]
@@ -617,8 +784,10 @@ fn phal_gochar_is_the_transits_from_the_moon_slow_planets_first() {
     let jd = engine_rs::julday(2026, 12, 7, 0.0);
     let rc = phal_chart().0;
     let (rows, gs) = (gochar_rows(&rc, jd), gochar(&rc, jd));
-    assert_eq!(gs.iter().map(|g| g.planet.as_str()).collect::<Vec<_>>(),
-        ["saturn", "rahu", "ketu", "jupiter", "sun", "moon", "mars", "mercury", "venus"]);
+    assert_eq!(
+        gs.iter().map(|g| g.planet.as_str()).collect::<Vec<_>>(),
+        ["saturn", "rahu", "ketu", "jupiter", "sun", "moon", "mars", "mercury", "venus"]
+    );
     assert_eq!(gs[0].intro.as_ref().unwrap().id, "phal_go_intro");
     assert!(gs[1..].iter().all(|g| g.intro.is_none()));
     for g in &gs {
@@ -627,13 +796,21 @@ fn phal_gochar_is_the_transits_from_the_moon_slow_planets_first() {
         let main = g.readings.iter().find(|r| r.id == format!("phal_go_{}_{}", g.planet, g.house)).unwrap();
         assert!(main.reason.contains("from your Moon") && !main.reason_hi.is_empty(), "{}", main.reason);
         // until it leaves the sign: still in it just before, out of it just after
-        let sid = |t: f64| (engine_rs::transits::sidereal_lon(b, t, engine_rs::Ayanamsa::Lahiri).unwrap() / 30.0) as usize;
-        assert!(g.end_jd > jd && sid(g.end_jd - 1e-3) == rows[b].sign && sid(g.end_jd + 1e-3) != rows[b].sign, "{}", g.planet);
+        let sid =
+            |t: f64| (engine_rs::transits::sidereal_lon(b, t, engine_rs::Ayanamsa::Lahiri).unwrap() / 30.0) as usize;
+        assert!(
+            g.end_jd > jd && sid(g.end_jd - 1e-3) == rows[b].sign && sid(g.end_jd + 1e-3) != rows[b].sign,
+            "{}",
+            g.planet
+        );
         assert_eq!((g.start.clone(), g.end.clone()), (format!("d{jd:.2}"), format!("d{:.2}", g.end_jd)));
         assert!(g.readings.iter().all(|r| r.id.starts_with("phal_go_")));
     }
     // Saturn in Pisces on 2026-12-07; the chart's Moon is in Libra, so Pisces is the 6th
-    assert_eq!(gs[0].readings.iter().find(|r| r.id == "phal_go_saturn_6").unwrap().reason, "Saturn transits Pisces, the 6th from your Moon");
+    assert_eq!(
+        gs[0].readings.iter().find(|r| r.id == "phal_go_saturn_6").unwrap().reason,
+        "Saturn transits Pisces, the 6th from your Moon"
+    );
 }
 
 #[test]
@@ -647,7 +824,10 @@ fn phal_sade_sati_and_dhaiya_exactly_when_saturn_is_there() {
         assert_eq!(has("phal_go_saturn_sadesati").is_some(), [12, 1, 2].contains(&h), "Moon sign {moon}, Saturn {h}");
         assert_eq!(has("phal_go_saturn_dhaiya").is_some(), [4, 8].contains(&h), "Moon sign {moon}, Saturn {h}");
         if h == 12 {
-            assert_eq!(has("phal_go_saturn_sadesati").unwrap(), "Saturn is in the 12th from your Moon, the first of the three signs of Sade Sati");
+            assert_eq!(
+                has("phal_go_saturn_sadesati").unwrap(),
+                "Saturn is in the 12th from your Moon, the first of the three signs of Sade Sati"
+            );
         }
     }
 }
@@ -657,7 +837,12 @@ fn phal_vedha_withholds_a_favourable_transit_and_says_so_once() {
     // a date and Moon sign with an obstructed transit (transits.rs), and one with a favourable transit left free
     let jd0 = engine_rs::julday(2026, 12, 7, 0.0);
     let (mut seen_obstructed, mut seen_free) = (false, false);
-    let ord = |n: u8| match n { 1 => "1st".to_string(), 2 => "2nd".into(), 3 => "3rd".into(), n => format!("{n}th") };
+    let ord = |n: u8| match n {
+        1 => "1st".to_string(),
+        2 => "2nd".into(),
+        3 => "3rd".into(),
+        n => format!("{n}th"),
+    };
     for k in 0..24 {
         let jd = jd0 + k as f64 * 29.0;
         for moon in 0..12 {
@@ -665,7 +850,9 @@ fn phal_vedha_withholds_a_favourable_transit_and_says_so_once() {
             let rows = gochar_rows(&rc, jd);
             let ob = rows.iter().any(|r| r.g.status == "obstructed");
             let free = rows.iter().any(|r| r.g.status == "favourable" && r.g.vedha_house.is_some());
-            if (ob && seen_obstructed) || (!ob && (seen_free || !free)) { continue }
+            if (ob && seen_obstructed) || (!ob && (seen_free || !free)) {
+                continue;
+            }
             let gs = gochar(&rc, jd);
             let mut first = None;
             for (i, g) in gs.iter().enumerate() {
@@ -678,13 +865,26 @@ fn phal_vedha_withholds_a_favourable_transit_and_says_so_once() {
                     first.get_or_insert(i);
                     assert_eq!(main.tone, "mixed", "not under What supports");
                     let v = rows[b].g.vedha_house.unwrap();
-                    assert!(main.reason.contains(&format!("in the {} from your Moon (vedha)", ord(v))), "{}", main.reason);
+                    assert!(
+                        main.reason.contains(&format!("in the {} from your Moon (vedha)", ord(v))),
+                        "{}",
+                        main.reason
+                    );
                     let by = engine_rs::PLANETS.iter().position(|p| *p == rows[b].g.vedha_by[0]).unwrap();
                     assert_eq!(rows[by].g.house, v);
                 }
             }
-            let at: Vec<usize> = gs.iter().enumerate().filter(|(_, g)| g.readings.iter().any(|r| r.id == "phal_go_vedha")).map(|x| x.0).collect();
-            assert_eq!(at, first.into_iter().collect::<Vec<_>>(), "the vedha note once, with the first obstructed transit");
+            let at: Vec<usize> = gs
+                .iter()
+                .enumerate()
+                .filter(|(_, g)| g.readings.iter().any(|r| r.id == "phal_go_vedha"))
+                .map(|x| x.0)
+                .collect();
+            assert_eq!(
+                at,
+                first.into_iter().collect::<Vec<_>>(),
+                "the vedha note once, with the first obstructed transit"
+            );
             if ob { seen_obstructed = true } else { seen_free = true }
         }
     }
@@ -710,10 +910,16 @@ fn phal_page_in_the_client_brief_hides_sensitive_readings_unless_ticked() {
         let sun = g.iter().find(|x| x.planet == "sun" && x.kind == "planet").unwrap();
         let first = &sun.readings[0];
         let want = if lang == "hi" { &first.text_hi } else { &first.text };
-        assert!(has(&text, &want.split_whitespace().take(4).collect::<Vec<_>>().join(" ")), "{lang}: the Sun's reading");
+        assert!(
+            has(&text, &want.split_whitespace().take(4).collect::<Vec<_>>().join(" ")),
+            "{lang}: the Sun's reading"
+        );
         assert!(has(&text, &first.sources[0]), "{lang}: its source");
         assert!(has(&text, &label("phal", lang)) && has(&text, &label("phal_houses_sec", lang)));
-        assert_eq!(has(&text, &label("phal_draft_note", lang)), lang == "hi");
+        assert!(!has(&text, &label("phal_draft_note", lang)), "{lang}: no draft notice by default");
+        let mut on = spec("brief", lang);
+        on.draft_notice = true;
+        assert_eq!(has(&page_texts(&build(on).unwrap()).concat(), &label("phal_draft_note", lang)), lang == "hi");
         assert!(!text.contains("phal_"), "{lang}: no raw ids");
     }
 }
@@ -731,31 +937,60 @@ fn phal_readings_give_the_chart_facts_and_group_by_tone() {
     // debilitated" by the dignity: each names its own branch
     let why = |id: &str| maha.readings.iter().find(|x| x.id == id).map(|x| (x.reason.as_str(), x.reason_hi.as_str()));
     assert_eq!(why("phal_dm_any_ill_placed"), Some(("Saturn is debilitated in Aries", "शनि मेष राशि में नीच")));
-    assert!(sat.iter().any(|x| x.reason == "Saturn is in the 11th house" && x.tone == "favourable"), "{:?}", maha.readings.iter().map(|x| &x.reason).collect::<Vec<_>>());
+    assert!(
+        sat.iter().any(|x| x.reason == "Saturn is in the 11th house" && x.tone == "favourable"),
+        "{:?}",
+        maha.readings.iter().map(|x| &x.reason).collect::<Vec<_>>()
+    );
     assert!(sat.iter().any(|x| x.reason_hi.contains("शनि एकादश भाव में")));
     for g in &p.groups {
         for x in &g.readings {
-            assert!(!(x.reason.contains("Saturn is exalted") || x.text.contains("Saturn is exalted")), "{}: {}", x.id, x.reason);
+            assert!(
+                !(x.reason.contains("Saturn is exalted") || x.text.contains("Saturn is exalted")),
+                "{}: {}",
+                x.id,
+                x.reason
+            );
         }
         // layout order: general, supports, watch, timing
-        assert!(g.readings.windows(2).all(|w| w[0].bucket() <= w[1].bucket()), "{}: {:?}", g.kind, g.readings.iter().map(|x| &x.tone).collect::<Vec<_>>());
-        assert!(g.readings.iter().all(|x| ["favourable", "challenging", "mixed", "timing", "neutral"].contains(&x.tone.as_str())));
+        assert!(
+            g.readings.windows(2).all(|w| w[0].bucket() <= w[1].bucket()),
+            "{}: {:?}",
+            g.kind,
+            g.readings.iter().map(|x| &x.tone).collect::<Vec<_>>()
+        );
+        assert!(
+            g.readings
+                .iter()
+                .all(|x| ["favourable", "challenging", "mixed", "timing", "neutral"].contains(&x.tone.as_str()))
+        );
     }
     // the Saturn readings that fire: recognition (favourable) under "What supports", ill placed under "What to watch"
     let tone = |id: &str| maha.readings.iter().find(|x| x.id == id).map(|x| x.tone.clone());
     assert_eq!(tone("phal_dm_any_ill_placed").as_deref(), Some("challenging"));
-    assert!(maha.readings.iter().any(|x| x.tone == "favourable") && maha.readings.iter().any(|x| x.tone == "challenging"));
+    assert!(
+        maha.readings.iter().any(|x| x.tone == "favourable") && maha.readings.iter().any(|x| x.tone == "challenging")
+    );
     // the page: the groups' labels in order, and the both-sides word exactly under the headings with both groups
     for lang in ["en", "hi"] {
         let r = build(spec("traditional", lang)).unwrap();
         let text = page_texts(&r).concat();
         let ws = |k: &str| label(k, lang).split_whitespace().take(4).collect::<String>();
-        let both = r.phal.as_ref().unwrap().groups.iter().filter(|g| {
-            g.readings.iter().any(|x| x.tone == "favourable") && g.readings.iter().any(|x| x.tone == "challenging")
-        }).count();
+        let both = r
+            .phal
+            .as_ref()
+            .unwrap()
+            .groups
+            .iter()
+            .filter(|g| {
+                g.readings.iter().any(|x| x.tone == "favourable") && g.readings.iter().any(|x| x.tone == "challenging")
+            })
+            .count();
         assert!(both > 0 && both < r.phal.as_ref().unwrap().groups.len());
         assert_eq!(text.matches(&ws("phal_both")).count(), both, "{lang}");
-        assert!(text.contains(&ws("phal_supports")) && text.contains(&ws("phal_watch")) && text.contains(&ws("phal_why")));
+        assert!(
+            text.contains(&ws("phal_supports")) && text.contains(&ws("phal_watch")) && text.contains(&ws("phal_why"))
+        );
         let (s, w) = (text.find(&ws("phal_supports")).unwrap(), text.find(&ws("phal_watch")).unwrap());
         assert!(s < w);
     }
@@ -770,11 +1005,14 @@ fn phal_summary_caps_each_group_and_counts_the_rest() {
     assert!(full.groups.iter().all(|g| g.more == 0));
     assert!(n(sum) < n(&full) && sum.groups.iter().any(|g| g.more > 0));
     // the transits that last: Saturn, the nodes and Jupiter; all of them in the full report
-    let gp = |p: &phal::Phal| p.groups.iter().filter(|g| g.kind == "gochar").map(|g| g.planet.clone()).collect::<Vec<_>>();
+    let gp =
+        |p: &phal::Phal| p.groups.iter().filter(|g| g.kind == "gochar").map(|g| g.planet.clone()).collect::<Vec<_>>();
     assert_eq!(gp(sum), ["saturn", "rahu", "ketu", "jupiter"]);
     assert_eq!(gp(&full).len(), 9);
     for g in &sum.groups {
-        for b in 0..4 { assert!(g.readings.iter().filter(|x| x.bucket() == b).count() <= crate::model::PHAL_SUMMARY) }
+        for b in 0..4 {
+            assert!(g.readings.iter().filter(|x| x.bucket() == b).count() <= crate::model::PHAL_SUMMARY)
+        }
     }
     let text = page_texts(&r).concat();
     assert!(text.contains(&label("phal_more", "en").split_whitespace().skip(1).take(4).collect::<String>()));
@@ -792,7 +1030,9 @@ fn dump_phal() {
             s.pages = vec!["birth".into(), "phal".into()];
             let (pdf, pngs) = render_with_pages(&build(s).unwrap(), 110.0).unwrap();
             std::fs::write(out.join(format!("readings_{detail}_{lang}.pdf")), pdf).unwrap();
-            for (i, p) in pngs.iter().enumerate() { std::fs::write(out.join(format!("readings_{detail}_{lang}_p{:02}.png", i + 1)), p).unwrap(); }
+            for (i, p) in pngs.iter().enumerate() {
+                std::fs::write(out.join(format!("readings_{detail}_{lang}_p{:02}.png", i + 1)), p).unwrap();
+            }
         }
     }
 }
@@ -815,15 +1055,25 @@ fn kp_page_sub_sub_lords_and_ruling_planets() {
         assert!(doc.pages().iter().all(|p| tofu(&p.frame).is_empty()), "{lang} {paper}");
         let txt: String = page_texts(&r).concat();
         assert!(!r.kp.rejected.is_empty()); // Saturn retrograde at the report time: the label (with its commas) printed whole
-        for k in ["kp_lords", "kp_rp_note", "kp_rejected"] { assert!(has(&txt, &label(k, lang)), "{lang} {paper}: {k}"); }
+        for k in ["kp_lords", "kp_rp_note", "kp_rejected"] {
+            assert!(has(&txt, &label(k, lang)), "{lang} {paper}: {k}");
+        }
         assert!(has(&txt, &label("kp_rp", lang).replace("{date}", "07-12-2026 05:30 IST")), "{lang} {paper}");
         // cusp 1 of the test chart (2000-01-01 12:00 UT, 13 N 77.58 E): Me / Ra / Ju / Ve, as in the app (kp_view_test)
-        if lang == "en" { assert!(has(&txt, "Me / Ra / Ju / Ve"), "{paper}"); }
+        if lang == "en" {
+            assert!(has(&txt, "Me / Ra / Ju / Ve"), "{paper}");
+        }
         if let Ok(dir) = std::env::var("KP_PDF_SHOTS") {
-            let opts = typst_render::RenderOptions { pixel_per_pt: typst::utils::Scalar::new(110.0 / 72.0), render_bleed: false };
+            let opts = typst_render::RenderOptions {
+                pixel_per_pt: typst::utils::Scalar::new(110.0 / 72.0),
+                render_bleed: false,
+            };
             for (i, p) in doc.pages().iter().enumerate() {
-                std::fs::write(format!("{dir}/kp_pdf_{lang}_{paper}_{}_{i}.png", if bw { "bw" } else { "colour" }),
-                    typst_render::render(p, &opts).encode_png().unwrap()).unwrap();
+                std::fs::write(
+                    format!("{dir}/kp_pdf_{lang}_{paper}_{}_{i}.png", if bw { "bw" } else { "colour" }),
+                    typst_render::render(p, &opts).encode_png().unwrap(),
+                )
+                .unwrap();
             }
         }
     }

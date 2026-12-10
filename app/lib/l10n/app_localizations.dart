@@ -217,12 +217,6 @@ abstract class L {
   /// **'Chart database'**
   String get chartDatabase;
 
-  /// REVIEW
-  ///
-  /// In en, this message translates to:
-  /// **'chart (text placeholder: houses from the lagna, whole sign)'**
-  String get chartPlaceholder;
-
   /// No description provided for @chooseReading.
   ///
   /// In en, this message translates to:
@@ -1840,7 +1834,7 @@ abstract class L {
   /// No description provided for @kpEventName.
   ///
   /// In en, this message translates to:
-  /// **'{id, select, marriage{Marriage} service{Service} promotion{Promotion} business{Business} retirement{Retirement} transfer{Transfer} children{Children} education{Education} higher_studies_abroad{Higher studies abroad} property_purchase{Property purchase} vehicle{Vehicle} foreign_travel{Foreign travel} litigation_competition{Litigation, competition} money_gain{Money gain} borrowing{Borrowing} debt_repayment{Debt repayment} disease{Disease} recovery{Recovery} imprisonment{Imprisonment} politics{Politics} pension{Pension} danger_to_life{Danger to life} accident{Accident} suicide{Suicide} foreign_settlement{Foreign settlement} second_marriage{Second marriage} journey{Journey} love{Love} child_gender{Child gender} children_count{Number of children} abortion{Abortion} lottery_speculation{Lottery, speculation} divorce_separation{Divorce, separation} multiple_marriage{Multiple marriages} widow_marriage{Widow remarriage} inheritance{Inheritance} cheating{Cheating} raid{Raid} timing{Timing} horary{Horary} reunion{Reunion} tenant{Tenant} lost_property{Lost property} missing_person{Missing person} residence_change{Change of residence} marital_happiness{Marital happiness} surgery{Surgery} pilgrimage{Pilgrimage} vehicle_sale{Vehicle sale} adoption{Adoption} hospitalisation{Hospitalisation} child_health{Child health} delivery{Delivery (childbirth)} assault{Assault} meetings{Meetings} lost_document{Lost document} travel{Travel} sports{Sports} spiritual{Spiritual} status{Status} illicit_relation{Illicit relation} enemies{Enemies} residence{Residence} theft{Theft} misc{Miscellaneous} general_promise{General promise} significators{Significators} horary_general{Horary (general)} retrograde{Retrograde planets} marital_harmony{Marital harmony} extramarital{Extramarital relation} gain_through_spouse{Gain through spouse} popularity{Popularity} lost_article{Lost article} delay{Delay} suspension{Suspension} return_home{Return home} property_sale{Property sale} eyesight{Eyesight} publication{Publication} spirituality{Spirituality} news{News} other{{id}}}'**
+  /// **'{id, select, marriage{Marriage} service{Service} promotion{Promotion} business{Business} retirement{Retirement} transfer{Transfer} children{Children} education{Education} higher_studies_abroad{Higher studies abroad} property_purchase{Property purchase} vehicle{Vehicle} foreign_travel{Foreign travel} litigation_competition{Litigation, competition} money_gain{Money gain} borrowing{Borrowing} debt_repayment{Debt repayment} disease{Disease} recovery{Recovery} imprisonment{Imprisonment} politics{Politics} pension{Pension} danger_to_life{Danger to life} accident{Accident} suicide{Suicide} foreign_settlement{Foreign settlement} second_marriage{Second marriage} journey{Journey} love{Love} children_count{Number of children} abortion{Abortion} lottery_speculation{Lottery, speculation} divorce_separation{Divorce, separation} multiple_marriage{Multiple marriages} widow_marriage{Widow remarriage} inheritance{Inheritance} cheating{Cheating} raid{Raid} timing{Timing} horary{Horary} reunion{Reunion} tenant{Tenant} lost_property{Lost property} missing_person{Missing person} residence_change{Change of residence} marital_happiness{Marital happiness} surgery{Surgery} pilgrimage{Pilgrimage} vehicle_sale{Vehicle sale} adoption{Adoption} hospitalisation{Hospitalisation} child_health{Child health} delivery{Delivery (childbirth)} assault{Assault} meetings{Meetings} lost_document{Lost document} travel{Travel} sports{Sports} spiritual{Spiritual} status{Status} illicit_relation{Illicit relation} enemies{Enemies} residence{Residence} theft{Theft} misc{Miscellaneous} general_promise{General promise} significators{Significators} horary_general{Horary (general)} retrograde{Retrograde planets} marital_harmony{Marital harmony} extramarital{Extramarital relation} gain_through_spouse{Gain through spouse} popularity{Popularity} lost_article{Lost article} delay{Delay} suspension{Suspension} return_home{Return home} property_sale{Property sale} eyesight{Eyesight} publication{Publication} spirituality{Spirituality} news{News} other{{id}}}'**
   String kpEventName(String id);
 
   /// No description provided for @kpEventSignificators.
@@ -1858,7 +1852,7 @@ abstract class L {
   /// No description provided for @kpExperimentalTip.
   ///
   /// In en, this message translates to:
-  /// **'Validation found only marriage reliable (promise 88%, timing 69%).'**
+  /// **'Experimental: these rules are a guide, and the timing they give is approximate. Check against the chart before relying on it.'**
   String get kpExperimentalTip;
 
   /// No description provided for @kpFrom.
@@ -2416,7 +2410,7 @@ abstract class L {
   /// No description provided for @rulesEnglishOnly.
   ///
   /// In en, this message translates to:
-  /// **'Hindi rule names and texts are draft translations of our English, not yet reviewed by an astrologer.'**
+  /// **'Hindi rule names and texts are draft translations of the English, not yet reviewed by an astrologer.'**
   String get rulesEnglishOnly;
 
   /// No description provided for @rulesFail.
@@ -2494,13 +2488,13 @@ abstract class L {
   /// No description provided for @rulesManglik.
   ///
   /// In en, this message translates to:
-  /// **'Manglik (BPHS 80.47)'**
+  /// **'Manglik (Brihat Parashara Hora Shastra 80.47)'**
   String get rulesManglik;
 
   /// No description provided for @rulesManglikBoth.
   ///
   /// In en, this message translates to:
-  /// **'both have it: cancelled (BPHS 80.49)'**
+  /// **'both have it: cancelled (Brihat Parashara Hora Shastra 80.49)'**
   String get rulesManglikBoth;
 
   /// No description provided for @rulesManglikNeither.
@@ -2620,25 +2614,25 @@ abstract class L {
   /// No description provided for @rulesNoteAuspiciousPada.
   ///
   /// In en, this message translates to:
-  /// **'Same star and sign, different pada: auspicious (MC 6.36)'**
+  /// **'Same star and sign, different pada: auspicious (Muhurta Chintamani 6.36)'**
   String get rulesNoteAuspiciousPada;
 
   /// No description provided for @rulesNoteBhakootNadi.
   ///
   /// In en, this message translates to:
-  /// **'Bhakoot dosha cannot be cancelled: same nadi (MC 6.32)'**
+  /// **'Bhakoot dosha cannot be cancelled: same nadi (Muhurta Chintamani 6.32)'**
   String get rulesNoteBhakootNadi;
 
   /// No description provided for @rulesNoteCondemnedPada.
   ///
   /// In en, this message translates to:
-  /// **'Same star, sign and pada: condemned (MM vivaha 6)'**
+  /// **'Same star, sign and pada: condemned (Muhurta Martanda, vivaha 6)'**
   String get rulesNoteCondemnedPada;
 
   /// No description provided for @rulesNoteTara1019.
   ///
   /// In en, this message translates to:
-  /// **'10th/19th star with a bad bhakoot is forbidden (PD on MC 6.24)'**
+  /// **'10th/19th star with a bad bhakoot is forbidden (Piyushadhara commentary on Muhurta Chintamani 6.24)'**
   String get rulesNoteTara1019;
 
   /// No description provided for @rulesPartial.
@@ -3046,19 +3040,19 @@ abstract class L {
   /// No description provided for @strengthGradeAdv.
   ///
   /// In en, this message translates to:
-  /// **'adv'**
+  /// **'adverse'**
   String get strengthGradeAdv;
 
   /// No description provided for @strengthGradeFav.
   ///
   /// In en, this message translates to:
-  /// **'fav'**
+  /// **'favourable'**
   String get strengthGradeFav;
 
   /// No description provided for @strengthGradeMed.
   ///
   /// In en, this message translates to:
-  /// **'med'**
+  /// **'medium'**
   String get strengthGradeMed;
 
   /// No description provided for @strengthGrahaPinda.
@@ -3430,7 +3424,7 @@ abstract class L {
   /// No description provided for @strengthSavNote.
   ///
   /// In en, this message translates to:
-  /// **'Grade: fav(ourable) > 30, med(ium) 25-30, adv(erse) < 25 (SAV, BPHS 72.3-5). SAV excludes the lagna row.'**
+  /// **'Grade: favourable > 30, medium 25-30, adverse < 25 (SAV, Brihat Parashara Hora Shastra 72.3-5). SAV excludes the lagna row.'**
   String get strengthSavNote;
 
   /// No description provided for @strengthSevenRahuOnTie.
@@ -3448,7 +3442,7 @@ abstract class L {
   /// No description provided for @strengthShadbalaNote.
   ///
   /// In en, this message translates to:
-  /// **'Virupas; 60 virupas = 1 rupa. Required minimum from BPHS 27.32-33.'**
+  /// **'Virupas; 60 virupas = 1 rupa. Required minimum from Brihat Parashara Hora Shastra 27.32-33.'**
   String get strengthShadbalaNote;
 
   /// No description provided for @strengthShadvarga.
@@ -3586,7 +3580,7 @@ abstract class L {
   /// No description provided for @strengthVerdict.
   ///
   /// In en, this message translates to:
-  /// **'Strong?'**
+  /// **'Verdict'**
   String get strengthVerdict;
 
   /// No description provided for @strengthVerse.
@@ -4024,7 +4018,7 @@ abstract class L {
   /// No description provided for @timeSaturnConvention.
   ///
   /// In en, this message translates to:
-  /// **'A popular convention, not a classical rule.'**
+  /// **'The names and groupings are popular; the house results are classical (Phaladeepika 26).'**
   String get timeSaturnConvention;
 
   /// No description provided for @timeSaturnFromMoon.
@@ -4096,7 +4090,7 @@ abstract class L {
   /// No description provided for @timeSunriseCrc.
   ///
   /// In en, this message translates to:
-  /// **'CRC (disc centre, refraction)'**
+  /// **'Calendar Reform Committee (disc centre, refraction)'**
   String get timeSunriseCrc;
 
   /// No description provided for @timeSunriseHindu.
@@ -5326,7 +5320,7 @@ abstract class L {
   /// No description provided for @strengthLordCells.
   ///
   /// In en, this message translates to:
-  /// **'BPHS gives this varga as lords, not signs: one cell per lord, holding the bodies in its part'**
+  /// **'Brihat Parashara Hora Shastra gives this varga as lords, not signs: one cell per lord, holding the bodies in its part'**
   String get strengthLordCells;
 
   /// No description provided for @timeDashaTimeline.
@@ -6478,7 +6472,7 @@ abstract class L {
   /// No description provided for @rulesPhalDraft.
   ///
   /// In en, this message translates to:
-  /// **'Hindi readings are draft translations of our English, not yet reviewed by an astrologer.'**
+  /// **'Hindi readings are draft translations of the English, not yet reviewed by an astrologer.'**
   String get rulesPhalDraft;
 
   /// No description provided for @rulesPhalHouse.
@@ -6531,7 +6525,7 @@ abstract class L {
   /// No description provided for @rulesPhalNone.
   ///
   /// In en, this message translates to:
-  /// **'No reading from our texts applies here.'**
+  /// **'No reading from the classical texts used here applies.'**
   String get rulesPhalNone;
 
   /// No description provided for @rulesPhalPlanetIn.
@@ -6617,6 +6611,54 @@ abstract class L {
   /// In en, this message translates to:
   /// **'{planet} · until {date}'**
   String rulesPhalGochar(String planet, String date);
+
+  /// No description provided for @brandDraftNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Print draft-translation notice on reports'**
+  String get brandDraftNotice;
+
+  /// No description provided for @brandDraftNoticeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Hindi readings and yoga texts are draft translations. The app always marks them; reports say so only when this is on.'**
+  String get brandDraftNoticeHelp;
+
+  /// No description provided for @timeHoraMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Horas'**
+  String get timeHoraMethod;
+
+  /// No description provided for @timeHoraEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Equal'**
+  String get timeHoraEqual;
+
+  /// No description provided for @timeHoraKala.
+  ///
+  /// In en, this message translates to:
+  /// **'Kala hora (by the rising ecliptic)'**
+  String get timeHoraKala;
+
+  /// No description provided for @timeHoraEqualNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Equal horas: sunrise to sunset and sunset to the next sunrise, each divided into 12, the first hora the day lord’s. This is the almanac convention; no classical verse for it was found.'**
+  String get timeHoraEqualNote;
+
+  /// No description provided for @timeHoraKalaNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Kala horas by the rising ecliptic: a new hora each time the lagna moves 15° further from the Sun (Muhurta Martanda, vivaha 32; Vivaha Vrindavana, quoted in the Piyushadhara on Muhurta Chintamani 1.55).'**
+  String get timeHoraKalaNote;
+
+  /// No description provided for @bookMuhurtaChintamani.
+  ///
+  /// In en, this message translates to:
+  /// **'Muhurta Chintamani'**
+  String get bookMuhurtaChintamani;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

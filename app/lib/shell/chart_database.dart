@@ -67,10 +67,10 @@ Future<String?> askText(BuildContext context, String title) {
   );
 }
 
-/// Filters of the database (design 3.1): ('all' | 'recent' | 'pinned', null) or ('folder' | 'tag', name).
+/// Filters of the database: ('all' | 'recent' | 'pinned', null) or ('folder' | 'tag', name).
 typedef _Filter = (String, String?);
 
-/// The chart database (design 3.1): a full-screen page over the workspace; returns the chart to open.
+/// The chart database: a full-screen page over the workspace; returns the chart to open.
 class ChartDatabase extends StatefulWidget {
   const ChartDatabase({super.key, required this.db, required this.engine, required this.profileId});
   final ChartDb db;
@@ -254,7 +254,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
       },
     );
 
-    // the filter column (design 3.1); a chip row on narrow windows
+    // the filter column; a chip row on narrow windows
     Widget filterItem(_Filter f) {
       final on = _filter == f;
       return Semantics(
@@ -533,7 +533,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
     );
   }
 
-  /// A small D1 and the key facts, so the right person is confirmed before opening (design 3.1).
+  /// A small D1 and the key facts, so the right person is confirmed before opening.
   Widget _preview(L l, ChartRecord c, bool pinned) {
     final t = Terms.of(context);
     final p = profileById(c.profileId);

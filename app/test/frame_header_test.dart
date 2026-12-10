@@ -48,7 +48,7 @@ void main() {
     k.initEphemeris(dir: Directory.systemTemp.createTempSync('eph').path);
   });
 
-  testWidgets('F-8: key caps only on Search; chips show values, their names in tooltips; no Style chip; birth data once',
+  testWidgets('key caps only on Search; chips show values, their names in tooltips; no Style chip; birth data once',
       variant: _mac, (t) async {
     await _open(t, const Size(1440, 900));
     expect(find.byType(KeyCap), findsOneWidget); // ⌘K on the search pill
@@ -66,7 +66,7 @@ void main() {
     expect(find.textContaining('Accuracy B'), findsNWidgets(2)); // the rail's line and the header's tag
   });
 
-  testWidgets('F-8: the collapsed rail leaves the birth line in the header; the chart style is in ⚙', variant: _mac,
+  testWidgets('the collapsed rail leaves the birth line in the header; the chart style is in ⚙', variant: _mac,
       (t) async {
     final ws = await _open(t, const Size(1280, 1000));
     expect(find.textContaining('12-03-1984 (Monday)'), findsOneWidget); // the header's birth line
@@ -78,7 +78,7 @@ void main() {
     expect(ws.current!.style, ChartStyle.south);
   });
 
-  testWidgets('F-1: below 860 px the header is one row; the birth line moves into the name tooltip', variant: _mac,
+  testWidgets('below 860 px the header is one row; the birth line moves into the name tooltip', variant: _mac,
       (t) async {
     await _open(t, const Size(1280, 1000));
     final two = _headerHeight(t);
@@ -93,7 +93,7 @@ void main() {
     expect(find.byTooltip(RegExp('12-03-1984')), findsOneWidget);
   });
 
-  testWidgets('F-2: on KP the chips show KP New, Placidus and the KP profile, locked; never Parashari-Lahiri',
+  testWidgets('on KP the chips show KP New, Placidus and the KP profile, locked; never Parashari-Lahiri',
       variant: _mac, (t) async {
     final ws = await _open(t, const Size(1920, 1080));
     expect(find.textContaining('Parashari-Lahiri', findRichText: true), findsOneWidget);
@@ -117,19 +117,19 @@ void main() {
     expect(find.byType(PopupMenuItem<String>), findsNothing); // the houses key does nothing to KP
   });
 
-  testWidgets('F-2: the tablet chips follow its KP page',
+  testWidgets('the tablet chips follow its KP page',
       variant: TargetPlatformVariant.only(TargetPlatform.android), (t) async {
     final ws = await _open(t, const Size(1000, 1300));
     expect(find.byTooltip(RegExp('^Profile  ·  KP uses')), findsNothing);
     ws.openViewPage(ViewId.kp.index);
     await settle(t);
     await t.pumpAndSettle();
-    // batch D: the tablet KP page drops the chip strip (KP shows its own settings line), so no Lahiri chip shows
+    // the tablet KP page drops the chip strip (KP shows its own settings line), so no Lahiri chip shows
     expect(find.textContaining('Parashari-Lahiri', findRichText: true), findsNothing);
     expect(find.byTooltip(RegExp('^Ayanamsa  ·  ')), findsNothing);
   });
 
-  testWidgets('F-9: no banner; Vargas and Jaimini follow a Raman chart and lock only the houses at whole sign',
+  testWidgets('no banner; Vargas and Jaimini follow a Raman chart and lock only the houses at whole sign',
       variant: _mac, (t) async {
     final ws = await _open(t, const Size(1920, 1080));
     ws.setOption(Act.ayanamsa, 'raman');
@@ -148,7 +148,7 @@ void main() {
     expect(find.byTooltip(RegExp('^Houses  ·  Vargas, strength')), findsOneWidget);
   });
 
-  testWidgets('F-24: the palette in sections; "Chart for now"', variant: _mac, (t) async {
+  testWidgets('the palette in sections; "Chart for now"', variant: _mac, (t) async {
     await _open(t, const Size(1440, 900));
     await t.sendKeyDownEvent(LogicalKeyboardKey.metaLeft);
     await t.sendKeyEvent(LogicalKeyboardKey.keyK);
@@ -164,7 +164,7 @@ void main() {
     expect(t.getTopLeft(find.descendant(of: find.byType(Dialog), matching: find.text('Time cursor to now'))).dy, greaterThan(time)); // the cursor to now, under Time
   });
 
-  testWidgets('F-30: "Step moves: Transit time ▾"; its menu starts Rectify', variant: _mac, (t) async {
+  testWidgets('"Step moves: Transit time ▾"; its menu starts Rectify', variant: _mac, (t) async {
     final ws = await _open(t, const Size(1440, 900));
     expect(find.text('Moving'), findsNothing);
     await t.tap(find.textContaining('Transit time', findRichText: true));
@@ -187,7 +187,7 @@ void main() {
     expect(atHome(ws.cursor).local, DateTime.utc(2026, 6, 1, 14, 30));
   });
 
-  testWidgets('F-21: the collapsed rail shows initials in a circle, an icon for the Now chart', variant: _mac,
+  testWidgets('the collapsed rail shows initials in a circle, an icon for the Now chart', variant: _mac,
       (t) async {
     await _open(t, const Size(1280, 800));
     expect(find.descendant(of: find.byType(CircleAvatar), matching: find.text('RK')), findsOneWidget);
@@ -196,7 +196,7 @@ void main() {
     expect(WorkspaceState.initials('Cher'), 'C');
   });
 
-  testWidgets('F-23: database "Last used" is relative, the grade explained, Lagna/Moon/dasha columns on demand',
+  testWidgets('database "Last used" is relative, the grade explained, Lagna/Moon/dasha columns on demand',
       variant: _mac, (t) async {
     final ws = await _open(t, const Size(1440, 900));
     ws.openDatabase();
@@ -223,7 +223,7 @@ void main() {
     expect(lastUsed(l, c, at.add(const Duration(days: 40))), '01-12-2026');
   });
 
-  test('F-25: a place stored in Devanagari reads in English from the atlas', () {
+  test('a place stored in Devanagari reads in English from the atlas', () {
     final before = ChartDb.englishPlace;
     addTearDown(() => ChartDb.englishPlace = before);
     ChartDb.englishPlace = (id, name, lat, lon) => name.startsWith('जयपुर') ? 'Jaipur, Rajasthan' : null;

@@ -19,7 +19,7 @@ class StripItem {
   final GlobalKey? anchor;
 }
 
-/// Decision 6 and spec §4.0: the settings that change results as value chips in the chart header (phone: a strip
+/// The settings that change results as value chips in the chart header (phone: a strip
 /// that scrolls sideways). Each chip shows its value, opens a picker on click, and carries a dot when changed for
 /// this chart.
 ///

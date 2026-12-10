@@ -1601,7 +1601,7 @@
   source:
   - {book: Phaladeepika, ref: '8.5'}
   text: A waxing Moon in the lagna points to a robust body, longevity, fearlessness, power and riches.
-  text_hi: लग्न में बढ़ता चन्द्र सुदृढ़ शरीर, दीर्घायु, निर्भयता, सत्ता और धन की ओर संकेत करता है।
+  text_hi: लग्न में बढ़ता चंद्र सुदृढ़ शरीर, दीर्घायु, निर्भयता, सत्ता और धन की ओर संकेत करता है।
   hi_status: draft
 - id: pd_8_5_moon_h1_waning
   topic: health
@@ -1620,7 +1620,7 @@
   source:
   - {book: Phaladeepika, ref: '8.5'}
   text: 'A waning Moon in the lagna indicates the opposite of the waxing case: a frail body, reduced longevity and poverty.'
-  text_hi: 'लग्न में घटता चन्द्र बढ़ते चन्द्र के विपरीत फल का संकेत देता है: दुर्बल शरीर, कम आयु और दरिद्रता।'
+  text_hi: 'लग्न में घटता चंद्र बढ़ते चंद्र के विपरीत फल का संकेत देता है: दुर्बल शरीर, कम आयु और दरिद्रता।'
   hi_status: draft
   note: to confirm
 - id: pd_8_20_saturn_h1_dignified
@@ -1695,7 +1695,7 @@
   source:
   - {book: Phaladeepika, ref: 9.1 with 9.13}
   text: Moon in Aries points to round eyes, weak knees, a fiery temper, fear of water, small appetite, restlessness and untruthfulness.
-  text_hi: मेष राशि में चन्द्र गोल नेत्र, दुर्बल घुटने, उग्र स्वभाव, जल से भय, अल्प भूख, चंचलता और असत्यवादिता की ओर संकेत
+  text_hi: मेष राशि में चंद्र गोल नेत्र, दुर्बल घुटने, उग्र स्वभाव, जल से भय, अल्प भूख, चंचलता और असत्यवादिता की ओर संकेत
     करता है।
   hi_status: draft
 - id: pd_9_2_lagna_taurus
@@ -1730,7 +1730,7 @@
   - {book: Phaladeepika, ref: 9.2 with 9.13}
   text: Moon in Taurus indicates heavy thighs, a broad face, agriculture, liberality, patience and greater happiness late
     in life.
-  text_hi: वृषभ राशि में चन्द्र भारी जंघाएँ, चौड़ा मुख, कृषि, उदारता, धैर्य और जीवन के उत्तरार्ध में अधिक सुख का संकेत देता
+  text_hi: वृषभ राशि में चंद्र भारी जंघाएँ, चौड़ा मुख, कृषि, उदारता, धैर्य और जीवन के उत्तरार्ध में अधिक सुख का संकेत देता
     है।
   hi_status: draft
 - id: pd_9_3_lagna_gemini
@@ -1763,7 +1763,7 @@
   source:
   - {book: Phaladeepika, ref: 9.3 with 9.13}
   text: Moon in Gemini points to dark eyes, curly hair, insight into others' thoughts, love of music and attachment to home.
-  text_hi: मिथुन राशि में चन्द्र काले नेत्र, घुँघराले बाल, दूसरों के विचारों की समझ, संगीत-प्रेम और घर से लगाव की ओर संकेत
+  text_hi: मिथुन राशि में चंद्र काले नेत्र, घुँघराले बाल, दूसरों के विचारों की समझ, संगीत-प्रेम और घर से लगाव की ओर संकेत
     करता है।
   hi_status: draft
 - id: pd_9_4_lagna_cancer
@@ -1799,7 +1799,7 @@
   - {book: Phaladeepika, ref: 9.4 with 9.13}
   text: Moon in Cancer indicates being guided by the spouse, many friends and dwellings, riches, short stature, quickness
     and few sons.
-  text_hi: कर्क राशि में चन्द्र जीवनसाथी द्वारा मार्गदर्शित होना, अनेक मित्र और निवास, धन, छोटा कद, फुर्ती और अल्प पुत्रों
+  text_hi: कर्क राशि में चंद्र जीवनसाथी द्वारा मार्गदर्शित होना, अनेक मित्र और निवास, धन, छोटा कद, फुर्ती और अल्प पुत्रों
     का संकेत देता है।
   hi_status: draft
 - id: pd_9_5_lagna_leo
@@ -1832,7 +1832,7 @@
   source:
   - {book: Phaladeepika, ref: 9.5 with 9.13}
   text: Moon in Leo points to reddish eyes, a broad face, pride, strength, a quick temper and a steady mind.
-  text_hi: सिंह राशि में चन्द्र लालिमा लिए नेत्र, चौड़ा मुख, अभिमान, बल, शीघ्र क्रोध और स्थिर मन की ओर संकेत करता है।
+  text_hi: सिंह राशि में चंद्र लालिमा लिए नेत्र, चौड़ा मुख, अभिमान, बल, शीघ्र क्रोध और स्थिर मन की ओर संकेत करता है।
   hi_status: draft
 - id: pd_9_6_lagna_virgo
   topic: personality
@@ -1864,7 +1864,7 @@
   source:
   - {book: Phaladeepika, ref: 9.6 with 9.13}
   text: Moon in Virgo indicates sloping shoulders, gain from others' property, truthfulness, gentleness, modesty and few offspring.
-  text_hi: कन्या राशि में चन्द्र ढलवाँ कंधे, दूसरों की संपत्ति से लाभ, सत्यनिष्ठा, सौम्यता, विनम्रता और अल्प संतान का संकेत
+  text_hi: कन्या राशि में चंद्र ढलवाँ कंधे, दूसरों की संपत्ति से लाभ, सत्यनिष्ठा, सौम्यता, विनम्रता और अल्प संतान का संकेत
     देता है।
   hi_status: draft
 - id: pd_9_7_lagna_libra
@@ -1897,7 +1897,7 @@
   source:
   - {book: Phaladeepika, ref: 9.7 with 9.13}
   text: Moon in Libra points to a thin, delicate body, few offspring, piety, travel, tall stature and commercial skill.
-  text_hi: तुला राशि में चन्द्र पतला, कोमल शरीर, अल्प संतान, धर्मनिष्ठा, यात्रा, लंबा कद और व्यापारिक कौशल की ओर संकेत करता
+  text_hi: तुला राशि में चंद्र पतला, कोमल शरीर, अल्प संतान, धर्मनिष्ठा, यात्रा, लंबा कद और व्यापारिक कौशल की ओर संकेत करता
     है।
   hi_status: draft
 - id: pd_9_8_lagna_scorpio
@@ -1930,7 +1930,7 @@
   source:
   - {book: Phaladeepika, ref: 9.8 with 9.13}
   text: Moon in Scorpio indicates wide eyes and chest, childhood illness, separation from the parents and harsh deeds.
-  text_hi: वृश्चिक राशि में चन्द्र विशाल नेत्र और वक्ष, बचपन में रोग, माता-पिता से वियोग और कठोर कर्मों का संकेत देता है।
+  text_hi: वृश्चिक राशि में चंद्र विशाल नेत्र और वक्ष, बचपन में रोग, माता-पिता से वियोग और कठोर कर्मों का संकेत देता है।
   hi_status: draft
 - id: pd_9_9_lagna_sagittarius
   topic: personality
@@ -1962,7 +1962,7 @@
   source:
   - {book: Phaladeepika, ref: 9.9 with 9.13}
   text: Moon in Sagittarius points to a long face and neck, short stature, royal favour, eloquence, liberality and strength.
-  text_hi: धनु राशि में चन्द्र लंबा मुख और गर्दन, छोटा कद, राजकृपा, वाक्पटुता, उदारता और बल की ओर संकेत करता है।
+  text_hi: धनु राशि में चंद्र लंबा मुख और गर्दन, छोटा कद, राजकृपा, वाक्पटुता, उदारता और बल की ओर संकेत करता है।
   hi_status: draft
 - id: pd_9_10_lagna_capricorn
   topic: personality
@@ -1996,7 +1996,7 @@
   - {book: Phaladeepika, ref: 9.10 with 9.13}
   text: Moon in Capricorn indicates weak legs, courage, persistence mixed with laziness, fortune, vata ailments and feigned
     piety.
-  text_hi: मकर राशि में चन्द्र दुर्बल पैर, साहस, आलस्य मिश्रित दृढ़ता, सौभाग्य, वात रोग और दिखावटी धर्मनिष्ठा का संकेत देता
+  text_hi: मकर राशि में चंद्र दुर्बल पैर, साहस, आलस्य मिश्रित दृढ़ता, सौभाग्य, वात रोग और दिखावटी धर्मनिष्ठा का संकेत देता
     है।
   hi_status: draft
 - id: pd_9_11_lagna_aquarius
@@ -2029,7 +2029,7 @@
   source:
   - {book: Phaladeepika, ref: 9.11 with 9.13}
   text: Moon in Aquarius points to a pot-shaped body, tireless travel, modest means, greed and hidden misdeeds.
-  text_hi: कुंभ राशि में चन्द्र घड़े जैसा शरीर, अथक यात्रा, सीमित साधन, लोभ और छिपे हुए दुष्कर्मों की ओर संकेत करता है।
+  text_hi: कुंभ राशि में चंद्र घड़े जैसा शरीर, अथक यात्रा, सीमित साधन, लोभ और छिपे हुए दुष्कर्मों की ओर संकेत करता है।
   hi_status: draft
 - id: pd_9_12_lagna_pisces
   topic: personality
@@ -2061,7 +2061,7 @@
   source:
   - {book: Phaladeepika, ref: 9.12 with 9.13}
   text: Moon in Pisces indicates a shapely body, devotion to the spouse, maritime trade, learning, gratitude and fortune.
-  text_hi: मीन राशि में चन्द्र सुडौल शरीर, जीवनसाथी के प्रति निष्ठा, समुद्री व्यापार, विद्या, कृतज्ञता और सौभाग्य का संकेत
+  text_hi: मीन राशि में चंद्र सुडौल शरीर, जीवनसाथी के प्रति निष्ठा, समुद्री व्यापार, विद्या, कृतज्ञता और सौभाग्य का संकेत
     देता है।
   hi_status: draft
 - id: pd_9_14_planet_exalted

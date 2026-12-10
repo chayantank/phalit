@@ -1,4 +1,4 @@
-/// Panchang (design 3.12) for the civil date of the time cursor at a place: the five limbs with end times, sunrise
+/// Panchang for the civil date of the time cursor at a place: the five limbs with end times, sunrise
 /// and sunset, moonrise and moonset, Rahu kalam, Yamagandam, Gulika kalam, the planetary eighths of day and night, the
 /// 24 horas, month and year; with a natal chart, tara bala and chandra bala at the cursor.
 library;
@@ -52,6 +52,7 @@ class PanchangView extends StatefulWidget {
 
 class _PanchangViewState extends State<PanchangView> {
   late String _sunrise = widget.sunrise, _month = widget.month;
+  String _hora = 'equal';
   rs.PanchangView? _p;
   Object? _error;
 
@@ -71,7 +72,7 @@ class _PanchangViewState extends State<PanchangView> {
     try {
       _p = rs.panchang(lat: widget.lat, lon: widget.lon, tz: widget.tz, atJd: jdOf(widget.cursor), sunrise: _sunrise,
           month: _month, karana: widget.karana, abhijit: widget.abhijit, natalJd: widget.natalJd,
-          ayanamsa: widget.ayanamsa, country: widget.country, admin1: widget.admin1);
+          ayanamsa: widget.ayanamsa, country: widget.country, admin1: widget.admin1, hora: _hora);
       _error = null;
     } catch (e) {
       _error = e;
@@ -88,6 +89,8 @@ class _PanchangViewState extends State<PanchangView> {
           onChanged: (v) => setState(() { _sunrise = v; _compute(); })),
       OptionChip(label: l.timeMonth, value: _month, items: {'amanta': l.timeAmanta, 'purnimanta': l.timePurnimanta},
           onChanged: (v) => setState(() { _month = v; _compute(); })),
+      OptionChip(label: l.timeHoraMethod, value: _hora, items: {'equal': l.timeHoraEqual, 'kala': l.timeHoraKala},
+          onChanged: (v) => setState(() { _hora = v; _compute(); })),
     ]);
     final p = _p;
     if (_error != null || p == null) {
@@ -183,9 +186,15 @@ class _PanchangViewState extends State<PanchangView> {
     );
     final cursorJd = jdOf(widget.cursor);
     final horas = PanelFrame(
-      title: l.timeHoras,
+      title: '${l.timeHoras} · ${_hora == 'equal' ? l.timeHoraEqual : l.timeHoraKala}',
       padding: EdgeInsets.zero,
-      child: DenseTable(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Padding(
+          padding: const EdgeInsets.all(Space.s),
+          child: Text(_hora == 'equal' ? l.timeHoraEqualNote : l.timeHoraKalaNote,
+              style: Theme.of(context).textTheme.labelSmall),
+        ),
+        DenseTable(
         columns: [const Col('#', numeric: true), Col(l.timeHoraLord, width: names(l.timeHoraLord)), Col(l.timeStart, numeric: true), Col(l.timeEnd, numeric: true)],
         rows: [
           for (final (i, h) in p.horas.indexed)
@@ -193,7 +202,8 @@ class _PanchangViewState extends State<PanchangView> {
                 now: h.start.jd <= cursorJd && cursorJd < h.end.jd,
                 semanticLabel: '${i + 1}: ${t.planet(h.id)}, ${at(h.start)} – ${at(h.end)}'),
         ],
-      ),
+        ),
+      ]),
     );
     const gap = SizedBox(width: Space.m, height: Space.m);
     return LayoutBuilder(

@@ -184,7 +184,7 @@ class YourDataRows extends StatelessWidget {
         OutlinedButton(
           onPressed: () async {
             try {
-              await saveOrShare(utf8.encode(ErrorLog.read()), 'kundli-errors.log', 'text/plain');
+              await saveOrShare(utf8.encode(ErrorLog.read()), 'phalit-errors.log', 'text/plain');
             } catch (e) {
               m.showSnackBar(errorSnack(m, l.exportFailed, e));
             }

@@ -17,10 +17,18 @@ pub use model::*;
 
 macro_rules! fonts { ($($f:literal),*) => { [$(include_bytes!(concat!("../fonts/", $f)) as &[u8]),*] } }
 static FONT_FILES: [&[u8]; 12] = fonts!(
-    "NotoSans-Regular.ttf", "NotoSans-Bold.ttf", "NotoSerif-Regular.ttf", "NotoSerif-Bold.ttf",
-    "NotoSansDevanagari-Regular.ttf", "NotoSansDevanagari-Bold.ttf", "NotoSerifDevanagari-Regular.ttf",
-    "NotoSerifDevanagari-Bold.ttf", "NotoSansTamil-Regular.ttf", "NotoSansTamil-Bold.ttf",
-    "NotoSerifTamil-Regular.ttf", "NotoSerifTamil-Bold.ttf"
+    "NotoSans-Regular.ttf",
+    "NotoSans-Bold.ttf",
+    "NotoSerif-Regular.ttf",
+    "NotoSerif-Bold.ttf",
+    "NotoSansDevanagari-Regular.ttf",
+    "NotoSansDevanagari-Bold.ttf",
+    "NotoSerifDevanagari-Regular.ttf",
+    "NotoSerifDevanagari-Bold.ttf",
+    "NotoSansTamil-Regular.ttf",
+    "NotoSansTamil-Bold.ttf",
+    "NotoSerifTamil-Regular.ttf",
+    "NotoSerifTamil-Bold.ttf"
 );
 static FONTS: LazyLock<(LazyHash<FontBook>, Vec<Font>)> = LazyLock::new(|| {
     let fonts: Vec<Font> = FONT_FILES.iter().flat_map(|b| Font::iter(Bytes::new(*b))).collect();
@@ -49,7 +57,8 @@ pub struct ReportWorld {
 impl ReportWorld {
     /// `main` is the Typst markup of the entry file; `files` are data files it may read (path, bytes).
     pub fn new(main: String, files: Vec<(&str, Vec<u8>)>) -> Self {
-        let mut all = vec![("/glossary.yaml", GLOSSARY.as_bytes().to_vec()), ("/labels.yaml", LABELS.as_bytes().to_vec())];
+        let mut all =
+            vec![("/glossary.yaml", GLOSSARY.as_bytes().to_vec()), ("/labels.yaml", LABELS.as_bytes().to_vec())];
         all.extend(files);
         Self {
             main: Source::new(id("/main.typ"), main),
@@ -108,7 +117,11 @@ pub fn render_pdf(source: String) -> Result<Vec<u8>, String> {
 pub fn report_world(r: &Report) -> Result<ReportWorld, String> {
     let main = "#import \"/report.typ\": report\n#report()\n".to_string();
     let mut files = vec![("/data.json", serde_json::to_vec(r).map_err(|e| e.to_string())?)];
-    for (path, bytes) in [("/logo", &r.spec.practice_logo), ("/wordmark", &r.spec.practice_wordmark), ("/signature", &r.spec.practice_signature)] {
+    for (path, bytes) in [
+        ("/logo", &r.spec.practice_logo),
+        ("/wordmark", &r.spec.practice_wordmark),
+        ("/signature", &r.spec.practice_signature),
+    ] {
         if !bytes.is_empty() {
             files.push((path, bytes.to_vec()));
         }
@@ -124,7 +137,10 @@ pub fn render(r: &Report) -> Result<Vec<u8>, String> {
 /// Report data -> PDF bytes plus every page as a PNG at `ppi` pixels per inch (the builder's preview), one compile.
 pub fn render_with_pages(r: &Report, ppi: f32) -> Result<(Vec<u8>, Vec<Vec<u8>>), String> {
     let doc = report_world(r)?.compile()?;
-    let opts = typst_render::RenderOptions { pixel_per_pt: typst::utils::Scalar::new(f64::from(ppi) / 72.0), render_bleed: false };
+    let opts = typst_render::RenderOptions {
+        pixel_per_pt: typst::utils::Scalar::new(f64::from(ppi) / 72.0),
+        render_bleed: false,
+    };
     let pages = doc.pages().iter().map(|p| typst_render::render(p, &opts).encode_png().map_err(|e| e.to_string()));
     Ok((pdf(&doc)?, pages.collect::<Result<_, _>>()?))
 }

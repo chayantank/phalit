@@ -166,7 +166,7 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '11.11'}
   - {book: 'Phaladeepika', ref: '1.15'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 102}
-  text: The 10th house governs career and livelihood, rank and authority, honour, and the native's actions in the world. BPHS also links it with the father and with living in foreign lands. It shows what the native achieves and how he is seen in public.
+  text: The 10th house governs career and livelihood, rank and authority, honour, and the native's actions in the world. Brihat Parashara Hora Shastra also links it with the father and with living in foreign lands. It shows what the native achieves and how he is seen in public.
   text_hi: दशम भाव करियर और आजीविका, पद और अधिकार, सम्मान तथा संसार में जातक के कर्मों का भाव है। पराशर इसे पिता और विदेश-वास से भी जोड़ते हैं। यह दिखाता है कि जातक क्या प्राप्त करता है और समाज में उसे कैसे देखा जाता है।
   hi_status: draft
   note: Section intro for the house; the empty `all` condition is always true.

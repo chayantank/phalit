@@ -60,8 +60,8 @@ double spanWidth(BuildContext context, InlineSpan span) => (TextPainter(
 
 double textWidth(BuildContext context, String s, TextStyle st) => spanWidth(context, TextSpan(text: s, style: st));
 
-/// A planet in a KP table: its abbreviation in its colour, semibold, on an 8 % tint of it (the
-/// spec's 12 % leaves the Sun below 4.5:1 on hover), all the same width so tokens line up in columns.
+/// A planet in a KP table: its abbreviation in its colour, semibold, on an 8 % tint of it (a
+/// 12 % tint leaves the Sun below 4.5:1 on hover), all the same width so tokens line up in columns.
 /// [strong] (no planet in its star): bold with a ● after it. [style]: larger type (the ruling planets).
 class PlanetToken extends StatelessWidget {
   const PlanetToken(this.id, {super.key, this.strong = false, this.style});
@@ -160,7 +160,7 @@ Col lordCol(BuildContext context, String label, {int priority = 0}) {
   return Col(label, width: (math.max(PlanetToken.width(context), head) + 2 * pad + 2).ceilToDouble(), priority: priority);
 }
 
-/// The KP first screen under the ruling planets (owner, testing a real chart: house significators must not hide in
+/// The KP first screen under the ruling planets (house significators do not hide in
 /// a sub-tab): the KP chart beside the cusps, then the significators (all levels; by house or by planet) beside the
 /// planets and the houses each planet signifies. Stacked when narrow.
 class KpBoard extends StatefulWidget {
@@ -393,7 +393,7 @@ class _KpBoardState extends State<KpBoard> {
         ],
       ),
     );
-    // UX review 2 (F-2): the KP chart beside the cusps first, then the significators beside the planets. Narrow:
+    // the KP chart beside the cusps first, then the significators beside the planets. Narrow:
     // chart, cusps, significators, planets.
     return LayoutBuilder(
       builder: (context, box) => box.maxWidth >= 900
@@ -421,7 +421,7 @@ class _KpBoardState extends State<KpBoard> {
 }
 
 /// Ruling planets at a moment and place: the ruling set strongest first, large, in full names and
-/// planet colours (the answer comes first: UX review 2); under it each component's lord, then the rejected ones
+/// planet colours (the answer comes first); under it each component's lord, then the rejected ones
 /// with the reason. [below]: the view's settings line.
 class KpRulingHero extends StatelessWidget {
   const KpRulingHero({

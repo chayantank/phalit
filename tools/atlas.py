@@ -9,7 +9,7 @@ India:  IANA has one zone for all of India, so data/geo/tz_overrides_south_asia.
 Nothing here ever picks silently between two readings of a clock time: folds, gaps and
 regional-time conflicts come back as `alternatives` plus `warnings`.
 
-Build the index:  .venv/bin/python tools/atlas.py build
+Build the index:  python3 -m pip install -r tools/requirements.txt, then python3 tools/atlas.py build
 """
 import math
 import os

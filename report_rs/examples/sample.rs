@@ -2,7 +2,7 @@
 //! The fixed synthetic test chart (no real person) and a placeholder practice in every built-in model, English and
 //! Hindi, plus black-and-white and A5 reports; each PDF with its pages as PNGs, and timings. The logos (files, e.g. the
 //! app's monogram SVG) replace the test logo.
-use report_rs::{model_spec, Partner, Spec, MODELS};
+use report_rs::{MODELS, Partner, Spec, model_spec};
 use std::time::Instant;
 
 fn main() {
@@ -10,7 +10,8 @@ fn main() {
     std::fs::create_dir_all(&out).unwrap();
     let logo = |i| std::env::args().nth(i).map(|p| std::fs::read(p).unwrap());
     let (colour_logo, bw_logo, wordmark) = (logo(2), logo(3), logo(4));
-    let spec = |model: &str, lang: &str| Spec {
+    let spec = |model: &str, lang: &str| {
+        Spec {
         lang: lang.into(), chart_style: "north".into(),
         practice_name: "Acharya Demo Jyotish".into(), practice_title: "Jyotish Acharya".into(),
         practice_name_hi: "आचार्य डेमो ज्योतिष".into(), practice_title_hi: "ज्योतिषाचार्य".into(), practice_phone: "+91 00000 00000".into(),
@@ -24,18 +25,28 @@ fn main() {
         partner: Some(Partner { name: "Demo Partner".into(), birth_local: "15-06-1998 10:30 IST".into(), place: "Pune, Maharashtra".into(),
             sex: Some("female".into()), jd_ut: engine_rs::julday(1998, 6, 15, 5.0), lat: 18.52, lon: 73.86 }),
         ..model_spec(model)
+    }
     };
     let spec = |model: &str, lang: &str| {
         let mut s = spec(model, lang);
-        if let Some(l) = &colour_logo { s.practice_logo = l.clone(); }
-        if let Some(w) = &wordmark { s.practice_wordmark = w.clone(); }
+        if let Some(l) = &colour_logo {
+            s.practice_logo = l.clone();
+        }
+        if let Some(w) = &wordmark {
+            s.practice_wordmark = w.clone();
+        }
         s
     };
     let mut jobs: Vec<(String, Spec)> = vec![];
     for (model, _) in MODELS {
         for lang in ["en", "hi"] {
             let mut s = spec(model, lang);
-            s.theme = match model { "traditional" => "traditional", "match" | "brief" => "saffron", _ => "plain" }.into();
+            s.theme = match model {
+                "traditional" => "traditional",
+                "match" | "brief" => "saffron",
+                _ => "plain",
+            }
+            .into();
             jobs.push((format!("{model}_{lang}"), s));
         }
     }
@@ -46,7 +57,9 @@ fn main() {
     (bw.bw, bw.theme) = (true, "traditional".into());
     jobs.push(("traditional_en_bw".into(), bw));
     for (_, s) in jobs.iter_mut().filter(|(_, s)| s.bw) {
-        if let Some(l) = &bw_logo { s.practice_logo = l.clone(); }
+        if let Some(l) = &bw_logo {
+            s.practice_logo = l.clone();
+        }
     }
     let mut a5 = spec("brief", "hi");
     (a5.paper, a5.theme) = ("a5".into(), "saffron".into());

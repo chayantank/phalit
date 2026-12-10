@@ -2,8 +2,9 @@
 name = "engine_rs"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.92"
 license = "AGPL-3.0-or-later"
-description = "Phalit core: Swiss Ephemeris (vendored C, AGPL) + KP lords + Vimshottari"
+description = "Phalit engine: Swiss Ephemeris (vendored C) with charts, vargas, dashas, KP, panchang, strengths, matching, rules, atlas and import"
 
 [dependencies]
 caseless = "0.2.2"

@@ -11,7 +11,7 @@ This file shows each widget once.
 | `KeyValueList` | Label / value facts (birth data, panchang, details) |
 | `OptionChip` | A single-choice option in an options strip ("Year Saura 365.2422 ▾") |
 | `StatusTag`, `ToneText` | A state word with a tone (favourable, R, pass); the word carries the meaning |
-| `SettingsStrip`, `StripItem` | Decision 6: ayanamsa, node, houses, dasha year, always visible on a chart |
+| `SettingsStrip`, `StripItem` | The settings that change results: ayanamsa, node, houses, dasha year, always visible on a chart |
 | `EmptyState`, `LoadingState`, `ErrorState`, `Notice` | No data, computing, engine refused, an assumption or warning |
 | `DegreeText`, `DateTimeText`, `dms`, `signDms`, `dmy`, `hhmm`, `dateTime`, `zoned`, `atPlace`, `atChart`, `atHome`, `birthText`, `zoneAbbr`, `yearsSpan`, `grouped`, `placeText` | The one degree, date (DD-MM-YYYY), zone, span and number format (format.dart) |
 | `ErrorDetails`, `errorSnack`, `friendlyError` | A failed computation or file action in words, the raw error behind Details (errors.dart) |

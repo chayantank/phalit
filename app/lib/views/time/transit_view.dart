@@ -1,4 +1,4 @@
-/// Transits (design 3.8): transit planets against the natal chart at the time cursor, with the gochara verdicts,
+/// Transits: transit planets against the natal chart at the time cursor, with the gochara verdicts,
 /// Saturn's place from the Moon, next ingresses, and the chart with a transit overlay.
 library;
 
@@ -90,7 +90,7 @@ class _TransitViewState extends State<TransitView> {
       padding: EdgeInsets.zero,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         options,
-        // UX review r2 F-29, F-5, F-12: the body in its colour with ℞ in the cell, the verdict a coloured word (Text
+        // the body in its colour with ℞ in the cell, the verdict a coloured word (Text
         // cells are measured: no fixed width), Vedha and From lagna before the rarer columns go
         DenseTable(
           columns: [

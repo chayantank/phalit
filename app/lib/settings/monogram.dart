@@ -1,9 +1,9 @@
 // The practice's generated monogram (the default logo): drawn by code from the name's initials, as SVG for the PDF
-// (and the owner's comparison page) and as the same shapes on a canvas in the app. Pure Dart: no Flutter imports,
+// (and tool/monogram_options.dart) and as the same shapes on a canvas in the app. Pure Dart: no Flutter imports,
 // so tool/monogram_options.dart can run it.
 import 'dart:math' as math;
 
-/// The three designs offered until the owner picks one (Settings › Your practice › Monogram).
+/// The three designs offered in Settings › Your practice › Monogram.
 enum MonogramStyle { ring, seal, disc }
 
 /// The app's saffron (theme.dart accent, light) and its black-and-white version.

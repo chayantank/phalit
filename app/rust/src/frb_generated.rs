@@ -1144,6 +1144,7 @@ fn wire__crate__api__time__panchang_impl(
             let api_ayanamsa = <String>::sse_decode(&mut deserializer);
             let api_country = <Option<String>>::sse_decode(&mut deserializer);
             let api_admin1 = <Option<String>>::sse_decode(&mut deserializer);
+            let api_hora = <String>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, String>((move || {
                 let output_ok = crate::api::time::panchang(
@@ -1159,6 +1160,7 @@ fn wire__crate__api__time__panchang_impl(
                     api_ayanamsa,
                     api_country,
                     api_admin1,
+                    api_hora,
                 )?;
                 std::result::Result::Ok(output_ok)
             })())
@@ -2003,10 +2005,12 @@ impl SseDecode for crate::api::kp::KpEventInfo {
         let mut var_id = <String>::sse_decode(deserializer);
         let mut var_secondary = <bool>::sse_decode(deserializer);
         let mut var_authors = <Vec<String>>::sse_decode(deserializer);
+        let mut var_sensitive = <bool>::sse_decode(deserializer);
         return crate::api::kp::KpEventInfo {
             id: var_id,
             secondary: var_secondary,
             authors: var_authors,
+            sensitive: var_sensitive,
         };
     }
 }
@@ -3349,6 +3353,7 @@ impl SseDecode for crate::api::report::ReportSpec {
         let mut var_includeSensitive = <bool>::sse_decode(deserializer);
         let mut var_includeBroad = <bool>::sse_decode(deserializer);
         let mut var_phalFull = <bool>::sse_decode(deserializer);
+        let mut var_draftNotice = <bool>::sse_decode(deserializer);
         let mut var_practiceName = <String>::sse_decode(deserializer);
         let mut var_practiceTitle = <String>::sse_decode(deserializer);
         let mut var_practiceNameHi = <String>::sse_decode(deserializer);
@@ -3391,6 +3396,7 @@ impl SseDecode for crate::api::report::ReportSpec {
             include_sensitive: var_includeSensitive,
             include_broad: var_includeBroad,
             phal_full: var_phalFull,
+            draft_notice: var_draftNotice,
             practice_name: var_practiceName,
             practice_title: var_practiceTitle,
             practice_name_hi: var_practiceNameHi,
@@ -4448,6 +4454,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::kp::KpEventInfo {
             self.id.into_into_dart().into_dart(),
             self.secondary.into_into_dart().into_dart(),
             self.authors.into_into_dart().into_dart(),
+            self.sensitive.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -5114,6 +5121,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::report::ReportSpec {
             self.include_sensitive.into_into_dart().into_dart(),
             self.include_broad.into_into_dart().into_dart(),
             self.phal_full.into_into_dart().into_dart(),
+            self.draft_notice.into_into_dart().into_dart(),
             self.practice_name.into_into_dart().into_dart(),
             self.practice_title.into_into_dart().into_dart(),
             self.practice_name_hi.into_into_dart().into_dart(),
@@ -5897,6 +5905,7 @@ impl SseEncode for crate::api::kp::KpEventInfo {
         <String>::sse_encode(self.id, serializer);
         <bool>::sse_encode(self.secondary, serializer);
         <Vec<String>>::sse_encode(self.authors, serializer);
+        <bool>::sse_encode(self.sensitive, serializer);
     }
 }
 
@@ -6877,6 +6886,7 @@ impl SseEncode for crate::api::report::ReportSpec {
         <bool>::sse_encode(self.include_sensitive, serializer);
         <bool>::sse_encode(self.include_broad, serializer);
         <bool>::sse_encode(self.phal_full, serializer);
+        <bool>::sse_encode(self.draft_notice, serializer);
         <String>::sse_encode(self.practice_name, serializer);
         <String>::sse_encode(self.practice_title, serializer);
         <String>::sse_encode(self.practice_name_hi, serializer);

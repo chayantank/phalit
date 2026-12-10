@@ -73,14 +73,14 @@ class Tokens extends ThemeExtension<Tokens> {
   /// Touch density (Android, iOS): taller rows and controls.
   final bool touch;
 
-  /// Display setting "planet colours" (decision C); off draws every graha in [text].
+  /// Display setting "planet colours"; off draws every graha in [text].
   final bool planetColours;
 
   /// A graha's label colour: `context.tokens.planet('jupiter')`. The lagna, unknown ids and the setting off give
   /// [text]. Never the only signal: the abbreviation is always drawn too.
   Color planet(String id) => planetColours ? planets[id] ?? text : text;
 
-  /// Minimum table row height: 24 on desktop (design principle 1), 44 on touch (decision K).
+  /// Minimum table row height: 24 on desktop, 44 on touch.
   double get row => touch ? 44 : 24;
 
   /// Minimum control height (buttons, chips, dropdowns): 48 dp touch targets on touch.
@@ -142,7 +142,7 @@ class Tokens extends ThemeExtension<Tokens> {
     selection: Color(0xFF4A3000), hover: Color(0xFF1F1F1F), good: Color(0xFF9BF0AE), goodBg: Color(0xFF0F2A17),
     bad: Color(0xFFFFB3AB), badBg: Color(0xFF3A0D0A), warn: Color(0xFFFFD978), warnBg: Color(0xFF2E2300),
     transit: Color(0xFFA9CBFF), now: Color(0xFF3A3000), chartField: Color(0xFF000000),
-    // spec §5.1 has no high-contrast dark column: the dark one, with Mars lighter for 4.5:1 on this selection
+    // high-contrast dark: the dark palette, with Mars lighter for 4.5:1 on this selection
     planets: {
       'sun': Color(0xFFFB923C), 'moon': Color(0xFFC4B5FD), 'mars': Color(0xFFFCA5A5), 'mercury': Color(0xFF4ADE80),
       'jupiter': Color(0xFFE8C547), 'venus': Color(0xFFF472B6), 'saturn': Color(0xFF93C5FD), 'rahu': Color(0xFFD6D3D1),
@@ -178,11 +178,11 @@ const fontFallback = ['NotoSansDevanagari', 'NotoSansMath', 'NotoSansSymbols'];
 /// Numbers in tables: tabular (fixed-width) digits so columns line up. (The theme's text styles already have them.)
 const tabular = TextStyle(fontFeatures: [FontFeature.tabularFigures()]);
 
-/// [hindi]: Devanagari needs more size and line height than Latin at the same nominal size (research B2), so the
+/// [hindi]: Devanagari needs more size and line height than Latin at the same nominal size, so the
 /// whole scale grows and every style gets a fixed line height: mixed Latin/Devanagari/symbol runs then share one
 /// line box instead of each font's own (the bundled fallbacks also share Noto Sans's ascent and descent:
 /// tool/match_font_metrics.py, so Devanagari and digits sit on one baseline). [touch]: Android/iOS density.
-/// [planetColours]: the Display setting (decision C).
+/// [planetColours]: the Display setting.
 ThemeData buildTheme(Brightness b,
     {bool highContrast = false, bool hindi = false, bool touch = false, bool planetColours = true}) {
   final dark = b == Brightness.dark;
@@ -238,7 +238,7 @@ ThemeData buildTheme(Brightness b,
   );
   final hair = BorderSide(color: t.line);
   final controlShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.control));
-  // Buttons keep standard density: compact would take 8 px off [Tokens.control] and clip Devanagari (Hindi P0-3).
+  // Buttons keep standard density: compact would take 8 px off [Tokens.control] and clip Devanagari.
   final controlSize = WidgetStatePropertyAll(Size(0, t.control));
   final pad = WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: touch ? Space.xl : Space.l));
   return ThemeData(

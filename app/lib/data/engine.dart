@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'db.dart';
-import 'db_location.dart';
 import '../src/rust/api/atlas.dart' as atlas;
 import '../src/rust/api/atlas.dart' show Place, ToUt, LocalTime;
 import '../src/rust/api/import.dart' as imp;
@@ -49,10 +49,10 @@ class Engine {
   static Future<Engine> start() async {
     await RustLib.init();
     // Swiss Ephemeris files are compiled into the core and written here on first use; throws if that fails.
-    k.initEphemeris(dir: (await appSupportDir()).path);
+    k.initEphemeris(dir: (await getApplicationSupportDirectory()).path);
     final e = Engine();
     try {
-      final f = File('${(await appSupportDir()).path}/places_ship.sqlite');
+      final f = File('${(await getApplicationSupportDirectory()).path}/places_ship.sqlite');
       // a new app version ships a new atlas (columns change too): copy again when the size differs
       final data = await rootBundle.load('assets/atlas/places_ship.sqlite');
       if (!f.existsSync() || f.lengthSync() != data.lengthInBytes) {

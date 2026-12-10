@@ -1,0 +1,5 @@
+[toolchain]
+# The Rust version CI tests and formats with (app builds through Cargokit use the stable channel).
+channel = "1.92.0"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

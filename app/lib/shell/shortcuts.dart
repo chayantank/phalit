@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 
-/// Every keyboard action of the workspace (research 3.4 plus decision 6). The key map below is plain data so it can
+/// Every keyboard action of the workspace. The key map below is plain data so it can
 /// be made rebindable later. The preset* acts are in the order of the workspace's Preset enum (Ctrl+1..9).
 enum Act {
   palette, newChart, nowChart, openDb, editChart, closeChart, nextChart, prevChart, report, reopenSession,
@@ -57,7 +57,7 @@ Map<Act, List<ShortcutActivator>> defaultKeys() => {
       Act.stepSmaller: [const CharacterActivator(','), const SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true)],
       Act.stepLarger: [const CharacterActivator('.'), const SingleActivator(LogicalKeyboardKey.arrowRight, alt: true)],
       Act.cursorNow: [const CharacterActivator('t'), const CharacterActivator('T')],
-      // spec F6: P play, L live, G go to date; R switches the time bar to moving the birth time
+      // P play, L live, G go to date; R switches the time bar to moving the birth time
       Act.play: [const CharacterActivator('p'), const CharacterActivator('P')],
       Act.live: [const CharacterActivator('l'), const CharacterActivator('L')],
       Act.goToDate: [const CharacterActivator('g'), const CharacterActivator('G')],

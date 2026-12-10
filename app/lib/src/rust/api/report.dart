@@ -151,6 +151,9 @@ class ReportSpec {
   /// Readings page: every reading (true) or the summary (false, the client brief's default).
   final bool phalFull;
 
+  /// Print the Hindi draft-translation notice (the app's setting; off by default).
+  final bool draftNotice;
+
   /// The practice (letterhead, running header and footer); blank fields never print. `_hi`: for Hindi reports.
   final String practiceName;
   final String practiceTitle;
@@ -215,6 +218,7 @@ class ReportSpec {
     required this.includeSensitive,
     required this.includeBroad,
     required this.phalFull,
+    required this.draftNotice,
     required this.practiceName,
     required this.practiceTitle,
     required this.practiceNameHi,
@@ -260,6 +264,7 @@ class ReportSpec {
       includeSensitive.hashCode ^
       includeBroad.hashCode ^
       phalFull.hashCode ^
+      draftNotice.hashCode ^
       practiceName.hashCode ^
       practiceTitle.hashCode ^
       practiceNameHi.hashCode ^
@@ -307,6 +312,7 @@ class ReportSpec {
           includeSensitive == other.includeSensitive &&
           includeBroad == other.includeBroad &&
           phalFull == other.phalFull &&
+          draftNotice == other.draftNotice &&
           practiceName == other.practiceName &&
           practiceTitle == other.practiceTitle &&
           practiceNameHi == other.practiceNameHi &&

@@ -37,7 +37,7 @@ class AppSettings extends ChangeNotifier {
   AppTheme get theme => _get('theme', AppTheme.values, AppTheme.light);
   set theme(AppTheme v) => _set('theme', v.name);
 
-  /// One global zoom (design 0.2), applied as a text scale.
+  /// One global zoom, applied as a text scale.
   double get zoom => double.tryParse(db.setting('zoom') ?? '') ?? 1.0;
   set zoom(double v) => _set('zoom', v.clamp(0.7, 2.0).toStringAsFixed(1));
 
@@ -60,18 +60,18 @@ class AppSettings extends ChangeNotifier {
     Terms.labelsHindi = v == null ? null : v == 'hi';
   }
 
-  /// English or Sanskrit names in the English UI (decision 3).
+  /// English or Sanskrit names in the English UI.
   Names get names => _get('names', Names.values, Names.english);
   set names(Names v) => _set('names', v.name);
 
   String get profileId => db.setting('profile') ?? defaultProfileId;
   set profileId(String v) => _set('profile', v);
 
-  /// Style newly opened charts start in (decision 5: asked in the first-run wizard).
+  /// Style newly opened charts start in (asked in the first-run wizard).
   ChartStyle get chartStyle => _get('chart_style', ChartStyle.values, ChartStyle.north);
   set chartStyle(ChartStyle v) => _set('chart_style', v.name);
 
-  /// Planet labels in their own colours (decision C: on by default); off draws them in the text colour.
+  /// Planet labels in their own colours (on by default); off draws them in the text colour.
   bool get planetColours => db.setting('planet_colours') != '0';
   set planetColours(bool v) => _set('planet_colours', v ? '1' : '0');
   /// The place the Now chart opens for; asked in the first-run wizard. Null = not set.
@@ -95,7 +95,7 @@ class AppSettings extends ChangeNotifier {
   bool get onboarded => db.setting('onboarded') == '1';
   set onboarded(bool v) => _set('onboarded', v ? '1' : '');
 
-  // ---------------------------------------------------------------- Your practice (design 3.15/3.16)
+  // ---------------------------------------------------------------- Your practice
   // The letterhead on reports and the practice mark in the app. All optional; blank fields never print. Name and logo
   // keep the keys from when this group was "Astrologer".
   String _text(String k) => db.setting(k) ?? '';
@@ -142,7 +142,11 @@ class AppSettings extends ChangeNotifier {
   bool get preparedBy => db.setting('practice_prepared_by') != '0';
   set preparedBy(bool v) => _set('practice_prepared_by', v ? '1' : '0');
 
-  /// The generated monogram's design (until the owner picks one: A, the ring).
+  /// Hindi reports print "draft translation" notices (off by default; the app always shows draft status).
+  bool get draftNotice => db.setting('report_draft_notice') == '1';
+  set draftNotice(bool v) => _set('report_draft_notice', v ? '1' : '0');
+
+  /// The generated monogram's design (default: the ring).
   MonogramStyle get monogramStyle => _get('practice_monogram', MonogramStyle.values, MonogramStyle.ring);
   set monogramStyle(MonogramStyle v) => _set('practice_monogram', v.name);
 
@@ -197,7 +201,7 @@ class AppSettings extends ChangeNotifier {
 
   /// Copy the open database into [dir] and continue there; the old file stays where it was (nothing is deleted).
   Future<String> moveDatabase(String dir) async {
-    final to = '$dir${dir.endsWith('/') || dir.endsWith('\\') ? '' : '/'}kundli.db';
+    final to = '$dir${dir.endsWith('/') || dir.endsWith('\\') ? '' : '/'}phalit.db';
     db.copyTo(to); // throws if the file exists: never overwrite another database
     await useDatabase(to);
     return to;

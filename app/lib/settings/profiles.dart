@@ -1,7 +1,7 @@
 import '../data/db.dart' show ChartRecord;
 import '../l10n/app_localizations.dart';
 
-/// Built-in calculation profiles (design 0.8 and 3.16), as data. Option values are the engine's keys:
+/// Built-in calculation profiles, as data. Option values are the engine's keys:
 /// ayanamsa (lahiri | kp_new | kp_old | raman), node (mean | true), houses (whole_sign | placidus | sripati),
 /// year (dashas.yaml year length: saura, sidereal_year, ...), sunrise (crc | hindu | astronomical), karakas (7 | 8).
 class Profile {
@@ -29,7 +29,7 @@ const builtinProfiles = [
     'ayanamsa': 'lahiri', 'node': 'mean', 'houses': 'whole_sign', 'year': 'sidereal_year', 'balance': 'longitude',
     'sunrise': 'hindu', 'karakas': 8,
   }),
-  // review: houses and year length for Raman are to be confirmed by the astrologer reviewer. Sripati houses: the
+  // houses and year length for Raman are still to be checked against his own texts. Sripati houses: the
   // engine's bhavas (Raman, Manual ch. X), shown in Positions and the Bhava Chalit chart.
   Profile('raman', 'Raman', {
     'ayanamsa': 'raman', 'node': 'mean', 'houses': 'sripati', 'year': 'saura', 'balance': 'longitude',
@@ -41,7 +41,7 @@ const defaultProfileId = 'parashari_lahiri';
 
 Profile profileById(String id) => builtinProfiles.firstWhere((p) => p.id == id, orElse: () => builtinProfiles.first);
 
-/// The profile a chart is computed with: its profile plus the options changed for this chart only (decision 6),
+/// The profile a chart is computed with: its profile plus the options changed for this chart only,
 /// as the screen (Focused) and the PDF use it.
 Profile chartProfile(ChartRecord r) {
   final p = profileById(r.profileId);

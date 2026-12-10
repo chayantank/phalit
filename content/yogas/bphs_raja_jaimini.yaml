@@ -43,7 +43,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: 39.6-7}
   text: Forms when lords of the 1st and 5th swap signs, or when atmakaraka and putrakaraka each sit in the 1st or 5th, are
     exalted, own-sign or own-navamsa, and each receives a natural benefic's aspect.
-  text_hi: तब बनता है जब पहले और पाँचवें भाव के स्वामी परस्पर राशि परिवर्तन करें, या जब आत्मकारक और पुत्रकारक में से प्रत्येक
+  text_hi: तब बनता है जब लग्नेश और पंचमेश परस्पर राशि परिवर्तन करें, या जब आत्मकारक और पुत्रकारक में से प्रत्येक
     पहले या पाँचवें भाव में हो, उच्च, स्वराशि या स्वनवांश में हो, और प्रत्येक पर किसी नैसर्गिक शुभ ग्रह की दृष्टि हो।
   hi_status: draft
   note: to confirm
@@ -76,7 +76,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: '39.8'}
   text: Arises with lagna lord and atmakaraka both placed in the 1st, 5th or 7th, each one conjoined or aspected by a natural
     benefic.
-  text_hi: तब बनता है जब लग्न का स्वामी और आत्मकारक दोनों पहले, पाँचवें या सातवें भाव में हों, और प्रत्येक की किसी नैसर्गिक
+  text_hi: तब बनता है जब लग्नेश और आत्मकारक दोनों पहले, पाँचवें या सातवें भाव में हों, और प्रत्येक की किसी नैसर्गिक
     शुभ ग्रह से युति हो या उस पर उसकी दृष्टि हो।
   hi_status: draft
 - id: raja_39_9
@@ -125,7 +125,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 39.9-10}
   text: Requires natural benefics in each of the 2nd, 4th and 5th signs reckoned from either the lagna lord or the atmakaraka.
-  text_hi: लग्न के स्वामी या आत्मकारक में से किसी एक से गिनी गई दूसरी, चौथी और पाँचवीं, प्रत्येक राशि में नैसर्गिक शुभ ग्रह
+  text_hi: लग्नेश या आत्मकारक में से किसी एक से गिनी गई दूसरी, चौथी और पाँचवीं, प्रत्येक राशि में नैसर्गिक शुभ ग्रह
     आवश्यक हैं।
   hi_status: draft
 - id: raja_39_10
@@ -164,7 +164,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 39.9-10}
   text: Requires natural malefics in both the 3rd and 6th signs reckoned from either the lagna lord or the atmakaraka.
-  text_hi: लग्न के स्वामी या आत्मकारक में से किसी एक से गिनी गई तीसरी और छठी, दोनों राशियों में नैसर्गिक पाप ग्रह आवश्यक हैं।
+  text_hi: लग्नेश या आत्मकारक में से किसी एक से गिनी गई तीसरी और छठी, दोनों राशियों में नैसर्गिक पाप ग्रह आवश्यक हैं।
   hi_status: draft
 - id: royal_39_11
   name: Royal connection, Venus (39.11)
@@ -205,7 +205,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: '39.11'}
   text: With Jupiter or the Moon conjoining or aspecting it, Venus occupies the karakamsa or its 5th in navamsa, else the
     lagna or arudha lagna. Read for access to royal or elite circles.
-  text_hi: गुरु या चन्द्र की युति या दृष्टि के साथ, शुक्र नवांश में कारकांश या उससे पाँचवीं राशि में हो, अन्यथा लग्न या आरूढ़
+  text_hi: गुरु या चंद्र की युति या दृष्टि के साथ, शुक्र नवांश में कारकांश या उससे पाँचवीं राशि में हो, अन्यथा लग्न या आरूढ़
     लग्न में हो। इसे राजसी या विशिष्ट वर्गों तक पहुँच के संकेत के रूप में पढ़ें।
   hi_status: draft
 - id: raja_39_12
@@ -339,7 +339,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: '39.16'}
   text: Moon plus a natural benefic occupy the arudha lagna, Jupiter tenants the 2nd house, and own-sign or exalted planets
     aspect both the arudha lagna and the 2nd.
-  text_hi: चन्द्र और कोई नैसर्गिक शुभ ग्रह आरूढ़ लग्न में हों, गुरु दूसरे भाव में हो, और स्वराशि या उच्च के ग्रह आरूढ़ लग्न
+  text_hi: चंद्र और कोई नैसर्गिक शुभ ग्रह आरूढ़ लग्न में हों, गुरु दूसरे भाव में हो, और स्वराशि या उच्च के ग्रह आरूढ़ लग्न
     और दूसरे भाव, दोनों पर दृष्टि डालें।
   hi_status: draft
 - id: dhana_39_22
@@ -521,7 +521,7 @@
   hi_status: draft
 - id: raja_39_27
   name: Raja Yoga, Moon in a benefic arudha lagna (39.27)
-  name_hi: राजयोग, शुभ आरूढ़ लग्न में चन्द्र (39.27)
+  name_hi: राजयोग, शुभ आरूढ़ लग्न में चंद्र (39.27)
   category: raja
   classical: true
   tier: primary
@@ -544,7 +544,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 39.26-27}
   text: Moon sits in the arudha lagna in a sign ruled by a natural benefic, while Jupiter occupies the 2nd house.
-  text_hi: चन्द्र आरूढ़ लग्न में किसी नैसर्गिक शुभ ग्रह की राशि में हो, जबकि गुरु दूसरे भाव में हो।
+  text_hi: चंद्र आरूढ़ लग्न में किसी नैसर्गिक शुभ ग्रह की राशि में हो, जबकि गुरु दूसरे भाव में हो।
   hi_status: draft
 - id: raja_39_29
   name: Raja Yoga (39.29, first form)
@@ -574,7 +574,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: 39.29-31}
   text: Lagna receives aspect from the 2nd, 4th, 10th or 11th lord, Venus aspects the 11th counted from the arudha lagna,
     and a natural benefic occupies the arudha lagna.
-  text_hi: लग्न पर दूसरे, चौथे, दसवें या ग्यारहवें भाव के स्वामी की दृष्टि हो, शुक्र आरूढ़ लग्न से गिने गए ग्यारहवें स्थान
+  text_hi: लग्न पर दूसरे, चौथे, दशमेश या एकादशेश की दृष्टि हो, शुक्र आरूढ़ लग्न से गिने गए ग्यारहवें स्थान
     पर दृष्टि डाले, और कोई नैसर्गिक शुभ ग्रह आरूढ़ लग्न में हो।
   hi_status: draft
 - id: raja_39_40
@@ -619,7 +619,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '40.1'}
   text: Lord of the 10th is conjoined or aspected by the amatyakaraka or by that karaka's dispositor.
-  text_hi: दसवें भाव के स्वामी की अमात्यकारक से या उस कारक के राशि-स्वामी से युति हो, या उस पर उनकी दृष्टि हो।
+  text_hi: दशमेश की अमात्यकारक से या उस कारक के राशि-स्वामी से युति हो, या उस पर उनकी दृष्टि हो।
   hi_status: draft
 - id: royal_40_3
   name: King's minister (40.3)
@@ -785,7 +785,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '40.8'}
   text: Atmakaraka, placed in an angle or trine or else exalted or own-sign, casts aspect on the 9th lord.
-  text_hi: केंद्र या त्रिकोण में स्थित, अथवा उच्च या स्वराशि का आत्मकारक, नौवें भाव के स्वामी पर दृष्टि डाले।
+  text_hi: केंद्र या त्रिकोण में स्थित, अथवा उच्च या स्वराशि का आत्मकारक, नवमेश पर दृष्टि डाले।
   hi_status: draft
 - id: royal_40_9
   name: Minister late in life (40.9)
@@ -809,7 +809,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '40.9'}
   text: Atmakaraka is also the lord of the Moon's sign and sits in lagna together with a natural benefic.
-  text_hi: आत्मकारक ही चन्द्र राशि का स्वामी भी हो और किसी नैसर्गिक शुभ ग्रह के साथ लग्न में हो।
+  text_hi: आत्मकारक ही चंद्र राशि का स्वामी भी हो और किसी नैसर्गिक शुभ ग्रह के साथ लग्न में हो।
   hi_status: draft
 - id: royal_40_10
   name: Wealth through royal favour (40.10)
@@ -876,7 +876,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '40.12'}
   text: Lord of the 11th resides in the 11th, which receives no malefic aspect, and the atmakaraka conjoins a natural benefic.
-  text_hi: ग्यारहवें भाव का स्वामी ग्यारहवें भाव में हो, जिस पर किसी पाप ग्रह की दृष्टि न हो, और आत्मकारक की किसी नैसर्गिक
+  text_hi: एकादशेश ग्यारहवें भाव में हो, जिस पर किसी पाप ग्रह की दृष्टि न हो, और आत्मकारक की किसी नैसर्गिक
     शुभ ग्रह से युति हो।
   hi_status: draft
 - id: royal_40_14
@@ -904,7 +904,7 @@
   - {book: Brihat Parashara Hora Shastra, ref: '40.14'}
   - {book: Brihat Parashara Hora Shastra, ref: '33.33-35 (same placement: palaces)'}
   text: In navamsa, Venus and Moon both occupy the 4th sign from the karakamsa.
-  text_hi: नवांश में शुक्र और चन्द्र दोनों कारकांश से चौथी राशि में हों।
+  text_hi: नवांश में शुक्र और चंद्र दोनों कारकांश से चौथी राशि में हों।
   hi_status: draft
 - id: royal_40_15
   name: King or minister (40.15)
@@ -938,7 +938,7 @@
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '40.15'}
   text: Lord of the 5th conjoins either the lagna lord or the atmakaraka, with that pair placed in an angle or trine.
-  text_hi: पाँचवें भाव का स्वामी लग्न के स्वामी या आत्मकारक से युत हो, और वह जोड़ा केंद्र या त्रिकोण में हो।
+  text_hi: पंचमेश लग्नेश या आत्मकारक से युत हो, और वह जोड़ा केंद्र या त्रिकोण में हो।
   hi_status: draft
 - id: karakamsa_raja_33_9
   name: Raja Yoga from the karakamsa (33.9)

@@ -51,7 +51,7 @@ class _FirstRunWizardState extends State<FirstRunWizard> {
                     label: name,
                     onTap: () {
                       s.language = code;
-                      s.chartStyle = ChartStyle.north; // decision 5: North for English and Hindi
+                      s.chartStyle = ChartStyle.north; // North for English and Hindi
                     },
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(name, style: tt.titleLarge),

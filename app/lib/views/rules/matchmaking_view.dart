@@ -129,7 +129,7 @@ class _MatchmakingScreenState extends State<MatchmakingScreen> {
   }
 }
 
-/// Kundli milan result (design 3.13): ashtakoota table and total, doshas with their cancellations beside (not
+/// Kundli milan result: ashtakoota table and total, doshas with their cancellations beside (not
 /// changing) the score, Manglik for both, Dashakoota.
 class MatchmakingView extends StatelessWidget {
   const MatchmakingView({
@@ -177,7 +177,7 @@ class MatchmakingView extends StatelessWidget {
       final x = RegExp(r'^(.*) \(([^()]*)\)$').firstMatch(c);
       if (x == null) return c;
       final w = x[1]!;
-      return '${why[w] ?? w.split(', ').map((p) => why[p] ?? p).join(', ')} (${x[2]})';
+      return '${why[w] ?? w.split(', ').map((p) => why[p] ?? p).join(', ')} (${x[2]!.replaceFirst('Muhurta Chintamani', l.bookMuhurtaChintamani)})';
     }
     final notes = {
       'Same star and sign, different pada: auspicious (MC 6.36)': l.rulesNoteAuspiciousPada,
@@ -197,7 +197,7 @@ class MatchmakingView extends StatelessWidget {
     String yn(bool v) => v ? l.rulesYes : l.rulesNo;
 
     final tt = Theme.of(context).textTheme;
-    // score hero (design 4.2 Match): the total first, its verdict as words under it (UX review r2 F-13: not a
+    // score hero: the total first, its verdict as words under it (not a
     // pill), the Manglik result, then whose Moon is where
     final hero = PanelFrame(
       title: l.rulesTotalMc,
@@ -303,7 +303,7 @@ class MatchmakingView extends StatelessWidget {
       child: SelectionArea(
         child: ListView(padding: const EdgeInsets.all(Space.m), children: [
           ?header,
-          // spec 4.2 Match: D1 of A · score hero over the koota table · D1 of B (the kootas above the fold, F-13),
+          // D1 of A · score hero over the koota table · D1 of B (the kootas above the fold),
           // then doshas, Manglik and dashakoota across the full width
           if (groomChart != null && brideChart != null)
             panels([

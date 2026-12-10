@@ -160,7 +160,7 @@ void main() {
     await t.pumpAndSettle();
     expect(ws.current!.style.name, 'south');
     for (final (keys, d) in [
-      ([LogicalKeyboardKey.digit9], 9), // desktop audit P1-3: 9 is D9
+      ([LogicalKeyboardKey.digit9], 9), // 9 is D9
       ([LogicalKeyboardKey.digit0], 10),
       ([LogicalKeyboardKey.digit1, LogicalKeyboardKey.digit6], 16), // two digits together
       ([LogicalKeyboardKey.digit6, LogicalKeyboardKey.digit0], 60),
@@ -190,7 +190,7 @@ void main() {
       await t.pumpAndSettle();
     }
 
-    // desktop audit P1-2: Ctrl+Shift+A never changes the ayanamsa blind; it opens the picker under its chip
+    // Ctrl+Shift+A never changes the ayanamsa blind; it opens the picker under its chip
     await key(LogicalKeyboardKey.keyA);
     expect(s.db.list().first.overrides, isEmpty);
     await t.tap(find.text('KP New').last);
@@ -294,7 +294,7 @@ void main() {
     final ws = t.state<WorkspaceState>(find.byType(Workspace));
     final before = ws.open.length;
     await _ctrl(t, LogicalKeyboardKey.keyN);
-    expect(find.byType(Dialog), findsNothing); // spec F2: no modal
+    expect(find.byType(Dialog), findsNothing); // no modal
     expect(find.text('NEW CHART · LIVE PREVIEW'), findsOneWidget);
     expect(find.text('Preview · not saved'), findsOneWidget);
     await t.sendKeyEvent(LogicalKeyboardKey.escape); // Esc closes the untitled chart
