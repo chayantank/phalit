@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,6 +24,7 @@ import 'command_palette.dart';
 import 'compare.dart';
 import '../onboarding/first_run.dart' show HomePlaceDialog;
 import 'format.dart' show two;
+import '../views/explain/explain_host.dart' show explainView;
 import 'hosted.dart';
 import 'inspector.dart';
 import 'layout.dart';
@@ -82,6 +85,7 @@ String viewTitle(L l, ViewId v) => switch (v) {
   ViewId.transitPositions => l.shellTransitPositions,
   ViewId.compare => l.shellCompare,
   ViewId.transitChart => l.timeNatalTransit,
+  ViewId.explain => l.undTitle,
 };
 
 /// A finished view (lib/views) in a pane: the panel surface and frame; the view carries its own title.
@@ -96,12 +100,13 @@ Widget _box(Widget view) => Builder(
 
 /// A pane's content. [compare] builds the Compare pane (it needs the other open charts).
 Widget pane(L l, ViewId v, Focused f, ChartDb db, {Widget Function()? compare}) => switch (v) {
-  ViewId.chart => ChartPanel(f),
+  ViewId.chart => ChartPanel(f, d1Only: !modeShows(modeIn(db), ProOnly.vargaPages)),
   ViewId.varga => VargaPanel(f),
   ViewId.running => DashaPanel(f),
   ViewId.transitPositions => TransitPanel(f),
   ViewId.transitChart => TransitChartPanel(f),
   ViewId.compare => compare?.call() ?? const SizedBox.shrink(),
+  ViewId.explain => _box(explainView(f)),
   _ => views(l, db)[v.index].$2(f),
 };
 
@@ -215,6 +220,25 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     // a relaunch goes back to the chart last looked at, not the Now chart
     if (db.list(recent: true).firstOrNull case final last?) openChart(last);
     FocusManager.instance.addListener(_keepKeys);
+    _basic = widget.settings.basic;
+    widget.settings.addListener(_modeChanged);
+  }
+
+  bool _basic = false;
+
+  /// Switched to सामान्य: its hidden controls cannot undo what they started, so the time bar is reset and the
+  /// transit charts derived in the rail are closed.
+  void _modeChanged() {
+    final basic = widget.settings.basic;
+    if (basic && !_basic) {
+      final c = current?.parent ?? current;
+      resetTime();
+      setState(() {
+        open.removeWhere((o) => o.parent != null);
+        focus = c == null ? 0 : open.indexOf(c);
+      });
+    }
+    _basic = basic;
   }
 
   /// A focused field went away (its tab closed) or was left: focus fell back to the route, under no key map; give
@@ -227,6 +251,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
   @override
   void dispose() {
     FocusManager.instance.removeListener(_keepKeys);
+    widget.settings.removeListener(_modeChanged);
     _keys.dispose();
     super.dispose();
   }
@@ -708,8 +733,24 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     editing = false;
   });
 
+  /// [a] acts in the current mode: सामान्य has no hidden layouts, calculation choices, time cursor or pane editing.
+  bool actShown(Act a) {
+    final s = widget.settings;
+    return switch (a) {
+      Act.presetNatal || Act.presetVargas || Act.presetDasha || Act.presetKp || Act.presetJaimini ||
+      Act.presetTransit || Act.presetMatch || Act.presetClassic || Act.presetCompare =>
+        s.shows(Preset.values[a.index - Act.presetNatal.index]),
+      Act.ayanamsa || Act.node || Act.houses || Act.dashaYear || Act.profile => s.shows(ProOnly.calculation),
+      Act.stepBack || Act.stepFwd || Act.bigStepBack || Act.bigStepFwd || Act.stepSmaller || Act.stepLarger ||
+      Act.cursorNow || Act.play || Act.live || Act.goToDate || Act.rectify => s.shows(ProOnly.timeCursor),
+      Act.editLayout => s.shows(ProOnly.layouts),
+      _ => true,
+    };
+  }
+
   void act(Act a) {
     final s = widget.settings;
+    if (!actShown(a)) return;
     switch (a) {
       case Act.palette:
         showCommandPalette(context, commands());
@@ -845,29 +886,30 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     };
     const charts = CommandGroup.charts, settings = CommandGroup.settings;
     return [
-      for (final a in Act.values.where((a) => a != Act.palette && a != Act.escape))
+      for (final a in Act.values.where((a) => a != Act.palette && a != Act.escape && actShown(a)))
         Command(actLabel(l, a), () => act(a),
             keys: keyLabel(a), alias: '${actLabel(le, a)} ${actLabel(lh, a)}', group: group(a)),
-      if (current != null) Command(l.openTransitChart, openTransit, group: charts),
+      if (current != null && s.shows(ProOnly.transitChart)) Command(l.openTransitChart, openTransit, group: charts),
       if (current != null)
         Command(l.sendResend, () => openReport(resend: true), alias: '${le.sendResend} ${lh.sendResend}', group: charts),
       Command(l.frameSetHome, pickHome, group: settings),
       // daily-flow hook: import
-      Command(l.flowImportCharts, () => openImport(context, db, engine, s.profileId), group: charts),
+      if (s.shows(ProOnly.clients))
+        Command(l.flowImportCharts, () => openImport(context, db, engine, s.profileId), group: charts),
       Command(l.dataBackup, () => backupDatabase(context, db), alias: '${le.dataBackup} ${lh.dataBackup}', group: charts),
       Command(l.dataRestore, () async {
         if (await restoreDatabase(context, db)) s.reloaded();
       }, alias: '${le.dataRestore} ${lh.dataRestore}', group: charts),
       Command(l.dataExportCsv, () => exportCsvFile(context, db.list()),
           alias: '${le.dataExportCsv} ${lh.dataExportCsv} csv', group: charts),
-      for (final n in vargaKeys)
+      for (final n in s.shows(ProOnly.vargaPages) ? vargaKeys : const <int>[])
         Command(
           '${l.varga}: D$n ${Terms.of(context).varga(n)}',
           () => showVarga(n),
           keys: vargaKeyLabel(n),
           alias: '${en.varga(n)} ${sa.varga(n)} ${hi.varga(n)}',
         ),
-      for (final a in _options.keys)
+      for (final a in _options.keys.where(actShown))
         for (final v in _options[a]!.$2)
           Command(
             '${actLabel(l, a).replaceAll('…', '')}: ${optionLabel(l, v)}',
@@ -875,18 +917,21 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
             alias: '${actLabel(le, a)} ${optionLabel(le, v)} ${actLabel(lh, a)} ${optionLabel(lh, v)} $v',
             group: settings,
           ),
-      for (var i = 0; i < classicViews; i++)
-        Command(
-          '${l.view}: ${viewTitle(l, ViewId.values[i])}',
-          () => phone ? openViewPage(i) : showView(i),
-          keys: viewKeyLabel(i),
-          alias: '${le.view} ${lh.view} ${also(ViewId.values[i])}',
-        ),
-      ...topicCommands(l,
-          kp: () => phone ? openViewPage(ViewId.kp.index) : setPreset(Preset.kp),
-          dasha: () => phone ? openViewPage(ViewId.dasha.index) : setPreset(Preset.dasha)),
-      if (preset != Preset.classic) Command('${l.layout}: ${l.shellResetLayout}', resetLayout),
-      for (final p in builtinProfiles)
+      for (final i in [for (var i = 0; i < classicViews; i++) i, ViewId.explain.index])
+        if (s.shows(ViewId.values[i]))
+          Command(
+            '${l.view}: ${viewTitle(l, ViewId.values[i])}',
+            () => phone ? openViewPage(i) : showView(i),
+            keys: i < classicViews ? viewKeyLabel(i) : '',
+            alias: '${le.view} ${lh.view} ${also(ViewId.values[i])}',
+          ),
+      if (s.shows(ViewId.kp))
+        ...topicCommands(l,
+            kp: () => phone ? openViewPage(ViewId.kp.index) : setPreset(Preset.kp),
+            dasha: () => phone ? openViewPage(ViewId.dasha.index) : setPreset(Preset.dasha)),
+      if (preset != Preset.classic && s.shows(ProOnly.layouts))
+        Command('${l.layout}: ${l.shellResetLayout}', resetLayout),
+      for (final p in s.shows(ProOnly.calculation) ? builtinProfiles : const <Profile>[])
         Command(
           '${l.defaultProfile}: ${profileName(l, p)}',
           () => s.profileId = p.id,
@@ -895,6 +940,9 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
         ),
       for (final th in AppTheme.values)
         Command('${l.theme}: ${_themeName(l, th)}', () => s.theme = th, group: settings),
+      for (final m in AppMode.values)
+        Command('${l.modeTitle}: ${modeName(l, m)}', () => switchMode(context, s, m),
+            alias: '${le.modeTitle} ${modeName(le, m)} ${lh.modeTitle} ${modeName(lh, m)}', group: settings),
       Command('${l.language}: English', () => s.language = 'en', group: settings),
       Command('${l.language}: हिन्दी (Hindi)', () => s.language = 'hi', group: settings),
       for (final c in db.list())
@@ -916,7 +964,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
   });
 
   /// Desktop: the view's tab in the Classic layout.
-  void showView(int i) => setState(() {
+  void showView(int i) => !widget.settings.shows(ViewId.values[i]) ? null : setState(() {
     preset = Preset.classic;
     tab = i;
   });
@@ -964,6 +1012,9 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
   Widget build(BuildContext context) {
     final w = MediaQuery.sizeOf(context).width;
     final c = current;
+    // switched to सामान्य on a layout it hides: its natal layout
+    if (!widget.settings.shows(preset)) preset = Preset.natal;
+    if (!widget.settings.shows(ProOnly.layouts)) editing = false;
     // rebuilt when a screen over the workspace closes, so the rail lists what it changed (import,
     // database)
     final onTop = ModalRoute.isCurrentOf(context) ?? true;
@@ -1038,7 +1089,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
               members: [
                 item(Act.editChart),
                 PlatformMenuItem(label: l.openTransitChart, onSelected: openTransit),
-                for (final a in [..._options.keys, Act.profile]) item(a),
+                for (final a in [..._options.keys, Act.profile].where(actShown)) item(a),
                 item(Act.closeChart),
               ],
             ),
@@ -1050,7 +1101,8 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
             PlatformMenuItemGroup(
               members: [
                 for (var i = 0; i < Preset.values.length; i++)
-                  item(Act.values[Act.presetNatal.index + i], presetLabel(l, Preset.values[i])),
+                  if (actShown(Act.values[Act.presetNatal.index + i]))
+                    item(Act.values[Act.presetNatal.index + i], presetLabel(l, Preset.values[i])),
               ],
             ),
             PlatformMenuItemGroup(
@@ -1104,7 +1156,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
                       padding: const EdgeInsets.only(top: Space.m, right: Space.m, bottom: Space.m),
                       child: SizedBox(
                         width: 320,
-                        child: Inspector(f, onClose: () => setState(() => inspector = false)),
+                        child: Inspector(f, basic: widget.settings.basic, onClose: () => setState(() => inspector = false)),
                       ),
                     ),
                 ],
@@ -1118,13 +1170,13 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
                   // flat, one strong hairline
                   child: Material(
                     shape: Border.all(color: tok.lineStrong),
-                    child: Inspector(f, onClose: () => setState(() => inspector = false)),
+                    child: Inspector(f, basic: widget.settings.basic, onClose: () => setState(() => inspector = false)),
                   ),
                 ),
             ],
           ),
         ),
-        timeBar(l),
+        if (widget.settings.shows(ProOnly.timeCursor)) timeBar(l),
       ],
     );
     // the Now chart behind a new form is greyed until the form gives a complete chart
@@ -1163,7 +1215,9 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
 
   Widget _grid(L l, Focused f) => PaneGrid(
     key: ValueKey(preset),
-    cols: layout(preset),
+    // सामान्य: a fixed layout, no pickers
+    cols: widget.settings.shows(ProOnly.layouts) ? layout(preset) : basicLayout(preset),
+    fixed: !widget.settings.shows(ProOnly.layouts),
     editing: editing,
     title: (v) => viewTitle(l, v),
     pane: (v) => pane(
@@ -1190,7 +1244,18 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
   /// across the tabs, every other view in a tab beside it. The column is as wide as two square charts stacked in the
   /// height allow, so the chart panels are never stretched empty.
   Widget _classic(L l, Focused f) {
-    final vs = views(l, db).skip(1).toList(); // tab k is ViewId k + 1 (the charts are in the column)
+    // tab k is ViewId ids[k] (the charts are in the column); सामान्य lists only its views
+    // and कुंडली समझें last, in both modes (a pane, not one of the Alt+letter views)
+    final ids = [
+      for (var i = 1; i < classicViews; i++) if (widget.settings.shows(ViewId.values[i])) i,
+      ViewId.explain.index,
+    ];
+    final all = views(l, db);
+    final vs = [
+      for (final i in ids)
+        i < classicViews ? all[i] : (viewTitle(l, ViewId.explain), (Focused f) => pane(l, ViewId.explain, f, db)),
+    ];
+    final d9 = widget.settings.shows(ViewId.varga);
     return LayoutBuilder(
       builder: (context, box) {
         // each chart panel: its title, the chart, then the legend and caption (Rasi) or the purpose (the varga is picked
@@ -1208,9 +1273,11 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   // as tall as their charts need; a taller window leaves canvas below, never an empty panel
                   children: [
-                    Flexible(child: SizedBox(height: side + 4 * h, child: ChartPanel(f))),
-                    const SizedBox(height: Space.m),
-                    Flexible(child: SizedBox(height: side + 2 * h, child: VargaPanel(f, chips: false))),
+                    Flexible(child: SizedBox(height: side + 4 * h, child: ChartPanel(f, d1Only: !d9))),
+                    if (d9) ...[
+                      const SizedBox(height: Space.m),
+                      Flexible(child: SizedBox(height: side + 2 * h, child: VargaPanel(f, chips: false))),
+                    ],
                   ],
                 ),
               ),
@@ -1219,7 +1286,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
               child: DefaultTabController(
                 key: ValueKey(tab),
                 length: vs.length,
-                initialIndex: (tab - 1).clamp(0, vs.length - 1),
+                initialIndex: math.max(0, ids.indexOf(tab)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -1227,7 +1294,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
                       isScrollable: true,
                       tabAlignment: TabAlignment.start,
                       tabs: [for (final v in vs) Tab(text: v.$1)],
-                      onTap: (i) => setState(() => tab = i + 1),
+                      onTap: (i) => setState(() => tab = ids[i]),
                     ),
                     Expanded(
                       child: TabBarView(
@@ -1857,12 +1924,17 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
       message: [...line, if (!derived && r.accuracy != null) '${l.accuracy} ${accuracyText(l, r)}'].join('  ·  '),
       child: Text(chartName(l, f.rec), maxLines: 1, overflow: TextOverflow.ellipsis, style: tt.titleMedium),
     );
-    final chips = settingsChips(f, lead: f.natal.view?.dasha.isNotEmpty ?? false ? RunningDashaLine(f.natal) : null);
+    final dashaLine = f.natal.view?.dasha.isNotEmpty ?? false ? RunningDashaLine(f.natal) : null;
+    // सामान्य: the running dasha in words, no calculation chips
+    final chips = widget.settings.shows(ProOnly.calculation)
+        ? settingsChips(f, lead: dashaLine)
+        : Align(alignment: AlignmentDirectional.centerStart, child: dashaLine);
     Widget buttons(bool icons) => Row(
       spacing: Space.s,
       children: [
         _button(Icons.edit_outlined, l.edit, Act.editChart, editChart, iconOnly: icons),
-        _button(Icons.public, l.transit, null, openTransit, iconOnly: icons, tip: l.openTransitChart),
+        if (widget.settings.shows(ProOnly.transitChart))
+          _button(Icons.public, l.transit, null, openTransit, iconOnly: icons, tip: l.openTransitChart),
         // the report is the deliverable for every client: filled and labelled, also where the others are icons
         Tooltip(
           message: keyTip(l.flowReport, Act.report),
@@ -1975,6 +2047,8 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     );
     return MenuAnchor(
       menuChildren: [
+        group(l.modeTitle),
+        for (final m in AppMode.values) choice(modeName(l, m), s.mode == m, () => switchMode(context, s, m)),
         group(l.language),
         choice('English', !hindi, () => s.language = 'en', Act.toggleLanguage),
         choice('हिन्दी', hindi, () => s.language = 'hi'),
@@ -2027,6 +2101,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
   /// Layout presets; Layout and Inspector as labelled buttons.
   Widget _toolbar(L l) {
     final tok = context.tokens;
+    final presets = Preset.values.where(widget.settings.shows).toList();
     return Container(
       decoration: BoxDecoration(
         color: tok.panel,
@@ -2037,16 +2112,16 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
         children: [
           Expanded(
             child: DefaultTabController(
-              key: ValueKey(preset),
-              length: Preset.values.length,
-              initialIndex: preset.index,
+              key: ValueKey((preset, presets.length)),
+              length: presets.length,
+              initialIndex: math.max(0, presets.indexOf(preset)),
               child: TabBar(
                 isScrollable: true,
                 tabAlignment: TabAlignment.start,
                 dividerHeight: 0,
-                onTap: (i) => setPreset(Preset.values[i]),
+                onTap: (i) => setPreset(presets[i]),
                 tabs: [
-                  for (final p in Preset.values)
+                  for (final p in presets)
                     Tooltip(
                       message: keyTip(presetLabel(l, p), Act.values[Act.presetNatal.index + p.index]),
                       child: Tab(text: presetLabel(l, p), height: 36),
@@ -2080,7 +2155,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
             TextButton(onPressed: resetLayout, child: Text(l.shellResetLayout)),
             FilledButton(onPressed: () => setState(() => editing = false), child: Text(l.shellDone)),
             const SizedBox(width: Space.s),
-          ] else if (preset != Preset.classic)
+          ] else if (preset != Preset.classic && widget.settings.shows(ProOnly.layouts))
             _button(Icons.dashboard_customize_outlined, l.frameLayoutButton, Act.editLayout, () => act(Act.editLayout)),
           const SizedBox(width: Space.s),
           _button(Icons.info_outline, l.shellInspector, Act.inspector, () => act(Act.inspector), selected: inspector),

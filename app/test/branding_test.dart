@@ -100,6 +100,7 @@ Future<AppSettings> _app(WidgetTester t, Size size, String lang, bool practice,
     t.platformDispatcher.clearTextScaleFactorTestValue();
   });
   final s = _settings(lang, practice, marks: marks);
+  if (wizard) s.mode = AppMode.pro; // an astrologer's first run: the practice step is ज्योतिषी only
   await t.pumpWidget(KundliApp(settings: s, engine: FakeEngine(), dbPath: ':memory:', wizard: wizard));
   await settle(t);
   await t.pumpAndSettle();
@@ -230,10 +231,12 @@ void main() {
             expect(_showing(_wordmark), findsNothing);
             await _shot(t, 'present_$id');
           } else {
-            expect(find.byType(MobileShell), findsOneWidget); // starts on home: the practice in its app bar
+            // starts on home: the app's name in its bar for anyone, the practice in Settings and on the reports
+            expect(find.byType(MobileShell), findsOneWidget);
             if (marks) await _decode(t);
-            expect(find.descendant(of: find.byType(AppBar), matching: find.text(name)), findsOneWidget);
-            expect(find.descendant(of: find.byType(AppBar), matching: _showing(_mark)), marks ? findsOneWidget : findsNothing);
+            expect(find.descendant(of: find.byType(AppBar), matching: find.text(hi ? 'फलित' : 'Phalit')), findsOneWidget);
+            if (practice) expect(find.text(name), findsNothing);
+            expect(find.descendant(of: find.byType(AppBar), matching: _showing(_mark)), findsNothing);
             expect(_showing(_wordmark), findsNothing);
             await _shot(t, 'home_$id');
           }
@@ -257,8 +260,8 @@ void main() {
           await t.pumpAndSettle();
           await t.tap(step.first);
         } else {
-          // a phone has no step chips: Next to the practice step (the fifth)
-          for (var i = 0; i < 4; i++) {
+          // a phone has no step chips: Next to the practice step (the sixth, after आप कौन हैं)
+          for (var i = 0; i < 5; i++) {
             await t.tap(find.byKey(const ValueKey('wizardNext')));
             await t.pumpAndSettle();
           }

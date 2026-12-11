@@ -200,6 +200,18 @@ mixin TimeCursor<T extends StatefulWidget> on State<T> {
     if (jd != null && mounted) setState(() => _setBirth(dateOfJd(jd)));
   }
 
+  /// The time bar is hidden (सामान्य): stop Play and Live, drop an unsaved Rectify, the cursor back to now.
+  void resetTime() {
+    _play?.cancel();
+    _live?.cancel();
+    setState(() {
+      _play = _live = null;
+      if (rectifying case final r?) r.chart.rec = r.original;
+      rectifying = null;
+      cursor = DateTime.now().toUtc();
+    });
+  }
+
   void togglePlay() {
     _live?.cancel();
     _play?.cancel();

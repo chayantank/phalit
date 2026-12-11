@@ -31,6 +31,7 @@ String presetLabel(L l, Preset p) => switch (p) {
 enum ViewId {
   chart, positions, dasha, transit, facts, vargas, strength, ashtakavarga, kp, jaimini, yogas, match, panchang,
   varga, running, transitPositions, compare, transitChart,
+  explain, // कुंडली समझें (P2): a pane on the desktop, a bottom tab on the phone
 }
 
 const classicViews = 13;
@@ -107,7 +108,7 @@ const _aliases = {
   ViewId.strength: 'SB shadbala', ViewId.ashtakavarga: 'AV SAV BAV', ViewId.kp: 'krishnamurti',
   ViewId.jaimini: 'chara karaka arudha', ViewId.match: 'milan koota guna', ViewId.panchang: 'tithi',
   ViewId.varga: 'D9 navamsa', ViewId.running: 'MD AD PD vimshottari', ViewId.transitPositions: 'gochar',
-  ViewId.transitChart: 'gochar bi-wheel',
+  ViewId.transitChart: 'gochar bi-wheel', ViewId.explain: 'samjhen explain understand dosha manglik',
 };
 
 /// What ‹ › cycles through in a pane; any other view cycles through all of them.
@@ -124,12 +125,15 @@ const _siblings = [
 /// save is false while a drag is in progress.
 class PaneGrid extends StatelessWidget {
   const PaneGrid({super.key, required this.cols, required this.pane, required this.title, required this.changed,
-      this.editing = false});
+      this.editing = false, this.fixed = false});
   final List<PaneCol> cols;
   final Widget Function(ViewId) pane;
   final String Function(ViewId) title;
   final void Function({bool save}) changed;
   final bool editing;
+
+  /// No ▾ pickers or ‹ ›: each pane as its view alone (सामान्य).
+  final bool fixed;
 
   /// Height of a lower row: a panel title, a table header and 10 rows.
   static double fitHeight(Tokens t) => t.header + t.row + 4 + 10 * t.row + 2;
@@ -206,6 +210,8 @@ class PaneGrid extends StatelessWidget {
 
   /// Pane [j] of column [i] under its picker: pick, cycle, add below, remove; every change is saved.
   Widget _hosted(int i, int j, ViewId v) {
+    final framed = _framed.contains(v) ? pane(v) : PanelFrame(title: title(v), padding: EdgeInsets.zero, child: pane(v));
+    if (fixed) return framed;
     final views = cols[i].views;
     void edit(void Function() f) {
       f();
@@ -220,7 +226,7 @@ class PaneGrid extends StatelessWidget {
       onCycle: (d) => edit(() => views[j] = group[(group.indexOf(v) + d) % group.length]),
       onAdd: (k) => edit(() => views.insert(j + 1, ViewId.values[k])),
       onRemove: cols.length == 1 && views.length == 1 ? null : () => edit(() => views.removeAt(j)),
-      child: _framed.contains(v) ? pane(v) : PanelFrame(title: title(v), padding: EdgeInsets.zero, child: pane(v)),
+      child: framed,
     );
   }
 

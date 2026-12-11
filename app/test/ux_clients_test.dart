@@ -100,7 +100,7 @@ void main() {
     expect(find.byKey(const ValueKey('clientAction email')), findsNothing); // no e-mail saved
     expect(find.byKey(const ValueKey('clientAction resend')), findsNothing); // nothing sent yet
     expect(find.text('कॉल करें'), findsOneWidget);
-    expect(find.textContaining('बु–के'), findsOneWidget); // the running dasha in the header
+    expect(find.textContaining('बुध–केतु'), findsOneWidget); // the running dasha in the header
     await _shot(t, 'client_sheet');
     await t.tap(find.byKey(const ValueKey('clientAction pin')));
     await t.pumpAndSettle();
@@ -166,7 +166,7 @@ void main() {
     expect(find.text('+91 94250 12345'), findsOneWidget);
     expect(find.byKey(const ValueKey('clientWhatsApp')), findsOneWidget);
     expect(find.byKey(const ValueKey('clientAddPhone')), findsNothing);
-    expect(find.textContaining('बु–के'), findsOneWidget);
+    expect(find.textContaining('बुध–केतु'), findsOneWidget);
     expect(find.text('जन्म कुंडली'), findsOneWidget);
     expect(find.textContaining('प्रश्न 108: नौकरी कब बदलेगी'), findsOneWidget);
     expect(find.textContaining('नौकरी: सशर्त'), findsOneWidget);
@@ -357,18 +357,19 @@ void main() {
     addTearDown(t.view.reset);
     final s = AppSettings(ChartDb.memory())
       ..preferHindiOnFirstRun()
+      ..mode = AppMode.pro // the profile and practice steps are ज्योतिषी only
       ..zoom = 1.5; // very large text: the steps scroll
     await t.pumpWidget(KundliApp(settings: s, engine: FakeEngine(), dbPath: ':memory:', wizard: true));
     await t.pumpAndSettle();
-    expect(find.text('चरण 1 / 6 · भाषा'), findsOneWidget); // Hindi preselected
+    expect(find.text('चरण 1 / 7 · भाषा'), findsOneWidget); // Hindi preselected
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
     expect(find.text('Welcome to Phalit'), findsOneWidget); // the greeting in both scripts
     final next = find.byKey(const ValueKey('wizardNext'));
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < 4; i++) {
       await t.tap(next);
       await t.pumpAndSettle();
     }
-    expect(find.textContaining('चरण 4 / 6'), findsOneWidget);
+    expect(find.textContaining('चरण 5 / 7'), findsOneWidget);
     await t.drag(find.byType(ListView), const Offset(0, -400)); // down to the KP switch
     await t.pumpAndSettle();
     expect(t.state<ScrollableState>(find.byType(Scrollable).first).position.pixels, greaterThan(100));
@@ -376,8 +377,8 @@ void main() {
     await t.pumpAndSettle();
     final pos = t.state<ScrollableState>(find.byType(Scrollable).first).position;
     expect(pos.maxScrollExtent, greaterThan(100)); // it could have opened scrolled
-    expect(pos.pixels, 0); // step 5 opens at its top
-    expect(find.textContaining('चरण 5 / 6'), findsOneWidget);
+    expect(pos.pixels, 0); // step 6 opens at its top
+    expect(find.textContaining('चरण 6 / 7'), findsOneWidget);
     final phone = t.widget<TextField>(find.descendant(
         of: find.byKey(const ValueKey('practice फ़ोन / व्हाट्सऐप')), matching: find.byType(TextField)));
     expect((phone.keyboardType, phone.textInputAction), (TextInputType.phone, TextInputAction.done));

@@ -4658,4 +4658,244 @@ class LHi extends L {
     });
     return '$_temp0';
   }
+
+  @override
+  String get hsNewTitle => 'नई कुंडली बनाएँ';
+
+  @override
+  String get hsNewSub => 'जन्म तिथि, समय और स्थान से';
+
+  @override
+  String get hsMineTitle => 'मेरी कुंडलियाँ';
+
+  @override
+  String get hsMineSub => 'सहेजी गई कुंडलियाँ देखें';
+
+  @override
+  String get hsMatch => 'कुंडली मिलान';
+
+  @override
+  String get hsPanchang => 'आज का पंचांग';
+
+  @override
+  String get hsAsk => 'प्रश्न पूछें';
+
+  @override
+  String get hsToday => 'आज';
+
+  @override
+  String get hsRecent => 'हाल में देखी गई कुंडलियाँ';
+
+  @override
+  String get hsWelcomeTitle => 'फलित में आपका स्वागत है';
+
+  @override
+  String get hsWelcomeBody =>
+      'जन्म तिथि, समय और स्थान से कुंडली बनाइए। ग्रह, दशा, मिलान और पंचांग, सब आपके फ़ोन पर, बिना इंटरनेट के भी।';
+
+  @override
+  String get hsFirst => 'अपनी पहली कुंडली बनाएँ';
+
+  @override
+  String get hsSearch => 'कुंडली खोजें';
+
+  @override
+  String get hsSearchHint => 'नाम या फ़ोन नंबर से खोजें';
+
+  @override
+  String get hsNowChart => 'अभी की कुंडली';
+
+  @override
+  String get hsImport => 'कुंडलियाँ आयात करें';
+
+  @override
+  String get hsBackup => 'अभी बैकअप लें';
+
+  @override
+  String get modeBasic => 'सामान्य';
+
+  @override
+  String get modePro => 'ज्योतिषी';
+
+  @override
+  String get modeTitle => 'मोड';
+
+  @override
+  String modeRow(String mode) {
+    return 'मोड: $mode';
+  }
+
+  @override
+  String get modeBasicHelp =>
+      'अपनी कुंडली, चल रही दशा, पंचांग और मिलान, सरल शब्दों में';
+
+  @override
+  String get modeProHelp =>
+      'हर पद्धति और गणना: के.पी., वर्ग, बल, सभी दशाएँ, ग्राहक के साधन';
+
+  @override
+  String get modeWho => 'आप कौन हैं?';
+
+  @override
+  String get modeWhoHelp => 'एक चुनें। इसे कभी भी सेटिंग्स में बदल सकते हैं।';
+
+  @override
+  String get modeBasicCard => 'सामान्य उपयोगकर्ता';
+
+  @override
+  String get modeBasicCardSub => 'अपनी और परिवार की कुंडली, सरल शब्दों में';
+
+  @override
+  String get modeProCard => 'ज्योतिषी';
+
+  @override
+  String get modeProCardSub =>
+      'प्रैक्टिस के लिए: के.पी., वर्ग, बल, हर दशा और ग्राहक के साधन';
+
+  @override
+  String modeSwitched(String mode) {
+    return '$mode मोड चालू';
+  }
+
+  @override
+  String modeSwitchTo(String mode) {
+    return '$mode मोड पर जाएँ';
+  }
+
+  @override
+  String get modeGroupMine => 'रिपोर्ट और कुंडलियाँ';
+
+  @override
+  String get undTab => 'समझें';
+
+  @override
+  String get undTitle => 'कुंडली समझें';
+
+  @override
+  String get undWho => 'आप कौन हैं';
+
+  @override
+  String get undMoonSign => 'चंद्र राशि';
+
+  @override
+  String get undDasha => 'अभी की दशा';
+
+  @override
+  String get undDoshas => 'दोष';
+
+  @override
+  String get undYogas => 'प्रमुख योग';
+
+  @override
+  String get undNow => 'अभी क्या चल रहा है';
+
+  @override
+  String get undAreas => 'जीवन के क्षेत्र';
+
+  @override
+  String get undAreaNature => 'स्वभाव';
+
+  @override
+  String get undAreaCareer => 'करियर';
+
+  @override
+  String get undAreaWealth => 'धन';
+
+  @override
+  String get undAreaFamily => 'विवाह-परिवार';
+
+  @override
+  String get undAreaHealth => 'स्वास्थ्य';
+
+  @override
+  String get undAreaEducation => 'शिक्षा';
+
+  @override
+  String get undAreaFortune => 'भाग्य-धर्म';
+
+  @override
+  String undMore(int n) {
+    return '+ $n और';
+  }
+
+  @override
+  String get undDetails => 'विवरण';
+
+  @override
+  String get undShowClient => 'ग्राहक को दिखाएँ';
+
+  @override
+  String undNext(String date, String chain) {
+    return 'अगला बदलाव: $date से $chain';
+  }
+
+  @override
+  String get undPresent => 'है';
+
+  @override
+  String get undAbsent => 'नहीं';
+
+  @override
+  String get undCancelled => 'शमित';
+
+  @override
+  String get undCancellation => 'भंग';
+
+  @override
+  String get undModernBelief => 'आधुनिक मान्यता, शास्त्रीय ग्रंथों में नहीं';
+
+  @override
+  String get undModern => 'आधुनिक';
+
+  @override
+  String undFromMoon(String planet, int house, String sign) {
+    return '$planet चंद्र राशि से भाव $house में ($sign)';
+  }
+
+  @override
+  String get undDhaiya => 'ढैय्या';
+
+  @override
+  String get undNoDosha => 'इनमें से कोई दोष इस कुंडली में नहीं है';
+
+  @override
+  String get undNoYoga => 'सूची का कोई योग इस कुंडली में नहीं बनता';
+
+  @override
+  String undAllYogas(int n) {
+    return 'सभी योग ($n)';
+  }
+
+  @override
+  String get undDashaTable => 'दशा तालिका';
+
+  @override
+  String undLagnaLord(String planet, int house) {
+    return 'लग्नेश $planet भाव $house में';
+  }
+
+  @override
+  String undNakLord(String planet) {
+    return 'नक्षत्र स्वामी $planet';
+  }
+
+  @override
+  String undPlaced(String planet, String sign, String deg, int house) {
+    return '$planet: $sign $deg, भाव $house';
+  }
+
+  @override
+  String get undDisclaimer =>
+      'यह पृष्ठ बताता है कि शास्त्रीय ग्रंथ इस कुंडली के लिए क्या संकेत देते हैं; यह निश्चित भविष्यवाणी नहीं है। कोई महत्त्वपूर्ण निर्णय केवल इसके आधार पर न लें।';
+
+  @override
+  String get undHealthNote => 'स्वास्थ्य समस्या में डॉक्टर से सलाह लें।';
+
+  @override
+  String get rfRelieved => 'शमित';
+
+  @override
+  String rfKpInPro(String mode) {
+    return 'के.पी. प्रश्न $mode मोड में हैं';
+  }
 }

@@ -225,8 +225,11 @@ ValueChanged<int> vargaCycle(Focused f, int n, ValueChanged<int> set) => (d) {
 /// The focus chart: D1 or the varga the number keys chose, in the chart's style, as large as its panel allows
 ///, with the lagna and the settings in a caption under it; a tap selects for the Inspector.
 class ChartPanel extends StatelessWidget {
-  const ChartPanel(this.f, {super.key});
+  const ChartPanel(this.f, {super.key, this.d1Only = false});
   final Focused f;
+
+  /// D1 alone, no varga picker (सामान्य mode).
+  final bool d1Only;
 
   @override
   Widget build(BuildContext context) {
@@ -234,18 +237,19 @@ class ChartPanel extends StatelessWidget {
     final t = Terms.of(context);
     final c = f.chart;
     void set(int n) => c.focusVarga = n;
-    final legend = _legend(f, c.focusVarga);
+    final n = d1Only ? 1 : c.focusVarga;
+    final legend = _legend(f, n);
     // the legend in the title bar when the pane has room, giving its line to the chart; under the chart in
     // a narrow pane or at large text, where it wraps
     return LayoutBuilder(
       builder: (context, box) {
         final inTitle = legend != null && box.maxWidth / MediaQuery.textScalerOf(context).scale(1) >= 420;
         return PanelFrame(
-          title: c.parent != null ? '${l.transit} · ${vargaName(t, c.focusVarga)}' : vargaName(t, c.focusVarga),
-          picks: vargaPicks(context, f, set),
-          onCycle: vargaCycle(f, c.focusVarga, set),
+          title: c.parent != null ? '${l.transit} · ${vargaName(t, n)}' : vargaName(t, n),
+          picks: d1Only ? const [] : vargaPicks(context, f, set),
+          onCycle: d1Only ? null : vargaCycle(f, n, set),
           actions: [?(inTitle ? legend : null)],
-          child: _chartPage(context, f, c.focusVarga, legend: !inTitle),
+          child: _chartPage(context, f, n, legend: !inTitle),
         );
       },
     );
@@ -355,8 +359,11 @@ class _ZoomState extends State<_Zoom> {
 /// (the page indicator); + pins or unpins vargas ([onPin]). Pages build as they come into view; the card takes the
 /// shown page's height. A pinch zooms the chart (the swipe waits while zoomed).
 class ChartPager extends StatefulWidget {
-  const ChartPager(this.f, {super.key, this.pinned = const [], this.onPin});
+  const ChartPager(this.f, {super.key, this.pinned = const [], this.onPin, this.d1Only = false});
   final Focused f;
+
+  /// D1 alone, no pages or tabs (सामान्य mode).
+  final bool d1Only;
   final List<int> pinned;
   final ValueChanged<List<int>>? onPin;
 
@@ -372,7 +379,7 @@ class _ChartPagerState extends State<ChartPager> {
   final _heights = <int, double>{};
   bool _zoomed = false;
 
-  List<int> get _pages => [...ChartPager.base, for (final d in widget.pinned) if (!ChartPager.base.contains(d)) d];
+  List<int> get _pages => widget.d1Only ? const [1] : [...ChartPager.base, for (final d in widget.pinned) if (!ChartPager.base.contains(d)) d];
 
   @override
   void dispose() {
@@ -444,7 +451,7 @@ class _ChartPagerState extends State<ChartPager> {
           title: widget.f.chart.parent != null
               ? '${l.transit} · ${vargaName(t, pages[_page])}'
               : vargaName(t, pages[_page]),
-          tabs: [for (final d in pages) tab(d)],
+          tabs: pages.length < 2 ? null : [for (final d in pages) tab(d)],
           tab: _page,
           onTab: (i) => _pc.hasClients ? _pc.animateToPage(i, duration: Durations.medium2, curve: Curves.easeOut) : null,
           actions: [

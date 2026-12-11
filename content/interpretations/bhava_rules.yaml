@@ -1973,14 +1973,14 @@
         min: 1
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
-  text: Indicates a son by adoption.
-  text_hi: गोद लिए गए पुत्र का संकेत देता है।
+  text: Indicates a child by adoption.
+  text_hi: गोद ली गई संतान का संकेत देता है।
   hi_status: draft
 - id: raman_h5_first_child_male
   topic: children
   tier: secondary
   verified: false
-  sensitive: false
+  sensitive: true
   broad: false
   condition:
     all:
@@ -1996,14 +1996,14 @@
         set: [sun, mars, jupiter]
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
-  text: Indicates a male firstborn.
-  text_hi: पहली संतान पुत्र होने का संकेत देता है।
+  text: Concerns the firstborn child.
+  text_hi: पहली संतान से संबंधित है।
   hi_status: draft
 - id: raman_h5_first_child_female
   topic: children
   tier: secondary
   verified: false
-  sensitive: false
+  sensitive: true
   broad: false
   condition:
     all:
@@ -2020,8 +2020,8 @@
         min: 1
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XIX p. 96}
-  text: Indicates a female firstborn.
-  text_hi: पहली संतान पुत्री होने का संकेत देता है।
+  text: Concerns the firstborn child.
+  text_hi: पहली संतान से संबंधित है।
   hi_status: draft
 - id: raman_h6_two_malefics
   topic: health
@@ -4151,8 +4151,8 @@
       in: [5]
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 114}
-  text: Indicates cleverness, a preponderance of daughters and possible public office.
-  text_hi: चतुराई, पुत्रियों की अधिकता और संभावित सार्वजनिक पद का संकेत देता है।
+  text: Indicates cleverness, children and possible public office.
+  text_hi: चतुराई, संतान और संभावित सार्वजनिक पद का संकेत देता है।
   hi_status: draft
 - id: raman_moon_in_6
   topic: health
@@ -4967,8 +4967,8 @@
       in: [5]
   source:
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
-  text: Indicates a clever counsellor, with daughters outnumbering sons.
-  text_hi: चतुर परामर्शदाता का संकेत देता है, पुत्रों की अपेक्षा पुत्रियाँ अधिक।
+  text: Indicates a clever counsellor, with children.
+  text_hi: चतुर परामर्शदाता और संतान का संकेत देता है।
   hi_status: draft
 - id: raman_venus_in_6
   topic: health

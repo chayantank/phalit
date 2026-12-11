@@ -237,10 +237,10 @@
   - {book: 'Brihat Jataka', ref: '20.2'}
   - {book: Phaladeepika, ref: '8.3'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 112}
-  text: Brihat Jataka, Phaladeepika and Raman all link the Sun in the fifth with few or no sons and limited wealth; Phaladeepika
+  text: Brihat Jataka, Phaladeepika and Raman all link the Sun in the fifth with few or no children and limited wealth; Phaladeepika
     also mentions reduced longevity and Raman early danger to the father. Judge these only together with the fifth lord, Jupiter
     and the whole chart.
-  text_hi: बृहज्जातक, फलदीपिका और रमन तीनों पंचम सूर्य को कम या न पुत्र और सीमित धन से जोड़ते हैं; फलदीपिका आयु में कमी और
+  text_hi: बृहज्जातक, फलदीपिका और रमन तीनों पंचम सूर्य को कम संतान या संतान के अभाव और सीमित धन से जोड़ते हैं; फलदीपिका आयु में कमी और
     रमन पिता को आरंभिक संकट भी बताते हैं। इनका निर्णय केवल पंचमेश, गुरु और पूरी कुंडली के साथ करें।
   hi_status: draft
 - id: phal_gb_sun_6
@@ -349,10 +349,9 @@
   - {book: Phaladeepika, ref: '8.3'}
   - {book: 'Brihat Jataka', ref: '20.3'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 113}
-  text: Phaladeepika gives the Sun in the eighth a shorter life, loss of wealth and friends and poor sight; Brihat Jataka
-    gives few sons and failing sight. Raman disagrees on the lifespan and gives long life. Judge longevity only by the full
+  text: Phaladeepika gives the Sun in the eighth a shorter life, loss of wealth and friends and poor sight; Brihat Jataka gives few children and failing sight. Raman disagrees on the lifespan and gives long life. Judge longevity only by the full
     classical methods.
-  text_hi: फलदीपिका अष्टम सूर्य को अल्प आयु, धन और मित्रों की हानि तथा कमज़ोर दृष्टि देती है; बृहज्जातक कम पुत्र और दृष्टि-दोष
+  text_hi: फलदीपिका अष्टम सूर्य को अल्प आयु, धन और मित्रों की हानि तथा कमज़ोर दृष्टि देती है; बृहज्जातक कम संतान और दृष्टि-दोष
     बताता है। आयु के विषय में रमन असहमत हैं और दीर्घायु बताते हैं। आयु का निर्णय केवल पूर्ण शास्त्रीय विधि से करें।
   hi_status: draft
   note: Phaladeepika 8.3 (short life) vs Raman p. 113 (long life).
@@ -379,7 +378,7 @@
     और रमन संतान, साधन और सुख का वचन देते हैं, जो प्रायः विरासत से अधिक अपने परिश्रम से मिलते हैं। पिता से संबंध औपचारिक या
     दूरी वाले रह सकते हैं।
   hi_status: draft
-  note: 'Brihat Jataka 20.3: sons, wealth and comfort; the translator records a variant (neither sons nor wealth) and Satyacharya''s
+  note: 'Brihat Jataka 20.3: children, wealth and comfort; the translator records a variant (neither children nor wealth) and Satyacharya''s
     harsher view.'
 - id: phal_gb_sun_9_sens
   topic: father
@@ -1090,10 +1089,8 @@
   - {book: 'Phaladeepika', ref: '8.9'}
   - {book: 'Brihat Jataka', ref: '20.6 (with 20.2)'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 115}
-  text: 'All three authorities link Mars in the fifth with difficulty over children: Phaladeepika and Raman say none, Brihat
-    Jataka no sons. Phaladeepika adds unhappiness and reverses of fortune.'
-  text_hi: 'तीनों आचार्य पंचम मंगल को संतान संबंधी कठिनाई से जोड़ते हैं: फलदीपिका और रमन संतान का अभाव, बृहज्जातक पुत्र का
-    अभाव बताते हैं। फलदीपिका दुःख और भाग्य के उलटफेर भी जोड़ती है।'
+  text: 'All three authorities link Mars in the fifth with difficulty over children: Phaladeepika and Raman say there may be none. Phaladeepika adds unhappiness and reverses of fortune.'
+  text_hi: 'तीनों आचार्य पंचम मंगल को संतान संबंधी कठिनाई से जोड़ते हैं: फलदीपिका और रमन संतान के अभाव तक की बात करते हैं। फलदीपिका दुःख और भाग्य के उलटफेर भी जोड़ती है।'
   hi_status: draft
 - id: phal_gb_mars_6
   topic: career
@@ -1199,9 +1196,8 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 116}
   - {book: 'Brihat Jataka', ref: '20.6 (with 20.3)'}
   text: Phaladeepika and Raman give Mars in the eighth a short life; Raman adds few children and possible loss of the spouse
-    later, and Brihat Jataka few sons and weak sight.
-  text_hi: फलदीपिका और रमन अष्टम मंगल को अल्प आयु देते हैं; रमन कम संतान और आगे चलकर जीवनसाथी-वियोग की संभावना, तथा बृहज्जातक
-    कम पुत्र और कमज़ोर दृष्टि बताते हैं।
+    later, and Brihat Jataka few children and weak sight.
+  text_hi: फलदीपिका और रमन अष्टम मंगल को अल्प आयु देते हैं; रमन कम संतान और आगे चलकर जीवनसाथी-वियोग की संभावना, तथा बृहज्जातक कम संतान और कमज़ोर दृष्टि बताते हैं।
   hi_status: draft
 - id: phal_gb_mars_9
   topic: father
@@ -1720,7 +1716,7 @@
     देते हैं; पर फलदीपिका संतान से जुड़ी चिंताओं की चेतावनी देती है, इसलिए पंचमेश के साथ विचार करें। अध्ययन, अध्यापन और परामर्श
     स्वाभाविक क्षेत्र हैं।
   hi_status: draft
-  note: 'Phaladeepika 8.15: distress through sons; Raman p. 118: obedient children; Brihat Jataka 20.7: intelligent.'
+  note: 'Phaladeepika 8.15: distress through children; Raman p. 118: obedient children; Brihat Jataka 20.7: intelligent.'
 - id: phal_gb_jupiter_6
   topic: career
   tier: primary
@@ -2024,11 +2020,9 @@
   - {book: 'Brihat Jataka', ref: '20.8'}
   - {book: 'Phaladeepika', ref: '8.18'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 119}
-  text: Venus in the fifth house gives intelligence, good counsel, creativity and a happy life with children, with Raman noting
-    more daughters than sons. Phaladeepika promises substantial wealth and a protective, generous nature. Romance, art and
+  text: Venus in the fifth house gives intelligence, good counsel, creativity and a happy life with children. Phaladeepika promises substantial wealth and a protective, generous nature. Romance, art and
     entertainment play a big part in life.
-  text_hi: पंचम भाव में शुक्र बुद्धि, अच्छी सलाह, रचनात्मकता और संतान के साथ सुखी जीवन देता है; रमन पुत्रों से अधिक पुत्रियों
-    का संकेत देते हैं। फलदीपिका प्रचुर धन और रक्षक, उदार स्वभाव का वचन देती है। प्रेम, कला और मनोरंजन जीवन में बड़ी भूमिका
+  text_hi: पंचम भाव में शुक्र बुद्धि, अच्छी सलाह, रचनात्मकता और संतान के साथ सुखी जीवन देता है। फलदीपिका प्रचुर धन और रक्षक, उदार स्वभाव का वचन देती है। प्रेम, कला और मनोरंजन जीवन में बड़ी भूमिका
     निभाते हैं।
   hi_status: draft
 - id: phal_gb_venus_6
@@ -2589,9 +2583,8 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXI p. 121}
   - {book: 'Brihat Jataka', ref: '20.9 (with 20.1-3)'}
   text: Phaladeepika describes poverty, piles and hunger for Saturn in the eighth; Raman adds few children but gives long
-    life; Brihat Jataka gives few sons and weak sight.
-  text_hi: फलदीपिका अष्टम शनि से दरिद्रता, बवासीर और भूख का कष्ट बताती है; रमन कम संतान पर दीर्घायु देते हैं; बृहज्जातक कम
-    पुत्र और कमज़ोर दृष्टि बताता है।
+    life; Brihat Jataka gives few children and weak sight.
+  text_hi: फलदीपिका अष्टम शनि से दरिद्रता, बवासीर और भूख का कष्ट बताती है; रमन कम संतान पर दीर्घायु देते हैं; बृहज्जातक कम संतान और कमज़ोर दृष्टि बताता है।
   hi_status: draft
 - id: phal_gb_saturn_8_malefic
   topic: health
@@ -2635,7 +2628,7 @@
     और रमन जातक को परोपकारी संस्थाओं का संस्थापक बताते हैं। भाग्य देर से और संयोग के बजाय परिश्रम से आता है, और पिता से संबंध
     औपचारिक या दूरी वाले हो सकते हैं।
   hi_status: draft
-  note: 'Brihat Jataka (Sun rule 20.3): sons, wealth and comfort; Phaladeepika 8.24 is entirely adverse.'
+  note: 'Brihat Jataka (Sun rule 20.3): children, wealth and comfort; Phaladeepika 8.24 is entirely adverse.'
 - id: phal_gb_saturn_9_sens
   topic: father
   tier: primary

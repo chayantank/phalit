@@ -32,6 +32,7 @@ import '../views/time/time_common.dart' show timeChartOf, tzOf;
 import '../views/time/transit_view.dart';
 import 'inspector.dart';
 import 'panels.dart';
+import 'workspace.dart' show WorkspaceState;
 
 TimeChart _timeChart(Focused n) => timeChartOf(n.rec, n.profile);
 
@@ -161,7 +162,9 @@ void showRulesFor(BuildContext context, Focused f, ChartHit hit) {
         top: false,
         child: SizedBox(
           height: math.min(h * 0.9, math.max(h * 0.5, 360)),
-          child: Inspector(Focused(f.chart, f.engine, f.cursor, selected: sel), onClose: () => Navigator.pop(ctx)),
+          child: Inspector(Focused(f.chart, f.engine, f.cursor, selected: sel),
+              basic: context.findAncestorStateOfType<WorkspaceState>()?.widget.settings.basic ?? false,
+              onClose: () => Navigator.pop(ctx)),
         ),
       );
     },

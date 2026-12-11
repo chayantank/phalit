@@ -60,7 +60,7 @@ Future<void> _done(WidgetTester t) async {
 Future<void> _tab(WidgetTester t, int i) async {
   final rail = find.byType(NavigationRail);
   await t.tap(rail.evaluate().isEmpty
-      ? find.byType(NavigationDestination).at(i)
+      ? find.byType(NavigationDestination).at(const [0, 2, 3, 4][i]) // समझें is second on the bar
       : find.descendant(
           of: rail, matching: find.byIcon(const [Icons.grid_view, Icons.timeline, Icons.public, Icons.more_horiz][i])));
   await _settle(t);
@@ -113,7 +113,10 @@ void main() {
   testWidgets('chart page: a compact header (birth, lagna, Moon, dasha; the Now chart its moment); a tap gives a sheet',
       (t) async {
     final ws = await _app(t, const Size(412, 915), open: false);
-    await t.tap(find.byKey(const ValueKey('tile_now'))); // home starts it: the Now chart's page
+    // home's ⋮ starts it: the Now chart's page
+    await t.tap(find.byKey(const ValueKey('overflowMenu')));
+    await _settle(t);
+    await t.tap(find.text('Chart for this moment'));
     await _settle(t);
     final now = find.byKey(const ValueKey('chartHeader'));
     expect(find.descendant(of: now, matching: find.textContaining('Now ')), findsOneWidget);
@@ -159,6 +162,8 @@ void main() {
     await _settle(t);
     expect(t.takeException(), isNull);
     for (final page in ['practice', 'display', 'calculation', 'report', 'data', 'about']) {
+      // below the mode row the last pages are under the fold at 200 %
+      await t.scrollUntilVisible(find.byKey(ValueKey('settings_$page')), 100);
       await t.tap(find.byKey(ValueKey('settings_$page')));
       await _settle(t);
       expect(t.takeException(), isNull, reason: page);

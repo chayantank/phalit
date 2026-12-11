@@ -80,7 +80,7 @@ void main() {
 
   testWidgets('time pill: ‹ › step the cursor; its sheet picks the step and scrubs', (t) async {
     final ws = await _app(t);
-    await _tap(t, find.byType(NavigationDestination).at(1));
+    await _tap(t, find.byType(NavigationDestination).at(2));
     final pill = t.getRect(find.byKey(const ValueKey('timePill')));
     expect(pill.bottom, lessThan(800 - 64)); // floats over the list, above the bottom bar
     expect(pill.right, greaterThan(250)); // bottom-right
@@ -125,7 +125,7 @@ void main() {
   testWidgets('dasha card: 48 dp buttons in the title bar at 360 dp, en and hi, 100 and 200 % text', (t) async {
     for (final (lang, text) in [('en', 1.0), ('hi', 1.0), ('hi', 2.0)]) {
       await _app(t, lang: lang, text: text);
-      await _tap(t, find.byType(NavigationDestination).at(1));
+      await _tap(t, find.byType(NavigationDestination).at(2));
       expect(t.takeException(), isNull, reason: '$lang $text');
       final r = t.getRect(find.byTooltip(lang == 'en' ? 'Jump to now' : 'अभी पर जाएँ'));
       expect(r.width, greaterThanOrEqualTo(48));
@@ -139,7 +139,7 @@ void main() {
   testWidgets('chart and dasha tabs meet the 48 dp tap-target guideline on a 360 phone', (t) async {
     await _app(t, lang: 'hi');
     await expectLater(t, meetsGuideline(androidTapTargetGuideline));
-    await _tap(t, find.byType(NavigationDestination).at(1));
+    await _tap(t, find.byType(NavigationDestination).at(2));
     await expectLater(t, meetsGuideline(androidTapTargetGuideline));
     await _done(t);
   });

@@ -118,7 +118,8 @@ const _tables = [
 /// Restores [backupPath] into [db]. First writes an automatic copy of [db] into [safetyDir] (returned path);
 /// nothing is changed if that fails. [merge]: charts whose id is not in [db] are added, and where both have a chart
 /// the newer `modified` wins (its tags, events, horary and report log come with it); profiles, presets and layouts missing here
-/// are added; settings stay. Otherwise every table is replaced by the backup's. One transaction: all or nothing.
+/// are added; settings stay, except that a database with no charts before takes the backup's mode (none = ज्योतिषी:
+/// a fresh install that skipped the first run is सामान्य). Otherwise every table is replaced by the backup's. One transaction: all or nothing.
 /// Returns (charts added or replaced, the automatic copy).
 (int, String) restoreBackup(ChartDb db, String backupPath, Directory safetyDir, {required bool merge}) {
   inspectBackup(backupPath);
@@ -140,6 +141,10 @@ const _tables = [
     try {
       late int n;
       if (merge) {
+        if (m.select('SELECT 1 FROM main.charts WHERE deleted_at IS NULL LIMIT 1').isEmpty) {
+          m.execute("INSERT OR REPLACE INTO main.settings (key, value) "
+              "VALUES ('mode', coalesce((SELECT value FROM b.settings WHERE key = 'mode'), 'pro'))");
+        }
         // the backup's chart where it is new here or newer than ours
         const pick = 'SELECT b.charts.id FROM b.charts LEFT JOIN main.charts mc ON mc.id = b.charts.id '
             'WHERE mc.id IS NULL OR b.charts.modified > mc.modified';

@@ -105,6 +105,64 @@ fn match_matches_reference() {
     }
 }
 
+/// One chart's Manglik is the matching's for that partner (50 recorded pairs), with every outcome among them.
+#[test]
+fn manglik_of_one_chart_is_the_matchings() {
+    let (mut yes, mut no, mut relieved) = (0, 0, 0);
+    for case in &fixture("match.json") {
+        let aya: String = case["aya"].as_str().unwrap().into();
+        for (who, i) in [("groom", 0), ("bride", 1)] {
+            let m = chart_manglik(birth(&case[who]), aya.clone()).unwrap().unwrap();
+            assert_eq!(json!(m.present), case["manglik"][i], "{case}");
+            // the verdict is the lagna rule: Mars in 1/4/7/8/12 and no benefic relief
+            assert_eq!(m.present, m.in_houses && m.benefic_relief.is_empty());
+            assert_eq!(m.in_houses, [1, 4, 7, 8, 12].contains(&m.house));
+            assert!(!m.variant_no_lagna || (m.present && m.house != 1));
+            match (m.present, m.in_houses) {
+                (true, _) => yes += 1,
+                (false, true) => relieved += 1,
+                _ => no += 1,
+            }
+        }
+    }
+    assert!(yes > 0 && no > 0 && relieved > 0, "{yes} {no} {relieved}");
+    assert!(chart_manglik(Birth { year: 2000, month: 1, day: 1, hour_ut: 12.0, lat: 13.0, lon: 77.58 }, "x".into())
+        .is_err());
+}
+
+/// The summary cut: at most n readings of each kind per heading, the rest counted; the slow transits only.
+#[test]
+fn phal_summary_cuts_and_counts() {
+    let o = || RulesOptions {
+        sex: None,
+        karaka_scheme: "8".into(),
+        upapada_rule: "a12".into(),
+        ayanamsa: "lahiri".into(),
+        true_node: false,
+    };
+    let b = || Birth { year: 1984, month: 3, day: 12, hour_ut: 1.18, lat: 18.52, lon: 73.86 };
+    let now = core::julday(2026, 12, 7, 0.0);
+    let full = chart_phal(b(), o(), now, "saura".into(), None).unwrap();
+    let cut = chart_phal(b(), o(), now, "saura".into(), Some(2)).unwrap();
+    assert!(full.iter().all(|g| g.more == 0));
+    let slow = ["saturn", "rahu", "ketu", "jupiter"];
+    let kept: Vec<&PhalGroup> =
+        full.iter().filter(|g| g.kind != "gochar" || slow.contains(&g.planet.as_str())).collect();
+    assert_eq!(kept.len(), cut.len());
+    assert!(cut.iter().any(|g| g.more > 0));
+    for (f, c) in kept.iter().zip(&cut) {
+        assert_eq!((&f.kind, &f.planet, f.house), (&c.kind, &c.planet, c.house));
+        assert_eq!(f.readings.len(), c.readings.len() + c.more as usize);
+        for tone in ["favourable", "challenging", "timing"] {
+            assert!(c.readings.iter().filter(|r| r.tone == tone).count() <= 2);
+        }
+        // the first of each kind, in the full list's order
+        let ids: Vec<&str> = f.readings.iter().map(|r| r.id.as_str()).collect();
+        let pos: Vec<usize> = c.readings.iter().map(|r| ids.iter().position(|x| *x == r.id).unwrap()).collect();
+        assert!(pos.windows(2).all(|w| w[0] < w[1]));
+    }
+}
+
 #[test]
 fn involved_planets_and_houses() {
     let c = json!({"all": [{"house_of": {"planet": "mars", "from": "lagna", "in": "kendra"}},
@@ -217,6 +275,7 @@ fn phal_is_the_reports() {
         o,
         core::julday(2026, 12, 7, 0.0),
         "saura".into(),
+        None,
     )
     .unwrap();
     let ids = |g: &[String]| g.join(",");
@@ -254,7 +313,8 @@ fn phal_is_the_reports() {
             true_node: false
         },
         0.0,
-        "saura".into()
+        "saura".into(),
+        None
     )
     .is_err());
 }
@@ -275,6 +335,7 @@ fn dump_phal_sample() {
         o,
         core::julday(2026, 12, 7, 0.0),
         "saura".into(),
+        None,
     )
     .unwrap();
     let r = |r: &PhalReading| {

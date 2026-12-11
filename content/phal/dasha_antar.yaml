@@ -640,9 +640,8 @@
     - dignity: {planet: antar_lord, in: [exalted, own]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.32-33'}
-  text: 'This is a fruitful sub-period: marriage, favour from those in power, gains of wealth and grain, the birth of a
-    son and the fulfilment of wishes.'
-  text_hi: 'यह अंतर्दशा फलदायी है: विवाह, सत्ता से अनुग्रह, धन-धान्य का लाभ, पुत्र-प्राप्ति और इच्छाओं की पूर्ति।'
+  text: 'This is a fruitful sub-period: marriage, favour from those in power, gains of wealth and grain, the birth of a child and the fulfilment of wishes.'
+  text_hi: 'यह अंतर्दशा फलदायी है: विवाह, सत्ता से अनुग्रह, धन-धान्य का लाभ, संतान-प्राप्ति और इच्छाओं की पूर्ति।'
   hi_status: draft
   note: '''Own Varg'' is not encoded.'
 - id: phal_da_sun_jupiter_lord_9_10
@@ -812,9 +811,9 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '52.50-53'}
   text: 'The sub-period is notably auspicious: public respect, religious and charitable work, devotion to teachers, more
-    wealth, good food, the birth of a son and a name that becomes widely known.'
+    wealth, good food, the birth of a child and a name that becomes widely known.'
   text_hi: 'यह अंतर्दशा विशेष शुभ होती है: जन-सम्मान, धार्मिक व दान-कार्य, गुरु-भक्ति, धन-वृद्धि, अच्छा भोजन,
-    पुत्र-प्राप्ति और प्रसिद्धि।'
+    संतान-प्राप्ति और प्रसिद्धि।'
   hi_status: draft
   note: Mercury is never more than 28 degrees from the Sun, so from the Sun it can only be in houses 12, 1 or 2; the trikona-from-Sun
     branch fires only for house 1.
@@ -1054,7 +1053,7 @@
     सुखद मानते हैं: नए वस्त्र, विद्वानों की संगति, माता की प्रसन्नता, घरेलू सुख और संभवतः संतान। बृहत् पाराशर बली चंद्र में
     यही कहता है, पर निर्बल या पीड़ित चंद्र से चिंता और हानि की चेतावनी देता है।'
   hi_status: draft
-  note: Phaladeepika 21.12 specifies the birth of a daughter.
+  note: Phaladeepika 21.12 also states the sex of the child; left out (PCPNDT).
 - id: phal_da_moon_moon_good
   maha: moon
   antar: moon
@@ -1717,9 +1716,9 @@
       - dignity: {planet: antar_lord, in: [exalted, own]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.58-60'}
-  text: 'This marks a fortunate sub-period: an unexpected windfall, land, the birth of a son, wishes fulfilled with
+  text: 'This marks a fortunate sub-period: an unexpected windfall, land, the birth of a child, wishes fulfilled with
     official help, devotion, and gains of pearls and jewels.'
-  text_hi: 'यह अंतर्दशा भाग्यशाली रहती है: अप्रत्याशित धन, भूमि, पुत्र-प्राप्ति, सरकारी सहयोग से इच्छा-पूर्ति, भक्ति और
+  text_hi: 'यह अंतर्दशा भाग्यशाली रहती है: अप्रत्याशित धन, भूमि, संतान-प्राप्ति, सरकारी सहयोग से इच्छा-पूर्ति, भक्ति और
     मोती-रत्नों का लाभ।'
   hi_status: draft
   note: '''Hidden treasure'' in 53.58 is rendered as an unexpected windfall. Venus in the 2nd with the 11th lord is covered
@@ -1812,9 +1811,9 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '53.65-67'}
   text: 'The sub-period restores lost standing and money, brings family happiness, land or property with help from
-    friends and authorities, and the birth of a son. Expect some fever or tiredness towards its end.'
+    friends and authorities, and the birth of a child. Expect some fever or tiredness towards its end.'
   text_hi: 'इस अंतर्दशा में खोई प्रतिष्ठा और धन लौटता है, पारिवारिक सुख, मित्रों व अधिकारियों की सहायता से भूमि या
-    संपत्ति और पुत्र-प्राप्ति होती है। अंत में कुछ ज्वर या थकान संभव है।'
+    संपत्ति और संतान-प्राप्ति होती है। अंत में कुछ ज्वर या थकान संभव है।'
   hi_status: draft
 - id: phal_da_moon_sun_bad
   maha: moon
@@ -1866,10 +1865,10 @@
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXIV p. 150}
   text: The Mars sub-period opens the Mars mahadasha. It brings drive, competition and dealings in land, litigation and property.
     Phaladeepika and Raman stress heat, quarrels with siblings and trouble from rivals or authority, though money can come
-    through land or disputes. Brihat Parashara Hora Shastra gives wealth, recovery of lost position and a son when Mars is well placed.
+    through land or disputes. Brihat Parashara Hora Shastra gives wealth, recovery of lost position and a child when Mars is well placed.
   text_hi: 'मंगल की अंतर्दशा मंगल महादशा का आरंभ करती है: ऊर्जा, प्रतिस्पर्धा और भूमि, मुकदमे व संपत्ति के मामले। फलदीपिका
     और रमन गर्मी, भाई-बहनों से कलह और विरोधियों या सत्ता से कष्ट पर ज़ोर देते हैं, यद्यपि भूमि या विवादों से धन आ सकता है।
-    मंगल शुभ स्थित हो तो बृहत् पाराशर धन, खोए पद की वापसी और पुत्र-प्राप्ति बताता है।'
+    मंगल शुभ स्थित हो तो बृहत् पाराशर धन, खोए पद की वापसी और संतान-प्राप्ति बताता है।'
   hi_status: draft
 - id: phal_da_mars_mars_good
   maha: mars
@@ -1886,9 +1885,9 @@
     - dignity: {planet: antar_lord, in: [exalted, own]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.1-4'}
-  text: 'The sub-period brings wealth through official favour, recovery of a lost position, the birth of a son, wishes
+  text: 'The sub-period brings wealth through official favour, recovery of a lost position, the birth of a child, wishes
     fulfilled, and gains of a house, land and livestock.'
-  text_hi: 'इस अंतर्दशा में सरकारी अनुग्रह से धन, खोए पद की वापसी, पुत्र-प्राप्ति, इच्छा-पूर्ति, और मकान, भूमि व पशुधन
+  text_hi: 'इस अंतर्दशा में सरकारी अनुग्रह से धन, खोए पद की वापसी, संतान-प्राप्ति, इच्छा-पूर्ति, और मकान, भूमि व पशुधन
     का लाभ होता है।'
   hi_status: draft
   note: Own navamsa and 'endowed with strength' (54.3-4) are not encoded.
@@ -2396,9 +2395,9 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.48-49'}
   text: 'The sub-period brings favour from authority and wealth. Land gains are small at first and larger later, with
-    the birth of a son, a position of authority and gains of livestock.'
+    the birth of a child, a position of authority and gains of livestock.'
   text_hi: 'इस अंतर्दशा में सत्ता का अनुग्रह और धन मिलता है; भूमि-लाभ पहले थोड़ा और बाद में अधिक, साथ में
-    पुत्र-प्राप्ति, अधिकार का पद और पशुधन का लाभ।'
+    संतान-प्राप्ति, अधिकार का पद और पशुधन का लाभ।'
   hi_status: draft
 - id: phal_da_mars_ketu_yogakaraka
   maha: mars
@@ -2418,9 +2417,9 @@
         - owns: {planet: $p, houses: [5, 9]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.50-51'}
-  text: 'Brihat Parashara Hora Shastra says Ketu then acts as a yogakaraka itself: the birth of a son, rising reputation and prosperity, gains
+  text: 'Brihat Parashara Hora Shastra says Ketu then acts as a yogakaraka itself: the birth of a child, rising reputation and prosperity, gains
     through employees, high command, friendship with those in power, and religious rites.'
-  text_hi: 'बृहत् पाराशर के अनुसार तब केतु स्वयं योगकारक बन जाता है: पुत्र-प्राप्ति, बढ़ता यश व समृद्धि, कर्मचारियों से
+  text_hi: 'बृहत् पाराशर के अनुसार तब केतु स्वयं योगकारक बन जाता है: संतान-प्राप्ति, बढ़ता यश व समृद्धि, कर्मचारियों से
     लाभ, उच्च पद, सत्ताधारियों से मित्रता और धार्मिक अनुष्ठान।'
   hi_status: draft
   note: 'Brihat Parashara Hora Shastra''s own gloss: Ketu is a yogakaraka if conjunct the lord of a kendra and a trikona. Kendra read as 4/7/10 and
@@ -2591,9 +2590,9 @@
     - house_of: {planet: antar_lord, from: lagna, in: [1, 4, 5, 7, 9, 10, 11]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.64-66'}
-  text: 'The sub-period can bring vehicles, reputation, the birth of a son, growing wealth, harmony at home, good health
+  text: 'The sub-period can bring vehicles, reputation, the birth of a child, growing wealth, harmony at home, good health
     and vigour, recognition and meetings with people in power, and unusual business profit.'
-  text_hi: 'इस अंतर्दशा में वाहन, यश, पुत्र-प्राप्ति, धन-वृद्धि, घर में सौहार्द, अच्छा स्वास्थ्य व स्फूर्ति, सम्मान,
+  text_hi: 'इस अंतर्दशा में वाहन, यश, संतान-प्राप्ति, धन-वृद्धि, घर में सौहार्द, अच्छा स्वास्थ्य व स्फूर्ति, सम्मान,
     सत्ताधारियों से भेंट और असाधारण व्यापार-लाभ हो सकता है।'
   hi_status: draft
   note: 54.64-66 adds 'along with Karm's Lord and Labh's Lord'; read as strengthening, not required.
@@ -2629,9 +2628,9 @@
     owns: {planet: antar_lord, houses: [2, 7]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '54.68-69'}
-  text: 'Brihat Parashara Hora Shastra warns of fever, danger from snakes or poison, and worry for a son in this sub-period. Worship of the Sun
+  text: 'Brihat Parashara Hora Shastra warns of fever, danger from snakes or poison, and worry about children in this sub-period. Worship of the Sun
     is the remedy given.'
-  text_hi: 'बृहत् पाराशर इस अंतर्दशा में ज्वर, सर्प या विष से भय और पुत्र की चिंता बताता है। सूर्य उपासना उपाय है।'
+  text_hi: 'बृहत् पाराशर इस अंतर्दशा में ज्वर, सर्प या विष से भय और संतान की चिंता बताता है। सूर्य उपासना उपाय है।'
   hi_status: draft
 - id: phal_da_mars_moon_general
   maha: mars
@@ -7799,8 +7798,8 @@
   - {book: 'Brihat Parashara Hora Shastra', ref: '59.7-15'}
   - {book: 'Phaladeepika', ref: '21.67'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 166'}
-  text: "Venus' sub-period in Ketu's major period is mixed. Phaladeepika speaks of disagreements with learned people and the spouse, the birth of a daughter and humiliation; Raman of wealth, a child and success followed by family health worries. Brihat Parashara Hora Shastra ties the good side (favour, comforts, vehicles, pilgrimage, regained position) to a dignified Venus or one linked with the 9th and 10th lords."
-  text_hi: "केतु महादशा में शुक्र की अंतर्दशा मिश्रित है। फलदीपिका विद्वानों व जीवनसाथी से मतभेद, पुत्री-जन्म और अपमान बताती है; रमन धन, संतान और सफलता के बाद परिवार के स्वास्थ्य की चिंता। बृहत् पाराशर होरा शास्त्र शुभ पक्ष (कृपा, सुख-सुविधा, वाहन, तीर्थयात्रा, खोया पद) को बली शुक्र या नवमेश-दशमेश से जुड़े शुक्र से जोड़ता है।"
+  text: "Venus' sub-period in Ketu's major period is mixed. Phaladeepika speaks of disagreements with learned people and the spouse, the birth of a child and humiliation; Raman of wealth, a child and success followed by family health worries. Brihat Parashara Hora Shastra ties the good side (favour, comforts, vehicles, pilgrimage, regained position) to a dignified Venus or one linked with the 9th and 10th lords."
+  text_hi: "केतु महादशा में शुक्र की अंतर्दशा मिश्रित है। फलदीपिका विद्वानों व जीवनसाथी से मतभेद, संतान-जन्म और अपमान बताती है; रमन धन, संतान और सफलता के बाद परिवार के स्वास्थ्य की चिंता। बृहत् पाराशर होरा शास्त्र शुभ पक्ष (कृपा, सुख-सुविधा, वाहन, तीर्थयात्रा, खोया पद) को बली शुक्र या नवमेश-दशमेश से जुड़े शुक्र से जोड़ता है।"
   hi_status: draft
   note: "Phaladeepika 21.67 adverse; Raman good then adverse; Brihat Parashara Hora Shastra conditional."
 - id: phal_da_ketu_venus_good
@@ -9115,8 +9114,8 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '60.52-54'}
   text: 'The sub-period brings enjoyment, visits from friends and relatives, recognition and authority conferred by
-    those in power, the birth of a daughter and pilgrimages.'
-  text_hi: 'यह अंतर्दशा भोग, मित्रों व संबंधियों का आगमन, सत्ताधारियों से सम्मान और अधिकार, पुत्री-जन्म और तीर्थयात्राएँ
+    those in power, the birth of a child and pilgrimages.'
+  text_hi: 'यह अंतर्दशा भोग, मित्रों व संबंधियों का आगमन, सत्ताधारियों से सम्मान और अधिकार, संतान-जन्म और तीर्थयात्राएँ
     देती है।'
   hi_status: draft
   note: "Brihat Parashara Hora Shastra also names Saturn in its own navamsa; not encoded."

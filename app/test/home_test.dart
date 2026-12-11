@@ -1,6 +1,7 @@
-// The phone home (the start page) and quick intake: every start lands on home, not a chart; the today card, the
-// feature tiles and what each opens, recent clients with their running dasha, search in the app bar, the empty
-// state, large text and dark mode at 360 dp, Back from a chart, the launcher shortcuts and a shared message.
+// The phone home (the start page) and quick intake: every start lands on home, not a chart; the one-line today card,
+// the two big actions and three small ones, the charts viewed last (no dasha: a pro detail), everything that left home
+// still in reach, search in the app bar, the empty state, large text and dark mode at 360 dp, the nav-bar inset, Back
+// from a chart, the launcher shortcuts and a shared message.
 // SHOTS=<dir> also writes screenshots there (home in Hindi and English, empty and with 6 clients, light and dark,
 // normal and very large text, 360×740).
 import 'dart:io';
@@ -9,18 +10,16 @@ import 'dart:ui' as ui;
 import 'package:app/clients/client_actions.dart';
 import 'package:app/data/db.dart';
 import 'package:app/data/engine.dart';
-import 'package:app/l10n/app_localizations.dart';
-import 'package:app/mobile/home_today.dart' show limbEnd;
 import 'package:app/mobile/mobile_shell.dart';
 import 'package:app/reports/report_builder.dart';
 import 'package:app/settings/settings_screen.dart';
 import 'package:app/shell/chart_database.dart';
-import 'package:app/src/rust/api/time.dart' as rs;
 import 'package:app/settings/app_settings.dart';
 import 'package:app/shell/app.dart';
 import 'package:app/shell/workspace.dart';
 import 'package:app/src/rust/frb_generated.dart';
 import 'package:app/theme/theme.dart';
+import 'package:app/views/explain/explain_view.dart' show ExplainView;
 import 'package:app/views/kp/kp_view.dart';
 import 'package:app/shell/hosted.dart' show MatchPane;
 import 'package:app/views/time/panchang_view.dart';
@@ -50,7 +49,7 @@ const _six = ['Ramesh Kumar', 'सुनीता वर्मा', 'Anita Verma
 
 Future<WorkspaceState> _app(WidgetTester t,
     {Size size = phone, String lang = 'en', List<String> clients = const ['Ramesh Kumar', 'सुनीता वर्मा'],
-    bool opened = false, AppTheme theme = AppTheme.light, double zoom = 1, Place? home = pune}) async {
+    bool opened = false, AppTheme theme = AppTheme.light, double zoom = 1, Place? home = pune, AppMode? mode}) async {
   debugDefaultTargetPlatformOverride = TargetPlatform.android;
   t.view.physicalSize = size;
   t.view.devicePixelRatio = 1;
@@ -66,6 +65,7 @@ Future<WorkspaceState> _app(WidgetTester t,
     ..theme = theme
     ..zoom = zoom
     ..homePlace = home; // null: not chosen yet (the card asks for it)
+  if (mode != null) s.mode = mode;
   await t.pumpWidget(KundliApp(settings: s, engine: _Dasha(), dbPath: ':memory:'));
   await settleAll(t);
   await _today(t);
@@ -118,24 +118,44 @@ Future<void> _shot(WidgetTester t, String name) async {
 void main() {
   setUpAll(() => RustLib.init(externalLibrary: ExternalLibrary.open('rust/target/release/librust_lib_app.dylib')));
 
-  testWidgets('a cold start lands on home, the last chart open behind it; today card, tiles, recent clients', (t) async {
-    final ws = await _app(t, opened: true);
+  testWidgets('a cold start lands on home, the last chart open behind it; today in a line, two big actions, three '
+      'small ones, the charts viewed last', (t) async {
+    final ws = await _app(t, clients: _six, opened: true);
     expect(_onHome(), isTrue);
     expect(find.byType(NavigationBar), findsNothing);
     expect(ws.current!.rec.kind, 'natal'); // still open: the chart switcher has it
-    expect(find.textContaining('Today · '), findsOneWidget);
+    // the app's name, search and Settings in the bar
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Phalit')), findsOneWidget);
+    expect(find.byKey(const ValueKey('homeSearchButton')), findsOneWidget);
+    expect(find.byKey(const ValueKey('homeSettings')), findsOneWidget);
+    // today: one friendly line, not a table
+    expect(find.textContaining(RegExp(r'^Today: .+ Nakshatra · Rahu\skalam \d\d:\d\d\u2060–\u2060\d\d:\d\d'), findRichText: true),
+        findsOneWidget);
     expect(find.text('Tithi  '), findsNothing);
-    expect(find.textContaining('Rahu kalam'), findsOneWidget);
-    expect(find.byKey(const ValueKey('homeNewChart')), findsOneWidget);
-    for (final k in ['clients', 'now', 'horary', 'match', 'panchang', 'dasha', 'transit', 'kp', 'report', 'import',
-      'backup', 'settings']) {
+    expect(find.textContaining('Sunrise'), findsNothing);
+    expect(find.text('Make a new chart'), findsOneWidget);
+    expect(find.text('From birth date, time and place'), findsOneWidget);
+    expect(find.text('My charts'), findsOneWidget);
+    expect(find.text('6'), findsOneWidget); // how many are saved
+    // three small actions, no feature grid
+    for (final k in ['match', 'panchang', 'horary']) {
       expect(find.byKey(ValueKey('tile_$k')), findsOneWidget, reason: k);
     }
-    // one list of clients, each with its running MD–AD and when the AD ends
-    expect(find.text('Recent clients'), findsOneWidget);
-    expect(find.text('Open charts'), findsNothing);
-    await t.scrollUntilVisible(find.text('Ramesh Kumar'), 200);
-    expect(find.textContaining(RegExp(r'^\w+–\w+ · to \d\d-\d\d-\d{4}$')), findsWidgets);
+    for (final k in ['clients', 'now', 'dasha', 'transit', 'kp', 'report', 'import', 'backup', 'settings']) {
+      expect(find.byKey(ValueKey('tile_$k')), findsNothing, reason: k);
+    }
+    // three charts viewed last, in neutral words; name, birth date and place; the running dasha only in ज्योतिषी mode
+    expect(find.text('Recently viewed'), findsOneWidget);
+    expect(find.textContaining('client'), findsNothing);
+    await t.scrollUntilVisible(find.byKey(const ValueKey('homeSeeAll')), 200);
+    await t.pumpAndSettle();
+    expect(find.byType(ClientAvatar), findsNWidgets(3));
+    expect(find.textContaining(RegExp(r'^12-03-1984 · Pune')), findsNWidgets(3));
+    // unset = ज्योतिषी; the planets by name, not as two-letter codes
+    expect(find.textContaining(RegExp(r'^[A-Z][a-z]+–[A-Z][a-z]+ · to \d\d-\d\d-\d{4}$')), findsNWidgets(3));
+    ws.widget.settings.mode = AppMode.basic;
+    await t.pumpAndSettle();
+    expect(find.textContaining(RegExp(r' · to \d\d-\d\d-\d{4}$')), findsNothing);
     expect(find.byIcon(Icons.close), findsNothing); // no × per row: long-press
     await expectLater(t, meetsGuideline(androidTapTargetGuideline));
     await _done(t);
@@ -178,23 +198,26 @@ void main() {
     expect(find.text('Ramesh Kumar'), findsNothing);
     await _back(t);
     expect(find.byKey(const ValueKey('homeSearch')), findsNothing);
-    expect(find.byKey(const ValueKey('tile_clients')), findsOneWidget);
+    expect(find.byKey(const ValueKey('homeMyCharts')), findsOneWidget);
     await _done(t);
   });
 
-  testWidgets('every tile opens its screen; Back comes home', (t) async {
-    final ws = await _app(t);
-    Future<void> pick() async {
-      expect(find.byType(ChartDatabase), findsOneWidget);
-      await _tap(t, find.text('Ramesh Kumar').last);
+  // the old home's 12 tiles: each still in reach, from the big and small actions, the ⋮ menu, Settings or a chart
+  testWidgets('everything that left home is still in reach; Back comes home', (t) async {
+    final ws = await _app(t, opened: true);
+    Future<void> menu(String item) async {
+      await _tap(t, find.byKey(const ValueKey('overflowMenu')));
+      await _tap(t, find.text(item));
     }
 
-    await _tap(t, find.byKey(const ValueKey('tile_clients')));
+    // all charts (was ग्राहक): the My charts card
+    await _tap(t, find.byKey(const ValueKey('homeMyCharts')));
     expect(find.byType(ChartDatabase), findsOneWidget);
     await _back(t);
     expect(_onHome(), isTrue);
 
-    await _tap(t, find.byKey(const ValueKey('tile_now')));
+    // the Now chart (was अभी): ⋮
+    await menu('Chart for this moment');
     expect(ws.current!.rec.kind, 'now');
     expect(find.byType(NavigationBar), findsOneWidget);
     await _back(t);
@@ -205,55 +228,49 @@ void main() {
     await _back(t);
     expect(_onHome(), isTrue);
 
-    await _tap(t, find.byKey(const ValueKey('tile_panchang')));
-    expect(find.byType(PanchangView), findsOneWidget);
-    await _back(t);
-    expect(_onHome(), isTrue);
+    // the panchang: its small action, and the today line
+    for (final k in ['tile_panchang', 'todayStrip']) {
+      await _tap(t, find.byKey(ValueKey(k)));
+      expect(find.byType(PanchangView), findsOneWidget, reason: k);
+      await _back(t);
+      expect(_onHome(), isTrue);
+    }
 
     await _tap(t, find.byKey(const ValueKey('tile_match')));
     expect(find.text('Matching: pick the groom or the bride'), findsOneWidget);
-    await pick();
+    await _tap(t, find.text('Ramesh Kumar').last);
     expect(find.byType(MatchPane), findsOneWidget);
     await _back(t);
     expect(_onHome(), isTrue);
 
-    await _tap(t, find.byKey(const ValueKey('tile_dasha')));
-    expect(find.text('Dasha: pick a client'), findsOneWidget);
-    await pick();
-    expect(ws.current!.rec.name, 'Ramesh Kumar');
-    expect(t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 1);
-    // from a tile: Back goes up the dasha levels, then home (not to the Chart tab)
-    for (var i = 0; i < 4 && !_onHome(); i++) {
-      expect(find.byType(NavigationBar), findsOneWidget);
-      expect(t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 1);
+    // dasha, transit, KP and the report: inside a chart (its tabs, More and the bar's Report)
+    await _tap(t, find.text('Ramesh Kumar'));
+    await _tap(t, find.text('Dasha'));
+    expect(t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 2);
+    await _tap(t, find.text('Transit'));
+    expect(find.byType(TransitView), findsOneWidget);
+    await _tap(t, find.text('More'));
+    await _tap(t, find.byKey(const ValueKey('tile_kp')));
+    expect(find.byType(KpView), findsOneWidget);
+    await _back(t);
+    await _tap(t, find.byKey(const ValueKey('reportAction')));
+    expect(find.byType(ReportBuilder), findsOneWidget);
+    await _back(t);
+    for (var i = 0; i < 3 && !_onHome(); i++) {
       await _back(t);
     }
     expect(_onHome(), isTrue);
 
-    await _tap(t, find.byKey(const ValueKey('tile_transit')));
-    await pick();
-    expect(t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 2);
-    expect(find.byType(TransitView), findsOneWidget);
+    // import and backups: ⋮ (import starts with the system file picker: no plugin in tests, still home)
+    await menu('Import charts');
+    expect(_onHome(), isTrue);
+    await _tap(t, find.byKey(const ValueKey('overflowMenu')));
+    for (final item in ['Back up now', 'Restore from backup…', 'Change city…', 'Display…']) {
+      expect(find.text(item), findsOneWidget, reason: item);
+    }
     await _back(t);
-    expect(_onHome(), isTrue);
 
-    await _tap(t, find.byKey(const ValueKey('tile_kp')));
-    await pick();
-    expect(find.byType(KpView), findsOneWidget); // its own page while the third tab is Transit
-    await _back(t);
-    expect(_onHome(), isTrue);
-
-    await _tap(t, find.byKey(const ValueKey('tile_report')));
-    await pick();
-    expect(find.byType(ReportBuilder), findsOneWidget);
-    await _back(t);
-    expect(_onHome(), isTrue);
-
-    // Import starts with the system file picker (no plugin in tests: an error snack bar, still home)
-    await _tap(t, find.byKey(const ValueKey('tile_import')));
-    expect(_onHome(), isTrue);
-
-    await _tap(t, find.byKey(const ValueKey('tile_settings')));
+    await _tap(t, find.byKey(const ValueKey('homeSettings')));
     expect(find.byType(SettingsScreen), findsOneWidget);
     await _back(t);
     expect(_onHome(), isTrue);
@@ -288,58 +305,82 @@ void main() {
     await _done(t);
   });
 
-  testWidgets('a new user: the welcome card, no client list', (t) async {
+  testWidgets('a new user: a warm welcome with one big button, restore as a small link, no list', (t) async {
     await _app(t, clients: const []);
     expect(find.byKey(const ValueKey('homeWelcome')), findsOneWidget);
-    expect(find.text('Make your first chart'), findsOneWidget);
-    expect(find.byKey(const ValueKey('homeRestore')), findsOneWidget);
-    expect(find.text('Recent clients'), findsNothing);
+    expect(find.text('Welcome to Phalit'), findsOneWidget);
+    expect(find.byKey(const ValueKey('homeNewChart')), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Make your first chart'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Restore from backup'), findsOneWidget);
+    expect(find.byKey(const ValueKey('homeMyCharts')), findsNothing); // nothing to see yet
+    expect(find.text('Recently viewed'), findsNothing);
+    await _tap(t, find.byKey(const ValueKey('homeNewChart')));
+    expect(find.text('New chart'), findsWidgets); // the form
     await _done(t);
   });
 
   for (final lang in ['hi', 'en']) {
     for (final dark in [false, true]) {
-      testWidgets('360×640 very large text, $lang, ${dark ? 'dark' : 'light'}: tiles reflow, nothing overflows', (t) async {
+      testWidgets('360×640 very large text, $lang, ${dark ? 'dark' : 'light'}: the big actions stack, nothing overflows',
+          (t) async {
         await _app(t, size: small, lang: lang, clients: _six, theme: dark ? AppTheme.dark : AppTheme.light, zoom: 1.5);
         expect(t.takeException(), isNull);
-        // fewer columns (3 or 2): the fourth tile starts a row
-        await t.scrollUntilVisible(find.byKey(const ValueKey('tile_match')), 300);
-        final y = t.getTopLeft(find.byKey(const ValueKey('tile_clients'))).dy;
-        expect(t.getTopLeft(find.byKey(const ValueKey('tile_match'))).dy, greaterThan(y));
-        await t.scrollUntilVisible(find.byKey(const ValueKey('homeSeeAll')), -300);
+        // too wide for two side by side at this size: one under the other, full width
+        final mine = t.getRect(find.byKey(const ValueKey('homeMyCharts')));
+        expect(mine.top, greaterThan(t.getRect(find.byKey(const ValueKey('homeNewChart'))).bottom));
+        expect(mine.width, greaterThan(small.width * 0.8));
+        await t.scrollUntilVisible(find.byKey(const ValueKey('homeSeeAll')), 300);
+        await t.drag(find.byType(ListView).first, const Offset(0, -3000));
+        await t.pumpAndSettle();
+        expect(t.takeException(), isNull);
+        await _done(t);
+        await _app(t, size: small, lang: lang, clients: const [], home: null,
+            theme: dark ? AppTheme.dark : AppTheme.light, zoom: 1.5);
+        await t.drag(find.byType(ListView).first, const Offset(0, -3000));
+        await t.pumpAndSettle();
         expect(t.takeException(), isNull);
         await _done(t);
       });
     }
   }
 
-  // the clients he opens most come before the tools, on the first screen of a 360×740 phone even at the
-  // largest text
+  // the first screen of a 360×740 phone: what to do is above the fold, at normal and at the largest text
   for (final zoom in [1.0, 1.5]) {
-    testWidgets('360×740 at ${zoom == 1 ? 'normal' : 'very large'} text: recent clients above the tiles, on the first '
-        'screen', (t) async {
+    testWidgets('360×740 at ${zoom == 1 ? 'normal' : 'very large'} text: the main action on the first screen', (t) async {
       await _app(t, size: shotSize, lang: 'hi', clients: _six, opened: true, zoom: zoom);
-      final avatars = find.byType(ClientAvatar);
       final today = t.getRect(find.byKey(const ValueKey('todayStrip')));
       final newChart = t.getRect(find.byKey(const ValueKey('homeNewChart')));
-      final first = t.getRect(avatars.first);
       expect(today.bottom, lessThanOrEqualTo(newChart.top));
-      expect(newChart.bottom, lessThan(first.top));
-      expect(first.bottom, lessThan(shotSize.height), reason: 'the first client is on the first screen');
+      expect(newChart.bottom, lessThan(shotSize.height));
       if (zoom == 1) {
-        // 3 to 5 of them, the tools after them
-        final shown = avatars.evaluate().where((e) => t.getRect(find.byWidget(e.widget)).bottom < shotSize.height);
-        expect(shown.length, inInclusiveRange(3, 5));
+        // the two side by side, the small actions and the first chart viewed last all in view
+        expect(t.getRect(find.byKey(const ValueKey('homeMyCharts'))).top, newChart.top);
+        expect(t.getRect(find.byKey(const ValueKey('tile_horary'))).bottom, lessThan(shotSize.height));
+        expect(t.getRect(find.byType(ClientAvatar).first).bottom, lessThan(shotSize.height));
       }
-      expect(find.text('हाल के ग्राहक'), findsOneWidget);
-      await t.scrollUntilVisible(find.byKey(const ValueKey('tile_clients')), 300);
-      expect(t.getRect(find.byKey(const ValueKey('tile_clients'))).top, greaterThan(t.getRect(avatars.last).bottom));
-      expect(find.text('सभी ग्राहक'), findsOneWidget); // not a bare "ग्राहक" beside "हाल के ग्राहक"
-      expect(find.text('अभी'), findsWidgets); // one line, not "अभी की कुंडली" on two
+      expect(find.text('हाल में देखी गई कुंडलियाँ'), findsOneWidget);
+      expect(find.text('हाल के ग्राहक'), findsNothing);
+      expect(find.text('नई कुंडली बनाएँ'), findsOneWidget);
+      expect(find.text('मेरी कुंडलियाँ'), findsOneWidget);
+      expect(find.text('कुंडली मिलान'), findsOneWidget);
+      expect(find.text('आज का पंचांग'), findsOneWidget);
+      expect(find.text('प्रश्न पूछें'), findsOneWidget);
+      expect(find.descendant(of: find.byType(AppBar), matching: find.text('फलित')), findsOneWidget);
       expect(t.takeException(), isNull);
       await _done(t);
     });
   }
+
+  // the 3-button navigation bar draws over the page's foot: the last row stops above it
+  testWidgets('the last row clears the navigation bar', (t) async {
+    await _app(t, size: shotSize, clients: _six, opened: true);
+    t.view.padding = const FakeViewPadding(bottom: 48);
+    await t.pumpAndSettle();
+    await t.drag(find.byType(ListView).first, const Offset(0, -3000));
+    await t.pumpAndSettle();
+    expect(t.getRect(find.byType(ClientAvatar).last).bottom, lessThan(shotSize.height - 48));
+    await _done(t);
+  });
 
   // the card never guesses the place from the last saved chart
   testWidgets('no home place: the card asks for the city (no panchang); choosing one shows the panchang there',
@@ -348,7 +389,7 @@ void main() {
     expect(find.byKey(const ValueKey('todayPrompt')), findsOneWidget);
     expect(find.byKey(const ValueKey('todayStrip')), findsNothing);
     expect(find.text('आज का पंचांग देखने के लिए अपना शहर चुनें'), findsOneWidget);
-    expect(find.textContaining('राहु काल', findRichText: true), findsNothing);
+    expect(find.textContaining(RegExp(r'राहु\sकाल'), findRichText: true), findsNothing);
     await _tap(t, find.byKey(const ValueKey('pickHomePlace')));
     expect(find.text('आपका शहर'), findsOneWidget);
     expect(find.textContaining('अभी की कुंडली पर खुलता'), findsNothing); // the old "opens on the Now chart"
@@ -360,15 +401,16 @@ void main() {
     expect(ws.widget.settings.homePlace!.name, 'Pune');
     expect(find.byKey(const ValueKey('todayPrompt')), findsNothing);
     expect(find.byKey(const ValueKey('todayStrip')), findsOneWidget);
-    expect(find.textContaining('आज · पुणे'), findsOneWidget);
-    expect(find.textContaining('राहु काल', findRichText: true), findsOneWidget);
+    expect(find.textContaining('पुणे · '), findsOneWidget);
+    expect(find.textContaining(RegExp(r'राहु\sकाल'), findRichText: true), findsOneWidget);
     await _done(t);
   });
 
   testWidgets('no home place: Now and the panchang ask for the city first; a horary over a client uses its place',
       (t) async {
     final ws = await _app(t, clients: const ['Ramesh Kumar'], opened: true, home: null);
-    await _tap(t, find.byKey(const ValueKey('tile_now')));
+    await _tap(t, find.byKey(const ValueKey('overflowMenu')));
+    await _tap(t, find.text('Chart for this moment'));
     expect(find.text('Your city'), findsOneWidget); // asked, not guessed
     await _tap(t, find.text('Cancel'));
     expect(_onHome(), isTrue);
@@ -389,7 +431,7 @@ void main() {
 
   testWidgets('no clients: a picker says none (not "1 chart") and offers New chart once', (t) async {
     await _app(t, lang: 'hi', clients: const []);
-    await _tap(t, find.byKey(const ValueKey('tile_dasha')));
+    await _tap(t, find.byKey(const ValueKey('tile_match')));
     expect(find.byType(ChartDatabase), findsOneWidget);
     expect(find.text('1 कुंडली'), findsNothing);
     expect(find.text('कोई कुंडली नहीं'), findsOneWidget);
@@ -540,16 +582,6 @@ void main() {
     await _done(t);
   });
 
-  test('the strip says when a limb ends after today', () {
-    final l = lookupL(const Locale('hi'));
-    rs.Moment at(int y, int m, int d, int h, int mi) =>
-        rs.Moment(jd: 0, local: DateTime.utc(y, m, d, h, mi).millisecondsSinceEpoch ~/ 1000);
-    expect(limbEnd(l, at(2026, 12, 10, 14, 22), '2026-12-10'), '14:22');
-    expect(limbEnd(l, at(2026, 12, 11, 11, 23), '2026-12-10'), 'कल 11:23');
-    expect(limbEnd(l, at(2026, 12, 12, 1, 5), '2026-12-10'), '12-12-2026 01:05');
-    expect(limbEnd(lookupL(const Locale('en')), at(2027, 1, 1, 6, 0), '2026-12-31'), 'tomorrow 06:00');
-  });
-
   void intake(WidgetTester t, Map<String, String> first) {
     t.binding.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('phalit/intake'),
         (c) async => c.method == 'initial' ? first : null);
@@ -581,6 +613,43 @@ void main() {
     expect(_onHome(), isTrue);
     await _done(t);
   });
+
+  testWidgets('सामान्य: the KP shortcut opens home and says where KP is', (t) async {
+    intake(t, {'kind': 'shortcut', 'value': 'horary'});
+    await _app(t, mode: AppMode.basic);
+    expect(find.text('Horary number (1-249)'), findsNothing);
+    expect(_onHome(), isTrue);
+    expect(find.text('KP questions are in Astrologer mode'), findsOneWidget);
+    await _done(t);
+  });
+
+  testWidgets('सामान्य: Back from समझें, where a kundli opens, goes home; no समझें on the Now chart', (t) async {
+    final ws = await _app(t, mode: AppMode.basic);
+    await _tap(t, find.text('Ramesh Kumar').first);
+    expect(find.byType(ExplainView), findsOneWidget);
+    await _back(t);
+    expect(_onHome(), isTrue);
+    await _tap(t, find.descendant(of: find.byType(AppBar), matching: find.byIcon(Icons.more_vert)));
+    await _tap(t, find.text('Chart for this moment'));
+    expect(ws.current!.rec.kind, 'now');
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.descendant(of: find.byType(NavigationBar), matching: find.text('Explain')), findsNothing);
+    await _shot(t, 'rf_now_basic_bar');
+    await _done(t);
+  });
+
+  for (final lang in ['hi', 'en']) {
+    testWidgets('ज्योतिषी home rows, $lang: the dasha by planet names at 360 dp with large text', (t) async {
+      await _app(t, size: small, lang: lang, zoom: 1.5, clients: _six, opened: true);
+      await t.scrollUntilVisible(find.byKey(const ValueKey('homeSeeAll')), 200);
+      await t.pumpAndSettle();
+      final tag = lang == 'hi' ? RegExp(r'^\S+–\S+ · \d\d-\d\d-\d{4} तक$') : RegExp(r'^[A-Z][a-z]+–[A-Z][a-z]+ · to \d\d-\d\d-\d{4}$');
+      expect(find.textContaining(tag), findsWidgets);
+      expect(t.takeException(), isNull);
+      await _shot(t, 'rf_home_dasha_$lang');
+      await _done(t);
+    });
+  }
 
   testWidgets('the new-chart form offers birth details on the clipboard as a chip', (t) async {
     t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (c) async =>

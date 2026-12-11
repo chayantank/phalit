@@ -54,6 +54,10 @@ void main() {
     }
 
     await next();
+    expect(s.modeChoice, isNull); // आप कौन हैं: nothing preselected
+    await t.tap(find.byKey(const ValueKey('mode_pro'))); // the profile and practice steps follow
+    await t.pumpAndSettle();
+    await next();
     await t.tap(find.byKey(const ValueKey('carouselNext'))); // North → South
     await t.pumpAndSettle();
     expect(s.chartStyle, ChartStyle.south);
@@ -81,7 +85,7 @@ void main() {
     await t.tap(find.text('शुरू करें'));
     await t.pumpAndSettle();
     expect(find.byType(Workspace), findsOneWidget);
-    expect((s.onboarded, s.homePlace), (true, null));
+    expect((s.onboarded, s.homePlace, s.mode), (true, null, AppMode.pro));
   });
 
   testWidgets('Skip keeps the defaults; an onboarded database goes straight to the workspace', (t) async {
@@ -89,7 +93,7 @@ void main() {
     await t.tap(find.text('Skip'));
     await t.pumpAndSettle();
     expect(find.byType(Workspace), findsOneWidget);
-    expect((s.onboarded, s.chartStyle, s.profileId), (true, ChartStyle.north, 'parashari_lahiri'));
+    expect((s.onboarded, s.chartStyle, s.profileId, s.mode), (true, ChartStyle.north, 'parashari_lahiri', AppMode.basic));
 
     await _app(t, onboarded: true);
     expect(find.byType(FirstRunWizard), findsNothing);
@@ -98,6 +102,9 @@ void main() {
   testWidgets('theme carousel and text size in one step, the wizard redrawn at the size picked; KP daily sets the '
       'third tab', (t) async {
     final s = await _app(t);
+    s.mode = AppMode.pro; // the KP switch is on the ज्योतिषी-only profile step
+    await t.tap(find.text('Next'));
+    await t.pumpAndSettle();
     await t.tap(find.text('Next'));
     await t.pumpAndSettle();
     await t.tap(find.text('Next'));
@@ -129,7 +136,8 @@ void main() {
       testWidgets('phone ${size.height.toInt()} $lang: Back / Skip / Next pinned on every step', (t) async {
         final s = await _app(t, size: size, lang: lang);
         final next = find.byKey(const ValueKey('wizardNext'));
-        final steps = 5 + (Platform.isAndroid ? 0 : 1);
+        // nothing chosen on आप कौन हैं: सामान्य, so no profile or practice step
+        final steps = 4 + (Platform.isAndroid ? 0 : 1);
         for (var i = 0; i < steps; i++) {
           expect(t.takeException(), isNull, reason: 'step ${i + 1}');
           for (final b in [next, find.byType(TextButton).last]) {
@@ -138,7 +146,7 @@ void main() {
             expect(r.top, greaterThan(size.height - 80), reason: 'pinned at the bottom, step ${i + 1}');
           }
           if (_shots && lang == 'hi' && size.height == 740) await _shot(t, '${i + 1}_step');
-          if (i == 1 || i == 2) {
+          if (i == 2 || i == 3) {
             // the carousel fills the step: nothing scrolls
             expect(find.byType(Scrollable).evaluate().where((e) => (e.widget as Scrollable).axis == Axis.vertical),
                 isEmpty);
@@ -158,6 +166,8 @@ void main() {
         await t.pumpAndSettle();
         expect(s.onboarded, isTrue);
         expect(s.homePlace, isNull);
+        expect(s.mode, AppMode.basic); // Next without a choice, as Skip
+
       });
     }
   }
@@ -165,8 +175,10 @@ void main() {
   testWidgets('phone: language choices side by side; a swipe changes the chart style', (t) async {
     final s = await _app(t, size: const Size(360, 740), lang: 'hi');
     expect(t.getRect(find.text('हिन्दी')).top, closeTo(t.getRect(find.text('English')).top, 4)); // one row
-    await t.tap(find.byKey(const ValueKey('wizardNext')));
-    await t.pumpAndSettle();
+    for (var i = 0; i < 2; i++) {
+      await t.tap(find.byKey(const ValueKey('wizardNext')));
+      await t.pumpAndSettle();
+    }
     await t.drag(find.byType(PageView), const Offset(-300, 0));
     await t.pumpAndSettle();
     expect(s.chartStyle, ChartStyle.south);

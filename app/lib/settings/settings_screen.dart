@@ -53,7 +53,10 @@ class SettingsScreen extends StatelessWidget {
           final pages = [
             for (final p in SettingsPage.values)
               // no keys on a phone or tablet; wider, the report's look stays in Your practice (one preview)
-              if ((p != SettingsPage.keyboard || !context.tokens.touch) && (p != SettingsPage.report || paged)) p,
+              if ((p != SettingsPage.keyboard || !context.tokens.touch) && (p != SettingsPage.report || paged) &&
+                  (s.shows(ProOnly.practice) || (p != SettingsPage.practice && p != SettingsPage.report)) &&
+                  (s.shows(ProOnly.calculation) || p != SettingsPage.calculation))
+                p,
           ];
           Widget scroll(List<Widget> children) => ListView(
                 // the last button clear of the system navigation bar
@@ -76,6 +79,17 @@ class SettingsScreen extends StatelessWidget {
             body = ListView(
               padding: EdgeInsets.only(bottom: MediaQuery.viewPaddingOf(context).bottom),
               children: [
+                // the mode first: one tap, no restart
+                ListTile(
+                  key: const ValueKey('settings_mode'),
+                  leading: Icon(Icons.person_outline, color: context.tokens.accent),
+                  title: Text(l.modeRow(modeName(l, s.mode))),
+                  subtitle: Padding(
+                    padding: const EdgeInsets.only(top: Space.s),
+                    child: ModeChoice(settings: s),
+                  ),
+                  minVerticalPadding: Space.m,
+                ),
                 for (final p in pages)
                   ListTile(
                     key: ValueKey('settings_${p.name}'),
@@ -91,6 +105,20 @@ class SettingsScreen extends StatelessWidget {
             );
           } else {
             body = scroll([
+              Padding(
+                padding: const EdgeInsets.only(bottom: Space.m),
+                child: PanelFrame(
+                  title: l.modeTitle,
+                  padding: const EdgeInsets.all(Space.l),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 480),
+                      child: ModeChoice(settings: s),
+                    ),
+                  ),
+                ),
+              ),
               for (final p in pages)
                 Padding(
                   padding: const EdgeInsets.only(bottom: Space.m),
@@ -263,7 +291,7 @@ class SettingsScreen extends StatelessWidget {
             }, (v) => s.chartStyle = v),
           ),
           // the phone's third bottom tab (mobile_shell.dart): Transit, or KP for daily KP work
-          if (defaultTargetPlatform == TargetPlatform.android)
+          if (defaultTargetPlatform == TargetPlatform.android && s.shows(ProOnly.kpTab))
             StatefulBuilder(
               builder: (context, again) => FormRow(
                 l.sendThirdTab,
@@ -306,7 +334,7 @@ class SettingsScreen extends StatelessWidget {
           FormRow(
             l.flowImportExport,
             Wrap(spacing: Space.m, runSpacing: Space.s, children: [
-              if (engine case final e?)
+              if ((engine, s.shows(ProOnly.clients)) case (final e?, true))
                 OutlinedButton.icon(
                   icon: const Icon(Icons.file_open_outlined),
                   label: Text(l.flowImportCharts),

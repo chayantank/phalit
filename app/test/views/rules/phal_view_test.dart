@@ -44,6 +44,7 @@ List<PhalGroup> loadPhal() {
         current: g['current'],
         intro: g['intro'] == null ? null : r(g['intro']),
         readings: [for (final x in g['readings']) r(x)],
+        more: 0,
       ),
   ];
 }
@@ -122,6 +123,7 @@ void main() {
       reasonHi: '',
     );
     PhalGroup g(String planet, List<PhalReading> rs) => PhalGroup(
+      more: 0,
       kind: 'planet',
       planet: planet,
       maha: '',

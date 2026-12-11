@@ -1779,9 +1779,8 @@
       min: 1
   source:
   - {book: Phaladeepika, ref: '9.4'}
-  text: Cancer lagna indicates being guided by the spouse, many friends and dwellings, riches, short stature, quickness and
-    few sons.
-  text_hi: कर्क लग्न जीवनसाथी द्वारा मार्गदर्शित होना, अनेक मित्र और निवास, धन, छोटा कद, फुर्ती और अल्प पुत्रों का संकेत देता
+  text: Cancer lagna indicates being guided by the spouse, many friends and dwellings, riches, short stature, quickness and few children.
+  text_hi: कर्क लग्न जीवनसाथी द्वारा मार्गदर्शित होना, अनेक मित्र और निवास, धन, छोटा कद, फुर्ती और अल्प संतान का संकेत देता
     है।
   hi_status: draft
 - id: pd_9_13_moon_cancer
@@ -1797,9 +1796,8 @@
       min: 1
   source:
   - {book: Phaladeepika, ref: 9.4 with 9.13}
-  text: Moon in Cancer indicates being guided by the spouse, many friends and dwellings, riches, short stature, quickness
-    and few sons.
-  text_hi: कर्क राशि में चंद्र जीवनसाथी द्वारा मार्गदर्शित होना, अनेक मित्र और निवास, धन, छोटा कद, फुर्ती और अल्प पुत्रों
+  text: Moon in Cancer indicates being guided by the spouse, many friends and dwellings, riches, short stature, quickness and few children.
+  text_hi: कर्क राशि में चंद्र जीवनसाथी द्वारा मार्गदर्शित होना, अनेक मित्र और निवास, धन, छोटा कद, फुर्ती और अल्प संतान
     का संकेत देता है।
   hi_status: draft
 - id: pd_9_5_lagna_leo
@@ -2206,8 +2204,8 @@
       in: [5]
   source:
   - {book: Phaladeepika, ref: '10.2'}
-  text: Indicates either loss of the spouse or absence of a son.
-  text_hi: जीवनसाथी की हानि या पुत्र के अभाव का संकेत देता है।
+  text: Indicates either loss of the spouse or absence of children.
+  text_hi: जीवनसाथी की हानि या संतान के अभाव का संकेत देता है।
   hi_status: draft
 - id: pd_10_2_lord5_or_8_in_7
   topic: marriage
@@ -2758,8 +2756,8 @@
       in: [6]
   source:
   - {book: Phaladeepika, ref: '25.11'}
-  text: Gulika in the 6th indicates victory over enemies, interest in occult practice, a worthy son and valour.
-  text_hi: छठे भाव में गुलिक शत्रुओं पर विजय, गुप्त विद्याओं की साधना में रुचि, योग्य पुत्र और पराक्रम का संकेत देता है।
+  text: Gulika in the 6th indicates victory over enemies, interest in occult practice, a worthy child and valour.
+  text_hi: छठे भाव में गुलिक शत्रुओं पर विजय, गुप्त विद्याओं की साधना में रुचि, योग्य संतान और पराक्रम का संकेत देता है।
   hi_status: draft
   note: to confirm
 - id: pd_25_12_gulika_h7

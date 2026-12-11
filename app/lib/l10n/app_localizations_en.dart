@@ -4688,4 +4688,245 @@ class LEn extends L {
     });
     return '$_temp0';
   }
+
+  @override
+  String get hsNewTitle => 'Make a new chart';
+
+  @override
+  String get hsNewSub => 'From birth date, time and place';
+
+  @override
+  String get hsMineTitle => 'My charts';
+
+  @override
+  String get hsMineSub => 'See your saved charts';
+
+  @override
+  String get hsMatch => 'Matching';
+
+  @override
+  String get hsPanchang => 'Today\'s panchang';
+
+  @override
+  String get hsAsk => 'Ask a question';
+
+  @override
+  String get hsToday => 'Today';
+
+  @override
+  String get hsRecent => 'Recently viewed';
+
+  @override
+  String get hsWelcomeTitle => 'Welcome to Phalit';
+
+  @override
+  String get hsWelcomeBody =>
+      'Make a birth chart from the date, time and place of birth. See planets, dashas, matching and the panchang, all on your phone, even offline.';
+
+  @override
+  String get hsFirst => 'Make your first chart';
+
+  @override
+  String get hsSearch => 'Search charts';
+
+  @override
+  String get hsSearchHint => 'Search by name or phone';
+
+  @override
+  String get hsNowChart => 'Chart for this moment';
+
+  @override
+  String get hsImport => 'Import charts';
+
+  @override
+  String get hsBackup => 'Back up now';
+
+  @override
+  String get modeBasic => 'Basic';
+
+  @override
+  String get modePro => 'Astrologer';
+
+  @override
+  String get modeTitle => 'Mode';
+
+  @override
+  String modeRow(String mode) {
+    return 'Mode: $mode';
+  }
+
+  @override
+  String get modeBasicHelp =>
+      'Your chart, the running dasha, panchang and matching, in plain words';
+
+  @override
+  String get modeProHelp =>
+      'Every system and number: KP, vargas, strengths, all dashas, client tools';
+
+  @override
+  String get modeWho => 'Who are you?';
+
+  @override
+  String get modeWhoHelp => 'Pick one. You can change it any time in Settings.';
+
+  @override
+  String get modeBasicCard => 'General user';
+
+  @override
+  String get modeBasicCardSub =>
+      'For my own and my family\'s charts, in plain words';
+
+  @override
+  String get modeProCard => 'Astrologer';
+
+  @override
+  String get modeProCardSub =>
+      'For practice: KP, vargas, strengths, every dasha and client tools';
+
+  @override
+  String modeSwitched(String mode) {
+    return '$mode mode on';
+  }
+
+  @override
+  String modeSwitchTo(String mode) {
+    return 'Switch to $mode mode';
+  }
+
+  @override
+  String get modeGroupMine => 'Reports and charts';
+
+  @override
+  String get undTab => 'Explain';
+
+  @override
+  String get undTitle => 'Understand the kundli';
+
+  @override
+  String get undWho => 'Who you are';
+
+  @override
+  String get undMoonSign => 'Moon sign';
+
+  @override
+  String get undDasha => 'The running dasha';
+
+  @override
+  String get undDoshas => 'Doshas';
+
+  @override
+  String get undYogas => 'Key yogas';
+
+  @override
+  String get undNow => 'What is running now';
+
+  @override
+  String get undAreas => 'Life areas';
+
+  @override
+  String get undAreaNature => 'Nature';
+
+  @override
+  String get undAreaCareer => 'Career';
+
+  @override
+  String get undAreaWealth => 'Wealth';
+
+  @override
+  String get undAreaFamily => 'Marriage and family';
+
+  @override
+  String get undAreaHealth => 'Health';
+
+  @override
+  String get undAreaEducation => 'Education';
+
+  @override
+  String get undAreaFortune => 'Fortune and dharma';
+
+  @override
+  String undMore(int n) {
+    return '+$n more';
+  }
+
+  @override
+  String get undDetails => 'Details';
+
+  @override
+  String get undShowClient => 'Show to client';
+
+  @override
+  String undNext(String date, String chain) {
+    return 'Next: from $date, $chain';
+  }
+
+  @override
+  String get undPresent => 'Present';
+
+  @override
+  String get undAbsent => 'Absent';
+
+  @override
+  String get undCancelled => 'Cancelled';
+
+  @override
+  String get undCancellation => 'Cancellation';
+
+  @override
+  String get undModernBelief => 'A modern belief, not in the classical texts';
+
+  @override
+  String get undModern => 'modern';
+
+  @override
+  String undFromMoon(String planet, int house, String sign) {
+    return '$planet in house $house from the Moon ($sign)';
+  }
+
+  @override
+  String get undDhaiya => 'Dhaiya';
+
+  @override
+  String get undNoDosha => 'None of these doshas is in this chart';
+
+  @override
+  String get undNoYoga => 'None of the listed yogas is formed in this chart';
+
+  @override
+  String undAllYogas(int n) {
+    return 'All yogas ($n)';
+  }
+
+  @override
+  String get undDashaTable => 'Dasha table';
+
+  @override
+  String undLagnaLord(String planet, int house) {
+    return 'Lagna lord $planet in house $house';
+  }
+
+  @override
+  String undNakLord(String planet) {
+    return 'Nakshatra lord $planet';
+  }
+
+  @override
+  String undPlaced(String planet, String sign, String deg, int house) {
+    return '$planet: $sign $deg, house $house';
+  }
+
+  @override
+  String get undDisclaimer =>
+      'This page sets out what the classical texts indicate for this chart, not a certain forecast. Do not base an important decision on it alone.';
+
+  @override
+  String get undHealthNote => 'For a health problem, consult a doctor.';
+
+  @override
+  String get rfRelieved => 'Relieved';
+
+  @override
+  String rfKpInPro(String mode) {
+    return 'KP questions are in $mode mode';
+  }
 }

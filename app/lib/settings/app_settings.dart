@@ -9,6 +9,8 @@ import '../data/engine.dart' show Place;
 import '../data/db_location.dart';
 import '../l10n/terms.dart';
 import '../theme/theme.dart';
+import 'modes.dart';
+export 'modes.dart';
 import 'monogram.dart';
 import 'profiles.dart';
 
@@ -20,6 +22,7 @@ class AppSettings extends ChangeNotifier {
 
   // a database was opened (or restored under us): its settings migrated, the build's practice defaults, labels
   void _opened() {
+    _mode = null;
     _migratePractice();
     applyPracticeDefaults();
     _applyLabels();
@@ -98,6 +101,21 @@ class AppSettings extends ChangeNotifier {
   void preferHindiOnFirstRun() {
     if (!onboarded && language == null) db.setSetting('language', 'hi');
   }
+
+  /// सामान्य or ज्योतिषी as chosen; null = never chosen (a database from before the modes, a restored backup).
+  AppMode? get modeChoice => (_mode ??= (modeChoiceIn(db),)).$1;
+  (AppMode?,)? _mode; // [shows] asks dozens of times a build: one SELECT per database, setting and restore
+
+  /// Unset is ज्योतिषी: existing installs and backups keep everything.
+  AppMode get mode => modeChoice ?? AppMode.pro;
+  set mode(AppMode v) {
+    _mode = (v,);
+    _set('mode', v.name);
+  }
+  bool get basic => mode == AppMode.basic;
+
+  /// [x] (a ViewId, [ProOnly] or Preset) is shown in the current mode.
+  bool shows(Object x) => modeShows(mode, x);
 
   /// The first-run wizard was finished or skipped.
   bool get onboarded => db.setting('onboarded') == '1';

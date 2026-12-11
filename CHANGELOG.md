@@ -4,13 +4,23 @@ All notable changes to Phalit are listed here. Versions follow [Semantic Version
 
 ## 1.2.0
 
-A redesigned phone experience for daily practice.
+A simpler phone home, two modes for casual readers and astrologers, and a page that explains a chart in plain words.
 
 ### Added
 
-- **Home dashboard (phone):** the app opens on a home screen with today's panchang (tithi, nakshatra, hora, sunrise,
-  sunset, rahu kaal), a New chart button, tiles for every feature, and recent clients with their running dasha.
-  Search clients by name in Hindi or English, or by phone number.
+- **Two modes:** सामान्य (Basic) for anyone reading their own or their family's kundli, and ज्योतिषी (Astrologer) with
+  every technical view. The first run asks which one you are; switch at any time from Settings or the ⋮ menu.
+  Existing data and older backups open in ज्योतिषी mode, so nothing changes for current users. Basic hides KP,
+  vargas, strengths, ashtakavarga, Jaimini and the technical tables, and keeps the chart, the running dasha,
+  readings, matching, panchang and the full report builder.
+- **कुंडली समझें (Understand the chart):** a new page in both modes that explains a chart on screen: lagna, Moon
+  sign and nakshatra; the running dasha and what comes next; doshas (Manglik by BPHS 80.47, Kemadruma with its
+  cancellation, Kala Sarpa marked as a modern belief, Sade Sati and dhaiya) with present or absent and the reason;
+  key yogas; the current Saturn and Jupiter transits; and readings by life area. Every statement shows its source.
+  Astrologer mode adds the technical detail and links, and a large-text "show to client" view.
+- **Home screen (phone):** a simple start for anyone: Make a new chart and My charts, Matching, Today's panchang and
+  Ask a question, today's tithi, nakshatra and rahu kaal in one line, and the last three charts viewed. Search by
+  name in Hindi or English, or by phone number.
 - **Clients:** phone and e-mail fields; long-press a client for call, WhatsApp, new report, edit, pin or trash; a
   client page with birth details, horary questions asked and the reports sent.
 - **Sending reports:** send on WhatsApp or by e-mail from the report screen. Each client's last report settings are
@@ -41,6 +51,8 @@ A redesigned phone experience for daily practice.
 
 ### Fixed
 
+- Readings no longer predict the sex of a child; such statements now speak of children in general (संतान), with
+  their sources unchanged.
 - Place names in Hindi for charts saved by earlier versions; horary charts named in the interface language.
 - A lone planet in a narrow house keeps its degree; the Chalit tab is no longer clipped.
 - Panchang end times show "tomorrow" or the date when they don't end today.

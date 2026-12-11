@@ -307,12 +307,18 @@ pub struct PhalGroup {
     pub current: bool,
     pub intro: Option<PhalReading>,
     pub readings: Vec<PhalReading>,
+    /// Readings left out by the summary cut (0 without one).
+    pub more: u32,
 }
 
 /// The readings that apply to this birth (report_rs::phal, the same as the PDF's): the chart's ayanamsa and node,
 /// whole-sign houses; the running Vimshottari mahadasha and antardasha at `now_jd` (dasha year `year`, balance by the
 /// Moon's longitude) and the next two antardashas; the transits at `now_jd`. Sensitive readings are included and flagged.
-pub fn chart_phal(birth: Birth, options: RulesOptions, now_jd: f64, year: String) -> Result<Vec<PhalGroup>, String> {
+/// `summary`: the report's summary cut (report_rs::phal::summarize), at most that many readings of each kind per
+/// heading, the rest counted in `more`, and of the transits only the slow planets'; None: every reading.
+pub fn chart_phal(
+    birth: Birth, options: RulesOptions, now_jd: f64, year: String, summary: Option<u32>,
+) -> Result<Vec<PhalGroup>, String> {
     let aya = core::Ayanamsa::parse(&options.ayanamsa).ok_or("ayanamsa: lahiri, raman, kp_new or kp_old")?;
     let jd = jd(&birth)?;
     let c = rules::birth_chart(jd, birth.lat, birth.lon, aya, options.true_node)?;
@@ -330,8 +336,11 @@ pub fn chart_phal(birth: Birth, options: RulesOptions, now_jd: f64, year: String
         reason: x.reason,
         reason_hi: x.reason_hi,
     };
-    Ok(report_rs::phal::phal(&c, &t.periods, now_jd, 2, &|_| String::new(), Some((aya, options.true_node)))?
-        .groups
+    let mut p = report_rs::phal::phal(&c, &t.periods, now_jd, 2, &|_| String::new(), Some((aya, options.true_node)))?;
+    if let Some(n) = summary {
+        report_rs::phal::summarize(&mut p, n as usize)
+    }
+    Ok(p.groups
         .into_iter()
         .map(|g| PhalGroup {
             kind: g.kind.into(),
@@ -347,6 +356,7 @@ pub fn chart_phal(birth: Birth, options: RulesOptions, now_jd: f64, year: String
             current: g.current,
             intro: g.intro.map(r),
             readings: g.readings.into_iter().map(r).collect(),
+            more: g.more as u32,
         })
         .collect())
 }
@@ -516,6 +526,19 @@ pub fn match_charts(groom: Birth, bride: Birth, ayanamsa: String) -> Result<Matc
         dashakoota_agreements: dk.agreements as u8,
         dashakoota_pass: dk.pass,
     })
+}
+
+/// Manglik of one chart (BPHS 80.47, as in matching): Mars in the 1st, 4th, 7th, 8th or 12th from the lagna (whole
+/// sign) with no benefic aspect or conjunction; `variant_no_lagna` is the reading without the 1st. None: no Mars.
+pub fn chart_manglik(birth: Birth, ayanamsa: String) -> Result<Option<ManglikInfo>, String> {
+    let aya = core::Ayanamsa::parse(&ayanamsa).ok_or("ayanamsa: lahiri, raman, kp_new or kp_old")?;
+    Ok(mm::manglik(&schart(&birth, aya)?).map(|x| ManglikInfo {
+        house: x.house as u8,
+        in_houses: x.in_houses,
+        present: x.present,
+        benefic_relief: x.benefic_relief.iter().map(|p| planet_name(p)).collect(),
+        variant_no_lagna: x.variant_english_no_lagna,
+    }))
 }
 
 // --- Avakhada ----------------------------------------------------------------------------------

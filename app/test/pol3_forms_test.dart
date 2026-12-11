@@ -167,7 +167,7 @@ void main() {
       'data': l.pol3DataBackup,
       'about': l.pol3AboutApp,
     };
-    expect(find.byType(ListTile), findsNWidgets(pages.length));
+    expect(find.byType(ListTile), findsNWidgets(pages.length + 1)); // and the mode row first (modes.dart)
     expect(find.byKey(const ValueKey('settings_keyboard')), findsNothing);
     expect(find.byType(DenseTable), findsNothing); // the profiles table is gone from the phone
     expect(find.text('Demo Jyotish'), findsOneWidget); // the practice row says whose practice it is

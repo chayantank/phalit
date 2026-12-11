@@ -313,9 +313,9 @@
   source:
   - {book: 'Brihat Jataka', ref: '18.4'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 125}
-  text: Brihat Jataka links the Sun in Aquarius with poverty, lack of property and no sons, and Raman also speaks of poverty
+  text: Brihat Jataka links the Sun in Aquarius with poverty, lack of property and no children, and Raman also speaks of poverty
     and ill luck. Judge wealth and children from the 2nd and 5th houses and their lords before saying anything about either.
-  text_hi: बृहज्जातक कुंभ के सूर्य को निर्धनता, संपत्ति के अभाव और पुत्र न होने से जोड़ता है, और रमन भी दरिद्रता व दुर्भाग्य
+  text_hi: बृहज्जातक कुंभ के सूर्य को निर्धनता, संपत्ति के अभाव और संतान न होने से जोड़ता है, और रमन भी दरिद्रता व दुर्भाग्य
     बताते हैं। धन और संतान के बारे में कुछ कहने से पहले द्वितीय और पंचम भाव तथा उनके स्वामियों का विचार करें।
   hi_status: draft
 - id: phal_gr_sun_pisces
@@ -384,7 +384,7 @@
     देता है। मित्र उसे निष्ठावान पाते हैं और लोग सामान्यतः उसे पसंद करते हैं। भूख और सुख-सुविधा की चाह प्रबल रहती है, कफ या
     सर्दी-जुकाम परेशान कर सकते हैं। शास्त्रों के अनुसार आरंभिक कठिनाई के बाद मध्य आयु से जीवन अधिक सुखी होता है।
   hi_status: draft
-  note: Brihat Jataka 17.2 also mentions periods of separation from kin, wealth and sons, and daughters in the family; Raman omits this.
+  note: Brihat Jataka 17.2 also mentions periods of separation from kin, wealth and children, and the sex of children (left out, PCPNDT); Raman omits this.
 - id: phal_gr_moon_gemini
   topic: education
   tier: primary
@@ -452,7 +452,7 @@
     रहती है और माता से गहरा लगाव होता है। पहाड़ और खुले स्थान उसे भाते हैं। क्रोध कमज़ोर पक्ष है: छोटी बातें देर तक मन में
     रहती हैं, और तनाव से चिंता, पेट या दाँत की तकलीफ़ हो सकती है। शांत दिनचर्या और नियमित भोजन सहायक हैं।'
   hi_status: draft
-  note: Brihat Jataka 17.5 and Raman also mention few sons and dislike of (or by) women; omitted from the client text.
+  note: Brihat Jataka 17.5 and Raman also mention few children and dislike of (or by) women; omitted from the client text.
 - id: phal_gr_moon_virgo
   topic: education
   tier: primary
@@ -475,7 +475,7 @@
     नृत्य, चित्रकला और लेखन जैसी कलाएँ सहज आती हैं, साथ में विद्या और ज्योतिष में रुचि भी। सुख-सुविधा प्रायः मिलती है, कभी
     दूसरों की संपत्ति के माध्यम से या जन्मस्थान से दूर रहकर।
   hi_status: draft
-  note: 'Brihat Jataka 17.6 and Raman: many daughters and few sons; omitted from the client text.'
+  note: 'Brihat Jataka 17.6 and Raman: a statement on the sex of children; omitted from the client text.'
 - id: phal_gr_moon_libra
   topic: wealth
   tier: primary
@@ -2470,7 +2470,7 @@
     शिक्षक या सलाहकार, उदार और गुरुजनों व बड़ों का आदर करने वाला होता है, और उसका परिवार बड़ा होता है। रमन धन, अच्छा पद और
     प्रभावशाली मित्र जोड़ते हैं। सुख और दिखावे का शौक़ विवेक पर हावी न हो।
   hi_status: draft
-  note: Brihat Jataka 18.8 says 'many wives and sons'; the text keeps only 'a large family'.
+  note: Brihat Jataka 18.8 speaks of many wives and children; the text keeps only 'a large family'.
 - id: phal_gr_mercury_gemini
   topic: education
   tier: primary
@@ -3176,7 +3176,7 @@
     और स्वाभिमानी होता है, उसमें श्रेष्ठता का भाव रहता है, पर विरोधी उसे आसानी से पराजित नहीं कर पाते। अहंकार और जल्दबाज़ी
     में निष्कर्ष निकालना ऐसे दोष हैं जिन पर ध्यान रखें।
   hi_status: draft
-  note: Brihat Jataka 18.16 also gives very few sons; omitted from the client text.
+  note: Brihat Jataka 18.16 also gives very few children; omitted from the client text.
 - id: phal_gr_venus_virgo
   topic: career
   tier: primary
@@ -3454,9 +3454,9 @@
   source:
   - {book: 'Brihat Jataka', ref: '18.17'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
-  text: Brihat Jataka gives Saturn in Gemini (and Virgo) poverty, sorrow and no sons; Raman says few children. Judge from
+  text: Brihat Jataka gives Saturn in Gemini (and Virgo) poverty, sorrow and no children; Raman says few children. Judge from
     the 5th house and Jupiter before mentioning this.
-  text_hi: बृहज्जातक मिथुन (और कन्या) के शनि को दरिद्रता, शोक और पुत्र-अभाव देता है; रमन कम संतान कहते हैं। इसे कहने से पहले
+  text_hi: बृहज्जातक मिथुन (और कन्या) के शनि को दरिद्रता, शोक और संतान-अभाव देता है; रमन कम संतान कहते हैं। इसे कहने से पहले
     पंचम भाव और गुरु से विचार करें।
   hi_status: draft
 - id: phal_gr_saturn_cancer
@@ -3497,9 +3497,8 @@
   source:
   - {book: 'Brihat Jataka', ref: '18.18'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
-  text: Both Brihat Jataka and Raman link Saturn in Cancer with separation from the mother or lack of maternal care, few or
-    no sons, and poverty. Check the 4th and 5th houses and the Moon before mentioning this.
-  text_hi: बृहज्जातक और रमन दोनों कर्क के शनि को माता से वियोग या मातृ-स्नेह के अभाव, कम या न पुत्र, और दरिद्रता से जोड़ते
+  text: Both Brihat Jataka and Raman link Saturn in Cancer with separation from the mother or lack of maternal care, few or no children, and poverty. Check the 4th and 5th houses and the Moon before mentioning this.
+  text_hi: बृहज्जातक और रमन दोनों कर्क के शनि को माता से वियोग या मातृ-स्नेह के अभाव, कम संतान या संतान के अभाव, और दरिद्रता से जोड़ते
     हैं। इसे कहने से पहले चतुर्थ और पंचम भाव तथा चंद्रमा का विचार करें।
   hi_status: draft
 - id: phal_gr_saturn_leo
@@ -3539,9 +3538,9 @@
   source:
   - {book: 'Brihat Jataka', ref: '18.18'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: ch. XXII p. 133}
-  text: Both texts associate Saturn in Leo with few or no sons, and Brihat Jataka with sorrow. Judge from the 5th house and
+  text: Both texts associate Saturn in Leo with few or no children, and Brihat Jataka with sorrow. Judge from the 5th house and
     Jupiter first.
-  text_hi: दोनों शास्त्र सिंह के शनि को कम या न पुत्र से, और बृहज्जातक शोक से जोड़ते हैं। पहले पंचम भाव और गुरु से विचार करें।
+  text_hi: दोनों शास्त्र सिंह के शनि को कम संतान या संतान के अभाव से, और बृहज्जातक शोक से जोड़ते हैं। पहले पंचम भाव और गुरु से विचार करें।
   hi_status: draft
 - id: phal_gr_saturn_virgo
   topic: career
@@ -3565,7 +3564,7 @@
     में, संभवतः प्रमुख अधिकारी के रूप में, भूमिका बताता है। रमन झगड़ालू, संकीर्ण दृष्टि और नाज़ुक स्वास्थ्य की चेतावनी देते
     हैं। दूसरों के साथ धैर्य और शरीर की नियमित देखभाल बेहतर फल लाते हैं।
   hi_status: draft
-  note: Brihat Jataka 18.17 also gives poverty and no sons for Gemini and Virgo (see phal_gr_saturn_gemini_sens).
+  note: Brihat Jataka 18.17 also gives poverty and no children for Gemini and Virgo (see phal_gr_saturn_gemini_sens).
 - id: phal_gr_saturn_libra
   topic: status
   tier: primary

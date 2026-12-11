@@ -165,7 +165,7 @@ void main() {
     await t.longPress(find.byKey(const ValueKey('thirdTab')));
     await _settle(t);
     expect(kpTabOn(ws.db), isTrue);
-    await _tap(t, find.byType(NavigationDestination).at(2));
+    await _tap(t, find.byType(NavigationDestination).at(3));
     expect(find.byKey(const ValueKey('rpLine')), findsOneWidget); // the phone KP page
     expect(find.byKey(const ValueKey('settingsChip')), findsNothing); // KP shows its own fixed settings
     expect(t.takeException(), isNull);

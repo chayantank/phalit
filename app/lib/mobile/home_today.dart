@@ -1,5 +1,5 @@
-/// The phone home's parts: today's panchang card for the home place, the feature tiles, the client search and each
-/// client's running dasha.
+/// The phone home's parts: the one-line today card for the home place, the two big actions and the small ones, the
+/// feature tiles (the chart's More tab), the chart search and each client's running dasha.
 library;
 
 import 'package:material_ui/material_ui.dart';
@@ -16,8 +16,8 @@ import '../views/time/time_common.dart';
 final _today = <Object, rs.PanchangView?>{};
 final _todayRunning = <Object, Future<void>>{};
 
-/// Today's tithi, nakshatra, yoga, karana, vara, sunrise and sunset and Rahu kalam at [place]; off the UI thread,
-/// once a day. [onTap]: the full panchang. Only for a chosen home place: see [TodayPrompt].
+/// One friendly line for today at [place] ("आज: शुक्ल द्वितीया · मूल नक्षत्र · राहु काल 13:33–14:53"); off the UI
+/// thread, once a day. [onTap]: the full panchang. Only for a chosen home place: see [TodayPrompt].
 class TodayStrip extends StatelessWidget {
   const TodayStrip({super.key, required this.place, required this.profile, required this.onTap});
   final Place place;
@@ -48,70 +48,86 @@ class TodayStrip extends StatelessWidget {
   Widget _strip(BuildContext context, rs.PanchangView v) {
     final l = L.of(context), t = Terms.of(context), tt = Theme.of(context).textTheme, tok = context.tokens;
     final jd = jdOf(DateTime.now());
-    // the limb running now, with its end ("शुक्ल पंचमी 14:22 तक"; after today "कल 11:23 तक" or the date)
-    String limb(List<rs.Limb> ls, String Function(int i) name) {
-      final i = ls.indexWhere((x) => x.end.jd > jd);
-      return i < 0 ? '' : '${name(i)} (${l.shellUntil(limbEnd(l, ls[i].end, v.date))})';
-    }
-
+    final ti = v.tithi.indexWhere((x) => x.end.jd > jd), ni = v.nakshatra.indexWhere((x) => x.end.jd > jd);
+    final n = ti < 0 ? 0 : v.tithi[ti].number;
+    // "शुक्ल द्वितीया": the paksha's first word ("शुक्ल पक्ष", "Shukla paksha (waxing)"); none before पूर्णिमा, अमावस्या
+    final tithi = ti < 0 ? null : n % 15 == 0 ? t.tithi(n) : '${fromEn(t, G.paksha, v.paksha[ti]).split(' ').first} ${t.tithi(n)}';
     final rahu = v.kalas.where((k) => k.id == 'rahu_kalam').firstOrNull;
     final rahuNow = rahu != null && rahu.start.jd <= jd && jd < rahu.end.jd;
+    final parts = [
+      ?tithi,
+      if (ni >= 0) '${fromEn(t, G.nakshatra, v.nakshatra[ni].name)} ${l.nakshatra}',
+      // "राहु काल" and "11:05–12:27" each wrap whole, never "राहु | काल" or "11:05– | 12:27"
+      if (rahu != null) '${l.timeRahuKalam.replaceAll(' ', '\u00a0')} ${hm(rahu.start)}\u2060–\u2060${hm(rahu.end)}',
+    ];
     // a stored place may lack its Hindi name: the atlas has it ("नई दिल्ली", not "New Delhi")
     final at = place.nameHi == null && place.id != 0 ? ChartDb.resolvePlace?.call(place.id) ?? place : place;
-    final hora = v.horas.where((h) => h.start.jd <= jd && jd < h.end.jd).firstOrNull;
-    final title = '${l.homeToday(placeLabel(at, hindi: t.hindi).split(',').first)} · '
-        '${fromEn(t, G.vara, v.vara)} ${dmy(DateTime.parse(v.date))}';
-    final body = tt.bodyMedium!, label = tt.bodyMedium!.copyWith(color: tok.muted);
-    // label then value: the eye finds tithi and nakshatra at the left edge
-    Widget line(String k, String val, {Widget? badge}) => Padding(
-      padding: const EdgeInsets.only(top: Space.xs),
-      child: Text.rich(TextSpan(children: [
-        TextSpan(text: '$k  ', style: label),
-        TextSpan(text: val, style: body),
-        if (badge != null) ...[
-          const TextSpan(text: '  '),
-          WidgetSpan(alignment: PlaceholderAlignment.middle, child: badge),
-        ],
-      ])),
+    return _HomeRow(
+      key: const ValueKey('todayStrip'),
+      icon: Icons.wb_sunny_outlined,
+      onTap: onTap,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text.rich(TextSpan(children: [
+          TextSpan(text: '${l.hsToday}: ', style: tt.titleSmall!.copyWith(color: tok.accent)),
+          TextSpan(text: parts.join(' · '), style: tt.bodyMedium),
+          // running now: said in words as well as colour
+          if (rahuNow) TextSpan(text: ' (${l.home2Now})', style: tt.bodyMedium!.copyWith(color: tok.bad)),
+        ])),
+        Text(
+          '${placeLabel(at, hindi: t.hindi).split(',').first} · ${fromEn(t, G.vara, v.vara)}',
+          style: tt.bodySmall!.copyWith(color: tok.muted),
+        ),
+      ]),
     );
+  }
+}
+
+/// The today card before a home place is chosen: no panchang for a guessed city, one quiet line asking for it.
+class TodayPrompt extends StatelessWidget {
+  const TodayPrompt({super.key, required this.onPick});
+  final VoidCallback onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    return _HomeRow(
+      key: const ValueKey('todayPrompt'),
+      icon: Icons.wb_sunny_outlined,
+      onTap: onPick,
+      child: Text(L.of(context).pol1PickCityPrompt, key: const ValueKey('pickHomePlace'), style: tt.bodyMedium),
+    );
+  }
+}
+
+/// A quiet tappable row on home: an accent icon, [child], a chevron.
+class _HomeRow extends StatelessWidget {
+  const _HomeRow({super.key, required this.icon, required this.child, required this.onTap});
+  final IconData icon;
+  final Widget child;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tok = context.tokens;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.l, Space.s),
+      padding: const EdgeInsets.fromLTRB(Space.xl, Space.m, Space.xl, 0),
       child: Material(
-        color: tok.selection,
-        borderRadius: BorderRadius.circular(Radii.panel),
+        color: tok.sunken,
+        borderRadius: BorderRadius.circular(HomeCard.radius),
         child: InkWell(
-          key: const ValueKey('todayStrip'),
-          borderRadius: BorderRadius.circular(Radii.panel),
+          borderRadius: BorderRadius.circular(HomeCard.radius),
           onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(Space.xl, Space.l, Space.m, Space.l),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Expanded(child: Text(title, style: tt.titleSmall!.copyWith(color: tok.accent))),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.s, Space.m),
+              child: Row(children: [
+                Icon(icon, size: 20, color: tok.accent),
+                const SizedBox(width: Space.l),
+                Expanded(child: child),
                 Icon(Icons.chevron_right, color: tok.muted),
               ]),
-              const SizedBox(height: Space.s),
-              line(l.timeTithi, limb(v.tithi, (i) => '${fromEn(t, G.paksha, v.paksha[i])} ${t.tithi(v.tithi[i].number)}')),
-              line(l.nakshatra, limb(v.nakshatra, (i) => fromEn(t, G.nakshatra, v.nakshatra[i].name))),
-              if (hora != null)
-                line(l.home2Hora,'${t.planet(hora.id)} (${l.shellUntil(limbEnd(l, hora.end, v.date))})'),
-              line(l.sunrise, '${hm(v.sunrise)}  ·  ${l.sunset} ${hm(v.sunset)}'),
-              if (rahu != null)
-                line(
-                  l.timeRahuKalam,
-                  '${hm(rahu.start)}–${hm(rahu.end)}',
-                  // running now: said in words as well as colour
-                  badge: rahuNow
-                      ? DecoratedBox(
-                          decoration: BoxDecoration(color: tok.badBg, borderRadius: BorderRadius.circular(Radii.control)),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.xs),
-                            child: Text(l.home2Now, style: tt.labelMedium!.copyWith(color: tok.bad)),
-                          ),
-                        )
-                      : null,
-                ),
-            ]),
+            ),
           ),
         ),
       ),
@@ -119,37 +135,117 @@ class TodayStrip extends StatelessWidget {
   }
 }
 
-/// The today card before a home place is chosen: no panchang for a guessed city, the city to choose instead.
-class TodayPrompt extends StatelessWidget {
-  const TodayPrompt({super.key, required this.onPick});
-  final VoidCallback onPick;
+/// One of home's two big actions: an icon on a disc, a title and one line on what it does; [filled] is the main one
+/// (the accent colour). [badge]: a count beside the title. [row]: the icon beside the words (the cards one under the
+/// other, at large text), not over them.
+class HomeCard extends StatelessWidget {
+  const HomeCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.filled = false,
+    this.badge,
+    this.row = false,
+  });
+  final IconData icon;
+  final String title, subtitle;
+  final VoidCallback onTap;
+  final bool filled;
+  final String? badge;
+  final bool row;
+
+  /// Home's friendlier corners (the dense screens keep [Radii.panel]).
+  static const radius = 16.0;
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), tt = Theme.of(context).textTheme, tok = context.tokens;
-    return Padding(
-      key: const ValueKey('todayPrompt'),
-      padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.l, Space.s),
-      child: Material(
-        color: tok.selection,
-        borderRadius: BorderRadius.circular(Radii.panel),
+    final tok = context.tokens, tt = Theme.of(context).textTheme, cs = Theme.of(context).colorScheme;
+    final fg = filled ? cs.onPrimary : tok.text;
+    final disc = DecoratedBox(
+      decoration: BoxDecoration(color: filled ? cs.onPrimary.withValues(alpha: 0.18) : tok.panel, shape: BoxShape.circle),
+      child: Padding(
+        padding: const EdgeInsets.all(Space.l),
+        child: Icon(icon, size: 26, color: filled ? cs.onPrimary : tok.accent),
+      ),
+    );
+    final count = badge == null
+        ? null
+        : DecoratedBox(
+            decoration: BoxDecoration(color: tok.panel, borderRadius: BorderRadius.circular(radius)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.m + Space.xs, vertical: Space.xs),
+              child: Text(badge!, style: tt.labelLarge!.copyWith(color: tok.accent)),
+            ),
+          );
+    final words = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(title, style: tt.titleMedium!.copyWith(color: fg, fontWeight: FontWeight.w600)),
+      const SizedBox(height: Space.xs),
+      Text(subtitle, style: tt.bodySmall!.copyWith(color: filled ? fg.withValues(alpha: 0.85) : tok.muted)),
+    ]);
+    return Material(
+      color: filled ? cs.primary : tok.selection,
+      borderRadius: BorderRadius.circular(radius),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(radius),
+        onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(Space.xl),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Row(children: [
-              Icon(Icons.wb_sunny_outlined, color: tok.accent),
-              const SizedBox(width: Space.m),
-              Expanded(child: Text(l.pol1PickCityPrompt, style: tt.titleSmall!.copyWith(color: tok.accent))),
-            ]),
-            const SizedBox(height: Space.l),
-            OutlinedButton.icon(
-              key: const ValueKey('pickHomePlace'),
-              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52), backgroundColor: tok.panel),
-              onPressed: onPick,
-              icon: const Icon(Icons.place_outlined),
-              label: Text(l.pol1PickCity, style: tt.titleSmall),
-            ),
-          ]),
+          child: row
+              ? Row(children: [
+                  disc,
+                  const SizedBox(width: Space.l),
+                  Expanded(child: words),
+                  ?count,
+                ])
+              : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [disc, const Spacer(), ?count]),
+                  const SizedBox(height: Space.l),
+                  words,
+                ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// A small action under the big ones: an icon over a short label, in a quiet outlined box; [row]: the icon beside the
+/// label, full width (at large text, where three across would break their words).
+class HomeShortcut extends StatelessWidget {
+  const HomeShortcut({super.key, required this.icon, required this.label, required this.onTap, this.row = false});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool row;
+
+  @override
+  Widget build(BuildContext context) {
+    final tok = context.tokens, tt = Theme.of(context).textTheme;
+    return Material(
+      color: tok.panel,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(HomeCard.radius),
+        side: BorderSide(color: tok.line),
+      ),
+      child: InkWell(
+        customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(HomeCard.radius)),
+        onTap: onTap,
+        child: Padding(
+          padding: row ? const EdgeInsets.all(Space.l) : const EdgeInsets.fromLTRB(Space.s, Space.l, Space.s, Space.l),
+          child: row
+              ? Row(children: [
+                  Icon(icon, size: 24, color: tok.accent),
+                  const SizedBox(width: Space.l),
+                  Expanded(child: Text(label, style: tt.labelLarge)),
+                  Icon(Icons.chevron_right, color: tok.muted),
+                ])
+              : Column(children: [
+                  Icon(icon, size: 24, color: tok.accent),
+                  const SizedBox(height: Space.m),
+                  Text(label, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+                      style: tt.labelLarge),
+                ]),
         ),
       ),
     );
@@ -157,12 +253,10 @@ class TodayPrompt extends StatelessWidget {
 }
 
 /// The feature tiles: an icon over a label, as many columns as fit at the text size (4 on a phone, 2-3 at
-/// large text, 6 in landscape); a row is as tall as its tallest label, so nothing clips. [compact] (home, under the
-/// clients): a smaller icon with no disc around it.
+/// large text, 6 in landscape); a row is as tall as its tallest label, so nothing clips.
 class FeatureGrid extends StatelessWidget {
-  const FeatureGrid(this.tiles, {super.key, this.compact = false});
+  const FeatureGrid(this.tiles, {super.key});
   final List<(String id, IconData icon, String label, VoidCallback onTap)> tiles;
-  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -175,7 +269,7 @@ class FeatureGrid extends StatelessWidget {
         final fit = box.maxWidth / (76 * scale);
         final cols = [6, 4, 3].firstWhere((n) => n <= fit, orElse: () => 2);
         Widget tile((String, IconData, String, VoidCallback) x) => Padding(
-          padding: EdgeInsets.all(compact ? Space.xs : Space.s),
+          padding: const EdgeInsets.all(Space.s),
           child: Material(
             color: tok.panel,
             shape: RoundedRectangleBorder(
@@ -187,21 +281,16 @@ class FeatureGrid extends StatelessWidget {
               customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.panel)),
               onTap: x.$4,
               child: Padding(
-                padding: compact
-                    ? const EdgeInsets.fromLTRB(Space.xs, Space.m, Space.xs, Space.s)
-                    : const EdgeInsets.fromLTRB(Space.xs, Space.l, Space.xs, Space.m),
+                padding: const EdgeInsets.fromLTRB(Space.xs, Space.l, Space.xs, Space.m),
                 child: Column(children: [
-                  if (compact)
-                    Icon(x.$2, size: 22, color: tok.accent)
-                  else
-                    DecoratedBox(
-                      decoration: BoxDecoration(color: tok.selection, shape: BoxShape.circle),
-                      child: Padding(
-                        padding: const EdgeInsets.all(Space.m + Space.xs),
-                        child: Icon(x.$2, size: 24, color: tok.accent),
-                      ),
+                  DecoratedBox(
+                    decoration: BoxDecoration(color: tok.selection, shape: BoxShape.circle),
+                    child: Padding(
+                      padding: const EdgeInsets.all(Space.m + Space.xs),
+                      child: Icon(x.$2, size: 24, color: tok.accent),
                     ),
-                  SizedBox(height: compact ? Space.xs : Space.m),
+                  ),
+                  const SizedBox(height: Space.m),
                   // one long word ("Ashtakavarga") shrinks to fit rather than breaking mid-word
                   x.$3.contains(' ')
                       ? Text(x.$3, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
@@ -226,14 +315,6 @@ class FeatureGrid extends StatelessWidget {
   }
 }
 
-/// When a panchang limb ends, seen from [today] (the strip's date, YYYY-MM-DD): "11:23" today, "tomorrow 11:23",
-/// else with the date: an end at 11:23 read at 17:44 must not look already past.
-String limbEnd(L l, rs.Moment m, String today) {
-  final w = wall(m), d = DateTime.parse(today);
-  final days = DateTime.utc(w.year, w.month, w.day).difference(DateTime.utc(d.year, d.month, d.day)).inDays;
-  return days == 0 ? hm(m) : days == 1 ? l.v111Tomorrow(hm(m)) : '${dmy(w)} ${hm(m)}';
-}
-
 final _dashaOf = <String, (List<String>, double)?>{};
 
 /// A client's running mahadasha and antardasha lords and the antardasha's end (UT Julian day), computed once per
@@ -251,12 +332,13 @@ final _dashaOf = <String, (List<String>, double)?>{};
       }
     });
 
-/// "बु–के · 12-03-2028 तक": the running MD–AD and the antardasha's end at the birth place's offset.
+/// "बुध–केतु · 12-03-2028 तक": the running MD–AD by name (a row's two letters read as a code) and the antardasha's end
+/// at the birth place's offset.
 String? dashaTag(BuildContext context, Engine e, ChartRecord r) {
   final d = runningDasha(e, r);
   if (d == null) return null;
   final end = utcFromJd(d.$2).add(Duration(seconds: r.utcOffsetS));
-  return '${dashaChain(d.$1, Terms.of(context))} · ${L.of(context).shellUntil(dmy(end))}';
+  return '${d.$1.map(Terms.of(context).planet).join('–')} · ${L.of(context).shellUntil(dmy(end))}';
 }
 
 /// Clients whose phone has the digits of [q] (when [q] is a number), then those whose name, place, date, tags or notes

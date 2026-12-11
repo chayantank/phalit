@@ -229,6 +229,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
     final grades = {'AA': l.flowAccAA, 'A': l.flowAccA, 'B': l.flowAccB, 'C': l.flowAccC, 'DD': l.flowAccDD};
 
     final newBtn = FilledButton.icon(onPressed: _new, icon: const Icon(Icons.add), label: Text(l.newChart));
+    final canImport = modeShows(modeIn(db), ProOnly.clients); // .jhd/CSV import: not in सामान्य
     final importBtn = OutlinedButton.icon(
       onPressed: _import,
       icon: const Icon(Icons.file_open_outlined),
@@ -496,7 +497,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
             child: emptyDb
                 ? EmptyState(
                     l.pol1EmptyDb,
-                    action: Wrap(spacing: Space.m, children: [newBtn, importBtn]),
+                    action: Wrap(spacing: Space.m, children: [newBtn, if (canImport) importBtn]),
                   )
                 : charts.isEmpty
                 ? EmptyState(l.noCharts)
@@ -520,7 +521,7 @@ class _ChartDatabaseState extends State<ChartDatabase> {
         const SingleActivator(LogicalKeyboardKey.arrowDown): () => _move(1),
         const SingleActivator(LogicalKeyboardKey.arrowUp): () => _move(-1),
         cmd(LogicalKeyboardKey.keyN): _new,
-        cmd(LogicalKeyboardKey.keyI): _import,
+        if (canImport) cmd(LogicalKeyboardKey.keyI): _import,
         if (sel != null) const SingleActivator(LogicalKeyboardKey.f2): () => _edit(sel),
         if (sel != null) cmd(LogicalKeyboardKey.keyD): () => _duplicate(sel),
       },
@@ -557,13 +558,16 @@ class _ChartDatabaseState extends State<ChartDatabase> {
                   title: Text(widget.title ?? l.chartDatabase),
                   actions: [
                     if (wide) SizedBox(width: 360, child: search),
-                    if (phone)
-                      IconButton(tooltip: l.flowImport, onPressed: _import, icon: const Icon(Icons.file_open_outlined))
-                    else ...[
+                    if (phone) ...[
+                      if (canImport)
+                        IconButton(tooltip: l.flowImport, onPressed: _import, icon: const Icon(Icons.file_open_outlined)),
+                    ] else ...[
                       const SizedBox(width: Space.m),
                       Tooltip(message: cmdLabel('N'), child: newBtn),
-                      const SizedBox(width: Space.s),
-                      Tooltip(message: cmdLabel('I'), child: importBtn),
+                      if (canImport) ...[
+                        const SizedBox(width: Space.s),
+                        Tooltip(message: cmdLabel('I'), child: importBtn),
+                      ],
                     ],
                     const SizedBox(width: Space.m),
                   ],

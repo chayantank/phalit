@@ -22,16 +22,20 @@ Future<List<RuleItem>> chartRules({
 /// The readings that apply to this birth (report_rs::phal, the same as the PDF's): the chart's ayanamsa and node,
 /// whole-sign houses; the running Vimshottari mahadasha and antardasha at `now_jd` (dasha year `year`, balance by the
 /// Moon's longitude) and the next two antardashas; the transits at `now_jd`. Sensitive readings are included and flagged.
+/// `summary`: the report's summary cut (report_rs::phal::summarize), at most that many readings of each kind per
+/// heading, the rest counted in `more`, and of the transits only the slow planets'; None: every reading.
 Future<List<PhalGroup>> chartPhal({
   required Birth birth,
   required RulesOptions options,
   required double nowJd,
   required String year,
+  int? summary,
 }) => RustLib.instance.api.crateApiRulesChartPhal(
   birth: birth,
   options: options,
   nowJd: nowJd,
   year: year,
+  summary: summary,
 );
 
 /// Ashtakoota (MC 6.21-34), doshas with cancellations (scores unchanged), Manglik (BPHS 80.47-49) and Dashakoota
@@ -43,6 +47,16 @@ Future<MatchView> matchCharts({
 }) => RustLib.instance.api.crateApiRulesMatchCharts(
   groom: groom,
   bride: bride,
+  ayanamsa: ayanamsa,
+);
+
+/// Manglik of one chart (BPHS 80.47, as in matching): Mars in the 1st, 4th, 7th, 8th or 12th from the lagna (whole
+/// sign) with no benefic aspect or conjunction; `variant_no_lagna` is the reading without the 1st. None: no Mars.
+Future<ManglikInfo?> chartManglik({
+  required Birth birth,
+  required String ayanamsa,
+}) => RustLib.instance.api.crateApiRulesChartManglik(
+  birth: birth,
   ayanamsa: ayanamsa,
 );
 
@@ -404,6 +418,9 @@ class PhalGroup {
   final PhalReading? intro;
   final List<PhalReading> readings;
 
+  /// Readings left out by the summary cut (0 without one).
+  final int more;
+
   const PhalGroup({
     required this.kind,
     required this.planet,
@@ -418,6 +435,7 @@ class PhalGroup {
     required this.current,
     this.intro,
     required this.readings,
+    required this.more,
   });
 
   @override
@@ -434,7 +452,8 @@ class PhalGroup {
       endJd.hashCode ^
       current.hashCode ^
       intro.hashCode ^
-      readings.hashCode;
+      readings.hashCode ^
+      more.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -453,7 +472,8 @@ class PhalGroup {
           endJd == other.endJd &&
           current == other.current &&
           intro == other.intro &&
-          readings == other.readings;
+          readings == other.readings &&
+          more == other.more;
 }
 
 /// One reading: English, the Hindi draft (hi_draft until reviewed), its citations ("BPHS 24.1-2"); `tone`

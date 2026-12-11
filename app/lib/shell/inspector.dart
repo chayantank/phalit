@@ -31,8 +31,11 @@ const _slow = ['mars', 'jupiter', 'saturn', 'rahu', 'ketu'];
 /// Yogas in one row that scrolls sideways (a house or a dasha period has the tabs that apply), its name (a planet in its
 /// colour with ℞ / c) and value, the tab, and the source as a footer under every tab.
 class Inspector extends StatefulWidget {
-  const Inspector(this.f, {super.key, required this.onClose});
+  const Inspector(this.f, {super.key, required this.onClose, this.basic = false});
   final Focused f;
+
+  /// सामान्य: no Strength (shadbala) or Yogas, the views it hides.
+  final bool basic;
   final VoidCallback onClose;
 
   @override
@@ -153,11 +156,12 @@ class _InspectorState extends State<Inspector> {
     ];
 
     final graha = planet != null && s?.planet != null && planet != 'lagna';
+    final pro = !widget.basic;
     final tabs = [
       _Tab.facts,
-      if (graha) _Tab.strength,
+      if (graha && pro) _Tab.strength,
       if (sign != null) ...[_Tab.aspects, _Tab.hits],
-      if (s?.house == null || (s?.varga ?? 1) == 1) _Tab.yogas,
+      if ((s?.house == null || (s?.varga ?? 1) == 1) && pro) _Tab.yogas,
     ];
     final shown = tabs.contains(tab) ? tab : _Tab.facts;
     String name(_Tab x) => switch (x) {
@@ -173,7 +177,7 @@ class _InspectorState extends State<Inspector> {
       _Tab.facts => scroll(
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [KeyValueList(facts), if (graha) _shadbala(context, f, planet, brief: true)],
+          children: [KeyValueList(facts), if (graha && pro) _shadbala(context, f, planet, brief: true)],
         ),
       ),
       _Tab.strength => _strength(context, f, planet!),

@@ -18,10 +18,11 @@ import '../ui/ui.dart';
 const _lons = [64.07, 271.02, 33.2, 117.4, 271.9, 25.05, 308.8, 322.6, 71.27, 251.27];
 const _retro = [false, false, false, false, true, true, false, false, true, true];
 
-/// First-run wizard: language, chart style, theme and text size, default profile, the practice and (desktop) the
-/// database location, one step at a time. Every choice is saved as it is made; Skip keeps the defaults. Either way
-/// it is not shown again. Back / Skip / Next stay pinned at the bottom. The home place is not asked: until one is set
-/// (on the home page or in Settings) the app uses the last chart's place.
+/// First-run wizard: language, सामान्य or ज्योतिषी, chart style, theme and text size, then (ज्योतिषी only) the
+/// default profile and the practice, and (desktop) the database location, one step at a time. Every choice is saved
+/// as it is made; Skip keeps the defaults and is सामान्य. Either way it is not shown again. Back / Skip / Next stay
+/// pinned at the bottom. The home place is not asked: until one is set (on the home page or in Settings) the app uses
+/// the last chart's place.
 class FirstRunWizard extends StatefulWidget {
   const FirstRunWizard({super.key, required this.settings, required this.engine});
   final AppSettings settings;
@@ -45,6 +46,7 @@ class _FirstRunWizardState extends State<FirstRunWizard> {
           final narrow = MediaQuery.sizeOf(context).width < 600;
           Widget chart(ChartStyle style) => ExcludeSemantics(
               child: IgnorePointer(child: buildChart(context, title: '', lons: _lons, retro: _retro, style: style)));
+          final pro = s.modeChoice == AppMode.pro;
           final lang = s.language ?? (Localizations.localeOf(context).languageCode == 'hi' ? 'hi' : 'en');
           // (name, content, fill): a filling step (a carousel) gets the space left and never scrolls
           final steps = <(String, Widget, bool)>[
@@ -83,6 +85,32 @@ class _FirstRunWizardState extends State<FirstRunWizard> {
                   ),
                 ),
               ),
+              false,
+            ),
+            // सामान्य or ज्योतिषी: nothing preselected; Skip (or Next without a choice) is सामान्य
+            (
+              l.modeWho,
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text(l.modeWhoHelp, style: tt.bodyMedium!.copyWith(color: tok.muted)),
+                const SizedBox(height: Space.l),
+                for (final (m, title, sub) in [
+                  (AppMode.basic, l.modeBasicCard, l.modeBasicCardSub),
+                  (AppMode.pro, l.modeProCard, l.modeProCardSub),
+                ]) ...[
+                  _Tile(
+                    key: ValueKey('mode_${m.name}'),
+                    selected: s.modeChoice == m,
+                    label: title,
+                    onTap: () => s.mode = m,
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(title, style: tt.titleLarge),
+                      const SizedBox(height: Space.s),
+                      Text(sub, style: tt.bodyMedium!.copyWith(color: tok.muted)),
+                    ]),
+                  ),
+                  const SizedBox(height: Space.l),
+                ],
+              ]),
               false,
             ),
             (
@@ -131,7 +159,8 @@ class _FirstRunWizardState extends State<FirstRunWizard> {
               ]),
               true,
             ),
-            (
+            // the calculation profile and the practice are the astrologer's
+            if (pro) (
               l.defaultProfile,
               Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 _choices([
@@ -164,7 +193,7 @@ class _FirstRunWizardState extends State<FirstRunWizard> {
               false,
             ),
             // the practice: printed on reports and shown in the app (the rest is in Settings › Your practice)
-            (
+            if (pro) (
               l.brandYourPractice,
               Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Text(l.brandLaterInSettings, style: tt.bodyMedium),
@@ -315,11 +344,11 @@ class _FirstRunWizardState extends State<FirstRunWizard> {
                         ),
                       ),
                       Expanded(
-                        child: Center(child: TextButton(onPressed: () => s.onboarded = true, child: Text(l.flowSkip))),
+                        child: Center(child: TextButton(onPressed: _finish, child: Text(l.flowSkip))),
                       ),
                       FilledButton(
                         key: const ValueKey('wizardNext'),
-                        onPressed: () => last ? s.onboarded = true : setState(() => _step++),
+                        onPressed: () => last ? _finish() : setState(() => _step++),
                         child: Text(last ? l.flowStart : l.flowNext),
                       ),
                     ]),
@@ -361,6 +390,13 @@ class _FirstRunWizardState extends State<FirstRunWizard> {
           );
         },
       );
+
+  /// Start or Skip: no mode chosen is सामान्य (an unset mode would read as ज्योतिषी).
+  void _finish() {
+    final s = widget.settings;
+    if (s.modeChoice == null) s.mode = AppMode.basic;
+    s.onboarded = true;
+  }
 
   Widget _choices(List<Widget> tiles, {double width = 240}) => Wrap(
         spacing: Space.l,
@@ -526,7 +562,7 @@ class _ThemePreview extends StatelessWidget {
 /// A big selectable choice: a framed tile, accent frame and tint when chosen (the frame weight and the radio
 /// semantics say it too, not the colour alone).
 class _Tile extends StatelessWidget {
-  const _Tile({required this.selected, required this.label, required this.onTap, required this.child});
+  const _Tile({super.key, required this.selected, required this.label, required this.onTap, required this.child});
   final bool selected;
   final String label;
   final VoidCallback onTap;

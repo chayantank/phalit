@@ -1740,7 +1740,7 @@
   topic: children
   tier: primary
   verified: true
-  sensitive: false
+  sensitive: true
   broad: false
   needs: [drekkana]
   condition:
@@ -1752,8 +1752,8 @@
     - drekkana_in: {point: lord_5, lord: moon}
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '16.13'}
-  text: Points to female offspring.
-  text_hi: कन्या संतान की ओर संकेत करता है।
+  text: Concerns progeny.
+  text_hi: संतान से संबंधित है।
   hi_status: draft
   note: to confirm
 - id: bphs_16_14_questionable_birth
@@ -2017,8 +2017,8 @@
     - joined: {point: jupiter, with: natural_benefics, min: 1}
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 16.24-32}
-  text: Indicates numerous sons, ten in number.
-  text_hi: अनेक पुत्रों का संकेत, संख्या में दस।
+  text: Indicates numerous children, ten in number.
+  text_hi: अनेक संतानों का संकेत, संख्या में दस।
   hi_status: draft
 - id: bphs_16_25_nine_sons
   topic: children
@@ -2038,8 +2038,8 @@
         in: [9]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 16.24-32}
-  text: Indicates numerous sons, nine in number.
-  text_hi: अनेक पुत्रों का संकेत, संख्या में नौ।
+  text: Indicates numerous children, nine in number.
+  text_hi: अनेक संतानों का संकेत, संख्या में नौ।
   hi_status: draft
 - id: bphs_16_26_eight_sons
   topic: children
@@ -2060,8 +2060,8 @@
         in: [10]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 16.24-32}
-  text: Indicates numerous sons, eight in number.
-  text_hi: अनेक पुत्रों का संकेत, संख्या में आठ।
+  text: Indicates numerous children, eight in number.
+  text_hi: अनेक संतानों का संकेत, संख्या में आठ।
   hi_status: draft
 - id: bphs_16_27_seven_sons_twins
   topic: children
@@ -2081,8 +2081,8 @@
         in: [5]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 16.24-32}
-  text: Indicates seven sons, with twins born on two occasions.
-  text_hi: सात पुत्रों का संकेत, जिनमें दो बार जुड़वाँ जन्म होते हैं।
+  text: Indicates seven children, with twins born on two occasions.
+  text_hi: सात संतानों का संकेत, जिनमें दो बार जुड़वाँ जन्म होते हैं।
   hi_status: draft
 - id: bphs_16_28_seven_sons_three_lost
   topic: children
@@ -2102,8 +2102,8 @@
         planets: [lord_5, lord_2]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 16.24-32}
-  text: Indicates seven sons, three of whom do not survive.
-  text_hi: सात पुत्रों का संकेत, जिनमें से तीन जीवित नहीं रहते।
+  text: Indicates seven children, three of whom do not survive.
+  text_hi: सात संतानों का संकेत, जिनमें से तीन जीवित नहीं रहते।
   hi_status: draft
 - id: bphs_16_29_one_son
   topic: children
@@ -2129,8 +2129,8 @@
           in: [5]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: 16.24-32}
-  text: Indicates a single son.
-  text_hi: केवल एक पुत्र का संकेत।
+  text: Indicates a single child.
+  text_hi: केवल एक संतान का संकेत।
   hi_status: draft
 - id: bphs_16_30_children_later_marriage
   topic: children
@@ -2837,8 +2837,8 @@
         in: [1]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '17.27'}
-  text: Points to the native's sons turning into opponents.
-  text_hi: जातक के पुत्रों के विरोधी बन जाने की ओर संकेत करता है।
+  text: Points to the native's children turning into opponents.
+  text_hi: जातक की संतान के विरोधी बन जाने की ओर संकेत करता है।
   hi_status: draft
 - id: bphs_17_28_exchange_1_6
   topic: health
@@ -5975,8 +5975,8 @@
       in: [9]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.9'}
-  text: Indicates fortune, popularity, piety, skill and eloquence, with spouse, sons and wealth.
-  text_hi: भाग्य, लोकप्रियता, धर्मनिष्ठा, कौशल और वाक्पटुता, साथ में जीवनसाथी, पुत्र और धन का संकेत देता है।
+  text: Indicates fortune, popularity, piety, skill and eloquence, with spouse, children and wealth.
+  text_hi: भाग्य, लोकप्रियता, धर्मनिष्ठा, कौशल और वाक्पटुता, साथ में जीवनसाथी, संतान और धन का संकेत देता है।
   hi_status: draft
 - id: bphs_24_10_lord1_in_10
   topic: career
@@ -6044,8 +6044,8 @@
       in: [1]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.13'}
-  text: Indicates sons and wealth, family discord, a passionate and harsh nature, and serving others.
-  text_hi: पुत्र और धन, पारिवारिक कलह, कामुक और कठोर स्वभाव, तथा दूसरों की सेवा का संकेत देता है।
+  text: Indicates children and wealth, family discord, a passionate and harsh nature, and serving others.
+  text_hi: संतान और धन, पारिवारिक कलह, कामुक और कठोर स्वभाव, तथा दूसरों की सेवा का संकेत देता है।
   hi_status: draft
 - id: bphs_24_14_lord2_in_2
   topic: wealth
@@ -6157,8 +6157,8 @@
       in: [5]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.17'}
-  text: Indicates affluence, with sons who are also keen to earn.
-  text_hi: समृद्धि का संकेत देता है, और पुत्र भी धन कमाने के इच्छुक होते हैं।
+  text: Indicates affluence, with children who are also keen to earn.
+  text_hi: समृद्धि का संकेत देता है, और संतान भी धन कमाने की इच्छुक होती है।
   hi_status: draft
 - id: bphs_24_18_lord2_in_6_benefic
   topic: wealth
@@ -6359,8 +6359,8 @@
       in: [3]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.27'}
-  text: Points to joy from brothers and sisters, plus riches, sons and a cheerful temperament.
-  text_hi: भाई-बहनों से आनंद, साथ में धन, पुत्र और प्रसन्न स्वभाव की ओर संकेत करता है।
+  text: Points to joy from brothers and sisters, plus riches, children and a cheerful temperament.
+  text_hi: भाई-बहनों से आनंद, साथ में धन, संतान और प्रसन्न स्वभाव की ओर संकेत करता है।
   hi_status: draft
 - id: bphs_24_28_lord3_in_4
   topic: home
@@ -6391,8 +6391,8 @@
       in: [5]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.29'}
-  text: Points to the birth of sons and a righteous disposition.
-  text_hi: पुत्रों के जन्म और धार्मिक स्वभाव की ओर संकेत करता है।
+  text: Points to the birth of children and a righteous disposition.
+  text_hi: संतान के जन्म और धार्मिक स्वभाव की ओर संकेत करता है।
   hi_status: draft
 - id: bphs_24_29_lord3_in_5_malefic
   topic: marriage
@@ -6748,8 +6748,8 @@
       in: [2]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.50'}
-  text: Indicates many sons, riches, leadership of the family, respect, a devoted partner and renown.
-  text_hi: अनेक पुत्र, धन, परिवार का नेतृत्व, सम्मान, समर्पित साथी और प्रसिद्धि का संकेत देता है।
+  text: Indicates many children, riches, leadership of the family, respect, a devoted partner and renown.
+  text_hi: अनेक संतान, धन, परिवार का नेतृत्व, सम्मान, समर्पित साथी और प्रसिद्धि का संकेत देता है।
   hi_status: draft
 - id: bphs_24_51_lord5_in_3
   topic: siblings
@@ -6932,8 +6932,8 @@
       in: [11]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.59'}
-  text: Points to learning, popularity, authorship and skill, with many sons and riches.
-  text_hi: विद्या, लोकप्रियता, लेखन और कौशल, साथ में अनेक पुत्रों और धन की ओर संकेत करता है।
+  text: Points to learning, popularity, authorship and skill, with many children and riches.
+  text_hi: विद्या, लोकप्रियता, लेखन और कौशल, साथ में अनेक संतानों और धन की ओर संकेत करता है।
   hi_status: draft
 - id: bphs_24_60_lord5_in_12
   topic: children
@@ -6948,8 +6948,8 @@
       in: [12]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.60'}
-  text: Indicates scant joy from one's own sons, with adoption described.
-  text_hi: अपने पुत्रों से अल्प आनंद का संकेत देता है, जिसमें दत्तक ग्रहण का वर्णन है।
+  text: Indicates scant joy from one's own children, with adoption described.
+  text_hi: अपनी संतान से अल्प आनंद का संकेत देता है, जिसमें दत्तक ग्रहण का वर्णन है।
   hi_status: draft
 - id: bphs_24_61_lord6_in_1
   topic: health
@@ -7028,8 +7028,8 @@
       in: [5]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.65'}
-  text: Points to unstable finances, discord with sons and companions, and a self-interested yet kind nature.
-  text_hi: अस्थिर आर्थिक स्थिति, पुत्रों और साथियों से कलह, और स्वार्थी किंतु दयालु स्वभाव की ओर संकेत करता है।
+  text: Points to unstable finances, discord with children and companions, and a self-interested yet kind nature.
+  text_hi: अस्थिर आर्थिक स्थिति, संतान और साथियों से कलह, और स्वार्थी किंतु दयालु स्वभाव की ओर संकेत करता है।
   hi_status: draft
 - id: bphs_24_66_lord6_in_6
   topic: relations
@@ -7188,8 +7188,8 @@
       in: [3]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.75'}
-  text: Points to loss of offspring, a son who survives only with difficulty, and the possibility of a daughter.
-  text_hi: संतान की हानि, कठिनाई से ही जीवित रहने वाला पुत्र, और पुत्री की संभावना की ओर संकेत करता है।
+  text: Points to loss of offspring and a child who survives only with difficulty.
+  text_hi: संतान की हानि और कठिनाई से ही जीवित रहने वाली संतान की ओर संकेत करता है।
   hi_status: draft
 - id: bphs_24_76_lord7_in_4
   topic: marriage
@@ -7300,8 +7300,8 @@
       in: [10]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.82'}
-  text: Indicates a partner who does not comply, religiosity, and riches with sons.
-  text_hi: बात न मानने वाला साथी, धार्मिकता, और पुत्रों सहित धन का संकेत देता है।
+  text: Indicates a partner who does not comply, religiosity, and riches with children.
+  text_hi: बात न मानने वाला साथी, धार्मिकता, और संतान सहित धन का संकेत देता है।
   hi_status: draft
 - id: bphs_24_83_lord7_in_11
   topic: marriage
@@ -7316,8 +7316,8 @@
       in: [11]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.83'}
-  text: Points to riches via the partner, few sons, and daughters.
-  text_hi: साथी के माध्यम से धन, कम पुत्र, और पुत्रियों की ओर संकेत करता है।
+  text: Points to riches via the partner and few children.
+  text_hi: साथी के माध्यम से धन और कम संतान की ओर संकेत करता है।
   hi_status: draft
 - id: bphs_24_84_lord7_in_12
   topic: wealth
@@ -7616,8 +7616,8 @@
       in: [2]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.98'}
-  text: Indicates scholarship, popularity, riches and sensuality, with joy from partner and sons.
-  text_hi: विद्वत्ता, लोकप्रियता, धन और भोगप्रियता, साथ में साथी और पुत्रों से आनंद का संकेत देता है।
+  text: Indicates scholarship, popularity, riches and sensuality, with joy from partner and children.
+  text_hi: विद्वत्ता, लोकप्रियता, धन और भोगप्रियता, साथ में साथी और संतान से आनंद का संकेत देता है।
   hi_status: draft
 - id: bphs_24_99_lord9_in_3
   topic: siblings
@@ -7664,8 +7664,8 @@
       in: [5]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.101'}
-  text: Points to sons and prosperity, respect for elders, and a bold, liberal and learned nature.
-  text_hi: पुत्र और समृद्धि, बड़ों के प्रति सम्मान, और साहसी, उदार तथा विद्वान स्वभाव की ओर संकेत करता है।
+  text: Points to children and prosperity, respect for elders, and a bold, liberal and learned nature.
+  text_hi: संतान और समृद्धि, बड़ों के प्रति सम्मान, और साहसी, उदार तथा विद्वान स्वभाव की ओर संकेत करता है।
   hi_status: draft
 - id: bphs_24_102_lord9_in_6
   topic: fortune
@@ -7856,8 +7856,8 @@
       in: [5]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.113'}
-  text: Points to wide learning, cheerfulness, riches and sons.
-  text_hi: व्यापक विद्या, प्रसन्नता, धन और पुत्रों की ओर संकेत करता है।
+  text: Points to wide learning, cheerfulness, riches and children.
+  text_hi: व्यापक विद्या, प्रसन्नता, धन और संतान की ओर संकेत करता है।
   hi_status: draft
 - id: bphs_24_114_lord10_in_6
   topic: career
@@ -7952,8 +7952,8 @@
       in: [11]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.119'}
-  text: Points to riches, contentment and sons, with a truthful and cheerful nature.
-  text_hi: धन, संतोष और पुत्र, साथ में सत्यनिष्ठ और प्रसन्न स्वभाव की ओर संकेत करता है।
+  text: Points to riches, contentment and children, with a truthful and cheerful nature.
+  text_hi: धन, संतोष और संतान, साथ में सत्यनिष्ठ और प्रसन्न स्वभाव की ओर संकेत करता है।
   hi_status: draft
 - id: bphs_24_120_lord10_in_12
   topic: expenditure
@@ -8240,8 +8240,8 @@
       in: [5]
   source:
   - {book: Brihat Parashara Hora Shastra, ref: '24.137'}
-  text: Points to absence of sons and learning, with expense and travel undertaken in the wish for a son.
-  text_hi: पुत्र और विद्या के अभाव, साथ में पुत्र की कामना से किए गए व्यय और यात्रा की ओर संकेत करता है।
+  text: Points to absence of children and learning, with expense and travel undertaken in the wish for a child.
+  text_hi: संतान और विद्या के अभाव, साथ में संतान की कामना से किए गए व्यय और यात्रा की ओर संकेत करता है।
   hi_status: draft
 - id: bphs_24_138_lord12_in_6
   topic: relations

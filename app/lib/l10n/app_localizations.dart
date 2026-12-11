@@ -7864,6 +7864,432 @@ abstract class L {
   /// In en, this message translates to:
   /// **'{id, select, brief{Birth details, D1 and D9, planet positions, the running dasha, key yogas and a short reading} technical{Every table: divisional charts, shadbala, ashtakavarga, Vimshottari to two levels, KP, transits and all yogas with sources} kp{Birth details, charts, KP cusps and significators, and the Vimshottari periods} match{The couple\'s Ashtakoota score, doshas and Manglik, with both births} traditional{A cover page, birth panchang, avakhada chakra, lagna and Moon charts, positions, dashas and the reading} other{}}'**
   String pol2ReportTypeInfo(String id);
+
+  /// Home: the main action card title
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new chart'**
+  String get hsNewTitle;
+
+  /// Home: the main action card, one line under its title
+  ///
+  /// In en, this message translates to:
+  /// **'From birth date, time and place'**
+  String get hsNewSub;
+
+  /// Home: the second action card title (all saved charts)
+  ///
+  /// In en, this message translates to:
+  /// **'My charts'**
+  String get hsMineTitle;
+
+  /// Home: the second action card, one line under its title
+  ///
+  /// In en, this message translates to:
+  /// **'See your saved charts'**
+  String get hsMineSub;
+
+  /// Home: small action, kundli matching
+  ///
+  /// In en, this message translates to:
+  /// **'Matching'**
+  String get hsMatch;
+
+  /// Home: small action, the full panchang for today
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s panchang'**
+  String get hsPanchang;
+
+  /// Home: small action, KP horary (prashna)
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question'**
+  String get hsAsk;
+
+  /// Home: the one-line today card starts with this word
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get hsToday;
+
+  /// Home: heading over the charts opened last
+  ///
+  /// In en, this message translates to:
+  /// **'Recently viewed'**
+  String get hsRecent;
+
+  /// Home, no charts yet: welcome title
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Phalit'**
+  String get hsWelcomeTitle;
+
+  /// Home, no charts yet: one short line on what the app does
+  ///
+  /// In en, this message translates to:
+  /// **'Make a birth chart from the date, time and place of birth. See planets, dashas, matching and the panchang, all on your phone, even offline.'**
+  String get hsWelcomeBody;
+
+  /// Home, no charts yet: the one big button
+  ///
+  /// In en, this message translates to:
+  /// **'Make your first chart'**
+  String get hsFirst;
+
+  /// Home app bar: search button tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Search charts'**
+  String get hsSearch;
+
+  /// Home search field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or phone'**
+  String get hsSearchHint;
+
+  /// Home ⋮ menu: the chart for this moment at the home place
+  ///
+  /// In en, this message translates to:
+  /// **'Chart for this moment'**
+  String get hsNowChart;
+
+  /// Home ⋮ menu: import .jhd, CSV or .kundli.json
+  ///
+  /// In en, this message translates to:
+  /// **'Import charts'**
+  String get hsImport;
+
+  /// Home ⋮ menu: back up the chart database
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get hsBackup;
+
+  /// No description provided for @modeBasic.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic'**
+  String get modeBasic;
+
+  /// No description provided for @modePro.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologer'**
+  String get modePro;
+
+  /// No description provided for @modeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get modeTitle;
+
+  /// Settings' first row
+  ///
+  /// In en, this message translates to:
+  /// **'Mode: {mode}'**
+  String modeRow(String mode);
+
+  /// No description provided for @modeBasicHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chart, the running dasha, panchang and matching, in plain words'**
+  String get modeBasicHelp;
+
+  /// No description provided for @modeProHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Every system and number: KP, vargas, strengths, all dashas, client tools'**
+  String get modeProHelp;
+
+  /// First-run step: basic or astrologer
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you?'**
+  String get modeWho;
+
+  /// No description provided for @modeWhoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one. You can change it any time in Settings.'**
+  String get modeWhoHelp;
+
+  /// No description provided for @modeBasicCard.
+  ///
+  /// In en, this message translates to:
+  /// **'General user'**
+  String get modeBasicCard;
+
+  /// No description provided for @modeBasicCardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'For my own and my family\'s charts, in plain words'**
+  String get modeBasicCardSub;
+
+  /// No description provided for @modeProCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologer'**
+  String get modeProCard;
+
+  /// No description provided for @modeProCardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'For practice: KP, vargas, strengths, every dasha and client tools'**
+  String get modeProCardSub;
+
+  /// Snackbar after switching modes
+  ///
+  /// In en, this message translates to:
+  /// **'{mode} mode on'**
+  String modeSwitched(String mode);
+
+  /// ⋮ menu item
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to {mode} mode'**
+  String modeSwitchTo(String mode);
+
+  /// More grid group in Basic mode: report, my charts, settings
+  ///
+  /// In en, this message translates to:
+  /// **'Reports and charts'**
+  String get modeGroupMine;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Explain'**
+  String get undTab;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Understand the kundli'**
+  String get undTitle;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Who you are'**
+  String get undWho;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Moon sign'**
+  String get undMoonSign;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'The running dasha'**
+  String get undDasha;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Doshas'**
+  String get undDoshas;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Key yogas'**
+  String get undYogas;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'What is running now'**
+  String get undNow;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Life areas'**
+  String get undAreas;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Nature'**
+  String get undAreaNature;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Career'**
+  String get undAreaCareer;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Wealth'**
+  String get undAreaWealth;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Marriage and family'**
+  String get undAreaFamily;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get undAreaHealth;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get undAreaEducation;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Fortune and dharma'**
+  String get undAreaFortune;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} more'**
+  String undMore(int n);
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get undDetails;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Show to client'**
+  String get undShowClient;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Next: from {date}, {chain}'**
+  String undNext(String date, String chain);
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Present'**
+  String get undPresent;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Absent'**
+  String get undAbsent;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get undCancelled;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation'**
+  String get undCancellation;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'A modern belief, not in the classical texts'**
+  String get undModernBelief;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'modern'**
+  String get undModern;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'{planet} in house {house} from the Moon ({sign})'**
+  String undFromMoon(String planet, int house, String sign);
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Dhaiya'**
+  String get undDhaiya;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'None of these doshas is in this chart'**
+  String get undNoDosha;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'None of the listed yogas is formed in this chart'**
+  String get undNoYoga;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'All yogas ({n})'**
+  String undAllYogas(int n);
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Dasha table'**
+  String get undDashaTable;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Lagna lord {planet} in house {house}'**
+  String undLagnaLord(String planet, int house);
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'Nakshatra lord {planet}'**
+  String undNakLord(String planet);
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'{planet}: {sign} {deg}, house {house}'**
+  String undPlaced(String planet, String sign, String deg, int house);
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'This page sets out what the classical texts indicate for this chart, not a certain forecast. Do not base an important decision on it alone.'**
+  String get undDisclaimer;
+
+  /// Explain page (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'For a health problem, consult a doctor.'**
+  String get undHealthNote;
+
+  /// Explain page: Manglik relieved by a benefic (BPHS 80.47), the tag
+  ///
+  /// In en, this message translates to:
+  /// **'Relieved'**
+  String get rfRelieved;
+
+  /// Snackbar: the KP launcher shortcut in Basic mode
+  ///
+  /// In en, this message translates to:
+  /// **'KP questions are in {mode} mode'**
+  String rfKpInPro(String mode);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
