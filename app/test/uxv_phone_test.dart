@@ -11,7 +11,10 @@ import 'package:app/data/engine.dart';
 import 'package:app/l10n/app_localizations.dart';
 import 'package:app/settings/app_settings.dart';
 import 'package:app/shell/app.dart';
+import 'package:app/src/rust/api/atlas.dart' as atlas;
+import 'package:app/src/rust/api/kundli.dart' show initEphemeris;
 import 'package:app/src/rust/api/rules.dart' show matchCharts;
+import 'package:app/src/rust/frb_generated.dart';
 import 'package:app/shell/chart_header.dart';
 import 'package:app/shell/hosted.dart';
 import 'package:app/shell/inspector.dart' show Inspector;
@@ -22,13 +25,43 @@ import 'package:app/views/kp/kp_view.dart';
 import 'package:app/views/rules/matchmaking_view.dart';
 import 'package:app/views/time/time_common.dart' show liveCursor;
 import 'package:flutter/foundation.dart';
+import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'settle.dart';
-import 'ux_audit_mobile/harness.dart' show chart, realEngine;
+
+/// The real engine and atlas (needs rust/target/release/librust_lib_app.dylib).
+Future<Engine> realEngine() async {
+  await RustLib.init(externalLibrary: ExternalLibrary.open('rust/target/release/librust_lib_app.dylib'));
+  final tmp = Directory.systemTemp.createTempSync('uxv');
+  initEphemeris(dir: tmp.path);
+  final db = File('${tmp.path}/places.sqlite');
+  File('assets/atlas/places_ship.sqlite').copySync(db.path); // a copy: never touch the shipped asset
+  atlas.atlasOpen(path: db.path);
+  return Engine()..atlasReady = true;
+}
+
+ChartRecord chart(String name, String sex, DateTime local, String place, double lat, double lon) => ChartRecord(
+  name: name,
+  sex: sex,
+  birthLocal: local.toIso8601String().substring(0, 19),
+  placeName: place,
+  lat: lat,
+  lon: lon,
+  country: 'IN',
+  tzZone: 'Asia/Kolkata',
+  tzChoice: {'label': 'Asia/Kolkata (IST)', 'offset': 19800},
+  utcOffsetS: 19800,
+  jdUt: jdFromUtc(
+    DateTime.utc(local.year, local.month, local.day, local.hour, local.minute).subtract(const Duration(seconds: 19800)),
+  ),
+  accuracy: 'A',
+  uncertaintyMin: 5,
+  profileId: 'parashari_lahiri',
+);
 
 final _shots = Platform.environment['SHOTS'] == '1';
 final _dir = Platform.environment['UXV_SHOTS'] ?? 'build/uxv_shots';

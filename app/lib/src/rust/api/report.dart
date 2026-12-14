@@ -186,6 +186,9 @@ class ReportSpec {
   final String birthLocal;
   final String place;
   final String? sex;
+
+  /// The birth time's accuracy grade (AA, A, B, C, DD): C and DD print the Explain page's caution.
+  final String? accuracy;
   final double jdUt;
   final double lat;
   final double lon;
@@ -239,6 +242,7 @@ class ReportSpec {
     required this.birthLocal,
     required this.place,
     this.sex,
+    this.accuracy,
     required this.jdUt,
     required this.lat,
     required this.lon,
@@ -285,6 +289,7 @@ class ReportSpec {
       birthLocal.hashCode ^
       place.hashCode ^
       sex.hashCode ^
+      accuracy.hashCode ^
       jdUt.hashCode ^
       lat.hashCode ^
       lon.hashCode ^
@@ -333,6 +338,7 @@ class ReportSpec {
           birthLocal == other.birthLocal &&
           place == other.place &&
           sex == other.sex &&
+          accuracy == other.accuracy &&
           jdUt == other.jdUt &&
           lat == other.lat &&
           lon == other.lon &&

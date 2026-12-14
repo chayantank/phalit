@@ -17,9 +17,12 @@ import 'panels.dart';
 /// part (the zone; the Moon's nakshatra, then the lagna's degrees: both are on the planet strip below), and what
 /// still does not fit wraps whole parts to a second line. No part (a place, a dasha chain) is ever split.
 class ChartHeader extends StatelessWidget {
-  const ChartHeader(this.f, {super.key, this.onSettings, this.onNatal, this.onTransit});
+  const ChartHeader(this.f, {super.key, this.onSettings, this.onNatal, this.onTransit, this.plain = false});
   final Focused f;
   final VoidCallback? onSettings, onNatal, onTransit;
+
+  /// सामान्य: the lagna's sign without its degrees.
+  final bool plain;
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +61,7 @@ class ChartHeader extends StatelessWidget {
     final whenStyle = tt.bodyMedium!.copyWith(fontWeight: FontWeight.w600);
     final dashaStyle = tt.bodySmall!.copyWith(color: tok.accent, fontWeight: FontWeight.w600);
     List<(String, TextStyle?)> facts({bool nak = true, bool deg = true}) => [
-      if (v != null) (lagna(deg: deg), null),
+      if (v != null) (lagna(deg: deg && !plain), null),
       if (moon != null) (moonText(nak: nak), null),
       if (dasha.isNotEmpty) (dasha, dashaStyle),
     ];

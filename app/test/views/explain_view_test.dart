@@ -12,6 +12,7 @@ import 'package:app/mobile/mobile_shell.dart';
 import 'package:app/settings/app_settings.dart';
 import 'package:app/shell/app.dart';
 import 'package:app/shell/panels.dart';
+import 'package:app/shell/present.dart';
 import 'package:app/shell/workspace.dart';
 import 'package:app/src/rust/api/kundli.dart' as k;
 import 'package:app/src/rust/api/rules.dart';
@@ -143,7 +144,7 @@ void main() {
         }
         // who you are: the lagna's own reading
         final lagna = d.full.firstWhere((g) => g.kind == 'lagna');
-        expect(twoPerKind([...lagna.readings.where((r) => showable(r, sensitive: false))]).every((r) => shown.contains(txt(r))), isTrue);
+        expect(perKind([...lagna.readings.where((r) => showable(r, sensitive: false))]).every((r) => shown.contains(txt(r))), isTrue);
         // the dasha: the running maha and antar by name, with the content's readings
         final maha = d.full.where((g) => g.kind == 'maha').firstOrNull;
         final t2 = Terms.of(t.element(find.byType(ExplainView)));
@@ -169,11 +170,47 @@ void main() {
         // Kemadruma and Kala Sarpa: their content text; Kala Sarpa always with the modern label
         RuleItem rule(String id) => d.rules.firstWhere((r) => r.id == id);
         expect(shown, contains(hindi ? rule('kemadruma').textHi : rule('kemadruma').text));
+        // ... and this chart's 2nd and 12th from the Moon, as the rule reads them (none there: Kemadruma)
+        int sign(String id) => v.rows.firstWhere((p) => p.name == id).sign;
+        final mo = sign('moon');
+        List<String> at(int d) => [
+          for (final p in ['mars', 'mercury', 'jupiter', 'venus', 'saturn']) if (sign(p) == (mo + d) % 12) t2.planet(p),
+        ];
+        String side(int d) => at(d).isEmpty ? l.exfKemaNone : at(d).join(', ');
+        int house(int d) => (mo + d - sign('lagna')) % 12 + 1;
+        expect(
+            shown,
+            contains(at(1).isEmpty && at(11).isEmpty
+                ? l.exfKemaEmpty(house(1), house(11))
+                : l.exfKemaHouses(house(1), side(1), house(11), side(11))));
+        expect(at(1).isEmpty && at(11).isEmpty, rule('kemadruma').status == RuleStatus.fired);
+        // the dasha card: one reading of each kind, after the filter
+        if (maha != null) {
+          final ok = [...maha.readings.where((r) => showable(r, sensitive: false))];
+          final cut = perKind(ok, 1);
+          expect(cut.every((r) => shown.contains(txt(r))), isTrue);
+          for (final r in ok.where((r) => !cut.contains(r))) {
+            expect(shown.contains(txt(r)), isFalse, reason: r.id);
+          }
+        }
+        // Rahu and Ketu under "now", from their cited gochar readings
+        for (final p in ['rahu', 'ketu']) {
+          final g = d.full.firstWhere((g) => g.kind == 'gochar' && g.planet == p);
+          expect(shown, contains(l.undFromMoon(t2.planet(p), g.house, t2.sign(g.sign))));
+          final first = g.readings.where((r) => showable(r, sensitive: false)).firstOrNull;
+          if (first != null) expect(shown, contains(txt(first)));
+        }
+        // a certain birth time: no caution
+        expect(find.byKey(const ValueKey('explainUncertain')), findsNothing);
         expect(shown, contains(l.undModernBelief));
         // Sade Sati: its phase as the transit tables name it
         final sat = d.full.firstWhere((g) => g.kind == 'gochar' && g.planet == 'saturn');
         final phase = {12: l.timeSadeSati1, 1: l.timeSadeSati2, 2: l.timeSadeSati3}[sat.house];
         if (phase != null) expect(shown, contains(phase));
+        // Sade Sati's next start (or its end while it runs), from the transits
+        if (d.sadeSatiChange case final jd?) {
+          expect(shown, contains(phase == null ? l.exfSadeSatiNext(v.date(jd)) : l.exfSadeSatiEnds(v.date(jd))));
+        }
         // key yogas: only present, non-sensitive ones from the list
         for (final r in d.rules.where((r) => keyYogas.contains(r.id))) {
           final name = hindi && r.nameHi.isNotEmpty ? r.nameHi : r.name;
@@ -223,12 +260,65 @@ void main() {
     expect(find.byKey(const ValueKey('explainSensitive')), findsNothing);
     expect(find.byKey(const ValueKey('explainShowClient')), findsNothing);
     expect(find.byKey(const ValueKey('explainLink_dasha')), findsNothing);
+    // the running dasha in plain words, not the "›" chain
+    final maha = v.data.full.firstWhere((g) => g.kind == 'maha');
+    final antar = v.data.full.firstWhere((g) => g.kind == 'antar' && g.current);
+    expect(find.text(l.exfDashaPlain(t2.planet(maha.planet), t2.planet(antar.planet))), findsOneWidget);
     await t.tap(find.text(l.undDetails).first);
     await t.pumpAndSettle();
     expect(find.text(lord), findsOneWidget);
     // sources stay as one small grey line
     final lagna = v.data.full.firstWhere((g) => g.kind == 'lagna');
     expect(_texts(t).join('\n'), contains(bookIn(l, lagna.readings.first.sources.first)));
+  });
+
+  test('uncertain birth time: the lowest grades only', () {
+    expect([for (final g in [null, 'AA', 'A', 'B', 'C', 'DD']) uncertainTime(g)], [false, false, false, false, true, true]);
+  });
+
+  for (final grade in ['C', 'DD', 'B']) {
+    testWidgets('birth time graded $grade: ${grade == 'B' ? 'no caution' : 'a caution by the lagna and the Manglik verdict'}',
+        (t) async {
+      await _page(t, sampleChart()..accuracy = grade, hindi: true);
+      final l = L.of(t.element(find.byType(ExplainView)));
+      final cautions = find.byKey(const ValueKey('explainUncertain'));
+      if (grade == 'B') return expect(cautions, findsNothing);
+      expect(cautions, findsNWidgets(2));
+      expect(l.exfUncertainTime, 'जन्म समय अनिश्चित है; लग्न पर आधारित बातें बदल सकती हैं।');
+      // one in आप कौन हैं (the lagna), one in दोष (Manglik); nothing hidden
+      for (final (i, id) in [(0, 'who'), (1, 'dosha')]) {
+        expect(find.descendant(of: find.byKey(ValueKey('explain_$id')), matching: cautions.at(i)), findsOneWidget);
+      }
+      expect(_texts(t).join('\n'), contains(l.lagna)); // the lagna still shown
+    });
+  }
+
+  testWidgets('desktop Present mode: key facts, or the page as a client sees it', (t) async {
+    t.view.physicalSize = const Size(1400, 900);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final f = Focused(OpenChart(charts.last..accuracy = 'C'), _Engine(), _cursor);
+    await t.pumpWidget(MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(Brightness.dark, hindi: true),
+      locale: const Locale('hi'),
+      localizationsDelegates: [L.delegate, ...GlobalMaterialLocalizations.delegates],
+      supportedLocales: L.supportedLocales,
+      home: Scaffold(body: PresentView(f, onExit: () {})),
+    ));
+    await settleAll(t);
+    expect(find.byType(ExplainView), findsNothing);
+    await t.tap(find.text('समझें'));
+    await settleAll(t);
+    final v = t.widget<ExplainView>(find.byType(ExplainView));
+    expect((v.client, v.framed, v.uncertain), (true, false, true));
+    expect(find.byKey(const ValueKey('explainExit')), findsNothing); // Present's own header, not the client page's
+    expect(find.byKey(const ValueKey('explainShowClient')), findsNothing);
+    expect(find.byKey(const ValueKey('explainUncertain')), findsWidgets);
+    expect(Theme.of(t.element(find.byKey(const ValueKey('explainList')))).brightness, Brightness.light);
+    await _shot(t, 'present');
+    charts.last.accuracy = null;
+    expect(t.takeException(), isNull);
   });
 
   testWidgets('show to client: light, large, no technical lines, sensitive off, exit', (t) async {
@@ -272,7 +362,7 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byType(DraggableScrollableSheet), findsOneWidget);
     }
-    expect(v.data.full.any((g) => twoPerKind(g.readings).length < g.readings.length), isTrue);
+    expect(v.data.full.any((g) => perKind(g.readings).length < g.readings.length), isTrue);
   });
 
   testWidgets('the two-per-kind cut comes after the sensitive filter: a heading led by sensitive readings', (t) async {
@@ -356,6 +446,24 @@ void main() {
     debugDefaultTargetPlatformOverride = null;
   });
 
+  testWidgets('phone, ज्योतिषी: a recent row\'s समझें opens the kundli on समझें', (t) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    t.view.physicalSize = const Size(360, 740);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final d = ChartDb.memory()..save(sampleChart());
+    await t.pumpWidget(KundliApp(settings: AppSettings(d)..language = 'hi', engine: _Engine(), dbPath: ':memory:'));
+    await t.pumpAndSettle();
+    final id = d.list().first.id;
+    await t.tap(find.byKey(ValueKey('homeExplain_$id')).first);
+    await settleAll(t);
+    expect(t.state<MobileShellState>(find.byType(MobileShell)).tab, 1);
+    expect(find.byType(ExplainView), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+    debugDefaultTargetPlatformOverride = null;
+  });
+
   testWidgets('phone, सामान्य: कुंडली · समझें · और; a kundli opened from home lands on समझें, folded', (t) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     t.view.physicalSize = const Size(360, 740);
@@ -369,6 +477,7 @@ void main() {
         engine: _Engine(),
         dbPath: ':memory:'));
     await t.pumpAndSettle();
+    expect(find.byWidgetPredicate((w) => '${w.key}'.contains('homeExplain_')), findsNothing); // ज्योतिषी only
     await t.tap(find.text('Ramesh Kumar').first);
     await settleAll(t);
     expect(t.widget<NavigationBar>(find.byType(NavigationBar)).destinations.length, 3);
@@ -419,6 +528,47 @@ void main() {
         expect(t.takeException(), isNull);
       });
     }
+    for (final (name, b, text) in [('light', Brightness.light, 1.0), ('dark', Brightness.dark, 1.0), ('huge', Brightness.light, 1.5)]) {
+      testWidgets('shots uncertain $name', (t) async {
+        await _page(t, charts.last..accuracy = 'DD', pro: false, hindi: true, b: b, text: text, tall: false);
+        charts.last.accuracy = null;
+        final scroll = find.descendant(of: find.byKey(const ValueKey('explainList')), matching: find.byType(Scrollable)).first;
+        for (final (i, f) in [
+          (0, find.byKey(const ValueKey('explainUncertain')).first),
+          (1, find.byKey(const ValueKey('explain_dosha'))), // its Manglik verdict, at the top
+        ]) {
+          await t.scrollUntilVisible(f, 200, scrollable: scroll);
+          await Scrollable.ensureVisible(t.element(f));
+          if (i == 0) await t.drag(scroll, const Offset(0, 150));
+          await t.pumpAndSettle();
+          await _shot(t, 'uncertain_${name}_$i');
+        }
+        expect(t.takeException(), isNull);
+      });
+    }
+    testWidgets('shots home recents', (t) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      t.view.physicalSize = const Size(360, 740);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      for (final (text, dark) in [(1.0, false), (1.0, true), (1.5, false)]) {
+        t.platformDispatcher.textScaleFactorTestValue = text;
+        final d = ChartDb.memory()..save(charts.last)..save(sampleChart());
+        await t.pumpWidget(KundliApp(
+            settings: AppSettings(d)
+              ..language = 'hi'
+              ..theme = dark ? AppTheme.dark : AppTheme.light,
+            engine: _Engine(),
+            dbPath: ':memory:'));
+        await t.pumpAndSettle();
+        await t.drag(find.byType(Scrollable).first, const Offset(0, -600), warnIfMissed: false); // to the recent rows
+        await t.pumpAndSettle();
+        await _shot(t, 'home_${dark ? 'dark' : 'light'}_$text');
+        await t.pumpWidget(const SizedBox());
+      }
+      t.platformDispatcher.clearTextScaleFactorTestValue();
+      debugDefaultTargetPlatformOverride = null;
+    });
     testWidgets('shots phone tab', (t) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
       t.view.physicalSize = const Size(360, 740);

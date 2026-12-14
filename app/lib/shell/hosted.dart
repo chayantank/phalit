@@ -12,7 +12,7 @@ import '../data/engine.dart';
 import '../entry/birth_entry_dialog.dart' show showBirthEntry;
 import '../onboarding/first_run.dart' show HomePlacePicker;
 import '../l10n/app_localizations.dart';
-import '../settings/app_settings.dart' show AppSettings;
+import '../settings/app_settings.dart' show AppMode, AppSettings, modeIn;
 import '../src/rust/api/rules.dart';
 import '../src/rust/api/time.dart' show TimeChart;
 import '../ui/ui.dart';
@@ -51,8 +51,8 @@ Widget dashaView(Focused f) {
 Widget transitView(Focused f) =>
     TransitView(key: _key('transit', f.natal), chart: _timeChart(f.natal), cursor: f.cursor, style: f.chart.style);
 
-Widget panchangView(Focused f) => Builder(
-  builder: (context) => PanchangView(key: _key('panchang', f.natal), lat: f.rec.lat, lon: f.rec.lon,
+Widget panchangView(Focused f, {bool simple = false}) => Builder(
+  builder: (context) => PanchangView(key: _key('panchang', f.natal), simple: simple, lat: f.rec.lat, lon: f.rec.lon,
       tz: tzOf(f.rec), cursor: f.cursor, sunrise: f.natal.profile.sunrise,
       natalJd: f.natal.rec.kind == 'now' ? null : f.natal.rec.jdUt, ayanamsa: f.natal.profile.ayanamsa,
       country: f.rec.country, admin1: f.rec.admin1, place: placeTextOf(Terms.of(context), f.rec).split(',').first),
@@ -318,11 +318,13 @@ class _MatchPaneState extends State<MatchPane> {
       ]);
     }
     final f = widget.f;
-    // both D1 charts in the focused chart's style
-    Widget d1(ChartRecord r) => chartOf(context, Focused(OpenChart(r)..style = f.chart.style, f.engine, f.cursor));
+    // both D1 charts in the focused chart's style; सामान्य: the plain result alone
+    final simple = modeIn(widget.db) == AppMode.basic;
+    Widget? d1(ChartRecord r) =>
+        simple ? null : chartOf(context, Focused(OpenChart(r)..style = f.chart.style, f.engine, f.cursor));
     // the slots scroll away with the result: on a phone they would keep a band of the screen
     return MatchmakingScreen(key: ValueKey('${g!.id} ${b!.id}'), groom: birthOf(g), bride: birthOf(b),
-        groomName: g.name, brideName: b.name, groomChart: d1(g), brideChart: d1(b), top: slots);
+        groomName: g.name, brideName: b.name, groomChart: d1(g), brideChart: d1(b), top: slots, simple: simple);
   }
 }
 

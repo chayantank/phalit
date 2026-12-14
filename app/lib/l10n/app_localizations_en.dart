@@ -2991,6 +2991,7 @@ class LEn extends L {
       'yogas_key': 'Key yogas',
       'yogas': 'All yogas with sources',
       'phal': 'Readings (phal)',
+      'explain': 'Understand the kundli',
       'match': 'Match (Ashtakoota)',
       'notes': 'Notes',
       'provenance': 'How it was computed',
@@ -4929,4 +4930,50 @@ class LEn extends L {
   String rfKpInPro(String mode) {
     return 'KP questions are in $mode mode';
   }
+
+  @override
+  String get exfUncertainTime =>
+      'The birth time is uncertain; what depends on the lagna may change.';
+
+  @override
+  String exfKemaHouses(int h2, String p2, int h12, String p12) {
+    return 'From the Moon: the 2nd (house $h2) holds $p2; the 12th (house $h12) holds $p12.';
+  }
+
+  @override
+  String get exfKemaNone => 'none of Mars to Saturn';
+
+  @override
+  String exfDashaPlain(String maha, String antar) {
+    return '$antar sub-period in the $maha major period';
+  }
+
+  @override
+  String exfDashaMaha(String maha) {
+    return '$maha major period';
+  }
+
+  @override
+  String exfSadeSatiNext(String date) {
+    return 'The next Sade Sati begins on $date';
+  }
+
+  @override
+  String exfSadeSatiEnds(String date) {
+    return 'This Sade Sati ends on $date';
+  }
+
+  @override
+  String exfKemaEmpty(int h2, int h12) {
+    return 'From the Moon, neither the 2nd (house $h2) nor the 12th (house $h12) holds any planet from Mars to Saturn.';
+  }
+
+  @override
+  String bscUntil(String time) {
+    return 'until $time';
+  }
+
+  @override
+  String get bscMatchNotAlone =>
+      'Don\'t decide a marriage on guna matching alone.';
 }

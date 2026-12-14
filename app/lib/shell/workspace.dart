@@ -63,7 +63,7 @@ List<View> views(L l, ChartDb db) => [
   (l.jaimini, (f) => _box(jaiminiView(f))),
   (l.yogas, (f) => _box(yogasView(f))),
   (l.matchmaking, (f) => _box(MatchPane(f, db))),
-  (l.panchang, (f) => _box(panchangView(f))),
+  (l.panchang, (f) => _box(panchangView(f, simple: modeIn(db) == AppMode.basic))),
 ];
 
 String viewTitle(L l, ViewId v) => switch (v) {
@@ -473,7 +473,8 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
     if (c == null) return;
     if (c.rec.kind == 'now') return newChart(from: c.rec);
     if (isPhone(context)) {
-      final e = await showBirthEntry(context, engine, initial: c.rec, profileId: widget.settings.profileId);
+      final e = await showBirthEntry(context, engine, initial: c.rec, profileId: widget.settings.profileId,
+          contacts: widget.settings.shows(ProOnly.clients));
       if (e == null) return;
       db.save(e);
       setState(() => c.rec = e);
@@ -1368,6 +1369,7 @@ class WorkspaceState extends State<Workspace> with TimeCursor {
           docked: true,
           suggestPlace: widget.settings.homePlace,
           db: db,
+          contacts: widget.settings.shows(ProOnly.clients),
           onChanged: _formChanged,
           onSave: _formSaved,
           onCancel: _formCancelled,

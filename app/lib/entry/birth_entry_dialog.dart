@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/db.dart';
 import '../data/engine.dart';
 import '../l10n/app_localizations.dart';
-import '../settings/app_settings.dart' show AppSettings;
+import '../settings/app_settings.dart' show AppSettings, ProOnly, modeIn, modeShows;
 import '../settings/profiles.dart';
 import '../shell/command_palette.dart' show KeyCap;
 import '../shell/format.dart' hide dms;
@@ -73,18 +73,22 @@ String weekday(Terms t, DateTime d) => t.vara(const ['soma', 'mangala', 'budha',
 /// home place offered as a chip. [requireSex]: the gender must be given (a matchmaking partner).
 Future<ChartRecord?> showBirthEntry(BuildContext context, Engine engine,
         {ChartRecord? initial, required String profileId, bool now = false, Place? suggestPlace, ChartDb? db,
-        bool requireSex = false, String? prefill, String? name}) =>
+        bool requireSex = false, String? prefill, String? name, bool? contacts}) =>
     Navigator.of(context).push<ChartRecord>(MaterialPageRoute(
       fullscreenDialog: true,
       builder: (_) => BirthEntry(engine: engine, initial: initial, profileId: profileId, now: now,
-          suggestPlace: suggestPlace, db: db, requireSex: requireSex, prefill: prefill, name: name),
+          suggestPlace: suggestPlace, db: db, requireSex: requireSex, prefill: prefill, name: name,
+          contacts: contacts ?? (db == null || modeShows(modeIn(db), ProOnly.clients))),
     ));
 
 class BirthEntry extends StatefulWidget {
   const BirthEntry({super.key, required this.engine, this.initial, required this.profileId, this.now = false,
       this.docked = false, this.onChanged, this.onSave, this.onCancel, this.suggestPlace, this.db,
-      this.requireSex = false, this.prefill, this.name});
+      this.requireSex = false, this.prefill, this.name, this.contacts = true});
   final Engine engine;
+
+  /// The client's phone and e-mail fields (not in सामान्य). Hidden fields keep what is saved: a save never clears them.
+  final bool contacts;
 
   /// A new chart's name to start with (a client searched for and not found).
   final String? name;
@@ -715,7 +719,7 @@ class _BirthEntryState extends State<BirthEntry> {
         })),
       ),
       // optional, for sending the report on WhatsApp; a horary chart has no client of its own
-      if (_kind == 'natal')
+      if (_kind == 'natal' && widget.contacts)
         row(l.sendPhone, field(_phone, hint: l.sendPhoneHint, keyboard: TextInputType.phone,
             error: _phoneBad ? l.sendPhoneBad : null, onChanged: (_) => setState(() {}))),
       // unset until chosen (a tap on the chosen one clears it again): matchmaking needs it, so it is never guessed
@@ -850,7 +854,7 @@ class _BirthEntryState extends State<BirthEntry> {
           child: Notice('${l.rectification}: ${l.rectificationPending}', tone: Tone.neutral),
         ),
       // optional, for sending the report by e-mail
-      if (_kind == 'natal')
+      if (_kind == 'natal' && widget.contacts)
         row(l.sendEmail, field(_email, keyboard: TextInputType.emailAddress,
             error: _emailBad ? l.sendEmailBad : null, onChanged: (_) => setState(() {}))),
       Align(

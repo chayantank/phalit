@@ -188,6 +188,16 @@ pub fn next_ingress(
     Ok(None)
 }
 
+/// When Sade Sati next begins (Saturn enters the 12th from the natal Moon's sign) or, while it runs (Saturn in the 12th,
+/// 1st or 2nd from it), ends (Saturn enters the 3rd); None beyond 40 years. The Transit view and the report's Explain
+/// page both read it.
+pub fn sade_sati_change(
+    moon_sign: usize, saturn_house: u8, jd: f64, aya: Ayanamsa, true_node: bool,
+) -> Result<Option<f64>, String> {
+    let target = if matches!(saturn_house, 12 | 1 | 2) { (moon_sign + 2) % 12 } else { (moon_sign + 11) % 12 };
+    next_ingress(6, target, jd, aya, true_node, 40.0 * 365.25, 1e-7)
+}
+
 /// First jd > jd_start at which `body` has left the sidereal sign it occupies at jd_start (forward or retrograde);
 /// None within max_days.
 pub fn sign_exit(
@@ -232,6 +242,19 @@ mod tests {
                 .fold(f64::MAX, f64::min);
             let got = sign_exit(b, jd, Ayanamsa::Lahiri, false, 1100.0, 1e-7).unwrap().unwrap();
             assert!((got - want).abs() < 1e-5, "{b}: {got} {want}");
+        }
+    }
+
+    #[test]
+    fn sade_sati_change_is_its_next_start_or_its_end() {
+        let jd = julday(2026, 12, 7, 0.0);
+        let sat = pyfloordiv(sidereal_lon(6, jd, Ayanamsa::Lahiri).unwrap(), 30.0) as usize;
+        let sign_at = |t: f64| pyfloordiv(sidereal_lon(6, t + 1e-4, Ayanamsa::Lahiri).unwrap(), 30.0) as usize;
+        for moon in 0..12 {
+            let house = ((sat + 12 - moon) % 12 + 1) as u8;
+            let t = sade_sati_change(moon, house, jd, Ayanamsa::Lahiri, false).unwrap().unwrap();
+            let runs = matches!(house, 12 | 1 | 2);
+            assert_eq!(sign_at(t), if runs { (moon + 2) % 12 } else { (moon + 11) % 12 }, "Moon in {moon}");
         }
     }
 }

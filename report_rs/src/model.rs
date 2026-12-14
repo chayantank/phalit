@@ -9,7 +9,7 @@ use std::cell::RefCell;
 use std::sync::LazyLock;
 
 /// Every page (section) a report can hold, in the builder's order. A model is an ordered list of these.
-pub const PAGES: [&str; 22] = [
+pub const PAGES: [&str; 23] = [
     "cover",
     "birth",
     "charts",
@@ -29,6 +29,7 @@ pub const PAGES: [&str; 22] = [
     "yogas_key",
     "yogas",
     "phal",
+    "explain",
     "match",
     "notes",
     "provenance",
@@ -151,6 +152,8 @@ pub struct Spec {
     pub place: String,
     /// "male" / "female" / none (a few yogas need it; they are skipped without it).
     pub sex: Option<String>,
+    /// The birth time's accuracy grade (the entry form's AA, A, B, C, DD); C and DD print the Explain page's caution.
+    pub accuracy: Option<String>,
     pub jd_ut: f64,
     pub lat: f64,
     pub lon: f64,
@@ -325,6 +328,41 @@ pub struct Report {
     pub matching: Option<Match>,
     /// The "phal" page's readings (crate::phal); sensitive ones only when include_sensitive.
     pub phal: Option<crate::phal::Phal>,
+    pub explain: Option<Explain>,
+}
+
+/// The "explain" page (the app's कुंडली समझें): the readings `phal::select` picks, the doshas, the key yogas.
+#[derive(Debug, Serialize)]
+pub struct Explain {
+    /// The birth time is graded C or DD: a caution by the lagna and the Manglik verdict.
+    pub uncertain: bool,
+    /// The headings: the lagna, the Moon's nakshatra and the Moon, the running dasha and the next antardasha, the
+    /// transits (readings left empty: `shown` has them).
+    pub groups: Vec<crate::phal::Group>,
+    /// The readings shown, by slot (`phal::Selection::cuts`).
+    pub shown: std::collections::BTreeMap<String, Vec<crate::phal::Reading>>,
+    /// BPHS 80.47 from the lagna; none without Mars.
+    pub manglik: Option<Manglik>,
+    pub kemadruma: Kemadruma,
+    /// Kala Sarpa (a modern belief) and whether it is formed.
+    pub kala_sarpa: (bool, Yoga),
+    /// When Sade Sati next begins, or ends while it runs (DD-MM-YYYY); empty beyond 40 years.
+    pub sade_sati_change: String,
+    pub key_yogas: Vec<Yoga>,
+}
+
+/// Kemadruma and its cancellation; the 2nd and 12th from the Moon as houses from the lagna, with the planets from Mars
+/// to Saturn there.
+#[derive(Debug, Serialize)]
+pub struct Kemadruma {
+    pub on: bool,
+    pub broken: bool,
+    pub rule: Yoga,
+    pub bhanga: Option<Yoga>,
+    pub h2: u8,
+    pub h12: u8,
+    pub p2: Vec<&'static str>,
+    pub p12: Vec<&'static str>,
 }
 
 /// engine_rs::avakhada row: en is an id for sign_lord/star_lord ("mars") and sign ("aries"); hi empty there.
@@ -463,6 +501,40 @@ pub fn yoga_rules() -> Vec<Value> {
             docs.iter().flat_map(|d| to_json(d).as_array().cloned().unwrap_or_default()).collect::<Vec<_>>()
         })
         .collect()
+}
+
+/// A yoga rule in `lang`.
+fn yoga(r: &Value, lang: &str) -> Yoga {
+    let s = |v: &Value, k: &str| v[k].as_str().unwrap_or_default().to_string();
+    let b = |v: &Value, k: &str| v[k].as_bool().unwrap_or(false);
+    // Hindi only as the rule file gives it (name_hi/text_hi); never made up here
+    let hi = lang == "hi" && !s(r, "name_hi").is_empty() && !s(r, "text_hi").is_empty();
+    let mut y = Yoga {
+        id: s(r, "id"),
+        name: s(r, if hi { "name_hi" } else { "name" }),
+        text: s(r, if hi { "text_hi" } else { "text" }),
+        category: label(&format!("cat_{}", s(r, "category")), lang),
+        affliction: ["arishta", "daridra", "inauspicious"].contains(&s(r, "category").as_str()),
+        sources: r["source"].as_array().map_or(vec![], |a| {
+            // one citation once: several source entries of a rule can shorten to the same "Brihat Jataka 14.1"
+            let mut v: Vec<String> = vec![];
+            for c in a.iter().map(|x| cite_in(citation(&s(x, "book"), &s(x, "ref")), lang)) {
+                if !v.contains(&c) {
+                    v.push(c)
+                }
+            }
+            v
+        }),
+        classical: b(r, "classical"),
+        primary: s(r, "tier") == "primary",
+        sensitive: b(r, "sensitive"),
+        broad: b(r, "broad"),
+        draft: hi && s(r, "hi_status") == "draft",
+        english: lang == "hi" && !hi,
+    };
+    // "(PD twelve-bhava scheme ...)" in rule names: the book's name, not our abbreviation
+    y.name = y.name.replace("(PD ", &format!("({} ", label("book_pd", if y.english { "en" } else { lang })));
+    y
 }
 
 /// 23°51′11″ (truncated to the second, as on screen).
@@ -748,44 +820,9 @@ pub fn build(spec: Spec) -> Result<Report, String> {
     };
     let rules = yoga_rules();
     let (fired, skipped) = core::rules::find_yogas(&rc, &rules)?;
-    let s = |v: &Value, k: &str| v[k].as_str().unwrap_or_default().to_string();
-    let b = |v: &Value, k: &str| v[k].as_bool().unwrap_or(false);
     let lang = spec.lang.as_str();
-    let mut all: Vec<Yoga> = rules
-        .iter()
-        .filter(|r| fired.contains(&s(r, "id")))
-        .map(|r| {
-            // Hindi only as the rule file gives it (name_hi/text_hi); never made up here
-            let hi = lang == "hi" && !s(r, "name_hi").is_empty() && !s(r, "text_hi").is_empty();
-            Yoga {
-                id: s(r, "id"),
-                name: s(r, if hi { "name_hi" } else { "name" }),
-                text: s(r, if hi { "text_hi" } else { "text" }),
-                category: label(&format!("cat_{}", s(r, "category")), lang),
-                affliction: ["arishta", "daridra", "inauspicious"].contains(&s(r, "category").as_str()),
-                sources: r["source"].as_array().map_or(vec![], |a| {
-                    // one citation once: several source entries of a rule can shorten to the same "Brihat Jataka 14.1"
-                    let mut v: Vec<String> = vec![];
-                    for c in a.iter().map(|x| cite_in(citation(&s(x, "book"), &s(x, "ref")), lang)) {
-                        if !v.contains(&c) {
-                            v.push(c)
-                        }
-                    }
-                    v
-                }),
-                classical: b(r, "classical"),
-                primary: s(r, "tier") == "primary",
-                sensitive: b(r, "sensitive"),
-                broad: b(r, "broad"),
-                draft: hi && s(r, "hi_status") == "draft",
-                english: lang == "hi" && !hi,
-            }
-        })
-        .collect();
-    // "(PD twelve-bhava scheme ...)" in rule names: the book's name, not our abbreviation
-    for y in &mut all {
-        y.name = y.name.replace("(PD ", &format!("({} ", label("book_pd", if y.english { "en" } else { lang })));
-    }
+    let all: Vec<Yoga> =
+        rules.iter().filter(|r| fired.iter().any(|f| r["id"] == f.as_str())).map(|r| yoga(r, lang)).collect();
     let n_fired = all.len();
     let mut key = all.clone();
     key.retain(|y| (spec.include_sensitive || !y.sensitive) && (spec.include_broad || !y.broad));
@@ -871,22 +908,88 @@ pub fn build(spec: Spec) -> Result<Report, String> {
     } else {
         None
     };
-    let phal = if page("phal") {
+    // every reading, its sources in the report language (the "phal" and "explain" pages)
+    let readings = if page("phal") || page("explain") {
         let mut p = crate::phal::phal(&rc, &t.periods, spec.now_jd, 2, &date, Some((aya, spec.true_node)))?;
-        if !spec.include_sensitive {
-            for g in &mut p.groups {
-                g.readings.retain(|r| !r.sensitive)
-            }
-        }
         for r in p.groups.iter_mut().flat_map(|g| g.intro.iter_mut().chain(g.readings.iter_mut())) {
             r.sources = std::mem::take(&mut r.sources).into_iter().map(|c| cite_in(c, &spec.lang)).collect();
-        }
-        if !spec.phal_full {
-            crate::phal::summarize(&mut p, PHAL_SUMMARY)
         }
         Some(p)
     } else {
         None
+    };
+    let phal = match (&readings, page("phal")) {
+        (Some(p), true) => {
+            let mut p = p.clone();
+            if !spec.include_sensitive {
+                for g in &mut p.groups {
+                    g.readings.retain(|r| !r.sensitive)
+                }
+            }
+            if !spec.phal_full {
+                crate::phal::summarize(&mut p, PHAL_SUMMARY)
+            }
+            Some(p)
+        }
+        _ => None,
+    };
+    let explain = match (&readings, page("explain")) {
+        (Some(p), true) => {
+            let fired_rule = |id: &str| -> Result<(bool, Yoga), String> {
+                let r = rules.iter().find(|r| r["id"] == id).ok_or(format!("no yoga rule {id}"))?;
+                Ok((fired.iter().any(|f| f == id), yoga(r, lang)))
+            };
+            let ids: Vec<(&str, bool)> = all.iter().map(|y| (y.id.as_str(), y.sensitive)).collect();
+            let sel = crate::phal::select(&p.groups, &ids, spec.include_sensitive);
+            // Kemadruma: the 2nd and 12th from the Moon, the planets from Mars to Saturn there
+            let ms = planets[1].sign as usize;
+            let at = |d: usize| -> Vec<&'static str> {
+                planets[2..7].iter().filter(|b| b.sign as usize == (ms + d) % 12).map(|b| b.id).collect()
+            };
+            let house = |d: usize| ((ms + d + 12 - ls as usize) % 12 + 1) as u8;
+            let (k, kb) = (fired_rule("kemadruma")?, fired_rule("kemadruma_bhanga")?);
+            let kemadruma = Kemadruma {
+                on: k.0,
+                broken: k.0 && kb.0,
+                rule: k.1,
+                bhanga: (k.0 && kb.0).then_some(kb.1),
+                h2: house(1),
+                h12: house(11),
+                p2: at(1),
+                p12: at(11),
+            };
+            let saturn = p.groups.iter().find(|g| g.kind == "gochar" && g.planet == "saturn");
+            let change = match saturn {
+                Some(g) => core::transits::sade_sati_change(ms, g.house, spec.now_jd, aya, spec.true_node)?,
+                None => None,
+            };
+            let heading = |g: &crate::phal::Group| {
+                ["lagna", "nakshatra", "maha", "antar"].contains(&g.kind)
+                    || g.kind == "planet" && g.planet == "moon"
+                    || g.kind == "gochar" && ["saturn", "jupiter", "rahu", "ketu"].contains(&g.planet.as_str())
+            };
+            Some(Explain {
+                uncertain: matches!(spec.accuracy.as_deref(), Some("C" | "DD")),
+                groups: p
+                    .groups
+                    .iter()
+                    .filter(|g| heading(g))
+                    .map(|g| crate::phal::Group { intro: None, readings: vec![], ..g.clone() })
+                    .collect(),
+                shown: sel.cuts.into_iter().map(|c| (c.key, c.shown)).collect(),
+                manglik: core::matchmaking::manglik(&schart(&c)).map(|x| Manglik {
+                    house: x.house,
+                    in_houses: x.in_houses,
+                    present: x.present,
+                    relief: x.benefic_relief.clone(),
+                }),
+                kemadruma,
+                kala_sarpa: fired_rule("kala_sarpa")?,
+                sade_sati_change: change.map(&date).unwrap_or_default(),
+                key_yogas: sel.key_yogas.iter().filter_map(|id| all.iter().find(|y| &y.id == id).cloned()).collect(),
+            })
+        }
+        _ => None,
     };
     let matching = match (&spec.partner, page("match")) {
         (Some(p), true) => Some(matching(&spec, p, aya, &schart)?),
@@ -915,6 +1018,7 @@ pub fn build(spec: Spec) -> Result<Report, String> {
         transit,
         matching,
         phal,
+        explain,
         spec,
     })
 }

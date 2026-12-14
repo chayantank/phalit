@@ -2,6 +2,36 @@
 
 All notable changes to Phalit are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.3.0
+
+Basic mode gets its own simple panchang, matching and chart; कुंडली समझें gains more of the chart and a place in
+PDF reports.
+
+### Added
+
+- **कुंडली समझें in reports:** the page is now an optional page in the report builder, in Hindi or English, with the
+  same selection as the app.
+- **कुंडली समझें:** Rahu and Ketu transits under "what is running now"; the date the next Sade Sati begins (or the
+  current one ends); the running dasha in plain words in Basic mode; a caution line under the lagna and Manglik when
+  the birth time is approximate or the sources conflict; Kemadruma explained from this chart's own houses.
+- **Present mode (desktop):** a "मुख्य तथ्य | समझें" toggle shows the page beside the chart.
+- **Home (phone):** in Astrologer mode, a समझें button on each recent chart opens it straight on that page.
+
+### Changed
+
+- **Basic mode:**
+  - a simple panchang: the running tithi, nakshatra and yoga with their end times, sunrise, sunset and Rahu kaal;
+  - simple matching: the score and verdict, the eight kootas, doshas and Manglik, without the technical tables;
+  - a plain chart without degrees.
+  - The birth form no longer shows the phone and e-mail fields, and the long-press menu has no call, WhatsApp or
+    report actions. Saved details are kept and appear again in Astrologer mode.
+- **कुंडली समझें:** the dasha card shows one reading per kind, for a shorter page.
+- On wide desktop screens, Basic mode's कुंडली समझें column keeps a readable width.
+
+### Fixed
+
+- The public test suite builds without the private screenshot harness.
+
 ## 1.2.0
 
 A simpler phone home, two modes for casual readers and astrologers, and a page that explains a chart in plain words.

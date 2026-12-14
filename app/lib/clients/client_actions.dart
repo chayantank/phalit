@@ -28,12 +28,15 @@ export 'client_page.dart' show ClientPage, openClientPage;
 enum ClientAction { call, whatsapp, email, report, resend, open, page, edit, pin, unpin, trash }
 
 /// The actions [c] allows: contact ones only with a phone or e-mail; resend only after a report; open only when the
-/// caller can open a chart.
+/// caller can open a chart. सामान्य has none of the contact or report ones (the client page stays); a chart's saved
+/// phone and e-mail stay as they are.
 List<ClientAction> clientActions(ChartRecord c, ChartDb db, {bool canOpen = true, bool page = true}) => [
-  if (phoneOf(c) != null) ...[ClientAction.call, ClientAction.whatsapp],
-  if (c.email?.isNotEmpty ?? false) ClientAction.email,
-  ClientAction.report,
-  if (db.reportsFor(c.id).isNotEmpty) ClientAction.resend,
+  if (modeShows(modeIn(db), ProOnly.clients)) ...[
+    if (phoneOf(c) != null) ...[ClientAction.call, ClientAction.whatsapp],
+    if (c.email?.isNotEmpty ?? false) ClientAction.email,
+    ClientAction.report,
+    if (db.reportsFor(c.id).isNotEmpty) ClientAction.resend,
+  ],
   if (canOpen) ClientAction.open,
   if (page) ClientAction.page,
   ClientAction.edit,
@@ -215,8 +218,8 @@ class ClientActionsSheet extends StatelessWidget {
 
     // the contact and report buttons: large, a label under each
     final quick = [
-      // no number yet: adding one is the first contact action (it opens the form)
-      if (phoneOf(c) == null) (ClientAction.edit, Icons.add_call, l.uxcAddPhone),
+      // no number yet: adding one is the first contact action (it opens the form); none in सामान्य
+      if (phoneOf(c) == null && modeShows(modeIn(db), ProOnly.clients)) (ClientAction.edit, Icons.add_call, l.uxcAddPhone),
       for (final a in acts)
         ?switch (a) {
           ClientAction.call => (a, Icons.call_outlined, l.uxcCall),
@@ -254,35 +257,37 @@ class ClientActionsSheet extends StatelessWidget {
                 ),
               ]),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.s),
-              child: Row(children: [
-                for (final (a, icon, label) in quick)
-                  Expanded(
-                    child: InkWell(
-                      key: ValueKey('clientAction ${a == ClientAction.edit ? 'addPhone' : a.name}'),
-                      borderRadius: BorderRadius.circular(Radii.panel),
-                      onTap: () => pick(a),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: Space.s),
-                        child: Column(children: [
-                          Container(
-                            width: 48,
-                            height: 48,
-                            decoration: BoxDecoration(color: tok.selection, shape: BoxShape.circle),
-                            child: Icon(icon, color: tok.accent),
-                          ),
-                          const SizedBox(height: Space.xs),
-                          Text(label, style: tt.labelMedium, textAlign: TextAlign.center, maxLines: 2),
-                        ]),
+            if (quick.isNotEmpty) ...[
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.s),
+                child: Row(children: [
+                  for (final (a, icon, label) in quick)
+                    Expanded(
+                      child: InkWell(
+                        key: ValueKey('clientAction ${a == ClientAction.edit ? 'addPhone' : a.name}'),
+                        borderRadius: BorderRadius.circular(Radii.panel),
+                        onTap: () => pick(a),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: Space.s),
+                          child: Column(children: [
+                            Container(
+                              width: 48,
+                              height: 48,
+                              decoration: BoxDecoration(color: tok.selection, shape: BoxShape.circle),
+                              child: Icon(icon, color: tok.accent),
+                            ),
+                            const SizedBox(height: Space.xs),
+                            Text(label, style: tt.labelMedium, textAlign: TextAlign.center, maxLines: 2),
+                          ]),
+                        ),
                       ),
                     ),
-                  ),
-                // never one huge button alone: up to four slots
-                for (var i = quick.length; i < 3; i++) const Spacer(),
-              ]),
-            ),
-            const Divider(height: Space.l),
+                  // never one huge button alone: up to four slots
+                  for (var i = quick.length; i < 3; i++) const Spacer(),
+                ]),
+              ),
+              const Divider(height: Space.l),
+            ],
             for (final a in acts) ...[
               if (a == ClientAction.trash)
                 for (final (icon, label, go) in extra)

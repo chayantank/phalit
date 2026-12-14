@@ -1,6 +1,8 @@
 /// Panchang for the civil date of the time cursor at a place: the five limbs with end times, sunrise
 /// and sunset, moonrise and moonset, Rahu kalam, Yamagandam, Gulika kalam, the planetary eighths of day and night, the
-/// 24 horas, month and year; with a natal chart, tara bala and chandra bala at the cursor.
+/// 24 horas, month and year; with a natal chart, tara bala and chandra bala at the cursor. [PanchangView.simple]
+/// (सामान्य): plain lines only, the tithi, nakshatra and yoga running at the cursor with their end times, sunrise,
+/// sunset and Rahu kaal.
 library;
 
 import 'dart:math' as math;
@@ -29,7 +31,11 @@ class PanchangView extends StatefulWidget {
     this.country,
     this.admin1,
     this.place,
+    this.simple = false,
   });
+
+  /// सामान्य: the plain lines, without the methods, horas, other kalams or tara and chandra bala.
+  final bool simple;
 
   final double lat, lon;
 
@@ -94,7 +100,9 @@ class _PanchangViewState extends State<PanchangView> {
           onChanged: (v) => setState(() => _month = v)),
     ]);
     final pad = scrollPad(context);
-    if (p == null) return ListView(padding: pad, children: [options, horaOption, ErrorState(error ?? '')]);
+    if (p == null) {
+      return ListView(padding: pad, children: [if (!widget.simple) ...[options, horaOption], ErrorState(error ?? '')]);
+    }
     // "06:30", or the full date and time when it falls on another civil day
     String at(rs.Moment m) => ymd(m) == dmy(DateTime.parse(p.date)) ? hm(m) : ymdhm(m);
     final day = PanelFrame(
@@ -262,6 +270,37 @@ class _PanchangViewState extends State<PanchangView> {
         ),
       ]),
     );
+    if (widget.simple) {
+      // the limb running at the cursor, "चतुर्दशी, कृष्ण पक्ष · 04:13 तक"
+      String running(List<rs.Limb> v, String Function(int i) name) {
+        final i = v.indexWhere((x) => cursorJd < x.end.jd);
+        final k = i < 0 ? v.length - 1 : i;
+        return '${name(k)} · ${l.bscUntil(at(v[k].end))}';
+      }
+      final rahu = p.kalas.where((k) => k.id == 'rahu_kalam').firstOrNull;
+      return ListView(padding: pad, children: [
+        where,
+        gap,
+        Align(
+          alignment: Alignment.topLeft,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: PanelFrame(
+              key: const ValueKey('panchangSimple'),
+              title: l.panchang,
+              child: KeyValueList([
+                (l.timeTithi, running(p.tithi, (i) => '${t.tithi(p.tithi[i].number)}, ${fromEn(t, G.paksha, p.paksha[i])}')),
+                (l.nakshatra, running(p.nakshatra, (i) => fromEn(t, G.nakshatra, p.nakshatra[i].name))),
+                (l.yoga, running(p.yoga, (i) => fromEn(t, G.yoga, p.yoga[i].name))),
+                (l.sunrise, at(p.sunrise)),
+                (l.sunset, at(p.sunset)),
+                if (rahu != null) (l.timeRahuKalam, span(rahu.start, rahu.end)),
+              ]),
+            ),
+          ),
+        ),
+      ]);
+    }
     return LayoutBuilder(
       builder: (context, box) => ListView(padding: pad, children: [
         where,

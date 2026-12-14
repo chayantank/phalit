@@ -145,6 +145,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   DoshaRow dco_decode_dosha_row(dynamic raw);
 
   @protected
+  ExplainCut dco_decode_explain_cut(dynamic raw);
+
+  @protected
+  ExplainSelection dco_decode_explain_selection(dynamic raw);
+
+  @protected
   double dco_decode_f_32(dynamic raw);
 
   @protected
@@ -251,6 +257,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<DoshaRow> dco_decode_list_dosha_row(dynamic raw);
+
+  @protected
+  List<ExplainCut> dco_decode_list_explain_cut(dynamic raw);
 
   @protected
   List<ImportItem> dco_decode_list_import_item(dynamic raw);
@@ -646,6 +655,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   DoshaRow sse_decode_dosha_row(SseDeserializer deserializer);
 
   @protected
+  ExplainCut sse_decode_explain_cut(SseDeserializer deserializer);
+
+  @protected
+  ExplainSelection sse_decode_explain_selection(SseDeserializer deserializer);
+
+  @protected
   double sse_decode_f_32(SseDeserializer deserializer);
 
   @protected
@@ -760,6 +775,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<DoshaRow> sse_decode_list_dosha_row(SseDeserializer deserializer);
+
+  @protected
+  List<ExplainCut> sse_decode_list_explain_cut(SseDeserializer deserializer);
 
   @protected
   List<ImportItem> sse_decode_list_import_item(SseDeserializer deserializer);
@@ -1197,6 +1215,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_dosha_row(DoshaRow self, SseSerializer serializer);
 
   @protected
+  void sse_encode_explain_cut(ExplainCut self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_explain_selection(
+    ExplainSelection self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_f_32(double self, SseSerializer serializer);
 
   @protected
@@ -1330,6 +1357,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_dosha_row(List<DoshaRow> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_explain_cut(
+    List<ExplainCut> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_import_item(

@@ -33,6 +33,8 @@ practising astrologers and students of Jyotish, and everything runs on your own 
 
 ## Features
 
+- **Two modes:** सामान्य (Basic) for reading your own and your family's charts in plain words, and ज्योतिषी (Astrologer) with every technical view
+- **कुंडली समझें:** a page that explains a chart in plain words, with the source of every statement, also as a PDF page
 - **Charts** in North, South and East Indian styles, with all sixteen divisional charts
 - **Dashas:** Vimshottari to five levels, and fourteen other systems
 - **Krishnamurti Paddhati:** cusps, significators, ruling planets and horary
@@ -49,7 +51,7 @@ The [full feature list](docs/FEATURES.md) describes every view, the chart symbol
 ## Screenshots
 
 <p align="center">
-  <img src="docs/images/phones.png" width="900" alt="Five Android phone screens: the home screen in English with recently opened charts; the chart screen in Hindi with the bottom bar; the Vimshottari dasha in English, drilled down to the running sub-period; the KP overview in English with ruling planets and the KP chart; and the More menu in Hindi listing reports, readings, KP, matchmaking, panchang, horary, vargas, strengths, Ashtakavarga, Jaimini and yogas.">
+  <img src="docs/images/phones.png" width="900" alt="Five Android phone screens: the first-run question in Hindi, Basic user or astrologer; the Basic home screen in Hindi with today's panchang, new chart, my charts, matching and recent charts; the कुंडली समझें page in Hindi explaining the lagna and Moon sign with their sources; the Basic chart screen in Hindi without degrees; and the Astrologer chart screen in English with degrees, vargas and the full bottom bar.">
 </p>
 
 <table>

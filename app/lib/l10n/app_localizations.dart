@@ -5098,7 +5098,7 @@ abstract class L {
   /// No description provided for @reportPage.
   ///
   /// In en, this message translates to:
-  /// **'{id, select, cover{Cover} birth{Birth particulars} charts{Lagna + Navamsa} chandra{Chandra kundli} bhava_chalit{Bhava Chalit} positions{Graha spasht} positions_lords{Positions with lords} avakhada{Avakhada chakra} panchang{Panchang at birth} vargas{Shodashvarga (16)} shadbala{Shadbala} ashtakavarga{Ashtakavarga} dasha_current{Running dasha} dasha_table{Vimshottari (2 levels)} kp{KP cusps and significators} transit{Transits today} yogas_key{Key yogas} yogas{All yogas with sources} phal{Readings (phal)} match{Match (Ashtakoota)} notes{Notes} provenance{How it was computed} other{{id}}}'**
+  /// **'{id, select, cover{Cover} birth{Birth particulars} charts{Lagna + Navamsa} chandra{Chandra kundli} bhava_chalit{Bhava Chalit} positions{Graha spasht} positions_lords{Positions with lords} avakhada{Avakhada chakra} panchang{Panchang at birth} vargas{Shodashvarga (16)} shadbala{Shadbala} ashtakavarga{Ashtakavarga} dasha_current{Running dasha} dasha_table{Vimshottari (2 levels)} kp{KP cusps and significators} transit{Transits today} yogas_key{Key yogas} yogas{All yogas with sources} phal{Readings (phal)} explain{Understand the kundli} match{Match (Ashtakoota)} notes{Notes} provenance{How it was computed} other{{id}}}'**
   String reportPage(String id);
 
   /// No description provided for @reportPages.
@@ -8290,6 +8290,66 @@ abstract class L {
   /// In en, this message translates to:
   /// **'KP questions are in {mode} mode'**
   String rfKpInPro(String mode);
+
+  /// Explain page follow-ups (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'The birth time is uncertain; what depends on the lagna may change.'**
+  String get exfUncertainTime;
+
+  /// Explain page follow-ups (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'From the Moon: the 2nd (house {h2}) holds {p2}; the 12th (house {h12}) holds {p12}.'**
+  String exfKemaHouses(int h2, String p2, int h12, String p12);
+
+  /// Explain page follow-ups (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'none of Mars to Saturn'**
+  String get exfKemaNone;
+
+  /// Explain page follow-ups (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'{antar} sub-period in the {maha} major period'**
+  String exfDashaPlain(String maha, String antar);
+
+  /// Explain page follow-ups (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'{maha} major period'**
+  String exfDashaMaha(String maha);
+
+  /// Explain page follow-ups (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'The next Sade Sati begins on {date}'**
+  String exfSadeSatiNext(String date);
+
+  /// Explain page follow-ups (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'This Sade Sati ends on {date}'**
+  String exfSadeSatiEnds(String date);
+
+  /// Explain page follow-ups (कुंडली समझें)
+  ///
+  /// In en, this message translates to:
+  /// **'From the Moon, neither the 2nd (house {h2}) nor the 12th (house {h12}) holds any planet from Mars to Saturn.'**
+  String exfKemaEmpty(int h2, int h12);
+
+  /// Basic panchang: a limb's end time, after its name
+  ///
+  /// In en, this message translates to:
+  /// **'until {time}'**
+  String bscUntil(String time);
+
+  /// Basic matching: the closing line under the result
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t decide a marriage on guna matching alone.'**
+  String get bscMatchNotAlone;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

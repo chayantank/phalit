@@ -228,7 +228,7 @@ class ChartPanel extends StatelessWidget {
   const ChartPanel(this.f, {super.key, this.d1Only = false});
   final Focused f;
 
-  /// D1 alone, no varga picker (सामान्य mode).
+  /// D1 alone, no varga picker, no degrees (सामान्य mode).
   final bool d1Only;
 
   @override
@@ -249,7 +249,7 @@ class ChartPanel extends StatelessWidget {
           picks: d1Only ? const [] : vargaPicks(context, f, set),
           onCycle: d1Only ? null : vargaCycle(f, n, set),
           actions: [?(inTitle ? legend : null)],
-          child: _chartPage(context, f, n, legend: !inTitle),
+          child: _chartPage(context, f, n, legend: !inTitle, plain: d1Only),
         );
       },
     );
@@ -267,8 +267,10 @@ Widget? _legend(Focused f, int n) => f.view == null || (n != 1 && n != bhavaChal
       );
 
 /// Chart [n] of [f] with its legend (unless in the title) and caption under it; [zoom]: pinch-zoomable (the pager's
-/// page, whose title bar shows only "D9": the caption names the chart).
-Widget _chartPage(BuildContext context, Focused f, int n, {bool legend = true, ValueChanged<bool>? zoom}) {
+/// page, whose title bar shows only "D9": the caption names the chart). [plain] (सामान्य): no degrees, and the caption
+/// only the lagna's sign.
+Widget _chartPage(BuildContext context, Focused f, int n,
+    {bool legend = true, ValueChanged<bool>? zoom, bool plain = false}) {
   final l = L.of(context);
   final t = Terms.of(context);
   final c = f.chart;
@@ -281,6 +283,8 @@ Widget _chartPage(BuildContext context, Focused f, int n, {bool legend = true, V
       ? const <String>[]
       : zoom != null
       ? [if (n == bhavaChalit) l.shellChalitCaption]
+      : plain
+      ? ['${t.planet('lagna')} ${t.sign(v.asc.sign)}']
       : [
           if (n == bhavaChalit) l.shellChalitCaption,
           signDms(t, v.asc.lon, seconds: false),
@@ -293,7 +297,7 @@ Widget _chartPage(BuildContext context, Focused f, int n, {bool legend = true, V
             _ => l.styleEast,
           },
         ];
-  final chart = _chart(context, f, n, onTap: f.onHit == null ? null : (h) => f.onHit!(f,
+  final chart = _chart(context, f, n, degrees: !plain, onTap: f.onHit == null ? null : (h) => f.onHit!(f,
       ChartHit(house: h.house, sign: h.sign, body: h.body, isOverlay: h.isOverlay, varga: n)));
   return _chartOver(zoom == null ? chart : _Zoom(onZoom: zoom, child: chart), [
     if (lg != null)
@@ -362,7 +366,7 @@ class ChartPager extends StatefulWidget {
   const ChartPager(this.f, {super.key, this.pinned = const [], this.onPin, this.d1Only = false});
   final Focused f;
 
-  /// D1 alone, no pages or tabs (सामान्य mode).
+  /// D1 alone, no pages or tabs, no degrees (सामान्य mode).
   final bool d1Only;
   final List<int> pinned;
   final ValueChanged<List<int>>? onPin;
@@ -485,7 +489,8 @@ class _ChartPagerState extends State<ChartPager> {
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(Space.m),
-                        child: _chartPage(context, widget.f, pages[i], zoom: (z) => setState(() => _zoomed = z)),
+                        child: _chartPage(context, widget.f, pages[i], plain: widget.d1Only,
+                            zoom: (z) => setState(() => _zoomed = z)),
                       ),
                     ),
                   ),
@@ -527,10 +532,11 @@ class _RenderMeasure extends RenderProxyBox {
 }
 
 /// The planets in one line under the phone's chart: each one's glyph in its colour, sign and degree; it scrolls
-/// sideways, and a tap opens that planet in the Inspector.
+/// sideways, and a tap opens that planet in the Inspector. [plain] (सामान्य): the planet's full name and its sign.
 class PlanetStrip extends StatelessWidget {
-  const PlanetStrip(this.f, {super.key});
+  const PlanetStrip(this.f, {super.key, this.plain = false});
   final Focused f;
+  final bool plain;
 
   /// Its height at the text size (the shell pins it at this extent).
   static double extent(BuildContext context) =>
@@ -560,15 +566,15 @@ class PlanetStrip extends StatelessWidget {
                   TextSpan(
                     children: [
                       TextSpan(
-                        text: t.planetAbbr(r.name),
+                        text: plain ? t.planet(r.name) : t.planetAbbr(r.name),
                         style: TextStyle(color: planetColor(context, r.name), fontWeight: FontWeight.w700),
                       ),
                       if (r.retro) TextSpan(text: '℞', style: TextStyle(color: tok.muted)),
-                      TextSpan(text: ' ${signDms(t, r.lon, seconds: false)}'),
+                      TextSpan(text: ' ${plain ? t.sign(r.sign) : signDms(t, r.lon, seconds: false)}'),
                     ],
                   ),
                   style: tt.bodySmall!.merge(tabular),
-                  semanticsLabel: '${t.planet(r.name)} ${t.sign(r.sign)} ${dms(r.lon % 30, seconds: false)}',
+                  semanticsLabel: '${t.planet(r.name)} ${t.sign(r.sign)}${plain ? '' : ' ${dms(r.lon % 30, seconds: false)}'}',
                 ),
               ),
             ),
@@ -600,7 +606,8 @@ Widget _chartOver(Widget chart, List<Widget> below) => LayoutBuilder(
 );
 
 /// D[n] of [f] (its own positions for D1; the Bhava Chalit chart for [bhavaChalit]), or why it cannot be drawn.
-Widget _chart(BuildContext context, Focused f, int n, {ValueChanged<ChartHit>? onTap, Focused? overlay}) {
+Widget _chart(BuildContext context, Focused f, int n,
+    {ValueChanged<ChartHit>? onTap, Focused? overlay, bool degrees = true}) {
   if (f.view == null) return ErrorState(f.error!);
   final t = Terms.of(context);
   final lons = [for (final r in f.rows) r.lon];
@@ -641,8 +648,9 @@ Widget _chart(BuildContext context, Focused f, int n, {ValueChanged<ChartHit>? o
         selectedHouse: f.selected?.house,
         overlay: overlay?.view == null ? null : [for (final r in overlay!.rows.skip(1)) r.lon],
         hover: hoveredPlanet,
-        tooltip: n == 1 ? (id) => planetTip(context, f, id) : null,
+        tooltip: n == 1 && degrees ? (id) => planetTip(context, f, id) : null,
         aspects: n == 1,
+        degrees: degrees,
       ),
     );
   } catch (e) {

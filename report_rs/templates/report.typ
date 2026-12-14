@@ -295,6 +295,158 @@
     }
   },
 
+  // The app's कुंडली समझें as a client reads it: the readings report_rs picked (phal::select, the app's own cut),
+  // the doshas, the key yogas, what runs now and the life areas; no technical lines, each reading with its source.
+  explain: () => {
+    let x = d.explain
+    let txt(r) = if lang == "hi" and r.text_hi != "" { r.text_hi } else { r.text }
+    let grp(f) = x.groups.find(f)
+    let cap(s) = if s == "" { s } else { upper(s.first()) + s.slice(s.first().len()) }
+    let until(date) = L("xp_until").replace("{date}", date)
+    // Devanagari matras need more room between lines set apart
+    let gap = if lang == "en" { 4pt } else { 6.5pt }
+    let small(cs) = text(size: 7pt, fill: luma(90), cs.join(" · "))
+    let src(cs) = if cs.len() > 0 { block(above: gap, below: 0pt, small(cs)) }
+    // a reading and its sources in small print under it, as on the Readings page
+    let one(r) = block(above: if lang == "en" { 7pt } else { 8pt }, below: 0pt,
+      [#txt(r)#if r.sources.len() > 0 [ \ #small(r.sources)]])
+    let reads(key) = for r in x.shown.at(key) { one(r) }
+    let line(body) = block(above: gap, below: 0pt, body)
+    let sub(title) = block(sticky: true, above: 14pt, below: gap, text(weight: "bold", size: 10.5pt, fill: accent, title))
+    let tone(t) = if bw { black } else if t == "good" { rgb("#1E6B3A") } else if t == "warn" { rgb("#B45309") } else { luma(80) }
+    let tag(s, t) = box(inset: (x: 4pt, y: 1.5pt), outset: (y: 1pt), radius: 2pt, stroke: 0.5pt + tone(t),
+      text(size: 7.5pt, weight: "bold", fill: tone(t), s))
+    // an item's heading: a grey label, the value in bold, a status tag
+    let head(label, value, t: none) = block(sticky: true, above: if lang == "en" { 9pt } else { 11pt }, below: 0pt, {
+      if label != "" { text(fill: luma(90), label); h(6pt) }
+      strong(value)
+      if t != none { h(6pt); tag(..t) }
+    })
+    let caution = if x.uncertain {
+      block(above: 5pt, below: 0pt, inset: (x: 6pt, y: 4pt), radius: 2pt, stroke: 0.5pt + tone("warn"),
+        text(size: 8.5pt, fill: tone("warn"), L("xp_uncertain")))
+    }
+    let (present, absent) = ((L("xp_present"), "warn"), (L("xp_absent"), "good"))
+
+    section(L("xp_title"))
+    set par(justify: lang == "en")
+
+    // 1. who you are
+    sub(L("xp_who"))
+    let lagna = grp(g => g.kind == "lagna")
+    if lagna != none { head(term("lagna"), rashi(lagna.sign)); caution; reads("lagna") }
+    let moon-g = grp(g => g.kind == "planet" and g.planet == "moon")
+    if moon-g != none { head(L("moon_sign"), rashi(moon-g.sign)); reads("moon") }
+    let nk = grp(g => g.kind == "nakshatra")
+    if nk != none { head(L("nakshatra"), nak(nk.nakshatra) + " (" + L("pada") + " " + str(nk.pada) + ")"); reads("nakshatra") }
+
+    // 2. the running dasha, in plain words
+    sub(dated(L("xp_dasha")))
+    let maha = grp(g => g.kind == "maha")
+    let antar = grp(g => g.kind == "antar" and g.current)
+    let next = grp(g => g.kind == "antar" and not g.current)
+    let plain = if maha == none { L("xp_outside") } else if antar == none { L("xp_maha_plain").replace("{maha}", graha(maha.planet)) }
+      else { L("xp_dasha_plain").replace("{maha}", graha(maha.planet)).replace("{antar}", graha(antar.planet)) }
+    block(above: gap, below: 2pt, text(size: 11pt, weight: "bold", plain))
+    if maha != none {
+      line(level("maha") + ": " + graha(maha.planet) + " · " + until(maha.end))
+      if antar != none { line(level("antar") + ": " + graha(antar.planet) + " · " + until(antar.end)) }
+      head(level("maha"), graha(maha.planet)); reads("maha")
+      if antar != none { head(level("antar"), graha(maha.planet) + " › " + graha(antar.planet)); reads("antar") }
+      if next != none {
+        head("", L("xp_next").replace("{date}", next.start).replace("{chain}", graha(next.maha) + " › " + graha(next.planet)))
+        reads("next")
+      }
+    }
+
+    // 3. doshas, the ones present first
+    let rows = ()
+    let m = x.manglik
+    rows.push((m != none and m.present, {
+      let t = if m == none or not m.in_houses { absent } else if m.present { present } else { (L("xp_relieved"), "good") }
+      head("", L("manglik"), t: t)
+      line(cap(if m == none { L("xp_no_mars") } else if m.present { L("manglik_yes").replace("{h}", str(m.house)) }
+        else if m.in_houses { L("manglik_relieved").replace("{h}", str(m.house)).replace("{p}", m.relief.map(graha).join(", ")) }
+        else { L("manglik_no").replace("{h}", str(m.house)) }))
+      caution
+      if m != none and m.present { line(L("xp_manglik_match")) }
+      src((L("book_bphs") + " 80.47",))
+    }))
+    let k = x.kemadruma
+    rows.push((k.on and not k.broken, {
+      head("", k.rule.name, t: if not k.on { absent } else if k.broken { (L("xp_cancelled"), "good") } else { present })
+      let side(ps) = if ps.len() == 0 { L("xp_kema_none") } else { ps.map(graha).join(", ") }
+      line(if k.p2.len() == 0 and k.p12.len() == 0 { L("xp_kema_empty").replace("{h2}", str(k.h2)).replace("{h12}", str(k.h12)) }
+        else { L("xp_kema_houses").replace("{h2}", str(k.h2)).replace("{p2}", side(k.p2)).replace("{h12}", str(k.h12)).replace("{p12}", side(k.p12)) })
+      line(text(size: 8.5pt, fill: luma(70), k.rule.text))
+      if k.bhanga != none { line(L("xp_cancellation") + ": " + k.bhanga.text) }
+      src(k.rule.sources + if k.bhanga != none { k.bhanga.sources } else { () })
+    }))
+    let (ks-on, ks) = x.kala_sarpa
+    rows.push((ks-on, {
+      head("", ks.name, t: if ks-on { (L("xp_present"), "neutral") } else { absent })
+      line(text(size: 8.5pt, style: "italic", fill: luma(80), L("xp_modern_belief")))
+      line(ks.text)
+      src(ks.sources)
+    }))
+    let sat = grp(g => g.kind == "gochar" and g.planet == "saturn")
+    if sat != none {
+      let phase = ("12": 1, "1": 2, "2": 3).at(str(sat.house), default: none)
+      let dhaiya = sat.house in (4, 8)
+      let at = L("xp_from_moon").replace("{planet}", graha("saturn")).replace("{house}", str(sat.house)).replace("{sign}", rashi(sat.sign))
+      rows.push((phase != none or dhaiya, {
+        head("", L("xp_sade_sati") + " / " + L("xp_dhaiya"), t: if phase != none or dhaiya { present } else { absent })
+        line(if phase != none { L("xp_ss" + str(phase)) } else if dhaiya { L("xp_dhaiya") + ": " + at } else { at })
+        if phase != none or dhaiya { line(at + if sat.end != "" { " · " + until(sat.end) }) }
+        if x.sade_sati_change != "" {
+          line(L(if phase == none { "xp_ss_next" } else { "xp_ss_ends" }).replace("{date}", x.sade_sati_change))
+        }
+        reads("sadesati")
+      }))
+    }
+    sub(L("xp_doshas"))
+    if not rows.any(r => r.at(0)) { line(L("xp_no_dosha")) }
+    for r in rows.filter(r => r.at(0)) + rows.filter(r => not r.at(0)) { r.at(1) }
+
+    // 4. key yogas
+    sub(L("key_yogas"))
+    if x.key_yogas.len() == 0 { line(L("xp_no_yoga")) }
+    for y in x.key_yogas {
+      head("", y.name, t: if not y.classical { (L("xp_modern"), "neutral") })
+      line(text(size: 8.5pt, fill: luma(70), y.text))
+      src(y.sources)
+    }
+
+    // 5. what runs now: the dasha to its next change, the slow transits from the Moon
+    sub(dated(L("xp_now")))
+    if maha != none { line(plain + " · " + until(if antar != none { antar.end } else { maha.end })) }
+    for p in ("saturn", "jupiter", "rahu", "ketu") {
+      let g = grp(g => g.kind == "gochar" and g.planet == p)
+      if g != none {
+        head("", L("xp_from_moon").replace("{planet}", graha(p)).replace("{house}", str(g.house)).replace("{sign}", rashi(g.sign))
+          + if g.end != "" { " · " + until(g.end) })
+        reads("gochar_" + p)
+      }
+    }
+
+    // 6. the life areas, each in turn (the app shows one at a time)
+    sub(L("xp_areas"))
+    for a in ("nature", "career", "wealth", "family", "health", "education", "fortune") {
+      head("", L("xp_area_" + a))
+      let rs = x.shown.at("area_" + a)
+      if rs.len() == 0 { line(text(fill: luma(90), L("phal_none"))) }
+      for r in rs { one(r) }
+      if a == "health" { block(above: 8pt, below: 0pt, strong(L("xp_health_note"))) }
+    }
+
+    v(10pt)
+    block(breakable: false, stroke: (top: 0.4pt + luma(170)), inset: (top: 6pt), width: 100%, {
+      text(size: 8pt, fill: luma(70), L("xp_disclaimer"))
+      let drafts = x.shown.values().flatten().any(r => r.hi_draft)
+      if lang == "hi" and d.spec.draft_notice and drafts { linebreak(); text(size: 8pt, fill: luma(70), L("phal_draft_note")) }
+    })
+  },
+
   match: () => {
     let m = d.match
     let p = d.spec.partner

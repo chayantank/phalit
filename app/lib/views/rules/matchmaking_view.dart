@@ -9,6 +9,10 @@ import 'labels.dart';
 
 const ayanamsas = ['lahiri', 'kp_new', 'kp_old'];
 
+/// K1–K8: a plain line per koota for सामान्य's matching, by koota id ('varna' … 'nadi'). Empty until the reviewed
+/// texts land (each re-says its cited table entry, MC 6.x); the row shows its line when set.
+const kootaLines = <String, ({String en, String hi})>{};
+
 /// The partner for a match: a type-ahead over the chart database (`charts`: id -> name), for the shell's match pane.
 class MatchPartnerPicker extends StatelessWidget {
   const MatchPartnerPicker({super.key, required this.charts, required this.value, required this.onChanged});
@@ -57,8 +61,12 @@ class MatchmakingScreen extends StatefulWidget {
     this.groomChart,
     this.brideChart,
     this.top,
+    this.simple = false,
   });
   final Birth groom, bride;
+
+  /// सामान्य: [MatchmakingView.simple], and no ayanamsa choice (Lahiri).
+  final bool simple;
   final String? groomName, brideName;
   /// The two D1 charts as drawn (the shell's chart widget), or none.
   final Widget? groomChart, brideChart;
@@ -104,19 +112,22 @@ class _MatchmakingScreenState extends State<MatchmakingScreen> {
               label: Text(l.rulesSwap),
             ),
           ],
-          OptionChip(label: l.ayanamsa, value: _aya, items: {for (final a in ayanamsas) a: optionLabel(l, a)},
-              onChanged: (v) => _update(() => _aya = v)),
+          if (!widget.simple)
+            OptionChip(label: l.ayanamsa, value: _aya, items: {for (final a in ayanamsas) a: optionLabel(l, a)},
+                onChanged: (v) => _update(() => _aya = v)),
         ]),
       );
     final header = widget.top == null
         ? names
+        : widget.simple
+        ? widget.top!
         : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [widget.top!, names]);
     return FutureBuilder<MatchView>(
       future: _match,
       builder: (context, s) => Stack(fit: StackFit.expand, children: [
         if (s.hasData && !s.hasError)
           MatchmakingView(match: s.data!, groomName: gName, brideName: bName, groomChart: gChart, brideChart: bChart,
-              header: header)
+              header: header, simple: widget.simple)
         else
           ListView(children: [
             header,
@@ -150,8 +161,13 @@ class MatchmakingView extends StatelessWidget {
     this.groomChart,
     this.brideChart,
     this.header,
+    this.simple = false,
   });
   final MatchView match;
+
+  /// सामान्य: the score and verdict, the 8 kootas as plain lines ([kootaLines]), the doshas that stand and their
+  /// cancellations, Manglik for both, and a closing line; no koota values, source notes or dashakoota.
+  final bool simple;
   final String? groomName, brideName;
   final Widget? groomChart, brideChart;
 
@@ -319,6 +335,46 @@ class MatchmakingView extends StatelessWidget {
         if (m.doshas.any((d) => d.cancellation != null)) caption(context, l.rulesCancelNote),
       ]),
     );
+
+    if (simple) {
+      final hi = Localizations.localeOf(context).languageCode == 'hi';
+      final plainKootas = PanelFrame(
+        key: const ValueKey('kootasSimple'),
+        title: l.rulesAshtakoota,
+        padding: EdgeInsets.zero,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          for (final k in m.kootas)
+            kootaRow(l.rulesKoota(k.id), switch (kootaLines[k.id]) { final x? => hi ? x.hi : x.en, null => '' },
+                '${pts(k.points)}/${pts(k.max)}', doshaOf(k.id)),
+          kootaRow(l.rulesTotal, '', '${pts(m.total)}/36', null, strong: true),
+        ]),
+      );
+      final manglikPlain = PanelFrame(
+        title: l.v102dManglik,
+        child: KeyValueList([(g, tagged(manglik(m.groomManglik))), (b, tagged(manglik(m.brideManglik)))]),
+      );
+      return ColoredBox(
+        color: context.tokens.canvas,
+        child: SelectionArea(
+          child: ListView(padding: scrollPad(context), children: [
+            ?header,
+            Align(
+              alignment: Alignment.topLeft,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: stack([
+                  hero,
+                  plainKootas,
+                  doshas,
+                  manglikPlain,
+                  Notice(l.bscMatchNotAlone, tone: Tone.neutral),
+                ]),
+              ),
+            ),
+          ]),
+        ),
+      );
+    }
 
     final manglikPanel = PanelFrame(
       title: l.rulesManglik,

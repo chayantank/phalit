@@ -7,7 +7,7 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `all_rules`, `gloss`, `house_list`, `involved`, `item`, `jd`, `load`, `planet_name`, `schart_jd`, `schart`, `to_json`, `token`
+// These functions are ignored because they are not marked as `pub`: `all_rules`, `from_rs`, `gloss`, `house_list`, `involved`, `item`, `jd`, `load`, `planet_name`, `schart_jd`, `schart`, `to_json`, `to_rs`, `token`
 
 /// Every shipped rule with its status for this birth (the chart's ayanamsa and node, whole-sign houses, CRC sunrise:
 /// the engine's rule chart). Fired, not fired, not computable (with the reason) and "needs" (engine lacks a primitive).
@@ -37,6 +37,31 @@ Future<List<PhalGroup>> chartPhal({
   year: year,
   summary: summary,
 );
+
+/// The page's readings and key yogas from `full` (chart_phal without a summary) and the chart's rules: the sensitive
+/// and child-sex filter, then two of each kind (one on the dasha card), the life areas, the yoga allow-list.
+ExplainSelection explainSelect({
+  required List<PhalGroup> full,
+  required List<RuleItem> rules,
+  required bool sensitive,
+}) => RustLib.instance.api.crateApiRulesExplainSelect(
+  full: full,
+  rules: rules,
+  sensitive: sensitive,
+);
+
+/// Whether the page may show `r` (report_rs::phal::showable): never a child's sex; sensitive and longevity readings
+/// only with `sensitive`.
+bool phalShowable({required PhalReading r, required bool sensitive}) =>
+    RustLib.instance.api.crateApiRulesPhalShowable(r: r, sensitive: sensitive);
+
+/// The first `n` of each kind (report_rs::phal::per_kind): their indices in `rs`.
+Uint32List phalPerKind({required List<PhalReading> rs, required int n}) =>
+    RustLib.instance.api.crateApiRulesPhalPerKind(rs: rs, n: n);
+
+/// The key yogas the page lists when present, in order (report_rs::phal::KEY_YOGAS).
+List<String> explainKeyYogas() =>
+    RustLib.instance.api.crateApiRulesExplainKeyYogas();
 
 /// Ashtakoota (MC 6.21-34), doshas with cancellations (scores unchanged), Manglik (BPHS 80.47-49) and Dashakoota
 /// (Kalaprakasika ch. XIII). Vashya and yoni use the classical tables; modern tables are not encoded.
@@ -221,6 +246,53 @@ class DoshaRow {
           runtimeType == other.runtimeType &&
           dosha == other.dosha &&
           cancellation == other.cancellation;
+}
+
+/// One slot of the page: the readings shown and every showable one (the "+n more" sheet). report_rs::phal::Selection.
+class ExplainCut {
+  final String key;
+  final List<PhalReading> shown;
+  final List<PhalReading> all;
+
+  const ExplainCut({required this.key, required this.shown, required this.all});
+
+  @override
+  int get hashCode => key.hashCode ^ shown.hashCode ^ all.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ExplainCut &&
+          runtimeType == other.runtimeType &&
+          key == other.key &&
+          shown == other.shown &&
+          all == other.all;
+}
+
+/// What the page shows (report_rs::phal::select): `cuts` by slot ("lagna", "moon", "nakshatra", "maha", "antar",
+/// "next", "sadesati", `gochar_PLANET`, `area_ID`), the key yogas' ids, and how many yogas may be listed.
+class ExplainSelection {
+  final List<ExplainCut> cuts;
+  final List<String> keyYogas;
+  final int yogas;
+
+  const ExplainSelection({
+    required this.cuts,
+    required this.keyYogas,
+    required this.yogas,
+  });
+
+  @override
+  int get hashCode => cuts.hashCode ^ keyYogas.hashCode ^ yogas.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ExplainSelection &&
+          runtimeType == other.runtimeType &&
+          cuts == other.cuts &&
+          keyYogas == other.keyYogas &&
+          yogas == other.yogas;
 }
 
 class KootaRow {

@@ -52,6 +52,8 @@ pub struct ReportSpec {
     pub birth_local: String,
     pub place: String,
     pub sex: Option<String>,
+    /// The birth time's accuracy grade (AA, A, B, C, DD): C and DD print the Explain page's caution.
+    pub accuracy: Option<String>,
     pub jd_ut: f64,
     pub lat: f64,
     pub lon: f64,
@@ -167,6 +169,7 @@ fn build(s: ReportSpec) -> Result<report_rs::Report, String> {
         birth_local: s.birth_local,
         place: s.place,
         sex: s.sex,
+        accuracy: s.accuracy,
         jd_ut: s.jd_ut,
         lat: s.lat,
         lon: s.lon,

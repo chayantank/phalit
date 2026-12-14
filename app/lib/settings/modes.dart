@@ -60,10 +60,11 @@ bool modeShows(AppMode mode, Object x) =>
       _ => false,
     };
 
-/// सामान्य's desktop layouts (fixed): the birth chart over the running dasha beside कुंडली समझें; the others as their
-/// defaults.
-List<PaneCol> basicLayout(Preset p) =>
-    p == Preset.natal ? [PaneCol([ViewId.chart, ViewId.running], 45), PaneCol([ViewId.explain], 55)] : defaultLayout(p);
+/// सामान्य's desktop layouts (fixed): the birth chart over the running dasha beside कुंडली समझें (no wider than its
+/// 760 px text column and padding: a wide screen gives the rest to the chart); the others as their defaults.
+List<PaneCol> basicLayout(Preset p) => p == Preset.natal
+    ? [PaneCol([ViewId.chart, ViewId.running], 45), PaneCol([ViewId.explain], 55, 0, 800)]
+    : defaultLayout(p);
 
 String modeName(L l, AppMode m) => m == AppMode.basic ? l.modeBasic : l.modePro;
 

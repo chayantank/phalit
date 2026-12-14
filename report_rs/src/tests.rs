@@ -1113,3 +1113,326 @@ fn time_reports() {
         }
     }
 }
+
+// --- The Explain page ------------------------------------------------------------------------------------------------
+
+fn reading(id: &str, topic: &str, tone: &str, text: &str) -> phal::Reading {
+    phal::Reading {
+        id: id.into(),
+        topic: topic.into(),
+        text: text.into(),
+        text_hi: String::new(),
+        hi_draft: true,
+        sensitive: false,
+        sources: vec![],
+        tone: tone.into(),
+        tier: "primary".into(),
+        reason: String::new(),
+        reason_hi: String::new(),
+    }
+}
+
+/// The selection the app's page and the report share: the filter first, then the cuts, the areas without what the
+/// first section shows, the yoga allow-list.
+#[test]
+fn explain_selection_filters_then_cuts() {
+    let r = |id: &str, topic: &str, tone: &str| reading(id, topic, tone, &format!("Text {id}"));
+    let sens = |mut x: phal::Reading| {
+        x.sensitive = true;
+        x
+    };
+    let g = |kind: &'static str, planet: &str, current: bool, readings: Vec<phal::Reading>| phal::Group {
+        kind,
+        planet: planet.into(),
+        current,
+        readings,
+        ..Default::default()
+    };
+    let groups = vec![
+        g(
+            "lagna",
+            "",
+            false,
+            vec![
+                sens(r("l_s", "personality", "neutral")),
+                reading("l_son", "children", "neutral", "The birth of a son."),
+                r("l1", "personality", "neutral"),
+                r("l2", "career", "neutral"),
+                r("l3", "career", "neutral"),
+                r("l4", "wealth", "favourable"),
+            ],
+        ),
+        g(
+            "planet",
+            "moon",
+            false,
+            vec![r("phal_gb_moon_1", "personality", "neutral"), r("phal_gr_moon_x", "home", "neutral")],
+        ),
+        g(
+            "house",
+            "mars",
+            false,
+            vec![
+                r("h1", "longevity", "challenging"),
+                r("h2", "career", "challenging"),
+                r("h3", "career", "favourable"),
+                r("h4", "career", "neutral"),
+            ],
+        ),
+        g(
+            "maha",
+            "saturn",
+            false,
+            vec![r("m1", "general", "neutral"), r("m2", "general", "neutral"), r("m3", "general", "timing")],
+        ),
+        g("antar", "venus", true, vec![r("a1", "general", "favourable"), r("a2", "general", "favourable")]),
+        g("antar", "sun", false, vec![r("n1", "general", "neutral"), r("n2", "general", "neutral")]),
+        g(
+            "gochar",
+            "saturn",
+            false,
+            vec![
+                r("phal_go_saturn_sadesati", "transit", "challenging"),
+                r("phal_go_saturn_1", "transit", "challenging"),
+            ],
+        ),
+    ];
+    let cut = |s: &phal::Selection, k: &str| -> (Vec<String>, Vec<String>) {
+        let c = s.cuts.iter().find(|c| c.key == k).unwrap();
+        (c.shown.iter().map(|x| x.id.clone()).collect(), c.all.iter().map(|x| x.id.clone()).collect())
+    };
+    let s = phal::select(&groups, &[("gajakesari", false), ("sasa", true), ("hamsa", false), ("other", true)], false);
+    assert_eq!(
+        cut(&s, "lagna"),
+        (vec!["l1".into(), "l2".into(), "l4".into()], vec!["l1".into(), "l2".into(), "l3".into(), "l4".into()])
+    );
+    assert_eq!(cut(&s, "moon").1, vec!["phal_gr_moon_x".to_string()], "the Moon's sign readings only");
+    assert_eq!(cut(&s, "maha").0, vec!["m1".to_string(), "m3".into()], "one of each kind on the dasha card");
+    assert_eq!(cut(&s, "antar").0, vec!["a1".to_string()]);
+    assert_eq!(cut(&s, "next").0, vec!["n1".to_string()]);
+    assert_eq!(cut(&s, "sadesati").0, vec!["phal_go_saturn_sadesati".to_string()]);
+    assert_eq!(cut(&s, "gochar_saturn").0, vec!["phal_go_saturn_1".to_string()]);
+    assert!(cut(&s, "gochar_rahu").1.is_empty(), "every slot is there, empty without its heading");
+    // career: the lagna's l3 (not shown above) and the house's, the longevity one left out; sorted by kind
+    assert_eq!(cut(&s, "area_career").0, vec!["l3".to_string(), "h4".into(), "h3".into(), "h2".into()]);
+    assert!(cut(&s, "area_nature").1.iter().all(|x| x != "l1"), "shown in the first section");
+    assert_eq!(s.cuts.iter().filter(|c| c.key.starts_with("area_")).count(), phal::AREAS.len());
+    assert_eq!(s.key_yogas, vec!["hamsa".to_string(), "gajakesari".into()], "allow-list order, never sensitive");
+    assert_eq!(s.yogas, 2);
+    // with sensitive: sensitive and longevity readings, never a child's sex
+    let s = phal::select(&groups, &[("sasa", true)], true);
+    assert_eq!(cut(&s, "lagna").1[0], "l_s");
+    assert!(!cut(&s, "lagna").1.contains(&"l_son".to_string()));
+    assert!(s.key_yogas.is_empty() && s.yogas == 1);
+    // the guard: whole words in English, the Hindi words anywhere
+    let ok = |en: &str, hi: &str| {
+        let mut x = r("x", "career", "neutral");
+        (x.text, x.text_hi) = (en.into(), hi.into());
+        phal::showable(&x, true)
+    };
+    assert!(!ok("Daughters are indicated.", "") && !ok("x", "धन और पुत्र-प्राप्ति") && !ok("SONS", ""));
+    assert!(ok("A person of reason and sound judgement.", "कन्या लग्न") && ok("Sonorous voice; parsons", ""));
+}
+
+fn explain_spec(lang: &str) -> Spec {
+    let mut s = spec("brief", lang);
+    s.pages = vec!["explain".into()];
+    s
+}
+
+/// An invented Manglik birth (the bridge's match fixture, mid-Pacific), its time graded C (approximate).
+fn manglik_spec(lang: &str) -> Spec {
+    Spec {
+        client_name: "Demo Manglik".into(),
+        birth_local: "02-10-2016 10:43 UT".into(),
+        place: "Pacific Ocean".into(),
+        jd_ut: engine_rs::julday(2016, 10, 2, 10.0 + 43.9 / 60.0),
+        lat: 23.6759,
+        lon: 156.9197,
+        tz: None,
+        accuracy: Some("C".into()),
+        ..explain_spec(lang)
+    }
+}
+
+#[test]
+fn explain_page_shows_the_selection_with_the_apps_wording() {
+    for lang in ["en", "hi"] {
+        let r = build(explain_spec(lang)).unwrap();
+        let x = r.explain.as_ref().unwrap();
+        let text = page_texts(&r).concat();
+        for k in [
+            "xp_title",
+            "xp_who",
+            "xp_dasha",
+            "xp_doshas",
+            "key_yogas",
+            "xp_now",
+            "xp_areas",
+            "xp_health_note",
+            "xp_disclaimer",
+        ] {
+            assert!(has(&text, &label(k, lang)), "{lang}: {k}");
+        }
+        // every reading picked is printed with its first source, and nothing the filter keeps out
+        let txt =
+            |r: &phal::Reading| if lang == "hi" && !r.text_hi.is_empty() { r.text_hi.clone() } else { r.text.clone() };
+        for r in x.shown.values().flatten() {
+            // its opening words (justified English may hyphenate further on)
+            assert!(has(&text, &txt(r).split_whitespace().take(5).collect::<Vec<_>>().join(" ")), "{lang}: {}", r.id);
+            assert!(phal::showable(r, false), "{}", r.id);
+            if let Some(c) = r.sources.first() {
+                assert!(has(&text, c), "{lang}: {c}");
+            }
+        }
+        assert!(x.shown.values().any(|v| !v.is_empty()));
+        assert!(!text.contains("xp_") && !text.contains("phal_"), "{lang}: no raw ids");
+        // Manglik, Kemadruma (this chart's houses), Kala Sarpa (modern), the Sade Sati line
+        assert!(has(&text, &label("manglik", lang)));
+        // (Typst's text runs repeat some Devanagari conjuncts: names are checked in English)
+        assert!(lang == "hi" || has(&text, &x.kemadruma.rule.name));
+        assert!(has(&text, &label("xp_modern_belief", lang)) && has(&text, &x.kala_sarpa.1.text));
+        let k = &x.kemadruma;
+        assert_eq!(k.on, k.p2.is_empty() && k.p12.is_empty(), "Kemadruma as the rule reads the 2nd and 12th");
+        assert!(!x.sade_sati_change.is_empty(), "within 40 years");
+        assert!(has(&text, &x.sade_sati_change));
+        assert!(!has(&text, &label("xp_uncertain", lang)), "{lang}: a recorded time, no caution");
+    }
+    assert!(build(spec("brief", "en")).unwrap().explain.is_none(), "computed only for its page");
+}
+
+#[test]
+fn explain_page_follows_the_sensitive_toggle_and_the_birth_time_grade() {
+    let mut on = explain_spec("en");
+    on.include_sensitive = true;
+    let (off, on) = (build(explain_spec("en")).unwrap(), build(on).unwrap());
+    let n = |r: &Report| r.explain.as_ref().unwrap().shown.values().flatten().filter(|x| x.sensitive).count();
+    assert_eq!(n(&off), 0);
+    assert!(n(&on) > 0, "the test chart has sensitive readings to show when ticked");
+    for g in ["C", "DD", "B"] {
+        let mut s = explain_spec("hi");
+        s.accuracy = Some(g.into());
+        let r = build(s).unwrap();
+        let text = page_texts(&r).concat();
+        let cautions = text.matches(&label("xp_uncertain", "hi").split_whitespace().collect::<String>()).count();
+        assert_eq!(cautions, if g == "B" { 0 } else { 2 }, "{g}: by the lagna and by Manglik");
+    }
+}
+
+/// The page's labels are the app's sentences (app_en.arb / app_hi.arb), the disclaimer and the health line verbatim.
+#[test]
+fn explain_labels_are_the_apps_wording() {
+    let arb = |f: &str| serde_json::from_str::<serde_json::Value>(f).unwrap();
+    let (en, hi) =
+        (arb(include_str!("../../app/lib/l10n/app_en.arb")), arb(include_str!("../../app/lib/l10n/app_hi.arb")));
+    let mut pairs = vec![
+        ("xp_title", "undTitle"),
+        ("xp_who", "undWho"),
+        ("xp_uncertain", "exfUncertainTime"),
+        ("xp_dasha", "undDasha"),
+        ("xp_outside", "outsideCycle"),
+        ("xp_until", "shellUntil"),
+        ("xp_next", "undNext"),
+        ("xp_maha_plain", "exfDashaMaha"),
+        ("xp_dasha_plain", "exfDashaPlain"),
+        ("xp_doshas", "undDoshas"),
+        ("xp_no_dosha", "undNoDosha"),
+        ("xp_present", "undPresent"),
+        ("xp_absent", "undAbsent"),
+        ("xp_cancelled", "undCancelled"),
+        ("xp_relieved", "rfRelieved"),
+        ("xp_no_mars", "rulesManglikNoMars"),
+        ("xp_kema_none", "exfKemaNone"),
+        ("xp_kema_empty", "exfKemaEmpty"),
+        ("xp_kema_houses", "exfKemaHouses"),
+        ("xp_cancellation", "undCancellation"),
+        ("xp_modern_belief", "undModernBelief"),
+        ("xp_sade_sati", "timeSadeSati"),
+        ("xp_dhaiya", "undDhaiya"),
+        ("xp_ss1", "timeSadeSati1"),
+        ("xp_ss2", "timeSadeSati2"),
+        ("xp_ss3", "timeSadeSati3"),
+        ("xp_from_moon", "undFromMoon"),
+        ("xp_ss_next", "exfSadeSatiNext"),
+        ("xp_ss_ends", "exfSadeSatiEnds"),
+        ("xp_no_yoga", "undNoYoga"),
+        ("xp_modern", "undModern"),
+        ("xp_now", "undNow"),
+        ("xp_areas", "undAreas"),
+        ("xp_health_note", "undHealthNote"),
+        ("xp_disclaimer", "undDisclaimer"),
+        ("key_yogas", "undYogas"),
+        ("moon_sign", "undMoonSign"),
+        ("phal_none", "rulesPhalNone"),
+    ];
+    let areas: Vec<(String, String)> = phal::AREAS
+        .iter()
+        .map(|(a, _)| (format!("xp_area_{a}"), format!("undArea{}{}", a[..1].to_uppercase(), &a[1..])))
+        .collect();
+    pairs.extend(areas.iter().map(|(a, b)| (a.as_str(), b.as_str())));
+    for (k, arb_key) in pairs {
+        assert_eq!(label(k, "en"), en[arb_key].as_str().unwrap(), "{k}");
+        assert_eq!(label(k, "hi"), hi[arb_key].as_str().unwrap(), "{k} hi");
+    }
+    let both = |a: &serde_json::Value| {
+        format!("{}: {}", a["matchmaking"].as_str().unwrap(), a["rulesManglikBoth"].as_str().unwrap())
+    };
+    assert_eq!((label("xp_manglik_match", "en"), label("xp_manglik_match", "hi")), (both(&en), both(&hi)));
+}
+
+/// The rendered page's text, line by line per page, against report_rs/src/snapshots/explain_<lang>.txt
+/// (UPDATE_SNAPSHOTS=1 cargo test explain_snapshot writes them).
+#[test]
+fn explain_snapshot() {
+    for lang in ["en", "hi"] {
+        let doc = report_world(&build(explain_spec(lang)).unwrap()).unwrap().compile().unwrap();
+        let mut got = String::new();
+        for (i, p) in doc.pages().iter().enumerate() {
+            let mut rows = vec![];
+            lines(&p.frame, 0.0, &mut rows);
+            rows.sort_by_key(|r| r.0);
+            got += &format!("--- page {}\n", i + 1);
+            for (_, l) in rows {
+                got += &format!("{}\n", l.trim_end());
+            }
+        }
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("src/snapshots/explain_{lang}.txt"));
+        if std::env::var("UPDATE_SNAPSHOTS").is_ok() {
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(&path, &got).unwrap();
+        }
+        let want = std::fs::read_to_string(&path).expect("snapshot: UPDATE_SNAPSHOTS=1 cargo test explain_snapshot");
+        assert!(got == want, "{lang}: the page changed; review it and UPDATE_SNAPSHOTS=1 cargo test explain_snapshot");
+    }
+}
+
+/// The text runs of a frame by their baseline (y rounded to the point), in reading order within a line.
+fn lines(f: &Frame, y0: f64, rows: &mut Vec<(i64, String)>) {
+    for (pos, it) in f.items() {
+        let y = y0 + pos.y.to_pt();
+        match it {
+            FrameItem::Group(g) => lines(&g.frame, y, rows),
+            FrameItem::Text(t) => match rows.iter_mut().find(|r| r.0 == y.round() as i64) {
+                Some(r) => r.1.push_str(&t.text),
+                None => rows.push((y.round() as i64, t.text.to_string())),
+            },
+            _ => {}
+        }
+    }
+}
+
+/// Renders the Explain page for review: EXPLAIN_OUT=<dir> cargo test dump_explain -- --ignored
+#[test]
+#[ignore]
+fn dump_explain() {
+    let out = std::path::PathBuf::from(std::env::var("EXPLAIN_OUT").unwrap());
+    std::fs::create_dir_all(&out).unwrap();
+    for (name, lang) in [("demo", "en"), ("demo", "hi"), ("manglik", "en"), ("manglik", "hi")] {
+        let s = if name == "demo" { explain_spec(lang) } else { manglik_spec(lang) };
+        let (pdf, pngs) = render_with_pages(&build(s).unwrap(), 110.0).unwrap();
+        std::fs::write(out.join(format!("explain_{name}_{lang}.pdf")), pdf).unwrap();
+        for (i, p) in pngs.iter().enumerate() {
+            std::fs::write(out.join(format!("explain_{name}_{lang}_p{:02}.png", i + 1)), p).unwrap();
+        }
+    }
+}

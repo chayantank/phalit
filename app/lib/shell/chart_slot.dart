@@ -28,9 +28,10 @@ Widget buildChart(
   bool aspects = false,
   List<int>? bhavas,
   List<int>? madhyaSigns,
+  bool degrees = true,
 }) {
   final s = bhavas != null ? [for (final b in bhavas) madhyaSigns![b - 1]] : signs ?? [for (final l in lons) l ~/ 30 % 12];
-  final deg = signs == null;
+  final deg = signs == null && degrees;
   return AspectRatio(
     aspectRatio: 1,
     child: KundliChart(

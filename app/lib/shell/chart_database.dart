@@ -142,7 +142,8 @@ class _ChartDatabaseState extends State<ChartDatabase> {
   }
 
   Future<void> _edit(ChartRecord c) async {
-    final e = await showBirthEntry(context, widget.engine, initial: c, profileId: widget.profileId);
+    final e = await showBirthEntry(context, widget.engine, initial: c, profileId: widget.profileId,
+        contacts: modeShows(modeIn(db), ProOnly.clients));
     if (e != null) setState(() => db.save(_sel = e));
   }
 

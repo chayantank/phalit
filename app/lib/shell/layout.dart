@@ -39,10 +39,13 @@ const classicViews = 13;
 /// A column of a layout: its views top to bottom, its share of its row's width, and its row (0 = the top row,
 /// which takes the height the rows below leave; a lower row is as high as a 10-row table).
 class PaneCol {
-  PaneCol(this.views, [this.flex = 1, this.row = 0]);
+  PaneCol(this.views, [this.flex = 1, this.row = 0, this.max]);
   final List<ViewId> views;
   double flex;
   final int row;
+
+  /// The widest it gets (px); the other columns of its row take the rest (सामान्य's कुंडली समझें column).
+  final double? max;
 
   Map<String, Object> toJson() => {'v': [for (final v in views) v.name], 'f': flex, if (row > 0) 'r': row};
 }
@@ -162,16 +165,17 @@ class PaneGrid extends StatelessWidget {
         final width = c.maxWidth - 2 * Space.m;
         Widget row(List<int> idx) {
           final total = idx.fold(0.0, (a, i) => a + cols[i].flex);
+          Widget cell(int k, int i) => Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                if (k > 0) _divider(idx[k - 1], i, total / width),
+                Expanded(child: _column(context, i, cols[i])),
+              ]);
           return Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             for (final (k, i) in idx.indexed)
-              // the gap sits inside the column on its right, so rows with the same shares line up exactly
-              Expanded(
-                flex: (cols[i].flex * 1000).round(),
-                child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  if (k > 0) _divider(idx[k - 1], i, total / width),
-                  Expanded(child: _column(context, i, cols[i])),
-                ]),
-              ),
+              if (cols[i].max case final m? when width * cols[i].flex / total > m)
+                SizedBox(width: m + (k > 0 ? Space.m : 0), child: cell(k, i))
+              else
+                // the gap sits inside the column on its right, so rows with the same shares line up exactly
+                Expanded(flex: (cols[i].flex * 1000).round(), child: cell(k, i)),
           ]);
         }
 

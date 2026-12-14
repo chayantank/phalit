@@ -467,7 +467,6 @@ pub fn transits(chart: TimeChart, at_jd: f64, table: String, vedha: String) -> R
         2 => 3,
         _ => 0,
     };
-    let target = if phase == 0 { (moon + 11) % 12 } else { (moon + 2) % 12 };
     let mut ingresses = vec![];
     for b in [2usize, 4, 6, 7, 8] {
         let s = now.planets[b].lords.sign as usize;
@@ -510,7 +509,7 @@ pub fn transits(chart: TimeChart, at_jd: f64, table: String, vedha: String) -> R
         sade_sati_phase: phase,
         ashtama: sat == 8,
         kantaka: [4, 7, 10].contains(&sat),
-        sade_sati_change: tr::next_ingress(6, target, at_jd, aya, chart.true_node, 40.0 * 365.25, 1e-7)?.map(&at),
+        sade_sati_change: tr::sade_sati_change(moon, sat, at_jd, aya, chart.true_node)?.map(&at),
         ingresses,
         zone,
     })

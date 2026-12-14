@@ -324,18 +324,6 @@ pub fn chart_phal(
     let c = rules::birth_chart(jd, birth.lat, birth.lon, aya, options.true_node)?;
     let moon = core::chart_node(jd, birth.lat, birth.lon, aya, options.true_node)?.planets[1].lon;
     let t = core::dasha::dasha_timeline(moon, jd, "vimshottari", 2, &core::dasha::Year::parse(&year)?, "longitude", 1)?;
-    let r = |x: report_rs::phal::Reading| PhalReading {
-        id: x.id,
-        topic: x.topic,
-        text: x.text,
-        text_hi: x.text_hi,
-        hi_draft: x.hi_draft,
-        sensitive: x.sensitive,
-        sources: x.sources,
-        tone: x.tone,
-        reason: x.reason,
-        reason_hi: x.reason_hi,
-    };
     let mut p = report_rs::phal::phal(&c, &t.periods, now_jd, 2, &|_| String::new(), Some((aya, options.true_node)))?;
     if let Some(n) = summary {
         report_rs::phal::summarize(&mut p, n as usize)
@@ -354,11 +342,118 @@ pub fn chart_phal(
             start_jd: g.start_jd,
             end_jd: g.end_jd,
             current: g.current,
-            intro: g.intro.map(r),
-            readings: g.readings.into_iter().map(r).collect(),
+            intro: g.intro.map(from_rs),
+            readings: g.readings.into_iter().map(from_rs).collect(),
             more: g.more as u32,
         })
         .collect())
+}
+
+fn from_rs(x: report_rs::phal::Reading) -> PhalReading {
+    PhalReading {
+        id: x.id,
+        topic: x.topic,
+        text: x.text,
+        text_hi: x.text_hi,
+        hi_draft: x.hi_draft,
+        sensitive: x.sensitive,
+        sources: x.sources,
+        tone: x.tone,
+        reason: x.reason,
+        reason_hi: x.reason_hi,
+    }
+}
+
+fn to_rs(x: PhalReading) -> report_rs::phal::Reading {
+    report_rs::phal::Reading {
+        id: x.id,
+        topic: x.topic,
+        text: x.text,
+        text_hi: x.text_hi,
+        hi_draft: x.hi_draft,
+        sensitive: x.sensitive,
+        sources: x.sources,
+        tone: x.tone,
+        tier: String::new(), // the order is already made; the selection does not read it
+        reason: x.reason,
+        reason_hi: x.reason_hi,
+    }
+}
+
+// --- कुंडली समझें (the Explain page): its selection, the same as the report's "explain" page --------------------
+
+/// One slot of the page: the readings shown and every showable one (the "+n more" sheet). report_rs::phal::Selection.
+pub struct ExplainCut {
+    pub key: String,
+    pub shown: Vec<PhalReading>,
+    pub all: Vec<PhalReading>,
+}
+
+/// What the page shows (report_rs::phal::select): `cuts` by slot ("lagna", "moon", "nakshatra", "maha", "antar",
+/// "next", "sadesati", `gochar_PLANET`, `area_ID`), the key yogas' ids, and how many yogas may be listed.
+pub struct ExplainSelection {
+    pub cuts: Vec<ExplainCut>,
+    pub key_yogas: Vec<String>,
+    pub yogas: u32,
+}
+
+/// The page's readings and key yogas from `full` (chart_phal without a summary) and the chart's rules: the sensitive
+/// and child-sex filter, then two of each kind (one on the dasha card), the life areas, the yoga allow-list.
+#[flutter_rust_bridge::frb(sync)]
+pub fn explain_select(full: Vec<PhalGroup>, rules: Vec<RuleItem>, sensitive: bool) -> ExplainSelection {
+    const KINDS: [&str; 7] = ["lagna", "nakshatra", "planet", "house", "maha", "antar", "gochar"];
+    let groups: Vec<report_rs::phal::Group> = full
+        .into_iter()
+        .map(|g| report_rs::phal::Group {
+            kind: KINDS.into_iter().find(|k| *k == g.kind).unwrap_or(""),
+            planet: g.planet,
+            maha: g.maha,
+            house: g.house,
+            sign: g.sign,
+            lord_house: g.lord_house,
+            nakshatra: g.nakshatra,
+            pada: g.pada,
+            start_jd: g.start_jd,
+            end_jd: g.end_jd,
+            current: g.current,
+            intro: g.intro.map(to_rs),
+            readings: g.readings.into_iter().map(to_rs).collect(),
+            more: g.more as usize,
+            ..Default::default()
+        })
+        .collect();
+    let yogas: Vec<(&str, bool)> = rules
+        .iter()
+        .filter(|r| !r.reading && matches!(r.status, RuleStatus::Fired))
+        .map(|r| (r.id.as_str(), r.sensitive))
+        .collect();
+    let s = report_rs::phal::select(&groups, &yogas, sensitive);
+    let rs = |v: Vec<report_rs::phal::Reading>| v.into_iter().map(from_rs).collect();
+    ExplainSelection {
+        cuts: s.cuts.into_iter().map(|c| ExplainCut { key: c.key, shown: rs(c.shown), all: rs(c.all) }).collect(),
+        key_yogas: s.key_yogas,
+        yogas: s.yogas as u32,
+    }
+}
+
+/// Whether the page may show `r` (report_rs::phal::showable): never a child's sex; sensitive and longevity readings
+/// only with `sensitive`.
+#[flutter_rust_bridge::frb(sync)]
+pub fn phal_showable(r: PhalReading, sensitive: bool) -> bool {
+    report_rs::phal::showable(&to_rs(r), sensitive)
+}
+
+/// The first `n` of each kind (report_rs::phal::per_kind): their indices in `rs`.
+#[flutter_rust_bridge::frb(sync)]
+pub fn phal_per_kind(rs: Vec<PhalReading>, n: u32) -> Vec<u32> {
+    let rs: Vec<_> = rs.into_iter().map(to_rs).collect();
+    report_rs::phal::per_kind(&rs, n as usize).into_iter().map(|i| i as u32).collect()
+}
+
+/// The key yogas the page lists when present, in order (report_rs::phal::KEY_YOGAS).
+#[flutter_rust_bridge::frb(sync)]
+pub fn explain_key_yogas() -> Vec<String> {
+    report_rs::phal::KEY_YOGAS.iter().map(|s| s.to_string()).collect()
 }
 
 // --- Matchmaking ------------------------------------------------------------------------------

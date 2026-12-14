@@ -22,8 +22,10 @@ cli = []
 
 [[bin]]
 name = "kundli_cli"
+path = "src/bin/kundli_cli.rs" # explicit: Dependabot only stubs bins with a path
 required-features = ["cli"]
 
 [[bin]]
 name = "atlas_cli"
+path = "src/bin/atlas_cli.rs" # explicit: Dependabot only stubs bins with a path
 required-features = ["cli"]

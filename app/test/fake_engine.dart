@@ -57,7 +57,7 @@ class FakeEngine extends Engine {
           ('match', 'match birth'),
           ('traditional', 'cover birth panchang avakhada charts chandra positions dasha_table phal'),
           ('all', 'cover birth charts chandra bhava_chalit positions positions_lords avakhada panchang vargas shadbala ashtakavarga '
-              'dasha_current dasha_table kp transit yogas_key yogas phal match notes provenance'),
+              'dasha_current dasha_table kp transit yogas_key yogas phal explain match notes provenance'),
         ])
           ReportModel(id: id, pages: pages.split(' ')),
       ];

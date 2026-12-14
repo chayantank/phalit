@@ -69,7 +69,7 @@ const pageGroups = {
   'basics': ['cover', 'birth', 'positions', 'positions_lords', 'avakhada', 'panchang', 'notes', 'provenance'],
   'charts': ['charts', 'chandra', 'bhava_chalit', 'vargas', 'match'],
   'timing': ['dasha_current', 'dasha_table', 'transit'],
-  'detailed': ['shadbala', 'ashtakavarga', 'kp', 'yogas_key', 'yogas', 'phal'],
+  'detailed': ['shadbala', 'ashtakavarga', 'kp', 'yogas_key', 'yogas', 'phal', 'explain'],
 };
 
 /// Report builder: a model is an ordered page list (tick, drag to reorder), live preview 300 ms after a
@@ -242,6 +242,7 @@ class _ReportBuilderState extends State<ReportBuilder> {
       birthLocal: _birth(c),
       place: c.placeFor(hindi: _lang == 'hi'),
       sex: sexWord(c.sex),
+      accuracy: c.accuracy,
       jdUt: c.jdUt,
       lat: c.lat,
       lon: c.lon,

@@ -1564,7 +1564,7 @@
     }
   },
   "reportModelLabel": "Model",
-  "reportPage": "{id, select, cover{Cover} birth{Birth particulars} charts{Lagna + Navamsa} chandra{Chandra kundli} bhava_chalit{Bhava Chalit} positions{Graha spasht} positions_lords{Positions with lords} avakhada{Avakhada chakra} panchang{Panchang at birth} vargas{Shodashvarga (16)} shadbala{Shadbala} ashtakavarga{Ashtakavarga} dasha_current{Running dasha} dasha_table{Vimshottari (2 levels)} kp{KP cusps and significators} transit{Transits today} yogas_key{Key yogas} yogas{All yogas with sources} phal{Readings (phal)} match{Match (Ashtakoota)} notes{Notes} provenance{How it was computed} other{{id}}}",
+  "reportPage": "{id, select, cover{Cover} birth{Birth particulars} charts{Lagna + Navamsa} chandra{Chandra kundli} bhava_chalit{Bhava Chalit} positions{Graha spasht} positions_lords{Positions with lords} avakhada{Avakhada chakra} panchang{Panchang at birth} vargas{Shodashvarga (16)} shadbala{Shadbala} ashtakavarga{Ashtakavarga} dasha_current{Running dasha} dasha_table{Vimshottari (2 levels)} kp{KP cusps and significators} transit{Transits today} yogas_key{Key yogas} yogas{All yogas with sources} phal{Readings (phal)} explain{Understand the kundli} match{Match (Ashtakoota)} notes{Notes} provenance{How it was computed} other{{id}}}",
   "@reportPage": {
     "placeholders": {
       "id": {
@@ -2796,5 +2796,25 @@
   "rfRelieved": "Relieved",
   "@rfRelieved": {"description": "Explain page: Manglik relieved by a benefic (BPHS 80.47), the tag"},
   "rfKpInPro": "KP questions are in {mode} mode",
-  "@rfKpInPro": {"description": "Snackbar: the KP launcher shortcut in Basic mode", "placeholders": {"mode": {"type": "String"}}}
+  "@rfKpInPro": {"description": "Snackbar: the KP launcher shortcut in Basic mode", "placeholders": {"mode": {"type": "String"}}},
+  "exfUncertainTime": "The birth time is uncertain; what depends on the lagna may change.",
+  "@exfUncertainTime": {"description": "Explain page follow-ups (कुंडली समझें)"},
+  "exfKemaHouses": "From the Moon: the 2nd (house {h2}) holds {p2}; the 12th (house {h12}) holds {p12}.",
+  "@exfKemaHouses": {"description": "Explain page follow-ups (कुंडली समझें)", "placeholders": {"h2": {"type": "int"}, "p2": {"type": "String"}, "h12": {"type": "int"}, "p12": {"type": "String"}}},
+  "exfKemaNone": "none of Mars to Saturn",
+  "@exfKemaNone": {"description": "Explain page follow-ups (कुंडली समझें)"},
+  "exfDashaPlain": "{antar} sub-period in the {maha} major period",
+  "@exfDashaPlain": {"description": "Explain page follow-ups (कुंडली समझें)", "placeholders": {"maha": {"type": "String"}, "antar": {"type": "String"}}},
+  "exfDashaMaha": "{maha} major period",
+  "@exfDashaMaha": {"description": "Explain page follow-ups (कुंडली समझें)", "placeholders": {"maha": {"type": "String"}}},
+  "exfSadeSatiNext": "The next Sade Sati begins on {date}",
+  "@exfSadeSatiNext": {"description": "Explain page follow-ups (कुंडली समझें)", "placeholders": {"date": {"type": "String"}}},
+  "exfSadeSatiEnds": "This Sade Sati ends on {date}",
+  "@exfSadeSatiEnds": {"description": "Explain page follow-ups (कुंडली समझें)", "placeholders": {"date": {"type": "String"}}},
+  "exfKemaEmpty": "From the Moon, neither the 2nd (house {h2}) nor the 12th (house {h12}) holds any planet from Mars to Saturn.",
+  "@exfKemaEmpty": {"description": "Explain page follow-ups (कुंडली समझें)", "placeholders": {"h2": {"type": "int"}, "h12": {"type": "int"}}},
+  "bscUntil": "until {time}",
+  "@bscUntil": {"description": "Basic panchang: a limb's end time, after its name", "placeholders": {"time": {"type": "String"}}},
+  "bscMatchNotAlone": "Don't decide a marriage on guna matching alone.",
+  "@bscMatchNotAlone": {"description": "Basic matching: the closing line under the result"}
 }

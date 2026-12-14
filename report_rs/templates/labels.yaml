@@ -298,3 +298,48 @@ required_ab: {en: Req., hi: आव.}
 from_to: {en: From – to, hi: से – तक}
 varga_lord_note: {en: '(…) = the lord of the part; {ids} give no sign.', hi: '(…) = भाग का स्वामी; {ids} में राशि नहीं।'}
 match_sources: {en: 'Sources: Ashtakoota, doshas and cancellations, Muhurta Chintamani 6.21-36; Manglik, Brihat Parashara Hora Shastra 80.47-49. Vashya and yoni use the classical tables (Muhurta Chintamani 6.23, 6.25-26); the modern five-group vashya and yoni tables are not used, so totals can differ from popular apps. A cancellation removes the fault, not the points.', hi: 'स्रोत: अष्टकूट, दोष और निरसन, मुहूर्त चिंतामणि 6.21-36; मांगलिक, बृहत् पाराशर होरा शास्त्र 80.47-49। वश्य और योनि शास्त्रीय तालिका से (मुहूर्त चिंतामणि 6.23, 6.25-26); आधुनिक पाँच-वर्गीय वश्य और योनि तालिकाएँ प्रयुक्त नहीं, अतः कुल अंक लोकप्रिय ऐप्स से भिन्न हो सकते हैं। निरसन दोष हटाता है, अंक नहीं।'}
+# The Explain page (the app's कुंडली समझें): the app's own wording (app_en.arb / app_hi.arb), the disclaimer and the
+# health line verbatim
+xp_title: {en: Understand the kundli, hi: कुंडली समझें}
+xp_who: {en: Who you are, hi: आप कौन हैं}
+xp_uncertain: {en: 'The birth time is uncertain; what depends on the lagna may change.', hi: 'जन्म समय अनिश्चित है; लग्न पर आधारित बातें बदल सकती हैं।'}
+xp_dasha: {en: The running dasha, hi: अभी की दशा}
+xp_outside: {en: Outside the 120-year cycle, hi: 120 वर्ष के चक्र से बाहर}
+xp_until: {en: 'to {date}', hi: '{date} तक'}
+xp_next: {en: 'Next: from {date}, {chain}', hi: 'अगला बदलाव: {date} से {chain}'}
+xp_maha_plain: {en: '{maha} major period', hi: '{maha} की महादशा'}
+xp_dasha_plain: {en: '{antar} sub-period in the {maha} major period', hi: '{maha} की महादशा में {antar} की अंतर्दशा'}
+xp_doshas: {en: Doshas, hi: दोष}
+xp_no_dosha: {en: None of these doshas is in this chart, hi: इनमें से कोई दोष इस कुंडली में नहीं है}
+xp_present: {en: Present, hi: है}
+xp_absent: {en: Absent, hi: नहीं}
+xp_cancelled: {en: Cancelled, hi: शमित}
+xp_relieved: {en: Relieved, hi: शमित}
+xp_no_mars: {en: no Mars in chart, hi: कुंडली में मंगल नहीं}
+xp_manglik_match: {en: 'Matchmaking: both have it: cancelled (Brihat Parashara Hora Shastra 80.49)', hi: 'कुंडली मिलान: दोनों में है: निरस्त (बृहत् पाराशर होरा शास्त्र 80.49)'}
+xp_kema_none: {en: none of Mars to Saturn, hi: मंगल से शनि तक कोई ग्रह नहीं}
+xp_kema_empty: {en: 'From the Moon, neither the 2nd (house {h2}) nor the 12th (house {h12}) holds any planet from Mars to Saturn.', hi: 'चंद्र से न दूसरे (भाव {h2}) में और न बारहवें (भाव {h12}) में मंगल से शनि तक कोई ग्रह है।'}
+xp_kema_houses: {en: 'From the Moon: the 2nd (house {h2}) holds {p2}; the 12th (house {h12}) holds {p12}.', hi: 'चंद्र से दूसरे (भाव {h2}) में {p2}; बारहवें (भाव {h12}) में {p12}।'}
+xp_cancellation: {en: Cancellation, hi: भंग}
+xp_modern_belief: {en: 'A modern belief, not in the classical texts', hi: 'आधुनिक मान्यता, शास्त्रीय ग्रंथों में नहीं'}
+xp_sade_sati: {en: Sade Sati, hi: साढ़े साती}
+xp_dhaiya: {en: Dhaiya, hi: ढैय्या}
+xp_ss1: {en: 'yes, 1st phase (12th from Moon)', hi: 'हाँ, पहला चरण (चंद्र से 12वाँ)'}
+xp_ss2: {en: 'yes, 2nd phase (over the Moon)', hi: 'हाँ, दूसरा चरण (चंद्र पर)'}
+xp_ss3: {en: 'yes, 3rd phase (2nd from Moon)', hi: 'हाँ, तीसरा चरण (चंद्र से दूसरा)'}
+xp_from_moon: {en: '{planet} in house {house} from the Moon ({sign})', hi: '{planet} चंद्र राशि से भाव {house} में ({sign})'}
+xp_ss_next: {en: 'The next Sade Sati begins on {date}', hi: 'अगली साढ़े साती {date} से आरंभ होगी'}
+xp_ss_ends: {en: 'This Sade Sati ends on {date}', hi: 'यह साढ़े साती {date} को समाप्त होगी'}
+xp_no_yoga: {en: None of the listed yogas is formed in this chart, hi: सूची का कोई योग इस कुंडली में नहीं बनता}
+xp_modern: {en: modern, hi: आधुनिक}
+xp_now: {en: What is running now, hi: अभी क्या चल रहा है}
+xp_areas: {en: Life areas, hi: जीवन के क्षेत्र}
+xp_area_nature: {en: Nature, hi: स्वभाव}
+xp_area_career: {en: Career, hi: करियर}
+xp_area_wealth: {en: Wealth, hi: धन}
+xp_area_family: {en: Marriage and family, hi: विवाह-परिवार}
+xp_area_health: {en: Health, hi: स्वास्थ्य}
+xp_area_education: {en: Education, hi: शिक्षा}
+xp_area_fortune: {en: Fortune and dharma, hi: भाग्य-धर्म}
+xp_health_note: {en: 'For a health problem, consult a doctor.', hi: 'स्वास्थ्य समस्या में डॉक्टर से सलाह लें।'}
+xp_disclaimer: {en: 'This page sets out what the classical texts indicate for this chart, not a certain forecast. Do not base an important decision on it alone.', hi: 'यह पृष्ठ बताता है कि शास्त्रीय ग्रंथ इस कुंडली के लिए क्या संकेत देते हैं; यह निश्चित भविष्यवाणी नहीं है। कोई महत्त्वपूर्ण निर्णय केवल इसके आधार पर न लें।'}

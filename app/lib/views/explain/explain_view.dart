@@ -17,9 +17,12 @@ import '../rules/rules_browser.dart' show englishOnlyNotice;
 
 /// What the page reads: the readings in full (the page cuts them after its filter), the yoga rules, Manglik.
 class ExplainData {
-  const ExplainData({required this.full, required this.rules, required this.manglik});
+  const ExplainData({required this.full, required this.rules, required this.manglik, this.sadeSatiChange});
   final List<PhalGroup> full;
   final List<RuleItem> rules;
+
+  /// When Sade Sati next begins, or ends while it runs (the transits' Saturn ingress, jd); none beyond 40 years.
+  final double? sadeSatiChange;
 
   /// None: the chart has no Mars.
   final ManglikInfo? manglik;
@@ -38,42 +41,23 @@ const headlines = <String, Bilingual>{};
 /// Y1–Y30, a plain result line per allow-listed yoga, by yoga id.
 const yogaResults = <String, Bilingual>{};
 
+// The page's selection rules live in Rust (report_rs::phal::select, through explainSelect), shared with the report's
+// Explain page: the sensitive and child-sex filter, the per-kind cuts, the yoga allow-list and the life areas.
+
 /// The key yogas the page lists when present, in this order; at most five are shown.
-const keyYogas = [
-  'ruchaka', 'bhadra', 'hamsa', 'malavya', 'sasa', 'gajakesari', 'budha_aditya', 'sunapha', 'anapha', 'durudhara',
-  'adhi', 'chandra_mangala', 'lakshmi', 'amala', 'pushkala', 'kalanidhi', 'saraswati', 'neecha_bhanga_sun',
-  'neecha_bhanga_moon', 'neecha_bhanga_mars', 'neecha_bhanga_mercury', 'neecha_bhanga_jupiter', 'neecha_bhanga_venus',
-  'neecha_bhanga_saturn', 'harsha', 'sarala', 'vimala', 'maha_parivartana',
-];
+final keyYogas = explainKeyYogas();
 
-/// Life areas and the content/phal topics in each. Not here: general, transit, timing, intro and longevity.
-const areas = {
-  'nature': ['personality', 'courage'],
-  'career': ['career', 'status'],
-  'wealth': ['wealth', 'gains', 'expenditure', 'property'],
-  'family': ['marriage', 'family', 'children', 'siblings', 'home', 'relations', 'father'],
-  'health': ['health'],
-  'education': ['education'],
-  'fortune': ['fortune', 'spirituality', 'dharma'],
-};
+/// Whether the page may show [r]: no child-sex text ever (PCPNDT); sensitive and longevity readings only with
+/// [sensitive].
+bool showable(PhalReading r, {required bool sensitive}) => phalShowable(r: r, sensitive: sensitive);
 
-/// PCPNDT: a reading that names a child's sex is never shown here, whatever its flags (content is being reworded).
-final _childSex = RegExp(r'\b(sons?|daughters?)\b|पुत्र|बेटा|बेटी|कन्याओं|कन्या के जन्म|कन्या संतान', caseSensitive: false);
-
-/// Whether the page may show [r]: no child-sex text ever; sensitive and longevity readings only with [sensitive].
-bool showable(PhalReading r, {required bool sensitive}) =>
-    !_childSex.hasMatch(r.text) &&
-    !_childSex.hasMatch(r.textHi) &&
-    (sensitive || (!r.sensitive && r.topic != 'longevity'));
-
-int _bucket(PhalReading r) => switch (r.tone) { 'favourable' => 1, 'challenging' => 2, 'timing' => 3, _ => 0 };
-
-/// The first two of each kind (general, supports, watch, timing), as the PDF summary cuts a heading. [rs] are the
+/// The first [n] of each kind (general, supports, watch, timing), as the PDF summary cuts a heading. [rs] are the
 /// showable ones, so "+n और" counts only what the sheet can show.
-List<PhalReading> twoPerKind(List<PhalReading> rs) {
-  final seen = <int, int>{};
-  return [for (final r in rs) if ((seen[_bucket(r)] = (seen[_bucket(r)] ?? 0) + 1) <= 2) r];
-}
+List<PhalReading> perKind(List<PhalReading> rs, [int n = 2]) => [for (final i in phalPerKind(rs: rs, n: n)) rs[i]];
+
+/// The birth-time grades (the entry form's accuracy) too weak for the lagna: C approximate, DD conflicting sources.
+/// AA and A are a recorded or remembered time; B is rounded, within the minutes the lagna usually holds.
+bool uncertainTime(String? accuracy) => accuracy == 'C' || accuracy == 'DD';
 
 /// Vimshottari lords of the nakshatras from Ashvini (BPHS 46).
 const _starLords = ['ketu', 'venus', 'sun', 'moon', 'mars', 'rahu', 'jupiter', 'saturn', 'mercury'];
@@ -93,6 +77,8 @@ class ExplainView extends StatefulWidget {
     this.open,
     this.name = '',
     this.birth = '',
+    this.uncertain = false,
+    this.framed = true,
   });
 
   final ExplainData data;
@@ -116,6 +102,12 @@ class ExplainView extends StatefulWidget {
   /// The client's name and birth line, shown in show-to-client.
   final String name, birth;
 
+  /// The birth time is uncertain ([uncertainTime]): a caution line by the lagna items and the Manglik verdict.
+  final bool uncertain;
+
+  /// [client] as its own light, large page with an app bar; false: inside desktop Present mode, which has its own.
+  final bool framed;
+
   @override
   State<ExplainView> createState() => _ExplainViewState();
 }
@@ -126,6 +118,21 @@ class _ExplainViewState extends State<ExplainView> {
 
   bool get _tech => widget.pro && !widget.client;
   bool get _sens => _sensitive && _tech;
+
+  /// The selection for the data, by the sensitive switch (computed once each).
+  final _sel = <bool, ExplainSelection>{};
+
+  @override
+  void didUpdateWidget(ExplainView old) {
+    super.didUpdateWidget(old);
+    if (old.data != widget.data) _sel.clear();
+  }
+
+  ExplainSelection get _selection =>
+      _sel[_sens] ??= explainSelect(full: widget.data.full, rules: widget.data.rules, sensitive: _sens);
+
+  /// A slot of the selection (report_rs::phal::Selection).
+  ExplainCut _cut(String key) => _selection.cuts.firstWhere((c) => c.key == key);
 
   void _showClient() => Navigator.of(context).push(
     MaterialPageRoute<void>(
@@ -140,13 +147,14 @@ class _ExplainViewState extends State<ExplainView> {
         settings: widget.settings,
         name: widget.name,
         birth: widget.birth,
+        uncertain: widget.uncertain,
       ),
     ),
   );
 
   @override
   Widget build(BuildContext context) {
-    if (!widget.client) return _page(context);
+    if (!widget.client || !widget.framed) return _page(context);
     final hindi = Localizations.localeOf(context).languageCode == 'hi';
     final mq = MediaQuery.of(context);
     // as Present mode (shell/present.dart): light, 1.5x the reader's text size
@@ -203,9 +211,8 @@ class _ExplainViewState extends State<ExplainView> {
     final l = L.of(context);
     final tt = Theme.of(context).textTheme;
     final tok = context.tokens;
-    _shownIds.clear();
     final top = <Widget>[
-      if (widget.client && widget.birth.isNotEmpty)
+      if (widget.client && widget.framed && widget.birth.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(bottom: Space.m),
           child: Text(widget.birth, style: tt.bodyMedium!.copyWith(color: tok.muted)),
@@ -450,21 +457,15 @@ class _ExplainViewState extends State<ExplainView> {
 
   PhalGroup? _g(List<PhalGroup> gs, bool Function(PhalGroup) test) => gs.where(test).firstOrNull;
 
-  List<PhalReading> _ok(Iterable<PhalReading> rs) => [for (final r in rs) if (showable(r, sensitive: _sens)) r];
-
   PlanetRow? _row(String id) => widget.rows.where((p) => p.name == id).firstOrNull;
 
   String _deg(PlanetRow p) => dms(p.lon % 30, seconds: false);
 
-  /// Readings of a heading at the summary cut, then "+n और" for the rest.
-  List<Widget> _readings(BuildContext context, String title, PhalGroup g, [bool Function(PhalReading)? only]) {
-    final all = _ok(g.readings.where((r) => only == null || only(r)));
-    final shown = twoPerKind(all);
-    return [for (final r in shown) _reading(context, r), ?_more(context, title, all, shown.length)];
+  /// The readings of a slot as cut, then "+n और" for the rest.
+  List<Widget> _readings(BuildContext context, String title, String key) {
+    final c = _cut(key);
+    return [for (final r in c.shown) _reading(context, r), ?_more(context, title, c.all, c.shown.length)];
   }
-
-  /// Ids the first sections show: the life areas leave them out.
-  final _shownIds = <String>{};
 
   // --- 1. आप कौन हैं ------------------------------------------------------------------------------------------------
 
@@ -475,32 +476,29 @@ class _ExplainViewState extends State<ExplainView> {
     final moon = _g(_all, (g) => g.kind == 'planet' && g.planet == 'moon');
     final nk = _g(_all, (g) => g.kind == 'nakshatra');
     final h1 = _g(_all, (g) => g.kind == 'house' && g.house == 1);
-    bool moonSign(PhalReading r) => r.id.startsWith('phal_gr_moon_');
-    _shownIds
-      ..addAll([for (final g in [?lagna, ?nk]) ...twoPerKind(_ok(g.readings)).map((r) => r.id)])
-      ..addAll([...twoPerKind(_ok([...?moon?.readings.where(moonSign)])).map((r) => r.id)]);
     final asc = _row('lagna'), mo = _row('moon');
     return _section(context, 'who', l.undWho, [
       if (lagna != null) ...[
         _head(context, l.lagna, t.sign(lagna.sign), headline: _headline(context, 'lagna_${lagna.sign}')),
+        ?_caution(context),
         ?_detail(context, [
           if (asc != null) Text('${t.sign(asc.sign)} ${_deg(asc)}'),
           if (h1 != null) Text(l.undLagnaLord(t.planet(h1.planet), h1.lordHouse)),
         ]),
-        ..._readings(context, '${l.lagna} ${t.sign(lagna.sign)}', lagna),
+        ..._readings(context, '${l.lagna} ${t.sign(lagna.sign)}', 'lagna'),
       ],
       if (moon != null) ...[
         _head(context, l.undMoonSign, t.sign(moon.sign), headline: _headline(context, 'moon_${moon.sign}')),
         ?_detail(context, [
           if (mo != null) Text(l.undPlaced(t.planet('moon'), t.sign(mo.sign), _deg(mo), moon.house)),
         ]),
-        ..._readings(context, '${l.undMoonSign} ${t.sign(moon.sign)}', moon, moonSign),
+        ..._readings(context, '${l.undMoonSign} ${t.sign(moon.sign)}', 'moon'),
       ],
       if (nk != null) ...[
         _head(context, l.nakshatra, '${t.nakshatraAt(nk.nakshatra)} (${l.pada} ${nk.pada})',
             headline: _headline(context, 'nk_${nk.nakshatra}')),
         ?_detail(context, [Text(l.undNakLord(t.planet(_starLords[nk.nakshatra % 9])))]),
-        ..._readings(context, '${l.nakshatra} ${t.nakshatraAt(nk.nakshatra)}', nk),
+        ..._readings(context, '${l.nakshatra} ${t.nakshatraAt(nk.nakshatra)}', 'nakshatra'),
       ],
     ]);
   }
@@ -517,10 +515,10 @@ class _ExplainViewState extends State<ExplainView> {
     final pd = widget.dasha.length > 2 ? widget.dasha[2] : null;
     if (maha == null) return _section(context, 'dasha', l.undDasha, [Text(l.outsideCycle)]);
     String level(String id) => t.dashaLevel(id);
-    final chain = [maha.planet, ?antar?.planet, ?pd?.lord].map(t.planet).join(' › ');
+    final chain = _tech ? [maha.planet, ?antar?.planet, ?pd?.lord].map(t.planet).join(' › ') : _plain(l, t, maha, antar);
     Widget period(String lvl, String lord, double end) =>
         Text('${level(lvl)}: ${t.planet(lord)} · ${l.shellUntil(widget.date(end))}', style: tt.bodyMedium);
-    final nextLine = next == null ? null : _ok(next.readings).firstOrNull;
+    final nextLine = _cut('next').shown.firstOrNull;
     return _section(context, 'dasha', l.undDasha, intro: maha.intro ?? antar?.intro, [
       Padding(
         padding: const EdgeInsets.only(top: Space.s),
@@ -531,10 +529,11 @@ class _ExplainViewState extends State<ExplainView> {
       if (antar != null) period('antar', antar.planet, antar.endJd),
       if (pd != null) period('pratyantar', pd.lord, pd.endJd),
       _head(context, level('maha'), t.planet(maha.planet), headline: _headline(context, 'maha_${maha.planet}')),
-      ..._readings(context, '${level('maha')} ${t.planet(maha.planet)}', maha),
+      // one of each kind here: the dasha card is the longest; "+n और" has the rest
+      ..._readings(context, '${level('maha')} ${t.planet(maha.planet)}', 'maha'),
       if (antar != null) ...[
         _head(context, level('antar'), '${t.planet(maha.planet)} › ${t.planet(antar.planet)}'),
-        ..._readings(context, '${level('antar')} ${t.planet(antar.planet)}', antar),
+        ..._readings(context, '${level('antar')} ${t.planet(antar.planet)}', 'antar'),
       ],
       if (next != null) ...[
         _head(context, l.undNext(widget.date(next.startJd), '${t.planet(next.maha)} › ${t.planet(next.planet)}'), ''),
@@ -542,6 +541,36 @@ class _ExplainViewState extends State<ExplainView> {
       ],
       ..._links(context, [(l.undDashaTable, ViewId.dasha)]),
     ]);
+  }
+
+  /// The running dasha in words: "शनि की महादशा में बुध की अंतर्दशा".
+  String _plain(L l, Terms t, PhalGroup maha, PhalGroup? antar) => antar == null
+      ? l.exfDashaMaha(t.planet(maha.planet))
+      : l.exfDashaPlain(t.planet(maha.planet), t.planet(antar.planet));
+
+  /// The uncertain-birth-time caution, by what rests on the lagna.
+  Widget? _caution(BuildContext context) => widget.uncertain
+      ? Padding(
+          key: const ValueKey('explainUncertain'),
+          padding: const EdgeInsets.only(top: Space.s),
+          child: Notice(L.of(context).exfUncertainTime),
+        )
+      : null;
+
+  /// Kemadruma in this chart: the planets from Mars to Saturn in the 2nd and 12th from the Moon, by house from the
+  /// lagna; none without the chart's positions.
+  String? _kemaHouses(L l, Terms t) {
+    final mo = _row('moon'), asc = _row('lagna');
+    if (mo == null || asc == null) return null;
+    List<String> at(int d) => [
+      for (final p in const ['mars', 'mercury', 'jupiter', 'venus', 'saturn'])
+        if (_row(p)?.sign == (mo.sign + d) % 12) t.planet(p),
+    ];
+    String side(int d) => at(d).isEmpty ? l.exfKemaNone : at(d).join(', ');
+    int house(int d) => (mo.sign + d - asc.sign) % 12 + 1;
+    return at(1).isEmpty && at(11).isEmpty
+        ? l.exfKemaEmpty(house(1), house(11))
+        : l.exfKemaHouses(house(1), side(1), house(11), side(11));
   }
 
   // --- 3. दोष -----------------------------------------------------------------------------------------------------
@@ -575,6 +604,7 @@ class _ExplainViewState extends State<ExplainView> {
               : m.inHouses
                   ? l.rulesManglikRelieved(m.house, m.beneficRelief.map((p) => byEn(t, G.graha, p)).join(', '))
                   : l.rulesManglikNo(m.house))),
+      ?_caution(context),
       // its cancellation in matching (BPHS 80.49) under the verdict when present, not folded
       if (m?.present ?? false) line('${l.matchmaking}: ${l.rulesManglikBoth}'),
       ?_source(context, ['Brihat Parashara Hora Shastra 80.47']),
@@ -593,10 +623,14 @@ class _ExplainViewState extends State<ExplainView> {
       final broken = on && kb?.status == RuleStatus.fired;
       rows.add((on && !broken, [
         _head(context, ruleTitle(l, k, hi), '', tag: !on ? absent : broken ? cancelled : present),
-        line(ruleText(k, hi)),
+        // this chart's 2nd and 12th from the Moon; the rule in general under the detail
+        line(_kemaHouses(l, t) ?? ruleText(k, hi)),
         if (broken) line('${l.undCancellation}: ${ruleText(kb!, hi)}'),
         ?_source(context, [...cites(k), if (broken) ...cites(kb!)]),
-        ?_detail(context, [if (bk != null) Text('${ruleTitle(l, bk, hi)}: ${status(bk)}')]),
+        ?_detail(context, [
+          if (_kemaHouses(l, t) != null) Text(ruleText(k, hi)),
+          if (bk != null) Text('${ruleTitle(l, bk, hi)}: ${status(bk)}'),
+        ]),
         ..._links(context, [(l.yogas, ViewId.yogas)]),
       ]));
     }
@@ -619,7 +653,7 @@ class _ExplainViewState extends State<ExplainView> {
       final h = sat.house;
       final phase = const {12: 1, 1: 2, 2: 3}[h];
       final dhaiya = h == 4 || h == 8;
-      final note = _ok(sat.readings.where((r) => r.id == 'phal_go_saturn_sadesati' || r.id == 'phal_go_saturn_dhaiya'));
+      final note = _cut('sadesati').shown;
       final where = l.undFromMoon(t.planet('saturn'), h, t.sign(sat.sign));
       final until = sat.endJd > 0 ? ' · ${l.shellUntil(widget.date(sat.endJd))}' : '';
       rows.add((phase != null || dhaiya, [
@@ -631,6 +665,8 @@ class _ExplainViewState extends State<ExplainView> {
           _ => dhaiya ? '${l.undDhaiya}: $where' : where,
         }),
         if (phase != null || dhaiya) line('$where$until'),
+        if (widget.data.sadeSatiChange case final jd?)
+          line(phase == null ? l.exfSadeSatiNext(widget.date(jd)) : l.exfSadeSatiEnds(widget.date(jd))),
         for (final r in note) _reading(context, r),
         ..._links(context, [(l.transit, ViewId.transit)]),
       ]));
@@ -650,11 +686,8 @@ class _ExplainViewState extends State<ExplainView> {
     final l = L.of(context);
     final hi = Terms.of(context).hindi;
     final tt = Theme.of(context).textTheme;
-    final fired = [for (final r in widget.data.rules) if (!r.reading && r.status == RuleStatus.fired && (_sens || !r.sensitive)) r];
-    final key = [
-      for (final id in keyYogas)
-        ?fired.where((r) => r.id == id && !r.sensitive).firstOrNull,
-    ].take(5);
+    final s = _selection;
+    final key = [for (final id in s.keyYogas) ?_rule(id)];
     return _section(context, 'yogas', l.undYogas, [
       if (key.isEmpty) Padding(padding: const EdgeInsets.only(top: Space.s), child: Text(l.undNoYoga, style: tt.bodyMedium)),
       for (final r in key) ...[
@@ -663,7 +696,7 @@ class _ExplainViewState extends State<ExplainView> {
         ?_source(context, [for (final s in r.sources) '${bookOf(s)} ${refOf(s)}']),
         ?_detail(context, [Text(ruleText(r, hi))]),
       ],
-      ..._links(context, [(l.undAllYogas(fired.length), ViewId.yogas)]),
+      ..._links(context, [(l.undAllYogas(s.yogas), ViewId.yogas)]),
     ]);
   }
 
@@ -676,14 +709,17 @@ class _ExplainViewState extends State<ExplainView> {
     final maha = _g(_all, (g) => g.kind == 'maha');
     final antar = _g(_all, (g) => g.kind == 'antar' && g.current);
     final pd = widget.dasha.length > 2 ? widget.dasha[2] : null;
-    final go = [for (final p in ['saturn', 'jupiter']) ?_g(_all, (g) => g.kind == 'gochar' && g.planet == p)];
+    // the slow movers; Rahu and Ketu have their own cited gochar readings (content/phal/gochar.yaml)
+    final go = [
+      for (final p in ['saturn', 'jupiter', 'rahu', 'ketu']) ?_g(_all, (g) => g.kind == 'gochar' && g.planet == p),
+    ];
     return _section(context, 'now', l.undNow, intro: _g(_all, (g) => g.kind == 'gochar')?.intro, [
       if (maha != null)
         Padding(
           padding: const EdgeInsets.only(top: Space.s),
           child: Text(
-            '${[maha.planet, ?antar?.planet, ?pd?.lord].map(t.planet).join(' › ')} · '
-            '${l.shellUntil(widget.date(pd?.endJd ?? antar?.endJd ?? maha.endJd))}',
+            '${_tech ? [maha.planet, ?antar?.planet, ?pd?.lord].map(t.planet).join(' › ') : _plain(l, t, maha, antar)} · '
+            '${l.shellUntil(widget.date((_tech ? pd?.endJd : null) ?? antar?.endJd ?? maha.endJd))}',
             style: tt.bodyMedium,
           ),
         ),
@@ -691,8 +727,7 @@ class _ExplainViewState extends State<ExplainView> {
         _head(context, '', '${l.undFromMoon(t.planet(g.planet), g.house, t.sign(g.sign))}'
             '${g.endJd > 0 ? ' · ${l.shellUntil(widget.date(g.endJd))}' : ''}'),
         // Sade Sati and dhaiya are under दोष
-        ..._readings(context, t.planet(g.planet), g,
-            (r) => r.id != 'phal_go_saturn_sadesati' && r.id != 'phal_go_saturn_dhaiya'),
+        ..._readings(context, t.planet(g.planet), 'gochar_${g.planet}'),
       ],
       ..._links(context, [(l.transit, ViewId.transit)]),
     ]);
@@ -710,26 +745,20 @@ class _ExplainViewState extends State<ExplainView> {
     _ => l.undAreaFortune,
   };
 
-  /// An area's natal readings (lagna, nakshatra, planets, houses) not shown above.
-  List<PhalReading> _inArea(List<PhalGroup> gs, String a) => _ok([
-    for (final g in gs)
-      if (const {'lagna', 'nakshatra', 'planet', 'house'}.contains(g.kind))
-        for (final r in g.readings)
-          if (areas[a]!.contains(r.topic) && !_shownIds.contains(r.id)) r,
-  ]);
-
   Widget _areas(BuildContext context) {
     final l = L.of(context);
     final tt = Theme.of(context).textTheme;
-    final all = _inArea(_all, _area);
-    final shown = twoPerKind(all)..sort((a, b) => _bucket(a) - _bucket(b));
+    // an area's natal readings (lagna, nakshatra, planets, houses) not shown above, cut and sorted by kind
+    final c = _cut('area_$_area');
+    final (all, shown) = (c.all, c.shown);
+    final areas = [for (final c in _selection.cuts) if (c.key.startsWith('area_')) c.key.substring(5)];
     return _section(context, 'areas', l.undAreas, [
       const SizedBox(height: Space.s),
       Wrap(
         spacing: Space.s,
         runSpacing: Space.s,
         children: [
-          for (final a in areas.keys)
+          for (final a in areas)
             ChoiceChip(
               key: ValueKey('explainArea_$a'),
               label: Text(_areaName(l, a)),

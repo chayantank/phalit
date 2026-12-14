@@ -607,18 +607,26 @@ class MobileShellState extends State<MobileShell> {
             ),
         ],
       ),
-      trailing: Icon(Icons.chevron_right, color: tok.muted),
+      // ज्योतिषी: a shortcut straight to समझें (सामान्य opens there anyway)
+      trailing: pro && r.kind != 'now' && r.kind != 'horary'
+          ? IconButton(
+              key: ValueKey('homeExplain_${r.id}'),
+              tooltip: l.undTab,
+              icon: Icon(Icons.auto_stories_outlined, color: tok.accent),
+              onPressed: () => _openClient(r, explain: true),
+            )
+          : Icon(Icons.chevron_right, color: tok.muted),
       onTap: () => _openClient(r),
       onLongPress: () => _clientActions(r, removable: removable),
     );
   }
 
-  void _openClient(ChartRecord r) {
+  void _openClient(ChartRecord r, {bool explain = false}) {
     if (_searching) _closeSearch(); // Back from the chart comes to home, not to the search with its keyboard
     ws.openChart(r);
     setState(() {
       home = false;
-      tab = _s.basic ? _tabs.indexOf(PhoneTab.explain) : 0; // सामान्य opens a kundli on समझें
+      tab = _s.basic || explain ? math.max(0, _tabs.indexOf(PhoneTab.explain)) : 0; // सामान्य opens a kundli on समझें
     });
   }
 
@@ -787,7 +795,7 @@ class MobileShellState extends State<MobileShell> {
             if (_s.shows(cards[i])) ...[
               SliverToBoxAdapter(child: _card(l, f, i)),
               if (cards[i] == ViewId.chart)
-                SliverPersistentHeader(pinned: true, delegate: _Pinned(PlanetStrip.extent(context), PlanetStrip(f))),
+                SliverPersistentHeader(pinned: true, delegate: _Pinned(PlanetStrip.extent(context), PlanetStrip(f, plain: _s.basic))),
             ],
           const SliverPadding(padding: EdgeInsets.only(bottom: Space.m)),
         ],
@@ -954,6 +962,7 @@ class MobileShellState extends State<MobileShell> {
       onSettings: _s.shows(ProOnly.calculation) ? () => _settingsSheet(L.of(context), f) : null,
       onNatal: () => _focus(ws.open.indexOf(natal)),
       onTransit: _s.shows(ProOnly.transitChart) ? ws.openTransit : null,
+      plain: _s.basic,
     );
   }
 
@@ -973,7 +982,7 @@ class MobileShellState extends State<MobileShell> {
       else if (pills == null)
         '${f.rec.kind == 'now' ? '${l.now} ' : ''}${birthText(f.rec, weekday: t)}',
       placeTextOf(t, f.rec),
-      if (v != null) '${t.planet('lagna')} ${signDms(t, v.asc.lon, seconds: false)}',
+      if (v != null) '${t.planet('lagna')} ${_s.basic ? t.sign(v.asc.sign) : signDms(t, v.asc.lon, seconds: false)}',
       if (moon != null) '${t.planet('moon')} ${t.sign(moon.sign)} (${t.nakshatra(moon.nakshatra)} ${moon.pada})',
     ];
     return Container(
@@ -1245,8 +1254,8 @@ class MobileShellState extends State<MobileShell> {
           // सामान्य: no settings line, no time pill
           final pill = cursor && _s.shows(ProOnly.timeCursor);
           final top = strip && _s.shows(ProOnly.calculation) ? _strip(l, f) : null;
-          // [list]: the view scrolls by itself; a box would cut it short
-          final page = list || !_bigText(context) && !tall
+          // [list]: the view scrolls by itself; a box would cut it short. सामान्य has no chrome to make room for
+          final page = list || (_s.basic || !_bigText(context)) && !tall
               ? Column(
                   children: [
                     ?top,

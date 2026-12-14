@@ -410,6 +410,159 @@ pub fn summarize(p: &mut Phal, n: usize) {
     }
 }
 
+// --- The Explain page's selection (the app's कुंडली समझें and the report's "explain" page) -----------------------
+
+/// The key yogas the Explain page lists when present, in this order; at most five are shown.
+pub const KEY_YOGAS: [&str; 28] = [
+    "ruchaka",
+    "bhadra",
+    "hamsa",
+    "malavya",
+    "sasa",
+    "gajakesari",
+    "budha_aditya",
+    "sunapha",
+    "anapha",
+    "durudhara",
+    "adhi",
+    "chandra_mangala",
+    "lakshmi",
+    "amala",
+    "pushkala",
+    "kalanidhi",
+    "saraswati",
+    "neecha_bhanga_sun",
+    "neecha_bhanga_moon",
+    "neecha_bhanga_mars",
+    "neecha_bhanga_mercury",
+    "neecha_bhanga_jupiter",
+    "neecha_bhanga_venus",
+    "neecha_bhanga_saturn",
+    "harsha",
+    "sarala",
+    "vimala",
+    "maha_parivartana",
+];
+const KEY_YOGAS_SHOWN: usize = 5;
+
+/// Life areas and the content/phal topics in each. Not here: general, transit, timing, intro and longevity.
+pub const AREAS: [(&str, &[&str]); 7] = [
+    ("nature", &["personality", "courage"]),
+    ("career", &["career", "status"]),
+    ("wealth", &["wealth", "gains", "expenditure", "property"]),
+    ("family", &["marriage", "family", "children", "siblings", "home", "relations", "father"]),
+    ("health", &["health"]),
+    ("education", &["education"]),
+    ("fortune", &["fortune", "spirituality", "dharma"]),
+];
+
+/// PCPNDT: text that names a child's sex (English words son(s), daughter(s); the Hindi words), whatever its flags.
+fn names_child_sex(t: &str) -> bool {
+    const HI: [&str; 6] = ["पुत्र", "बेटा", "बेटी", "कन्याओं", "कन्या के जन्म", "कन्या संतान"];
+    t.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
+        .any(|w| ["son", "sons", "daughter", "daughters"].iter().any(|x| w.eq_ignore_ascii_case(x)))
+        || HI.iter().any(|h| t.contains(h))
+}
+
+/// Whether the Explain page may show `r`: no child-sex text ever; sensitive and longevity readings only with `sensitive`.
+pub fn showable(r: &Reading, sensitive: bool) -> bool {
+    !names_child_sex(&r.text) && !names_child_sex(&r.text_hi) && (sensitive || (!r.sensitive && r.topic != "longevity"))
+}
+
+/// The first `n` of each kind (general, supports, watch, timing), as `summarize` cuts a heading: their indices in `rs`.
+pub fn per_kind(rs: &[Reading], n: usize) -> Vec<usize> {
+    let mut seen = [0; 4];
+    (0..rs.len())
+        .filter(|&i| {
+            let b = &mut seen[rs[i].bucket() as usize];
+            *b += 1;
+            *b <= n
+        })
+        .collect()
+}
+
+fn cut_of(rs: &[Reading], n: usize) -> Vec<Reading> {
+    per_kind(rs, n).into_iter().map(|i| rs[i].clone()).collect()
+}
+
+/// One slot of the Explain page: the showable readings (`all`, the app's "+n more" sheet) and those shown.
+#[derive(Clone, Debug, Serialize)]
+pub struct Cut {
+    pub key: String,
+    pub shown: Vec<Reading>,
+    pub all: Vec<Reading>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct Selection {
+    /// Every slot, always present (empty when the chart has no such heading), in this order: "lagna", "moon" (its
+    /// sign readings), "nakshatra"; "maha", "antar" (the running one), "next" (the next antardasha's first reading);
+    /// "sadesati" (Saturn's Sade Sati and dhaiya notes); "gochar_<planet>" for Saturn, Jupiter, Rahu and Ketu (without
+    /// those notes); "area_<id>" in `AREAS` order (natal readings of its topics that the first three leave out).
+    pub cuts: Vec<Cut>,
+    /// The allow-listed yogas present, never sensitive, in `KEY_YOGAS` order, at most five.
+    pub key_yogas: Vec<String>,
+    /// The yogas present that may be listed: all of them with `sensitive`, else the non-sensitive.
+    pub yogas: usize,
+}
+
+/// What the Explain page shows of `groups` (phal, every reading) and the yogas present (id, sensitive): readings past
+/// `showable`, then cut to two of each kind (one on the dasha card). The app and the report both read it.
+pub fn select(groups: &[Group], yogas: &[(&str, bool)], sensitive: bool) -> Selection {
+    let find = |f: &dyn Fn(&Group) -> bool| groups.iter().find(|g| f(g));
+    let ok = |g: Option<&Group>, f: &dyn Fn(&Reading) -> bool| -> Vec<Reading> {
+        g.into_iter().flat_map(|g| &g.readings).filter(|r| f(r) && showable(r, sensitive)).cloned().collect()
+    };
+    let mut cuts: Vec<Cut> = vec![];
+    let mut cut = |key: String, all: Vec<Reading>, n: usize| {
+        cuts.push(Cut { key, shown: cut_of(&all, n), all });
+    };
+    let any = |_: &Reading| true;
+    cut("lagna".into(), ok(find(&|g| g.kind == "lagna"), &any), 2);
+    let moon_sign = |r: &Reading| r.id.starts_with("phal_gr_moon_");
+    cut("moon".into(), ok(find(&|g| g.kind == "planet" && g.planet == "moon"), &moon_sign), 2);
+    cut("nakshatra".into(), ok(find(&|g| g.kind == "nakshatra"), &any), 2);
+    cut("maha".into(), ok(find(&|g| g.kind == "maha"), &any), 1);
+    cut("antar".into(), ok(find(&|g| g.kind == "antar" && g.current), &any), 1);
+    let next = ok(find(&|g| g.kind == "antar" && !g.current), &any);
+    let note = |r: &Reading| r.id == "phal_go_saturn_sadesati" || r.id == "phal_go_saturn_dhaiya";
+    let saturn = find(&|g| g.kind == "gochar" && g.planet == "saturn");
+    let notes = ok(saturn, &note);
+    // the next antardasha: its first reading; Sade Sati: every note
+    cuts.push(Cut { key: "next".into(), shown: next.iter().take(1).cloned().collect(), all: next });
+    cuts.push(Cut { key: "sadesati".into(), shown: notes.clone(), all: notes });
+    let mut cut = |key: String, all: Vec<Reading>, n: usize| {
+        cuts.push(Cut { key, shown: cut_of(&all, n), all });
+    };
+    for p in ["saturn", "jupiter", "rahu", "ketu"] {
+        cut(format!("gochar_{p}"), ok(find(&|g| g.kind == "gochar" && g.planet == p), &|r| !note(r)), 2);
+    }
+    // the life areas leave out what the first section shows
+    let shown: Vec<String> = cuts[..3].iter().flat_map(|c| c.shown.iter().map(|r| r.id.clone())).collect();
+    for (a, topics) in AREAS {
+        let all: Vec<Reading> = groups
+            .iter()
+            .filter(|g| ["lagna", "nakshatra", "planet", "house"].contains(&g.kind))
+            .flat_map(|g| &g.readings)
+            .filter(|r| topics.contains(&r.topic.as_str()) && !shown.contains(&r.id) && showable(r, sensitive))
+            .cloned()
+            .collect();
+        let mut s = cut_of(&all, 2);
+        s.sort_by_key(|r| r.bucket()); // stable: general, supports, watch, timing
+        cuts.push(Cut { key: format!("area_{a}"), shown: s, all });
+    }
+    Selection {
+        cuts,
+        key_yogas: KEY_YOGAS
+            .iter()
+            .filter(|id| yogas.iter().any(|(y, s)| y == *id && !s))
+            .take(KEY_YOGAS_SHOWN)
+            .map(|id| id.to_string())
+            .collect(),
+        yogas: yogas.iter().filter(|(_, s)| sensitive || !s).count(),
+    }
+}
+
 // --- Why a reading applies: the chart facts behind its condition --------------------------------------------------
 
 const PLANET_EN: [&str; 9] = ["the Sun", "the Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"];

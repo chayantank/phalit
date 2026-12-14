@@ -6,17 +6,29 @@ import '../l10n/app_localizations.dart';
 import '../settings/app_settings.dart';
 import '../settings/practice.dart';
 import '../ui/ui.dart';
+import '../views/explain/explain_host.dart';
 import 'panels.dart';
 
 /// Present mode: for showing a client. One large chart, the birth data, the key placements
-/// and the running dasha; light theme, larger type, no settings or panels. Esc (or the button) leaves it.
-class PresentView extends StatelessWidget {
+/// and the running dasha; light theme, larger type, no settings or panels. Esc (or the button) leaves it. Beside the
+/// chart: the key facts, or "कुंडली समझें" as a client sees it.
+class PresentView extends StatefulWidget {
   const PresentView(this.f, {super.key, required this.onExit, this.settings});
   final Focused f;
 
   /// The practice, its mark small in the bottom corner (clients see it).
   final AppSettings? settings;
   final VoidCallback onExit;
+
+  @override
+  State<PresentView> createState() => _PresentViewState();
+}
+
+class _PresentViewState extends State<PresentView> {
+  bool _explain = false;
+
+  Focused get f => widget.f;
+  AppSettings? get settings => widget.settings;
 
   @override
   Widget build(BuildContext context) {
@@ -49,18 +61,29 @@ class PresentView extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
             Expanded(child: Text(r.name, style: tt.titleLarge)),
-            TextButton.icon(onPressed: onExit, icon: const Icon(Icons.close), label: Text('${l.shellExitPresent}  Esc')),
+            SegmentedButton<bool>(
+              key: const ValueKey('presentExplain'),
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(value: false, label: Text(l.shellKeyFacts)),
+                ButtonSegment(value: true, label: Text(l.undTab)),
+              ],
+              selected: {_explain},
+              onSelectionChanged: (v) => setState(() => _explain = v.first),
+            ),
+            const SizedBox(width: Space.l),
+            TextButton.icon(onPressed: widget.onExit, icon: const Icon(Icons.close), label: Text('${l.shellExitPresent}  Esc')),
           ]),
           Text('${birthText(r, weekday: Terms.of(context))}  ·  ${placeTextOf(Terms.of(context), r)}',
               style: tt.bodyMedium!.copyWith(color: context.tokens.muted)),
           const SizedBox(height: Space.xl),
           Expanded(
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Expanded(flex: 5, child: Align(alignment: Alignment.topCenter, child: chartOf(context, n))),
+              Expanded(flex: _explain ? 4 : 5, child: Align(alignment: Alignment.topCenter, child: chartOf(context, n))),
               const SizedBox(width: Space.xxl),
               Expanded(
-                flex: 4,
-                child: SingleChildScrollView(
+                flex: _explain ? 5 : 4,
+                child: _explain ? explainView(f, settings: settings, present: true) : SingleChildScrollView(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     SectionHeader(l.shellKeyFacts),
                     KeyValueList([

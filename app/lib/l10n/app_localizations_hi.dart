@@ -2969,6 +2969,7 @@ class LHi extends L {
       'yogas_key': 'प्रमुख योग',
       'yogas': 'सभी योग, स्रोत सहित',
       'phal': 'फलादेश',
+      'explain': 'कुंडली समझें',
       'match': 'मिलान (अष्टकूट)',
       'notes': 'टिप्पणी',
       'provenance': 'गणना का विवरण',
@@ -4898,4 +4899,49 @@ class LHi extends L {
   String rfKpInPro(String mode) {
     return 'के.पी. प्रश्न $mode मोड में हैं';
   }
+
+  @override
+  String get exfUncertainTime =>
+      'जन्म समय अनिश्चित है; लग्न पर आधारित बातें बदल सकती हैं।';
+
+  @override
+  String exfKemaHouses(int h2, String p2, int h12, String p12) {
+    return 'चंद्र से दूसरे (भाव $h2) में $p2; बारहवें (भाव $h12) में $p12।';
+  }
+
+  @override
+  String get exfKemaNone => 'मंगल से शनि तक कोई ग्रह नहीं';
+
+  @override
+  String exfDashaPlain(String maha, String antar) {
+    return '$maha की महादशा में $antar की अंतर्दशा';
+  }
+
+  @override
+  String exfDashaMaha(String maha) {
+    return '$maha की महादशा';
+  }
+
+  @override
+  String exfSadeSatiNext(String date) {
+    return 'अगली साढ़े साती $date से आरंभ होगी';
+  }
+
+  @override
+  String exfSadeSatiEnds(String date) {
+    return 'यह साढ़े साती $date को समाप्त होगी';
+  }
+
+  @override
+  String exfKemaEmpty(int h2, int h12) {
+    return 'चंद्र से न दूसरे (भाव $h2) में और न बारहवें (भाव $h12) में मंगल से शनि तक कोई ग्रह है।';
+  }
+
+  @override
+  String bscUntil(String time) {
+    return '$time तक';
+  }
+
+  @override
+  String get bscMatchNotAlone => 'विवाह का निर्णय केवल गुण-मिलान पर न करें।';
 }

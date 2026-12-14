@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1555727109;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1248855956;
 
 // Section: executor
 
@@ -477,6 +477,53 @@ fn wire__crate__api__time__dasha_systems_impl(
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let output_ok = Ok::<_, ()>(crate::api::time::dasha_systems())?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__rules__explain_key_yogas_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "explain_key_yogas",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::rules::explain_key_yogas())?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__rules__explain_select_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "explain_select",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_full = <Vec<crate::api::rules::PhalGroup>>::sse_decode(&mut deserializer);
+            let api_rules = <Vec<crate::api::rules::RuleItem>>::sse_decode(&mut deserializer);
+            let api_sensitive = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::rules::explain_select(api_full, api_rules, api_sensitive))?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -978,6 +1025,54 @@ fn wire__crate__api__time__panchang_impl(
                     std::result::Result::Ok(output_ok)
                 })())
             }
+        },
+    )
+}
+fn wire__crate__api__rules__phal_per_kind_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "phal_per_kind",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_rs = <Vec<crate::api::rules::PhalReading>>::sse_decode(&mut deserializer);
+            let api_n = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::rules::phal_per_kind(api_rs, api_n))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__rules__phal_showable_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr, rust_vec_len_: i32, data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "phal_showable",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_r = <crate::api::rules::PhalReading>::sse_decode(&mut deserializer);
+            let api_sensitive = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::rules::phal_showable(api_r, api_sensitive))?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -1564,6 +1659,26 @@ impl SseDecode for crate::api::rules::DoshaRow {
     }
 }
 
+impl SseDecode for crate::api::rules::ExplainCut {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_key = <String>::sse_decode(deserializer);
+        let mut var_shown = <Vec<crate::api::rules::PhalReading>>::sse_decode(deserializer);
+        let mut var_all = <Vec<crate::api::rules::PhalReading>>::sse_decode(deserializer);
+        return crate::api::rules::ExplainCut { key: var_key, shown: var_shown, all: var_all };
+    }
+}
+
+impl SseDecode for crate::api::rules::ExplainSelection {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_cuts = <Vec<crate::api::rules::ExplainCut>>::sse_decode(deserializer);
+        let mut var_keyYogas = <Vec<String>>::sse_decode(deserializer);
+        let mut var_yogas = <u32>::sse_decode(deserializer);
+        return crate::api::rules::ExplainSelection { cuts: var_cuts, key_yogas: var_keyYogas, yogas: var_yogas };
+    }
+}
+
 impl SseDecode for f32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2069,6 +2184,18 @@ impl SseDecode for Vec<crate::api::rules::DoshaRow> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::rules::DoshaRow>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::rules::ExplainCut> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::rules::ExplainCut>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -3039,6 +3166,7 @@ impl SseDecode for crate::api::report::ReportSpec {
         let mut var_birthLocal = <String>::sse_decode(deserializer);
         let mut var_place = <String>::sse_decode(deserializer);
         let mut var_sex = <Option<String>>::sse_decode(deserializer);
+        let mut var_accuracy = <Option<String>>::sse_decode(deserializer);
         let mut var_jdUt = <f64>::sse_decode(deserializer);
         let mut var_lat = <f64>::sse_decode(deserializer);
         let mut var_lon = <f64>::sse_decode(deserializer);
@@ -3082,6 +3210,7 @@ impl SseDecode for crate::api::report::ReportSpec {
             birth_local: var_birthLocal,
             place: var_place,
             sex: var_sex,
+            accuracy: var_accuracy,
             jd_ut: var_jdUt,
             lat: var_lat,
             lon: var_lon,
@@ -3480,20 +3609,20 @@ fn pde_ffi_dispatcher_primary_impl(
         9 => wire__crate__api__rules__chart_phal_impl(port, ptr, rust_vec_len, data_len),
         10 => wire__crate__api__rules__chart_rules_impl(port, ptr, rust_vec_len, data_len),
         14 => wire__crate__api__time__dasha_prepare_impl(port, ptr, rust_vec_len, data_len),
-        16 => wire__crate__api__import__import_csv_impl(port, ptr, rust_vec_len, data_len),
-        17 => wire__crate__api__import__import_jhd_impl(port, ptr, rust_vec_len, data_len),
-        18 => wire__crate__api__kundli__init_app_impl(port, ptr, rust_vec_len, data_len),
-        22 => wire__crate__api__kp__kp_ephemeris_impl(port, ptr, rust_vec_len, data_len),
-        24 => wire__crate__api__kp__kp_promise_impl(port, ptr, rust_vec_len, data_len),
-        27 => wire__crate__api__kp__kp_timing_impl(port, ptr, rust_vec_len, data_len),
-        29 => wire__crate__api__rules__match_charts_impl(port, ptr, rust_vec_len, data_len),
-        31 => wire__crate__api__time__panchang_impl(port, ptr, rust_vec_len, data_len),
-        32 => wire__crate__api__report__render_report_impl(port, ptr, rust_vec_len, data_len),
-        33 => wire__crate__api__report__render_report_page_impl(port, ptr, rust_vec_len, data_len),
-        34 => wire__crate__api__report__render_report_preview_impl(port, ptr, rust_vec_len, data_len),
-        35 => wire__crate__api__report__report_data_impl(port, ptr, rust_vec_len, data_len),
-        37 => wire__crate__api__strength__strength_view_impl(port, ptr, rust_vec_len, data_len),
-        38 => wire__crate__api__time__transits_impl(port, ptr, rust_vec_len, data_len),
+        18 => wire__crate__api__import__import_csv_impl(port, ptr, rust_vec_len, data_len),
+        19 => wire__crate__api__import__import_jhd_impl(port, ptr, rust_vec_len, data_len),
+        20 => wire__crate__api__kundli__init_app_impl(port, ptr, rust_vec_len, data_len),
+        24 => wire__crate__api__kp__kp_ephemeris_impl(port, ptr, rust_vec_len, data_len),
+        26 => wire__crate__api__kp__kp_promise_impl(port, ptr, rust_vec_len, data_len),
+        29 => wire__crate__api__kp__kp_timing_impl(port, ptr, rust_vec_len, data_len),
+        31 => wire__crate__api__rules__match_charts_impl(port, ptr, rust_vec_len, data_len),
+        33 => wire__crate__api__time__panchang_impl(port, ptr, rust_vec_len, data_len),
+        36 => wire__crate__api__report__render_report_impl(port, ptr, rust_vec_len, data_len),
+        37 => wire__crate__api__report__render_report_page_impl(port, ptr, rust_vec_len, data_len),
+        38 => wire__crate__api__report__render_report_preview_impl(port, ptr, rust_vec_len, data_len),
+        39 => wire__crate__api__report__report_data_impl(port, ptr, rust_vec_len, data_len),
+        41 => wire__crate__api__strength__strength_view_impl(port, ptr, rust_vec_len, data_len),
+        42 => wire__crate__api__time__transits_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -3514,18 +3643,22 @@ fn pde_ffi_dispatcher_sync_impl(
         12 => wire__crate__api__time__dasha_impl(ptr, rust_vec_len, data_len),
         13 => wire__crate__api__time__dasha_boundary_impl(ptr, rust_vec_len, data_len),
         15 => wire__crate__api__time__dasha_systems_impl(ptr, rust_vec_len, data_len),
-        19 => wire__crate__api__kundli__init_ephemeris_impl(ptr, rust_vec_len, data_len),
-        20 => wire__crate__api__strength__jaimini_view_impl(ptr, rust_vec_len, data_len),
-        21 => wire__crate__api__kp__kp_chart_impl(ptr, rust_vec_len, data_len),
-        23 => wire__crate__api__kp__kp_events_impl(ptr, rust_vec_len, data_len),
-        25 => wire__crate__api__kp__kp_ruling_planets_impl(ptr, rust_vec_len, data_len),
-        26 => wire__crate__api__kp__kp_significators_impl(ptr, rust_vec_len, data_len),
-        28 => wire__crate__api__atlas__local_to_ut_impl(ptr, rust_vec_len, data_len),
-        30 => wire__crate__api__time__next_boundary_impl(ptr, rust_vec_len, data_len),
-        36 => wire__crate__api__report__report_models_impl(ptr, rust_vec_len, data_len),
-        39 => wire__crate__api__atlas__ut_to_local_impl(ptr, rust_vec_len, data_len),
-        40 => wire__crate__api__kundli__varga_signs_impl(ptr, rust_vec_len, data_len),
-        41 => wire__crate__api__strength__vargas_view_impl(ptr, rust_vec_len, data_len),
+        16 => wire__crate__api__rules__explain_key_yogas_impl(ptr, rust_vec_len, data_len),
+        17 => wire__crate__api__rules__explain_select_impl(ptr, rust_vec_len, data_len),
+        21 => wire__crate__api__kundli__init_ephemeris_impl(ptr, rust_vec_len, data_len),
+        22 => wire__crate__api__strength__jaimini_view_impl(ptr, rust_vec_len, data_len),
+        23 => wire__crate__api__kp__kp_chart_impl(ptr, rust_vec_len, data_len),
+        25 => wire__crate__api__kp__kp_events_impl(ptr, rust_vec_len, data_len),
+        27 => wire__crate__api__kp__kp_ruling_planets_impl(ptr, rust_vec_len, data_len),
+        28 => wire__crate__api__kp__kp_significators_impl(ptr, rust_vec_len, data_len),
+        30 => wire__crate__api__atlas__local_to_ut_impl(ptr, rust_vec_len, data_len),
+        32 => wire__crate__api__time__next_boundary_impl(ptr, rust_vec_len, data_len),
+        34 => wire__crate__api__rules__phal_per_kind_impl(ptr, rust_vec_len, data_len),
+        35 => wire__crate__api__rules__phal_showable_impl(ptr, rust_vec_len, data_len),
+        40 => wire__crate__api__report__report_models_impl(ptr, rust_vec_len, data_len),
+        43 => wire__crate__api__atlas__ut_to_local_impl(ptr, rust_vec_len, data_len),
+        44 => wire__crate__api__kundli__varga_signs_impl(ptr, rust_vec_len, data_len),
+        45 => wire__crate__api__strength__vargas_view_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -3852,6 +3985,40 @@ impl flutter_rust_bridge::IntoDart for crate::api::rules::DoshaRow {
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::DoshaRow {}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::DoshaRow> for crate::api::rules::DoshaRow {
     fn into_into_dart(self) -> crate::api::rules::DoshaRow {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::rules::ExplainCut {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.key.into_into_dart().into_dart(),
+            self.shown.into_into_dart().into_dart(),
+            self.all.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::ExplainCut {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::ExplainCut> for crate::api::rules::ExplainCut {
+    fn into_into_dart(self) -> crate::api::rules::ExplainCut {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::rules::ExplainSelection {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.cuts.into_into_dart().into_dart(),
+            self.key_yogas.into_into_dart().into_dart(),
+            self.yogas.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::rules::ExplainSelection {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rules::ExplainSelection> for crate::api::rules::ExplainSelection {
+    fn into_into_dart(self) -> crate::api::rules::ExplainSelection {
         self
     }
 }
@@ -4607,6 +4774,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::report::ReportSpec {
             self.birth_local.into_into_dart().into_dart(),
             self.place.into_into_dart().into_dart(),
             self.sex.into_into_dart().into_dart(),
+            self.accuracy.into_into_dart().into_dart(),
             self.jd_ut.into_into_dart().into_dart(),
             self.lat.into_into_dart().into_dart(),
             self.lon.into_into_dart().into_dart(),
@@ -5170,6 +5338,24 @@ impl SseEncode for crate::api::rules::DoshaRow {
     }
 }
 
+impl SseEncode for crate::api::rules::ExplainCut {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.key, serializer);
+        <Vec<crate::api::rules::PhalReading>>::sse_encode(self.shown, serializer);
+        <Vec<crate::api::rules::PhalReading>>::sse_encode(self.all, serializer);
+    }
+}
+
+impl SseEncode for crate::api::rules::ExplainSelection {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::api::rules::ExplainCut>>::sse_encode(self.cuts, serializer);
+        <Vec<String>>::sse_encode(self.key_yogas, serializer);
+        <u32>::sse_encode(self.yogas, serializer);
+    }
+}
+
 impl SseEncode for f32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -5542,6 +5728,16 @@ impl SseEncode for Vec<crate::api::rules::DoshaRow> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::rules::DoshaRow>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::rules::ExplainCut> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::rules::ExplainCut>::sse_encode(item, serializer);
         }
     }
 }
@@ -6295,6 +6491,7 @@ impl SseEncode for crate::api::report::ReportSpec {
         <String>::sse_encode(self.birth_local, serializer);
         <String>::sse_encode(self.place, serializer);
         <Option<String>>::sse_encode(self.sex, serializer);
+        <Option<String>>::sse_encode(self.accuracy, serializer);
         <f64>::sse_encode(self.jd_ut, serializer);
         <f64>::sse_encode(self.lat, serializer);
         <f64>::sse_encode(self.lon, serializer);

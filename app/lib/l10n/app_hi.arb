@@ -1058,7 +1058,7 @@
   "flowSharePdf": "PDF शेयर करें",
   "reportModel": "{id, select, brief{ग्राहक सारांश} technical{पूर्ण तकनीकी} kp{के.पी.} match{मिलान} traditional{पारंपरिक कुंडली} other{{id}}}",
   "reportModelLabel": "मॉडल",
-  "reportPage": "{id, select, cover{मुखपृष्ठ} birth{जन्म विवरण} charts{लग्न + नवांश} chandra{चंद्र कुंडली} bhava_chalit{भाव चलित} positions{ग्रह स्पष्ट} positions_lords{ग्रह स्पष्ट, स्वामी सहित} avakhada{अवकहड़ा चक्र} panchang{जन्म समय पंचांग} vargas{षोडशवर्ग (16)} shadbala{षड्बल} ashtakavarga{अष्टकवर्ग} dasha_current{वर्तमान दशा} dasha_table{विंशोत्तरी (2 स्तर)} kp{के.पी. भाव संधि और कारक} transit{आज का गोचर} yogas_key{प्रमुख योग} yogas{सभी योग, स्रोत सहित} phal{फलादेश} match{मिलान (अष्टकूट)} notes{टिप्पणी} provenance{गणना का विवरण} other{{id}}}",
+  "reportPage": "{id, select, cover{मुखपृष्ठ} birth{जन्म विवरण} charts{लग्न + नवांश} chandra{चंद्र कुंडली} bhava_chalit{भाव चलित} positions{ग्रह स्पष्ट} positions_lords{ग्रह स्पष्ट, स्वामी सहित} avakhada{अवकहड़ा चक्र} panchang{जन्म समय पंचांग} vargas{षोडशवर्ग (16)} shadbala{षड्बल} ashtakavarga{अष्टकवर्ग} dasha_current{वर्तमान दशा} dasha_table{विंशोत्तरी (2 स्तर)} kp{के.पी. भाव संधि और कारक} transit{आज का गोचर} yogas_key{प्रमुख योग} yogas{सभी योग, स्रोत सहित} phal{फलादेश} explain{कुंडली समझें} match{मिलान (अष्टकूट)} notes{टिप्पणी} provenance{गणना का विवरण} other{{id}}}",
   "reportPages": "पृष्ठ",
   "reportPaper": "कागज़",
   "reportPaperName": "{id, select, a4{A4} us_letter{लेटर} a5{A5} other{{id}}}",
@@ -1977,5 +1977,15 @@
   "undDisclaimer": "यह पृष्ठ बताता है कि शास्त्रीय ग्रंथ इस कुंडली के लिए क्या संकेत देते हैं; यह निश्चित भविष्यवाणी नहीं है। कोई महत्त्वपूर्ण निर्णय केवल इसके आधार पर न लें।",
   "undHealthNote": "स्वास्थ्य समस्या में डॉक्टर से सलाह लें।",
   "rfRelieved": "शमित",
-  "rfKpInPro": "के.पी. प्रश्न {mode} मोड में हैं"
+  "rfKpInPro": "के.पी. प्रश्न {mode} मोड में हैं",
+  "exfUncertainTime": "जन्म समय अनिश्चित है; लग्न पर आधारित बातें बदल सकती हैं।",
+  "exfKemaHouses": "चंद्र से दूसरे (भाव {h2}) में {p2}; बारहवें (भाव {h12}) में {p12}।",
+  "exfKemaNone": "मंगल से शनि तक कोई ग्रह नहीं",
+  "exfDashaPlain": "{maha} की महादशा में {antar} की अंतर्दशा",
+  "exfDashaMaha": "{maha} की महादशा",
+  "exfSadeSatiNext": "अगली साढ़े साती {date} से आरंभ होगी",
+  "exfSadeSatiEnds": "यह साढ़े साती {date} को समाप्त होगी",
+  "exfKemaEmpty": "चंद्र से न दूसरे (भाव {h2}) में और न बारहवें (भाव {h12}) में मंगल से शनि तक कोई ग्रह है।",
+  "bscUntil": "{time} तक",
+  "bscMatchNotAlone": "विवाह का निर्णय केवल गुण-मिलान पर न करें।"
 }

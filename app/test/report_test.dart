@@ -7,6 +7,8 @@ import 'package:app/entry/form_row.dart';
 import 'package:app/l10n/app_localizations.dart';
 import 'package:app/reports/report_builder.dart';
 import 'package:app/settings/app_settings.dart';
+import 'package:app/shell/hosted.dart' show birthOf;
+import 'package:app/src/rust/api/rules.dart';
 import 'package:app/src/rust/api/report.dart' as rep;
 import 'package:app/ui/format.dart';
 import 'package:app/src/rust/frb_generated.dart';
@@ -190,6 +192,21 @@ void main() {
     expect(e.specs.last.pages, ['birth', 'positions', 'dasha_current', 'yogas_key', 'phal', 'shadbala']);
   });
 
+  testWidgets('the Explain page: off in every model, ticked under Detailed it reaches the spec with the time grade',
+      (t) async {
+    final chart = sampleChart()..accuracy = 'C';
+    final e = await _open(t, AppSettings(ChartDb.memory()), chart, size: const Size(1440, 2400));
+    expect(e.specs.last.pages, isNot(contains('explain')));
+    for (final m in FakeEngine().reportModels().where((m) => m.id != 'all')) {
+      expect(m.pages, isNot(contains('explain')), reason: m.id);
+    }
+    expect(t.getRect(find.text('Understand the kundli')).top, greaterThan(t.getRect(find.text('Detailed')).top));
+    await t.tap(find.widgetWithText(CheckboxListTile, 'Understand the kundli'));
+    await t.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(e.specs.last.pages.last, 'explain');
+    expect((e.specs.last.accuracy, e.specs.last.includeSensitive), ('C', false));
+  });
+
   testWidgets('Hindi builder: no "डिफ़ॉल्ट" (the ARB word मानक instead)', (t) async {
     await _open(t, AppSettings(ChartDb.memory()), sampleChart(), size: const Size(1440, 2400), locale: const Locale('hi'));
     expect(find.textContaining('डिफ़ॉल्ट'), findsNothing);
@@ -314,6 +331,23 @@ void main() {
         final p = await Engine().renderReportPreview(realSpec(sampleChart(), 'hi', model: m.id, pages: m.pages), ppi: 20);
         expect(p.pages, isNotEmpty, reason: m.id);
       }
+    });
+
+    test('the PDF\'s Explain page shows what the app\'s कुंडली समझें picks (one Rust selection)', () async {
+      final c = sampleChart();
+      final spec = realSpec(c, 'en', model: 'brief', pages: ['explain']);
+      final x = (jsonDecode(await rep.reportData(spec: spec)) as Map)['explain'] as Map;
+      final b = birthOf(c);
+      RulesOptions o({String? sex}) =>
+          RulesOptions(sex: sex, karakaScheme: '8', upapadaRule: 'a12', ayanamsa: 'lahiri', trueNode: false);
+      final full = await chartPhal(birth: b, options: o(), nowJd: spec.nowJd, year: 'saura');
+      final s = explainSelect(full: full, rules: await chartRules(birth: b, options: o(sex: 'male')), sensitive: false);
+      final shown = x['shown'] as Map;
+      for (final cut in s.cuts) {
+        expect([for (final r in shown[cut.key] as List) (r as Map)['id']], [for (final r in cut.shown) r.id], reason: cut.key);
+      }
+      expect(s.cuts.expand((c) => c.shown), isNotEmpty);
+      expect([for (final y in x['key_yogas'] as List) (y as Map)['id']], s.keyYogas);
     });
 
     test('PDF dasha dates equal the screen dates: chart zone, DD-MM-YYYY', () async {
