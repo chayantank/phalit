@@ -188,7 +188,8 @@ class _KundliChartState extends State<KundliChart> {
   Widget _focusable(LaidCell cell) {
     void activate() => widget.onTap?.call(ChartHit(house: cell.house, sign: cell.sign));
     return Positioned.fromRect(
-      key: ValueKey(cell.house), // focus stays on the same house when the style changes
+      // focus stays on the same house when the style changes; with the sign, as a KP house can span two signs
+      key: ValueKey((cell.house, cell.sign)),
       rect: cell.bounds,
       child: FocusTraversalOrder(
         order: NumericFocusOrder(cell.house.toDouble()),

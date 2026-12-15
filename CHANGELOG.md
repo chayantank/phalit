@@ -2,6 +2,27 @@
 
 All notable changes to Phalit are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.3.1
+
+### Changed
+
+- **Basic mode:** the client page no longer shows the phone number, WhatsApp, e-mail, the reports sent or "New
+  report". The details are kept and appear again in Astrologer mode.
+- Citations that name two verses now join them with a semicolon ("19.13; 19.23") instead of an English "and", so they
+  read the same in Hindi.
+
+### Fixed
+
+- The desktop KP layout with the South Indian chart no longer fails when a KP house spans two signs.
+
+### Tests
+
+- Snapshot tests of everything the engine computes for twelve invented births, of which readings fire, and of the
+  text of every report page: any change in output shows as a diff.
+- Journey tests through the app with the real engine, in both modes: first run, a new chart, edit, trash and undo,
+  matching, the PDF report, backup and restore, and switching mode and language.
+- A smoke test that runs on an Android device or emulator.
+
 ## 1.3.0
 
 Basic mode gets its own simple panchang, matching and chart; कुंडली समझें gains more of the chart and a place in

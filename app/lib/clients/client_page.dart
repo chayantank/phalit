@@ -1,4 +1,4 @@
-/// ग्राहक विवरण: one client on one page. Who it is, the phone and e-mail (a tap calls or writes), the running dasha,
+/// ग्राहक विवरण: one client on one page (in सामान्य without the contact, sent and new-report parts). Who it is, the phone and e-mail (a tap calls or writes), the running dasha,
 /// the client's charts (the birth chart and the horary questions asked), the reports sent with resend, and the notes.
 library;
 
@@ -71,6 +71,8 @@ class _ClientPageState extends State<ClientPage> {
     final now = DateTime.now();
     final age = now.year - born.year - (now.month * 100 + now.day < born.month * 100 + born.day ? 1 : 0);
     final sent = db.reportsFor(c.id);
+    // सामान्य: no contact details, reports sent or new report (KAN-42)
+    final pro = modeShows(modeIn(db), ProOnly.clients);
     final questions = natal ? db.horaryFor(c.id) : const <HoraryEntry>[];
     final notes = [
       if (c.notes case final n? when n.isNotEmpty) (l.notes, n),
@@ -160,8 +162,8 @@ class _ClientPageState extends State<ClientPage> {
             ),
 
           // contact: a tap on the number calls, the chat icon opens WhatsApp
-          section(l.uxcContact),
-          if (phone != null)
+          if (pro) section(l.uxcContact),
+          if (pro && phone != null)
             ListTile(
               key: const ValueKey('clientPhone'),
               leading: const Icon(Icons.call_outlined),
@@ -175,14 +177,14 @@ class _ClientPageState extends State<ClientPage> {
                 onPressed: () => _run(ClientAction.whatsapp),
               ),
             ),
-          if (email != null)
+          if (pro && email != null)
             ListTile(
               leading: const Icon(Icons.mail_outline),
               title: Text(email),
               subtitle: Text(l.sendEmail),
               onTap: () => _run(ClientAction.email),
             ),
-          if (phone == null)
+          if (pro && phone == null)
             ListTile(
               key: const ValueKey('clientAddPhone'),
               leading: Icon(Icons.add_call, color: tok.accent),
@@ -225,6 +227,7 @@ class _ClientPageState extends State<ClientPage> {
             ),
 
           // the reports given, newest first, with the last one again
+          if (pro) ...[
           section(
             l.sendSent,
             trailing: sent.isEmpty
@@ -249,6 +252,7 @@ class _ClientPageState extends State<ClientPage> {
                 title: Text('${sentDay(r)} · ${l.reportModel(r.model)}'),
                 subtitle: Text(l.v111SentVia(r.via)),
               ),
+          ],
           if (notes.isNotEmpty) ...[
             section(l.notes),
             Padding(padding: const EdgeInsets.symmetric(horizontal: Space.l), child: KeyValueList(notes)),
@@ -262,6 +266,7 @@ class _ClientPageState extends State<ClientPage> {
           child: Padding(
             padding: const EdgeInsets.all(Space.m),
             child: Row(children: [
+              if (pro) ...[
               Expanded(
                 child: OutlinedButton.icon(
                   key: const ValueKey('clientReport'),
@@ -271,6 +276,7 @@ class _ClientPageState extends State<ClientPage> {
                 ),
               ),
               const SizedBox(width: Space.m),
+              ],
               Expanded(
                 child: FilledButton.icon(
                   key: const ValueKey('clientOpen'),

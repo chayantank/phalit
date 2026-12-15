@@ -167,4 +167,6 @@ pub fn render_page(page: usize, ppi: f32) -> Result<Vec<u8>, String> {
 }
 
 #[cfg(test)]
+mod golden;
+#[cfg(test)]
 mod tests;

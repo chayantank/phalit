@@ -1407,7 +1407,7 @@ fn explain_snapshot() {
 }
 
 /// The text runs of a frame by their baseline (y rounded to the point), in reading order within a line.
-fn lines(f: &Frame, y0: f64, rows: &mut Vec<(i64, String)>) {
+pub fn lines(f: &Frame, y0: f64, rows: &mut Vec<(i64, String)>) {
     for (pos, it) in f.items() {
         let y = y0 + pos.y.to_pt();
         match it {

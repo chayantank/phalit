@@ -1,0 +1,1400 @@
+--- page 1
+Acharya Demo Jyotish
+Jyotish Acharya
++91 00000 00000 · demo@example.invalid · example.invalid
+Demo Nagar, Jaipur
+Janma Kundli
+Demo Native
+2000-01-01 17:30 IST (UTC+5:30) · Bengaluru, Karnataka, India
+Report date: 07-12-2026Page 1 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 2
+Acharya Demo JyotishDemo Native
+Birth details
+NameDemo Native
+Born2000-01-01 17:30 IST (UTC+5:30)
+PlaceBengaluru, Karnataka, India
+Coordinates40°42′N 74°00′W
+AscendantCapricorn 21°39′
+Moon signLeo
+Birth nakshatraPurva Phalguni, Pada 3
+AyanamsaKP New 23°48′56″
+Charts
+Ma 12°Ke
+11953
+12862
+AsKe 3°As
+104
+1771
+Mo
+410
+26812
+Ra 3°Ju 24°VeMaSaSuMe
+35911
+Su 18°
+Me 18°Ve 6°Mo 23°JuRa
+Sa 10°
+Rasi (D1)Navamsa (D9)
+Chandra kundli (Moon as lagna)
+Ju 24°
+Su 18°
+64
+Me 18°
+73
+Mo 23°
+Ve 6°
+Sa 10°
+5
+82
+Ke 3°Ra 3°
+11
+91
+Ma 12°
+1012
+As
+Chandra kundli (Moon as lagna)
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 2 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 3
+Acharya Demo JyotishDemo Native
+Bhava chalit (Sripati bhavas)
+Ma 12°
+119
+19
+As
+10
+28
+Ra 3°Ke 3°
+4
+Ve 6°
+37
+Ju 24°
+Sa 10°
+35
+Su 18°Me 18°Mo 23°
+BhavaBegins (sandhi)Middle (madhya)Planets
+1Capricorn 9°48′Capricorn 21°39′
+2Aquarius 9°48′Aquarius 27°58′Mars
+3Pisces 16°07′Aries 4°16′
+4Aries 22°25′Taurus 10°34′Rahu
+5Taurus 22°25′Gemini 4°16′Venus, Saturn
+6Gemini 16°07′Gemini 27°58′Sun, Mercury
+7Cancer 9°48′Cancer 21°39′Jupiter
+8Leo 9°48′Leo 27°58′Moon
+9Virgo 16°07′Libra 4°16′
+10Libra 22°25′Scorpio 10°34′Ketu
+11Scorpio 22°25′Sagittarius 4°16′
+12Sagittarius 16°07′Sagittarius 27°58′
+Sripati houses (B.V. Raman, A Manual of Hindu Astrology, ch. X): each of the four quadrants between the lagna, the IC, the descendant and the
+MC is cut in three; a planet is in the bhava between its sandhis, which can differ from its house by sign.
+Planetary positions
+PlanetSignDegreeNakshatraHouseDignity
+SunGemini18°52′Ardra 46Enemy sign
+MoonLeo23°00′Purva Phalguni 38Great friend
+MarsAquarius12°39′Shatabhisha 22Enemy sign
+MercuryGemini18°27′Ardra 46Own sign
+JupiterCancer24°55′Ashlesha 37Exalted
+VenusGemini6°37′Mrigashira 46Neutral sign
+SaturnGemini10°11′Ardra 26Neutral sign
+RahuTaurus3°24′Krittika 35
+KetuScorpio3°24′Anuradha 111
+Planetary positions
+PlanetSignDegreeNakshatraPadaHouseDignitySign / star / sub lord
+AscendantCapricorn21°39′Shravana41Sa / Mo / Ve
+SunGemini18°52′Ardra46Enemy signMe / Ra / Mo
+MoonLeo23°00′Purva Phalguni38Great friendSu / Ve / Sa
+MarsAquarius12°39′Shatabhisha22Enemy signSa / Ra / Me
+MercuryGemini18°27′Ardra46Own signMe / Ra / Mo
+JupiterCancer24°55′Ashlesha37ExaltedMo / Me / Ra
+VenusGemini6°37′Mrigashira46Neutral signMe / Ma / Mo
+SaturnGemini10°11′Ardra26Neutral signMe / Ra / Ju
+RahuTaurus3°24′Krittika35Ve / Su / Sa
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 3 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 4
+Acharya Demo JyotishDemo Native
+PlanetSignDegreeNakshatraPadaHouseDignitySign / star / sub lord
+KetuScorpio3°24′Anuradha111Ma / Sa / Sa
+Avakhada chakra
+MC 6.22 (moon sign)
+VarnaKshatriya
+MC 6.25-26 (moon star)
+YoniRat
+MC 6.29-30 (moon star)
+GanaManushya
+MC 6.34, MM vivaha 7 (moon star)
+NadiMadhya
+BPHS 4.7-23 (8 signs); P.V.R. Narasimha Rao, Vedic Astrology 2.2.5 (Leo, Virgo, Libra, Scorpio)
+TatvaFire
+MC vivaha, verse after 6.40, PD p.265
+YunjaMadhya
+MDH p.42; PD on MC 5.11 p.173
+Name letterTi
+BPHS 4.7-23
+Sign lordSun
+BPHS 46.12-16 (Vimshottari order)
+Nakshatra lordVenus
+moon sign
+Moon signLeo
+Panchang at birth
+WeekdayFriday
+TithiShashthi, Shukla paksha (waxing)
+NakshatraPurva Phalguni
+YogaVyatipata
+KaranaKaulava
+Sunrise05:32 EDT
+Sunset20:28 EDT
+Divisional charts (signs)
+VargaAsSuMoMaMeJuVeSaRaKe
+D1 RasiCpGeLeAqGeCnGeGeTaSc
+D2 Hora(Su)(Mo)(Mo)(Su)(Mo)(Su)(Su)(Su)(Mo)(Mo)
+D3 DrekkanaViLiArGeLiPiGeLiTaSc
+D4 ChaturthamsaCnSgTaTaSgArGeViTaSc
+D7 SaptamsaSgLiCpArLiGeCnLeScTa
+D9 NavamsaCnPiLiCpPiAqScCpAqLe
+D10 DasamsaArSgPiGeSgScLeViAqLe
+D12 DwadasamsaViCpTaCnCpArLeLiGeSg
+D16 ShodasamsaPiLiLeAqViTaPiTaViVi
+D20 VimsamsaGeLePiLeLeLeSgAqAqAq
+D24 ChaturvimsamsaSgScAqGeLiAqCpArViVi
+D27 SaptavimsamsaAqAqSgViAqScPiCnLiAr
+D30 Trimsamsa(Sa)(Me)(Me)(Ju)(Me)(Sa)(Sa)(Ju)(Ve)(Ve)
+D40 KhavedamsaAqTaLiLeArCnSgTaAqAq
+D45 AkshavedamsaSgArGeAqPiTaViPiCpCp
+D60 ShashtiamsaLeCnGePiGeLeCnAqScTa
+(…) = the lord of the part; D2, D30 give no sign.
+Shadbala (virupas)
+PlanetSthanaDigKalaCheshtaNais.DrikTotalRupasReq.Strong
+Sun121.012.8140.758.360.0−5.4387.46.46390.0no
+Moon217.325.9211.021.451.4−10.7516.38.61360.0yes
+Mars185.129.3103.148.117.188.8471.57.86300.0yes
+Mercury185.211.1139.71.325.7−5.5357.55.96420.0no
+Jupiter248.41.1144.313.834.3−9.5432.37.2390.0yes
+Venus114.851.3155.15.442.9−7.0362.56.04330.0yes
+Saturn140.746.285.44.88.6−6.5279.14.65300.0no
+Nais. = Naisargika · Req. = Required
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 4 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 5
+Acharya Demo JyotishDemo Native
+Ashtakavarga (bindus by sign)
+PlanetArTaGeCnLeViLiScSgCpAqPi
+Sun454223456346
+Moon724262644435
+Mars534032453424
+Mercury556244553474
+Jupiter644546553374
+Venus842354542555
+Saturn635211363513
+SAV412629162522323424282931
+Current periods (EST/EDT)
+ Ma–Ju now
+Mahadasha: Mars · from 27-12-2024 to 28-12-2031
+Antardasha: Jupiter · from 13-06-2026 to 20-05-2027
+AntardashaFrom – to
+Mars27-12-2024 – 25-05-2025
+Rahu25-05-2025 – 13-06-2026
+ Jupiter13-06-2026 – 20-05-2027 now
+Saturn20-05-2027 – 27-06-2028
+Mercury27-06-2028 – 25-06-2029
+Ketu25-06-2029 – 21-11-2029
+Venus21-11-2029 – 21-01-2031
+Sun21-01-2031 – 29-05-2031
+Moon29-05-2031 – 28-12-2031
+Vimshottari dasha (two levels) (EST/EDT)
+Balance at birth: Venus 5 y 5 m 24 d
+ Ma–Ju now
+Mahadasha: Mars · from 27-12-2024 to 28-12-2031
+Antardasha: Jupiter · from 13-06-2026 to 20-05-2027
+Venus 27-12-1988 – 27-12-2008Sun 27-12-2008 – 28-12-2014Moon 28-12-2014 – 27-12-2024
+Venus27-12-1988Sun27-12-2008Moon28-12-2014
+Sun28-04-1992Moon16-04-2009Mars28-10-2015
+Moon28-04-1993Mars15-10-2009Rahu28-05-2016
+Mars28-12-1994Rahu20-02-2010Jupiter27-11-2017
+Rahu27-02-1996Jupiter15-01-2011Saturn29-03-2019
+Jupiter27-02-1999Saturn03-11-2011Mercury27-10-2020
+Saturn28-10-2001Mercury15-10-2012Ketu29-03-2022
+Mercury27-12-2004Ketu22-08-2013Venus28-10-2022
+Ketu28-10-2007Venus27-12-2013Sun28-06-2024
+ Mars 27-12-2024 – 28-12-2031 nowRahu 28-12-2031 – 27-12-2049Jupiter 27-12-2049 – 27-12-2065
+Mars27-12-2024Rahu28-12-2031Jupiter27-12-2049
+Rahu25-05-2025Jupiter09-09-2034Saturn14-02-2052
+ Jupiter13-06-2026 nowSaturn02-02-2037Mercury28-08-2054
+Saturn20-05-2027Mercury09-12-2039Ketu02-12-2056
+Mercury27-06-2028Ketu28-06-2042Venus08-11-2057
+Ketu25-06-2029Venus16-07-2043Sun09-07-2060
+Venus21-11-2029Sun16-07-2046Moon28-04-2061
+Sun21-01-2031Moon10-06-2047Mars28-08-2062
+Moon29-05-2031Mars09-12-2048Rahu03-08-2063
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 5 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 6
+Acharya Demo JyotishDemo Native
+Saturn 27-12-2065 – 27-12-2084Mercury 27-12-2084 – 28-12-2101Ketu 28-12-2101 – 27-12-2108
+Saturn27-12-2065Mercury27-12-2084Ketu28-12-2101
+Mercury30-12-2068Ketu25-05-2087Venus26-05-2102
+Ketu09-09-2071Venus21-05-2088Sun26-07-2103
+Venus18-10-2072Sun22-03-2091Moon01-12-2103
+Sun18-12-2075Moon27-01-2092Mars01-07-2104
+Moon29-11-2076Mars27-06-2093Rahu27-11-2104
+Mars01-07-2078Rahu24-06-2094Jupiter16-12-2105
+Rahu09-08-2079Jupiter11-01-2097Saturn21-11-2106
+Jupiter15-06-2082Saturn19-04-2099Mercury31-12-2107
+KP (Krishnamurti Paddhati)
+CuspSignDegreeSign / star / sub / sub-sub lord
+1Capricorn21°39′Sa / Mo / Ve / Ju
+2Pisces9°41′Ju / Sa / Ve / Sa
+3Aries15°17′Ma / Ve / Ve / Me
+4Taurus10°34′Ve / Mo / Mo / Sa
+5Gemini1°43′Me / Ma / Me / Sa
+6Gemini23°21′Me / Ju / Sa / Ra
+7Cancer21°39′Mo / Me / Su / Ma
+8Virgo9°41′Me / Su / Ve / Me
+9Libra15°17′Ve / Ra / Ve / Ve
+10Scorpio10°34′Ma / Sa / Su / Ju
+11Sagittarius1°43′Ju / Ke / Ve / Ra
+12Sagittarius23°21′Ju / Ve / Sa / Ma
+Cusps (Placidus, KP New)
+PlanetSignDegreeNakshatraSign / star / sub / sub-sub lord
+SunGemini18°52′Ardra 4Me / Ra / Mo / Me
+MoonLeo23°00′Purva Phalguni 3Su / Ve / Sa / Su
+MarsAquarius12°39′Shatabhisha 2Sa / Ra / Me / Me
+MercuryGemini18°27′Ardra 4Me / Ra / Mo / Ju
+JupiterCancer24°55′Ashlesha 3Mo / Me / Ra / Sa
+VenusGemini6°37′Mrigashira 4Me / Ma / Mo / Su
+SaturnGemini10°11′Ardra 2Me / Ra / Ju / Ra
+RahuTaurus3°24′Krittika 3Ve / Su / Sa / Me
+KetuScorpio3°24′Anuradha 1Ma / Sa / Sa / Sa
+House1 · In occupant's star2 · Occupant3 · In lord's star4 · Lord
+1Su Ra Ma Me Ve SaRa MaKeSa
+2Ke Ju
+3Su Ra Ma Me SaRaSu Ra Ma Me Ve SaRa Ma
+4MoVe
+5Mo Ju Ra KeSu Me Ve SaKe JuMe
+6Ke JuMe
+7Mo Ke JuMo
+8Ke JuMe
+9KeMoVe
+10Su Ra Ma Me Ve SaRa Ma
+11Ke Ju
+12Ke Ju
+Underlined: strong, no planet in its star.
+Ruling planets at 06-12-2026 19:00 EST
+Jupiter · Venus · Sun · Ketu
+Rejected (retrograde, or in a retrograde planet's star): Mercury
+Strongest first, in KSK's order: lagna sign lord, lagna star lord, Moon star lord, Moon sign lord, day lord (sunrise to sunrise, Calendar Reform
+Committee sunrise); a node in a ruling planet's sign joins it. KP New, Placidus.
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 6 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 7
+Acharya Demo JyotishDemo Native
+Transits on 06-12-2026
+PlanetSignDegreeFrom lagnaFrom MoonResult
+SunScorpio20°43′114Unfavourable
+MoonLibra28°11′103Favourable
+MarsLeo9°54′81Unfavourable
+MercuryScorpio6°49′114Favourable, blocked by vedha
+JupiterLeo2°49′81Unfavourable
+VenusLibra7°37′103Favourable, blocked by vedha
+Saturn ℞Pisces13°48′38Unfavourable
+RahuAquarius0°01′27Unfavourable
+KetuLeo0°01′81Unfavourable
+Gochara from the natal Moon with vedha: Phaladeepika 26.3-8.
+Key yogas
+Arishta cancelled: benefic in a kendra (10.2) (sensitive)
+Mercury, Jupiter or Venus in an angle from lagna. Classically cancels the preceding infant-mortality indications.
+Parvata Yoga
+Some natural benefic occupies an angle and no natural malefic tenants the 7th or 8th.
+Shankha Yoga
+Lords of the 5th and 6th sit in mutual angles, or lagna and 10th lords both occupy movable signs; lagna lord and
+9th lord strength are not evaluated.
+Raja Yoga (39.12) (broad)
+Arises when any of the seven classical grahas casts an aspect on the janma lagna, hora lagna or ghatika lagna.
+Wealth from the atmakaraka (39.22, first half)
+The dispositor of the atmakaraka, by rasi or by navamsa, is a natural benefic.
+Raja Yoga from the karakamsa (39.22, second half)
+Present when at least one natural benefic falls in a kendra counted from the karakamsa.
+Raja Yoga, arudha lagna and dara pada (39.23)
+The A7 (dara pada) falls 1st, 4th, 7th, 10th, 3rd, 11th, 5th or 9th from the arudha lagna.
+King's minister (40.4)
+Either a strong atmakaraka conjoins a natural benefic, or the amatyakaraka occupies its own or exaltation sign.
+Famous minister (40.5)
+Atmakaraka placed in a trikona (1st, 5th or 9th) from lagna.
+Royal favour (40.6)
+Atmakaraka or amatyakaraka occupies an angle or a trine from lagna.
+Balarishta: Moon in a dusthana aspected by a malefic (9.3-6) (sensitive)
+Moon in a dusthana under a natural malefic's aspect. Classical indicator of death in infancy; a benefic aspect
+stretches the span to roughly eight years.
+Penury (42.6) (sensitive)
+Lagna lord conjoins the 6th, 8th or 12th lord or Saturn, and receives no natural benefic aspect.
+39 further yogas are not shown in this report.
+Yogas
+Parijata Yoga · Raja (secondary source, non-classical)
+The ascendant lord's dispositor, or the navamsa lord of that dispositor, is exalted or placed in a kendra or trikona
+from the ascendant.
+Adawal p. 121
+Viparita Raja Yoga (Uttara Kalamrita form, per Adawal) · Viparita raja (secondary source)
+A dusthana lord placed in a different dusthana: 6th lord in 8th or 12th, 8th lord in 6th or 12th, or 12th lord in 6th
+or 8th.
+Adawal p. 113-114
+Raja yoga, lords of 2/9/11 in a kendra from the Moon (Adawal 3.15) · Raja (secondary source, non-classical)
+At least one of the 2nd, 9th or 11th lords is placed in a kendra counted from the Moon.
+Adawal p. 105-106
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 7 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 8
+Acharya Demo JyotishDemo Native
+Balarishta: Moon in a dusthana aspected by a malefic (9.3-6) · Arishta (sensitive)
+Moon in a dusthana under a natural malefic's aspect. Classical indicator of death in infancy; a benefic aspect
+stretches the span to roughly eight years.
+Brihat Parashara Hora Shastra 9.3-6
+Arishta cancelled: benefic in a kendra (10.2) · Arishta bhanga (sensitive)
+Mercury, Jupiter or Venus in an angle from lagna. Classically cancels the preceding infant-mortality indications.
+Brihat Parashara Hora Shastra 10.2
+Penury (42.6) · Daridra (sensitive)
+Lagna lord conjoins the 6th, 8th or 12th lord or Saturn, and receives no natural benefic aspect.
+Brihat Parashara Hora Shastra 42.6
+Parvata Yoga · Auspicious
+Some natural benefic occupies an angle and no natural malefic tenants the 7th or 8th.
+Brihat Parashara Hora Shastra 36.7-8
+Shankha Yoga · Auspicious
+Lords of the 5th and 6th sit in mutual angles, or lagna and 10th lords both occupy movable signs; lagna lord and
+9th lord strength are not evaluated.
+Brihat Parashara Hora Shastra 36.13-14; Adawal p. 229
+Raja Yoga (39.12) · Raja (broad)
+Arises when any of the seven classical grahas casts an aspect on the janma lagna, hora lagna or ghatika lagna.
+Brihat Parashara Hora Shastra 39.12
+Wealth from the atmakaraka (39.22, first half) · Dhana
+The dispositor of the atmakaraka, by rasi or by navamsa, is a natural benefic.
+Brihat Parashara Hora Shastra 39.22
+Raja Yoga from the karakamsa (39.22, second half) · Raja
+Present when at least one natural benefic falls in a kendra counted from the karakamsa.
+Brihat Parashara Hora Shastra 39.22
+Raja Yoga, arudha lagna and dara pada (39.23) · Raja
+The A7 (dara pada) falls 1st, 4th, 7th, 10th, 3rd, 11th, 5th or 9th from the arudha lagna.
+Brihat Parashara Hora Shastra 39.23; Brihat Parashara Hora Shastra 29.30-37
+King's minister (40.4) · Royal association
+Either a strong atmakaraka conjoins a natural benefic, or the amatyakaraka occupies its own or exaltation sign.
+Brihat Parashara Hora Shastra 40.4
+Famous minister (40.5) · Royal association
+Atmakaraka placed in a trikona (1st, 5th or 9th) from lagna.
+Brihat Parashara Hora Shastra 40.5
+Royal favour (40.6) · Royal association
+Atmakaraka or amatyakaraka occupies an angle or a trine from lagna.
+Brihat Parashara Hora Shastra 40.6
+Raja Yoga, 5th and 9th lords (39.33-34) · Raja
+Lords of the 5th and 9th are conjunct or in mutual aspect (including mutual opposition).
+Brihat Parashara Hora Shastra 39.33-34
+Raja Yoga (39.37) · Raja
+A lord of the 4th or 10th shares a sign with a lord of the 5th or 9th.
+Brihat Parashara Hora Shastra 39.37
+Raja Yoga (39.44) · Raja
+One to three of the seven grahas in exaltation. Classically read as kingship for those born to royalty, otherwise
+affluence.
+Brihat Parashara Hora Shastra 39.44
+Raja Yoga (39.47) · Raja
+Mercury, Jupiter or Venus exalted, together with some natural benefic in an angle.
+Brihat Parashara Hora Shastra 39.47
+Sun-Mercury conjunction (dvigraha) · Two-planet
+Two-planet combination: Sun conjoined with Mercury, counted by whole sign.
+Brihat Jataka 14.1; Adawal p. 71
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 8 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 9
+Acharya Demo JyotishDemo Native
+Sun-Venus conjunction (dvigraha) · Two-planet
+Two-planet combination: Sun conjoined with Venus, counted by whole sign.
+Brihat Jataka 14.1; Adawal p. 71
+Sun-Saturn conjunction (dvigraha) · Two-planet
+Two-planet combination: Sun conjoined with Saturn, counted by whole sign.
+Brihat Jataka 14.1; Adawal p. 71
+Mercury-Venus conjunction (dvigraha) · Two-planet
+Two-planet combination: Mercury conjoined with Venus, counted by whole sign.
+Brihat Jataka 14.4; Adawal p. 71
+Mercury-Saturn conjunction (dvigraha) · Two-planet
+Two-planet combination: Mercury conjoined with Saturn, counted by whole sign.
+Brihat Jataka 14.4; Adawal p. 71
+Venus-Saturn conjunction (dvigraha) · Two-planet
+Two-planet combination: Venus conjoined with Saturn, counted by whole sign.
+Brihat Jataka 14.5; Adawal p. 71
+Varishtha Yoga (Moon in an apoklima from the Sun) · Chandra
+Formed when the Moon falls in a cadent house (3, 6, 9, 12) counted from the Sun; the highest tier.
+Brihat Jataka 13.1; Saravali 13.30; Phaladeepika 6.14; Adawal p. 204
+Anapha Yoga · Chandra
+Formed when the 12th from the Moon holds at least one planet from Mars to Saturn and the 2nd from it holds
+none.
+Brihat Jataka 13.3; Phaladeepika 6.5; Brihat Parashara Hora Shastra 37.7-10; Adawal p. 193
+Vesi Yoga · Surya
+Formed when at least one planet from Mars to Saturn, the Moon excluded, occupies the sign after the Sun.
+Phaladeepika 6.8; Brihat Parashara Hora Shastra 38.1; Adawal p. 188; Saravali 14.1
+Budha Aditya Yoga · Surya (secondary source, non-classical)
+Formed by the Sun and Mercury occupying one sign. Since Mercury always stays close to the Sun this is frequent,
+and many authors count it only with Mercury free of combustion.
+Adawal p. 224
+Hamsa Yoga · Mahapurusha
+Mahapurusha pattern: Jupiter is angular from the lagna while occupying its own sign or its exaltation sign.
+Brihat Parashara Hora Shastra 75.1-2; Phaladeepika 6.1; Brihat Samhita 68.1-2; Adawal p. 135
+Kedara Yoga · Nabhasa
+Sankhya-type pattern: Sun through Saturn spread across four separate signs, applied only when no other
+Nabhasa pattern is present.
+Brihat Jataka 12.10; Brihat Parashara Hora Shastra 35.16-17; Adawal p. 64; Phaladeepika 6.39
+Subhavesi Yoga · Surya
+Formed when at least one natural benefic (Mercury, Jupiter or Venus; the Moon excluded) occupies the sign
+second from the Sun.
+Phaladeepika 6.8
+Subhamala Yoga · Auspicious
+Arises when Mercury, Jupiter and Venus are all placed within the 5th to 7th houses from the ascendant.
+Phaladeepika 6.21
+Saurya Yoga (Phaladeepika twelve-bhava scheme, house 3) · Auspicious
+A benefic tenants or aspects the 3rd house, and the 3rd lord stays out of the 6th, 8th and 12th houses.
+Phaladeepika 6.44
+Suparijata Yoga (Phaladeepika twelve-bhava scheme, house 11) · Auspicious
+A benefic tenants or aspects the 11th house, and the 11th lord stays out of the 6th, 8th and 12th houses.
+Phaladeepika 6.44
+Musala Yoga (Phaladeepika twelve-bhava scheme, house 12) · Inauspicious
+A benefic tenants or aspects the 12th house, and the 12th lord stays out of the 6th, 8th and 12th houses.
+Phaladeepika 6.44
+Avayoga Yoga (Phaladeepika twelve-bhava scheme, house 1) · Inauspicious (sensitive, broad)
+Present when the ascendant lord falls in a dusthana, or when a natural malefic tenants or aspects the ascendant.
+Phaladeepika 6.57
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 9 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 10
+Acharya Demo JyotishDemo Native
+Nisswa Yoga (Phaladeepika twelve-bhava scheme, house 2) · Inauspicious (sensitive, broad)
+Present when the 2nd lord falls in a dusthana, or when a natural malefic tenants or aspects the 2nd house.
+Phaladeepika 6.57
+Mriti Yoga (Phaladeepika twelve-bhava scheme, house 3) · Inauspicious (sensitive, broad)
+Present when the 3rd lord falls in a dusthana, or when a natural malefic tenants or aspects the 3rd house.
+Phaladeepika 6.57
+Pamara Yoga (Phaladeepika twelve-bhava scheme, house 5) · Inauspicious (sensitive, broad)
+Present when the 5th lord falls in a dusthana, or when a natural malefic tenants or aspects the 5th house.
+Phaladeepika 6.57
+Dushkriti Yoga (Phaladeepika twelve-bhava scheme, house 7) · Inauspicious (sensitive, broad)
+Present when the 7th lord falls in a dusthana, or when a natural malefic tenants or aspects the 7th house.
+Phaladeepika 6.57
+Nirbhagya Yoga (Phaladeepika twelve-bhava scheme, house 9) · Inauspicious (sensitive, broad)
+Present when the 9th lord falls in a dusthana, or when a natural malefic tenants or aspects the 9th house.
+Phaladeepika 6.57
+Duryoga Yoga (Phaladeepika twelve-bhava scheme, house 10) · Inauspicious (sensitive, broad)
+Present when the 10th lord falls in a dusthana, or when a natural malefic tenants or aspects the 10th house.
+Phaladeepika 6.57
+Daridra Yoga (Phaladeepika twelve-bhava scheme, house 11) · Inauspicious (sensitive, broad)
+Present when the 11th lord falls in a dusthana, or when a natural malefic tenants or aspects the 11th house.
+Phaladeepika 6.57
+Pravrajya Yoga (four or more in one sign) · Pravrajya
+Formed when at least four strong planets share a single sign; the strongest of them identifies the type of
+renunciate.
+Brihat Jataka 15.1; Brihat Parashara Hora Shastra 79.2-3
+Yogakaraka planet · Raja
+A single graha owns both an angle (4th, 7th or 10th) and a trine (5th or 9th).
+Brihat Parashara Hora Shastra 34.13; Laghu Parashari v.20 (ch.3); Adawal p. 99; B.V. Raman ch. XIII p. 60; ch. XVI p. 75; ch. XVII p. 79-81; Brihat
+Parashara Hora Shastra (Mishra numbering) 32.13, 32.30-31
+Raja Yoga (kendra–trikona lords) · Raja
+An angle lord and a trine lord are conjunct, in mutual aspect, or in sign exchange.
+Brihat Parashara Hora Shastra 41.28 (general form); 34.11-12 differs; Laghu Parashari v.14-15 (ch.3); Adawal p. 100
+Harsha Yoga (Viparita Raja) · Viparita raja
+Lord of the 6th placed in a dusthana (6th, 8th or 12th).
+Phaladeepika 6.57
+Sarala Yoga (Viparita Raja) · Viparita raja
+Lord of the 8th placed in a dusthana (6th, 8th or 12th).
+Phaladeepika 6.57
+Raja Yoga for Capricorn lagna: Venus with Mercury · Raja (secondary source)
+For a Capricorn ascendant, Venus and Mercury occupy the same sign.
+B.V. Raman ch. XVII p. 81
+Sun-Mercury-Venus-Saturn conjunction (chaturgraha) · Four-planet
+Forms when Sun, Mercury, Venus and Saturn share a single sign and none of the remaining Sun-to-Saturn grahas
+is placed there.
+Saravali 17.19; Adawal p. 89 (5.19)
+Readings
+What the classical texts say about the placements in this chart (houses counted by whole sign). Each reading names its source in small print.
+No single placement decides a life; read them together.
+The ascendant
+Capricorn ascendant
+A Capricorn ascendant gives perseverance, a strong will and the ability to see tasks through, with a quick grasp
+and a practical, adaptable approach. The classics describe devotion to spouse and children and a busy, travelling
+life; Raman adds modesty, generosity, stoic endurance and interest in literature, science and education. Uneven
+energy and sensitivity to cold are the cautions, and religious practice should stay sincere rather than for show.
+Phaladeepika 9.10 · Brihat Jataka 17.10; 18.20 · B.V. Raman ch. XVIII p. 87-88
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 10 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 11
+Acharya Demo JyotishDemo Native
+Janma nakshatra
+Moon in Purva Phalguni, pada 3
+What supports
+Charming and generous, with a pleasant way of speaking and an attractive presence. The texts link this star with
+travel and with service to government or people in power. Jataka Parijata notes a restless, romantic streak and
+some impulsive choices, so steadiness in commitments brings out the best of this warm nature.
+Brihat Jataka 16.6 · Jataka Parijata 9.87 · B.V. Raman ch. XXXVI p. 277
+The planets
+Sun in the 6th house, in Gemini
+What supports
+The Sun in the sixth house gives the strength to beat competition and handle disputes, with good administrative
+and organising ability. Most authorities promise victory over rivals, recognition and steady means. Keep an eye
+on digestion and avoid needless confrontations.
+Brihat Jataka 20.2 · Phaladeepika 8.3 · B.V. Raman ch. XXI p. 112-113
+The Sun in Gemini gives an educated, articulate mind with a gift for language, analysis and technical study; the
+texts name astrology and the calculating sciences in particular. Prosperity is promised through learning. The
+native is courteous and a good talker, though sometimes reserved, and is better at absorbing and organising
+knowledge than at inventing it.
+Brihat Jataka 18.2 · B.V. Raman ch. XXII p. 124
+Moon in the 8th house, in Leo
+The Moon in the eighth house gives an intuitive, changeable mind and a flair for research and hidden matters,
+and Raman notes gains through inheritance or easy acquisitions. Emotional ups and downs and a sensitive
+constitution are the usual cautions, so a calm routine and regular check-ups help.
+Brihat Jataka 20.5 · Phaladeepika 8.7 · B.V. Raman ch. XXI p. 114
+With the Moon in Leo the native is proud, brave, generous and firm in principle, with an aristocratic, ambitious
+streak and a strong attachment to the mother. Hills and open country appeal. Temper is the weak point: small
+slights can rankle for long, and worry, stomach or dental trouble follow stress. Calm habits and regular meals
+help.
+Brihat Jataka 17.5 · B.V. Raman ch. XXII p. 126
+In this chart: The Moon is aspected by Saturn. Brihat Jataka promises hands-on personal-service work such as
+grooming or care. The result is fullest when both the Moon and the aspecting planet are strong.
+Brihat Jataka 19.2
+What supports
+In this chart: The Moon is aspected by Mars. Brihat Jataka promises rise to a position of authority or leadership.
+The result is fullest when both the Moon and the aspecting planet are strong.
+Brihat Jataka 19.2
+What to watch
+Phaladeepika and Brihat Jataka link the Moon in the eighth with illness, and Phaladeepika with a short life; Raman
+also mentions poor health and a short-lived mother.
+Phaladeepika 8.7 · Brihat Jataka 20.5 · B.V. Raman ch. XXI p. 114
+The texts give both pictures here. Which one prevails depends on the whole chart and on your astrologer's
+judgement.
+Mars in the 2nd house, in Aquarius
+What to watch
+Mars in the second house makes speech sharp and direct, which can win arguments but also stir quarrels within
+the family. Spending tends to be impulsive and studies may be interrupted, though Raman notes a possible
+inheritance. Gentle speech, simple food habits and careful budgeting turn this placement around.
+Brihat Jataka 20.6 · Phaladeepika 8.8 · B.V. Raman ch. XXI p. 115
+Mars in Aquarius is counted among its weaker placements. The native is independent, outspoken and quick to
+forgive, often moves from place to place, and may have a talent for languages or dialects. Money needs careful
+handling, and impulsive or loose speech can start arguments. Care near water is advised.
+Brihat Jataka 18.7 · B.V. Raman ch. XXII p. 128
+Brihat Jataka and Raman both describe Mars in Aquarius with poverty, unhappiness and untruthful speech, and
+Brihat Jataka adds lasting grief. Weigh Mars's aspects and the 2nd and 11th houses before mentioning this.
+Brihat Jataka 18.7 · B.V. Raman ch. XXII p. 128
+Mercury in the 6th house, in Gemini
+Mercury in the sixth house gives the intelligence to defeat rivals and win disputes, and suits analytical, legal,
+accounting or service work. The classics note a tendency to argue and speak sharply, and Raman mentions
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 11 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 12
+Acharya Demo JyotishDemo Native
+interrupted studies and some money losses. Measured speech and careful paperwork serve best.
+Brihat Jataka 20.6 · Phaladeepika 8.12 · B.V. Raman ch. XXI p. 117
+What supports
+Mercury is in its own sign in Gemini, giving a cultured, studious and inventive mind and a sweet way of speaking.
+Science, literature, music, dance and painting all suit the native, who usually lives comfortably. A tendency to
+boast, and a sensitive throat and chest, are the minor cautions.
+Brihat Jataka 18.9 · B.V. Raman ch. XXII p. 129
+Jupiter in the 7th house, in Cancer
+What supports
+Jupiter in the seventh house is a blessing for marriage: a virtuous, supportive spouse, gains through partnership
+and a happy family. The native is amiable, generous and of finer character than many in the family. Raman adds
+diplomatic ability and travel to distant holy places.
+Brihat Jataka 20.7 · Phaladeepika 8.15 · B.V. Raman ch. XXI p. 118
+Jupiter is exalted in Cancer, among the best placements in a chart. The classics promise precious possessions,
+wealth, a good spouse and children, influence, sound intelligence and a comfortable life. Raman adds learning,
+dignity and loyalty, with a liking for social talk that is best kept kindly.
+Brihat Jataka 18.13 · B.V. Raman ch. XXII p. 130
+Venus in the 6th house, in Gemini
+Venus in the sixth house keeps enemies at bay and suits service, health, beauty or hospitality work. The classics
+caution that pleasures and indulgence can erode money and peace of mind, so moderation in romance and
+spending is advised.
+Brihat Jataka 20.8 · Phaladeepika 8.18 · B.V. Raman ch. XXI p. 120
+What supports
+Venus in Gemini gives a gentle, kind and eloquent person, learned in the arts and in music, who often works
+for the government or a powerful employer and becomes well off. Raman adds respect, logic and fairness, but
+notes the native can be too trusting. Materialistic leanings should be balanced with deeper values.
+Brihat Jataka 18.15 · B.V. Raman ch. XXII p. 131
+Saturn in the 6th house, in Gemini
+Saturn in the sixth house gives stamina for hard, routine work and the self-respect to stand firm, and
+Phaladeepika promises wealth. The sources also mention stubbornness, a big appetite and trouble from rivals
+or debts, so careful finances and avoiding disputes are wise.
+Brihat Jataka 20.9 · Phaladeepika 8.22 · B.V. Raman ch. XXI p. 121
+Saturn in Gemini gives a thin build and a subtle, ingenious, strategic mind suited to chemistry, mechanics and
+logical work. Brihat Jataka also allows a post in policing or administration, even a senior one. Restlessness and
+periods of discouragement are common, so order in daily habits and steady work help.
+Brihat Jataka 18.17 · B.V. Raman ch. XXII p. 133
+What to watch
+Brihat Jataka gives Saturn in Gemini (and Virgo) poverty, sorrow and no children; Raman says few children. Judge
+from the 5th house and Jupiter before mentioning this.
+Brihat Jataka 18.17 · B.V. Raman ch. XXII p. 133
+Rahu in the 5th house, in Taurus
+What supports
+Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here
+Venus, so the strength and placement of Venus largely decide how Rahu in Taurus works out. Phaladeepika adds
+that Rahu acts like Saturn. Parashara names Taurus as Rahu's exaltation sign, which he links with prosperity and
+recognition in Rahu's period.
+B.V. Raman ch. XXII p. 134 · Brihat Parashara Hora Shastra 47.34-39 · Phaladeepika 8.34
+What to watch
+Rahu in the fifth house gives an unconventional, sometimes rigid way of thinking and calls for patience in
+romance, speculation and matters of children. Digestive health needs care. Softening a hard, demanding streak
+brings better results.
+Phaladeepika 8.26 · B.V. Raman ch. XXI p. 122
+Phaladeepika and Raman both say Rahu in the fifth may deny children; Phaladeepika adds a hard heart and
+stomach pain.
+Phaladeepika 8.26 · B.V. Raman ch. XXI p. 122
+The texts give both pictures here. Which one prevails depends on the whole chart and on your astrologer's
+judgement.
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 12 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 13
+Acharya Demo JyotishDemo Native
+Ketu in the 11th house, in Scorpio
+What supports
+Ketu in the eleventh house is favourable for income and the fulfilment of needs: money is saved, resources come
+easily and life is enjoyed. The native is witty, intelligent and well-liked. Moderation in pleasures keeps the gains
+intact.
+Phaladeepika 8.33 · B.V. Raman ch. XXI p. 123
+Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here
+Mars, so the strength and placement of Mars largely decide how Ketu in Scorpio works out. Phaladeepika adds
+that Ketu acts like Mars. Parashara names Scorpio as both the exaltation and the own sign of Ketu, linked with
+prosperity in Ketu's period.
+B.V. Raman ch. XXII p. 134 · Brihat Parashara Hora Shastra 47.34-39 · Phaladeepika 8.34
+The houses and their lords
+1st house (Capricorn): its lord Saturn in the 6th house
+The 1st house, the lagna, is the native himself: the body and its appearance, vitality, temperament, intellect, and
+the balance of happiness and sorrow in life. It is the starting point from which every other house is read, and the
+strength of the lagna and its lord sets the tone for the whole chart.
+Brihat Parashara Hora Shastra 11.2 · Phaladeepika 1.10 · B.V. Raman ch. XIX p. 91
+With the lagna lord in the 6th, life involves a steady encounter with competition, work pressure and health
+matters. Brihat Parashara Hora Shastra reads it as troublesome chiefly when this lord is linked with a malefic
+and lacks any benefic aspect; then bodily comfort and peace with opponents need care. A benefic aspect on the
+lagna itself, says Phaladeepika, keeps the self protected.
+Brihat Parashara Hora Shastra 24.6 · Phaladeepika 15.5
+What supports
+In this chart: The 1st house is aspected by Jupiter. Phaladeepika reads a house lord in the 6th, 8th or 12th as a
+strain on its house, but says that a house aspected by a benefic still flourishes. The difficulties of the placement
+for health, vitality and self-confidence are therefore much softened.
+Phaladeepika 15.5
+What to watch
+In this chart: Saturn is with the Sun, not aspected by a natural benefic. The Brihat Parashara Hora Shastra
+warning applies in full: bodily comfort is reduced and opponents cause trouble. Health routines and caution in
+disputes deserve priority, since the protective benefic influence is missing.
+Brihat Parashara Hora Shastra 24.6
+The texts give both pictures here. Which one prevails depends on the whole chart and on your astrologer's
+judgement.
+2nd house (Aquarius): its lord Saturn in the 6th house
+The 2nd house governs accumulated wealth, food and the family one lives with. Classical texts also give it speech,
+the face and right eye, learning, and precious metals and stones. It shows what the native holds and how he
+expresses himself in words.
+Brihat Parashara Hora Shastra 11.3 · Phaladeepika 1.10 · B.V. Raman ch. XIX p. 92
+The 2nd lord in the 6th ties money to competition, disputes and service. Brihat Parashara Hora Shastra makes
+the result depend on the planets that join this lord: benefic company turns rivalry into profit, malefic company
+turns it into loss. Phaladeepika adds that a benefic aspect protects the house of wealth, so the lord's company
+and aspects decide the outcome.
+Brihat Parashara Hora Shastra 24.18 · Phaladeepika 15.5
+What supports
+In this chart: Saturn is with Venus and Mercury. Brihat Parashara Hora Shastra says the native gains wealth
+through enemies. Contests, rivalries and dealings with opponents can end in his financial favour, and competitive
+fields become a source of income rather than loss.
+Brihat Parashara Hora Shastra 24.18
+What to watch
+In this chart: Saturn is with the Sun. Brihat Parashara Hora Shastra warns of financial loss through opponents
+and of injury to the lower legs. Avoiding needless disputes, keeping agreements in writing and taking care of
+the legs are sensible precautions.
+Brihat Parashara Hora Shastra 24.18
+The texts give both pictures here. Which one prevails depends on the whole chart and on your astrologer's
+judgement.
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 13 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 14
+Acharya Demo JyotishDemo Native
+3rd house (Pisces): its lord Jupiter in the 7th house
+The 3rd house is the house of courage and effort. It describes brothers and sisters, valour, helpers and atten­
+dants, short journeys, and instruction received, along with the right ear. Initiative, communication and the will
+to act are read from here, as is the native's capacity for sustained effort.
+Brihat Parashara Hora Shastra 11.4 · Phaladeepika 1.11-12 · B.V. Raman ch. XIX p. 93
+The 3rd lord in the 7th directs effort toward serving those in authority. Brihat Parashara Hora Shastra says the
+early years are not easy, but happiness comes in the later part of life. Persistence through the difficult early
+phase is therefore rewarded, and service to the powerful becomes a path of progress.
+Brihat Parashara Hora Shastra 24.31
+What supports
+In this chart: Jupiter is exalted in Cancer. This lord works at full strength. Brihat Parashara Hora Shastra
+teaches that a house lord gives its results in proportion to its strength, and Phaladeepika adds that a lord free
+from debility and from enemy signs lets its house give complete good results. The favourable promises of its
+placement for courage, siblings and personal initiative are therefore strengthened.
+Brihat Parashara Hora Shastra 24.145-148 · Phaladeepika 15.1
+In this chart: Jupiter is in the 5th from the 3rd house, not joined by a natural malefic, not aspected by a natural
+malefic. Phaladeepika calls a house amply strong and thoroughly beneficial when its lord is well placed from
+it and free of malefic company and aspect, so courage, siblings and personal initiative are well supported,
+whichever house the lord occupies from the lagna.
+Phaladeepika 15.2
+4th house (Aries): its lord Mars in the 2nd house
+The 4th house is the house of happiness. It governs the mother, home, land and buildings, vehicles, relatives
+and hidden treasure, and also peace of mind and education. A well supported 4th house gives a secure base
+from which the native meets the world.
+Brihat Parashara Hora Shastra 11.5 · Phaladeepika 1.11-12 · B.V. Raman ch. XIX p. 94
+What supports
+The 4th lord in the 2nd links domestic comfort with wealth and family. Brihat Parashara Hora Shastra describes
+a native who enjoys pleasures, wealth of every sort, a happy family and respect, and who is enterprising, though
+shrewd and calculating by disposition. Family assets support personal comfort.
+Brihat Parashara Hora Shastra 24.38
+5th house (Taurus): its lord Venus in the 6th house
+The 5th house governs children, intelligence, learning and judgement. Classical texts also give it mantras and
+sacred knowledge, authority and the power of discrimination. It shows the native's creative and intellectual gifts
+and the happiness that comes through the next generation.
+Brihat Parashara Hora Shastra 11.6 · Phaladeepika 1.11-12 · B.V. Raman ch. XIX p. 95
+What supports
+In this chart: Venus is strong by shadbala. Phaladeepika states that a lord strong by shadbala harms its own
+house only slightly even from the 6th, 8th or 12th, so children, intelligence and learning suffer far less than the
+placement alone would suggest.
+Phaladeepika 15.9
+What to watch
+The 5th lord in the 6th complicates matters of children. Brihat Parashara Hora Shastra says the children may
+stand against the native like rivals, or may be lost to him, or a child may come through adoption. These are
+weighty indications that should be confirmed from Jupiter and the 5th house, and Phaladeepika notes that a
+benefic aspect on the 5th house itself revives it.
+Brihat Parashara Hora Shastra 24.54 · Phaladeepika 15.5
+The texts give both pictures here. Which one prevails depends on the whole chart and on your astrologer's
+judgement.
+6th house (Gemini): its lord Mercury in the 6th house
+The 6th house is the house of obstacles: enemies and competitors, debts, health problems and cuts, and also
+service and the maternal uncle. Phaladeepika counts it both among the dusthanas and among the upachaya
+houses of growth, so it is read both for the challenges a native faces and for his capacity to overcome them.
+Brihat Parashara Hora Shastra 11.7 · Phaladeepika 1.13, 1.17-18 · B.V. Raman ch. XIX p. 96
+With the 6th lord in its own house, Brihat Parashara Hora Shastra describes enmity within the circle of relatives
+but friendship with outsiders, and moderate wealth and comfort. Help often comes from beyond the family, and
+the native handles opposition from a position of strength.
+Brihat Parashara Hora Shastra 24.66
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 14 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 15
+Acharya Demo JyotishDemo Native
+7th house (Cancer): its lord Moon in the 8th house
+The 7th house governs the spouse and marriage, partnerships and trade, travel and dealings with the public. It
+is the house of the other person in the native's life, and it shows how he relates, negotiates and shares, both at
+home and in business.
+Brihat Parashara Hora Shastra 11.8 · Phaladeepika 1.13 · B.V. Raman ch. XIX p. 97
+What supports
+In this chart: The Moon is strong by shadbala. Phaladeepika states that a lord strong by shadbala harms its own
+house only slightly even from the 6th, 8th or 12th, so marriage, partnerships and public dealings suffer far less
+than the placement alone would suggest.
+Phaladeepika 15.9
+What to watch
+The 7th lord in the 8th reduces marital happiness, says Brihat Parashara Hora Shastra: the spouse may face
+health troubles, be difficult in temperament and not cooperate with the native. Phaladeepika adds that a benefic
+aspect on the 7th house itself revives it, so the 7th house and Venus should be examined before conclusions
+are drawn.
+Brihat Parashara Hora Shastra 24.80 · Phaladeepika 15.5
+The texts give both pictures here. Which one prevails depends on the whole chart and on your astrologer's
+judgement.
+8th house (Leo): its lord Sun in the 6th house
+The 8th house governs longevity and the hidden side of life: obstacles, sudden events, inheritance and unearned
+wealth, and the unseen, including past and future births. It is read with care and always together with other
+factors, never on its own.
+Brihat Parashara Hora Shastra 11.9 · Phaladeepika 1.14 · B.V. Raman ch. XIX p. 99
+The 8th lord in the 6th helps the native overcome opponents, says Brihat Parashara Hora Shastra, though health
+needs care and childhood carries risks from snakes and water. Vigilance in the early years is advised, while in
+adult life the ability to defeat rivals stands out.
+Brihat Parashara Hora Shastra 24.90
+9th house (Virgo): its lord Mercury in the 6th house
+The 9th house is the house of fortune and dharma. It governs luck, religion and righteous conduct, the father
+and teachers, pilgrimage, and the merit of past deeds that brings help at the right time. Higher study, long
+journeys and lasting fame are also read from here.
+Brihat Parashara Hora Shastra 11.10 · Phaladeepika 1.14 · B.V. Raman ch. XIX p. 101
+What supports
+In this chart: Mercury is in its own sign Gemini. This lord works at full strength. Brihat Parashara Hora Shastra
+teaches that a house lord gives its results in proportion to its strength, and Phaladeepika adds that a lord free
+from debility and from enemy signs lets its house give complete good results. The favourable promises of its
+placement for fortune, the father, dharma and teachers are therefore strengthened.
+Brihat Parashara Hora Shastra 24.145-148 · Phaladeepika 15.1
+What to watch
+The 9th lord in the 6th limits fortune: Brihat Parashara Hora Shastra speaks of modest prosperity, little happiness
+from maternal relatives and recurring trouble from opponents. Effort has to make up for limited luck, and
+Phaladeepika notes that a benefic aspect on the 9th house itself revives it.
+Brihat Parashara Hora Shastra 24.102 · Phaladeepika 15.5
+The texts give both pictures here. Which one prevails depends on the whole chart and on your astrologer's
+judgement.
+10th house (Libra): its lord Venus in the 6th house
+The 10th house governs career and livelihood, rank and authority, honour, and the native's actions in the world.
+Brihat Parashara Hora Shastra also links it with the father and with living in foreign lands. It shows what the
+native achieves and how he is seen in public.
+Brihat Parashara Hora Shastra 11.11 · Phaladeepika 1.15 · B.V. Raman ch. XIX p. 102
+The 10th lord in the 6th is a mixed placement: Brihat Parashara Hora Shastra says the native, though skilled, may
+lack comfort from the father, struggle with money and face trouble from opponents. Career demands persever­
+ance through competition, and Phaladeepika notes that a benefic aspect on the 10th house itself revives it.
+Brihat Parashara Hora Shastra 24.114 · Phaladeepika 15.5
+What supports
+In this chart: Venus is strong by shadbala. Phaladeepika states that a lord strong by shadbala harms its own
+house only slightly even from the 6th, 8th or 12th, so career, status, honour and livelihood suffer far less than
+the placement alone would suggest.
+Phaladeepika 15.9
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 15 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 16
+Acharya Demo JyotishDemo Native
+11th house (Scorpio): its lord Mars in the 2nd house
+The 11th house is the house of gains. It governs income, prosperity and the fulfilment of wishes, elder brothers
+and sisters, helpful friends and welcome news. It shows how readily the native's effort turns into reward and
+how his ambitions are fulfilled.
+Brihat Parashara Hora Shastra 11.12 · Phaladeepika 1.15 · B.V. Raman ch. XIX p. 104
+What supports
+The 11th lord in the 2nd links income with savings. Brihat Parashara Hora Shastra gives every kind of wealth and
+accomplishment; the native is charitable, religious and always happy. Gains settle into lasting family resources,
+and income and savings reinforce each other over the years.
+Brihat Parashara Hora Shastra 24.122
+In this chart: Mars is in the 4th from the 11th house, not joined by a natural malefic, not aspected by a natural
+malefic. Phaladeepika calls a house amply strong and thoroughly beneficial when its lord is well placed from
+it and free of malefic company and aspect, so income, gains and the fulfilment of wishes are well supported,
+whichever house the lord occupies from the lagna.
+Phaladeepika 15.2
+12th house (Sagittarius): its lord Jupiter in the 7th house
+The 12th house governs expenditure and loss, sleep and the bed, the left eye and the feet, and withdrawal from
+the world, including spiritual liberation. It shows where the native's resources go, and when well supported it
+turns spending toward worthy and spiritual ends.
+Brihat Parashara Hora Shastra 11.13 · Phaladeepika 1.16 · B.V. Raman ch. XIX p. 104
+What to watch
+The 12th lord in the 7th brings expenses through the spouse and limited married happiness, says Brihat
+Parashara Hora Shastra, along with reduced learning and strength. Shared budgeting and patience help, and
+Phaladeepika notes that a benefic aspect on the 7th house helps it recover.
+Brihat Parashara Hora Shastra 24.139 · Phaladeepika 15.5
+The running periods (EST/EDT)
+Mars mahadasha · 27-12-2024 – 28-12-2031
+In the Vimshottari system a life is divided into nine long chapters called mahadashas, each ruled by one planet
+for a fixed number of years (Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17, Ketu 7, Venus 20).
+The sequence starts from the planet ruling the Moon's birth nakshatra. During a mahadasha the ruling planet's
+own nature sets the general tone, while its placement, dignity and the houses it rules in your birth chart decide
+how much of that promise is fulfilled and in which areas of life. No period is wholly good or wholly difficult; the
+reading below shows the main themes to expect and to prepare for.
+Brihat Parashara Hora Shastra 46.12-16 · Brihat Parashara Hora Shastra 47.2-6 · Phaladeepika 19.1-4; 20.1
+Mars rules a seven-year mahadasha of energy, courage and contest. Earnings may come through land, property,
+technical or medical work, the armed forces, police, litigation or dealing with authorities, and siblings play a large
+role. A strong Mars brings property, vehicles, victory over rivals and good relations with brothers. The classics
+also warn of a hot temper, quarrels at home, impulsive deals and complaints of blood, bile and heat; channel the
+drive into disciplined work.
+Brihat Parashara Hora Shastra 47.27-33 · Phaladeepika 19.9; 19.20
+What supports
+In this chart: Mars is in the 2nd house. Parashara promises a position of authority, land and money, gains from
+abroad, vehicles, ornaments and harmony with brothers and sisters in Mars's dasha.
+Brihat Parashara Hora Shastra 47.27-32
+In this chart: Mars is lord of the 4th and 11th, in the 2nd house, in Aquarius, a neutral sign. With the 4th lord
+placed like this, both texts point to a new home or land in its dasha; Phaladeepika adds vehicles, success in
+agriculture or property, help to relatives, wealth and a better position at work.
+Brihat Parashara Hora Shastra 48.2-4 · Phaladeepika 20.5; 20.14
+In this chart: Mars is lord of the 4th and 11th, in the 2nd house, in Aquarius, a neutral sign. With the 11th
+lord placed like this, Phaladeepika promises a steady flow of income, reunion with relatives, capable helpers,
+domestic happiness and general prosperity in its dasha.
+Phaladeepika 20.12; 20.14
+What to watch
+In this chart: Mars is lord of the 4th and 11th. Both Laghu Parashari and Parashara treat a lord of the 3rd, 6th
+or 11th house (the trishadaya group) as functionally difficult: the period brings competition, effort, disputes or
+ambitions that cost more than they return, unless the lord is strong and well linked.
+Laghu Parashari v.6 (ch.2) · Brihat Parashara Hora Shastra 48.18-20
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 16 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 17
+Acharya Demo JyotishDemo Native
+In this chart: Mars is in the 2nd house. The classics use the dashas of planets that rule or occupy the maraka
+houses (the 2nd and 7th) when judging the timing of serious health crises and the end of life, but only after the
+total length of life has been assessed from the whole chart; on its own this is not a prediction. Professional use:
+weigh with the longevity estimate and advise prudence and regular health checks.
+Laghu Parashari v.23-25 (ch.4) · Brihat Parashara Hora Shastra 48.2-8; 48.18-20
+The texts give both pictures here. Which one prevails depends on the whole chart and on your astrologer's
+judgement.
+Timing
+In this chart: Mars is at 12° of Aquarius. Parashara links the middle decan of a sign to results maturing in the
+middle years of the period. Plans begun at the start of this mahadasha are likely to bear fruit around its midpoint.
+Brihat Parashara Hora Shastra 47.3-4
+Jupiter antardasha in the Mars mahadasha · 13-06-2026 – 20-05-2027 now
+Each mahadasha is divided into nine sub-periods called antardashas (or bhuktis), one for every planet, in the
+same Vimshottari order and starting with the mahadasha lord itself. Each lasts in proportion to its planet's years,
+from a few months to about three years. The mahadasha sets the broad theme of the chapter; the antardasha
+lord decides which part of that theme comes forward now. Its results depend on how the two planets relate to
+each other and on the sub-lord's own strength and houses in your chart, so the same mahadasha can hold both
+easier and more demanding stretches.
+Brihat Parashara Hora Shastra 51.1-2 · Phaladeepika 21.1-2 · Laghu Parashari v.29-31 (ch.5)
+A guiding principle from Laghu Parashari: a planet does not show its own full nature in its own sub-period. The
+mahadasha lord's results come out mainly in the antardashas of planets connected with it or of similar functional
+nature; planets of opposite nature give results that mix both lords. Read every antardasha against its mahadasha.
+Laghu Parashari v.29-31 (ch.5)
+What supports
+Jupiter in the Mars mahadasha is broadly favourable. Phaladeepika speaks of devotion, pilgrimage, good deeds,
+hospitality, new children and friends, with ear or phlegm complaints. Raman sees the end of earlier misfortune,
+with favour from superiors, celebrations and good reputation. Brihat Parashara Hora Shastra adds property,
+honours and family happiness when Jupiter is well placed.
+Brihat Parashara Hora Shastra 54.15-22 · Phaladeepika 21.23 · B.V. Raman ch. XXIV p. 151
+In this chart: Jupiter is in the 7th house, exalted in Cancer. The sub-period brings reputation, honours from
+authority, growth of wealth and grain, happiness at home, property, and joy through spouse and children.
+Honours and family well-being rise together.
+Brihat Parashara Hora Shastra 54.15-16
+Coming antardashas
+Saturn antardasha in the Mars mahadasha · 20-05-2027 – 27-06-2028
+What supports
+In this chart: Saturn is with Venus and Mercury. The sub-period brings recognition from authority, a growing
+reputation, wealth and grain, happiness through children and grandchildren, and more livestock. Brihat
+Parashara Hora Shastra adds that such results tend to show on Saturdays.
+Brihat Parashara Hora Shastra 54.23-25
+What to watch
+Saturn in the Mars mahadasha joins two malefics, and Phaladeepika and Raman read it as one of the harder sub-
+periods: repeated trouble for the family, losses, disputes, litigation and anxiety. Brihat Parashara Hora Shastra
+allows recognition, wealth and family growth if Saturn is dignified, in a kendra or trikona, or with benefics or the
+lagna lord, and notes that results tend to arrive on Saturdays.
+Brihat Parashara Hora Shastra 54.23-35 · Phaladeepika 21.24 · B.V. Raman ch. XXIV p. 151
+In this chart: Saturn is in the 5th from Mars. Unusually for a placement that is otherwise counted as good, Brihat
+Parashara Hora Shastra reads this sub-period as unsettling: journeys abroad, damage to reputation, rash acts,
+loss on selling land, loss of position and defeat in contests. Avoid hasty sales and disputes.
+Brihat Parashara Hora Shastra 54.30-32
+In this chart: Saturn is lord of the 1st and 2nd, with the Sun. Brihat Parashara Hora Shastra warns of a sub-
+period with danger to life, official punishment, family dissension, loss of siblings or livestock, and distress for
+spouse and children.
+Brihat Parashara Hora Shastra 54.27-29
+In this chart: Mars is lord of the 4th and 11th, not joined by Saturn; Saturn is lord of the 1st and 2nd. Laghu
+Parashari says a functional benefic with no link to the mahadasha lord cannot lift the period on its own when that
+lord is a functional malefic: this sub-period still carries the mahadasha's difficult tone. Patience and prudence
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 17 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 18
+Acharya Demo JyotishDemo Native
+serve better than bold moves.
+Laghu Parashari v.37 (ch.5)
+The texts give both pictures here. Which one prevails depends on the whole chart and on your astrologer's
+judgement.
+Mercury antardasha in the Mars mahadasha · 27-06-2028 – 25-06-2029
+Mercury in the Mars mahadasha brings intellect and commerce into a combative period. Phaladeepika is
+cautious, with fear of rivals, theft and losses of property. Raman sees learning, trade gains and perhaps
+marriage, alongside slander and worry. Brihat Parashara Hora Shastra gives honours, diplomacy and success
+when Mercury is well placed, and quarrels and harsh speech when it is afflicted or conjunct Mars.
+Brihat Parashara Hora Shastra 54.36-47 · Phaladeepika 21.25 · B.V. Raman ch. XXIV p. 151
+What supports
+In this chart: Mercury is in the 5th from Mars. This is a very auspicious sub-period: ambitions fulfilled, wealth and
+grain, recognition, a high position, delight in music, study of scripture, and prosperity for spouse and children.
+Brihat Parashara Hora Shastra 54.41-43
+What to watch
+In this chart: Mercury is in the 6th house, with the Sun and Saturn. The sub-period can bring loss of money,
+distance from kin, worry for spouse and children, harsh words, disrepute and quarrels without cause. Extra care
+is needed during travel.
+Brihat Parashara Hora Shastra 54.38-39 · Brihat Parashara Hora Shastra 54.44-45
+The texts give both pictures here. Which one prevails depends on the whole chart and on your astrologer's
+judgement.
+Current transits on 06-12-2026 (EST/EDT)
+Saturn · until 01-06-2027
+Gochar is the present movement of the planets, read against the birth chart. Classically it is counted from the
+sign the Moon occupied at birth (the janma rashi): each planet's current sign is numbered from there, and each
+position has a traditional result. Saturn's results unfold over years and Jupiter's over a year, while the faster
+planets colour weeks and the Moon a day or two. Transits time what the birth chart and running dasha promise.
+Phaladeepika 26.1 · B.V. Raman ch. XXXIV p. 254-255, 259
+In this chart: Saturn is in the 8th from your Moon. Saturn's passage through the 4th and the 8th signs from the
+natal Moon, about two and a half years each, is popularly called dhaiya. The classical texts count both among
+Saturn's harder transits: the 4th touches home, close relationships and peace of mind, the 8th money, health
+and close ties. Like every transit, they are read with the ashtakavarga and the dasha rather than on their own.
+Phaladeepika 26.22 · Brihat Samhita 103.42, 103.44 · B.V. Raman ch. XXXIV p. 264
+What to watch
+In this chart: Saturn transits Pisces, the 8th from your Moon. Losses involving money, friends and property,
+and health concerns are indicated, with a dejected mood. Keep routines simple, look after health and avoid
+unnecessary risk. Saturn stays about two and a half years in a sign, so this is a slow theme rather than a sudden
+event, and many ashtakavarga points in the sign soften the result.
+Phaladeepika 26.22 · Brihat Samhita 103.44 · B.V. Raman ch. XXXIV p. 264
+Phaladeepika lists loss concerning children, friends, livestock and wealth, together with disease, for this transit,
+and Varahamihira adds separation from spouse and children. For professional use, weighed against Saturn's
+strength, the ashtakavarga and the dasha. Phaladeepika itself adds that a planet in its own or exaltation sign
+does no harm even from a difficult house.
+Phaladeepika 26.22 · Brihat Samhita 103.44 · Phaladeepika 26.31
+Phaladeepika treats this as a period of risk to position, wealth and, at worst, life itself. For professional use only:
+it is weighed against the ashtakavarga, the planet's dignity, vedha and the running dasha before anything is said
+to a client.
+Phaladeepika 26.33
+Rahu · until 07-12-2026
+What to watch
+In this chart: Rahu transits Aquarius, the 7th from your Moon. Losses are indicated, so partnerships and
+contracts need care. Phaladeepika gives a single word for each of Rahu's houses, and Raman reads Rahu like
+Saturn, so the astrologer weighs it against Rahu's natal position and the running dasha. The nodes stay about
+eighteen months in a sign, and many ashtakavarga points in the sign soften the result.
+Phaladeepika 26.24 · B.V. Raman ch. XXXIV p. 264
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 18 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 19
+Acharya Demo JyotishDemo Native
+Ketu · until 07-12-2026
+What to watch
+In this chart: Ketu transits Leo, the 1st from your Moon. A heated, restless phase with low mood and distance
+from relatives; impulsive actions are best avoided. The nodes stay about eighteen months in a sign, and many
+ashtakavarga points in the sign soften the result.
+B.V. Raman ch. XXXIV p. 264 · Phaladeepika 26.2 · Phaladeepika 26.13
+Jupiter · until 25-01-2027
+What to watch
+In this chart: Jupiter transits Leo, the 1st from your Moon. A year that can unsettle: a move away from familiar
+surroundings, heavy expenses and ill-will or quarrels are indicated, and Varahamihira adds muddled judgement
+about money. Avoid big financial commitments made in haste, and keep relationships cordial. Jupiter stays about
+a year in a sign, so this sets the tone of the year, and many ashtakavarga points in the sign soften the result.
+Phaladeepika 26.18 · Brihat Samhita 103.25 · B.V. Raman ch. XXXIV p. 261
+Phaladeepika treats this as a period of risk to position, wealth and, at worst, life itself. For professional use only:
+it is weighed against the ashtakavarga, the planet's dignity, vedha and the running dasha before anything is said
+to a client.
+Phaladeepika 26.33
+Sun · until 15-12-2026
+What to watch
+In this chart: The Sun transits Scorpio, the 4th from your Moon. Health needs some attention, and home and
+intimate life may feel disrupted for a while; Varahamihira speaks of repeated interruptions to comfort and
+pleasure. Rest, a calm routine at home and patience with family members help this phase pass smoothly. The
+Sun stays about a month in each sign, and many ashtakavarga points in the sign soften the result.
+Phaladeepika 26.9 · Brihat Samhita 103.5 · B.V. Raman ch. XXXIV p. 255
+Moon · until 06-12-2026
+What supports
+In this chart: The Moon transits Libra, the 3rd from your Moon. Success in small undertakings, with gains in
+money, clothes and domestic happiness, and the satisfaction of getting on top of a problem. Good for errands,
+negotiations and short trips. The Moon stays in a sign for only two days or so, so this colours days rather than
+months.
+Phaladeepika 26.12 · Brihat Samhita 103.8 · B.V. Raman ch. XXXIV p. 256
+Mars · until 09-03-2027
+What to watch
+In this chart: Mars transits Leo, the 1st from your Moon. A heated phase: low mood, distance from relatives and
+complaints linked to heat, blood or bile are described, and Varahamihira warns of knocks and blows. Avoid hasty
+actions, keep the temper in check and take care with sharp tools, fire and speed. Mars usually stays about six
+weeks in a sign, and many ashtakavarga points in the sign soften the result.
+Phaladeepika 26.13 · Brihat Samhita 103.11 · B.V. Raman ch. XXXIV p. 260
+Phaladeepika treats this as a period of risk to position, wealth and, at worst, life itself. For professional use only:
+it is weighed against the ashtakavarga, the planet's dignity, vedha and the running dasha before anything is said
+to a client.
+Phaladeepika 26.33
+Mercury · until 21-12-2026
+A favourable transit can be blocked. For each good position the texts name a partner house, the vedha point; if
+another planet passes through it at the same time, the good result is withheld. The Sun and Saturn never block
+each other, nor do the Moon and Mercury. Raman adds the reverse: a difficult transit is eased when another
+planet occupies its partner house.
+Phaladeepika 26.3-8 · B.V. Raman ch. XXXIV p. 256-258
+In this chart: Mercury transits Scorpio, the 4th from your Moon; obstructed by Venus in the 3rd from your Moon
+(vedha). Money comes in and the family circle grows or draws closer. A good time for household plans, family
+gatherings and financial arrangements at home, and for supporting relatives who need help. Mercury moves
+quickly, usually spending a few weeks in a sign; the good result holds only if no other planet blocks it from the
+vedha house.
+Phaladeepika 26.17 · Brihat Samhita 103.21 · B.V. Raman ch. XXXIV p. 261
+Venus · until 01-01-2027
+In this chart: Venus transits Libra, the 3rd from your Moon; obstructed by Mars and Jupiter in the 1st from your
+Moon (vedha). Prosperity, respect and authority grow, rivals lose ground, and new clothes or possessions come
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 19 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 20
+Acharya Demo JyotishDemo Native
+in. A good time to assert oneself and complete pending tasks. Venus usually stays about a month in a sign; the
+good result holds only if no other planet blocks it from the vedha house.
+Phaladeepika 26.21 · Brihat Samhita 103.34 · B.V. Raman ch. XXXIV p. 262
+Understand the kundli
+Who you are
+AscendantCapricorn
+A Capricorn ascendant gives perseverance, a strong will and the ability to see tasks through, with a quick grasp
+and a practical, adaptable approach. The classics describe devotion to spouse and children and a busy, travelling
+life; Raman adds modesty, generosity, stoic endurance and interest in literature, science and education. Uneven
+energy and sensitivity to cold are the cautions, and religious practice should stay sincere rather than for show.
+Phaladeepika 9.10 · Brihat Jataka 17.10; 18.20 · B.V. Raman ch. XVIII p. 87-88
+Moon signLeo
+With the Moon in Leo the native is proud, brave, generous and firm in principle, with an aristocratic, ambitious
+streak and a strong attachment to the mother. Hills and open country appeal. Temper is the weak point: small
+slights can rankle for long, and worry, stomach or dental trouble follow stress. Calm habits and regular meals
+help.
+Brihat Jataka 17.5 · B.V. Raman ch. XXII p. 126
+Brihat Jataka promises hands-on personal-service work such as grooming or care. The result is fullest when both
+the Moon and the aspecting planet are strong.
+Brihat Jataka 19.2
+Brihat Jataka promises rise to a position of authority or leadership. The result is fullest when both the Moon and
+the aspecting planet are strong.
+Brihat Jataka 19.2
+NakshatraPurva Phalguni (Pada 3)
+Charming and generous, with a pleasant way of speaking and an attractive presence. The texts link this star with
+travel and with service to government or people in power. Jataka Parijata notes a restless, romantic streak and
+some impulsive choices, so steadiness in commitments brings out the best of this warm nature.
+Brihat Jataka 16.6 · Jataka Parijata 9.87 · B.V. Raman ch. XXXVI p. 277
+The running dasha (EST/EDT)
+Jupiter sub-period in the Mars major period
+Mahadasha: Mars · to 28-12-2031
+Antardasha: Jupiter · to 20-05-2027
+MahadashaMars
+Mars rules a seven-year mahadasha of energy, courage and contest. Earnings may come through land, property,
+technical or medical work, the armed forces, police, litigation or dealing with authorities, and siblings play a large
+role. A strong Mars brings property, vehicles, victory over rivals and good relations with brothers. The classics
+also warn of a hot temper, quarrels at home, impulsive deals and complaints of blood, bile and heat; channel the
+drive into disciplined work.
+Brihat Parashara Hora Shastra 47.27-33 · Phaladeepika 19.9; 19.20
+Parashara promises a position of authority, land and money, gains from abroad, vehicles, ornaments and
+harmony with brothers and sisters in Mars's dasha.
+Brihat Parashara Hora Shastra 47.27-32
+Both Laghu Parashari and Parashara treat a lord of the 3rd, 6th or 11th house (the trishadaya group) as func­
+tionally difficult: the period brings competition, effort, disputes or ambitions that cost more than they return,
+unless the lord is strong and well linked.
+Laghu Parashari v.6 (ch.2) · Brihat Parashara Hora Shastra 48.18-20
+Parashara links the middle decan of a sign to results maturing in the middle years of the period. Plans begun at
+the start of this mahadasha are likely to bear fruit around its midpoint.
+Brihat Parashara Hora Shastra 47.3-4
+AntardashaMars › Jupiter
+A guiding principle from Laghu Parashari: a planet does not show its own full nature in its own sub-period. The
+mahadasha lord's results come out mainly in the antardashas of planets connected with it or of similar functional
+nature; planets of opposite nature give results that mix both lords. Read every antardasha against its mahadasha.
+Laghu Parashari v.29-31 (ch.5)
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 20 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 21
+Acharya Demo JyotishDemo Native
+Jupiter in the Mars mahadasha is broadly favourable. Phaladeepika speaks of devotion, pilgrimage, good deeds,
+hospitality, new children and friends, with ear or phlegm complaints. Raman sees the end of earlier misfortune,
+with favour from superiors, celebrations and good reputation. Brihat Parashara Hora Shastra adds property,
+honours and family happiness when Jupiter is well placed.
+Brihat Parashara Hora Shastra 54.15-22 · Phaladeepika 21.23 · B.V. Raman ch. XXIV p. 151
+Next: from 20-05-2027, Mars › Saturn
+The sub-period brings recognition from authority, a growing reputation, wealth and grain, happiness through
+children and grandchildren, and more livestock. Brihat Parashara Hora Shastra adds that such results tend to
+show on Saturdays.
+Brihat Parashara Hora Shastra 54.23-25
+Doshas
+Sade Sati / DhaiyaPresent
+Dhaiya: Saturn in house 8 from the Moon (Pisces)
+Saturn in house 8 from the Moon (Pisces) · to 01-06-2027
+The next Sade Sati begins on 12-07-2034
+Saturn's passage through the 4th and the 8th signs from the natal Moon, about two and a half years each, is
+popularly called dhaiya. The classical texts count both among Saturn's harder transits: the 4th touches home,
+close relationships and peace of mind, the 8th money, health and close ties. Like every transit, they are read with
+the ashtakavarga and the dasha rather than on their own.
+Phaladeepika 26.22 · Brihat Samhita 103.42, 103.44 · B.V. Raman ch. XXXIV p. 264
+ManglikAbsent
+No (Mars in house 2)
+Brihat Parashara Hora Shastra 80.47
+Kemadruma YogaAbsent
+From the Moon: the 2nd (house 9) holds none of Mars to Saturn; the 12th (house 7) holds Jupiter.
+Formed when neither the 2nd nor the 12th from the Moon holds any planet from Mars to Saturn, so the Moon lacks flanking
+support.
+Brihat Jataka 13.3 · Phaladeepika 6.5 · Brihat Parashara Hora Shastra 37.11-13 · Adawal p. 197 · B.V. Raman ch. XX p. 109-110
+Kala Sarpa YogaAbsent
+A modern belief, not in the classical texts
+All seven planets fall within one half of the zodiac bounded by Rahu and Ketu.
+Adawal p. 355
+Key yogas
+Hamsa Yoga
+Mahapurusha pattern: Jupiter is angular from the lagna while occupying its own sign or its exaltation sign.
+Brihat Parashara Hora Shastra 75.1-2 · Phaladeepika 6.1 · Brihat Samhita 68.1-2 · Adawal p. 135
+Budha Aditya Yogamodern
+Formed by the Sun and Mercury occupying one sign. Since Mercury always stays close to the Sun this is frequent, and many
+authors count it only with Mercury free of combustion.
+Adawal p. 224
+Anapha Yoga
+Formed when the 12th from the Moon holds at least one planet from Mars to Saturn and the 2nd from it holds none.
+Brihat Jataka 13.3 · Phaladeepika 6.5 · Brihat Parashara Hora Shastra 37.7-10 · Adawal p. 193
+Harsha Yoga (Viparita Raja)
+Lord of the 6th placed in a dusthana (6th, 8th or 12th).
+Phaladeepika 6.57
+Sarala Yoga (Viparita Raja)
+Lord of the 8th placed in a dusthana (6th, 8th or 12th).
+Phaladeepika 6.57
+What is running now (EST/EDT)
+Jupiter sub-period in the Mars major period · to 20-05-2027
+Saturn in house 8 from the Moon (Pisces) · to 01-06-2027
+Losses involving money, friends and property, and health concerns are indicated, with a dejected mood. Keep
+routines simple, look after health and avoid unnecessary risk. Saturn stays about two and a half years in a sign,
+so this is a slow theme rather than a sudden event, and many ashtakavarga points in the sign soften the result.
+Phaladeepika 26.22 · Brihat Samhita 103.44 · B.V. Raman ch. XXXIV p. 264
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 21 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 22
+Acharya Demo JyotishDemo Native
+Phaladeepika lists loss concerning children, friends, livestock and wealth, together with disease, for this transit,
+and Varahamihira adds separation from spouse and children. For professional use, weighed against Saturn's
+strength, the ashtakavarga and the dasha. Phaladeepika itself adds that a planet in its own or exaltation sign
+does no harm even from a difficult house.
+Phaladeepika 26.22 · Brihat Samhita 103.44 · Phaladeepika 26.31
+Jupiter in house 1 from the Moon (Leo) · to 25-01-2027
+A year that can unsettle: a move away from familiar surroundings, heavy expenses and ill-will or quarrels are
+indicated, and Varahamihira adds muddled judgement about money. Avoid big financial commitments made in
+haste, and keep relationships cordial. Jupiter stays about a year in a sign, so this sets the tone of the year, and
+many ashtakavarga points in the sign soften the result.
+Phaladeepika 26.18 · Brihat Samhita 103.25 · B.V. Raman ch. XXXIV p. 261
+Phaladeepika treats this as a period of risk to position, wealth and, at worst, life itself. For professional use only:
+it is weighed against the ashtakavarga, the planet's dignity, vedha and the running dasha before anything is said
+to a client.
+Phaladeepika 26.33
+Rahu in house 7 from the Moon (Aquarius) · to 07-12-2026
+Losses are indicated, so partnerships and contracts need care. Phaladeepika gives a single word for each of
+Rahu's houses, and Raman reads Rahu like Saturn, so the astrologer weighs it against Rahu's natal position and
+the running dasha. The nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign
+soften the result.
+Phaladeepika 26.24 · B.V. Raman ch. XXXIV p. 264
+Ketu in house 1 from the Moon (Leo) · to 07-12-2026
+A heated, restless phase with low mood and distance from relatives; impulsive actions are best avoided. The
+nodes stay about eighteen months in a sign, and many ashtakavarga points in the sign soften the result.
+B.V. Raman ch. XXXIV p. 264 · Phaladeepika 26.2 · Phaladeepika 26.13
+Life areas
+Nature
+Rahu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here
+Venus, so the strength and placement of Venus largely decide how Rahu in Taurus works out. Phaladeepika adds
+that Rahu acts like Saturn. Parashara names Taurus as Rahu's exaltation sign, which he links with prosperity and
+recognition in Rahu's period.
+B.V. Raman ch. XXII p. 134 · Brihat Parashara Hora Shastra 47.34-39 · Phaladeepika 8.34
+Ketu has no sign-by-sign results in the classics; Raman reads it through the lord of the sign it occupies, here
+Mars, so the strength and placement of Mars largely decide how Ketu in Scorpio works out. Phaladeepika adds
+that Ketu acts like Mars. Parashara names Scorpio as both the exaltation and the own sign of Ketu, linked with
+prosperity in Ketu's period.
+B.V. Raman ch. XXII p. 134 · Brihat Parashara Hora Shastra 47.34-39 · Phaladeepika 8.34
+Mars in Aquarius is counted among its weaker placements. The native is independent, outspoken and quick to
+forgive, often moves from place to place, and may have a talent for languages or dialects. Money needs careful
+handling, and impulsive or loose speech can start arguments. Care near water is advised.
+Brihat Jataka 18.7 · B.V. Raman ch. XXII p. 128
+Career
+Mercury in the sixth house gives the intelligence to defeat rivals and win disputes, and suits analytical, legal,
+accounting or service work. The classics note a tendency to argue and speak sharply, and Raman mentions
+interrupted studies and some money losses. Measured speech and careful paperwork serve best.
+Brihat Jataka 20.6 · Phaladeepika 8.12 · B.V. Raman ch. XXI p. 117
+Saturn in the sixth house gives stamina for hard, routine work and the self-respect to stand firm, and
+Phaladeepika promises wealth. The sources also mention stubbornness, a big appetite and trouble from rivals
+or debts, so careful finances and avoiding disputes are wise.
+Brihat Jataka 20.9 · Phaladeepika 8.22 · B.V. Raman ch. XXI p. 121
+The Sun in the sixth house gives the strength to beat competition and handle disputes, with good administrative
+and organising ability. Most authorities promise victory over rivals, recognition and steady means. Keep an eye
+on digestion and avoid needless confrontations.
+Brihat Jataka 20.2 · Phaladeepika 8.3 · B.V. Raman ch. XXI p. 112-113
+Venus in Gemini gives a gentle, kind and eloquent person, learned in the arts and in music, who often works
+for the government or a powerful employer and becomes well off. Raman adds respect, logic and fairness, but
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 22 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 23
+Acharya Demo JyotishDemo Native
+notes the native can be too trusting. Materialistic leanings should be balanced with deeper values.
+Brihat Jataka 18.15 · B.V. Raman ch. XXII p. 131
+Wealth
+The 2nd lord in the 6th ties money to competition, disputes and service. Brihat Parashara Hora Shastra makes
+the result depend on the planets that join this lord: benefic company turns rivalry into profit, malefic company
+turns it into loss. Phaladeepika adds that a benefic aspect protects the house of wealth, so the lord's company
+and aspects decide the outcome.
+Brihat Parashara Hora Shastra 24.18 · Phaladeepika 15.5
+Jupiter is exalted in Cancer, among the best placements in a chart. The classics promise precious possessions,
+wealth, a good spouse and children, influence, sound intelligence and a comfortable life. Raman adds learning,
+dignity and loyalty, with a liking for social talk that is best kept kindly.
+Brihat Jataka 18.13 · B.V. Raman ch. XXII p. 130
+Ketu in the eleventh house is favourable for income and the fulfilment of needs: money is saved, resources come
+easily and life is enjoyed. The native is witty, intelligent and well-liked. Moderation in pleasures keeps the gains
+intact.
+Phaladeepika 8.33 · B.V. Raman ch. XXI p. 123
+Mars in the second house makes speech sharp and direct, which can win arguments but also stir quarrels within
+the family. Spending tends to be impulsive and studies may be interrupted, though Raman notes a possible
+inheritance. Gentle speech, simple food habits and careful budgeting turn this placement around.
+Brihat Jataka 20.6 · Phaladeepika 8.8 · B.V. Raman ch. XXI p. 115
+Brihat Jataka and Raman both describe Mars in Aquarius with poverty, unhappiness and untruthful speech, and
+Brihat Jataka adds lasting grief. Weigh Mars's aspects and the 2nd and 11th houses before mentioning this.
+Brihat Jataka 18.7 · B.V. Raman ch. XXII p. 128
+Marriage and family
+With the 6th lord in its own house, Brihat Parashara Hora Shastra describes enmity within the circle of relatives
+but friendship with outsiders, and moderate wealth and comfort. Help often comes from beyond the family, and
+the native handles opposition from a position of strength.
+Brihat Parashara Hora Shastra 24.66
+Jupiter in the seventh house is a blessing for marriage: a virtuous, supportive spouse, gains through partnership
+and a happy family. The native is amiable, generous and of finer character than many in the family. Raman adds
+diplomatic ability and travel to distant holy places.
+Brihat Jataka 20.7 · Phaladeepika 8.15 · B.V. Raman ch. XXI p. 118
+Phaladeepika states that a lord strong by shadbala harms its own house only slightly even from the 6th, 8th or
+12th, so children, intelligence and learning suffer far less than the placement alone would suggest.
+Phaladeepika 15.9
+Brihat Jataka gives Saturn in Gemini (and Virgo) poverty, sorrow and no children; Raman says few children. Judge
+from the 5th house and Jupiter before mentioning this.
+Brihat Jataka 18.17 · B.V. Raman ch. XXII p. 133
+Rahu in the fifth house gives an unconventional, sometimes rigid way of thinking and calls for patience in
+romance, speculation and matters of children. Digestive health needs care. Softening a hard, demanding streak
+brings better results.
+Phaladeepika 8.26 · B.V. Raman ch. XXI p. 122
+Health
+The Moon in the eighth house gives an intuitive, changeable mind and a flair for research and hidden matters,
+and Raman notes gains through inheritance or easy acquisitions. Emotional ups and downs and a sensitive
+constitution are the usual cautions, so a calm routine and regular check-ups help.
+Brihat Jataka 20.5 · Phaladeepika 8.7 · B.V. Raman ch. XXI p. 114
+Venus in the sixth house keeps enemies at bay and suits service, health, beauty or hospitality work. The classics
+caution that pleasures and indulgence can erode money and peace of mind, so moderation in romance and
+spending is advised.
+Brihat Jataka 20.8 · Phaladeepika 8.18 · B.V. Raman ch. XXI p. 120
+Phaladeepika reads a house lord in the 6th, 8th or 12th as a strain on its house, but says that a house aspected
+by a benefic still flourishes. The difficulties of the placement for health, vitality and self-confidence are therefore
+much softened.
+Phaladeepika 15.5
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 23 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 24
+Acharya Demo JyotishDemo Native
+The Brihat Parashara Hora Shastra warning applies in full: bodily comfort is reduced and opponents cause
+trouble. Health routines and caution in disputes deserve priority, since the protective benefic influence is missing.
+Brihat Parashara Hora Shastra 24.6
+For a health problem, consult a doctor.
+Education
+The Sun in Gemini gives an educated, articulate mind with a gift for language, analysis and technical study; the
+texts name astrology and the calculating sciences in particular. Prosperity is promised through learning. The
+native is courteous and a good talker, though sometimes reserved, and is better at absorbing and organising
+knowledge than at inventing it.
+Brihat Jataka 18.2 · B.V. Raman ch. XXII p. 124
+Mercury is in its own sign in Gemini, giving a cultured, studious and inventive mind and a sweet way of speaking.
+Science, literature, music, dance and painting all suit the native, who usually lives comfortably. A tendency to
+boast, and a sensitive throat and chest, are the minor cautions.
+Brihat Jataka 18.9 · B.V. Raman ch. XXII p. 129
+Fortune and dharma
+This lord works at full strength. Brihat Parashara Hora Shastra teaches that a house lord gives its results in
+proportion to its strength, and Phaladeepika adds that a lord free from debility and from enemy signs lets its
+house give complete good results. The favourable promises of its placement for fortune, the father, dharma and
+teachers are therefore strengthened.
+Brihat Parashara Hora Shastra 24.145-148 · Phaladeepika 15.1
+The 9th lord in the 6th limits fortune: Brihat Parashara Hora Shastra speaks of modest prosperity, little happiness
+from maternal relatives and recurring trouble from opponents. Effort has to make up for limited luck, and
+Phaladeepika notes that a benefic aspect on the 9th house itself revives it.
+Brihat Parashara Hora Shastra 24.102 · Phaladeepika 15.5
+This page sets out what the classical texts indicate for this chart, not a certain forecast. Do not base an important decision on it alone.
+Ashtakoota match
+Ma 12°
+11964
+Su 0°
+12873
+AsKe 3°AsRa 11°
+Me 6°
+105
+1782
+Ma 21°
+411
+Ve 25°
+2691
+Ra 3°Ju 24°Mo 1°Ke 11°
+Sa 6°
+351012
+Su 18°
+Me 18°Ve 6°Mo 23°Ju 2°
+Sa 10°
+Demo NativeDemo Partner
+13.5 / 36Not auspicious (18 or less)
+Groom Demo Native: Leo, Purva Phalguni Pada 3 · Bride Demo Partner: Aquarius, Dhanishtha Pada 3
+KootaGroomBridePointsMaxDosha
+VarnaKshatriyaShudra11
+VashyaLeoAquarius22
+TaraPurva PhalguniDhanishtha1.53
+YoniRatLion24
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 24 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 25
+Acharya Demo JyotishDemo Native
+KootaGroomBridePointsMaxDosha
+Graha maitriSunSaturn05Dosha, cancelled
+GanaManushyaRakshasa06Dosha, cancelled
+BhakootLeoAquarius77
+NadiMadhyaMadhya08Dosha
+Total13.536
+Nadi Dosha: Not cancelled
+Gana Dosha: Cancelled: navamsa lords friends (Muhurta Chintamani 6.33a)
+Graha maitri Dosha: Cancelled: good bhakoot (Muhurta Chintamani 6.33b)
+Manglik: Groom no (Mars in house 2); Bride no (Mars in house 10). Neither has it.
+Dashakoota (Kalaprakasika ch. XIII): 6 of 10 agree (5 needed): pass
+Sources: Ashtakoota, doshas and cancellations, Muhurta Chintamani 6.21-36; Manglik, Brihat Parashara Hora Shastra 80.47-49. Vashya and
+yoni use the classical tables (Muhurta Chintamani 6.23, 6.25-26); the modern five-group vashya and yoni tables are not used, so totals can
+differ from popular apps. A cancellation removes the fault, not the points.
+Notes
+How this report was computed
+AyanamsaKP New (23°48′56″)
+Rahu-Ketumean node
+Houseswhole sign; KP: Placidus, KP New
+DashaVimshottari, Saura year (365.2422 days), balance by the Moon's longitude
+Divisional chartsBrihat Parashara Hora Shastra 6.5-41
+ShadbalaBrihat Parashara Hora Shastra 27; KP New; cheshta by Surya Siddhanta
+AshtakavargaBrihat Parashara Hora Shastra 66; KP New
+KPKSK significators, levels 1-4; node rule KSK; sign aspects
+Yogas505 rules checked on the Lahiri chart, 51 present, 3 not computable
+Birth moment (UT) and placeJD 2452825.593750 UT, 40.7100, -74.0100
+Software versionengine_rs 0.1.0, Swiss Ephemeris 2.10.03; report_rs 0.1.0, Typst 0.15.1
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 25 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441
+--- page 26
+Acharya Demo JyotishDemo Native
+Prepared by Acharya Demo Jyotish, Jyotish
+Acharya
+Report date: 07-12-2026
+Acharya Demo Jyotish · Jyotish Acharya · +91 00000 00000Page 26 of 26
+Place data © GeoNames (geonames.org), CC BY 4.0 · Swiss Ephemeris © Astrodienst AG, AGPL-3.0, data files DE441

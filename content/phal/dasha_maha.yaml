@@ -14,7 +14,7 @@
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '46.12-16'}
   - {book: 'Brihat Parashara Hora Shastra', ref: '47.2-6'}
-  - {book: 'Phaladeepika', ref: '19.1-4 and 20.1'}
+  - {book: 'Phaladeepika', ref: '19.1-4; 20.1'}
   text: >-
     In the Vimshottari system a life is divided into nine long chapters called mahadashas, each ruled by one planet for a
     fixed number of years (Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17, Ketu 7, Venus 20). The
@@ -73,7 +73,7 @@
     - dignity: {planet: maha_lord, in: [debilitated, enemy]}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '47.5-6'}
-  - {book: 'Brihat Parashara Hora Shastra', ref: '48.1 and 48.5-8'}
+  - {book: 'Brihat Parashara Hora Shastra', ref: '48.1; 48.5-8'}
   - {book: 'Phaladeepika', ref: '20.14'}
   text: 'Parashara warns that with the dasha lord placed like this, even a naturally kind planet gives uneven results.
     Expect more effort for the same return, and give extra care to the matters this planet rules; good aspects or links
@@ -173,7 +173,7 @@
     owns: {planet: maha_lord, houses: [5, 9]}
   source:
   - {book: 'Laghu Parashari', ref: 'v.6 (ch.2)'}
-  - {book: 'Phaladeepika', ref: '20.6 and 20.10'}
+  - {book: 'Phaladeepika', ref: '20.6; 20.10'}
   text: 'Laghu Parashari counts every lord of a trikona (the 5th or 9th house) as a giver of good results whatever its
     natural character, so this period leans towards merit, guidance, children''s progress, learning and good fortune.'
   text_hi: 'लघु पाराशरी हर त्रिकोणेश (पंचम या नवम भाव के स्वामी) को उसके नैसर्गिक स्वभाव से परे शुभ फल देने वाला मानती
@@ -220,7 +220,7 @@
     - owns: {planet: maha_lord, houses: [4, 7, 10]}
     - owns: {planet: maha_lord, houses: [5, 9]}
   source:
-  - {book: 'Laghu Parashari', ref: 'v.18 and v.20 (ch.3)'}
+  - {book: 'Laghu Parashari', ref: 'v.18; v.20 (ch.3)'}
   - {book: 'Brihat Parashara Hora Shastra', ref: '48.14-17'}
   text: 'A planet that rules both a kendra and a trikona is a yogakaraka for the lagna, and Laghu Parashari says its
     dasha usually brings the fruits of raja yoga: rise in status, authority, recognition and the means to act on one''s
@@ -270,7 +270,7 @@
     - not: {owns: {planet: maha_lord, houses: [1]}}
     - not: {in_set: {point: maha_lord, set: [sun, moon]}}
   source:
-  - {book: 'Laghu Parashari', ref: 'v.9 and v.11 (ch.2)'}
+  - {book: 'Laghu Parashari', ref: 'v.9; v.11 (ch.2)'}
   - {book: 'Brihat Parashara Hora Shastra', ref: '48.5-8'}
   text: 'Laghu Parashari treats lordship of the 8th house, when the planet is not also the lagna lord, as a hindrance to
     good results, so the period tends to bring obstacles, delays, unexpected expenses and hidden worries. Careful
@@ -319,7 +319,7 @@
     - house_of: {planet: maha_lord, from: lagna, in: [2, 7]}
   source:
   - {book: 'Laghu Parashari', ref: 'v.23-25 (ch.4)'}
-  - {book: 'Brihat Parashara Hora Shastra', ref: '48.2-8 and 48.18-20'}
+  - {book: 'Brihat Parashara Hora Shastra', ref: '48.2-8; 48.18-20'}
   text: 'The classics use the dashas of planets that rule or occupy the maraka houses (the 2nd and 7th) when judging the
     timing of serious health crises and the end of life, but only after the total length of life has been assessed from
     the whole chart; on its own this is not a prediction. Professional use: weigh with the longevity estimate and advise
@@ -410,7 +410,7 @@
     - exchange: {a: [9], b: [10]}
     - owns: {planet: maha_lord, houses: [9, 10]}
   source:
-  - {book: 'Laghu Parashari', ref: 'v.16 (ch.3) and v.42 (ch.5)'}
+  - {book: 'Laghu Parashari', ref: 'v.16 (ch.3); v.42 (ch.5)'}
   text: 'Laghu Parashari names an exchange between the 9th and 10th lords a dharma-karma raja yoga that makes the native
     well known and successful; the dasha of either lord is a time for advancement in work that also feels meaningful.'
   text_hi: 'लघु पाराशरी नवमेश और दशमेश के परस्पर भाव परिवर्तन को धर्म-कर्म राजयोग कहती है जो व्यक्ति को प्रसिद्ध और सफल
@@ -476,7 +476,7 @@
     - house_of: {planet: maha_lord, from: lagna, in: [1, 4, 5, 7, 9, 10]}
     - joined: {point: maha_lord, with: [lord_1, lord_4, lord_5, lord_7, lord_9, lord_10], min: 1}
   source:
-  - {book: 'Laghu Parashari', ref: 'v.13 (ch.2) and v.21 (ch.3)'}
+  - {book: 'Laghu Parashari', ref: 'v.13 (ch.2); v.21 (ch.3)'}
   text: 'Laghu Parashari says a node takes on the results of the house it occupies and the lord it joins; in a kendra or
     trikona with the lord of a kendra or trikona it acts as a yogakaraka, so the period can bring advancement and
     status.'
@@ -501,7 +501,7 @@
     - not: {dignity: {planet: maha_lord, in: [debilitated, enemy]}}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '48.2-4'}
-  - {book: 'Phaladeepika', ref: '20.2 and 20.14'}
+  - {book: 'Phaladeepika', ref: '20.2; 20.14'}
   text: 'With the lagna lord placed like this, both texts promise physical well-being, confidence and a steady rise in
     standing in its dasha; Phaladeepika likens the growth of prosperity in this period to the waxing Moon.'
   text_hi: 'लग्नेश की ऐसी स्थिति में उसकी दशा में दोनों ग्रंथ शारीरिक सुख, आत्मविश्वास और प्रतिष्ठा में निरंतर वृद्धि का
@@ -547,7 +547,7 @@
     - not: {house_of: {planet: maha_lord, from: lagna, in: [6, 8, 12]}}
     - not: {dignity: {planet: maha_lord, in: [debilitated, enemy]}}
   source:
-  - {book: 'Phaladeepika', ref: '20.3 and 20.14'}
+  - {book: 'Phaladeepika', ref: '20.3; 20.14'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 142'}
   text: 'With the 2nd lord placed like this, Phaladeepika links its dasha with family happiness, good food, earnings
     through speech or teaching and being heard with respect; Raman likewise expects income and savings to grow.'
@@ -595,7 +595,7 @@
     - not: {house_of: {planet: maha_lord, from: lagna, in: [6, 8, 12]}}
     - not: {dignity: {planet: maha_lord, in: [debilitated, enemy]}}
   source:
-  - {book: 'Phaladeepika', ref: '20.4 and 20.14'}
+  - {book: 'Phaladeepika', ref: '20.4; 20.14'}
   - {book: 'B.V. Raman, Hindu Predictive Astrology', ref: 'ch. XXIV p. 142'}
   text: 'With the 3rd lord placed like this, Phaladeepika expects help and goodwill from siblings, pleasing news,
     chances to show courage, a leading role and praise for one''s abilities in its dasha; Raman adds new friendships.'
@@ -645,7 +645,7 @@
     - not: {dignity: {planet: maha_lord, in: [debilitated, enemy]}}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '48.2-4'}
-  - {book: 'Phaladeepika', ref: '20.5 and 20.14'}
+  - {book: 'Phaladeepika', ref: '20.5; 20.14'}
   text: 'With the 4th lord placed like this, both texts point to a new home or land in its dasha; Phaladeepika adds
     vehicles, success in agriculture or property, help to relatives, wealth and a better position at work.'
   text_hi: 'चतुर्थेश की ऐसी स्थिति में उसकी दशा में दोनों ग्रंथ नए घर या भूमि की ओर संकेत करते हैं; फलदीपिका वाहन, कृषि
@@ -690,7 +690,7 @@
     - not: {dignity: {planet: maha_lord, in: [debilitated, enemy]}}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '48.2-4'}
-  - {book: 'Phaladeepika', ref: '20.6 and 20.14'}
+  - {book: 'Phaladeepika', ref: '20.6; 20.14'}
   text: 'With the 5th lord placed like this, Parashara promises progress in education and joy through children in its
     dasha; Phaladeepika adds the birth of a child, an advisory role with people in power, generosity and good deeds that
     win the respect of the virtuous.'
@@ -737,7 +737,7 @@
     - not: {house_of: {planet: maha_lord, from: lagna, in: [6, 8, 12]}}
     - not: {dignity: {planet: maha_lord, in: [debilitated, enemy]}}
   source:
-  - {book: 'Phaladeepika', ref: '20.7 and 20.14'}
+  - {book: 'Phaladeepika', ref: '20.7; 20.14'}
   text: 'With the 6th lord placed like this, Phaladeepika says bold action overcomes opponents in its dasha, and the
     native enjoys good health, a generous outlook, real influence and comfortable living.'
   text_hi: 'षष्ठेश की ऐसी स्थिति में फलदीपिका के अनुसार उसकी दशा में साहसी कदमों से विरोधी परास्त होते हैं, और व्यक्ति
@@ -787,7 +787,7 @@
     - not: {house_of: {planet: maha_lord, from: lagna, in: [6, 8, 12]}}
     - not: {dignity: {planet: maha_lord, in: [debilitated, enemy]}}
   source:
-  - {book: 'Phaladeepika', ref: '20.8 and 20.14'}
+  - {book: 'Phaladeepika', ref: '20.8; 20.14'}
   text: 'With the 7th lord placed like this, Phaladeepika describes contentment in married life, new clothes, jewellery
     and furnishings, vigour, weddings or other celebrations in the family and pleasure trips in its dasha.'
   text_hi: 'सप्तमेश की ऐसी स्थिति में फलदीपिका उसकी दशा में दांपत्य में संतोष, नए वस्त्र, आभूषण और साज-सज्जा, स्फूर्ति,
@@ -833,7 +833,7 @@
     - not: {house_of: {planet: maha_lord, from: lagna, in: [6, 8, 12]}}
     - not: {dignity: {planet: maha_lord, in: [debilitated, enemy]}}
   source:
-  - {book: 'Phaladeepika', ref: '20.9 and 20.14'}
+  - {book: 'Phaladeepika', ref: '20.9; 20.14'}
   text: 'With the 8th lord placed like this, Phaladeepika gives its dasha an unexpectedly good reading: debts can be
     cleared, quarrels settle, one''s standing improves and helpers and livestock (in modern terms, assets that earn)
     increase.'
@@ -883,7 +883,7 @@
     - not: {dignity: {planet: maha_lord, in: [debilitated, enemy]}}
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '48.5-8'}
-  - {book: 'Phaladeepika', ref: '20.10 and 20.14'}
+  - {book: 'Phaladeepika', ref: '20.10; 20.14'}
   text: 'With the 9th lord placed like this, its dasha is one of the best periods the classics describe. Parashara names
     progress in learning, a religious bent and unexpected gains; Phaladeepika adds lasting prosperity shared with
     spouse, children and relatives, good deeds and favour from those in authority.'
@@ -930,8 +930,8 @@
     - not: {house_of: {planet: maha_lord, from: lagna, in: [6, 8, 12]}}
     - not: {dignity: {planet: maha_lord, in: [debilitated, enemy]}}
   source:
-  - {book: 'Brihat Parashara Hora Shastra', ref: '48.1 and 48.5-8'}
-  - {book: 'Phaladeepika', ref: '20.11 and 20.14'}
+  - {book: 'Brihat Parashara Hora Shastra', ref: '48.1; 48.5-8'}
+  - {book: 'Phaladeepika', ref: '20.11; 20.14'}
   text: 'With the 10th lord placed like this, Parashara promises recognition and awards from authority in its dasha;
     Phaladeepika says undertakings are carried through to success, the native settles into a secure position, becomes
     widely known and is respected for doing things well.'
@@ -978,7 +978,7 @@
     - not: {house_of: {planet: maha_lord, from: lagna, in: [6, 8, 12]}}
     - not: {dignity: {planet: maha_lord, in: [debilitated, enemy]}}
   source:
-  - {book: 'Phaladeepika', ref: '20.12 and 20.14'}
+  - {book: 'Phaladeepika', ref: '20.12; 20.14'}
   text: 'With the 11th lord placed like this, Phaladeepika promises a steady flow of income, reunion with relatives,
     capable helpers, domestic happiness and general prosperity in its dasha.'
   text_hi: 'एकादशेश की ऐसी स्थिति में फलदीपिका उसकी दशा में निरंतर आय, संबंधियों से मिलन, योग्य सहायक, गृहस्थ सुख और
@@ -1023,7 +1023,7 @@
     - not: {house_of: {planet: maha_lord, from: lagna, in: [6, 8, 12]}}
     - not: {dignity: {planet: maha_lord, in: [debilitated, enemy]}}
   source:
-  - {book: 'Phaladeepika', ref: '20.13 and 20.14'}
+  - {book: 'Phaladeepika', ref: '20.13; 20.14'}
   text: 'With the 12th lord placed like this, Phaladeepika turns the expenses of the 12th to good use in its dasha:
     money spent on worthy causes, meritorious acts that clear past faults, and honours from those in power.'
   text_hi: 'द्वादशेश की ऐसी स्थिति में फलदीपिका उसकी दशा में द्वादश भाव के खर्च को शुभ दिशा देती है: अच्छे कार्यों पर
@@ -1066,7 +1066,7 @@
   sensitive: false
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '47.7-15'}
-  - {book: 'Phaladeepika', ref: '19.5-6 and 19.18'}
+  - {book: 'Phaladeepika', ref: '19.5-6; 19.18'}
   text: >-
     The Sun's mahadasha lasts six years and revolves around authority, the father, government and one's public standing.
     Its gains tend to come through people in power, official work, firm effort, travel and sometimes contests. A strong
@@ -1156,7 +1156,7 @@
   sensitive: false
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '47.16-26'}
-  - {book: 'Phaladeepika', ref: '19.7-8 and 19.19'}
+  - {book: 'Phaladeepika', ref: '19.7-8; 19.19'}
   text: >-
     The Moon's mahadasha lasts ten years and colours life through the mind, the mother, home and public goodwill. With a
     strong Moon the texts describe peace of mind, success in work, marriage or growth of the family, jewellery, land and
@@ -1308,7 +1308,7 @@
   sensitive: false
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '47.27-33'}
-  - {book: 'Phaladeepika', ref: '19.9 and 19.20'}
+  - {book: 'Phaladeepika', ref: '19.9; 19.20'}
   text: >-
     Mars rules a seven-year mahadasha of energy, courage and contest. Earnings may come through land, property, technical
     or medical work, the armed forces, police, litigation or dealing with authorities, and siblings play a large role. A
@@ -1397,7 +1397,7 @@
   sensitive: false
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '47.34-43'}
-  - {book: 'Phaladeepika', ref: '19.14-16 and 19.21'}
+  - {book: 'Phaladeepika', ref: '19.14-16; 19.21'}
   text: >-
     Rahu's eighteen-year mahadasha is the most variable of all, because Rahu gives the results of its sign, house and
     companions. Well placed, it can bring sudden rise, wealth, property, foreign connections and recognition from people
@@ -1531,7 +1531,7 @@
   sensitive: false
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '47.44-51'}
-  - {book: 'Phaladeepika', ref: '19.11 and 19.22'}
+  - {book: 'Phaladeepika', ref: '19.11; 19.22'}
   text: >-
     Jupiter's sixteen-year mahadasha is traditionally the period of wisdom, children, teachers and lawful prosperity. The
     texts describe virtuous work, children or their progress, honour from those in power, praise from the learned,
@@ -1598,7 +1598,7 @@
   sensitive: false
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '47.52-60'}
-  - {book: 'Phaladeepika', ref: '19.13 and 19.23'}
+  - {book: 'Phaladeepika', ref: '19.13; 19.23'}
   text: >-
     Saturn's nineteen-year mahadasha is a long test of patience and discipline. Its gains come slowly, through hard
     work, service, land, labour and people of advanced age, and sometimes out of public troubles. Poorly placed, the texts
@@ -1710,7 +1710,7 @@
   sensitive: false
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '47.61-70'}
-  - {book: 'Phaladeepika', ref: '19.10 and 19.24'}
+  - {book: 'Phaladeepika', ref: '19.10; 19.24'}
   text: >-
     Mercury's seventeen-year mahadasha favours intellect, speech, trade and learning. The texts describe new friends,
     personal comfort, fame among the learned, skill with words, helping others, a good post, profit in business, money
@@ -1809,7 +1809,7 @@
   sensitive: false
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '47.71-77'}
-  - {book: 'Phaladeepika', ref: '19.17 and 19.25'}
+  - {book: 'Phaladeepika', ref: '19.17; 19.25'}
   text: >-
     Ketu's seven-year mahadasha is short and intense, and like Rahu it gives the results of its house and companions.
     Phaladeepika describes opposition, false blame, upheaval, time away from one's homeland and confusion in personal
@@ -1834,7 +1834,7 @@
     - house_of: {planet: maha_lord, from: lagna, in: [1, 4, 5, 7, 9, 10, 11]}
     - sign_count: {planets: [ketu], signs: [scorpio, sagittarius, pisces], min: 1}
   source:
-  - {book: 'Brihat Parashara Hora Shastra', ref: '47.34-39 and 47.72-77'}
+  - {book: 'Brihat Parashara Hora Shastra', ref: '47.34-39; 47.72-77'}
   text: 'Parashara promises good relations with those in power, the leadership of a town or region, vehicles, happiness
     through children and spouse, and gains from foreign lands in Ketu''s dasha.'
   text_hi: 'पराशर केतु दशा में सत्ता से अच्छे संबंध, नगर या क्षेत्र का नेतृत्व, वाहन, संतान व जीवनसाथी से सुख और विदेश
@@ -1897,7 +1897,7 @@
   sensitive: false
   source:
   - {book: 'Brihat Parashara Hora Shastra', ref: '47.78-89'}
-  - {book: 'Phaladeepika', ref: '19.12 and 19.26'}
+  - {book: 'Phaladeepika', ref: '19.12; 19.26'}
   text: >-
     Venus rules the longest mahadasha, twenty years, and brings marriage, comfort, beauty and enjoyment to the fore. The
     texts list a spouse or happy married life, vehicles, jewellery, fine clothes, music and celebrations, gains from trade,

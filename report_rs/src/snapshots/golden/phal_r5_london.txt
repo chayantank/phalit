@@ -1,0 +1,188 @@
+not_computable 0
+== lagna planet= maha= house=1 sign=5 lord_house=0 nak=0 pada=0 current=false .. more=0
+phal_lagna_virgo [mixed primary hi_draft] Phaladeepika 9.6; Brihat Jataka 17.6; 18.20; B.V. Raman ch. XVIII p. 85
+== nakshatra planet=moon maha= house=0 sign=6 lord_house=0 nak=15 pada=3 current=false .. more=0
+phal_nk_vishakha [mixed primary hi_draft] Brihat Jataka 16.9; Jataka Parijata 9.88; B.V. Raman ch. XXXVI p. 277
+== planet planet=sun maha= house=10 sign=2 lord_house=0 nak=0 pada=0 current=false .. more=0
+phal_gb_sun_10 [favourable primary hi_draft] Brihat Jataka 20.3; Phaladeepika 8.4; B.V. Raman ch. XXI p. 113
+phal_gr_sun_gemini [favourable primary hi_draft] Brihat Jataka 18.2; B.V. Raman ch. XXII p. 124
+== planet planet=moon maha= house=2 sign=6 lord_house=0 nak=0 pada=0 current=false .. more=0
+phal_gb_moon_2 [favourable primary hi_draft] Brihat Jataka 20.4; Phaladeepika 8.5; B.V. Raman ch. XXI p. 114
+phal_gr_moon_libra [favourable primary hi_draft] Brihat Jataka 17.7; B.V. Raman ch. XXII p. 126
+phal_gr_moon_libra_asp_malefics [challenging primary sensitive hi_draft] Brihat Jataka 19.2
+  why: The Moon is aspected by Saturn and Mars
+  why_hi: चंद्र शनि और मंगल की दृष्टि में
+== planet planet=mars maha= house=7 sign=11 lord_house=0 nak=0 pada=0 current=false .. more=0
+phal_gr_mars_pisces [mixed primary hi_draft] Brihat Jataka 18.7; B.V. Raman ch. XXII p. 128-129
+phal_gb_mars_7 [challenging primary hi_draft] Brihat Jataka 20.6; Phaladeepika 8.9; B.V. Raman ch. XXI p. 116
+phal_gb_mars_7_sens [challenging primary sensitive hi_draft] Phaladeepika 8.9; B.V. Raman ch. XXI p. 116
+== planet planet=mercury maha= house=10 sign=2 lord_house=0 nak=0 pada=0 current=false .. more=0
+phal_gb_mercury_10 [favourable primary hi_draft] Brihat Jataka 20.6; Phaladeepika 8.13; B.V. Raman ch. XXI p. 117
+phal_gr_mercury_gemini [favourable primary hi_draft] Brihat Jataka 18.9; B.V. Raman ch. XXII p. 129
+== planet planet=jupiter maha= house=4 sign=8 lord_house=0 nak=0 pada=0 current=false .. more=0
+phal_gb_jupiter_4 [favourable primary hi_draft] Brihat Jataka 20.7; Phaladeepika 8.14; B.V. Raman ch. XXI p. 118
+phal_gr_jupiter_sagittarius [favourable primary hi_draft] Brihat Jataka 18.13; B.V. Raman ch. XXII p. 131
+== planet planet=venus maha= house=9 sign=1 lord_house=0 nak=0 pada=0 current=false .. more=0
+phal_gb_venus_9 [favourable primary hi_draft] Brihat Jataka 20.8; Phaladeepika 8.19; B.V. Raman ch. XXI p. 120
+phal_gr_venus_taurus [favourable primary hi_draft] Brihat Jataka 18.14; B.V. Raman ch. XXII p. 131
+== planet planet=saturn maha= house=5 sign=9 lord_house=0 nak=0 pada=0 current=false .. more=0
+phal_gr_saturn_capricorn [favourable primary hi_draft] Brihat Jataka 18.19; B.V. Raman ch. XXII p. 133
+phal_gb_saturn_5 [challenging primary hi_draft] Brihat Jataka 20.9; Phaladeepika 8.22; B.V. Raman ch. XXI p. 121
+phal_gb_saturn_5_sens [challenging primary sensitive hi_draft] Phaladeepika 8.22; B.V. Raman ch. XXI p. 121; Brihat Jataka 20.9
+== planet planet=rahu maha= house=10 sign=2 lord_house=0 nak=0 pada=0 current=false .. more=0
+phal_gb_rahu_10 [mixed primary hi_draft] Phaladeepika 8.27; B.V. Raman ch. XXI p. 122
+phal_gr_rahu_gemini [favourable secondary hi_draft] B.V. Raman ch. XXII p. 134; Brihat Parashara Hora Shastra 47.34-39; Phaladeepika 8.34
+== planet planet=ketu maha= house=4 sign=8 lord_house=0 nak=0 pada=0 current=false .. more=0
+phal_gr_ketu_sagittarius [favourable secondary hi_draft] B.V. Raman ch. XXII p. 134; Brihat Parashara Hora Shastra 47.34-39; Phaladeepika 8.34
+phal_gb_ketu_4 [challenging primary hi_draft] Phaladeepika 8.29; B.V. Raman ch. XXI p. 122
+phal_gb_ketu_4_sens [challenging primary sensitive hi_draft] Phaladeepika 8.29; B.V. Raman ch. XXI p. 122
+== house planet=mercury maha= house=1 sign=5 lord_house=10 nak=0 pada=0 current=false .. more=0
+intro phal_bk_1 [neutral primary hi_draft] Brihat Parashara Hora Shastra 11.2; Phaladeepika 1.10; B.V. Raman ch. XIX p. 91
+phal_bh_1_10 [favourable primary hi_draft] Brihat Parashara Hora Shastra 24.10
+phal_bh_1_dignified [favourable primary hi_draft] Brihat Parashara Hora Shastra 24.145-148; Phaladeepika 15.1; B.V. Raman ch. XIX p. 91
+  why: Mercury is in its own sign Gemini
+  why_hi: बुध स्वराशि मिथुन में
+== house planet=venus maha= house=2 sign=6 lord_house=9 nak=0 pada=0 current=false .. more=0
+intro phal_bk_2 [neutral primary hi_draft] Brihat Parashara Hora Shastra 11.3; Phaladeepika 1.10; B.V. Raman ch. XIX p. 92
+phal_bh_2_9 [favourable primary hi_draft] Brihat Parashara Hora Shastra 24.21
+phal_bh_2_dignified [favourable primary hi_draft] Brihat Parashara Hora Shastra 24.145-148; Phaladeepika 15.1
+  why: Venus is in its own sign Taurus
+  why_hi: शुक्र स्वराशि वृषभ में
+== house planet=mars maha= house=3 sign=7 lord_house=7 nak=0 pada=0 current=false .. more=0
+intro phal_bk_3 [neutral primary hi_draft] Brihat Parashara Hora Shastra 11.4; Phaladeepika 1.11-12; B.V. Raman ch. XIX p. 93
+phal_bh_3_7 [mixed primary hi_draft] Brihat Parashara Hora Shastra 24.31
+== house planet=jupiter maha= house=4 sign=8 lord_house=4 nak=0 pada=0 current=false .. more=0
+intro phal_bk_4 [neutral primary hi_draft] Brihat Parashara Hora Shastra 11.5; Phaladeepika 1.11-12; B.V. Raman ch. XIX p. 94
+phal_bh_4_4 [favourable primary hi_draft] Brihat Parashara Hora Shastra 24.40
+phal_bh_4_dignified [favourable primary hi_draft] Brihat Parashara Hora Shastra 24.145-148; Phaladeepika 15.1
+  why: Jupiter is in its own sign Sagittarius
+  why_hi: गुरु स्वराशि धनु में
+== house planet=saturn maha= house=5 sign=9 lord_house=5 nak=0 pada=0 current=false .. more=0
+intro phal_bk_5 [neutral primary hi_draft] Brihat Parashara Hora Shastra 11.6; Phaladeepika 1.11-12; B.V. Raman ch. XIX p. 95
+phal_bh_5_5 [mixed primary hi_draft] Brihat Parashara Hora Shastra 24.53
+phal_bh_5_dignified [favourable primary hi_draft] Brihat Parashara Hora Shastra 24.145-148; Phaladeepika 15.1
+  why: Saturn is in its own sign Capricorn
+  why_hi: शनि स्वराशि मकर में
+phal_bh_5_well_placed_from_bhava [favourable primary hi_draft] Phaladeepika 15.2
+  why: Saturn is in the 1st from the 5th house, not joined by a natural malefic, not aspected by a natural malefic
+  why_hi: शनि पंचम भाव से प्रथम में, किसी पाप ग्रह के साथ नहीं, किसी पाप ग्रह की दृष्टि से रहित
+== house planet=saturn maha= house=6 sign=10 lord_house=5 nak=0 pada=0 current=false .. more=0
+intro phal_bk_6 [neutral primary hi_draft] Brihat Parashara Hora Shastra 11.7; Phaladeepika 1.13, 1.17-18; B.V. Raman ch. XIX p. 96
+phal_bh_6_5 [mixed primary hi_draft] Brihat Parashara Hora Shastra 24.65
+== house planet=jupiter maha= house=7 sign=11 lord_house=4 nak=0 pada=0 current=false .. more=0
+intro phal_bk_7 [neutral primary hi_draft] Brihat Parashara Hora Shastra 11.8; Phaladeepika 1.13; B.V. Raman ch. XIX p. 97
+phal_bh_7_4 [mixed primary hi_draft] Brihat Parashara Hora Shastra 24.76
+phal_bh_7_dignified [favourable primary hi_draft] Brihat Parashara Hora Shastra 24.145-148; Phaladeepika 15.1
+  why: Jupiter is in its own sign Sagittarius
+  why_hi: गुरु स्वराशि धनु में
+== house planet=mars maha= house=8 sign=0 lord_house=7 nak=0 pada=0 current=false .. more=0
+intro phal_bk_8 [neutral primary sensitive hi_draft] Brihat Parashara Hora Shastra 11.9; Phaladeepika 1.14; B.V. Raman ch. XIX p. 99
+phal_bh_8_7 [challenging primary sensitive hi_draft] Brihat Parashara Hora Shastra 24.91
+== house planet=venus maha= house=9 sign=1 lord_house=9 nak=0 pada=0 current=false .. more=0
+intro phal_bk_9 [neutral primary hi_draft] Brihat Parashara Hora Shastra 11.10; Phaladeepika 1.14; B.V. Raman ch. XIX p. 101
+phal_bh_9_9 [favourable primary hi_draft] Brihat Parashara Hora Shastra 24.105
+phal_bh_9_dignified [favourable primary hi_draft] Brihat Parashara Hora Shastra 24.145-148; Phaladeepika 15.1
+  why: Venus is in its own sign Taurus
+  why_hi: शुक्र स्वराशि वृषभ में
+phal_bh_9_well_placed_from_bhava [favourable primary hi_draft] Phaladeepika 15.2
+  why: Venus is in the 1st from the 9th house, not joined by a natural malefic, not aspected by a natural malefic
+  why_hi: शुक्र नवम भाव से प्रथम में, किसी पाप ग्रह के साथ नहीं, किसी पाप ग्रह की दृष्टि से रहित
+== house planet=mercury maha= house=10 sign=2 lord_house=10 nak=0 pada=0 current=false .. more=0
+intro phal_bk_10 [neutral primary hi_draft] Brihat Parashara Hora Shastra 11.11; Phaladeepika 1.15; B.V. Raman ch. XIX p. 102
+phal_bh_10_10 [favourable primary hi_draft] Brihat Parashara Hora Shastra 24.118
+phal_bh_10_dignified [favourable primary hi_draft] Brihat Parashara Hora Shastra 24.145-148; Phaladeepika 15.1
+  why: Mercury is in its own sign Gemini
+  why_hi: बुध स्वराशि मिथुन में
+== house planet=moon maha= house=11 sign=3 lord_house=2 nak=0 pada=0 current=false .. more=0
+intro phal_bk_11 [neutral primary hi_draft] Brihat Parashara Hora Shastra 11.12; Phaladeepika 1.15; B.V. Raman ch. XIX p. 104
+phal_bh_11_2 [favourable primary hi_draft] Brihat Parashara Hora Shastra 24.122
+== house planet=sun maha= house=12 sign=4 lord_house=10 nak=0 pada=0 current=false .. more=0
+intro phal_bk_12 [neutral primary hi_draft] Brihat Parashara Hora Shastra 11.13; Phaladeepika 1.16; B.V. Raman ch. XIX p. 104
+phal_bh_12_10 [challenging primary hi_draft] Brihat Parashara Hora Shastra 24.142; Phaladeepika 15.5
+== maha planet=jupiter maha= house=0 sign=0 lord_house=0 nak=0 pada=0 current=false 15-07-2011..15-07-2027 more=0
+intro phal_dm_intro [neutral primary hi_draft] Brihat Parashara Hora Shastra 46.12-16; Brihat Parashara Hora Shastra 47.2-6; Phaladeepika 19.1-4; 20.1
+phal_dm_jupiter_general [mixed primary hi_draft] Brihat Parashara Hora Shastra 47.44-51; Phaladeepika 19.11; 19.22
+phal_dm_jupiter_weak [mixed primary hi_draft] Brihat Parashara Hora Shastra 47.49-51
+  why: Jupiter is with Ketu
+  why_hi: गुरु केतु के साथ
+phal_dm_jupiter_strong [favourable primary hi_draft] Brihat Parashara Hora Shastra 47.45-48
+  why: Jupiter is in its own sign Sagittarius, in its own sign Sagittarius in the navamsa
+  why_hi: गुरु स्वराशि धनु में, नवांश में स्वराशि धनु में
+phal_dm_any_well_placed [favourable primary hi_draft] Brihat Parashara Hora Shastra 47.5-6; Brihat Parashara Hora Shastra 48.1; Phaladeepika 20.14
+  why: Jupiter is in its own sign Sagittarius, in the 4th house
+  why_hi: गुरु स्वराशि धनु में, चतुर्थ भाव में
+phal_dm_any_lord4_strong [favourable primary hi_draft] Brihat Parashara Hora Shastra 48.2-4; Phaladeepika 20.5; 20.14
+  why: Jupiter is lord of the 4th and 7th, in the 4th house, in its own sign Sagittarius
+  why_hi: गुरु चतुर्थ और सप्तम भाव का स्वामी, चतुर्थ भाव में, स्वराशि धनु में
+phal_dm_any_lord7_strong [favourable primary hi_draft] Phaladeepika 20.8; 20.14
+  why: Jupiter is lord of the 4th and 7th, in the 4th house, in its own sign Sagittarius
+  why_hi: गुरु चतुर्थ और सप्तम भाव का स्वामी, चतुर्थ भाव में, स्वराशि धनु में
+phal_dm_any_benefic_kendra_lord [challenging primary hi_draft] Laghu Parashari v.7, v.10-11 (ch.2)
+  why: Jupiter is lord of the 4th and 7th
+  why_hi: गुरु चतुर्थ और सप्तम भाव का स्वामी
+phal_dm_any_maraka [challenging primary sensitive hi_draft] Laghu Parashari v.23-25 (ch.4); Brihat Parashara Hora Shastra 48.2-8; 48.18-20
+  why: Jupiter is lord of the 4th and 7th
+  why_hi: गुरु चतुर्थ और सप्तम भाव का स्वामी
+phal_dm_any_timing_third_decan [timing primary hi_draft] Brihat Parashara Hora Shastra 47.3-4
+  why: Jupiter is at 29° of Sagittarius
+  why_hi: गुरु धनु राशि के 29° पर
+== antar planet=rahu maha=jupiter house=0 sign=0 lord_house=0 nak=0 pada=0 current=true 18-02-2025..15-07-2027 more=0
+intro phal_da_intro [neutral primary hi_draft] Brihat Parashara Hora Shastra 51.1-2; Phaladeepika 21.1-2; Laghu Parashari v.29-31 (ch.5)
+phal_da_jupiter_rahu_general [mixed primary hi_draft] Brihat Parashara Hora Shastra 56.72-80; Phaladeepika 21.47; B.V. Raman ch. XXIV p. 158
+phal_da_any_lp_principle [neutral primary hi_draft] Laghu Parashari v.29-31 (ch.5)
+phal_da_jupiter_rahu_good [favourable primary hi_draft] Brihat Parashara Hora Shastra 56.72-75; Brihat Parashara Hora Shastra 47.34-39
+  why: Rahu is in Gemini, in the 10th house, with Mercury, aspected by Jupiter
+  why_hi: राहु मिथुन राशि में, दशम भाव में, बुध के साथ, गुरु की दृष्टि में
+phal_da_jupiter_rahu_bad [challenging primary hi_draft] Brihat Parashara Hora Shastra 56.76-78
+  why: Rahu is with the Sun
+  why_hi: राहु सूर्य के साथ
+== antar planet=saturn maha=saturn house=0 sign=0 lord_house=0 nak=0 pada=0 current=false 15-07-2027..17-07-2030 more=0
+phal_da_saturn_saturn_general [mixed primary hi_draft] Brihat Parashara Hora Shastra 57.1-7; Phaladeepika 21.48; B.V. Raman ch. XXIV p. 159
+phal_da_saturn_saturn_good [favourable primary hi_draft] Brihat Parashara Hora Shastra 57.1-3
+  why: Saturn is in its own sign Capricorn, in the 5th house
+  why_hi: शनि स्वराशि मकर में, पंचम भाव में
+== antar planet=mercury maha=saturn house=0 sign=0 lord_house=0 nak=0 pada=0 current=false 17-07-2030..26-03-2033 more=0
+phal_da_saturn_mercury_general [favourable primary hi_draft] Brihat Parashara Hora Shastra 57.8-15; Phaladeepika 21.49; B.V. Raman ch. XXIV p. 160
+phal_da_saturn_mercury_good [favourable primary hi_draft] Brihat Parashara Hora Shastra 57.8-11
+  why: Mercury is in the 10th house
+  why_hi: बुध दशम भाव में
+phal_da_saturn_mercury_timing [timing primary hi_draft] Brihat Parashara Hora Shastra 57.12-13
+  why: Mercury is in the 6th from Saturn, with the Sun and Rahu
+  why_hi: बुध शनि से षष्ठ में, सूर्य और राहु के साथ
+== gochar planet=saturn maha= house=6 sign=11 lord_house=0 nak=0 pada=0 current=false 07-12-2026..02-06-2027 more=0
+intro phal_go_intro [neutral primary hi_draft] Phaladeepika 26.1; B.V. Raman ch. XXXIV p. 254-255, 259
+phal_go_saturn_6 [favourable primary hi_draft] Phaladeepika 26.22; Brihat Samhita 103.43; B.V. Raman ch. XXXIV p. 264
+  why: Saturn transits Pisces, the 6th from your Moon
+  why_hi: शनि का गोचर मीन राशि में, आपकी चंद्र राशि से षष्ठ भाव में
+== gochar planet=rahu maha= house=4 sign=9 lord_house=0 nak=0 pada=0 current=false 07-12-2026..25-05-2028 more=0
+phal_go_rahu_4 [challenging primary hi_draft] Phaladeepika 26.24; B.V. Raman ch. XXXIV p. 264
+  why: Rahu transits Capricorn, the 4th from your Moon
+  why_hi: राहु का गोचर मकर राशि में, आपकी चंद्र राशि से चतुर्थ भाव में
+== gochar planet=ketu maha= house=10 sign=3 lord_house=0 nak=0 pada=0 current=false 07-12-2026..25-05-2028 more=0
+phal_go_ketu_10 [mixed secondary hi_draft] B.V. Raman ch. XXXIV p. 264; Phaladeepika 26.2; Phaladeepika 26.16
+  why: Ketu transits Cancer, the 10th from your Moon
+  why_hi: केतु का गोचर कर्क राशि में, आपकी चंद्र राशि से दशम भाव में
+== gochar planet=jupiter maha= house=11 sign=4 lord_house=0 nak=0 pada=0 current=false 07-12-2026..25-01-2027 more=0
+phal_go_jupiter_11 [favourable primary hi_draft] Phaladeepika 26.20; Brihat Samhita 103.31; B.V. Raman ch. XXXIV p. 262
+  why: Jupiter transits Leo, the 11th from your Moon
+  why_hi: गुरु का गोचर सिंह राशि में, आपकी चंद्र राशि से एकादश भाव में
+== gochar planet=sun maha= house=2 sign=7 lord_house=0 nak=0 pada=0 current=false 07-12-2026..16-12-2026 more=0
+phal_go_sun_2 [challenging primary hi_draft] Phaladeepika 26.9; Brihat Samhita 103.5; B.V. Raman ch. XXXIV p. 255
+  why: The Sun transits Scorpio, the 2nd from your Moon
+  why_hi: सूर्य का गोचर वृश्चिक राशि में, आपकी चंद्र राशि से द्वितीय भाव में
+== gochar planet=moon maha= house=1 sign=6 lord_house=0 nak=0 pada=0 current=false 07-12-2026..07-12-2026 more=0
+phal_go_moon_1 [favourable primary hi_draft] Phaladeepika 26.12; Brihat Samhita 103.8; B.V. Raman ch. XXXIV p. 255
+  why: The Moon transits Libra, the 1st from your Moon
+  why_hi: चंद्र का गोचर तुला राशि में, आपकी चंद्र राशि से प्रथम भाव में
+== gochar planet=mars maha= house=11 sign=4 lord_house=0 nak=0 pada=0 current=false 07-12-2026..10-03-2027 more=0
+phal_go_mars_11 [favourable primary hi_draft] Phaladeepika 26.16; Brihat Samhita 103.17; B.V. Raman ch. XXXIV p. 260
+  why: Mars transits Leo, the 11th from your Moon
+  why_hi: मंगल का गोचर सिंह राशि में, आपकी चंद्र राशि से एकादश भाव में
+== gochar planet=mercury maha= house=2 sign=7 lord_house=0 nak=0 pada=0 current=false 07-12-2026..22-12-2026 more=0
+phal_go_mercury_2 [favourable primary hi_draft] Phaladeepika 26.17; Brihat Samhita 103.20; B.V. Raman ch. XXXIV p. 261
+  why: Mercury transits Scorpio, the 2nd from your Moon
+  why_hi: बुध का गोचर वृश्चिक राशि में, आपकी चंद्र राशि से द्वितीय भाव में
+== gochar planet=venus maha= house=1 sign=6 lord_house=0 nak=0 pada=0 current=false 07-12-2026..01-01-2027 more=0
+phal_go_venus_1 [favourable primary hi_draft] Phaladeepika 26.21; Brihat Samhita 103.32; B.V. Raman ch. XXXIV p. 262
+  why: Venus transits Libra, the 1st from your Moon
+  why_hi: शुक्र का गोचर तुला राशि में, आपकी चंद्र राशि से प्रथम भाव में

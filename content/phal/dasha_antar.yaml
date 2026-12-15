@@ -182,7 +182,7 @@
         - aspected_by: {target: maha_lord, by: [antar_lord], min: 1}
         - aspected_by: {target: antar_lord, by: [maha_lord], min: 1}
   source:
-  - {book: 'Laghu Parashari', ref: 'v.19 (ch.3) and v.35 (ch.5)'}
+  - {book: 'Laghu Parashari', ref: 'v.19 (ch.3); v.35 (ch.5)'}
   text: 'Laghu Parashari says that in the sub-period of a connected yogakaraka (a planet ruling both a kendra and a
     trikona), the mahadasha lord, even a malefic one, passes on raja yoga results in proportion to its strength: a time
     for promotion, recognition and gains.'
